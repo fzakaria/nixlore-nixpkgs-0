@@ -1,56 +1,53 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linkwarden: fix playwright chrome directory
-Date: Sat, 03 Jan 2026 17:06:04 +0000
-Message-ID: <476652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linkwarden: fix playwright chrome directory
+Date: Sat, 03 Jan 2026 17:06:05 +0000
+Message-ID: <476652.patch.151ab1a08e14@nixpkgs.nixlore.dev>
+In-Reply-To: <476652@nixpkgs.nixlore.dev>
+References: <476652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476652/commits/151ab1a08e1445f601ff70e6d96cf90b710c37bb
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Playwright expects different directory names for different architectures which breaks the build on x86_64.
-This PR fixes that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/linkwarden/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476652
-base-commit: 027f8821ad128cdebcb2a0d564f4b4ca91da7347
+diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
+index 3d8289cbbec3..d25eab008b58 100644
+--- a/pkgs/by-name/li/linkwarden/package.nix
++++ b/pkgs/by-name/li/linkwarden/package.nix
+@@ -6,6 +6,7 @@
+   yarn-berry,
+   makeBinaryWrapper,
+   nixosTests,
++  stdenv,
+   # dependencies
+   bash,
+   monolith,
+@@ -46,6 +47,13 @@ let
+       "Bentham"
+     ];
+   };
++
++  chromeDir =
++    {
++      x86_64-linux = "chrome-linux64";
++      aarch64-linux = "chrome-linux";
++    }
++    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "linkwarden";
+@@ -173,7 +181,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       --set-default PRISMA_QUERY_ENGINE_LIBRARY "${prisma-engines_6}/lib/libquery_engine.node" \
+       --set-default PRISMA_QUERY_ENGINE_BINARY "${prisma-engines_6}/bin/query-engine" \
+       --set-default PRISMA_SCHEMA_ENGINE_BINARY "${prisma-engines_6}/bin/schema-engine" \
+-      --set-default PLAYWRIGHT_LAUNCH_OPTIONS_EXECUTABLE_PATH ${playwright-driver.browsers-chromium}/chromium-*/chrome-linux/chrome \
++      --set-default PLAYWRIGHT_LAUNCH_OPTIONS_EXECUTABLE_PATH ${playwright-driver.browsers-chromium}/chromium-*/${chromeDir}/chrome \
+       --set-default LINKWARDEN_CACHE_DIR /var/cache/linkwarden \
+       --set-default LINKWARDEN_HOST localhost \
+       --set-default LINKWARDEN_PORT 3000 \
