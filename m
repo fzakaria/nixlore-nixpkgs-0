@@ -1,17 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
-Date: Fri, 02 Jan 2026 23:19:49 +0000
-Message-ID: <473403.r3624046965@nixpkgs.nixlore.dev>
-In-Reply-To: <473403@nixpkgs.nixlore.dev>
-References: <473403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toktop: init at 0.1.4
+Date: Sat, 03 Jan 2026 01:43:54 +0000
+Message-ID: <473438.rc2658638005@nixpkgs.nixlore.dev>
+In-Reply-To: <473438.patch.b42fa8516e83@nixpkgs.nixlore.dev>
+References: <473438@nixpkgs.nixlore.dev> <473438.patch.b42fa8516e83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#pullrequestreview-3624046965
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473438#discussion_r2658638005
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this patch stack on my toy msul VM just fine, so at least `x86_64-linux-musl` should be good with this. There are still other musl breaks from the last staging cycle, but this gets a large chunk of what was broken.
+> diff --git a/pkgs/by-name/to/toktop/package.nix b/pkgs/by-name/to/toktop/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  openssl,
+> +  ...
 
-The changes to the extern stubs are trivial, and hexa pushed the bootstrap files to cache already. I believe we are only waiting for the tiny doc change suggested in https://github.com/NixOS/nixpkgs/pull/473403/files#r2649808444 now?
+```suggestion
+```
+i guess i missed that one 😅
