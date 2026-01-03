@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: protoc-gen-js
-Date: Sat, 03 Jan 2026 08:03:23 +0000
-Message-ID: <475586.c3706878126@nixpkgs.nixlore.dev>
-In-Reply-To: <475586@nixpkgs.nixlore.dev>
-References: <475586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.532 -> 0.24.645
+Date: Sat, 03 Jan 2026 08:08:51 +0000
+Message-ID: <475720.r3624254161@nixpkgs.nixlore.dev>
+In-Reply-To: <475720@nixpkgs.nixlore.dev>
+References: <475720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475586#issuecomment-3706878126
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475720#pullrequestreview-3624254161
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/specify-a-compiler-for-packages-built-with-bazel/73933/1
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
