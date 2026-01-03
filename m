@@ -1,54 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 6.7.0.6313 -> 6.7.2.6498
-Date: Sat, 03 Jan 2026 09:12:24 +0000
-Message-ID: <476536.patch.eb8fe32ea72e@nixpkgs.nixlore.dev>
-In-Reply-To: <476536@nixpkgs.nixlore.dev>
-References: <476536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-bin-unwrapped: add 2 co-maintainers; 143.0.4-1 -> 146.0.1-1
+Date: Sat, 03 Jan 2026 09:20:14 +0000
+Message-ID: <476461.c3706919312@nixpkgs.nixlore.dev>
+In-Reply-To: <476461@nixpkgs.nixlore.dev>
+References: <476461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476536/commits/eb8fe32ea72e0e2f925bec88acb1593d8ef55c72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476461#issuecomment-3706919312
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zoom-us/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 70eb83ab4d32..433fd2acb869 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -54,25 +54,25 @@ let
-   # Zoom versions are released at different times per platform and often with different versions.
-   # We write them on three lines like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "6.7.0.71075";
--  versions.x86_64-darwin = "6.7.0.71075";
-+  versions.aarch64-darwin = "6.7.2.72191";
-+  versions.x86_64-darwin = "6.7.2.72191";
- 
-   # This is the fallback version so that evaluation can produce a meaningful result.
--  versions.x86_64-linux = "6.7.0.6313";
-+  versions.x86_64-linux = "6.7.2.6498";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-Jj6Ikxk7W77sv6g6yYR9ttTRF3kooQgVJnExNaU5aAA=";
-+      hash = "sha256-v4maXehUE0KSmZO2OI/d2qVyeTnGvkaWaQzul/yde80=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-OaF3cbJZcXKKPkvdfjMuL1Va944N/TOAlqCLdA1fl64=";
-+      hash = "sha256-6hDDzxzZMisPPyrIQ6XIhipVbid4a/X2gaV4DYIfz3w=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-Bm5LEGmGN0iUwzKdVzicxfx6K3g9FGevvR/gUIBaPj8=";
-+      hash = "sha256-fvZMKjzQFkIKl3TUOMYHR75SDHShkKjk59ps55o9Qks=";
-     };
-   };
- 
+I agree with @eclairevoyant on all accounts. The prior PR has shown me the status quo, and I find it irritating at best. Please do not add me to maintainers.
