@@ -1,53 +1,61 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] qoi: 0-unstable-2023-08-10 -> 0-unstable-2025-11-13, modernize
-Date: Sat, 03 Jan 2026 11:39:43 +0000
-Message-ID: <476559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] qoi: use default Makefile instead of custom buildPhase
+Date: Sat, 03 Jan 2026 11:39:44 +0000
+Message-ID: <476559.patch.c56727f63a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <476559@nixpkgs.nixlore.dev>
+References: <476559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476559/commits/c56727f63a4aa0cb362a8eb51aa4c651987a7883
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/qo/qoi/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476559
-base-commit: 8c1a5b012cdf861742b0050960e094f32e0f90a1
+diff --git a/pkgs/by-name/qo/qoi/package.nix b/pkgs/by-name/qo/qoi/package.nix
+index a95fd712eb1d..8d28b7406898 100644
+--- a/pkgs/by-name/qo/qoi/package.nix
++++ b/pkgs/by-name/qo/qoi/package.nix
+@@ -1,6 +1,7 @@
+ {
+   fetchFromGitHub,
+   lib,
++  libpng,
+   stb,
+   stdenv,
+ }:
+@@ -21,15 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
+-  nativeBuildInputs = [ stb ];
++  strictDeps = true;
++  enableParalleBuilding = true;
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    make CFLAGS_CONV="-I${stb}/include/stb -O3" qoiconv
+-
+-    runHook postBuild
+-  '';
++  buildInputs = [ libpng ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -45,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  makeFlags = [
++    "CFLAGS=-I${lib.getDev stb}/include/stb"
++  ];
++
+   meta = {
+     description = "'Quite OK Image Format' for fast, lossless image compression";
+     mainProgram = "qoiconv";
