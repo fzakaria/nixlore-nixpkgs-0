@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.315 -> 0.6.316
-Date: Sat, 03 Jan 2026 06:38:57 +0000
-Message-ID: <476514.patch.b0665d2fddb9@nixpkgs.nixlore.dev>
-In-Reply-To: <476514@nixpkgs.nixlore.dev>
-References: <476514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: only apply gcc15 compat patches for gcc
+Date: Sat, 03 Jan 2026 06:42:09 +0000
+Message-ID: <476503.r3624234713@nixpkgs.nixlore.dev>
+In-Reply-To: <476503@nixpkgs.nixlore.dev>
+References: <476503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476514/commits/b0665d2fddb9867923a355823189ec7abe95dbfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476503#pullrequestreview-3624234713
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brev-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/br/brev-cli/package.nix b/pkgs/by-name/br/brev-cli/package.nix
-index 36891226c952..40ec04cc2c2f 100644
---- a/pkgs/by-name/br/brev-cli/package.nix
-+++ b/pkgs/by-name/br/brev-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.315";
-+  version = "0.6.316";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = "brev-cli";
-     rev = "v${version}";
--    sha256 = "sha256-yh2swlPjBCwLKeND4bfCCNHWJSBQvjhIT16fHWVpDE4=";
-+    sha256 = "sha256-L1NpFbZXHxQQJzcLHkOIcCnHu9HRybM0R+Iz1qOheGs=";
-   };
- 
-   vendorHash = "sha256-CzGuEbq4I1ygYQsoyyXC6gDBMLg21dKQTKkrbwpAR2U=";
+thank you
+
+Reviewed-by: hraban <hraban@users.noreply.github.com>
