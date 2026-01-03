@@ -1,12 +1,12 @@
 From: "jeltsch" <jeltsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: add rule for `pam_umask`
-Date: Sat, 03 Jan 2026 20:52:56 +0000
-Message-ID: <464322.rc2659145031@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 20:59:05 +0000
+Message-ID: <464322.rc2659147674@nixpkgs.nixlore.dev>
 In-Reply-To: <464322.rc2656567565@nixpkgs.nixlore.dev>
 References: <464322@nixpkgs.nixlore.dev> <464322.rc2656567565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464322#discussion_r2659145031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464322#discussion_r2659147674
 X-GitHub-Login: jeltsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    security.pam.enableUMask = lib.mkEnableOption "umask PAM module";
 
-Note that, when running GNOME, most, if not all, user processes originate from `systemd`. I can imagine that `systemd` doesn’t consult the `login` setting, because a user `systemd` instance is run per *user*, not per user *session* and is thus not tied that closely to logging in.
+> Other tutorials/answers (e.g. [here](https://stackoverflow.com/a/10221511)) suggest adding the `pam_unix` line to `pam.d/common-session`, which according to [SUSE docs](https://documentation.suse.com/sles/12-SP5/html/SLES-all/cha-pam.html) is `include`d by all services.
+
+This pull request is about `pam_umask`, not `pam_unix`, right?
