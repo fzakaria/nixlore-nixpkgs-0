@@ -1,15 +1,27 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privoxy: 3.0.34 -> 4.0.0
-Date: Sat, 03 Jan 2026 18:18:33 +0000
-Message-ID: <475640.merged.1767464313@nixpkgs.nixlore.dev>
-In-Reply-To: <475640@nixpkgs.nixlore.dev>
-References: <475640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_7: fix bazelDeps hash
+Date: Sat, 03 Jan 2026 19:16:32 +0000
+Message-ID: <475668.rc2659096121@nixpkgs.nixlore.dev>
+In-Reply-To: <475668.patch.e939dca0f93e@nixpkgs.nixlore.dev>
+References: <475668@nixpkgs.nixlore.dev> <475668.patch.e939dca0f93e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475640
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475668#discussion_r2659096121
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084cff4b148251e4022d0caeaedd7ee28846f530.
+> diff --git a/pkgs/by-name/ba/bazel_7/package.nix b/pkgs/by-name/ba/bazel_7/package.nix
+> @@ -246,7 +246,7 @@ let
+>        outputHashMode = "recursive";
+>        outputHash =
+>          if stdenv.hostPlatform.system == "x86_64-linux" then
+> -          "sha256-yKy6IBIkjvN413kFMgkWCH3jAgF5AdpxrVnQyhgfWPA="
+> +          "sha256-NeIuu+m9yVdjI/uW/zDJCTG4BhMDPN34FJp5LUV+Ejs="
+>          else if stdenv.hostPlatform.system == "aarch64-linux" then
+>            "sha256-NW/JMVC7k2jBW+d8syMl9L5tDB7SQENJtlMFjAKascI="
+
+```suggestion
+          "sha256-m/cruxQCQZOUkEhFqJxVjiBII9uShutqHCqaBTj6ST8="
+```
