@@ -1,28 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retoswap: init at 1.2.2
-Date: Sat, 03 Jan 2026 19:20:47 +0000
-Message-ID: <476674.rc2659098209@nixpkgs.nixlore.dev>
-In-Reply-To: <476674.patch.d2e0c572bed9@nixpkgs.nixlore.dev>
-References: <476674@nixpkgs.nixlore.dev> <476674.patch.d2e0c572bed9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sat, 03 Jan 2026 19:23:22 +0000
+Message-ID: <476644.c3707294946@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476674#discussion_r2659098209
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3707294946
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/retoswap/package.nix b/pkgs/by-name/re/retoswap/package.nix
-> @@ -0,0 +1,54 @@
-> +{pkgs ? import <nixpkgs> {}}: let
+@ambroisie 
+Could you please take a look at https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3707234139
 
-When shipping a package inside nixpkgs, you should not setup `pkgs` yourself, but retrieve the dependency by importing them
-
-```suggestion
-{
- lib,
- stdenv,
- appimageTools,
- fetchurl,
-}: let
-```
+I assume it caused by this https://github.com/NixOS/nixpkgs/blob/48f2514de8ef3ef59648056d91abff128d7d626a/pkgs/development/python-modules/fava-portfolio-returns/default.nix#L82 but not sure what is the best way to address it.
