@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.countryguess: 0.4.8 -> 0.4.9
-Date: Sat, 03 Jan 2026 17:59:29 +0000
-Message-ID: <476663.patch.382d5de18ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <476663@nixpkgs.nixlore.dev>
-References: <476663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 12.15.0 -> 12.16.0
+Date: Sat, 03 Jan 2026 18:00:32 +0000
+Message-ID: <476618.c3707243685@nixpkgs.nixlore.dev>
+In-Reply-To: <476618@nixpkgs.nixlore.dev>
+References: <476618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476663/commits/382d5de18ee19e56eb8fa0b61716c4c4446ea63d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476618#issuecomment-3707243685
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/countryguess/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@mariuskimmina wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/countryguess/default.nix b/pkgs/development/python-modules/countryguess/default.nix
-index dab183ec48e7..19d7f86c0256 100644
---- a/pkgs/development/python-modules/countryguess/default.nix
-+++ b/pkgs/development/python-modules/countryguess/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "countryguess";
--  version = "0.4.8";
-+  version = "0.4.9";
-   pyproject = true;
- 
-   src = fetchFromGitea {
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "plotski";
-     repo = "countryguess";
-     tag = "v${version}";
--    hash = "sha256-XP84p9zX9dKhNaTPLmSQrYdYmPjym+m3EZL5A8AbgfM=";
-+    hash = "sha256-RlOOao6aU3MylghDyOeg3poYQw+0UhljN79/ZBLjq24=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mariuskimmina is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mariuskimmina is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
