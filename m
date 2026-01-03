@@ -1,29 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] arcan: 0.7.0.1 -> 0.7.1
-Date: Sat, 03 Jan 2026 03:59:43 +0000
-Message-ID: <474538.rc2658695332@nixpkgs.nixlore.dev>
-In-Reply-To: <474538.patch.a8d0b9fc874a@nixpkgs.nixlore.dev>
-References: <474538@nixpkgs.nixlore.dev> <474538.patch.a8d0b9fc874a@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 23:49:56 +0000
+Message-ID: <474538.c3707455328@nixpkgs.nixlore.dev>
+In-Reply-To: <474538@nixpkgs.nixlore.dev>
+References: <474538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474538#discussion_r2658695332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474538#issuecomment-3707455328
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/durden/package.nix b/pkgs/by-name/du/durden/package.nix
-> @@ -1,18 +1,19 @@
-> [...]
-> -  src = fetchFromGitHub {
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
->      owner = "letoram";
->      repo = "durden";
-> -    rev = "dffb94b69355ffa9cda074c1d0a48af74b78c220";
-> -    hash = "sha256-sBhlBk4vAYwedw4VerUfY80SXbVoEDid54si6qwDeXs=";
-> +    tag = "0.6.3";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = finalAttrs.version;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474538`
+Commit: [`8b67122f8cde6c00f1eba37f74137c8297b68a35`](https://github.com/NixOS/nixpkgs/commit/8b67122f8cde6c00f1eba37f74137c8297b68a35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b67122f8cde6c00f1eba37f74137c8297b68a35..pull/474538/head))
+Merge: [`bf9a3f993ef36e91d270207fc261847dde178344`](https://github.com/NixOS/nixpkgs/commit/bf9a3f993ef36e91d270207fc261847dde178344)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20684573201
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- arcan.dev
+- arcan.lib
+- arcan.man
+- cat9
+- cat9-wrapped
+- durden
+- durden-wrapped
+- pipeworld-wrapped
+- prio-wrapped
+- xarcan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- arcan.dev
+- arcan.lib
+- arcan.man
+- cat9
+- cat9-wrapped
+- durden
+- durden-wrapped
+- pipeworld-wrapped
+- prio-wrapped
+- xarcan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- cat9
+- durden
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- cat9
+- durden
