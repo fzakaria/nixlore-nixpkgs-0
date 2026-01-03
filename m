@@ -1,48 +1,24 @@
-From: "Benedikt Broich" <b.broich@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.valetudo: init at 2025.12.0
-Date: Sat, 03 Jan 2026 14:29:00 +0000
-Message-ID: <476609.patch.3de3afea772e@nixpkgs.nixlore.dev>
-In-Reply-To: <476609@nixpkgs.nixlore.dev>
-References: <476609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.11] rtkit: 0.13 -> 0.14, refactor; nixos/rtkit: refactor
+Date: Sat, 03 Jan 2026 14:32:07 +0000
+Message-ID: <476610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476609/commits/3de3afea772e151db8fdc761aea0103ce1737cf4
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/valetudo/package.nix    | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/valetudo/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #470633.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/valetudo/package.nix b/pkgs/servers/home-assistant/custom-components/valetudo/package.nix
-new file mode 100644
-index 000000000000..ec7076d543d4
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/valetudo/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+buildHomeAssistantComponent rec {
-+  owner = "Hypfer";
-+  domain = "valetudo";
-+  version = "2025.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Hypfer";
-+    repo = "hass-valetudo";
-+    tag = "${version}";
-+    hash = "sha256-dHrN9Bbmm3J47MRmwExZH6Mi4RvRBZdQ4R1xeCewcSc=";
-+  };
-+  meta = {
-+    description = "Valetudo for Home Assistant";
-+    homepage = "https://github.com/Hypfer/hass-valetudo";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ benediktbroich ];
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476610
+base-commit: 0fda133fc04cec47f89961694d9874372b7db893
