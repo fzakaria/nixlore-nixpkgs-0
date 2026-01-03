@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udevil: fix on gcc15
-Date: Sat, 03 Jan 2026 03:50:42 +0000
-Message-ID: <475790.c3706665976@nixpkgs.nixlore.dev>
-In-Reply-To: <475790@nixpkgs.nixlore.dev>
-References: <475790@nixpkgs.nixlore.dev>
+Subject: Re: rawtherapee: Crash on startup
+Date: Sat, 03 Jan 2026 05:35:48 +0000
+Message-ID: <475835.c3706783332@nixpkgs.nixlore.dev>
+In-Reply-To: <475835@nixpkgs.nixlore.dev>
+References: <475835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475790#issuecomment-3706665976
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475835#issuecomment-3706783332
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+That's a huge patch!
 
-https://discourse.nixos.org/t/cant-rebuild-system-udevil-0-4-4/73926/2
+I see that it has been merged upstream, which is good. 
+
+I wonder if we're better off using a 5.13 pre-release?
