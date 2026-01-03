@@ -1,15 +1,17 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: update all packages
-Date: Sat, 03 Jan 2026 12:25:53 +0000
-Message-ID: <476287.c3707021519@nixpkgs.nixlore.dev>
-In-Reply-To: <476287@nixpkgs.nixlore.dev>
-References: <476287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
+Date: Sat, 03 Jan 2026 12:28:43 +0000
+Message-ID: <476387.c3707022964@nixpkgs.nixlore.dev>
+In-Reply-To: <476387@nixpkgs.nixlore.dev>
+References: <476387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476287#issuecomment-3707021519
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387#issuecomment-3707022964
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my, I missed that 1.34 already exists on 25.11. That's great, we can just backport the whole PR
+> For reference this is the listing from before: https://github.com/NixOS/nixpkgs/pull/425555#issuecomment-3184875121
+
+Yeah, lets keep those 5 and lets comment glozow in this PR.
