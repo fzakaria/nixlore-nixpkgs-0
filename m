@@ -1,35 +1,31 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "lorinder" <lorinder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Sat, 03 Jan 2026 12:09:41 +0000
-Message-ID: <475728.rc2658890068@nixpkgs.nixlore.dev>
-In-Reply-To: <475728.rc2658659288@nixpkgs.nixlore.dev>
-References: <475728@nixpkgs.nixlore.dev> <475728.rc2658659288@nixpkgs.nixlore.dev>
+Subject: Re: rawtherapee: Crash on startup
+Date: Sat, 03 Jan 2026 12:40:24 +0000
+Message-ID: <475835.c3707028960@nixpkgs.nixlore.dev>
+In-Reply-To: <475835@nixpkgs.nixlore.dev>
+References: <475835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2658890068
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475835#issuecomment-3707028960
+X-GitHub-Login: lorinder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +  dontUseCmakeConfigure = true;
-> +
-> +  postPatch = ''
-> +    substituteInPlace libpince/typedefs.py \
-> +      --replace-fail "/bin/gdb" "${lib.getExe' gdb "gdb"}"
-> +
-> +    substituteInPlace libpince/debugcore.py \
-> +      --replace-fail "sudo" "${lib.getExe' sudo "sudo"}"
+Yes, unfortunately that patch is pretty invasive.  The following more minimal patch mentioned in <https://github.com/RawTherapee/RawTherapee/issues/7443> avoids the crash for me, too:
+```
+--- a/rtengine/procparams.cc	2025-06-27 20:55:53.065487778 +0200
++++ b/rtengine/procparams.cc	2025-06-27 20:56:28.077191610 +0200
+@@ -2713,7 +2713,7 @@
+     labgridcieMx(0.),//
+     labgridcieMy(0.),//
+     aRendIntent(RI_RELATIVE),
+-    outputProfile(options.rtSettings.srgb),
++    outputProfile("RTv4_sRGB"),
+     outputIntent(RI_RELATIVE),
+     outputBPC(true)
+ {
+```
+That one is not merged.  It is not obvious to me what its drawbacks are relative to the other, bigger patch.
 
-I put it in as you can have other versions of sudo within your system. I use doas most of the time so I overwrite the base sudo bin with a simple doas alias.
-
-The other reason I put this in is because I can't find a clean way to add in a check for `security.sudo.enable = true`, and therefore if you don't enable it you cannot run the program at all.
-
-However, at least with this way you get an sudo error instead of a more confusing one.
-
-I'll look into `/run/wrappers`.
-
-Thanks for your comments guys.
+As for moving to a 5.13 prerelease, it seems that the rawtherapee developers plan on getting 5.13 out the door soon (i read "early 2026"), but at the moment there is no tag for a prerelease/RC yet.  So it would be necessary to take a somewhat arbitrary git revision if that was the route taken.
