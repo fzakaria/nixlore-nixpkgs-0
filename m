@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
-Date: Sat, 03 Jan 2026 19:41:57 +0000
-Message-ID: <476504.rc2659108945@nixpkgs.nixlore.dev>
-In-Reply-To: <476504.rc2658838245@nixpkgs.nixlore.dev>
-References: <476504@nixpkgs.nixlore.dev> <476504.rc2658838245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-25.11] python3Packages.langchain*: security fix and updates; python3Packages.{uuid-utils,pymongo-search-utils}: init"
+Date: Sat, 03 Jan 2026 19:48:40 +0000
+Message-ID: <476521.closed.1767469720@nixpkgs.nixlore.dev>
+In-Reply-To: <476521@nixpkgs.nixlore.dev>
+References: <476521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#discussion_r2659108945
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476521
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-> @@ -107,6 +108,10 @@ buildPythonPackage rec {
->      # flaky
->      "test_llm_caching"
->      "test_llm_caching_async"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Triggered by https://github.com/Mause/duckdb_engine/issues/1379
-> +    "test_table_info"
-> +    "test_sql_database_run"
->    ];
-
-Sorry. That was a brain fart. Fixed.
+Closed without merging.
