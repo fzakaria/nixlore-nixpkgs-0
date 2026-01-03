@@ -1,27 +1,40 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] ffmpeg: enable MinGW cross-compilation
-Date: Sat, 03 Jan 2026 21:26:28 +0000
-Message-ID: <476638.rc2659159108@nixpkgs.nixlore.dev>
-In-Reply-To: <476638.patch.5613ef97dd1f@nixpkgs.nixlore.dev>
-References: <476638@nixpkgs.nixlore.dev> <476638.patch.5613ef97dd1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] complgen: modernize, adopt
+Date: Sat, 03 Jan 2026 21:29:10 +0000
+Message-ID: <476702.c3707369830@nixpkgs.nixlore.dev>
+In-Reply-To: <476702@nixpkgs.nixlore.dev>
+References: <476702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638#discussion_r2659159108
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476702#issuecomment-3707369830
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsystre/package.nix b/pkgs/by-name/li/libsystre/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    tre
-> +  ];
-> +
-> +  # libsystre's installed regex.h includes <tre/tre.h>, so consumers need tre headers.
-> +  propagatedBuildInputs = [
-> +    tre.dev
+## `nixpkgs-review` result
 
-We shouldn't need to specify a specific output here. buildInputs will usually pull in `.out`, unless `.lib` and/or `.dev` are available.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476702`
+Commit: [`35aa8c3a616ee30e7fb512a8bccfdb06d6a86bd2`](https://github.com/NixOS/nixpkgs/commit/35aa8c3a616ee30e7fb512a8bccfdb06d6a86bd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35aa8c3a616ee30e7fb512a8bccfdb06d6a86bd2..pull/476702/head))
+Merge: [`1ea1329f14a26590d455d4d782f929b0af67c2e5`](https://github.com/NixOS/nixpkgs/commit/1ea1329f14a26590d455d4d782f929b0af67c2e5)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20683124876
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
