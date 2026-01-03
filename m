@@ -1,23 +1,51 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpilot-ng: fix build with gcc15
-Date: Sat, 03 Jan 2026 16:13:46 +0000
-Message-ID: <476629.rc2659003524@nixpkgs.nixlore.dev>
-In-Reply-To: <476629.rc2658993990@nixpkgs.nixlore.dev>
-References: <476629@nixpkgs.nixlore.dev> <476629.rc2658993990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lincity: import Debian patch to fix gcc15 build
+Date: Sat, 03 Jan 2026 16:13:54 +0000
+Message-ID: <476633.c3707165382@nixpkgs.nixlore.dev>
+In-Reply-To: <476633@nixpkgs.nixlore.dev>
+References: <476633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476629#discussion_r2659003524
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476633#issuecomment-3707165382
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blobby/package.nix b/pkgs/by-name/bl/blobby/package.nix
-> @@ -17,11 +17,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "blobby-volley";
-> -  version = "1.1.1";
-> +  version = "1.1.1-untagged-2025-07-26";
+## `nixpkgs-review` result
 
-it's a pointless should not a shall though
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476633`
+Commit: [`3ef158a6c15f2fd48987b2664128439d79fa92d4`](https://github.com/NixOS/nixpkgs/commit/3ef158a6c15f2fd48987b2664128439d79fa92d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ef158a6c15f2fd48987b2664128439d79fa92d4..pull/476633/head))
+Merge: [`afae98be4acc63c4fce14dea2580be9796dd078f`](https://github.com/NixOS/nixpkgs/commit/afae98be4acc63c4fce14dea2580be9796dd078f)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/20679551967
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lincity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lincity
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lincity
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lincity
