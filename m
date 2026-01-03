@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yolink-api: 0.6.0 -> 0.6.1
-Date: Sat, 03 Jan 2026 16:08:32 +0000
-Message-ID: <476639.patch.f2c47efd5809@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.yolink-api: remove disabled
+Date: Sat, 03 Jan 2026 16:08:33 +0000
+Message-ID: <476639.patch.86deec4458a0@nixpkgs.nixlore.dev>
 In-Reply-To: <476639@nixpkgs.nixlore.dev>
 References: <476639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476639/commits/f2c47efd5809282f86cdcc7cf3cde8a0a6e61230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476639/commits/86deec4458a0d4b93d101f672c0434a5a300eed5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yolink-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yolink-api/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/yolink-api/default.nix b/pkgs/development/python-modules/yolink-api/default.nix
-index 52a728314a19..372d362e9740 100644
+index 372d362e9740..c6b76698b012 100644
 --- a/pkgs/development/python-modules/yolink-api/default.nix
 +++ b/pkgs/development/python-modules/yolink-api/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "yolink-api";
--  version = "0.6.0";
-+  version = "0.6.1";
+@@ -5,7 +5,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pydantic,
+-  pythonOlder,
+   setuptools,
+   tenacity,
+ }:
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "0.6.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "YoSmart-Inc";
      repo = "yolink-api";
-     tag = "v${version}";
--    hash = "sha256-ayNSYIhNqSqMH9OJ8pyFDQWuIBkv4tda+eOWEGOn2Pk=";
-+    hash = "sha256-NViXbi5s4Ht2b8hpsumnlbstjiR/MWz2El39xk3uqb4=";
-   };
- 
-   build-system = [ setuptools ];
