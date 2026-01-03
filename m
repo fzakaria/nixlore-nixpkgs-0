@@ -1,21 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_7: fix bazelDeps hash
-Date: Sat, 03 Jan 2026 19:26:37 +0000
-Message-ID: <475668.r3624523888@nixpkgs.nixlore.dev>
-In-Reply-To: <475668@nixpkgs.nixlore.dev>
-References: <475668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.41 -> 2.42
+Date: Sat, 03 Jan 2026 19:53:31 +0000
+Message-ID: <475680.merged.1767470011@nixpkgs.nixlore.dev>
+In-Reply-To: <475680@nixpkgs.nixlore.dev>
+References: <475680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475668#pullrequestreview-3624523888
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475680
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tried to track this hash getting out of date, looks like it might even be from previous bazel version which may explain significant diff in contents
-
-Other platforms need fixing too but don't mind it being separate PRs, especially with slower darwin CI checks
-
-Reviewed-by: boltzmannrain <boltzmannrain@users.noreply.github.com>
+Merged into master as 39ac91c3b892361604c0379892eaebd42199f936.
