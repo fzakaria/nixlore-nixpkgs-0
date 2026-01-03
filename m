@@ -1,31 +1,35 @@
 From: "Maksym Balatsko" <mbalatsko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/46] seaborn-data: remove mbalatsko from maintainers
-Date: Sat, 03 Jan 2026 17:47:08 +0000
-Message-ID: <476658.patch.112b5764c5cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/46] maintainers: remove mbalatsko
+Date: Sat, 03 Jan 2026 17:47:09 +0000
+Message-ID: <476658.patch.c7f1c838c456@nixpkgs.nixlore.dev>
 In-Reply-To: <476658@nixpkgs.nixlore.dev>
 References: <476658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476658/commits/112b5764c5cd1e3bb59068c1a3967942970ae66d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476658/commits/c7f1c838c456b8fd2416dd0317088b81108956df
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/seaborn-data/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/seaborn-data/default.nix b/pkgs/tools/misc/seaborn-data/default.nix
-index f105756072f1..d08303bf6f23 100644
---- a/pkgs/tools/misc/seaborn-data/default.nix
-+++ b/pkgs/tools/misc/seaborn-data/default.nix
-@@ -13,7 +13,7 @@ let
-       description = "Data repository for seaborn examples";
-       homepage = "https://github.com/mwaskom/seaborn-data";
-       platforms = lib.platforms.all;
--      maintainers = with lib.maintainers; [ mbalatsko ];
-+      maintainers = [ ];
-     };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6d0c3f8174b3..27dcb246dfc5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16648,12 +16648,6 @@
+     githubId = 613740;
+     name = "Martin Baillie";
    };
-   makeSeabornDataPackage =
+-  mbalatsko = {
+-    email = "mbalatsko@gmail.com";
+-    github = "mbalatsko";
+-    githubId = 15967073;
+-    name = "Maksym Balatsko";
+-  };
+   mbbx6spp = {
+     email = "me@susanpotter.net";
+     github = "mbbx6spp";
