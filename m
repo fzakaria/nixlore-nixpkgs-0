@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netcat-openbsd: 1.219-1 -> 1.234-1; fix build with gcc15; modernize
-Date: Sat, 03 Jan 2026 05:14:53 +0000
-Message-ID: <476197.merged.1767417293@nixpkgs.nixlore.dev>
-In-Reply-To: <476197@nixpkgs.nixlore.dev>
-References: <476197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scarab: 2.6.0.0 -> 2.7.0.0
+Date: Sat, 03 Jan 2026 05:23:18 +0000
+Message-ID: <476404.r3624211942@nixpkgs.nixlore.dev>
+In-Reply-To: <476404@nixpkgs.nixlore.dev>
+References: <476404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476197
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476404#pullrequestreview-3624211942
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c9be53f55cbfaaa8c1401caea9948babf64f747.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
