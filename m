@@ -1,15 +1,26 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Package.llm: build failure in tests
-Date: Sat, 03 Jan 2026 19:36:28 +0000
-Message-ID: <476258.c3707302733@nixpkgs.nixlore.dev>
-In-Reply-To: <476258@nixpkgs.nixlore.dev>
-References: <476258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
+Date: Sat, 03 Jan 2026 19:41:57 +0000
+Message-ID: <476504.rc2659108945@nixpkgs.nixlore.dev>
+In-Reply-To: <476504.rc2658838245@nixpkgs.nixlore.dev>
+References: <476504@nixpkgs.nixlore.dev> <476504.rc2658838245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476258#issuecomment-3707302733
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#discussion_r2659108945
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, thank you very much @Mrmaxmeier - I didn't really get to the root cause with bisection, as so many intermediate revisions are not in the nix cache and take forever to build.
+> diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+> @@ -107,6 +108,10 @@ buildPythonPackage rec {
+>      # flaky
+>      "test_llm_caching"
+>      "test_llm_caching_async"
+> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Triggered by https://github.com/Mause/duckdb_engine/issues/1379
+> +    "test_table_info"
+> +    "test_sql_database_run"
+>    ];
+
+Sorry. That was a brain fart. Fixed.
