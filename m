@@ -1,41 +1,32 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: accept more symlink patterns for /etc/localtime
-Date: Sat, 03 Jan 2026 20:52:16 +0000
-Message-ID: <476700.patch.1d0ab97623a8@nixpkgs.nixlore.dev>
-In-Reply-To: <476700@nixpkgs.nixlore.dev>
-References: <476700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/git: adopt
+Date: Sat, 03 Jan 2026 20:52:52 +0000
+Message-ID: <476697.rc2659145012@nixpkgs.nixlore.dev>
+In-Reply-To: <476697.patch.d271094e8863@nixpkgs.nixlore.dev>
+References: <476697@nixpkgs.nixlore.dev> <476697.patch.d271094e8863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476700/commits/1d0ab97623a8e7db120ed2784868ee52d1b490bf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476697#discussion_r2659145012
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8a805af1005ffeb98d4376dd2cbb9b9a809ab3b)
----
- .../0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18067,6 +18067,11 @@
+>      githubId = 96225281;
+>      name = "Mustafa Çalışkan";
+>    };
+> +  mushrowan = {
+> +    email = "roarch@proton.me";
+> +    github = "mushrowan";
+> +    githubId = 69822445;
 
-diff --git a/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch b/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
-index 21589efdd849..254a63c1a107 100644
---- a/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
-+++ b/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
-@@ -70,7 +70,7 @@ index 55931a2546..2e00bd7539 100644
-                  return r; /* Return EINVAL if not a symlink */
-  
- -        const char *e = PATH_STARTSWITH_SET(t, "/usr/share/zoneinfo/", "../usr/share/zoneinfo/");
--+        const char *e = PATH_STARTSWITH_SET(t, "/etc/zoneinfo/", "../etc/zoneinfo/");
-++        const char *e = PATH_STARTSWITH_SET(t, "/etc/zoneinfo/", "../etc/zoneinfo/", "zoneinfo/");
-          if (!e)
-                  return -EINVAL;
-          if (!timezone_is_valid(e, LOG_DEBUG))
-@@ -112,7 +112,7 @@ index 480a9c55c6..02c9ae6608 100644
-                          path,
- -                        "../usr/share/zoneinfo/",
- -                        "/usr/share/zoneinfo/");
--+                        "../etc/zoneinfo/",
-++                        "../etc/zoneinfo/", "zoneinfo/",
- +                        "/etc/zoneinfo/");
-  }
-  
+Hi, and welcome!
+
+It seems that the name field is mandatory. (Obviously feel free to edit as desired :) )
+
+```suggestion
+    githubId = 69822445;
+    name = "Rowan";
+```
