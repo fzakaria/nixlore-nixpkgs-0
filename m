@@ -1,25 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: use overlays to pass a custom stdenv to buildPythonPackage / bulidPythonApplication
-Date: Sat, 03 Jan 2026 12:57:44 +0000
-Message-ID: <476401.rc2658910581@nixpkgs.nixlore.dev>
-In-Reply-To: <476401.rc2658893958@nixpkgs.nixlore.dev>
-References: <476401@nixpkgs.nixlore.dev> <476401.rc2658893958@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nixos-containers: eval fails with `attribute 'initialRamdisk' missing`
+Date: Sat, 03 Jan 2026 13:05:17 +0000
+Message-ID: <476303.c3707043179@nixpkgs.nixlore.dev>
+In-Reply-To: <476303@nixpkgs.nixlore.dev>
+References: <476303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401#discussion_r2658910581
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476303#issuecomment-3707043179
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-
-Update:
-
-~Nah. `webmacs` is a Python application called with `pkgs.callPackage`, while `psutil` is a Pythin package called with `python3Packages.callPackage`.~
-
-The previous `inherit stdenv` (added in PR #266754) comes with special `callPackage` arguments specified in `python-packages.nix`, and the latter is no longer there.
-
-Update:
-
-The `webmacs`'s `stdenv` is also specified via its `callPackage` arguments in `all-packages.nix`.
+Closing, since that merge request has been reverted since and there's a new one in its place: https://github.com/NixOS/nixpkgs/pull/476361.
