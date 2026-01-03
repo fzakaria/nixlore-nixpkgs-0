@@ -1,47 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-credential-oauth: 0.16.0 -> 0.17.0
-Date: Sat, 03 Jan 2026 00:48:20 +0000
-Message-ID: <476441.patch.fbe2305dfbfa@nixpkgs.nixlore.dev>
-In-Reply-To: <476441@nixpkgs.nixlore.dev>
-References: <476441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duckstation: 0.1-10339 -> 0.1-10413
+Date: Sat, 03 Jan 2026 00:49:14 +0000
+Message-ID: <476442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476441/commits/fbe2305dfbfa93c0b18309683628951ac5da9a96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476442
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-credential-oauth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Build failed due to https://github.com/stenzek/duckstation/commit/652135534342d8b37779721f9315eb06c1e9e9b4 and the fix is to just install the desktop files and icon ourselves.
 
-diff --git a/pkgs/by-name/gi/git-credential-oauth/package.nix b/pkgs/by-name/gi/git-credential-oauth/package.nix
-index 97337b827acd..845855d61b78 100644
---- a/pkgs/by-name/gi/git-credential-oauth/package.nix
-+++ b/pkgs/by-name/gi/git-credential-oauth/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "git-credential-oauth";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "hickford";
-     repo = "git-credential-oauth";
-     rev = "v${version}";
--    hash = "sha256-T10QGMp6keneUzdz7p/4huySIJFp4AmX253pZ3hYSYY=";
-+    hash = "sha256-uzgWFjrX2Ux5/nn2EOcWaN4IQX3xmZJASuwdfvq1/Zw=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -24,7 +24,7 @@ buildGoModule rec {
-     "-X main.version=${version}"
-   ];
- 
--  vendorHash = "sha256-g6HT0hmY2RQceSOigH2bVj1jXYhXq95xL0Qak7TMx0o=";
-+  vendorHash = "sha256-ActdfhT4SOWFjXz9XXx1AAnfRQbdTeID79dI8L+WuIc=";
- 
-   postInstall = ''
-     installManPage $src/git-credential-oauth.1
+Other than that, update chtdb and unpin ffmpeg.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476442
+base-commit: 2099c1776311e255baffff9e5888a2c44844852e
