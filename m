@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findutils: Fix gnulib test failure on ppc64
-Date: Sat, 03 Jan 2026 15:28:09 +0000
-Message-ID: <476260.merged.1767454089@nixpkgs.nixlore.dev>
-In-Reply-To: <476260@nixpkgs.nixlore.dev>
-References: <476260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] send: use nodejs_20 to build package
+Date: Sat, 03 Jan 2026 15:28:25 +0000
+Message-ID: <476247.merged.1767454105@nixpkgs.nixlore.dev>
+In-Reply-To: <476247@nixpkgs.nixlore.dev>
+References: <476247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476260
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476247
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1528b6287d8aec813970332e25737d77797c23f2.
+Merged into master as 4931e5d8934492f34f2cf84bc32ab1d96b81c790.
