@@ -1,25 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpilot-ng: fix build with gcc15
-Date: Sat, 03 Jan 2026 17:05:40 +0000
-Message-ID: <476629.rc2659030077@nixpkgs.nixlore.dev>
-In-Reply-To: <476629.rc2658993990@nixpkgs.nixlore.dev>
-References: <476629@nixpkgs.nixlore.dev> <476629.rc2658993990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sat, 03 Jan 2026 17:05:47 +0000
+Message-ID: <476644.r3624446854@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476629#discussion_r2659030077
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#pullrequestreview-3624446854
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blobby/package.nix b/pkgs/by-name/bl/blobby/package.nix
-> @@ -17,11 +17,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "blobby-volley";
-> -  version = "1.1.1";
-> +  version = "1.1.1-untagged-2025-07-26";
+Approved.
 
-We now have versions called unstable in Nixpkgs _while upstream calls the same revision stable_ 
+Waiting for your rebase :)
 
-Yes, Nixpkgs does have a contingent of people who do not like when words have meanings
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
