@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
-Date: Sat, 03 Jan 2026 19:40:19 +0000
-Message-ID: <466226.closed.1767469219@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 19:40:20 +0000
+Message-ID: <466226.reopened.1767469220@nixpkgs.nixlore.dev>
 In-Reply-To: <466226@nixpkgs.nixlore.dev>
 References: <466226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
