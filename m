@@ -1,8 +1,8 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] doggo: 1.1.2 -> 1.1.3
-Date: Sat, 03 Jan 2026 07:32:14 +0000
-Message-ID: <476523.closed.1767425534@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 07:32:17 +0000
+Message-ID: <476523.reopened.1767425537@nixpkgs.nixlore.dev>
 In-Reply-To: <476523@nixpkgs.nixlore.dev>
 References: <476523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
