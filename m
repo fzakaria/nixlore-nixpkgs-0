@@ -1,15 +1,17 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 33.3.6 -> 34.0.0
-Date: Sat, 03 Jan 2026 13:25:55 +0000
-Message-ID: <476527.c3707054919@nixpkgs.nixlore.dev>
-In-Reply-To: <476527@nixpkgs.nixlore.dev>
-References: <476527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfxreconstruct: fix build with CMake and GCC 15
+Date: Sat, 03 Jan 2026 13:26:07 +0000
+Message-ID: <476498.c3707055010@nixpkgs.nixlore.dev>
+In-Reply-To: <476498@nixpkgs.nixlore.dev>
+References: <476498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476527#issuecomment-3707054919
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476498#issuecomment-3707055010
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> huh, did you not see #476462 
+
+Maybe there was something wrong with the GitHub search tool. I didn't found your PR by searching with the package name. I'm sorry for conflicts.
