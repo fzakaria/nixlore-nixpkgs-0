@@ -1,47 +1,21 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "davidkern" <davidkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uget: fix build with gcc15
-Date: Sat, 03 Jan 2026 05:43:34 +0000
-Message-ID: <476509.c3706787303@nixpkgs.nixlore.dev>
-In-Reply-To: <476509@nixpkgs.nixlore.dev>
-References: <476509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
+Date: Sat, 03 Jan 2026 05:49:41 +0000
+Message-ID: <476455.c3706792328@nixpkgs.nixlore.dev>
+In-Reply-To: <476455@nixpkgs.nixlore.dev>
+References: <476455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476509#issuecomment-3706787303
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3706792328
+X-GitHub-Login: davidkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ... it'd be nice to add a `dev` output to the derivation that packages the client config for easier integration of Tracy.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I have not investigated how supercell-wx is using tracy yet, but I see from the build failure that it does a cmake fetchcontent from tracy.src. So adding additional outputs like `dev` may actually be along the path to fixing that.
 
-Command: `nixpkgs-review pr 476509`
-Commit: [`6bce8eed9c46735a057010e0fbf96ff6e6c9b957`](https://github.com/NixOS/nixpkgs/commit/6bce8eed9c46735a057010e0fbf96ff6e6c9b957) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bce8eed9c46735a057010e0fbf96ff6e6c9b957..pull/476509/head))
-Merge: [`5d06d16ff44a8bc054abd75a3f8efcfbf0d01fd7`](https://github.com/NixOS/nixpkgs/commit/5d06d16ff44a8bc054abd75a3f8efcfbf0d01fd7)
+I'd suggest it probably makes sense to get 0.12.2 out via #428369 since that is ready to go. This PR could then do some additional work on adding outputs along with the version split and cover any other refactors desired.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20672919645
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- uget
-- uget-integrator
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- uget
-- uget-integrator
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I have some time to work on this, but would need some feedback on what would be worthwhile to do.
