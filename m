@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "egasimus" <egasimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] elements: update to 23.3.1 and remove patch
-Date: Sat, 03 Jan 2026 20:24:22 +0000
-Message-ID: <476689.reopened.1767471862@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 20:24:30 +0000
+Message-ID: <476689.closed.1767471870@nixpkgs.nixlore.dev>
 In-Reply-To: <476689@nixpkgs.nixlore.dev>
 References: <476689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476689
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
