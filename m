@@ -1,96 +1,52 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] docker_29: init at 29.1.2
-Date: Sat, 03 Jan 2026 20:21:54 +0000
-Message-ID: <476689.patch.3cf6a21acced@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] docker_28: 28.5.1 -> 28.5.2
+Date: Sat, 03 Jan 2026 20:21:55 +0000
+Message-ID: <476689.patch.84de91050d9a@nixpkgs.nixlore.dev>
 In-Reply-To: <476689@nixpkgs.nixlore.dev>
 References: <476689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476689/commits/3cf6a21acceda8f3bb5ebd8ff9cf20f2d176436c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476689/commits/84de91050d9a430c93aeef94b95ab75775d9a509
 X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e450bcf54075cf259a63f6b4b3e1a6ee06d0fcbd)
+https://docs.docker.com/engine/release-notes/28/
+
+Fixes the following CVEs:
+CVE-2025-31133
+CVE-2025-52565
+CVE-2025-52881
+
+(cherry picked from commit e298101777a900e930ad020c5993521decea6f66)
 ---
- .../virtualization/docker/default.nix         | 27 +++++++++++++++++--
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 26 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/docker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index ca84bb31fe07..c0df9943ee89 100644
+index c0df9943ee89..a5fc874a8d28 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -39,6 +39,7 @@ let
-       docker-sbom,
-       docker-init,
-       iptables,
-+      nftables,
-       e2fsprogs,
-       xz,
-       util-linuxMinimal,
-@@ -162,6 +163,7 @@ let
-           buildInputs = [
-             sqlite
-           ]
-+          ++ lib.optionals (lib.versionAtLeast version "29.0.0") [ nftables ]
-           ++ lib.optionals withLvm [ lvm2 ]
-           ++ lib.optionals withBtrfs [ btrfs-progs ]
-           ++ lib.optionals withSystemd [ systemd ]
-@@ -189,7 +191,10 @@ let
-           );
+@@ -448,16 +448,16 @@ in
  
-           postPatch = ''
--            patchShebangs hack/make.sh hack/make/ hack/with-go-mod.sh
-+            patchShebangs hack/make.sh hack/make/
-+          ''
-+          + lib.optionalString (lib.versionOlder version "29.0.0") ''
-+            patchShebangs hack/with-go-mod.sh
-           '';
- 
-           buildPhase = ''
-@@ -215,7 +220,7 @@ let
-               --prefix PATH : "$out/libexec/docker:$extraPath"
- 
-             ln -s ${docker-containerd}/bin/containerd $out/libexec/docker/containerd
--            ln -s ${docker-containerd}/bin/containerd-shim $out/libexec/docker/containerd-shim
-+            ln -s ${docker-containerd}/bin/containerd-shim${lib.optionalString (lib.versionAtLeast version "29.0.0") ''-runc-v2''} $out/libexec/docker/containerd-shim${lib.optionalString (lib.versionAtLeast version "29.0.0") ''-runc-v2''}
-             ln -s ${docker-runc}/bin/runc $out/libexec/docker/runc
-             ln -s ${docker-tini}/bin/tini-static $out/libexec/docker/docker-init
- 
-@@ -458,4 +463,22 @@ in
+   docker_28 =
+     let
+-      version = "28.5.1";
++      version = "28.5.2";
+     in
+     callPackage dockerGen {
+       inherit version;
+       cliRev = "v${version}";
+-      cliHash = "sha256-iT5FLzX8Pg07V0Uo+07gy3ChP/WgLTPs/vtxnFVmCG8=";
++      cliHash = "sha256-11wbqvenTJooAzqOEp0UivPxhvWwSl1thCAzDMx0i/o=";
+       mobyRev = "v${version}";
+-      mobyHash = "sha256-IlkEK4UeQjZsojbahzLy/rP3WqJUWXG9nthmBSEj10M=";
+-      runcRev = "v1.3.0";
+-      runcHash = "sha256-oXoDio3l23Z6UyAhb9oDMo1O4TLBbFyLh9sRWXnfLVY=";
++      mobyHash = "sha256-T5zz1lSLVdMR646CfhWAiVU4/VPAY1CRU+jIdjEWycs=";
++      runcRev = "v1.3.3";
++      runcHash = "sha256-Ci/2otySB7FaFoutmzWeVaTU+tO/lnluQfneFSQM1RE=";
+       containerdRev = "v1.7.28";
+       containerdHash = "sha256-vz7RFJkFkMk2gp7bIMx1kbkDFUMS9s0iH0VoyD9A21s=";
        tiniRev = "v0.19.0";
-       tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-     };
-+
-+  docker_29 =
-+    let
-+      version = "29.1.2";
-+    in
-+    callPackage dockerGen {
-+      inherit version;
-+      cliRev = "v${version}";
-+      cliHash = "sha256-dmoCHxXOYalJCaqq32MdsAEJ+xq0aH/8fOpJHVnBxxU=";
-+      mobyRev = "docker-v${version}";
-+      mobyHash = "sha256-SRMaPAdg2nlWuKKQILZEGHZO6TGLh2Ci1UIWqcyo6IM=";
-+      runcRev = "v1.3.4";
-+      runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
-+      containerdRev = "v2.2.0";
-+      containerdHash = "sha256-LXBGA03FTrrbxlH+DxPBFtp3/AYQf096YE2rpe6A+WM=";
-+      tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
-+      tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
-+    };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69a39e683a74..37e818e26760 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12231,6 +12231,7 @@ with pkgs;
-     docker_26
-     docker_27
-     docker_28
-+    docker_29
-     ;
- 
-   docker = docker_27;
