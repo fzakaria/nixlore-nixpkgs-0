@@ -1,43 +1,55 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpupad: fix with gcc15
-Date: Sat, 03 Jan 2026 14:28:58 +0000
-Message-ID: <476608.patch.1d850a6b21cc@nixpkgs.nixlore.dev>
-In-Reply-To: <476608@nixpkgs.nixlore.dev>
-References: <476608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.valetudo: init at 2025.12.0
+Date: Sat, 03 Jan 2026 14:28:59 +0000
+Message-ID: <476609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476608/commits/1d850a6b21ccf2cbd391eae647cde4c8e354c09d
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476609
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpupad/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Add https://github.com/Hypfer/hass-valetudo
 
-diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 25c740910bf0..69ec7e4756b7 100644
---- a/pkgs/by-name/gp/gpupad/package.nix
-+++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
- 
-   glslang,
-@@ -29,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # the current version of glslang no longer separates its libs into sublibs
-     ./glslang-use-combined-lib.patch
-+
-+    (fetchpatch {
-+      name = "add-missing-inline.patch";
-+      url = "https://github.com/houmain/gpupad/commit/52fcb3619e5e2698a8c11a97668670a5cd0531a8.patch";
-+      hash = "sha256-FnC5uKickZVPVr+y1Thvtk+Xi38V0AHBYGU+x64EXrA=";
-+    })
-   ];
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476609
+base-commit: 5ce1468d5f999af9e56b7b17cef1f0d5c152a46c
