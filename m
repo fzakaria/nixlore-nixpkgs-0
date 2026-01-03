@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: trayer
-Date: Sat, 03 Jan 2026 12:01:50 +0000
-Message-ID: <476209.closed.1767441710@nixpkgs.nixlore.dev>
-In-Reply-To: <476209@nixpkgs.nixlore.dev>
-References: <476209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] treewide: use overlays to pass a custom stdenv to buildPythonPackage / bulidPythonApplication
+Date: Sat, 03 Jan 2026 12:01:55 +0000
+Message-ID: <476401.rc2658886263@nixpkgs.nixlore.dev>
+In-Reply-To: <476401.rc2658805217@nixpkgs.nixlore.dev>
+References: <476401@nixpkgs.nixlore.dev> <476401.rc2658805217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476209
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401#discussion_r2658886263
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+> @@ -8,8 +8,6 @@
+>  }:
+>  
+>  mkDerivationWith python3Packages.buildPythonApplication rec {
+
+Thanks for addressing. The commit description needs an update as well.
