@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
-Date: Sat, 03 Jan 2026 00:15:59 +0000
-Message-ID: <476387.c3706517969@nixpkgs.nixlore.dev>
-In-Reply-To: <476387@nixpkgs.nixlore.dev>
-References: <476387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprtoolkit: 0.4.1 -> 0.5.1
+Date: Sat, 03 Jan 2026 00:17:17 +0000
+Message-ID: <476403.merged.1767399437@nixpkgs.nixlore.dev>
+In-Reply-To: <476403@nixpkgs.nixlore.dev>
+References: <476403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387#issuecomment-3706517969
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476403
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think looking at just the last 3 is releases is good enough.  But anyhow, I'll defer to the other reviewers.
+Merged into master as 4e538d2cfdeeb3b03c05c625188dcffef25df51d.
