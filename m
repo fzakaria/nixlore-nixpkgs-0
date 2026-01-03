@@ -1,17 +1,60 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hydra
-Date: Sat, 03 Jan 2026 11:50:43 +0000
-Message-ID: <476278.c3707001486@nixpkgs.nixlore.dev>
-In-Reply-To: <476278@nixpkgs.nixlore.dev>
-References: <476278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.92.3 -> 1.92.4
+Date: Sat, 03 Jan 2026 11:53:30 +0000
+Message-ID: <476474.c3707002882@nixpkgs.nixlore.dev>
+In-Reply-To: <476474@nixpkgs.nixlore.dev>
+References: <476474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476278#issuecomment-3707001486
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476474#issuecomment-3707002882
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, https://github.com/NixOS/nixpkgs/pull/448061 is already merged 2 weeks ago to master, so the fix that was made between 7.10.1 and 7.10.2 in the ticket should be on our master. But could still be some regression either in gcc15 or libpqxx.
+## `nixpkgs-review` result
 
-Cc @gepbird
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476474`
+Commit: `c777297ea9dfbddc741bcc51e6f33aa80c6ed1fb`
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- tailscale
+- tailscale.derper
+- trayscale
+
+  :white_check_mark: 2 packages built:
+
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+
+---
+
+Error logs: `aarch64-linux`
+
+tailscale
+<pre>ok  	tailscale.com/net/stunserver	0.002s
+ok  	tailscale.com/net/tcpinfo	0.024s
+ok  	tailscale.com/net/tlsdial	0.321s
+ok  	tailscale.com/net/tlsdial/blockblame	0.001s
+ok  	tailscale.com/net/tsaddr	0.003s
+ok  	tailscale.com/net/tsdial	0.002s
+ok  	tailscale.com/net/tshttpproxy	0.004s
+ok  	tailscale.com/net/tstun	0.007s
+ok  	tailscale.com/net/udprelay	2.477s
+ok  	tailscale.com/net/udprelay/endpoint	0.003s
+ok  	tailscale.com/packages/deb	0.006s
+--- FAIL: TestGetList (0.00s)
+    portlist_test.go:31: seek /proc/net/tcp: illegal seek
+--- FAIL: TestIgnoreLocallyBoundPorts (0.00s)
+    portlist_test.go:53: seek /proc/net/tcp: illegal seek
+--- FAIL: TestPoller (0.00s)
+    portlist_test.go:76: seek /proc/net/tcp: illegal seek
+FAIL
+FAIL	tailscale.com/portlist	0.003s
+FAIL</pre>
