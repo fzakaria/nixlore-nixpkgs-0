@@ -1,56 +1,61 @@
-From: "Benedikt Broich" <b.broich@posteo.de>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.myenergi: init at 0.1.14
-Date: Sat, 03 Jan 2026 12:36:16 +0000
-Message-ID: <476576.patch.dfe30cba8c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <476576@nixpkgs.nixlore.dev>
-References: <476576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/rancher: merge auto deploy and configuration tests
+Date: Sat, 03 Jan 2026 12:37:58 +0000
+Message-ID: <476577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476576/commits/dfe30cba8c7e7c44f4756629c36b14096777a335
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476577
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/myenergi/package.nix    | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/myenergi/package.nix
+Each rancher test needs to set up a cluster from scratch. This costs, at least on my hardware, a lot of time and resources while the actual test only needs seconds. This merges multiple, related test cases in one test and uses subtests for verification. The test cases do not affect each other, so that the test guarantees are the same as before.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/myenergi/package.nix b/pkgs/servers/home-assistant/custom-components/myenergi/package.nix
-new file mode 100644
-index 000000000000..6d97dc5bd7df
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/myenergi/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  fetchFromGitHub,
-+  buildHomeAssistantComponent,
-+  lib,
-+  black,
-+  flake8,
-+  myenergi,
-+}:
-+buildHomeAssistantComponent rec {
-+  owner = "CJNE";
-+  domain = "myenergi";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "CJNE";
-+    repo = "ha-myenergi";
-+    tag = version;
-+    hash = "sha256-yjgTUA+XZbShGo2+MHmsqnl5XvmA/5YJdU2lLH51k58=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    myenergi
-+  ];
-+
-+  meta = {
-+    description = "Home Assistant integration for MyEnergi devices";
-+    homepage = "https://github.com/CJNE/ha-myenergi/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ benediktbroich ];
-+  };
-+}
+The `airgap-images` and `auto-deploy-charts` tests are merged into the `auto-deploy`test.
+
+The `containerd-config` and `kubelet-config` tests are merged into the `configuration` test.
+
+@NixOS/k3s @zimbatm @stefan-bordei @azey7f
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476577
+base-commit: 60255d0ba153f1bc399ca29e082ce30586f7f8b3
