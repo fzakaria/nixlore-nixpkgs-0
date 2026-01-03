@@ -1,90 +1,60 @@
 From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] openapv: enable MinGW builds
-Date: Sat, 03 Jan 2026 16:07:44 +0000
-Message-ID: <476638.patch.1fbcc0ba9f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] cjson: enable MinGW builds
+Date: Sat, 03 Jan 2026 16:07:45 +0000
+Message-ID: <476638.patch.1725f8688fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <476638@nixpkgs.nixlore.dev>
 References: <476638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638/commits/1fbcc0ba9f28230bf6c4e6b71e75999ea019835e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638/commits/1725f8688fa528ffb5bb9e8c93bc294fce02fd6e
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openapv links pthreads on MinGW and needs a usable pkg-config file for consumers.
+Upstream's CMake build enables strict warning flags that fail under MinGW.
 
-- Add winpthreads and link with -lpthread
-- Move installed libs into /lib so -loapv works
-- Regenerate oapv.pc with correct include/lib dirs (and MinGW pthread private libs)
+- Allow Windows platforms
+- Disable tests for cross builds
+- Disable upstream custom compiler flags on Windows to avoid -Werror breakage
 
-Reference: MSYS2 mingw-w64-openapv packaging.
+Reference: MSYS2 mingw-w64-cjson packaging.
 ---
- pkgs/by-name/op/openapv/package.nix | 47 +++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ pkgs/by-name/cj/cjson/package.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/openapv/package.nix b/pkgs/by-name/op/openapv/package.nix
-index f2ce7d4eb7dc..735ed1a6c641 100644
---- a/pkgs/by-name/op/openapv/package.nix
-+++ b/pkgs/by-name/op/openapv/package.nix
-@@ -4,6 +4,7 @@
-   writeText,
-   fetchFromGitHub,
-   cmake,
-+  windows,
-   nix-update-script,
- }:
- let
-@@ -28,6 +29,52 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/cj/cjson/package.nix b/pkgs/by-name/cj/cjson/package.nix
+index 3c650787f2c6..fdaecf39f9e4 100644
+--- a/pkgs/by-name/cj/cjson/package.nix
++++ b/pkgs/by-name/cj/cjson/package.nix
+@@ -18,9 +18,18 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ cmake ];
  
-+  # openapv uses CMake Threads and links with -lpthread on MinGW.
-+  # MSYS2 provides a working mingw-w64-openapv package; in nixpkgs the pthread
-+  # provider is `windows.pthreads` (winpthreads).
-+  buildInputs = lib.optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isMinGW "-lpthread";
-+
-+  postInstall = ''
-+    # Upstream installs libraries under $out/lib/oapv[/import], but consumers
-+    # (including FFmpeg's configure checks) expect -L$out/lib -loapv to work.
-+    if [ -d "$out/lib/oapv" ]; then
-+      if [ -e "$out/lib/oapv/liboapv.a" ]; then
-+        mv "$out/lib/oapv/liboapv.a" "$out/lib/"
-+      fi
-+      if [ -d "$out/lib/oapv/import" ]; then
-+        shopt -s nullglob
-+        for f in "$out/lib/oapv/import/"liboapv*.dll.a; do
-+          mv "$f" "$out/lib/"
-+        done
-+        shopt -u nullglob
-+      fi
-+    fi
-+  '';
-+
-+  postFixup = ''
-+    # Fix broken paths produced by upstream oapv.pc generation (double prefix and
-+    # include dir pointing at .../include/oapv). Keep it minimal and correct.
-+    cat > "$out/lib/pkgconfig/oapv.pc" <<'EOF'
-+prefix=@prefix@
-+exec_prefix=''${prefix}
-+libdir=''${prefix}/lib
-+includedir=''${prefix}/include
-+
-+Name: oapv
-+Description: Advanced Professional Video Codec
-+Version: @version@
-+Libs: -L''${libdir} -loapv
-+Libs.private: -lm@pthread@
-+Cflags: -I''${includedir}
-+EOF
-+
-+    substituteInPlace "$out/lib/pkgconfig/oapv.pc" \
-+      --replace-fail "@prefix@" "$out" \
-+      --replace-fail "@version@" "${finalAttrs.version}" \
-+      --replace-fail "@pthread@" "${lib.optionalString stdenv.hostPlatform.isMinGW " -lpthread"}"
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
+-  cmakeFlags = lib.optional (stdenv.cc.isClang && !stdenv.hostPlatform.isDarwin) (
+-    lib.cmakeBool "ENABLE_CUSTOM_COMPILER_FLAGS" false
+-  );
++  cmakeFlags =
++    [
++      # Don't build/run tests in cross builds (and we don't need them for ffmpeg).
++      (lib.cmakeBool "ENABLE_CJSON_TEST" false)
++    ]
++    # Avoid treating warnings as errors on MinGW (e.g. float-conversion in isnan/isinf usage).
++    ++ lib.optionals stdenv.hostPlatform.isWindows [
++      (lib.cmakeBool "ENABLE_CUSTOM_COMPILER_FLAGS" false)
++    ]
++    ++ lib.optional (stdenv.cc.isClang && !stdenv.hostPlatform.isDarwin) (
++      lib.cmakeBool "ENABLE_CUSTOM_COMPILER_FLAGS" false
++    );
  
-   meta = {
+   postPatch =
+     # cJSON actually uses C99 standard, not C89
+@@ -46,6 +55,7 @@ stdenv.mkDerivation rec {
+     description = "Ultralightweight JSON parser in ANSI C";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.matthiasbeyer ];
+-    platforms = lib.platforms.unix;
++    # MSYS2 ships cJSON for MinGW; allow Windows so pkgsCross.mingwW64 can evaluate it.
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
+   };
+ }
