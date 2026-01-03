@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatchet: 0.7.2 -> 0.8.8
-Date: Fri, 02 Jan 2026 23:23:56 +0000
-Message-ID: <476100.merged.1767396236@nixpkgs.nixlore.dev>
-In-Reply-To: <476100@nixpkgs.nixlore.dev>
-References: <476100@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: webcord
+Date: Sat, 03 Jan 2026 09:16:18 +0000
+Message-ID: <476071.c3706917071@nixpkgs.nixlore.dev>
+In-Reply-To: <476071@nixpkgs.nixlore.dev>
+References: <476071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476071#issuecomment-3706917071
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64de0ffc7cc6632cbbf812cb3e44cec7ce17f516.
+I never really understood why npm-deps magically fails after working for months.
+Even if I empty the hash it will produce the same hash, but then setting the hash again produces this error.
+
+https://github.com/feel-co/fp/commit/3719b042e3a58d1cb338eacc12d570b45fea408c is basically me `npm update`-ing and then committing the lockfile, which _does_ somehow work, but that's obviously a terrible solution to use in nixpkgs. OTOH randomly pinning to a magic version of nodejs is not a real solution either.
