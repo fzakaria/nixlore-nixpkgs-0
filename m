@@ -1,19 +1,29 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-runner: 3.0.6 -> 3.0.7
-Date: Sat, 03 Jan 2026 15:53:56 +0000
-Message-ID: <475708.r3624390694@nixpkgs.nixlore.dev>
-In-Reply-To: <475708@nixpkgs.nixlore.dev>
-References: <475708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: init at 0.4.5
+Date: Sat, 03 Jan 2026 15:57:22 +0000
+Message-ID: <475728.rc2658994688@nixpkgs.nixlore.dev>
+In-Reply-To: <475728.rc2656009174@nixpkgs.nixlore.dev>
+References: <475728@nixpkgs.nixlore.dev> <475728.rc2656009174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475708#pullrequestreview-3624390694
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2658994688
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/share/pince
+> +    cp -r * $out/share/pince/
+> +
+> +    mkdir -p $out/bin
+> +    makeWrapper ${pythonEnv}/bin/python $out/bin/pince \
 
-@NixOS/nixpkgs-merge-bot merge
+I'm not sure why but I don't think this can work. Building python programs uses some slightly different system and I can't get to the bottom of it. I've traced the scripts and vars and it's being called properly with all the paths I can find.
 
-Reviewed-by: js6pak <js6pak@users.noreply.github.com>
+If anyone can figure it out I would love to know, but I'm going to close this for now.
