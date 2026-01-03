@@ -1,18 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: webcord
-Date: Sat, 03 Jan 2026 09:16:18 +0000
-Message-ID: <476071.c3706917071@nixpkgs.nixlore.dev>
-In-Reply-To: <476071@nixpkgs.nixlore.dev>
-References: <476071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picoscope: use wrapGAppsHook3 instead of manual wrapping
+Date: Sat, 03 Jan 2026 09:32:45 +0000
+Message-ID: <476093.rc2658824618@nixpkgs.nixlore.dev>
+In-Reply-To: <476093.patch.c6e7c2844420@nixpkgs.nixlore.dev>
+References: <476093@nixpkgs.nixlore.dev> <476093.patch.c6e7c2844420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476071#issuecomment-3706917071
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476093#discussion_r2658824618
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never really understood why npm-deps magically fails after working for months.
-Even if I empty the hash it will produce the same hash, but then setting the hash again produces this error.
+> diff --git a/pkgs/by-name/pi/picoscope/package.nix b/pkgs/by-name/pi/picoscope/package.nix
+> @@ -57,6 +57,7 @@ stdenv.mkDerivation {
+>    nativeBuildInputs = [
+>      dpkg
+>      makeWrapper
+> +    wrapGAppsHook3
 
-https://github.com/feel-co/fp/commit/3719b042e3a58d1cb338eacc12d570b45fea408c is basically me `npm update`-ing and then committing the lockfile, which _does_ somehow work, but that's obviously a terrible solution to use in nixpkgs. OTOH randomly pinning to a magic version of nodejs is not a real solution either.
+You are creating a double wrapping (check `ls -a ./result/bin`).
