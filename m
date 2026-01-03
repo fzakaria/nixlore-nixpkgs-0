@@ -1,60 +1,23 @@
-From: "Babakinha" <Babakinha@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_goofcord_1.7.1_=E2=86=92_1.11.4?=
-Date: Sat, 03 Jan 2026 17:50:43 +0000
-Message-ID: <476661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sat, 03 Jan 2026 17:50:54 +0000
+Message-ID: <476644.c3707237937@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476661
-X-GitHub-Login: Babakinha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3707237937
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> May you look into the
+> 
+> ```
+> ERROR ../../.. - PermissionError: [Errno 1] Operation not permitted: '/nix/.Trashes'
+> ```
+> 
+> issue on darwin?
 
-- Unstable (26.05)
-
-### Package name
-
-goofcord
-
-### Upstream version
-
-1.11.4
-
-### Nixpkgs version
-
-1.7.1
-
-### Changelog
-
-https://github.com/Milkshiift/GoofCord/compare/v1.7.1...1.11.4
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@nyabinary  
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/476661
+Sure, I'll take a look
