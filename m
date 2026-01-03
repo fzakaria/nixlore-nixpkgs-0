@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rgl: init at 0.17.0
-Date: Sat, 03 Jan 2026 01:59:52 +0000
-Message-ID: <469914.merged.1767405592@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 02:00:25 +0000
+Message-ID: <469914.c3706596600@nixpkgs.nixlore.dev>
 In-Reply-To: <469914@nixpkgs.nixlore.dev>
 References: <469914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914#issuecomment-3706596600
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fca4a87b96f656d83e61d08b0844e870d41ef650.
+Successfully created backport PR for `release-25.11`:
+- #476469
