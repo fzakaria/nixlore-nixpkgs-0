@@ -1,27 +1,19 @@
-From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucobol: fix build with GCC 15
-Date: Sat, 03 Jan 2026 23:30:06 +0000
-Message-ID: <475950.rc2659210227@nixpkgs.nixlore.dev>
-In-Reply-To: <475950.rc2656830119@nixpkgs.nixlore.dev>
-References: <475950@nixpkgs.nixlore.dev> <475950.rc2656830119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grayjay: update hash to reflact re-tag of 13
+Date: Sat, 03 Jan 2026 23:43:48 +0000
+Message-ID: <475903.c3707451644@nixpkgs.nixlore.dev>
+In-Reply-To: <475903@nixpkgs.nixlore.dev>
+References: <475903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475950#discussion_r2659210227
-X-GitHub-Login: mrdavidlaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475903#issuecomment-3707451644
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
-> @@ -91,9 +91,23 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      # Darwin needs -Wno-error=implicit-function-declaration for xmlCleanupParser
-> +      darwinFlags = "-Wno-error=implicit-function-declaration";
-> +      # GCC 15+ needs additional flags for incompatible pointer type errors
-> +      gcc15Flags = "-Wno-error=incompatible-pointer-types -std=gnu11";
-> +    in
-> +    if stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "15.0.0" then
-> +      gcc15Flags
-> +    else if stdenv.hostPlatform.isDarwin then
+They seem to frequently re-tag, they did it with 12 as well. I think they just tag a little too early sometimes, however they've retagged after several weeks before so waiting doesn't seem ideal as it'd be a while.
 
-Done!
+I think looking at upstream, the commit they've tagged it on now looks final (i.e. it's a commit adding version 13 to their app meta info, so I agree with this probably being good to go)
+
+I'll see about asking them not to re-tag.
