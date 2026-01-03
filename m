@@ -1,44 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.21.3 -> 0.21.4
-Date: Sat, 03 Jan 2026 11:58:49 +0000
-Message-ID: <476562.patch.245bf7df122e@nixpkgs.nixlore.dev>
-In-Reply-To: <476562@nixpkgs.nixlore.dev>
-References: <476562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qoi: 0-unstable-2023-08-10 -> 0-unstable-2025-11-13, modernize
+Date: Sat, 03 Jan 2026 12:00:17 +0000
+Message-ID: <476559.c3707006132@nixpkgs.nixlore.dev>
+In-Reply-To: <476559@nixpkgs.nixlore.dev>
+References: <476559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476562/commits/245bf7df122ee7611fb0997ef7353844ce7a0943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476559#issuecomment-3707006132
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shellhub-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
-index bceea0e2e084..3d7be4a627f7 100644
---- a/pkgs/by-name/sh/shellhub-agent/package.nix
-+++ b/pkgs/by-name/sh/shellhub-agent/package.nix
-@@ -12,18 +12,18 @@
- 
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.21.3";
-+  version = "0.21.4";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    hash = "sha256-C6ez20eTMGGvORqB00F3mSciExlOmcG7iKvz9F3Sls8=";
-+    hash = "sha256-Q53xxBclPH8oF+MS3gm99bOBhby7HQ+AqI6QeFTcmFc=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-sXyM9tPsIW+x5zjiah1sr+iGq2JC2VcLHKvoFW6yr3M=";
-+  vendorHash = "sha256-PiDciFxMevdWBww49+xTvZkYdyml5VmxoGG+E0PL658=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476559`
+Commit: [`d0b8f81eb82abfe3858c4228ed81fb0562f7eca7`](https://github.com/NixOS/nixpkgs/commit/d0b8f81eb82abfe3858c4228ed81fb0562f7eca7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0b8f81eb82abfe3858c4228ed81fb0562f7eca7..pull/476559/head))
+Merge: [`1da71a9777b03782b023e6de82984646dccf473c`](https://github.com/NixOS/nixpkgs/commit/1da71a9777b03782b023e6de82984646dccf473c)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/20676870652
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- imv
+- imv.man
+- offpunk
+- offpunk.dist
+- qoi
+- qoi.dev
+- timg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- imv
+- imv.man
+- offpunk
+- offpunk.dist
+- qoi
+- qoi.dev
+- timg
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- offpunk
+- offpunk.dist
+- qoi
+- qoi.dev
+- timg
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- offpunk
+- offpunk.dist
+- qoi
+- qoi.dev
+- timg
