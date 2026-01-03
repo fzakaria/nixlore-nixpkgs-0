@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/audit{,d}: add `package` option
-Date: Sat, 03 Jan 2026 12:24:01 +0000
-Message-ID: <476568.c3707020586@nixpkgs.nixlore.dev>
-In-Reply-To: <476568@nixpkgs.nixlore.dev>
-References: <476568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clapper: 0.8.0 -> 0.10.0
+Date: Sat, 03 Jan 2026 12:24:23 +0000
+Message-ID: <476560.r3624321799@nixpkgs.nixlore.dev>
+In-Reply-To: <476560@nixpkgs.nixlore.dev>
+References: <476560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476568#issuecomment-3707020586
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476560#pullrequestreview-3624321799
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, since one enables another, i need to find a way to sync the packages, if possible
+Approved.
+
+Tested
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
