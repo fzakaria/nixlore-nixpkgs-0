@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sg3_utils: fix hard coded paths in scripts
-Date: Sat, 03 Jan 2026 07:08:06 +0000
-Message-ID: <476265.merged.1767424086@nixpkgs.nixlore.dev>
-In-Reply-To: <476265@nixpkgs.nixlore.dev>
-References: <476265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pulumi-aws: fix version in pyproject.toml
+Date: Sat, 03 Jan 2026 07:08:07 +0000
+Message-ID: <476422.c3706848475@nixpkgs.nixlore.dev>
+In-Reply-To: <476422@nixpkgs.nixlore.dev>
+References: <476422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476265
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476422#issuecomment-3706848475
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 894d64362457a6d97831dd0e6aa80d45d30b151e.
+sure
