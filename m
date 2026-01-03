@@ -1,74 +1,69 @@
 From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] unbound: disable libevent on MinGW
-Date: Sat, 03 Jan 2026 16:07:39 +0000
-Message-ID: <476638.patch.834a7bb0abaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] mbedtls: enable winpthreads on MinGW
+Date: Sat, 03 Jan 2026 16:07:40 +0000
+Message-ID: <476638.patch.edda44585867@nixpkgs.nixlore.dev>
 In-Reply-To: <476638@nixpkgs.nixlore.dev>
 References: <476638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638/commits/834a7bb0abaa8c065985126dc243cda54ab2f2c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638/commits/edda4458586772bef8f8d608941b75ee7213f091
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unbound's libevent integration does not build cleanly on MinGW due to callback signature mismatches.
+mbedtls installs headers that include <pthread.h> when threading is enabled.
 
-MSYS2 disables libevent for mingw-w64-unbound; do the same on MinGW:
-- Drop libevent from inputs
-- Use --with-libevent=no
-- Skip unbound-event-install
+On MinGW, provide winpthreads (windows.pthreads), link with -lpthread, and use the upstream CMake knobs to link pthreads and avoid fatal warnings.
 
-Reference: MSYS2 mingw-w64-unbound packaging.
+Also gate tests so they only run when the build platform can execute the host platform.
+
+Reference: MSYS2 mingw-w64-mbedtls packaging.
 ---
- pkgs/by-name/un/unbound/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/mbedtls/generic.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index dc8c7879d523..a2a2dbba3d2a 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
-   version = "1.24.2";
+diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
+index df19340cf0d8..cb58799fd97d 100644
+--- a/pkgs/development/libraries/mbedtls/generic.nix
++++ b/pkgs/development/libraries/mbedtls/generic.nix
+@@ -10,6 +10,7 @@
+   ninja,
+   perl, # Project uses Perl for scripting and testing
+   python3,
++  windows,
  
-+  isMinGW = stdenv.hostPlatform.isMinGW;
+   enableThreading ? true, # Threading can be disabled to increase security https://tls.mbed.org/kb/development/thread-safety-and-multi-threading
+ }:
+@@ -36,6 +37,14 @@ stdenv.mkDerivation rec {
+     python3
+   ];
+ 
++  # MSYS2 builds mbedtls for MinGW with winpthreads and pthread linkage enabled.
++  #
++  # mbedtls installs headers that include <pthread.h> when pthread threading is
++  # enabled, so downstream consumers must see the pthread headers too.
++  buildInputs = lib.optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
++  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
++  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isMinGW "-lpthread";
 +
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "unbound";
-@@ -86,8 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
-     openssl
-     nettle
-     expat
--    libevent
-   ]
-+  ++ lib.optionals (!finalAttrs.isMinGW) [ libevent ]
-   ++ lib.optionals withSystemd [ systemd ]
-   ++ lib.optionals withDoH [ libnghttp2 ]
-   ++ lib.optionals withPythonModule [ python ];
-@@ -97,7 +99,9 @@ stdenv.mkDerivation (finalAttrs: {
-   configureFlags = [
-     "--with-ssl=${openssl.dev}"
-     "--with-libexpat=${expat.dev}"
--    "--with-libevent=${libevent.dev}"
-+    # MSYS2 disables libevent for mingw-w64-unbound:
-+    # - fix-nixpkgs/MINGW-packages/mingw-w64-unbound/PKGBUILD
-+    (if finalAttrs.isMinGW then "--with-libevent=no" else "--with-libevent=${libevent.dev}")
-     "--localstatedir=/var"
-     "--sysconfdir=/etc"
-     "--sbindir=\${out}/bin"
-@@ -167,9 +171,10 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
  
-   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+   # trivialautovarinit on clang causes test failures
+@@ -54,9 +63,15 @@ stdenv.mkDerivation rec {
+     # the repository and do not need to be regenerated. See:
+     # https://github.com/Mbed-TLS/mbedtls/releases/tag/v3.3.0 below "Requirement changes".
+     "-DGEN_FILES=off"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    # MSYS2 disables fatal warnings (mbedtls builds with -Werror by default).
++    "-DMBEDTLS_FATAL_WARNINGS=OFF"
++    # Match MSYS2: link against winpthreads.
++    "-DLINK_WITH_PTHREAD=ON"
+   ];
  
--  postInstall = ''
--    make unbound-event-install
--  ''
-+  postInstall =
-+    lib.optionalString (!finalAttrs.isMinGW) ''
-+      make unbound-event-install
-+    ''
-   + lib.optionalString withMakeWrapper ''
-     wrapProgram $out/bin/unbound-control-setup \
-       --prefix PATH : ${lib.makeBinPath [ openssl ]}
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+   # Parallel checking causes test failures
+   # https://github.com/Mbed-TLS/mbedtls/issues/4980
