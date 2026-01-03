@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] complgen: modernize, adopt
-Date: Sat, 03 Jan 2026 22:55:29 +0000
-Message-ID: <476702.merged.1767480929@nixpkgs.nixlore.dev>
-In-Reply-To: <476702@nixpkgs.nixlore.dev>
-References: <476702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
+Date: Sat, 03 Jan 2026 22:56:58 +0000
+Message-ID: <476727.closed.1767481018@nixpkgs.nixlore.dev>
+In-Reply-To: <476727@nixpkgs.nixlore.dev>
+References: <476727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476702
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476727
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 30a3c519afcf3f99e2c6df3b359aec5692054d92.
+Closed without merging.
