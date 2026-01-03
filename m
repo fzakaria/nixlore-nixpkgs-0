@@ -1,15 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shutter: 0.99.2 -> 0.99.6
-Date: Sat, 03 Jan 2026 12:57:11 +0000
-Message-ID: <475912.merged.1767445031@nixpkgs.nixlore.dev>
-In-Reply-To: <475912@nixpkgs.nixlore.dev>
-References: <475912@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: easytag
+Date: Sat, 03 Jan 2026 13:37:34 +0000
+Message-ID: <476039.c3707061282@nixpkgs.nixlore.dev>
+In-Reply-To: <476039@nixpkgs.nixlore.dev>
+References: <476039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475912
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476039#issuecomment-3707061282
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c14d186c4e403cdc0fbcdfcefcc074883b0dbea6.
+Doing a `nix develop nixpkgs/nixpkgs-unstable#easytag` and `genericBuild`, then looking at the config.log I see
+
+```
+configure:18913: checking the id3lib version
+configure:18938: gcc -o conftest -g -O2   conftest.c -lid3 -lstdc++  >&5
+In file included from /nix/store/n2ykr1xa0cvs66bfrxiwsdgkkq1633in-id3lib-3.8.3/include/id3.h:32,
+                 from conftest.c:28:
+/nix/store/n2ykr1xa0cvs66bfrxiwsdgkkq1633in-id3lib-3.8.3/include/id3/globals.h:87:13: error: 'bool' cannot be defined via 'typedef'
+   87 | typedef int bool;
+      |             ^~~~
+/nix/store/n2ykr1xa0cvs66bfrxiwsdgkkq1633in-id3lib-3.8.3/include/id3/globals.h:87:13: note: 'bool' is a keyword with '-std=c23' onwards
+configure:18938: $? = 1
+configure: program exited with status 1
+configure: failed program was:
+```
+seems related to https://sourceforge.net/p/id3lib/bugs/215/
