@@ -1,252 +1,400 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] minizinc-ide: move to by-name, modernize
-Date: Sat, 03 Jan 2026 01:41:54 +0000
-Message-ID: <476463.patch.b31c20ab79a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] qtcreator: move to by-name
+Date: Sat, 03 Jan 2026 01:41:55 +0000
+Message-ID: <476463.patch.2dc0ec1cd338@nixpkgs.nixlore.dev>
 In-Reply-To: <476463@nixpkgs.nixlore.dev>
 References: <476463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/b31c20ab79a4fb0362e8351a5325a21b7328efd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/2dc0ec1cd338bcb21ae4a9f847bc3ade5c154581
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/minizinc-ide/package.nix | 96 +++++++++++++++++++++++
- pkgs/development/tools/minizinc/ide.nix  | 97 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  1 -
- 4 files changed, 97 insertions(+), 98 deletions(-)
- create mode 100644 pkgs/by-name/mi/minizinc-ide/package.nix
- delete mode 100644 pkgs/development/tools/minizinc/ide.nix
+ pkgs/by-name/qt/qtcreator/package.nix         | 137 ++++++++++++++++
+ pkgs/by-name/qt/qtcreator/with-plugins.nix    |  23 +++
+ pkgs/development/tools/qtcreator/default.nix  | 151 ------------------
+ .../tools/qtcreator/with-plugins.nix          |  23 ---
+ pkgs/top-level/all-packages.nix               |   5 -
+ 5 files changed, 160 insertions(+), 179 deletions(-)
+ create mode 100644 pkgs/by-name/qt/qtcreator/package.nix
+ create mode 100644 pkgs/by-name/qt/qtcreator/with-plugins.nix
+ delete mode 100644 pkgs/development/tools/qtcreator/default.nix
+ delete mode 100644 pkgs/development/tools/qtcreator/with-plugins.nix
 
-diff --git a/pkgs/by-name/mi/minizinc-ide/package.nix b/pkgs/by-name/mi/minizinc-ide/package.nix
+diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
 new file mode 100644
-index 000000000000..760fab209312
+index 000000000000..674e9e6a076e
 --- /dev/null
-+++ b/pkgs/by-name/mi/minizinc-ide/package.nix
-@@ -0,0 +1,96 @@
++++ b/pkgs/by-name/qt/qtcreator/package.nix
+@@ -0,0 +1,137 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
++  fetchurl,
++  cmake,
++  pkg-config,
++  ninja,
++  go,
++  python3,
 +  qt6,
-+  minizinc,
-+  makeWrapper,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  imagemagick,
++  yaml-cpp,
++  litehtml,
++  libsecret,
++  gumbo,
++  llvmPackages_21,
++  stdenv' ? llvmPackages_21.stdenv,
++  rustc-demangle,
++  elfutils,
++  perf,
++  callPackage,
++  buildGoModule,
 +}:
-+
 +let
-+  executableLoc =
-+    if stdenv.hostPlatform.isDarwin then
-+      "$out/Applications/MiniZincIDE.app/Contents/MacOS/MiniZincIDE"
-+    else
-+      "$out/bin/MiniZincIDE";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "minizinc-ide";
-+  version = "2.9.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "MiniZinc";
-+    repo = "MiniZincIDE";
-+    rev = finalAttrs.version;
-+    hash = "sha256-VqVcByPBS7UBU/h5NIUltIKA0POAX1dUVgMsn5b9C4w=";
-+    fetchSubmodules = true;
++  pname = "qtcreator";
++  version = "18.0.1";
++  src = fetchurl {
++    url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
++    hash = "sha256-aQQ2lGfefL4swAk/K8LTfZ6NtNKqXTKblyraXrFzy1E=";
 +  };
++  goModules =
++    (buildGoModule {
++      pname = "gocmdbridge";
++      version = "1.0.0";
++      inherit src;
++      vendorHash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
++      setSourceRoot = ''
++        sourceRoot=$(echo */src/libs/gocmdbridge/server)
++      '';
++    }).goModules;
++in
++stdenv'.mkDerivation {
++  inherit pname version src;
 +
 +  nativeBuildInputs = [
-+    qt6.qmake
-+    makeWrapper
-+    copyDesktopItems
-+    imagemagick
++    cmake
++    pkg-config
++    (qt6.qttools.override { withClang = true; })
++    qt6.wrapQtAppsHook
++    python3
++    ninja
++    go
 +  ];
 +
 +  buildInputs = [
 +    qt6.qtbase
-+    qt6.qtwebsockets
++    qt6.qtdoc
++    qt6.qtsvg
++    qt6.qtquick3d
++    qt6.qtwebengine
++    qt6.qtwayland
++    qt6.qtserialport
++    qt6.qtshadertools
++    qt6.qt5compat
++    qt6.qtdeclarative
++    qt6.qtquicktimeline
++    yaml-cpp
++    litehtml
++    libsecret
++    gumbo
++    llvmPackages_21.libclang
++    llvmPackages_21.llvm
++    rustc-demangle
++    elfutils
 +  ];
 +
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "MiniZincIDE";
-+      desktopName = "MiniZincIDE";
-+      icon = "minizinc";
-+      comment = finalAttrs.meta.description;
-+      exec = "MiniZincIDE";
-+      type = "Application";
-+      terminal = false;
-+      categories = [
-+        "Science"
-+        "Development"
-+        "Education"
-+      ];
-+    })
++  outputs = [
++    "out"
++    "dev"
 +  ];
 +
-+  sourceRoot = "${finalAttrs.src.name}/MiniZincIDE";
++  cmakeFlags = [
++    # workaround for missing CMAKE_INSTALL_DATAROOTDIR
++    # in pkgs/development/tools/build-managers/cmake/setup-hook.sh
++    (lib.cmakeFeature "CMAKE_INSTALL_DATAROOTDIR" "${placeholder "out"}/share")
++    # qtdeclarative in nixpkgs does not provide qmlsc
++    # fix can't find Qt6QmlCompilerPlusPrivate
++    (lib.cmakeBool "QT_NO_FIND_QMLSC" true)
++    (lib.cmakeBool "WITH_DOCS" true)
++    (lib.cmakeBool "BUILD_DEVELOPER_DOCS" true)
++    (lib.cmakeBool "BUILD_QBS" false)
++    (lib.cmakeBool "QTC_CLANG_BUILDMODE_MATCH" true)
++    (lib.cmakeBool "CLANGTOOLING_LINK_CLANG_DYLIB" true)
++    (lib.cmakeBool "CMDBRIDGE_BUILD_VENDOR_MODE" true)
++  ];
 +
-+  dontWrapQtApps = true;
++  preConfigure = ''
++    export GOCACHE=$TMPDIR/go-cache
++    export GOPATH="$TMPDIR/go"
++    cp -r --reflink=auto ${goModules} src/libs/gocmdbridge/server/vendor
++  '';
 +
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p $out/Applications
-+      mv $out/bin/MiniZincIDE.app $out/Applications/
-+    ''
-+    + ''
-+      wrapProgram ${executableLoc} \
-+        --prefix PATH ":" ${lib.makeBinPath [ minizinc ]} \
-+        --set QT_QPA_PLATFORM_PLUGIN_PATH "${qt6.qtbase}/lib/qt-6/plugins/platforms"
++  qtWrapperArgs = [
++    "--set-default PERFPROFILER_PARSER_FILEPATH ${lib.getBin perf}/bin"
++  ];
 +
-+      for size in 16 24 32 48 64 128 256 512; do
-+        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+        magick -background none ${finalAttrs.src}/MiniZincIDE/images/mznicon.png -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/minizinc.png
-+      done
-+    '';
++  postInstall = ''
++    # Small hack to set-up right prefix in cmake modules for header files
++    cmake . $cmakeFlags -DCMAKE_INSTALL_PREFIX="''${!outputDev}"
++
++    cmake --install . --prefix "''${!outputDev}" --component Devel
++  '';
++
++  # Remove prefix from the QtC config to make sane output path for 3rd-party plug-ins.
++  postFixup = ''
++    substituteInPlace ''${!outputDev}/lib/cmake/QtCreator/QtCreatorConfig.cmake --replace "$out/" ""
++  '';
++
++  passthru = {
++    withPackages = callPackage ./with-plugins.nix { };
++  };
 +
 +  meta = {
-+    homepage = "https://www.minizinc.org/";
-+    description = "IDE for MiniZinc, a medium-level constraint modelling language";
-+    mainProgram = "MiniZincIDE";
++    description = "Cross-platform IDE tailored to the needs of Qt developers";
 +    longDescription = ''
-+      MiniZinc is a medium-level constraint modelling
-+      language. It is high-level enough to express most
-+      constraint problems easily, but low-level enough
-+      that it can be mapped onto existing solvers easily and consistently.
-+      It is a subset of the higher-level language Zinc.
++      Qt Creator is a cross-platform IDE (integrated development environment)
++      tailored to the needs of Qt developers. It includes features such as an
++      advanced code editor, a visual debugger and a GUI designer.
 +    '';
-+    license = lib.licenses.mpl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ ];
++    homepage = "https://wiki.qt.io/Qt_Creator";
++    license = lib.licenses.gpl3Only; # annotated with The Qt Company GPL Exception 1.0
++    maintainers = with lib.maintainers; [
++      wineee
++      zatm8
++    ];
++    platforms = lib.platforms.linux;
++    mainProgram = "qtcreator";
 +  };
-+})
-diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
++}
+diff --git a/pkgs/by-name/qt/qtcreator/with-plugins.nix b/pkgs/by-name/qt/qtcreator/with-plugins.nix
+new file mode 100644
+index 000000000000..6aa7b5f7d76b
+--- /dev/null
++++ b/pkgs/by-name/qt/qtcreator/with-plugins.nix
+@@ -0,0 +1,23 @@
++{
++  pkgs,
++  lib,
++  qtcreator,
++  ...
++}:
++f:
++let
++  plugins_arg = builtins.foldl' (
++    acc: val: acc + "-pluginpath ${val.outPath}/lib/qtcreator/plugins/"
++  ) "" f;
++  qtcreator_runner = pkgs.writeShellScriptBin "qtcreator" ''
++    exec ${lib.getExe qtcreator} ${plugins_arg} "$@"
++  '';
++in
++pkgs.symlinkJoin {
++  inherit (qtcreator) version meta;
++  name = "qtcreator-with-plugins";
++  paths = [
++    qtcreator_runner
++    qtcreator
++  ];
++}
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
 deleted file mode 100644
-index de125700780e..000000000000
---- a/pkgs/development/tools/minizinc/ide.nix
+index ca44d1d9e78b..000000000000
+--- a/pkgs/development/tools/qtcreator/default.nix
 +++ /dev/null
-@@ -1,97 +0,0 @@
+@@ -1,151 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
+-  lib,
+-  fetchurl,
+-  cmake,
+-  pkg-config,
+-  ninja,
+-  go,
+-  python3,
 -  qtbase,
--  qmake,
--  qtwebsockets,
--  minizinc,
--  makeWrapper,
--  copyDesktopItems,
--  makeDesktopItem,
--  imagemagick,
+-  qt5compat,
+-  qtdeclarative,
+-  qtdoc,
+-  qtquick3d,
+-  qtquicktimeline,
+-  qtserialport,
+-  qtsvg,
+-  qttools,
+-  qtwebengine,
+-  qtwayland,
+-  qtshadertools,
+-  wrapQtAppsHook,
+-  yaml-cpp,
+-  litehtml,
+-  libsecret,
+-  gumbo,
+-  llvmPackages,
+-  rustc-demangle,
+-  elfutils,
+-  perf,
+-  callPackage,
+-  buildGoModule,
 -}:
--
 -let
--  executableLoc =
--    if stdenv.hostPlatform.isDarwin then
--      "$out/Applications/MiniZincIDE.app/Contents/MacOS/MiniZincIDE"
--    else
--      "$out/bin/MiniZincIDE";
--in
--stdenv.mkDerivation rec {
--  pname = "minizinc-ide";
--  version = "2.9.5";
--
--  src = fetchFromGitHub {
--    owner = "MiniZinc";
--    repo = "MiniZincIDE";
--    rev = version;
--    hash = "sha256-VqVcByPBS7UBU/h5NIUltIKA0POAX1dUVgMsn5b9C4w=";
--    fetchSubmodules = true;
+-  pname = "qtcreator";
+-  version = "18.0.1";
+-  src = fetchurl {
+-    url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    hash = "sha256-aQQ2lGfefL4swAk/K8LTfZ6NtNKqXTKblyraXrFzy1E=";
 -  };
+-  goModules =
+-    (buildGoModule {
+-      pname = "gocmdbridge";
+-      version = "1.0.0";
+-      inherit src;
+-      vendorHash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
+-      setSourceRoot = ''
+-        sourceRoot=$(echo */src/libs/gocmdbridge/server)
+-      '';
+-    }).goModules;
+-in
+-stdenv.mkDerivation {
+-  inherit pname;
+-  inherit version;
+-  inherit src;
 -
 -  nativeBuildInputs = [
--    qmake
--    makeWrapper
--    copyDesktopItems
--    imagemagick
+-    cmake
+-    pkg-config
+-    (qttools.override { withClang = true; })
+-    wrapQtAppsHook
+-    python3
+-    ninja
+-    go
 -  ];
+-
 -  buildInputs = [
 -    qtbase
--    qtwebsockets
+-    qtdoc
+-    qtsvg
+-    qtquick3d
+-    qtwebengine
+-    qtwayland
+-    qtserialport
+-    qtshadertools
+-    qt5compat
+-    qtdeclarative
+-    qtquicktimeline
+-    yaml-cpp
+-    litehtml
+-    libsecret
+-    gumbo
+-    llvmPackages.libclang
+-    llvmPackages.llvm
+-    rustc-demangle
+-    elfutils
 -  ];
 -
--  desktopItems = [
--    (makeDesktopItem {
--      name = "MiniZincIDE";
--      desktopName = "MiniZincIDE";
--      icon = "minizinc";
--      comment = meta.description;
--      exec = "MiniZincIDE";
--      type = "Application";
--      terminal = false;
--      categories = [
--        "Science"
--        "Development"
--        "Education"
--      ];
--    })
+-  outputs = [
+-    "out"
+-    "dev"
 -  ];
 -
--  sourceRoot = "${src.name}/MiniZincIDE";
+-  cmakeFlags = [
+-    # workaround for missing CMAKE_INSTALL_DATAROOTDIR
+-    # in pkgs/development/tools/build-managers/cmake/setup-hook.sh
+-    (lib.cmakeFeature "CMAKE_INSTALL_DATAROOTDIR" "${placeholder "out"}/share")
+-    # qtdeclarative in nixpkgs does not provide qmlsc
+-    # fix can't find Qt6QmlCompilerPlusPrivate
+-    (lib.cmakeBool "QT_NO_FIND_QMLSC" true)
+-    (lib.cmakeBool "WITH_DOCS" true)
+-    (lib.cmakeBool "BUILD_DEVELOPER_DOCS" true)
+-    (lib.cmakeBool "BUILD_QBS" false)
+-    (lib.cmakeBool "QTC_CLANG_BUILDMODE_MATCH" true)
+-    (lib.cmakeBool "CLANGTOOLING_LINK_CLANG_DYLIB" true)
+-    (lib.cmakeBool "CMDBRIDGE_BUILD_VENDOR_MODE" true)
+-  ];
 -
--  dontWrapQtApps = true;
+-  preConfigure = ''
+-    export GOCACHE=$TMPDIR/go-cache
+-    export GOPATH="$TMPDIR/go"
+-    cp -r --reflink=auto ${goModules} src/libs/gocmdbridge/server/vendor
+-  '';
 -
--  postInstall =
--    lib.optionalString stdenv.hostPlatform.isDarwin ''
--      mkdir -p $out/Applications
--      mv $out/bin/MiniZincIDE.app $out/Applications/
--    ''
--    + ''
--      wrapProgram ${executableLoc} \
--        --prefix PATH ":" ${lib.makeBinPath [ minizinc ]} \
--        --set QT_QPA_PLATFORM_PLUGIN_PATH "${qtbase}/lib/qt-6/plugins/platforms"
+-  qtWrapperArgs = [
+-    "--set-default PERFPROFILER_PARSER_FILEPATH ${lib.getBin perf}/bin"
+-  ];
 -
--      for size in 16 24 32 48 64 128 256 512; do
--        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
--        magick -background none ${src}/MiniZincIDE/images/mznicon.png -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/minizinc.png
--      done
--    '';
+-  postInstall = ''
+-    # Small hack to set-up right prefix in cmake modules for header files
+-    cmake . $cmakeFlags -DCMAKE_INSTALL_PREFIX="''${!outputDev}"
+-
+-    cmake --install . --prefix "''${!outputDev}" --component Devel
+-  '';
+-
+-  # Remove prefix from the QtC config to make sane output path for 3rd-party plug-ins.
+-  postFixup = ''
+-    substituteInPlace ''${!outputDev}/lib/cmake/QtCreator/QtCreatorConfig.cmake --replace "$out/" ""
+-  '';
+-
+-  passthru = {
+-    withPackages = callPackage ./with-plugins.nix { };
+-  };
 -
 -  meta = {
--    homepage = "https://www.minizinc.org/";
--    description = "IDE for MiniZinc, a medium-level constraint modelling language";
--    mainProgram = "MiniZincIDE";
+-    description = "Cross-platform IDE tailored to the needs of Qt developers";
 -    longDescription = ''
--      MiniZinc is a medium-level constraint modelling
--      language. It is high-level enough to express most
--      constraint problems easily, but low-level enough
--      that it can be mapped onto existing solvers easily and consistently.
--      It is a subset of the higher-level language Zinc.
+-      Qt Creator is a cross-platform IDE (integrated development environment)
+-      tailored to the needs of Qt developers. It includes features such as an
+-      advanced code editor, a visual debugger and a GUI designer.
 -    '';
--    license = lib.licenses.mpl20;
--    platforms = lib.platforms.unix;
--    maintainers = [ ];
+-    homepage = "https://wiki.qt.io/Qt_Creator";
+-    license = lib.licenses.gpl3Only; # annotated with The Qt Company GPL Exception 1.0
+-    maintainers = with lib.maintainers; [
+-      wineee
+-      zatm8
+-    ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "qtcreator";
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5d5b73eb9e32..8228ce183e11 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1196,6 +1196,7 @@ mapAliases {
-   minetest-touch = throw "'minetest-touch' has been renamed to/replaced by 'luanti-client'"; # Converted to throw 2025-10-27
-   minetestclient = throw "'minetestclient' has been renamed to/replaced by 'luanti-client'"; # Converted to throw 2025-10-27
-   minetestserver = throw "'minetestserver' has been renamed to/replaced by 'luanti-server'"; # Converted to throw 2025-10-27
-+  minizincide = warnAlias "'minizincide' has been renamed to 'minizinc-ide'" minizinc-ide; # Added 2026-01-03
-   minizip2 = throw "'minizip2' has been renamed to/replaced by 'minizip-ng'"; # Converted to throw 2025-10-27
-   miru = throw "'miru' has been removed due to lack maintenance"; # Added 2025-08-21
-   mlir_16 = throw "mlir_16 has been removed, as it is unmaintained and obsolete"; # Added 2025-08-09
+diff --git a/pkgs/development/tools/qtcreator/with-plugins.nix b/pkgs/development/tools/qtcreator/with-plugins.nix
+deleted file mode 100644
+index 6aa7b5f7d76b..000000000000
+--- a/pkgs/development/tools/qtcreator/with-plugins.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  pkgs,
+-  lib,
+-  qtcreator,
+-  ...
+-}:
+-f:
+-let
+-  plugins_arg = builtins.foldl' (
+-    acc: val: acc + "-pluginpath ${val.outPath}/lib/qtcreator/plugins/"
+-  ) "" f;
+-  qtcreator_runner = pkgs.writeShellScriptBin "qtcreator" ''
+-    exec ${lib.getExe qtcreator} ${plugins_arg} "$@"
+-  '';
+-in
+-pkgs.symlinkJoin {
+-  inherit (qtcreator) version meta;
+-  name = "qtcreator-with-plugins";
+-  paths = [
+-    qtcreator_runner
+-    qtcreator
+-  ];
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d232b88e9c88..97bd1be46156 100644
+index 97bd1be46156..2e17f9171466 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6098,7 +6098,6 @@ with pkgs;
-     );
+@@ -6207,11 +6207,6 @@ with pkgs;
  
-   minizinc = callPackage ../development/tools/minizinc { };
--  minizincide = qt6Packages.callPackage ../development/tools/minizinc/ide.nix { };
+   pycritty = with python3Packages; toPythonApplication pycritty;
  
-   mkdocs = with python3Packages; toPythonApplication mkdocs;
+-  qtcreator = qt6Packages.callPackage ../development/tools/qtcreator {
+-    llvmPackages = llvmPackages_21;
+-    stdenv = llvmPackages_21.stdenv;
+-  };
+-
+   qxmledit = libsForQt5.callPackage ../applications/editors/qxmledit { };
  
+   radare2 = callPackage ../development/tools/analysis/radare2 (
