@@ -1,17 +1,22 @@
-From: "snoweuph" <snoweuph@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: authelia
-Date: Sat, 03 Jan 2026 17:32:18 +0000
-Message-ID: <475965.c3707225521@nixpkgs.nixlore.dev>
-In-Reply-To: <475965@nixpkgs.nixlore.dev>
-References: <475965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build with gcc15
+Date: Sat, 03 Jan 2026 17:57:13 +0000
+Message-ID: <475996.rc2659056733@nixpkgs.nixlore.dev>
+In-Reply-To: <475996.rc2658778634@nixpkgs.nixlore.dev>
+References: <475996@nixpkgs.nixlore.dev> <475996.rc2658778634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475965#issuecomment-3707225521
-X-GitHub-Login: snoweuph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475996#discussion_r2659056733
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :D
+> diff --git a/pkgs/by-name/ca/cargo-spellcheck/package.nix b/pkgs/by-name/ca/cargo-spellcheck/package.nix
+> @@ -19,6 +20,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ rustPlatform.bindgenHook ];
+>  
+> +  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-std=gnu17";
 
-LGTM
+Thank you for catching that, I applied this!
