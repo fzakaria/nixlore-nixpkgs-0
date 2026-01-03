@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: add comments for patches
-Date: Sat, 03 Jan 2026 18:52:50 +0000
-Message-ID: <469913.c3707275716@nixpkgs.nixlore.dev>
-In-Reply-To: <469913@nixpkgs.nixlore.dev>
-References: <469913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignition: 2.1.2 -> 2.2.0
+Date: Sat, 03 Jan 2026 18:53:00 +0000
+Message-ID: <469567.merged.1767466380@nixpkgs.nixlore.dev>
+In-Reply-To: <469567@nixpkgs.nixlore.dev>
+References: <469567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469913#issuecomment-3707275716
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469567
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.42 is in master now and so this is conflicting :)
+Merged into master as 48f2514de8ef3ef59648056d91abff128d7d626a.
