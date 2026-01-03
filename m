@@ -1,25 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "patchoulish" <patchoulish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] radiotray-ng: 0.2.9 -> 0.2.10.1; adopt as maintainer
-Date: Sat, 03 Jan 2026 15:13:37 +0000
-Message-ID: <476505.rc2658970635@nixpkgs.nixlore.dev>
-In-Reply-To: <476505.patch.957dad692a9a@nixpkgs.nixlore.dev>
-References: <476505@nixpkgs.nixlore.dev> <476505.patch.957dad692a9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv-build: 0.9.9 -> 0.9.10
+Date: Sat, 03 Jan 2026 15:17:38 +0000
+Message-ID: <476385.c3707125884@nixpkgs.nixlore.dev>
+In-Reply-To: <476385@nixpkgs.nixlore.dev>
+References: <476385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476505#discussion_r2658970635
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476385#issuecomment-3707125884
+X-GitHub-Login: patchoulish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radiotray-ng/package.nix b/pkgs/by-name/ra/radiotray-ng/package.nix
-> @@ -104,7 +104,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    cmakeFlags = [
-> -    "-DBUILD_TESTS=${if doCheck then "ON" else "OFF"}"
-> +    "-DBUILD_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
+> @patchoulish the reason we're so careful with this is that we rebuild a huge amount of Python packages when this happens as `crytography-vectors`, which uses `uv-build`, is a dependency of `cryptography`.
+> 
+> These rebuilds are triggered despite all that is happening is a bit of file shuffling and wheel building, so a lot of work for not much change.
 
-```suggestion
-   (lib.cmakebool "BUILD_TESTS" finalAttrs.doCheck)
-```
+Right, that makes total sense. I was also unsure whether to jump to the latest release or just step forward to avoid any big surprises when that happened since my rationale for bumping was just so I could contribute a new package derivation that requires `uv-build >= 0.9.10`. Thanks for the heads up!
