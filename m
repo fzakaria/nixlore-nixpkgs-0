@@ -1,16 +1,19 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] duplicati: add missing dependency (ngclient)
-Date: Sat, 03 Jan 2026 01:19:58 +0000
-Message-ID: <475704.c3706569909@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 01:27:29 +0000
+Message-ID: <475704.r3624131082@nixpkgs.nixlore.dev>
 In-Reply-To: <475704@nixpkgs.nixlore.dev>
 References: <475704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475704#issuecomment-3706569909
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475704#pullrequestreview-3624131082
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/7031cad8-0316-4db6-8389-10e10b926ff7
-tested
+Approved.
+
+lgtm
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
