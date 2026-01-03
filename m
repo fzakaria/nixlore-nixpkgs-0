@@ -1,26 +1,17 @@
-From: "max-amb" <max-amb@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trayer: Fix compilation bug for new gcc
-Date: Sat, 03 Jan 2026 10:34:04 +0000
-Message-ID: <476210.rc2658852233@nixpkgs.nixlore.dev>
-In-Reply-To: <476210.rc2658775656@nixpkgs.nixlore.dev>
-References: <476210@nixpkgs.nixlore.dev> <476210.rc2658775656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.bson: 0.5.10 -> 0.5.10-unstable-2025-11-27, fix build
+Date: Sat, 03 Jan 2026 10:34:34 +0000
+Message-ID: <476538.c3706961664@nixpkgs.nixlore.dev>
+In-Reply-To: <476538@nixpkgs.nixlore.dev>
+References: <476538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476210#discussion_r2658852233
-X-GitHub-Login: max-amb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476538#issuecomment-3706961664
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trayer/package.nix b/pkgs/by-name/tr/trayer/package.nix
-> @@ -22,6 +23,15 @@ stdenv.mkDerivation rec {
->      patchShebangs configure
->    '';
->  
-> +  patches = [
-> +    # Adding missing arg in function decleration
-> +    (fetchpatch {
-> +      name = "fix_function_dec.patch";
-> +      url = "https://gitweb.gentoo.org/repo/gentoo.git/tree/x11-misc/trayer-srg/files/trayer-srg-1.1.8-fix-define.patch";
+I think that the build failure of `python314Packages.django-q2` was probably not relevant to `bson`'s update, as its counterpart `python313Packages.django-q2` was built successfully. Instead, it might be caused by some changes introduced by Python 3.14, though it was not discovered until I managed to fix the build failure of `bson`, since `django-q2` depends on `bson`.
 
-Ah ok, this is to fix the file at its current point right?
+As for why I didn't run `nixpkgs-review-gha` for darwin platforms, the CI stuck at the check phase of `python314Packages.django-q2`, complaining about `python3.14-django-q2> Could not connect to Valkey at /nix/build/nix-19096-376180273/run/redis.sock: No such file or directory`. I didn't know why this happened. Logs can be found here: <https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/20675527979/job/59363251864>.
