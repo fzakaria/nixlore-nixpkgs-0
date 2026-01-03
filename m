@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ain: adopt
-Date: Sat, 03 Jan 2026 21:12:16 +0000
-Message-ID: <476706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ain: add hythera as maintainer
+Date: Sat, 03 Jan 2026 21:12:17 +0000
+Message-ID: <476706.patch.fb75fb04115e@nixpkgs.nixlore.dev>
+In-Reply-To: <476706@nixpkgs.nixlore.dev>
+References: <476706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476706/commits/fb75fb04115e85278178611b2bffd59ff5c660c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #476054.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fb2da64e8dc2e7885072316c8be6ac72361dbbf7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476706
-base-commit: 1ab78ff0200a774be85643e5805e84e99ddc2b2e
+ pkgs/by-name/ai/ain/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ai/ain/package.nix b/pkgs/by-name/ai/ain/package.nix
+index ef36ab1eecc5..09dd552fc908 100644
+--- a/pkgs/by-name/ai/ain/package.nix
++++ b/pkgs/by-name/ai/ain/package.nix
+@@ -31,7 +31,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/jonaslu/ain";
+     changelog = "https://github.com/jonaslu/ain/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ hythera ];
+     mainProgram = "ain";
+   };
+ })
