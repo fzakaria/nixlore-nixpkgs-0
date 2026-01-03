@@ -1,126 +1,97 @@
-From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
+From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] ffmpeg: enable MinGW cross-compilation
-Date: Sat, 03 Jan 2026 16:07:32 +0000
-Message-ID: <476638@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] termcap: fix K&R-style prototypes for modern compilers
+Date: Sat, 03 Jan 2026 16:07:33 +0000
+Message-ID: <476638.patch.de692fa41dbf@nixpkgs.nixlore.dev>
+In-Reply-To: <476638@nixpkgs.nixlore.dev>
+References: <476638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638/commits/de692fa41dbf87fac7c0558617d42ae6b4063928
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable `ffmpeg` cross-compilation by fixing its dependency chain.
+Newer compilers reject K&R-style forward declarations and unprototyped callbacks in termcap's sources.
 
-This PR enables FFmpeg to build under MinGW cross-compilation by addressing platform gating (`meta.platforms`), pthread linkage, and build system issues in FFmpeg's dependency tree. All changes use MSYS2 MINGW-packages as the reference implementation.
+Add two small patches to make the function and callback prototypes explicit.
 
-This is submitted as a large PR because this was a required sidequest to get qt6 packages cross compiling, in this case `qt3d` consumes `qtmultimedia` which consumes `ffmpeg`).
-
-## Dependencies
-- #476272
--  #476281
-- #476314
-- #476269
-- #476343
-
-## Changes
-
-### FFmpeg
-- Remove `meta.broken` gate for MinGW
-- Add `zvbi.dev` to inputs for pkg-config discovery
-
-### Dependency fixes (ordered by dependency depth)
-
-**termcap**: Fix K&R-style function prototypes for modern compilers (GCC 14+)
-
-**db** (Berkeley DB): Enable MinGW builds
-- Add `--enable-mingw` and winpthreads support
-- Fix Windows header case sensitivity (`WinIoCtl.h` → `winioctl.h`)
-- Disable replication on MinGW (MSYS2-aligned)
-
-**tre**: Enable MinGW builds with MSYS2 patch stack
-
-**libsystre**: Add new package (POSIX `regex.h` wrapper for MinGW, required by jack2)
-
-**jack2**: Enable MinGW builds
-- Apply MSYS2 patch stack
-- Add libsystre, winpthreads, and format-security fix
-
-**libevent**: Enable MinGW builds
-- Switch to CMake+Ninja for MinGW (MSYS2 approach)
-- Apply MSYS2 patch stack (8 patches)
-- Disable tests/samples/mbedtls on MinGW
-
-**unbound**: Disable libevent on MinGW (MSYS2-aligned; avoids callback type mismatch)
-
-**mbedtls**: Add winpthreads on MinGW; relax `-Werror=format`
-
-**librist**: Enable MinGW builds
-- Add winpthreads and `-Dhave_mingw_pthreads=true`
-- Fix `clock_gettime` redefinition clash with winpthreads
-
-**zvbi**: Enable MinGW builds
-- Add winpthreads (propagated for downstream `<pthread.h>` includes)
-- Apply `-no-undefined` patch for libtool shared libs
-- Disable tests/examples on MinGW
-
-**xvidcore**: Fix MinGW import library naming (`libxvidcore.dll.a`)
-
-**openapv**: Enable MinGW builds; fix winpthreads and pkg-config paths
-
-**cjson**: Enable MinGW builds; disable `-Werror` custom flags
-
-**fribidi**: Allow Windows platforms; gate tests on executable host
-
-**libbluray**: Allow Windows platforms
-
-**portaudio**: Allow Windows platforms; gate Unix-only backends
-
-**libopenmpt**: Allow Windows platforms
-
-**libsamplerate**: Enable MinGW builds (CMake+Ninja approach)
-
-## Motivation
-
-As I said, Qt6's multimedia stack (`qt3d -> qtmultimedia -> ffmpeg`) requires FFmpeg to cross-compile for MinGW. MSYS2 ships all these packages for mingw-w64, so I used them as reference.
-
-## Validation
-
-### Cross build (MinGW)
-`nix build .#pkgsCross.mingwW64.ffmpeg --no-link -L`
-`nix build .#pkgsCross.mingwW64.{libevent,unbound,gnutls,zvbi,libbluray,jack2,librist,openapv,cjson} --no-link -L`
-
-### Native build (regression check)
-`nix build .#ffmpeg --no-link -L`
-`nix build .#{libevent,unbound,gnutls,zvbi,libbluray,jack2,librist,openapv,cjson} --no-link -L`
-
-- Built on platform:
-  - [x] x86_64-linux (cross to mingwW64)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pk
-
+Reference: MSYS2 mingw-w64-termcap packaging.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476638
-base-commit: 08008e2e9cb08722df3eacb8697936e6c8bf82b3
+ .../te/termcap/fix-termcap-prototypes.patch   | 31 +++++++++++++++++++
+ .../te/termcap/fix-tparam1-prototype.patch    | 12 +++++++
+ pkgs/by-name/te/termcap/package.nix           |  4 +++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/te/termcap/fix-termcap-prototypes.patch
+ create mode 100644 pkgs/by-name/te/termcap/fix-tparam1-prototype.patch
+
+diff --git a/pkgs/by-name/te/termcap/fix-termcap-prototypes.patch b/pkgs/by-name/te/termcap/fix-termcap-prototypes.patch
+new file mode 100644
+index 000000000000..cb9b896e1a0f
+--- /dev/null
++++ b/pkgs/by-name/te/termcap/fix-termcap-prototypes.patch
+@@ -0,0 +1,31 @@
++--- a/termcap.c
+++++ b/termcap.c
++@@ -124,5 +124,5 @@
++ static char *term_entry;
++ 
++-static char *tgetst1 ();
+++static char *tgetst1 (char *ptr, char **area);
++ 
++ /* Search entry BP for capability CAP.
++@@ -306,7 +306,7 @@
++ void
++ tputs (str, nlines, outfun)
++      register char *str;
++      int nlines;
++-     register int (*outfun) ();
+++     register int (*outfun) (int);
++ {
++   register int padcount = 0;
++@@ -386,8 +386,8 @@
++ /* Forward declarations of static functions.  */
++ 
++-static int scan_file ();
++-static char *gobble_line ();
++-static int compare_contin ();
++-static int name_match ();
+++static int scan_file (char *str, int fd, struct termcap_buffer *bufp);
+++static char *gobble_line (int fd, struct termcap_buffer *bufp, char *append_end);
+++static int compare_contin (char *str1, char *str2);
+++static int name_match (char *line, char *name);
++ 
++ #ifdef VMS
+diff --git a/pkgs/by-name/te/termcap/fix-tparam1-prototype.patch b/pkgs/by-name/te/termcap/fix-tparam1-prototype.patch
+new file mode 100644
+index 000000000000..4e83871d27bb
+--- /dev/null
++++ b/pkgs/by-name/te/termcap/fix-tparam1-prototype.patch
+@@ -0,0 +1,12 @@
++--- a/tparam.c
+++++ b/tparam.c
++@@ -89,7 +89,7 @@
++ 
++    The fourth and following args to tparam serve as the parameter values.  */
++ 
++-static char *tparam1 ();
+++static char *tparam1 (char *string, char *outstring, int len, char *up, char *left, int *argp);
++ 
++ /* VARARGS 2 */
++ char *
++
+diff --git a/pkgs/by-name/te/termcap/package.nix b/pkgs/by-name/te/termcap/package.nix
+index a0cf6eaadeb6..af6f79e469c6 100644
+--- a/pkgs/by-name/te/termcap/package.nix
++++ b/pkgs/by-name/te/termcap/package.nix
+@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/msys2/MINGW-packages/raw/c6691ad1bd9d4c6823a18068ca0683c3e32ea005/mingw-w64-termcap/0001-tparam-replace-write-with-fprintf.patch";
+       hash = "sha256-R9XaLfa8fzQBt+M+uA1AFTvKYCeOWLUD/7GViazXwto=";
+     })
++    # Fix K&R-style forward declaration that breaks with newer compilers.
++    ./fix-tparam1-prototype.patch
++    # Fix remaining K&R-style forward declarations and callback prototypes.
++    ./fix-termcap-prototypes.patch
+   ];
+ 
+   outputs = [
