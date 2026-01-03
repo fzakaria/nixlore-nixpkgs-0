@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memento: 1.6.0 -> 1.7.0 + moved to by-name + OCR (optional) support
-Date: Sat, 03 Jan 2026 15:51:26 +0000
-Message-ID: <476399.rc2658989932@nixpkgs.nixlore.dev>
-In-Reply-To: <476399.rc2658853780@nixpkgs.nixlore.dev>
-References: <476399@nixpkgs.nixlore.dev> <476399.rc2658853780@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop
+Date: Sat, 03 Jan 2026 15:57:08 +0000
+Message-ID: <476331.c3707152686@nixpkgs.nixlore.dev>
+In-Reply-To: <476331@nixpkgs.nixlore.dev>
+References: <476331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476399#discussion_r2658989932
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476331#issuecomment-3707152686
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memento/package.nix b/pkgs/by-name/me/memento/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +      pyEnv = python3.withPackages (p: [
-> +        p.manga-ocr
-> +        p.jaconv
-> +      ]);
-> +    in
-> +    ''
-> +      wrapProgram "$out/bin/memento" \
-> +        --prefix PATH : "${yt-dlp}/bin" ${lib.optionalString withOcr "--suffix PYTHONPATH : \"${pyEnv}/${pyEnv.sitePackages}\""}
+should be fixed by #476347 which was also backported into stable
 
-nope. I found pyEnv made more sense but I changed it to python3.sitePackages as requested.
+btw. psure maintainers weren't pinged correctly
