@@ -1,45 +1,54 @@
-From: "Aiden Schembri" <aiden.schembri.23@um.edu.mt>
+From: "Vikingnope" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vesktop: remove patch https://github.com/Vencord/Vesktop/commit/d83aa6675eaf4701a5cec2f0bf9f9d2d7845710d
-Date: Sat, 03 Jan 2026 14:32:56 +0000
-Message-ID: <476611.patch.64534fd030f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vesktop: fix permission denied electron build
+Date: Sat, 03 Jan 2026 14:32:57 +0000
+Message-ID: <476611.patch.7dce95edc10f@nixpkgs.nixlore.dev>
 In-Reply-To: <476611@nixpkgs.nixlore.dev>
 References: <476611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476611/commits/64534fd030f5aee31ba3f913aa280330ccf2af3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476611/commits/7dce95edc10fc39c1e24b7157607a00168242c9f
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2659e308c81a9ac8311fc441ac09242287529735)
+(cherry picked from commit 2e21f6c5797fcccfc1e8eced873aea8401a71135)
 ---
- .../ve/vesktop/fix_read_only_settings.patch   | 19 -------------------
- 1 file changed, 19 deletions(-)
- delete mode 100644 pkgs/by-name/ve/vesktop/fix_read_only_settings.patch
+ pkgs/by-name/ve/vesktop/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vesktop/fix_read_only_settings.patch b/pkgs/by-name/ve/vesktop/fix_read_only_settings.patch
-deleted file mode 100644
-index f36a7e928099..000000000000
---- a/pkgs/by-name/ve/vesktop/fix_read_only_settings.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--diff --git a/src/main/settings.ts b/src/main/settings.ts
--index 6fad97f..dfc64e3 100644
----- a/src/main/settings.ts
--+++ b/src/main/settings.ts
--@@ -26,8 +26,12 @@ function loadSettings<T extends object = any>(file: string, name: string) {
-- 
--     const store = new SettingsStore(settings);
--     store.addGlobalChangeListener(o => {
---        mkdirSync(dirname(file), { recursive: true });
---        writeFileSync(file, JSON.stringify(o, null, 4));
--+        try {
--+            mkdirSync(dirname(file), { recursive: true });
--+            writeFileSync(file, JSON.stringify(o, null, 4));
--+        } catch (e) {
--+            console.error("Nix: Failed to write settings.", e);
--+        }
--     });
-- 
--     return store;
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index f6c9f3c1c639..5c370f7da788 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -88,11 +88,16 @@ stdenv.mkDerivation (finalAttrs: {
+     export CSC_IDENTITY_AUTO_DISCOVERY=false
+   '';
+ 
+-  # electron builds must be writable on darwin
+-  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    cp -r ${electron.dist}/Electron.app .
+-    chmod -R u+w Electron.app
+-  '';
++  # electron builds must be writable
++  preBuild =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      cp -r ${electron.dist}/Electron.app .
++      chmod -R u+w Electron.app
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      cp -r ${electron.dist} electron-dist
++      chmod -R u+w electron-dist
++    '';
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -101,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pnpm exec electron-builder \
+       --dir \
+       -c.asarUnpack="**/*.node" \
+-      -c.electronDist=${if stdenv.hostPlatform.isDarwin then "." else electron.dist} \
++      -c.electronDist=${if stdenv.hostPlatform.isDarwin then "." else "electron-dist"} \
+       -c.electronVersion=${electron.version}
+ 
+     runHook postBuild
