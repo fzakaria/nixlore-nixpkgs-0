@@ -1,217 +1,43 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] welle-io: move to by-name
-Date: Sat, 03 Jan 2026 01:42:04 +0000
-Message-ID: <476463.patch.badd54e68e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] wireshark-qt: create alias
+Date: Sat, 03 Jan 2026 01:42:05 +0000
+Message-ID: <476463.patch.2f3eb7881cab@nixpkgs.nixlore.dev>
 In-Reply-To: <476463@nixpkgs.nixlore.dev>
 References: <476463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/badd54e68e48f8ed3522528dbb766259f19d1def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/2f3eb7881cab87f9232d63f3239b981cd6fd6d62
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/welle-io/default.nix | 87 --------------------
- pkgs/by-name/we/welle-io/package.nix         | 83 +++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 83 insertions(+), 89 deletions(-)
- delete mode 100644 pkgs/applications/radio/welle-io/default.nix
- create mode 100644 pkgs/by-name/we/welle-io/package.nix
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/radio/welle-io/default.nix b/pkgs/applications/radio/welle-io/default.nix
-deleted file mode 100644
-index ba6a49a7e710..000000000000
---- a/pkgs/applications/radio/welle-io/default.nix
-+++ /dev/null
-@@ -1,87 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--  pkg-config,
--  wrapQtAppsHook,
--  qtbase,
--  qtcharts,
--  qtmultimedia,
--  qt5compat,
--  faad2,
--  rtl-sdr,
--  soapysdr-with-plugins,
--  libusb-compat-0_1,
--  fftwSinglePrec,
--  lame,
--  mpg123,
--  unixtools,
--  withFlac ? true,
--  flac,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "welle-io";
--  version = "2.7";
--
--  src = fetchFromGitHub {
--    owner = "AlbrechtL";
--    repo = "welle.io";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-+xjwvxFrv++XF6Uhm/ZwkseuToz3LtqCfTD18GiwNyw=";
--  };
--
--  patches = [
--    # https://github.com/AlbrechtL/welle.io/pull/853
--    (fetchpatch {
--      name = "cmake3_16.patch";
--      url = "https://github.com/AlbrechtL/welle.io/commit/c7581c251b5fe2408b45365e0f2c5efc7f01fd19.patch";
--      hash = "sha256-e282lwCstwsRFGCtFT39CBn1jTvkA9bxa5t6Nk8mc98=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapQtAppsHook
--    unixtools.xxd
--  ];
--
--  buildInputs = [
--    faad2
--    fftwSinglePrec
--    lame
--    libusb-compat-0_1
--    mpg123
--    qtbase
--    qtcharts
--    qtmultimedia
--    qt5compat
--    rtl-sdr
--    soapysdr-with-plugins
--  ]
--  ++ lib.optional withFlac flac;
--
--  cmakeFlags = [
--    "-DRTLSDR=true"
--    "-DSOAPYSDR=true"
--  ]
--  ++ lib.optional withFlac "-DFLAC=true";
--
--  meta = {
--    description = "DAB/DAB+ Software Radio";
--    homepage = "https://www.welle.io/";
--    maintainers = with lib.maintainers; [
--      ck3d
--      markuskowa
--    ];
--    license = lib.licenses.gpl2Only;
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--    ]
--    ++ lib.platforms.darwin;
--  };
--})
-diff --git a/pkgs/by-name/we/welle-io/package.nix b/pkgs/by-name/we/welle-io/package.nix
-new file mode 100644
-index 000000000000..623eff5967c0
---- /dev/null
-+++ b/pkgs/by-name/we/welle-io/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  pkg-config,
-+  qt6,
-+  faad2,
-+  rtl-sdr,
-+  soapysdr-with-plugins,
-+  libusb-compat-0_1,
-+  fftwSinglePrec,
-+  lame,
-+  mpg123,
-+  unixtools,
-+  withFlac ? true,
-+  flac,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "welle-io";
-+  version = "2.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "AlbrechtL";
-+    repo = "welle.io";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+xjwvxFrv++XF6Uhm/ZwkseuToz3LtqCfTD18GiwNyw=";
-+  };
-+
-+  patches = [
-+    # https://github.com/AlbrechtL/welle.io/pull/853
-+    (fetchpatch {
-+      name = "cmake3_16.patch";
-+      url = "https://github.com/AlbrechtL/welle.io/commit/c7581c251b5fe2408b45365e0f2c5efc7f01fd19.patch";
-+      hash = "sha256-e282lwCstwsRFGCtFT39CBn1jTvkA9bxa5t6Nk8mc98=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+    unixtools.xxd
-+  ];
-+
-+  buildInputs = [
-+    faad2
-+    fftwSinglePrec
-+    lame
-+    libusb-compat-0_1
-+    mpg123
-+    qt6.qtbase
-+    qt6.qtcharts
-+    qt6.qtmultimedia
-+    qt6.qt5compat
-+    rtl-sdr
-+    soapysdr-with-plugins
-+  ]
-+  ++ lib.optional withFlac flac;
-+
-+  cmakeFlags = [
-+    "-DRTLSDR=true"
-+    "-DSOAPYSDR=true"
-+  ]
-+  ++ lib.optional withFlac "-DFLAC=true";
-+
-+  meta = {
-+    description = "DAB/DAB+ Software Radio";
-+    homepage = "https://www.welle.io/";
-+    maintainers = with lib.maintainers; [
-+      ck3d
-+      markuskowa
-+    ];
-+    license = lib.licenses.gpl2Only;
-+    platforms = [
-+      "x86_64-linux"
-+      "i686-linux"
-+    ]
-+    ++ lib.platforms.darwin;
-+  };
-+})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8228ce183e11..c4314dfc31d1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1867,6 +1867,7 @@ mapAliases {
+   wineWayland = throw "'wineWayland' has been renamed to/replaced by 'wine-wayland'"; # Converted to throw 2025-10-27
+   wingpanel-indicator-ayatana = throw "'wingpanel-indicator-ayatana' has been removed as it is archived upstream and doesn't work with pantheon 8 and onwards. Use wingpanel-indicator-namarupa instead"; # Added 2026-01-14
+   winhelpcgi = throw "'winhelpcgi' has been removed as it was unmaintained upstream and broken with GCC 14"; # Added 2025-06-14
++  wireshark-qt = warnAlias "'wireshark-qt' has been renamed to/replaced by 'wireshark'" wireshark; # Added 2026-01-23
+   wkhtmltopdf-bin = throw "'wkhtmltopdf-bin' has been renamed to/replaced by 'wkhtmltopdf'"; # Converted to throw 2025-10-27
+   wlx-overlay-s = throw "'wlx-overlay-s' and 'wayvr-dashboard' have been merged into a single application. Please switch to 'wayvr'"; # Added 2026-01-09
+   wmii_hg = throw "'wmii_hg' has been renamed to/replaced by 'wmii'"; # Converted to throw 2025-10-27
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bac6de25f7fe..7dd77b6608a9 100644
+index 7dd77b6608a9..27a98bd017f9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10121,8 +10121,6 @@ with pkgs;
-     fftw = fftwSinglePrec;
-   };
- 
--  welle-io = qt6Packages.callPackage ../applications/radio/welle-io { };
--
+@@ -10124,7 +10124,6 @@ with pkgs;
    wireshark = qt6Packages.callPackage ../applications/networking/sniffers/wireshark {
      libpcap = libpcap.override { withBluez = stdenv.hostPlatform.isLinux; };
    };
+-  wireshark-qt = wireshark;
+ 
+   qtwirediff = qt6Packages.callPackage ../applications/networking/sniffers/qtwirediff { };
+ 
