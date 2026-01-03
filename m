@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.llama-index-core: 0.14.8 -> 0.14.12
-Date: Sat, 03 Jan 2026 21:33:22 +0000
-Message-ID: <476714.patch.540fc813466f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.llama-index-core: remove disabled
+Date: Sat, 03 Jan 2026 21:33:23 +0000
+Message-ID: <476714.patch.920ea3e8efa8@nixpkgs.nixlore.dev>
 In-Reply-To: <476714@nixpkgs.nixlore.dev>
 References: <476714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476714/commits/540fc813466fa86269fe1916c83d2c41a1fe704e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476714/commits/920ea3e8efa8d6c5e1444ee72b5ef3b01ecbd8d8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/llama-index-core/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index c89f08e475c9..5c9d8efd22fb 100644
+index 5c9d8efd22fb..3abc057181ab 100644
 --- a/pkgs/development/python-modules/llama-index-core/default.nix
 +++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.14.8";
-+  version = "0.14.12";
+@@ -25,7 +25,6 @@
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+   pyvis,
+   pyyaml,
+   requests,
+@@ -42,8 +41,6 @@ buildPythonPackage rec {
+   version = "0.14.12";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "run-llama";
      repo = "llama_index";
-     tag = "v${version}";
--    hash = "sha256-wjw2XTRK1qjfNzndC7q197rU8PVtD8SI7FR4Skary+E=";
-+    hash = "sha256-grF9IToAMc3x5/40+u3lHU9RyjROWu1e3M6N1owq0f4=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
