@@ -1,77 +1,54 @@
 From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.alphaessopenapi: init at 0.0.17
-Date: Sat, 03 Jan 2026 14:59:38 +0000
-Message-ID: <476619.patch.18f3e8008fed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.alphaess: ini at 0.7.3
+Date: Sat, 03 Jan 2026 14:59:39 +0000
+Message-ID: <476619.patch.86c5c2375573@nixpkgs.nixlore.dev>
 In-Reply-To: <476619@nixpkgs.nixlore.dev>
 References: <476619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476619/commits/18f3e8008fed233266031a7cb291f5b5273303f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476619/commits/86c5c23755737a546f029efdac535ff8ba11b1f2
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../alphaessopenapi/default.nix               | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/alphaessopenapi/default.nix
+ .../custom-components/alphaess/default.nix    | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/alphaess/default.nix
 
-diff --git a/pkgs/development/python-modules/alphaessopenapi/default.nix b/pkgs/development/python-modules/alphaessopenapi/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/alphaess/default.nix b/pkgs/servers/home-assistant/custom-components/alphaess/default.nix
 new file mode 100644
-index 000000000000..f0a28f9c2fce
+index 000000000000..0843db1e9e07
 --- /dev/null
-+++ b/pkgs/development/python-modules/alphaessopenapi/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/servers/home-assistant/custom-components/alphaess/default.nix
+@@ -0,0 +1,29 @@
 +{
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
 +  lib,
-+  setuptools,
-+  aiohttp,
-+  voluptuous,
++  alphaessopenapi,
 +}:
-+buildPythonPackage rec {
-+  pname = "alphaess";
-+  version = "0.0.17";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "CharlesGillanders";
++  domain = "alphaess";
++  version = "0.7.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "CharlesGillanders";
-+    repo = "alphaess-openAPI";
-+    tag = version;
-+    sha256 = "sha256-ECOL1fCJDL9OEDKElw9yAzF5SF3RB/6TrgK26ddtSzw=";
++    repo = "homeassistant-alphaESS";
++    tag = "v${version}";
++    hash = "sha256-xLZDmJMomk+C3l8+Of85vkbwrjQUnGlYL/UL31Kn5gc=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
 +  dependencies = [
-+    aiohttp
-+    voluptuous
-+  ];
-+
-+  pythonImportsCheck = [
-+    "alphaess"
++    alphaessopenapi
 +  ];
 +
 +  meta = {
-+    homepage = "https://github.com/CharlesGillanders/alphaess-openAPI";
-+    description = "Library that uses the Alpha ESS Open API to retrieve data on your Alpha ESS inverter, photovoltaic panels, and battery";
++    description = "Monitor your energy generation, storage, and usage data using the official API from Alpha ESS";
++    homepage = "https://github.com/CharlesGillanders/homeassistant-alphaESS";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ benediktbroich ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6bb7a027f12..c48f4947147f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -690,6 +690,8 @@ self: super: with self; {
- 
-   alpha-vantage = callPackage ../development/python-modules/alpha-vantage { };
- 
-+  alphaessopenapi = callPackage ../development/python-modules/alphaessopenapi { };
-+
-   altair = callPackage ../development/python-modules/altair { };
- 
-   altcha = callPackage ../development/python-modules/altcha { };
