@@ -1,15 +1,17 @@
-From: "sowdowdow" <sowdowdow@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synology-drive-client: 3.5.1-16101 -> 4.0.1-17885
-Date: Sat, 03 Jan 2026 14:56:14 +0000
-Message-ID: <474063.c3707108441@nixpkgs.nixlore.dev>
-In-Reply-To: <474063@nixpkgs.nixlore.dev>
-References: <474063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi-cli: 0.0.8 -> 0.0.20
+Date: Sat, 03 Jan 2026 16:42:02 +0000
+Message-ID: <474303.c3707184639@nixpkgs.nixlore.dev>
+In-Reply-To: <474303@nixpkgs.nixlore.dev>
+References: <474303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474063#issuecomment-3707108441
-X-GitHub-Login: sowdowdow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474303#issuecomment-3707184639
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated DSM and now i can't connect anymore, I pretty sure not to be the only one so this PR is important !
+This is going to take a while :sweat_smile:
+
+https://github.com/user-attachments/assets/da29a0cc-535e-49e5-9349-ca67bf9415db
