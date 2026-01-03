@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse-sounds-manager: 2.0.4.872 -> 2.1.1.912
-Date: Sat, 03 Jan 2026 02:14:07 +0000
-Message-ID: <474405.merged.1767406447@nixpkgs.nixlore.dev>
-In-Reply-To: <474405@nixpkgs.nixlore.dev>
-References: <474405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gurk-rs: 0.6.4 -> 0.8.0
+Date: Sat, 03 Jan 2026 02:40:21 +0000
+Message-ID: <474301.c3706627037@nixpkgs.nixlore.dev>
+In-Reply-To: <474301@nixpkgs.nixlore.dev>
+References: <474301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474301#issuecomment-3706627037
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5af82deaf895a180be4326be133bd8bbda647c00.
+Looks like this may need to be merged after #475478
+
+Could you rebase onto my branch?  I guess the order could be either way, but it makes more sense for my fix to be applied before the bump.
