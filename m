@@ -1,50 +1,93 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iprover: 3.8.1 -> 3.9.2
-Date: Sat, 03 Jan 2026 14:19:08 +0000
-Message-ID: <476606.patch.6760abbd3d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <476606@nixpkgs.nixlore.dev>
-References: <476606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uutils-diffutils: 0.4.2 -> 0.5.0, add installCheckPhase, fix `meta.changelog`
+Date: Sat, 03 Jan 2026 14:21:01 +0000
+Message-ID: <476602.c3707085956@nixpkgs.nixlore.dev>
+In-Reply-To: <476602@nixpkgs.nixlore.dev>
+References: <476602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476606/commits/6760abbd3d6c2c8a1e4ff2e0fa9dbe8e61af3e30
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476602#issuecomment-3707085956
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/iprover/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ip/iprover/package.nix b/pkgs/by-name/ip/iprover/package.nix
-index 7546522b33a7..e211ee4eb5ee 100644
---- a/pkgs/by-name/ip/iprover/package.nix
-+++ b/pkgs/by-name/ip/iprover/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation {
-   pname = "iprover";
--  version = "3.8.1";
-+  version = "3.9.2";
- 
-   src = fetchFromGitLab {
-     owner = "korovin";
-     repo = "iprover";
--    rev = "f61edb113b705606c7314dc4dce0687832c3169f";
--    hash = "sha256-XXqbEoYKjoktE3ZBEIEFjLhA1B75zhnfPszhe8SvbI8=";
-+    rev = "v3.9.2";
-+    hash = "sha256-CbqPtP2pKLFgo67EF0IhvIdv1dAog2vb3Es0asmmSyY=";
-   };
- 
-   postPatch = ''
-@@ -45,6 +45,10 @@ stdenv.mkDerivation {
- 
-   preConfigure = "patchShebangs .";
- 
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-std=gnu17";
-+  };
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p "$out/bin"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476602`
+Commit: [`b87358b0a2d8f904eb2798534d8797c48ded7e35`](https://github.com/NixOS/nixpkgs/commit/b87358b0a2d8f904eb2798534d8797c48ded7e35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b87358b0a2d8f904eb2798534d8797c48ded7e35..pull/476602/head))
+Merge: [`9522becaf84971bbe557695e9c130fdf6db07b80`](https://github.com/NixOS/nixpkgs/commit/9522becaf84971bbe557695e9c130fdf6db07b80)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/20678233323
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-476602-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/nglfk2ixmvpnv2p91b7z4h8xf9nyfsib-uutils-diffutils-0.5.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-476602-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/5wm8nms1brdzdbsq0rc77x9qadk443j3-uutils-diffutils-0.5.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-476602-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/8zn8pbd72cq1ayd68dg4xmwlzcfr81qn-uutils-diffutils-0.5.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-476602-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/gd597gqg8b7szkvp6zhhyhzl8dsf6cqq-uutils-diffutils-0.5.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uutils-diffutils
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uutils-diffutils
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- uutils-diffutils
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- uutils-diffutils
