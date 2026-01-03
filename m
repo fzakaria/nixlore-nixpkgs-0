@@ -1,52 +1,27 @@
-From: "Lucy" <lucy@lucy.giving>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelorama: 1.1.5 -> 1.1.8
-Date: Sat, 03 Jan 2026 03:49:26 +0000
-Message-ID: <476493.patch.53d2d9ecb0ac@nixpkgs.nixlore.dev>
-In-Reply-To: <476493@nixpkgs.nixlore.dev>
-References: <476493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: import upstream patches for gcc15 compat
+Date: Sat, 03 Jan 2026 03:50:34 +0000
+Message-ID: <476147.rc2658692149@nixpkgs.nixlore.dev>
+In-Reply-To: <476147.patch.1abbbc0ae5f2@nixpkgs.nixlore.dev>
+References: <476147@nixpkgs.nixlore.dev> <476147.patch.1abbbc0ae5f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476493/commits/53d2d9ecb0ac74a57b2a88eaf8ca328a621fd1ce
-X-GitHub-Login: lesbianlucy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476147#discussion_r2658692149
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixelorama/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+> @@ -56,11 +56,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +      url = "https://gitlab.com/embeddable-common-lisp/ecl/-/commit/5ec9e02f6db9694dcdef7574036f1e320d64a8af.patch";
+> +      sha256 = "sha256-ZRah0IqOt6OQZGqlCq0RKiToyxsRXQEXAiSUGgqZnKU=";
+> +    })
+>    ];
+>  
+>    configureFlags = [
+> -    # Fix build with gcc15
+> -    "CFLAGS=-std=gnu17"
 
-diff --git a/pkgs/by-name/pi/pixelorama/package.nix b/pkgs/by-name/pi/pixelorama/package.nix
-index 6d3063de2812..4bfcc81eea7c 100644
---- a/pkgs/by-name/pi/pixelorama/package.nix
-+++ b/pkgs/by-name/pi/pixelorama/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  godot_4_4,
-+  godot_4_5,
-   nix-update-script,
- }:
- 
-@@ -16,17 +16,17 @@ let
-     presets.${stdenv.hostPlatform.system}
-       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
--  godot = godot_4_4;
-+  godot = godot_4_5;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pixelorama";
--  version = "1.1.5";
-+  version = "1.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "Orama-Interactive";
-     repo = "Pixelorama";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5ODSGZM39FO+6tTLoosnrf5ngh+fSHpNsphTgjlux48=";
-+    hash = "sha256-21DNwr5D8Bl2fkMnOtyB3tZrYS/1yZAxo9OkCqV+SYs=";
-   };
- 
-   strictDeps = true;
+Looks like we have to explicitly set `"CFLAGS=-std=gnu23"` with these patches. ecl now fails with clang because clang is still using c17: https://hydra.nixos.org/build/318300411
