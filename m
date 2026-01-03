@@ -1,27 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cargo-codspeed: 3.0.5 -> 4.2.0, modernize, adopt
-Date: Sat, 03 Jan 2026 23:05:20 +0000
-Message-ID: <476212.rc2659201002@nixpkgs.nixlore.dev>
-In-Reply-To: <476212.rc2659197433@nixpkgs.nixlore.dev>
-References: <476212@nixpkgs.nixlore.dev> <476212.rc2659197433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: 1.8.9-unstable-2024-12-09 -> 1.9.6
+Date: Sat, 03 Jan 2026 23:05:27 +0000
+Message-ID: <476118.c3707431438@nixpkgs.nixlore.dev>
+In-Reply-To: <476118@nixpkgs.nixlore.dev>
+References: <476118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212#discussion_r2659201002
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476118#issuecomment-3707431438
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/cel-spec/package.nix b/pkgs/by-name/ce/cel-spec/package.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "cel-spec";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-D9NHnQerquU2nDhDIheHmzV2FUwKi+MfTO+sehMXudg=";
-> +  };
-> +
-> +  vendorHash = "sha256-7Ngemih4jRO6VHSH2QxU/p1Q/E/ukUZ5wuUbZzRj6kA=";
-
-This snuck in unintentionally oops. I tinkered a bit around with `cel-go` and forgot that I still had the changes in my current work-tree. I don't know how I missed this...
+Somewhat relevant to #475479 (although an update is a good idea anyway)
