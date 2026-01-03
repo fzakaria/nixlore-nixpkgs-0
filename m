@@ -1,21 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neverball: add support for darwin
-Date: Sat, 03 Jan 2026 07:53:40 +0000
-Message-ID: <475399.rc2658787406@nixpkgs.nixlore.dev>
-In-Reply-To: <475399.patch.2ce53c31d230@nixpkgs.nixlore.dev>
-References: <475399@nixpkgs.nixlore.dev> <475399.patch.2ce53c31d230@nixpkgs.nixlore.dev>
+Subject: Re: Some packages may fail to compile with GCC 15
+Date: Sat, 03 Jan 2026 08:03:23 +0000
+Message-ID: <475479.c3706878123@nixpkgs.nixlore.dev>
+In-Reply-To: <475479@nixpkgs.nixlore.dev>
+References: <475479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475399#discussion_r2658787406
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475479#issuecomment-3706878123
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
-> @@ -74,6 +111,6 @@ stdenv.mkDerivation rec {
->        gpl3Only
->      ];
->      maintainers = [ ];
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please add yourself to maintainers
+https://discourse.nixos.org/t/specify-a-compiler-for-packages-built-with-bazel/73933/1
