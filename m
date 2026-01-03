@@ -1,15 +1,15 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 12.15.0 -> 12.16.0
-Date: Sat, 03 Jan 2026 17:52:13 +0000
-Message-ID: <476618.c3707238778@nixpkgs.nixlore.dev>
-In-Reply-To: <476618@nixpkgs.nixlore.dev>
-References: <476618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sat, 03 Jan 2026 17:54:12 +0000
+Message-ID: <476644.c3707240025@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476618#issuecomment-3707238778
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3707240025
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+it may be fixable with `writableTmpDirAsHomeHook` ?
