@@ -1,83 +1,57 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-editor: 29.4.0 -> 29.6.0
-Date: Sat, 03 Jan 2026 22:19:35 +0000
-Message-ID: <476678.c3707407891@nixpkgs.nixlore.dev>
-In-Reply-To: <476678@nixpkgs.nixlore.dev>
-References: <476678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bird3: 3.1.4 -> 3.2.0
+Date: Sat, 03 Jan 2026 22:19:53 +0000
+Message-ID: <476722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476678#issuecomment-3707407891
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476722
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting the following when compiling with `withWhisper`
-```
-/nix/store/cl88v2m1y5q3k6jlkq5jjf73nmfgl1px-binutils-2.44/bin/ld: cannot find -lggml-cpu: No such file or directory
-```
+Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v3.2.0/NEWS
 
-Here are the files of `whisper-cpp` on `x86_64-linux`:
-```
-$ dir -R
-.:
-bin  include  lib
+Supersedes #469886
 
-./bin:
-libggml-cpu-alderlake.so  libggml-cpu-icelake.so      libggml-cpu-sapphirerapids.so  libggml-cpu-sse42.so  vad-speech-segments	whisper-cli	 whisper-cpp-download-ggml-model  whisper-server  whisper-talk-llama
-libggml-cpu-haswell.so	  libggml-cpu-sandybridge.so  libggml-cpu-skylakex.so	     libggml-cpu-x64.so    whisper-bench	whisper-command  whisper-quantize		  whisper-stream
+## Things done
 
-./include:
-ggml-alloc.h  ggml-backend.h  ggml-blas.h  ggml-cann.h	ggml-cpp.h  ggml-cpu.h	ggml-cuda.h  ggml.h  ggml-metal.h  ggml-opt.h  ggml-rpc.h  ggml-sycl.h	ggml-vulkan.h  ggml-webgpu.h  gguf.h  whisper.h
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-./lib:
-cmake  libggml-base.so	libggml.so  libwhisper.so  libwhisper.so.1  libwhisper.so.1.8.2  pkgconfig
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-./lib/cmake:
-ggml  whisper
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-./lib/cmake/ggml:
-ggml-config.cmake  ggml-version.cmake
+---
 
-./lib/cmake/whisper:
-whisper-config.cmake  whisper-version.cmake
+Add a :+1: [reaction] to [pull requests you find important].
 
-./lib/pkgconfig:
-whisper.pc
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-And here are the files of `whisper-cpp` on `aarch64-linux`:
-
-```
-dir -R
-.:
-bin  include  lib
-
-./bin:
-vad-speech-segments  whisper-bench  whisper-cli  whisper-command  whisper-cpp-download-ggml-model  whisper-quantize  whisper-server  whisper-stream  whisper-talk-llama
-
-./include:
-ggml-alloc.h  ggml-backend.h  ggml-blas.h  ggml-cann.h	ggml-cpp.h  ggml-cpu.h	ggml-cuda.h  ggml.h  ggml-metal.h  ggml-opt.h  ggml-rpc.h  ggml-sycl.h	ggml-vulkan.h  ggml-webgpu.h  gguf.h  whisper.h
-
-./lib:
-cmake  libggml-base.so	libggml-cpu.so	libggml.so  libwhisper.so  libwhisper.so.1  libwhisper.so.1.8.2  pkgconfig
-
-./lib/cmake:
-ggml  whisper
-
-./lib/cmake/ggml:
-ggml-config.cmake  ggml-version.cmake
-
-./lib/cmake/whisper:
-whisper-config.cmake  whisper-version.cmake
-
-./lib/pkgconfig:
-whisper.pc
-```
-
-these are pretty different
-
-maybe this is the difference:
-https://github.com/NixOS/nixpkgs/blob/63e2e276b89540dcb1cc09ac2b13c3ba1ce1a491/pkgs/by-name/wh/whisper-cpp/package.nix#L133-L136
-
-I got no idea how these libraries even work, so I won't really be able to help much more.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476722
+base-commit: da7f1204034c6decd092579dd933e6565f61704c
