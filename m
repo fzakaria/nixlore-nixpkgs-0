@@ -1,43 +1,15 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: added schema to build-result
-Date: Sat, 03 Jan 2026 01:06:40 +0000
-Message-ID: <476453.patch.40458da6071a@nixpkgs.nixlore.dev>
-In-Reply-To: <476453@nixpkgs.nixlore.dev>
-References: <476453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] immich: use vips_8_17
+Date: Sat, 03 Jan 2026 01:08:09 +0000
+Message-ID: <476371.closed.1767402489@nixpkgs.nixlore.dev>
+In-Reply-To: <476371@nixpkgs.nixlore.dev>
+References: <476371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476453/commits/40458da6071a43215517269453c7f578d8f7435c
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476371
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: figsoda <figsoda@pm.me>
----
- pkgs/by-name/bi/biome/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index c279551ba223..a0450646621b 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -51,6 +51,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     INSTA_UPDATE = "no";
-   };
- 
-+  postInstall = ''
-+    # Installs biome schema aside with the package
-+    install -Dm644 packages/@biomejs/biome/configuration_schema.json $out/share/schema.json
-+  '';
-+
-   preCheck = ''
-     # tests assume git repository
-     git init
-@@ -69,6 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       isabelroses
-       wrbbz
-+      eveeifyeve # Schema
-     ];
-     mainProgram = "biome";
-   };
+Closed without merging.
