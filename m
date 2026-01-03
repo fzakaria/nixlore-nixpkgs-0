@@ -1,29 +1,30 @@
-From: "kkllffaa" <68471730+kkllffaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangohud: add mainProgram
-Date: Sat, 03 Jan 2026 16:57:54 +0000
-Message-ID: <476650.patch.0170545d7d55@nixpkgs.nixlore.dev>
-In-Reply-To: <476650@nixpkgs.nixlore.dev>
-References: <476650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/audit{,d}: add `package` option
+Date: Sat, 03 Jan 2026 16:58:10 +0000
+Message-ID: <476568.c3707200156@nixpkgs.nixlore.dev>
+In-Reply-To: <476568@nixpkgs.nixlore.dev>
+References: <476568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476650/commits/0170545d7d55cc7d2ec8fa0176804b8c4643f275
-X-GitHub-Login: kkllffaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476568#issuecomment-3707200156
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/mangohud/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+anyway, which one's better?
+1. via options
+```nix
+options.security.audit.package.default = config.security.auditd.package;
+```
+2. via config (but mention in the option description)
+```nix
+config = {
+  security.audit = {
+    enable = mkDefault true; # original line
+    package = mkDefault config.security.auditd.package;
+  };
+};
+```
 
-diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-index d8481387503f..767c95770940 100644
---- a/pkgs/tools/graphics/mangohud/default.nix
-+++ b/pkgs/tools/graphics/mangohud/default.nix
-@@ -248,5 +248,6 @@ stdenv.mkDerivation (finalAttrs: {
-       kira-bruneau
-       zeratax
-     ];
-+    mainProgram = "mangohud";
-   };
- })
+i'll leave it to the reviewers
