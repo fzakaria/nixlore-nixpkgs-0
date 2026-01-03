@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geonkick: 3.6.2 -> 3.7.0
-Date: Sat, 03 Jan 2026 02:44:22 +0000
-Message-ID: <476439.c3706629423@nixpkgs.nixlore.dev>
-In-Reply-To: <476439@nixpkgs.nixlore.dev>
-References: <476439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filterpath: 1.0.3 -> 1.0.4
+Date: Sat, 03 Jan 2026 02:48:44 +0000
+Message-ID: <476477.c3706632066@nixpkgs.nixlore.dev>
+In-Reply-To: <476477@nixpkgs.nixlore.dev>
+References: <476477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476439#issuecomment-3706629423
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476477#issuecomment-3706632066
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 476477`
+Commit: [`cacaf6d7b154d25d3f84cd32a217dc8cd5a42e38`](https://github.com/NixOS/nixpkgs/commit/cacaf6d7b154d25d3f84cd32a217dc8cd5a42e38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cacaf6d7b154d25d3f84cd32a217dc8cd5a42e38..pull/476477/head))
+Merge: [`67c44e9c01dbad21e3e7c6ebbd28852d3e4d3ff3`](https://github.com/NixOS/nixpkgs/commit/67c44e9c01dbad21e3e7c6ebbd28852d3e4d3ff3)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/20671091621
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filterpath
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filterpath
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- filterpath
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- filterpath
