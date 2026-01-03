@@ -1,174 +1,142 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] ausweisapp: move to by-name
-Date: Sat, 03 Jan 2026 01:41:59 +0000
-Message-ID: <476463.patch.c893ad8b09b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] calcmysky: move to by-name
+Date: Sat, 03 Jan 2026 01:42:00 +0000
+Message-ID: <476463.patch.1778c8ed15d1@nixpkgs.nixlore.dev>
 In-Reply-To: <476463@nixpkgs.nixlore.dev>
 References: <476463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/c893ad8b09b91b1b71b44b044859842ad3b1719a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/1778c8ed15d1cf21df8dbfd76a1816b1d68e4da1
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ausweisapp/default.nix | 66 -------------------
- pkgs/by-name/au/ausweisapp/package.nix        | 61 +++++++++++++++++
+ .../science/astronomy/calcmysky/default.nix   | 48 -------------------
+ pkgs/by-name/ca/calcmysky/package.nix         | 47 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 61 insertions(+), 68 deletions(-)
- delete mode 100644 pkgs/applications/misc/ausweisapp/default.nix
- create mode 100644 pkgs/by-name/au/ausweisapp/package.nix
+ 3 files changed, 47 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/applications/science/astronomy/calcmysky/default.nix
+ create mode 100644 pkgs/by-name/ca/calcmysky/package.nix
 
-diff --git a/pkgs/applications/misc/ausweisapp/default.nix b/pkgs/applications/misc/ausweisapp/default.nix
+diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
 deleted file mode 100644
-index e5396ceae468..000000000000
---- a/pkgs/applications/misc/ausweisapp/default.nix
+index 5c961c99a85c..000000000000
+--- a/pkgs/applications/science/astronomy/calcmysky/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  testers,
 -  cmake,
--  pkg-config,
 -  wrapQtAppsHook,
--  pcsclite,
--  qtscxml,
--  qtsvg,
--  qttools,
--  qtwayland,
--  qtwebsockets,
--  gitUpdater,
+-  glm,
+-  eigen,
+-  qtbase,
+-  stellarium,
 -}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "ausweisapp";
--  version = "2.4.0";
+-
+-stdenv.mkDerivation rec {
+-  pname = "calcmysky";
+-  version = "0.4.0";
 -
 -  src = fetchFromGitHub {
--    owner = "Governikus";
--    repo = "AusweisApp2";
--    rev = finalAttrs.version;
--    hash = "sha256-vMvCnYSj7y6ETGoudV1YJwI2bibXePSkR4nQ4T5HqTo=";
+-    owner = "10110111";
+-    repo = "CalcMySky";
+-    tag = "v${version}";
+-    hash = "sha256-AuDHLgOS+Cu2xSJQVi8XfrINoh18STP1ox7JElafW3k=";
 -  };
 -
 -  nativeBuildInputs = [
 -    cmake
--    pkg-config
 -    wrapQtAppsHook
 -  ];
--
--  # The build scripts copy the entire translations directory from Qt
--  # which ends up being read-only because it's in the store.
--  preBuild = ''
--    chmod +w resources/translations
--  '';
--
 -  buildInputs = [
--    pcsclite
--    qtscxml
--    qtsvg
--    qttools
--    qtwayland
--    qtwebsockets
+-    glm
+-    eigen
+-    qtbase
 -  ];
 -
--  passthru = {
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      command = "QT_QPA_PLATFORM=offscreen ${finalAttrs.meta.mainProgram} --version";
--    };
--    updateScript = gitUpdater { };
+-  cmakeFlags = [ "-DQT_VERSION=6" ];
+-
+-  doCheck = true;
+-
+-  passthru.tests = {
+-    inherit stellarium;
 -  };
 -
 -  meta = {
--    description = "Official authentication app for German ID card and residence permit";
--    downloadPage = "https://github.com/Governikus/AusweisApp2/releases";
--    homepage = "https://www.ausweisapp.bund.de/open-source-software";
--    license = lib.licenses.eupl12;
--    mainProgram = "AusweisApp";
--    maintainers = with lib.maintainers; [ b4dm4n ];
--    platforms = lib.platforms.linux;
+-    description = "Simulator of light scattering by planetary atmospheres";
+-    homepage = "https://github.com/10110111/CalcMySky";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ nickcao ];
 -  };
--})
-diff --git a/pkgs/by-name/au/ausweisapp/package.nix b/pkgs/by-name/au/ausweisapp/package.nix
+-}
+diff --git a/pkgs/by-name/ca/calcmysky/package.nix b/pkgs/by-name/ca/calcmysky/package.nix
 new file mode 100644
-index 000000000000..b69dfd9318c1
+index 000000000000..aa0f2562fcf8
 --- /dev/null
-+++ b/pkgs/by-name/au/ausweisapp/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/ca/calcmysky/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  testers,
 +  cmake,
-+  pkg-config,
 +  qt6,
-+  pcsclite,
-+  gitUpdater,
++  glm,
++  eigen,
++  stellarium,
 +}:
++
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ausweisapp";
-+  version = "2.4.0";
++  pname = "calcmysky";
++  version = "0.4.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "Governikus";
-+    repo = "AusweisApp2";
-+    rev = finalAttrs.version;
-+    hash = "sha256-vMvCnYSj7y6ETGoudV1YJwI2bibXePSkR4nQ4T5HqTo=";
++    owner = "10110111";
++    repo = "CalcMySky";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AuDHLgOS+Cu2xSJQVi8XfrINoh18STP1ox7JElafW3k=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
 +    qt6.wrapQtAppsHook
 +  ];
-+
-+  # The build scripts copy the entire translations directory from Qt
-+  # which ends up being read-only because it's in the store.
-+  preBuild = ''
-+    chmod +w resources/translations
-+  '';
-+
 +  buildInputs = [
-+    pcsclite
-+    qt6.qtscxml
-+    qt6.qtsvg
-+    qt6.qttools
-+    qt6.qtwayland
-+    qt6.qtwebsockets
++    glm
++    eigen
++    qt6.qtbase
 +  ];
 +
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "QT_QPA_PLATFORM=offscreen ${finalAttrs.meta.mainProgram} --version";
-+    };
-+    updateScript = gitUpdater { };
++  cmakeFlags = [ "-DQT_VERSION=6" ];
++
++  doCheck = true;
++
++  passthru.tests = {
++    inherit stellarium;
 +  };
 +
 +  meta = {
-+    description = "Official authentication app for German ID card and residence permit";
-+    downloadPage = "https://github.com/Governikus/AusweisApp2/releases";
-+    homepage = "https://www.ausweisapp.bund.de/open-source-software";
-+    license = lib.licenses.eupl12;
-+    mainProgram = "AusweisApp";
-+    maintainers = with lib.maintainers; [ b4dm4n ];
-+    platforms = lib.platforms.linux;
++    description = "Simulator of light scattering by planetary atmospheres";
++    homepage = "https://github.com/10110111/CalcMySky";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ nickcao ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed8c718db025..cd3a52b07801 100644
+index cd3a52b07801..2b39b1e084db 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9870,8 +9870,6 @@ with pkgs;
+@@ -9915,8 +9915,6 @@ with pkgs;
  
-   bambootracker-qt6 = bambootracker.override { withQt6 = true; };
+   breezy = with python3Packages; toPythonApplication breezy;
  
--  ausweisapp = qt6Packages.callPackage ../applications/misc/ausweisapp { };
+-  calcmysky = qt6Packages.callPackage ../applications/science/astronomy/calcmysky { };
 -
-   awesome = callPackage ../applications/window-managers/awesome {
-     cairo = cairo.override { xcbSupport = true; };
-     inherit (texFunctions) fontsConf;
+   # calico-felix and calico-node have not been packaged due to libbpf, linking issues
+   inherit (callPackage ../applications/networking/cluster/calico { })
+     calico-apiserver
