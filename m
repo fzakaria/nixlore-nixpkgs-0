@@ -1,23 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zSuperx" <zSuperx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: fix error when sendmail is not configured and zed is enabled
-Date: Fri, 02 Jan 2026 22:11:27 +0000
-Message-ID: <472235.rc2658468997@nixpkgs.nixlore.dev>
-In-Reply-To: <472235.rc2633322960@nixpkgs.nixlore.dev>
-References: <472235@nixpkgs.nixlore.dev> <472235.rc2633322960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create bore nixos module
+Date: Sat, 03 Jan 2026 01:12:55 +0000
+Message-ID: <472353.rc2658623517@nixpkgs.nixlore.dev>
+In-Reply-To: <472353.rc2654821296@nixpkgs.nixlore.dev>
+References: <472353@nixpkgs.nixlore.dev> <472353.rc2654821296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472235#discussion_r2658468997
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472353#discussion_r2658623517
+X-GitHub-Login: zSuperx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -819,7 +819,7 @@ in
->        };
->  
->        services.zfs.zed.settings = {
-> -        ZED_EMAIL_PROG = lib.mkIf cfgZED.enableMail (
-> +        ZED_EMAIL_PROG = lib.mkIf (cfgZED.enableMail && config.services.mail.sendmailSetuidWrapper.enable) (
+> diff --git a/nixos/modules/services/networking/bore/bore.nix b/nixos/modules/services/networking/bore/bore.nix
+> @@ -47,57 +47,58 @@ in
+> [...]
+> -          ''
+> -          + (
+> -            if isServer then
+> -              ''--bind-addr="${v.bind-addr}" --bind-tunnels="${v.bind-tunnels}"''
+> -            else
+> -              ''--local-host="${v.local-host}" --port=${toString v.remote-port}''
+> -          );
+> +      mkBoreService =
 
-We set zed.enableMail explicitly and only a basic sendmail wrapper which requires no setuid.
+My apologies, I believe this commit was really not supposed to be updated. It's just that the previous CI run failed (due to some network error I think?), and I needed some way to push and rerun the workflow. I'll reset and commit this accordingly after I address the other feedback you left. 
+
+Thanks!
