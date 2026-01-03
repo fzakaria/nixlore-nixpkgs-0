@@ -1,22 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grayjay: update hash to reflact re-tag of 13
-Date: Sat, 03 Jan 2026 22:06:33 +0000
-Message-ID: <475903.r3624577056@nixpkgs.nixlore.dev>
-In-Reply-To: <475903@nixpkgs.nixlore.dev>
-References: <475903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.reanimate: unbreak
+Date: Sat, 03 Jan 2026 23:00:01 +0000
+Message-ID: <475922.c3707428498@nixpkgs.nixlore.dev>
+In-Reply-To: <475922@nixpkgs.nixlore.dev>
+References: <475922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475903#pullrequestreview-3624577056
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475922#issuecomment-3707428498
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My fifth commit was due to a `regenerate-hackage-packages.sh` failure. In [this line](https://github.com/NixOS/nixpkgs/blob/haskell-updates/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh#L23) of `regenerate-transitive-broken-packages.sh`, it will fail with: `error: access to absolute path '/nix/var/nix/profiles/per-user/root/channels-2-link' is forbidden in restricted mode`. I added a `NIX_PATH=nixpkgs=.` to the front to make it work. 
 
-Thanks!
-
-Do we know why it was retagged in the first place? Can we ask upstream to not change tags?
-The hash hasn't changed since, I think we should go forward with this.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Can you reproduce this failure with `regenerate-hackage-packages.sh` / `regenerate-transitive-broken-packages.sh`, or is this an issue on my end?
