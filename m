@@ -1,29 +1,28 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memento: 1.6.0 -> 1.7.0 + moved to by-name + OCR (optional) support
-Date: Sat, 03 Jan 2026 10:12:04 +0000
-Message-ID: <476399.rc2658839413@nixpkgs.nixlore.dev>
-In-Reply-To: <476399.patch.809daf193c94@nixpkgs.nixlore.dev>
-References: <476399@nixpkgs.nixlore.dev> <476399.patch.809daf193c94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] forge-mtg: 2.0.07 -> 2.0.08
+Date: Sat, 03 Jan 2026 10:14:43 +0000
+Message-ID: <476416.c3706947377@nixpkgs.nixlore.dev>
+In-Reply-To: <476416@nixpkgs.nixlore.dev>
+References: <476416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476399#discussion_r2658839413
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476416#issuecomment-3706947377
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memento/package.nix b/pkgs/by-name/me/memento/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  makeWrapper,
-> +  withOcr ? false,
-> +  python3,
-> +}:
-> +let
-> +  libmocr = stdenv.mkDerivation {
-> +    pname = "libmocr";
-> +    version = "unstable-2023-11-15"; # Placeholder version
+@dyegoaurelio wants to merge this PR.
 
-```suggestion
-    version = "0-unstable-2023-11-15";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dyegoaurelio is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
