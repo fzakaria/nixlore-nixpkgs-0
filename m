@@ -1,59 +1,15 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buku: 5.0 -> 5.1
-Date: Sat, 03 Jan 2026 17:32:25 +0000
-Message-ID: <476655.patch.b062c5f1254c@nixpkgs.nixlore.dev>
-In-Reply-To: <476655@nixpkgs.nixlore.dev>
-References: <476655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mktoc: 5.0.0 -> 5.1.1
+Date: Sat, 03 Jan 2026 17:33:08 +0000
+Message-ID: <476587.merged.1767461588@nixpkgs.nixlore.dev>
+In-Reply-To: <476587@nixpkgs.nixlore.dev>
+References: <476587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476655/commits/b062c5f1254cf043b4b71ea3d6936097c13378e7
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/bu/buku/package.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buku/package.nix b/pkgs/by-name/bu/buku/package.nix
-index 256a5ddb4fbd..da940b40dd73 100644
---- a/pkgs/by-name/bu/buku/package.nix
-+++ b/pkgs/by-name/bu/buku/package.nix
-@@ -23,7 +23,7 @@ let
- in
- with python3.pkgs;
- buildPythonApplication rec {
--  version = "5.0";
-+  version = "5.1";
-   pname = "buku";
-   pyproject = true;
- 
-@@ -31,7 +31,7 @@ buildPythonApplication rec {
-     owner = "jarun";
-     repo = "buku";
-     tag = "v${version}";
--    sha256 = "sha256-b3j3WLMXl4sXZpIObC+F7RRpo07cwJpAK7lQ7+yIzro=";
-+    sha256 = "sha256-7ezAhKqykTpnfyK4+BLr/7+GBH720GxnEnkoJ/AIL08=";
-   };
- 
-   nativeBuildInputs = [
-@@ -60,16 +60,7 @@ buildPythonApplication rec {
-   ]
-   ++ lib.optionals withServer serverRequire;
- 
--  preCheck = ''
--    # Disables a test which requires internet
--    substituteInPlace tests/test_bukuDb.py \
--      --replace "@pytest.mark.slowtest" "@unittest.skip('skipping')" \
--      --replace "self.assertEqual(shorturl, \"http://tny.im/yt\")" "" \
--      --replace "self.assertEqual(url, \"https://www.google.com\")" ""
--    substituteInPlace setup.py \
--      --replace mypy-extensions==0.4.1 mypy-extensions>=0.4.1
--  ''
--  + lib.optionalString (!withServer) ''
-+  preCheck = lib.optionalString (!withServer) ''
-     rm tests/test_{server,views}.py
-   '';
- 
+Merged into master as 10b48a67e9513a514e03f1046885a3359b3cfb79.
