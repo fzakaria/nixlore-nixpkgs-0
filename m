@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: added schema to build-result
-Date: Sat, 03 Jan 2026 01:54:58 +0000
-Message-ID: <476453.c3706593437@nixpkgs.nixlore.dev>
-In-Reply-To: <476453@nixpkgs.nixlore.dev>
-References: <476453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-11-11 -> 0-unstable-2025-12-28
+Date: Sat, 03 Jan 2026 01:59:03 +0000
+Message-ID: <476165.merged.1767405543@nixpkgs.nixlore.dev>
+In-Reply-To: <476165@nixpkgs.nixlore.dev>
+References: <476165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476453#issuecomment-3706593437
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476165
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem with treefmt had nothing to do with the upstream version bump causing the schemas to be out of sync, as far as I know: the problem was that the content served at the schema URL had changed, even when the URL stayed the same.
-
-The PR you linked above was reverted as part of #458791.
-
-This may be a good idea still, but if it is, the treefmt hash issue doesn't have much to do with it.
+Merged into master as 5d567d312ed1185f643127e6d8b7e88e1dd9c4e0.
