@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-27 -> GE-Proton10-28
-Date: Sat, 03 Jan 2026 05:07:59 +0000
-Message-ID: <476335.r3624204793@nixpkgs.nixlore.dev>
-In-Reply-To: <476335@nixpkgs.nixlore.dev>
-References: <476335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltspice: fix icon install location
+Date: Sat, 03 Jan 2026 05:08:32 +0000
+Message-ID: <476506.c3706731689@nixpkgs.nixlore.dev>
+In-Reply-To: <476506@nixpkgs.nixlore.dev>
+References: <476506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476335#pullrequestreview-3624204793
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476506#issuecomment-3706731689
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `$out/share/icons/hicolor/SIZExSIZE/apps/` is what you're supposed to do
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+thanks, for some reason i thought one has to populate all sizes.
