@@ -1,31 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiodbc: fix build with gcc15
-Date: Sat, 03 Jan 2026 07:28:39 +0000
-Message-ID: <476332.c3706860037@nixpkgs.nixlore.dev>
-In-Reply-To: <476332@nixpkgs.nixlore.dev>
-References: <476332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doggo: 1.1.2 -> 1.1.3
+Date: Sat, 03 Jan 2026 07:28:45 +0000
+Message-ID: <476207.merged.1767425325@nixpkgs.nixlore.dev>
+In-Reply-To: <476207@nixpkgs.nixlore.dev>
+References: <476207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476332#issuecomment-3706860037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476207
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 476332`
-Commit: [`679615d3f2b9573750284e851e9accaf4d4d2d79`](https://github.com/NixOS/nixpkgs/commit/679615d3f2b9573750284e851e9accaf4d4d2d79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/679615d3f2b9573750284e851e9accaf4d4d2d79..pull/476332/head))
-Merge: [`961ca50dcaeaeeedf1ab8764093d4b3da620eecf`](https://github.com/NixOS/nixpkgs/commit/961ca50dcaeaeeedf1ab8764093d4b3da620eecf)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20674066112
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- libiodbc
-- saga
+Merged into master as ebee006976f6e199c4e02aab12e03197a46beba4.
