@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/actual: Fix access denied errors by exposing user, group and dataDir options
-Date: Sat, 03 Jan 2026 18:51:15 +0000
-Message-ID: <470256.c3707274839@nixpkgs.nixlore.dev>
-In-Reply-To: <470256@nixpkgs.nixlore.dev>
-References: <470256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: add tests.withCheck
+Date: Sat, 03 Jan 2026 18:59:42 +0000
+Message-ID: <470277.merged.1767466782@nixpkgs.nixlore.dev>
+In-Reply-To: <470277@nixpkgs.nixlore.dev>
+References: <470277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470256#issuecomment-3707274839
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470277
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart form the missing tests I think this looks good now. Let's wait until the sqlite stuff works again and then we can merge this.
+Merged into staging as 43d298475fb6d108e47762096c27281bbf72c098.
