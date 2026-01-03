@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
-Date: Sat, 03 Jan 2026 04:10:26 +0000
-Message-ID: <473896.rc2658699029@nixpkgs.nixlore.dev>
-In-Reply-To: <473896.patch.ef639063db02@nixpkgs.nixlore.dev>
-References: <473896@nixpkgs.nixlore.dev> <473896.patch.ef639063db02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckan: 1.36.0 -> 1.36.2
+Date: Sat, 03 Jan 2026 07:21:04 +0000
+Message-ID: <473909.r3624243512@nixpkgs.nixlore.dev>
+In-Reply-To: <473909@nixpkgs.nixlore.dev>
+References: <473909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#discussion_r2658699029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473909#pullrequestreview-3624243512
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ao/aonsoku/package.nix b/pkgs/by-name/ao/aonsoku/package.nix
-> @@ -1,68 +1,117 @@
-> [...]
-> +    Terminal=false
-> +    Type=Application
-> +    Categories=AudioVideo;Audio;Music;Player;
-> +    StartupWMClass=Aonsoku
-> +    EOF
-> +
-> +    # Validate desktop file
-> +    desktop-file-validate $out/share/applications/aonsoku.desktop
+Approved.
 
-Please use makeDesktopItem and copyDesktopItems instead
+Runs and works, LGTM!
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473909 --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `ee2f2e8689af6180cb9dfb12f2e052ed14737e1a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ckan
+- nixpkgs-manual
+
+Reviewed-by: nullcubee <nullcubee@users.noreply.github.com>
