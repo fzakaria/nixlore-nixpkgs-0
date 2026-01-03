@@ -1,37 +1,27 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfxreconstruct: fix build with CMake and GCC 15
-Date: Sat, 03 Jan 2026 04:34:58 +0000
-Message-ID: <476498.patch.8a927a4dc50b@nixpkgs.nixlore.dev>
-In-Reply-To: <476498@nixpkgs.nixlore.dev>
-References: <476498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: import upstream patches for gcc15 compat
+Date: Sat, 03 Jan 2026 04:36:49 +0000
+Message-ID: <476147.rc2658711701@nixpkgs.nixlore.dev>
+In-Reply-To: <476147.rc2658692149@nixpkgs.nixlore.dev>
+References: <476147@nixpkgs.nixlore.dev> <476147.rc2658692149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476498/commits/8a927a4dc50bbd61a30a79890e403b21ac79d30f
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476147#discussion_r2658711701
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gfxreconstruct/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+> @@ -56,11 +56,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +      url = "https://gitlab.com/embeddable-common-lisp/ecl/-/commit/5ec9e02f6db9694dcdef7574036f1e320d64a8af.patch";
+> +      sha256 = "sha256-ZRah0IqOt6OQZGqlCq0RKiToyxsRXQEXAiSUGgqZnKU=";
+> +    })
+>    ];
+>  
+>    configureFlags = [
+> -    # Fix build with gcc15
+> -    "CFLAGS=-std=gnu17"
 
-diff --git a/pkgs/by-name/gf/gfxreconstruct/package.nix b/pkgs/by-name/gf/gfxreconstruct/package.nix
-index 18b0fbc2b54c..b04642602e79 100644
---- a/pkgs/by-name/gf/gfxreconstruct/package.nix
-+++ b/pkgs/by-name/gf/gfxreconstruct/package.nix
-@@ -28,6 +28,14 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  cmakeFlags = [
-+    # The CMakeLists.txt is actually 3.10 compatible, but it specifies 3.5 as `CMAKE_VERSION_MINIMUM`
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
-+  ];
-+
-+  # Workaround for "error: ... class std::__cxx11::wstring_convert' is deprecated [-Werror=deprecated-declarations]"
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+
-   buildInputs = [
-     libX11
-     libxcb
+Sigh, I will submit another pr for this.
