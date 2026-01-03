@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: 1.6.1 -> 1.6.3
-Date: Sat, 03 Jan 2026 09:38:55 +0000
-Message-ID: <474029.c3706928674@nixpkgs.nixlore.dev>
-In-Reply-To: <474029@nixpkgs.nixlore.dev>
-References: <474029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-12-09 -> latest-unstable-2025-12-17
+Date: Sat, 03 Jan 2026 20:51:04 +0000
+Message-ID: <473604.c3707347887@nixpkgs.nixlore.dev>
+In-Reply-To: <473604@nixpkgs.nixlore.dev>
+References: <473604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474029#issuecomment-3706928674
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473604#issuecomment-3707347887
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #476541
+@NixOS/nixpkgs-merge-bot merge
