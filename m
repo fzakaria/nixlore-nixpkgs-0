@@ -1,27 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/virtualisation: Add support for passing credentials
-Date: Sat, 03 Jan 2026 09:43:11 +0000
-Message-ID: <435886.rc2658828596@nixpkgs.nixlore.dev>
-In-Reply-To: <435886.rc2658825672@nixpkgs.nixlore.dev>
-References: <435886@nixpkgs.nixlore.dev> <435886.rc2658825672@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 12:08:06 +0000
+Message-ID: <435886.r3624317725@nixpkgs.nixlore.dev>
+In-Reply-To: <435886@nixpkgs.nixlore.dev>
+References: <435886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#discussion_r2658828596
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#pullrequestreview-3624317725
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -1143,6 +1143,81 @@ in
-> [...]
-> +          {
-> +            options = {
-> +              mechanism = lib.mkOption {
-> +                type = lib.types.enum [
-> +                  "fw_cfg"
-> +                  "smbios"
-> +                ];
-> +                default = if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg";
+Approved.
 
-So I think preferring it probably makes sense?
+Reviewed-by: flokli <flokli@users.noreply.github.com>
