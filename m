@@ -1,27 +1,15 @@
-From: "valyntyler" <valyntyler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziFlavors.gruvbox-dark: init
-Date: Sat, 03 Jan 2026 02:36:25 +0000
-Message-ID: <473362.rc2658664993@nixpkgs.nixlore.dev>
-In-Reply-To: <473362.rc2651696767@nixpkgs.nixlore.dev>
-References: <473362@nixpkgs.nixlore.dev> <473362.rc2651696767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: 25.44.36015.8 -> 25.48.36300.8
+Date: Sat, 03 Jan 2026 04:32:22 +0000
+Message-ID: <473481.merged.1767414742@nixpkgs.nixlore.dev>
+In-Reply-To: <473481@nixpkgs.nixlore.dev>
+References: <473481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473362#discussion_r2658664993
-X-GitHub-Login: valyntyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/flavors/gruvbox-dark/default.nix b/pkgs/by-name/ya/yazi/flavors/gruvbox-dark/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    mkdir -p $out
-> +    cp $src/* $out/
-> +  '';
-> +  meta = {
-> +    description = "";
-> +    homepage = "https://github.com/bennyyip/gruvbox-dark.yazi";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ valyntyler ];
-
-Thankss! Done!
+Merged into master as b8c9e6496d7b8e9b022b373e80222f779c4d512a.
