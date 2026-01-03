@@ -1,21 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipeline: fix playback errors; overhaul build
-Date: Sat, 03 Jan 2026 11:47:50 +0000
-Message-ID: <470280.c3707000020@nixpkgs.nixlore.dev>
-In-Reply-To: <470280@nixpkgs.nixlore.dev>
-References: <470280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgt-puzzles: 20251127.a4f68b6 -> 20251220.ecb576f
+Date: Sat, 03 Jan 2026 12:47:48 +0000
+Message-ID: <470434.merged.1767444468@nixpkgs.nixlore.dev>
+In-Reply-To: <470434@nixpkgs.nixlore.dev>
+References: <470434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470280#issuecomment-3707000020
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470434
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> YouTube video player is still not able to work as it reports a yt-dlp error with the requested format not being found
-
-Updating `clapper` and `clapper-enhancers` to 0.10.0 seems to fix this issue:
-
-https://github.com/user-attachments/assets/c5f61d71-03b0-466e-86a5-373e4fab822b
-
-I'll open a PR shortly
+Merged into master as 51cb8edc5b1f382a9b8b1622b4fc9cc14ee18800.
