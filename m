@@ -1,27 +1,51 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: fix build
-Date: Sat, 03 Jan 2026 18:49:13 +0000
-Message-ID: <476659.rc2659081840@nixpkgs.nixlore.dev>
-In-Reply-To: <476659.patch.1bbcc160cd7e@nixpkgs.nixlore.dev>
-References: <476659@nixpkgs.nixlore.dev> <476659.patch.1bbcc160cd7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] complgen: 0.5.0 -> 0.6.0, modernize, adopt
+Date: Sat, 03 Jan 2026 18:50:47 +0000
+Message-ID: <476670.c3707274542@nixpkgs.nixlore.dev>
+In-Reply-To: <476670@nixpkgs.nixlore.dev>
+References: <476670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476659#discussion_r2659081840
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476670#issuecomment-3707274542
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/unfuck.nix b/pkgs/games/dwarf-fortress/unfuck.nix
-> @@ -66,12 +66,20 @@ stdenv.mkDerivation {
-> [...]
-> +      name = "use-the-glew-cmake-target.patch";
-> +      url = "https://github.com/svenstaro/dwarf_fortress_unfuck/commit/abd2961836ace8cf6277ceff997b02704c6edd7a.patch";
-> +      hash = "sha256-2VS/Mvhl6oLoMcH4x3hX9RO0VrHha8hhkdKwN0ZfUTs=";
-> +    })
->    ];
->  
->    postPatch = ''
->      # https://github.com/svenstaro/dwarf_fortress_unfuck/pull/27
+## `nixpkgs-review` result
 
-I think this comment should be moved above
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476670`
+Commit: [`e8b5e558cbad31459fa2008fbddce442080b8852`](https://github.com/NixOS/nixpkgs/commit/e8b5e558cbad31459fa2008fbddce442080b8852) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8b5e558cbad31459fa2008fbddce442080b8852..pull/476670/head))
+Merge: [`cf9272c12bae555aea0e214973a881299b5e9d9c`](https://github.com/NixOS/nixpkgs/commit/cf9272c12bae555aea0e214973a881299b5e9d9c)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20681295222
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
