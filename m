@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.gios: modernize
-Date: Sat, 03 Jan 2026 01:45:36 +0000
-Message-ID: <476465.patch.5041445769b6@nixpkgs.nixlore.dev>
-In-Reply-To: <476465@nixpkgs.nixlore.dev>
-References: <476465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] switch-to-configuration-ng: change D-Bus method call timeout
+Date: Sat, 03 Jan 2026 01:48:43 +0000
+Message-ID: <476456.r3624142341@nixpkgs.nixlore.dev>
+In-Reply-To: <476456@nixpkgs.nixlore.dev>
+References: <476456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476465/commits/5041445769b61008d49030d52d6703cc083f78b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476456#pullrequestreview-3624142341
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gios/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
-index c8900325abf0..5bfc2409e934 100644
---- a/pkgs/development/python-modules/gios/default.nix
-+++ b/pkgs/development/python-modules/gios/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   version = "7.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
-+  disabled = pythonOlder "3.14";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client for getting air quality data from GIOS";
-     homepage = "https://github.com/bieniu/gios";
--    changelog = "https://github.com/bieniu/gios/releases/tag/${version}";
-+    changelog = "https://github.com/bieniu/gios/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476456 --additional-package nixosTests.switchTest`
+Commit: `17cf80ec05bd828dab5ac10d743fb1ffdeced000`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.switchTest
+
+  :white_check_mark: 1 package built:
+
+- switch-to-configuration-ng
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
