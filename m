@@ -1,17 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys-synlig: drop
-Date: Fri, 02 Jan 2026 22:25:29 +0000
-Message-ID: <473242.c3706340749@nixpkgs.nixlore.dev>
-In-Reply-To: <473242@nixpkgs.nixlore.dev>
-References: <473242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.causal-conv1d: 1.5.2 -> 1.5.4, add rocm support
+Date: Sat, 03 Jan 2026 04:14:38 +0000
+Message-ID: <473094.rc2658702555@nixpkgs.nixlore.dev>
+In-Reply-To: <473094.patch.b57d9f4c232c@nixpkgs.nixlore.dev>
+References: <473094@nixpkgs.nixlore.dev> <473094.patch.b57d9f4c232c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473242#issuecomment-3706340749
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473094#discussion_r2658702555
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would vote to drop it; if the maintainer steps up again it should be easily ressurected, right?
+> diff --git a/pkgs/development/python-modules/causal-conv1d/default.nix b/pkgs/development/python-modules/causal-conv1d/default.nix
+> @@ -44,26 +49,45 @@ buildPythonPackage rec {
+> [...]
+>      description = "Causal depthwise conv1d in CUDA with a PyTorch interface";
+>      homepage = "https://github.com/Dao-AILab/causal-conv1d";
+>      license = lib.licenses.bsd3;
+> -    # The package requires CUDA or ROCm, the ROCm build hasn't
+> -    # been completed or tested, so broken if not using cuda.
+> -    broken = !cudaSupport;
+> +    # The package requires CUDA or ROCm
+> +    broken = !(cudaSupport || rocmSupport);
 
-If @hzeller agrees, then sure, let's drop it.
+```suggestion
+```
+this should be part of the assert really
