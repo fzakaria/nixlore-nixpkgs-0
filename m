@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] vendor patches from opened prs
-Date: Sat, 03 Jan 2026 01:15:30 +0000
-Message-ID: <476406.c3706566689@nixpkgs.nixlore.dev>
-In-Reply-To: <476406@nixpkgs.nixlore.dev>
-References: <476406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings.escapeNixIdentifier: quote keywords
+Date: Sat, 03 Jan 2026 01:15:59 +0000
+Message-ID: <476354.merged.1767402959@nixpkgs.nixlore.dev>
+In-Reply-To: <476354@nixpkgs.nixlore.dev>
+References: <476354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476406#issuecomment-3706566689
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476354
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try in `nix-shell -p ripgrep`
+Merged into master as 91fab2d3e8ee06464f3c9896e84c97982b771fc3.
