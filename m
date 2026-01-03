@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: relies on executable names in driconf
-Date: Sat, 03 Jan 2026 23:11:08 +0000
-Message-ID: <476721.c3707434724@nixpkgs.nixlore.dev>
-In-Reply-To: <476721@nixpkgs.nixlore.dev>
-References: <476721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidwar: set std=gnu17 to fix build with gcc15
+Date: Sat, 03 Jan 2026 23:12:10 +0000
+Message-ID: <476731.c3707435321@nixpkgs.nixlore.dev>
+In-Reply-To: <476731@nixpkgs.nixlore.dev>
+References: <476731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476721#issuecomment-3707434724
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476731#issuecomment-3707435321
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that Firefox for me is consistently blocked for WSJ now (and my renderer string is "Mesa -- Apple M1 (G13G B1)"). The list created here does seem like this is the difference between using `makeBinaryWrapper` and `makeWrapper` but I haven't recompiled firefox with `makeBinaryWrapper` to test this out yet.
+Good point, thanks, I missed it half the time. Commented to link on my relevant PRs where you hadn't (and where I hadn't before).
