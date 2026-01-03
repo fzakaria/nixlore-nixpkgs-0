@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
-Date: Sat, 03 Jan 2026 23:36:39 +0000
-Message-ID: <476518.rc2659212753@nixpkgs.nixlore.dev>
-In-Reply-To: <476518.patch.6cda949dc25c@nixpkgs.nixlore.dev>
-References: <476518@nixpkgs.nixlore.dev> <476518.patch.6cda949dc25c@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 23:37:07 +0000
+Message-ID: <476518.rc2659212943@nixpkgs.nixlore.dev>
+In-Reply-To: <476518.rc2659212753@nixpkgs.nixlore.dev>
+References: <476518@nixpkgs.nixlore.dev> <476518.rc2659212753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#discussion_r2659212753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#discussion_r2659212943
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/supabase/supabase-py/";
 > +    maintainers = with lib.maintainers; [ Macbucheron1 ];
 
-```suggestion
-    maintainers = with lib.maintainers; [ macbucheron ];
-```
+Here we go again, this need to match with the attribute key from the maintainer list
