@@ -1,15 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vesktop
-Date: Sat, 03 Jan 2026 15:57:08 +0000
-Message-ID: <476331.closed.1767455828@nixpkgs.nixlore.dev>
-In-Reply-To: <476331@nixpkgs.nixlore.dev>
-References: <476331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.8.28 -> 0.8.33
+Date: Sat, 03 Jan 2026 16:22:53 +0000
+Message-ID: <476221.r3624421068@nixpkgs.nixlore.dev>
+In-Reply-To: <476221@nixpkgs.nixlore.dev>
+References: <476221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476331
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476221#pullrequestreview-3624421068
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thanks!
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
