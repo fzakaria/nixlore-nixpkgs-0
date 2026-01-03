@@ -1,17 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cryptokit:_1.20.1_=E2=86=92_1.21.?= =?utf-8?q?1?=
-Date: Sat, 03 Jan 2026 16:46:32 +0000
-Message-ID: <476167.r3624438270@nixpkgs.nixlore.dev>
-In-Reply-To: <476167@nixpkgs.nixlore.dev>
-References: <476167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: fix cygwin build
+Date: Sat, 03 Jan 2026 16:47:14 +0000
+Message-ID: <476288.c3707188391@nixpkgs.nixlore.dev>
+In-Reply-To: <476288@nixpkgs.nixlore.dev>
+References: <476288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476167#pullrequestreview-3624438270
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476288#issuecomment-3707188391
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are you saying a future version of gettext will contain this patch? (I wasn't sure whether gettext is part of gnulib.)
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Yeah, it should do.  gettext has several copies of gnulib embedded in it.
+
+I did look at various ways of updating gnulib in a similar way to how we deal with config.guess, but it's quite a bit more complicated.
