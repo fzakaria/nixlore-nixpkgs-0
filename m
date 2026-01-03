@@ -1,17 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.14.4 -> 0.14.6
-Date: Sat, 03 Jan 2026 17:10:47 +0000
-Message-ID: <476649.r3624448862@nixpkgs.nixlore.dev>
-In-Reply-To: <476649@nixpkgs.nixlore.dev>
-References: <476649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prmers: 4.15.71-alpha -> 4.15.77-alpha
+Date: Sat, 03 Jan 2026 17:13:21 +0000
+Message-ID: <476573.c3707213349@nixpkgs.nixlore.dev>
+In-Reply-To: <476573@nixpkgs.nixlore.dev>
+References: <476573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476649#pullrequestreview-3624448862
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476573#issuecomment-3707213349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@dstremur wants to merge this PR.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dstremur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dstremur is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
