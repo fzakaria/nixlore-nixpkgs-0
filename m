@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] docker_29: 29.1.2 -> 29.1.3
-Date: Fri, 02 Jan 2026 21:43:20 +0000
-Message-ID: <473645.closed.1767390200@nixpkgs.nixlore.dev>
-In-Reply-To: <473645@nixpkgs.nixlore.dev>
-References: <473645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: 0.28.3 -> 0.80.0
+Date: Sat, 03 Jan 2026 02:13:07 +0000
+Message-ID: <474021.merged.1767406387@nixpkgs.nixlore.dev>
+In-Reply-To: <474021@nixpkgs.nixlore.dev>
+References: <474021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473645
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 54f51b3950ad6caf4a23d3f370fc1659c3319b79.
