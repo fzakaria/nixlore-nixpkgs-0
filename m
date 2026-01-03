@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scaleway-cli: 2.48.0 -> 2.49.0
-Date: Sat, 03 Jan 2026 11:02:48 +0000
-Message-ID: <476553.patch.9718c04c71d0@nixpkgs.nixlore.dev>
-In-Reply-To: <476553@nixpkgs.nixlore.dev>
-References: <476553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ltspice: fix icon install location
+Date: Sat, 03 Jan 2026 11:06:41 +0000
+Message-ID: <476554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476553/commits/9718c04c71d03e049a720d599edeb9206c13936b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scaleway-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #476506.
 
-diff --git a/pkgs/by-name/sc/scaleway-cli/package.nix b/pkgs/by-name/sc/scaleway-cli/package.nix
-index a291ac296c5a..33d3d5da63b0 100644
---- a/pkgs/by-name/sc/scaleway-cli/package.nix
-+++ b/pkgs/by-name/sc/scaleway-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "scaleway-cli";
--  version = "2.48.0";
-+  version = "2.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ME5kza09t/FQaQcXlyMyjaZb3A7Bpbw1vdHjATWpas4=";
-+    hash = "sha256-l9SEM9SNLt2K4QsrYkLA+eZQTe5nXl/Ds2v84qltwTE=";
-   };
- 
--  vendorHash = "sha256-Z7AAoHRo22y6WaknOWCSopyo+JWo1ITivF+53RHh2gs=";
-+  vendorHash = "sha256-4k90jyi3IPtL4maFGEiQmrQnC8tQOa8X8JJiUulh9y0=";
- 
-   env.CGO_ENABLED = 0;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476554
+base-commit: cc0b6dfbab82d50680d8b22147f9bd2ef96c41f7
