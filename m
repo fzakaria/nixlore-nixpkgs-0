@@ -1,33 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n64recomp: 0-unstable-2025-12-11 -> 0-unstable-2025-12-31
-Date: Sat, 03 Jan 2026 15:20:43 +0000
-Message-ID: <476457.r3624368749@nixpkgs.nixlore.dev>
-In-Reply-To: <476457@nixpkgs.nixlore.dev>
-References: <476457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findutils: Fix gnulib test failure on ppc64
+Date: Sat, 03 Jan 2026 15:21:28 +0000
+Message-ID: <476260.c3707128142@nixpkgs.nixlore.dev>
+In-Reply-To: <476260@nixpkgs.nixlore.dev>
+References: <476260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476457#pullrequestreview-3624368749
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476260#issuecomment-3707128142
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> findutils upstream regularly bumps their gnulib gitmodule (see https://cgit.git.savannah.gnu.org/cgit/findutils.git/log/gnulib), so this can be dropped when the next findutils release is made. It just needs this manual backporting for now.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476457`
-Commit: `ff0ad8e0b8429c50b0ea81a7168e2a1446e70f66`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mariokart64recomp
-- n64recomp
-- zelda64recomp
-
-Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
+That's what I was looking for, thanks for confirming :)
