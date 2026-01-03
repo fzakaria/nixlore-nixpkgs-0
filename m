@@ -1,17 +1,15 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arping: 2.27 -> 2.28
-Date: Sat, 03 Jan 2026 00:05:17 +0000
-Message-ID: <476412.r3624086614@nixpkgs.nixlore.dev>
-In-Reply-To: <476412@nixpkgs.nixlore.dev>
-References: <476412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bash_5.3p3_=E2=86=92_5.3p9?=
+Date: Sat, 03 Jan 2026 00:07:05 +0000
+Message-ID: <476234.closed.1767398825@nixpkgs.nixlore.dev>
+In-Reply-To: <476234@nixpkgs.nixlore.dev>
+References: <476234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476412#pullrequestreview-3624086614
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476234
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: michalrus <michalrus@users.noreply.github.com>
+Closed.
