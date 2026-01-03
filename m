@@ -1,30 +1,30 @@
 From: "Maksym Balatsko" <mbalatsko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/46] python3Packages.mypy-boto3: remove mbalatsko from maintainers
-Date: Sat, 03 Jan 2026 17:46:44 +0000
-Message-ID: <476658.patch.76e3b3ce6ad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/46] python3Packages.pmdarima: remove mbalatsko from maintainers
+Date: Sat, 03 Jan 2026 17:46:45 +0000
+Message-ID: <476658.patch.d3537523aba3@nixpkgs.nixlore.dev>
 In-Reply-To: <476658@nixpkgs.nixlore.dev>
 References: <476658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476658/commits/76e3b3ce6ad17c5be9fc95a6ac61a6cb24070131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476658/commits/d3537523aba3f289809369a6449e7aa0289c70cd
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/pmdarima/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 0510d26cf9bc..466311f76e20 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -39,7 +39,6 @@ let
-         license = with lib.licenses; [ mit ];
-         maintainers = with lib.maintainers; [
-           fab
--          mbalatsko
-         ];
-       };
-     };
+diff --git a/pkgs/development/python-modules/pmdarima/default.nix b/pkgs/development/python-modules/pmdarima/default.nix
+index cadd521996d7..a81237d371a3 100644
+--- a/pkgs/development/python-modules/pmdarima/default.nix
++++ b/pkgs/development/python-modules/pmdarima/default.nix
+@@ -79,6 +79,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/alkaline-ml/pmdarima";
+     changelog = "https://github.com/alkaline-ml/pmdarima/releases/tag/v${version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mbalatsko ];
++    maintainers = [ ];
+   };
+ }
