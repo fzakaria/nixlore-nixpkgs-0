@@ -1,27 +1,31 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exegol: 5.1.2 -> 5.1.8
-Date: Sat, 03 Jan 2026 07:27:58 +0000
-Message-ID: <476131.c3706859738@nixpkgs.nixlore.dev>
-In-Reply-To: <476131@nixpkgs.nixlore.dev>
-References: <476131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiodbc: fix build with gcc15
+Date: Sat, 03 Jan 2026 07:28:39 +0000
+Message-ID: <476332.c3706860037@nixpkgs.nixlore.dev>
+In-Reply-To: <476332@nixpkgs.nixlore.dev>
+References: <476332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476131#issuecomment-3706859738
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476332#issuecomment-3706860037
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package built by this PR is **not functional** at the moment:
+## `nixpkgs-review` result
 
-```shell
-$ exegol version
-Mandatory dependencies are missing: No module named 'supabase_auth'
-Please install them with: python3 -m pip install --upgrade -r requirements.txt
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This comes from an upstream refactor of the Supabase Python ecosystem: parts of what used to be provided under the old layout are now split into separate distributions/modules. In particular, Exegol now expects the **`supabase-auth`** distribution (import name: `supabase_auth`) and also relies on the **Supabase Functions** client (import name: `supabase_functions`).
+Command: `nixpkgs-review pr 476332`
+Commit: [`679615d3f2b9573750284e851e9accaf4d4d2d79`](https://github.com/NixOS/nixpkgs/commit/679615d3f2b9573750284e851e9accaf4d4d2d79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/679615d3f2b9573750284e851e9accaf4d4d2d79..pull/476332/head))
+Merge: [`961ca50dcaeaeeedf1ab8764093d4b3da620eecf`](https://github.com/NixOS/nixpkgs/commit/961ca50dcaeaeeedf1ab8764093d4b3da620eecf)
 
-Nixpkgs is missing `supabase-auth` on the target branch, which makes `exegol version` fail with `ModuleNotFoundError: supabase_auth`. PR **#476518** adds `python3Packages.supabase-auth` (import name `supabase_auth`) and should resolve this missing dependency once available.
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20674066112
 
-For the Functions dependency: while nixpkgs already provides `python3Packages.supafunc` (and `supabase-functions` may currently be wired as an alias to it), upstream has deprecated `supafunc` in favor of the **`supabase-functions`** distribution with import name **`supabase_functions`**. PR **#476532** adds `python3Packages.supabase-functions` (import name `supabase_functions`) to match upstream naming and avoid import failures for consumers expecting `supabase_functions`.
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- libiodbc
+- saga
