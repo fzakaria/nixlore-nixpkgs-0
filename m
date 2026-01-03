@@ -1,36 +1,31 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] complgen: reorder meta attributes
-Date: Sat, 03 Jan 2026 18:35:49 +0000
-Message-ID: <476670.patch.101dabfd8abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] complgen: reorder inputs
+Date: Sat, 03 Jan 2026 18:35:50 +0000
+Message-ID: <476670.patch.60525056252d@nixpkgs.nixlore.dev>
 In-Reply-To: <476670@nixpkgs.nixlore.dev>
 References: <476670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476670/commits/101dabfd8abef68173391ccde727ec4a0d24287e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476670/commits/60525056252d2f2e9385d8ad82fd336627ddc6c7
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/complgen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/complgen/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/complgen/package.nix b/pkgs/by-name/co/complgen/package.nix
-index ecb169010984..265eadbacb10 100644
+index 265eadbacb10..d323dc5fbe57 100644
 --- a/pkgs/by-name/co/complgen/package.nix
 +++ b/pkgs/by-name/co/complgen/package.nix
-@@ -18,11 +18,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-BGnTZxDv971s0h87RcOowoOpNdpwCx7FLcQNipPCTvc=";
+@@ -1,7 +1,7 @@
+ {
++  fetchFromGitHub,
+   lib,
+   rustPlatform,
+-  fetchFromGitHub,
+ }:
  
-   meta = {
-+    changelog = "https://github.com/adaszko/complgen/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
--    mainProgram = "complgen";
-     homepage = "https://github.com/adaszko/complgen";
--    changelog = "https://github.com/adaszko/complgen/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-+    mainProgram = "complgen";
-     maintainers = [ ];
-   };
- })
+ rustPlatform.buildRustPackage (finalAttrs: {
