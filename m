@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-bin-unwrapped: add 2 co-maintainers; 143.0.4-1 -> 146.0.1-1
-Date: Sat, 03 Jan 2026 12:05:19 +0000
-Message-ID: <476461.closed.1767441919@nixpkgs.nixlore.dev>
-In-Reply-To: <476461@nixpkgs.nixlore.dev>
-References: <476461@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: plotly-chart-card
+Date: Sat, 03 Jan 2026 12:05:54 +0000
+Message-ID: <476545.closed.1767441954@nixpkgs.nixlore.dev>
+In-Reply-To: <476545@nixpkgs.nixlore.dev>
+References: <476545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476545
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
