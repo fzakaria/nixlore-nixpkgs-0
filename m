@@ -1,53 +1,56 @@
 From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clapper-unwrapped: 0.8.0 -> 0.10.0
-Date: Sat, 03 Jan 2026 11:56:10 +0000
-Message-ID: <476560.patch.1d81fb630f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clapper-enhancers: 0.8.3 -> 0.10.0
+Date: Sat, 03 Jan 2026 11:56:11 +0000
+Message-ID: <476560.patch.9ca2a6c5c1f3@nixpkgs.nixlore.dev>
 In-Reply-To: <476560@nixpkgs.nixlore.dev>
 References: <476560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476560/commits/1d81fb630f1d9b9ab7a34e64952516548efa8982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476560/commits/9ca2a6c5c1f3bc05d321de3234a9f47bfa5c3bfd
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clapper-unwrapped/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/clapper-enhancers/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clapper-unwrapped/package.nix b/pkgs/by-name/cl/clapper-unwrapped/package.nix
-index c5bc14eea542..5e10fd2d4077 100644
---- a/pkgs/by-name/cl/clapper-unwrapped/package.nix
-+++ b/pkgs/by-name/cl/clapper-unwrapped/package.nix
-@@ -18,11 +18,12 @@
-   libmicrodns,
-   glib-networking,
+diff --git a/pkgs/by-name/cl/clapper-enhancers/package.nix b/pkgs/by-name/cl/clapper-enhancers/package.nix
+index 39802f3b87fc..96bba08885a2 100644
+--- a/pkgs/by-name/cl/clapper-enhancers/package.nix
++++ b/pkgs/by-name/cl/clapper-enhancers/package.nix
+@@ -9,6 +9,8 @@
    libpeas2,
-+  graphviz,
- }:
+   json-glib,
+   libsoup_3,
++  libmicrodns,
++  sqlite,
+   glib,
+   clapper-unwrapped,
+   gst_all_1,
+@@ -17,13 +19,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "clapper-unwrapped";
--  version = "0.8.0";
+   pname = "clapper-enhancers";
+-  version = "0.8.3";
 +  version = "0.10.0";
  
-   outputs = [
-     "out"
-@@ -34,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "Rafostar";
-     repo = "clapper";
+     repo = "clapper-enhancers";
      tag = finalAttrs.version;
--    hash = "sha256-Yb2fWsdd8jhxkGWKanLn7CAuF4MjyQ27XTrO8ja3hfs=";
-+    hash = "sha256-WU004/ea3H0eBYd6XPDsEQaoAuShvZzOu3QOweFvdIo=";
+-    hash = "sha256-uj0ZZrS2Y896EDWeBsU3Q3S2kFdEg5FQkBOcI97FFWc=";
++    hash = "sha256-9ix58RlJKpNXq7L6hRBySaNA9umxcg52tJmqyv1x1Wg=";
    };
  
    nativeBuildInputs = [
-@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libsoup_3
-     libmicrodns
+@@ -39,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
      libpeas2
-+    graphviz # for feature "pipeline-preview"
-   ];
- 
-   postPatch = ''
+     json-glib
+     libsoup_3
++    libmicrodns # for feature "control-hub"
++    sqlite # for feature "recall"
+     glib
+     clapper-unwrapped
+     gst_all_1.gstreamer
