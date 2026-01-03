@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicati: add missing dependency (ngclient)
-Date: Fri, 02 Jan 2026 23:56:09 +0000
-Message-ID: <475704.rc2658561951@nixpkgs.nixlore.dev>
-In-Reply-To: <475704.patch.0033813c4fdc@nixpkgs.nixlore.dev>
-References: <475704@nixpkgs.nixlore.dev> <475704.patch.0033813c4fdc@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] python314 failures
+Date: Sat, 03 Jan 2026 00:26:35 +0000
+Message-ID: <475732.c3706528345@nixpkgs.nixlore.dev>
+In-Reply-To: <475732@nixpkgs.nixlore.dev>
+References: <475732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475704#discussion_r2658561951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475732#issuecomment-3706528345
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duplicati/update.sh b/pkgs/by-name/du/duplicati/update.sh
-> @@ -22,7 +25,35 @@ DATE=$(echo "$TAG" | cut -d_ -f3)
->  HASH=$(nix-prefetch-github $OWNNER $REPO --rev "$TAG" |
->    jq -r '.hash')
->  
-> +curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -sL "https://raw.githubusercontent.com/$OWNNER/$REPO/$TAG/Duplicati/Server/webroot/ngclient/package.json" \
+I will remove the hydra link as we go, otherwise it does not fit 🙃
 
-```suggestion
-curl -sL "https://raw.githubusercontent.com/$OWNNER/$REPO/$TAG/Duplicati/Server/webroot/ngclient/package.json" \
-```
-the token is only relevant for the API IIRC
+https://github.com/user-attachments/assets/f8957aa0-7c02-4af2-8436-0d6dc27d8f61
