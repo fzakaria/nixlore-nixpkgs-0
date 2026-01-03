@@ -1,15 +1,17 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pangolin-cli: init at 0.2.0
-Date: Sat, 03 Jan 2026 15:46:40 +0000
-Message-ID: <476132.c3707144510@nixpkgs.nixlore.dev>
-In-Reply-To: <476132@nixpkgs.nixlore.dev>
-References: <476132@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec-firewall-bouncer: startup at boot fails due to missing `After` systemd directive
+Date: Sat, 03 Jan 2026 15:48:29 +0000
+Message-ID: <476253.c3707145543@nixpkgs.nixlore.dev>
+In-Reply-To: <476253@nixpkgs.nixlore.dev>
+References: <476253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476132#issuecomment-3707144510
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476253#issuecomment-3707145543
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, fair enough that the merge bot can't merge packages that are new lol, even if they are backports :} the error message is a bit confusing though
+@jarppiko Thanks for your analysis and suggestion, I indeed forgot to add these. I'll do a PR to add these.
+
+@TornaxO7 If you want to also be a maintainer, I'll be glad to add you ;) I'll add you in the same PR as the correction to this issue
