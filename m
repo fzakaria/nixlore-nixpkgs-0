@@ -1,113 +1,254 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] python3Packages.doxmlparser: move into python-packages
-Date: Sat, 03 Jan 2026 01:41:52 +0000
-Message-ID: <476463.patch.3a6163edd0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] retext: migrate to by-name
+Date: Sat, 03 Jan 2026 01:41:53 +0000
+Message-ID: <476463.patch.fa581fb67486@nixpkgs.nixlore.dev>
 In-Reply-To: <476463@nixpkgs.nixlore.dev>
 References: <476463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/3a6163edd0f921543504e85d2a40ddcc650b94aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/fa581fb67486c5910177d79d4115b441f0899409
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/doxmlparser/default.nix    | 33 +++++++++++++++++++
- .../documentation/doxygen/doxmlparser.nix     | 33 -------------------
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 34 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/python-modules/doxmlparser/default.nix
- delete mode 100644 pkgs/development/tools/documentation/doxygen/doxmlparser.nix
+ pkgs/applications/editors/retext/default.nix | 105 -------------------
+ pkgs/by-name/re/retext/package.nix           | 102 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   2 -
+ 3 files changed, 102 insertions(+), 107 deletions(-)
+ delete mode 100644 pkgs/applications/editors/retext/default.nix
+ create mode 100644 pkgs/by-name/re/retext/package.nix
 
-diff --git a/pkgs/development/python-modules/doxmlparser/default.nix b/pkgs/development/python-modules/doxmlparser/default.nix
-new file mode 100644
-index 000000000000..e57b70c5201f
---- /dev/null
-+++ b/pkgs/development/python-modules/doxmlparser/default.nix
-@@ -0,0 +1,33 @@
-+{
-+  buildPythonPackage,
-+  doxygen,
-+  lxml,
-+  setuptools,
-+  six,
-+}:
-+buildPythonPackage rec {
-+  format = "setuptools";
-+  inherit (doxygen) version src;
-+  pname = "doxmlparser";
-+
-+  sourceRoot = "${src.name}/addon/doxmlparser";
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    lxml
-+    six
-+  ];
-+
-+  pythonImportsCheck = [ "doxmlparser" ];
-+
-+  meta = {
-+    inherit (doxygen.meta)
-+      license
-+      homepage
-+      changelog
-+      platforms
-+      ;
-+    description = "Library to parse the XML output produced by doxygen";
-+  };
-+}
-diff --git a/pkgs/development/tools/documentation/doxygen/doxmlparser.nix b/pkgs/development/tools/documentation/doxygen/doxmlparser.nix
+diff --git a/pkgs/applications/editors/retext/default.nix b/pkgs/applications/editors/retext/default.nix
 deleted file mode 100644
-index e57b70c5201f..000000000000
---- a/pkgs/development/tools/documentation/doxygen/doxmlparser.nix
+index 5bd6ace5f54f..000000000000
+--- a/pkgs/applications/editors/retext/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,105 +0,0 @@
 -{
--  buildPythonPackage,
--  doxygen,
--  lxml,
--  setuptools,
--  six,
+-  lib,
+-  python3,
+-  fetchzip,
+-  fetchFromGitHub,
+-  wrapQtAppsHook,
+-  qtbase,
+-  qttools,
+-  qtsvg,
+-  buildEnv,
+-  aspellDicts,
+-  # Use `lib.collect lib.isDerivation aspellDicts;` to make all dictionaries
+-  # available.
+-  enchantAspellDicts ? with aspellDicts; [
+-    en
+-    en-computers
+-  ],
 -}:
--buildPythonPackage rec {
--  format = "setuptools";
--  inherit (doxygen) version src;
--  pname = "doxmlparser";
 -
--  sourceRoot = "${src.name}/addon/doxmlparser";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "retext";
+-  version = "8.1.0";
+-  pyproject = true;
 -
--  build-system = [ setuptools ];
+-  src = fetchFromGitHub {
+-    owner = "retext-project";
+-    repo = "retext";
+-    tag = version;
+-    hash = "sha256-npQ1eVb2iyswbqxi262shC9u/g9oE0ofkLbisFgqQM4=";
+-  };
 -
--  dependencies = [
--    lxml
--    six
+-  toolbarIcons = fetchzip {
+-    url = "https://github.com/retext-project/retext/archive/icons.zip";
+-    hash = "sha256-nqKAUg9nTzGPPxr80KTn6JX9JgCUJwpcwp8aOIlcxPY=";
+-  };
+-
+-  build-system = with python3.pkgs; [ setuptools ];
+-
+-  nativeBuildInputs = [
+-    wrapQtAppsHook
+-    qttools.dev
 -  ];
 -
--  pythonImportsCheck = [ "doxmlparser" ];
+-  buildInputs = [
+-    qtbase
+-    qtsvg
+-  ];
+-
+-  dependencies = with python3.pkgs; [
+-    chardet
+-    docutils
+-    markdown
+-    markups
+-    pyenchant
+-    pygments
+-    pyqt6
+-    pyqt6-webengine
+-  ];
+-
+-  # disable wheel check
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "self.root and self.root.endswith('/wheel')" "False"
+-  '';
+-
+-  preConfigure = ''
+-    lrelease ReText/locale/*.ts
+-  '';
+-
+-  # prevent double wrapping
+-  dontWrapQtApps = true;
+-
+-  postInstall = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-    makeWrapperArgs+=(
+-      "--set" "ASPELL_CONF" "dict-dir ${
+-        buildEnv {
+-          name = "aspell-all-dicts";
+-          paths = map (path: "${path}/lib/aspell") enchantAspellDicts;
+-        }
+-      }"
+-    )
+-
+-    cp ${toolbarIcons}/* $out/${python3.pkgs.python.sitePackages}/ReText/icons
+-
+-    substituteInPlace $out/share/applications/me.mitya57.ReText.desktop \
+-      --replace-fail "Exec=retext-${version}.data/scripts/retext %F" "Exec=retext %F" \
+-      --replace-fail "Icon=./ReText/icons/retext.svg" "Icon=retext"
+-  '';
+-
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "ReText"
+-  ];
 -
 -  meta = {
--    inherit (doxygen.meta)
--      license
--      homepage
--      changelog
--      platforms
--      ;
--    description = "Library to parse the XML output produced by doxygen";
+-    description = "Editor for Markdown and reStructuredText";
+-    homepage = "https://github.com/retext-project/retext/";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ klntsky ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "retext";
 -  };
 -}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8cce9f803536..2ed24daec215 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4572,7 +4572,7 @@ self: super: with self; {
+diff --git a/pkgs/by-name/re/retext/package.nix b/pkgs/by-name/re/retext/package.nix
+new file mode 100644
+index 000000000000..1bf3d35234bb
+--- /dev/null
++++ b/pkgs/by-name/re/retext/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  python3Packages,
++  fetchzip,
++  fetchFromGitHub,
++  qt6,
++  buildEnv,
++  aspellDicts,
++  # Use `lib.collect lib.isDerivation aspellDicts;` to make all dictionaries
++  # available.
++  enchantAspellDicts ? with aspellDicts; [
++    en
++    en-computers
++  ],
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "retext";
++  version = "8.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "retext-project";
++    repo = "retext";
++    tag = version;
++    hash = "sha256-npQ1eVb2iyswbqxi262shC9u/g9oE0ofkLbisFgqQM4=";
++  };
++
++  toolbarIcons = fetchzip {
++    url = "https://github.com/retext-project/retext/archive/icons.zip";
++    hash = "sha256-nqKAUg9nTzGPPxr80KTn6JX9JgCUJwpcwp8aOIlcxPY=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++    qt6.qttools.dev
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtsvg
++  ];
++
++  dependencies = with python3Packages; [
++    chardet
++    docutils
++    markdown
++    markups
++    pyenchant
++    pygments
++    pyqt6
++    pyqt6-webengine
++  ];
++
++  # disable wheel check
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "self.root and self.root.endswith('/wheel')" "False"
++  '';
++
++  preConfigure = ''
++    lrelease ReText/locale/*.ts
++  '';
++
++  # prevent double wrapping
++  dontWrapQtApps = true;
++
++  postInstall = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++    makeWrapperArgs+=(
++      "--set" "ASPELL_CONF" "dict-dir ${
++        buildEnv {
++          name = "aspell-all-dicts";
++          paths = map (path: "${path}/lib/aspell") enchantAspellDicts;
++        }
++      }"
++    )
++
++    cp ${toolbarIcons}/* $out/${python3Packages.python.sitePackages}/ReText/icons
++
++    substituteInPlace $out/share/applications/me.mitya57.ReText.desktop \
++      --replace-fail "Exec=retext-${version}.data/scripts/retext %F" "Exec=retext %F" \
++      --replace-fail "Icon=./ReText/icons/retext.svg" "Icon=retext"
++  '';
++
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ReText"
++  ];
++
++  meta = {
++    description = "Editor for Markdown and reStructuredText";
++    homepage = "https://github.com/retext-project/retext/";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ klntsky ];
++    platforms = lib.platforms.unix;
++    mainProgram = "retext";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2129725b48b2..d232b88e9c88 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3485,8 +3485,6 @@ with pkgs;
  
-   downloader-cli = callPackage ../development/python-modules/downloader-cli { };
+   ratarmount = with python3Packages; toPythonApplication ratarmount;
  
--  doxmlparser = callPackage ../development/tools/documentation/doxygen/doxmlparser.nix { };
-+  doxmlparser = callPackage ../development/python-modules/doxmlparser { };
- 
-   dparse = callPackage ../development/python-modules/dparse { };
- 
+-  retext = qt6Packages.callPackage ../applications/editors/retext { };
+-
+   inherit (callPackage ../tools/security/rekor { })
+     rekor-cli
+     rekor-server
