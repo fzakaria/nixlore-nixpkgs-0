@@ -1,28 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gscrabble: drop; fltrator: move to by-name
-Date: Sat, 03 Jan 2026 20:59:58 +0000
-Message-ID: <476694.c3707352981@nixpkgs.nixlore.dev>
-In-Reply-To: <476694@nixpkgs.nixlore.dev>
-References: <476694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] complgen: modernize, adopt
+Date: Sat, 03 Jan 2026 21:00:44 +0000
+Message-ID: <476702.c3707353472@nixpkgs.nixlore.dev>
+In-Reply-To: <476702@nixpkgs.nixlore.dev>
+References: <476702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476694#issuecomment-3707352981
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476702#issuecomment-3707353472
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why this causes a rebuild for cockatrice, but it builds fine.
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476694`
-Commit: `a73a4e03afeeb648b538a3dbbf824c216a3fc5d8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockatrice
+Because I haven't merged #471801 yet :)
