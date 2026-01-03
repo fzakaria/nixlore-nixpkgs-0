@@ -1,17 +1,27 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages.reanimate: unbreak
-Date: Sat, 03 Jan 2026 23:00:01 +0000
-Message-ID: <475922.c3707428498@nixpkgs.nixlore.dev>
-In-Reply-To: <475922@nixpkgs.nixlore.dev>
-References: <475922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucobol: fix build with GCC 15
+Date: Sat, 03 Jan 2026 23:30:06 +0000
+Message-ID: <475950.rc2659210227@nixpkgs.nixlore.dev>
+In-Reply-To: <475950.rc2656830119@nixpkgs.nixlore.dev>
+References: <475950@nixpkgs.nixlore.dev> <475950.rc2656830119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475922#issuecomment-3707428498
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475950#discussion_r2659210227
+X-GitHub-Login: mrdavidlaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My fifth commit was due to a `regenerate-hackage-packages.sh` failure. In [this line](https://github.com/NixOS/nixpkgs/blob/haskell-updates/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh#L23) of `regenerate-transitive-broken-packages.sh`, it will fail with: `error: access to absolute path '/nix/var/nix/profiles/per-user/root/channels-2-link' is forbidden in restricted mode`. I added a `NIX_PATH=nixpkgs=.` to the front to make it work. 
+> diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
+> @@ -91,9 +91,23 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      # Darwin needs -Wno-error=implicit-function-declaration for xmlCleanupParser
+> +      darwinFlags = "-Wno-error=implicit-function-declaration";
+> +      # GCC 15+ needs additional flags for incompatible pointer type errors
+> +      gcc15Flags = "-Wno-error=incompatible-pointer-types -std=gnu11";
+> +    in
+> +    if stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "15.0.0" then
+> +      gcc15Flags
+> +    else if stdenv.hostPlatform.isDarwin then
 
-Can you reproduce this failure with `regenerate-hackage-packages.sh` / `regenerate-transitive-broken-packages.sh`, or is this an issue on my end?
+Done!
