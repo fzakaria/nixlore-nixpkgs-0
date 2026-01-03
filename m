@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/virtualisation: Add support for passing credentials
-Date: Sat, 03 Jan 2026 09:35:08 +0000
-Message-ID: <435886.rc2658825672@nixpkgs.nixlore.dev>
-In-Reply-To: <435886.patch.b44f36a96d72@nixpkgs.nixlore.dev>
-References: <435886@nixpkgs.nixlore.dev> <435886.patch.b44f36a96d72@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 09:39:36 +0000
+Message-ID: <435886.rc2658827335@nixpkgs.nixlore.dev>
+In-Reply-To: <435886.rc2658825672@nixpkgs.nixlore.dev>
+References: <435886@nixpkgs.nixlore.dev> <435886.rc2658825672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#discussion_r2658825672
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#discussion_r2658827335
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                ];
 > +                default = if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg";
 
-Is smbios so much better that we want to use it for x86_64 by default? Or could both just use fw_cfg?
+https://systemd.io/CREDENTIALS/ claims it's "much faster".
+
+But idk if we really care. We do want it to be configurable so that we test the code path but for most purposes fw_cfg is probably fine?
