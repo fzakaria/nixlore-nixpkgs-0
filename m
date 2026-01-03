@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] home-assistant: pin google-genai at 1.38.0
-Date: Sat, 03 Jan 2026 15:20:19 +0000
-Message-ID: <476616.merged.1767453619@nixpkgs.nixlore.dev>
-In-Reply-To: <476616@nixpkgs.nixlore.dev>
-References: <476616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-12-26 -> 0-unstable-2025-12-30
+Date: Sat, 03 Jan 2026 15:21:54 +0000
+Message-ID: <476566.merged.1767453714@nixpkgs.nixlore.dev>
+In-Reply-To: <476566@nixpkgs.nixlore.dev>
+References: <476566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476616
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ea156c6c3a5b67b0120f92f664853914a58d3b05.
+Merged into master as 20e7aa5fe5c7ec5a45e13fc26b22a544ed211aea.
