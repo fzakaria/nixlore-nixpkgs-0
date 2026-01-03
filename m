@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltspice: fix icon install location
-Date: Sat, 03 Jan 2026 05:03:49 +0000
-Message-ID: <476506.c3706707687@nixpkgs.nixlore.dev>
-In-Reply-To: <476506@nixpkgs.nixlore.dev>
-References: <476506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amber-lang: 0.4.0-alpha -> 0.5.1-alpha
+Date: Sat, 03 Jan 2026 05:04:19 +0000
+Message-ID: <476414.c3706709167@nixpkgs.nixlore.dev>
+In-Reply-To: <476414@nixpkgs.nixlore.dev>
+References: <476414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476506#issuecomment-3706707687
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476414#issuecomment-3706709167
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$out/share/icons/hicolor/SIZExSIZE/apps/` is what you're supposed to do
+holy shit
