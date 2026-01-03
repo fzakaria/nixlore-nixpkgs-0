@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202601021 -> 0.1.202601031
-Date: Sat, 03 Jan 2026 20:43:55 +0000
-Message-ID: <476696.patch.91ac153c6af5@nixpkgs.nixlore.dev>
-In-Reply-To: <476696@nixpkgs.nixlore.dev>
-References: <476696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] modules/git: adopt
+Date: Sat, 03 Jan 2026 20:44:27 +0000
+Message-ID: <476697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476696/commits/91ac153c6af58cfe22a2b728f1f8a5fe49e313fe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476697
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202601021...v0.1.202601031
+For module `programs.git`:
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202601031
+* add myself to maintainers ([[Tracking] figsoda removed as maintainer -- adopt their packages! #458096](https://github.com/NixOS/nixpkgs/issues/458096));
+
+## Things done
+
+* Built on platform:
+
+  * [ ]  x86_64-linux
+  * [ ]  aarch64-linux
+  * [ ]  x86_64-darwin
+  * [ ]  aarch64-darwin
+
+* Tested, as applicable:
+
+  * [ ]  [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  * [ ]  [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  * [ ]  Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+
+* [ ]  Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+
+* [ ]  Tested basic functionality of all binary files, usually in `./result/bin/`.
+
+* Nixpkgs Release Notes
+
+  * [ ]  Package update: when the change is major or breaking.
+
+* NixOS Release Notes
+
+  * [ ]  Module addition: when adding a new NixOS module.
+  * [ ]  Module update: when the change is significant.
+
+* [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
+Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc).
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 44b063adb43c..98267ed28318 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202601021";
-+  version = "0.1.202601031";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-rZzsiaoFoeTL5tv0nPSw8f6p/M4IIh7jJvny1W/wwM4=";
-+    hash = "sha256-01PMwJ7F7quyZPHUWVtTe9dkAktZ3j8MbIysIcb+BD4=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/476697
+base-commit: 8b74be2fd76533f4405d4d914c3d92fb2dcc84c4
