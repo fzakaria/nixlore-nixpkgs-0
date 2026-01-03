@@ -1,15 +1,24 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "7system7" <7system7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: init at 0.1.67
-Date: Sat, 03 Jan 2026 19:34:38 +0000
-Message-ID: <475139.c3707301661@nixpkgs.nixlore.dev>
-In-Reply-To: <475139@nixpkgs.nixlore.dev>
-References: <475139@nixpkgs.nixlore.dev>
+Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
+Date: Sat, 03 Jan 2026 20:16:15 +0000
+Message-ID: <475202.c3707327407@nixpkgs.nixlore.dev>
+In-Reply-To: <475202@nixpkgs.nixlore.dev>
+References: <475202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475139#issuecomment-3707301661
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3707327407
+X-GitHub-Login: 7system7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To me this pull request seems fairly ready to merge. Plugins are still an issue, but we only actually need to fix that when we start packaging plugins.
+Loosely related, but whoever find this ticket and came from Arch btw, you can downgrade the package too (If you have it in cache, it is quite simple.)
+
+```bash
+sudo pacman -U file:///var/cache/pacman/pkg/wireplumber-0.5.12-1-x86_64.pkg.tar.zst file:///var/cache/pacman/pkg/libwireplumber-0.5.12-1-x86_64.pkg.tar.zst
+```
+
+Change `/etc/pacman.conf`
+```bash
+IgnorePkg   = libwireplumber wireplumber
+```
