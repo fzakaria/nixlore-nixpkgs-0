@@ -1,27 +1,33 @@
-From: "zSuperx" <zSuperx@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Create bore nixos module
-Date: Sat, 03 Jan 2026 04:27:46 +0000
-Message-ID: <472353.rc2658708474@nixpkgs.nixlore.dev>
-In-Reply-To: <472353.rc2654837174@nixpkgs.nixlore.dev>
-References: <472353@nixpkgs.nixlore.dev> <472353.rc2654837174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] immich: 2.3.1 -> 2.4.1
+Date: Sat, 03 Jan 2026 12:06:55 +0000
+Message-ID: <472479.c3707009851@nixpkgs.nixlore.dev>
+In-Reply-To: <472479@nixpkgs.nixlore.dev>
+References: <472479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472353#discussion_r2658708474
-X-GitHub-Login: zSuperx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472479#issuecomment-3707009851
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bore/server-options.nix b/nixos/modules/services/networking/bore/server-options.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        IP address to bind to, clients must reach this.
-> +      '';
-> +    };
-> +
-> +    bind-tunnels = mkOption {
-> +      type = str;
-> +      default = config.bind-addr;
-> +      defaultText = "bind-addr";
+## `nixpkgs-review` result
 
-if I were to apply this suggestion, would I have to make `options = rec { ... };`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472479 --additional-package immich.tests`
+Commit: `eb8b05de7cd7bd5d0dec75b2fbd957cc2e62512b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- immich.tests.immich
+- immich.tests.immich-vectorchord-migration
+- immich.tests.immich-vectorchord-reindex
