@@ -1,30 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nitrolaunch: init at 0.28.0
-Date: Sat, 03 Jan 2026 22:54:37 +0000
-Message-ID: <476478.rc2659196665@nixpkgs.nixlore.dev>
-In-Reply-To: <476478.patch.7bfb1e861b69@nixpkgs.nixlore.dev>
-References: <476478@nixpkgs.nixlore.dev> <476478.patch.7bfb1e861b69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-codspeed: 3.0.5 -> 4.2.0, modernize, adopt
+Date: Sat, 03 Jan 2026 22:56:20 +0000
+Message-ID: <476212.rc2659197433@nixpkgs.nixlore.dev>
+In-Reply-To: <476212@nixpkgs.nixlore.dev>
+References: <476212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476478#discussion_r2659196665
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212#discussion_r2659197433
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nitrolaunch-gui-unwrapped/package.nix b/pkgs/by-name/ni/nitrolaunch-gui-unwrapped/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/by-name/ce/cel-spec/package.nix b/pkgs/by-name/ce/cel-spec/package.nix
+> @@ -0,0 +1,17 @@
 > [...]
-> +}:
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "nitrolaunch-gui";
-> +  version = "0.28.0";
-> +
 > +  src = fetchFromGitHub {
-> +    owner = "Nitrolaunch";
-> +    repo = finalAttrs.pname;
+> +    owner = "google";
+> +    repo = "cel-spec";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-D9NHnQerquU2nDhDIheHmzV2FUwKi+MfTO+sehMXudg=";
+> +  };
+> +
+> +  vendorHash = "sha256-7Ngemih4jRO6VHSH2QxU/p1Q/E/ukUZ5wuUbZzRj6kA=";
 
-```suggestion
-    repo = "nitrolaunch-gui";
-```
-- #277994
+This needs a `meta` attribute to be specified, please see [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)
