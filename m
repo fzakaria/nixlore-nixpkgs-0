@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] systemd: accept more symlink patterns for /etc/localtime
-Date: Sat, 03 Jan 2026 20:52:15 +0000
-Message-ID: <476700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: accept more symlink patterns for /etc/localtime
+Date: Sat, 03 Jan 2026 20:52:16 +0000
+Message-ID: <476700.patch.1d0ab97623a8@nixpkgs.nixlore.dev>
+In-Reply-To: <476700@nixpkgs.nixlore.dev>
+References: <476700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476700/commits/1d0ab97623a8e7db120ed2784868ee52d1b490bf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #475466.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e8a805af1005ffeb98d4376dd2cbb9b9a809ab3b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476700
-base-commit: 116ff434613d6ec2c14cca8ade7bcaa0a9155bdf
+ .../0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch b/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
+index 21589efdd849..254a63c1a107 100644
+--- a/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
++++ b/pkgs/os-specific/linux/systemd/0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
+@@ -70,7 +70,7 @@ index 55931a2546..2e00bd7539 100644
+                  return r; /* Return EINVAL if not a symlink */
+  
+ -        const char *e = PATH_STARTSWITH_SET(t, "/usr/share/zoneinfo/", "../usr/share/zoneinfo/");
+-+        const char *e = PATH_STARTSWITH_SET(t, "/etc/zoneinfo/", "../etc/zoneinfo/");
+++        const char *e = PATH_STARTSWITH_SET(t, "/etc/zoneinfo/", "../etc/zoneinfo/", "zoneinfo/");
+          if (!e)
+                  return -EINVAL;
+          if (!timezone_is_valid(e, LOG_DEBUG))
+@@ -112,7 +112,7 @@ index 480a9c55c6..02c9ae6608 100644
+                          path,
+ -                        "../usr/share/zoneinfo/",
+ -                        "/usr/share/zoneinfo/");
+-+                        "../etc/zoneinfo/",
+++                        "../etc/zoneinfo/", "zoneinfo/",
+ +                        "/etc/zoneinfo/");
+  }
+  
