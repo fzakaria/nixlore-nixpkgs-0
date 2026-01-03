@@ -1,17 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: relies on executable names in driconf
-Date: Sat, 03 Jan 2026 22:25:48 +0000
-Message-ID: <476721.c3707411145@nixpkgs.nixlore.dev>
-In-Reply-To: <476721@nixpkgs.nixlore.dev>
-References: <476721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird3: 3.1.4 -> 3.2.0
+Date: Sat, 03 Jan 2026 22:27:29 +0000
+Message-ID: <476722.c3707411977@nixpkgs.nixlore.dev>
+In-Reply-To: <476722@nixpkgs.nixlore.dev>
+References: <476722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476721#issuecomment-3707411145
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476722#issuecomment-3707411977
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So apparently we're *only* left with Firefox (and the ESR variant) not working.
+## `nixpkgs-review` result
 
-@yuyuyureka, your report from https://github.com/nix-community/nixos-apple-silicon/pull/387#issuecomment-3677696983 was for Firefox?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476722 --additional-package nixosTests.bird3`
+Commit: `377bf3a2ef8e36c0ed2e975257c2ff7e92ebfb83`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.bird3.twoNodeOSPF
+
+  :white_check_mark: 1 package built:
+
+- bird3
