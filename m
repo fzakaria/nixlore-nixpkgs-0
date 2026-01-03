@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {libtsm, kmscon}: version bumps
-Date: Sat, 03 Jan 2026 15:11:18 +0000
-Message-ID: <467831.rc2658969590@nixpkgs.nixlore.dev>
-In-Reply-To: <467831.rc2651141998@nixpkgs.nixlore.dev>
-References: <467831@nixpkgs.nixlore.dev> <467831.rc2651141998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: 3.0.10 -> 3.0.11
+Date: Sat, 03 Jan 2026 22:23:29 +0000
+Message-ID: <468010.merged.1767479009@nixpkgs.nixlore.dev>
+In-Reply-To: <468010@nixpkgs.nixlore.dev>
+References: <468010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467831#discussion_r2658969590
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468010
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
-> @@ -19,17 +19,21 @@
-> [...]
-> -    sha256 = "sha256-l7Prt7CsYi4VCnp9xktvqqNT+4djSdO2GvP1JdxhNSI=";
-> +    rev = "04dca3ce1453c186a9020d64fadf8d984d2143bc";
-> +    sha256 = "sha256-bwmXXSBV+j4mpnAAmZ9SwFqWNY4LKwLYvh2zVJMO0fU=";
->    };
->  
-> +  patches = [
-> +    ./sandbox.patch # Generate system units where they should be (nix store) instead of /etc/systemd/system
-> +  ];
-
-We don't have `/bin/login` on NixOS so substitute the path to `login` from `shadow`.
+Merged into staging as 65c647a09335b6dd9edc5948483f02bf6ef6e5de.
