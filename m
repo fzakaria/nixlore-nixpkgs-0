@@ -1,26 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trayer: Fix compilation bug for new gcc
+Subject: Re: [PATCH 0/1] xfig: use upstream-accepted patches for C23 compatibility
 Date: Sat, 03 Jan 2026 07:20:35 +0000
-Message-ID: <476210.rc2658775656@nixpkgs.nixlore.dev>
-In-Reply-To: <476210.patch.eaaf47107a8f@nixpkgs.nixlore.dev>
-References: <476210@nixpkgs.nixlore.dev> <476210.patch.eaaf47107a8f@nixpkgs.nixlore.dev>
+Message-ID: <476379.merged.1767424835@nixpkgs.nixlore.dev>
+In-Reply-To: <476379@nixpkgs.nixlore.dev>
+References: <476379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476210#discussion_r2658775656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476379
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trayer/package.nix b/pkgs/by-name/tr/trayer/package.nix
-> @@ -22,6 +23,15 @@ stdenv.mkDerivation rec {
->      patchShebangs configure
->    '';
->  
-> +  patches = [
-> +    # Adding missing arg in function decleration
-> +    (fetchpatch {
-> +      name = "fix_function_dec.patch";
-> +      url = "https://gitweb.gentoo.org/repo/gentoo.git/tree/x11-misc/trayer-srg/files/trayer-srg-1.1.8-fix-define.patch";
-
-Is this stable? This is a git forge
+Merged into master as 22161af7a076baf9466f6f56c1d266a96d85339e.
