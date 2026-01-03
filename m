@@ -1,51 +1,34 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.supabase-functions: init at 2.28.0
-Date: Sat, 03 Jan 2026 08:33:00 +0000
-Message-ID: <476532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add macbucheron
+Date: Sat, 03 Jan 2026 08:33:01 +0000
+Message-ID: <476532.patch.2412e16398dd@nixpkgs.nixlore.dev>
+In-Reply-To: <476532@nixpkgs.nixlore.dev>
+References: <476532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476532/commits/2412e16398dd25815dbf9cbc101afee58d3a772e
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `python3Packages.supabase-functions` (import name: `supabase_functions`) packaged from PyPI `supabase_functions` 2.28.0.
-
-nixpkgs already provides `python3Packages.supafunc`, but upstream has deprecated the `supafunc` distribution name in favor of `supabase_functions`. Downstream consumers are migrating their dependency name and imports accordingly (e.g. `from supabase_functions import ...`). This PR introduces the `supabase-functions` package/module name to match upstream naming and avoid import failures for consumers expecting `supabase_functions`, while keeping `supafunc` available for compatibility.
-
-Note: upstream pins the build backend requirement as `uv_build>=0.8.3,<0.9.0` in `pyproject.toml`. nixpkgs currently provides `uv-build` 0.9.x, so this PR relaxes the upper bound to `<0.10.0` to allow non-isolated PEP-517 builds with the nixpkgs backend (consistent with uv’s build-backend documentation).
-
-Homepage: https://github.com/supabase/supabase-py/tree/v2.28.0/src/functions
-PyPI: https://pypi.org/project/supabase-functions/
-Upstream deprecation/migration reference:
-- https://pypi.org/project/supafunc/ (deprecation notice)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-
-  Commands run:
-  - `nix build -L .#python3Packages.supabase-functions`
-  - `python -c "import supabase_functions"` via `python3.withPackages`
-
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476532
-base-commit: fe0360e3d2c6364bd9a3cba991d6e097b5a4b48d
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6d0c3f8174b3..2ec5a162c979 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15806,6 +15806,11 @@
+     githubId = 401263;
+     keys = [ { fingerprint = "1147 43F1 E707 6F3E 6F4B  2C96 B9A8 B592 F126 F8E8"; } ];
+   };
++  macbucheron = {
++    name = "Nathan Deprat";
++    github = "Macbucheron1";
++    githubId = 95475157;
++  };
+   macronova = {
+     name = "Sicheng Pan";
+     email = "trivial@invariantspace.com";
