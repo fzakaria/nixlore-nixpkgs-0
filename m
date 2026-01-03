@@ -1,25 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: fix cygwin build
-Date: Sat, 03 Jan 2026 19:17:15 +0000
-Message-ID: <476286.rc2659096486@nixpkgs.nixlore.dev>
-In-Reply-To: <476286.rc2659018694@nixpkgs.nixlore.dev>
-References: <476286@nixpkgs.nixlore.dev> <476286.rc2659018694@nixpkgs.nixlore.dev>
+Subject: Re: python3Package.llm: build failure in tests
+Date: Sat, 03 Jan 2026 19:36:28 +0000
+Message-ID: <476258.c3707302733@nixpkgs.nixlore.dev>
+In-Reply-To: <476258@nixpkgs.nixlore.dev>
+References: <476258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476286#discussion_r2659096486
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476258#issuecomment-3707302733
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
-> @@ -45,7 +45,10 @@ stdenv.mkDerivation rec {
->      "-DBUILD_SHARED_LIBS=ON"
->      "-DINSTALL_UTILS=ON"
->    ]
-> -  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ];
-> +  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ]
-> +  ++ lib.optional (
-> +    stdenv.buildPlatform != stdenv.hostPlatform && stdenv.hostPlatform.isCygwin
-
-Changed to your suggestion.  I wonder if $RC is used outside of cmake?  I don't see anything obvious.  Maybe it would be best to do it in `build-support/lib/cmake.nix`?
+Well, thank you very much @Mrmaxmeier - I didn't really get to the root cause with bisection, as so many intermediate revisions are not in the nix cache and take forever to build.
