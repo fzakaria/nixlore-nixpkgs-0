@@ -1,13 +1,13 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.causal-conv1d: 1.5.2 -> 1.5.4, add rocm support
-Date: Sat, 03 Jan 2026 18:32:11 +0000
-Message-ID: <473094.rc2659073626@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 21:30:38 +0000
+Message-ID: <473094.rc2659161126@nixpkgs.nixlore.dev>
 In-Reply-To: <473094.rc2658702555@nixpkgs.nixlore.dev>
 References: <473094@nixpkgs.nixlore.dev> <473094.rc2658702555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473094#discussion_r2659073626
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473094#discussion_r2659161126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # The package requires CUDA or ROCm
 > +    broken = !(cudaSupport || rocmSupport);
 
-Moved it into the assert
-
-Like this it fails to eval without cuda/rocmSupport (including on CI), should it maybe rather all go into the `broken` statement (dropping the assert)?
+With broken we cannot really supply a message to the user. If they just run nix-shell, they might think the package is always broken.
