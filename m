@@ -1,23 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpilot-ng: fix build with gcc15
-Date: Sat, 03 Jan 2026 16:41:10 +0000
-Message-ID: <476629.rc2659018117@nixpkgs.nixlore.dev>
-In-Reply-To: <476629.rc2658993990@nixpkgs.nixlore.dev>
-References: <476629@nixpkgs.nixlore.dev> <476629.rc2658993990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: add cygwin system builder
+Date: Sat, 03 Jan 2026 16:42:03 +0000
+Message-ID: <476593.rc2659018507@nixpkgs.nixlore.dev>
+In-Reply-To: <476593@nixpkgs.nixlore.dev>
+References: <476593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476629#discussion_r2659018117
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476593#discussion_r2659018507
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blobby/package.nix b/pkgs/by-name/bl/blobby/package.nix
-> @@ -17,11 +17,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "blobby-volley";
-> -  version = "1.1.1";
-> +  version = "1.1.1-untagged-2025-07-26";
+> diff --git a/nixos/maintainers/scripts/cygwin/default.nix b/nixos/maintainers/scripts/cygwin/default.nix
+> @@ -0,0 +1,33 @@
+> +{
 
-unstable is a clearly wrong assumption for many cases of its use in Nixpkgs; and while the format is a SHALL requirement, the use of the unstable in the format is a SHOULD
+`maintainers/scripts` doesn't feel like the right place for this, but the other things in here (e.g. ec2 images) are the most similar things I could find
