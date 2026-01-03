@@ -1,70 +1,44 @@
 From: "hotburger" <33610620+hotburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdg-desktop-portal-luminous: 0.1.11 -> 0.1.13
-Date: Sat, 03 Jan 2026 21:04:09 +0000
-Message-ID: <476703.patch.1eadfd16c5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xdg-desktop-portal-luminous: add wayland to rpath
+Date: Sat, 03 Jan 2026 21:04:10 +0000
+Message-ID: <476703.patch.6bae009b6832@nixpkgs.nixlore.dev>
 In-Reply-To: <476703@nixpkgs.nixlore.dev>
 References: <476703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476703/commits/1eadfd16c5bc2d72ef5e57fc3fe912c9afb9664d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476703/commits/6bae009b68327c28703d246bcb9afb5b76b3b8c2
 X-GitHub-Login: alliumm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xd/xdg-desktop-portal-luminous/package.nix       | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-index 9534096a3eb2..5fd93b611291 100644
+index 5fd93b611291..9c44eaa1e56d 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-@@ -9,9 +9,10 @@
-   cargo,
-   rustPlatform,
-   xdg-desktop-portal,
--  slurp,
-   cairo,
-   pango,
-+  libgbm,
-+  libGL,
+@@ -16,6 +16,7 @@
    libxkbcommon,
    glib,
    pipewire,
-@@ -20,18 +21,18 @@
++  wayland,
+   nix-update-script,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-luminous";
--  version = "0.1.11";
-+  version = "0.1.13";
- 
-   src = fetchFromGitHub {
-     owner = "waycrate";
-     repo = "xdg-desktop-portal-luminous";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WxkCZwV4zuDvl0n4Qnanh/eSFTQu+8J1zMtBSTI2hM8=";
-+    hash = "sha256-e5gW5oW9rSGzDlcBJ0Lg9rl4v6vULX2j2F7/+esC1lE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-HUImAQ2lDqrLYh+YDHjXNTHZiTthocB5U5L4gBmIGQQ=";
-+    hash = "sha256-+7rnlGkWG4MzxbXskNAd+awabAdC7XqcacX5AEmutlM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,11 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     xdg-desktop-portal
--    slurp
-     cairo
-     pango
-     glib
-     pipewire
-+    libgbm
-+    libGL
+@@ -56,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
      libxkbcommon
    ];
  
++  postInstall = ''
++    patchelf \
++      --add-needed libwayland-client.so.0 \
++      --add-rpath ${lib.makeLibraryPath [ wayland ]} \
++      $out/libexec/xdg-desktop-portal-luminous
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
