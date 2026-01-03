@@ -1,15 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages may fail to compile with GCC 15
-Date: Sat, 03 Jan 2026 00:24:46 +0000
-Message-ID: <475479.c3706526570@nixpkgs.nixlore.dev>
-In-Reply-To: <475479@nixpkgs.nixlore.dev>
-References: <475479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/redox: init
+Date: Sat, 03 Jan 2026 01:09:48 +0000
+Message-ID: <475235.c3706562796@nixpkgs.nixlore.dev>
+In-Reply-To: <475235@nixpkgs.nixlore.dev>
+References: <475235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475479#issuecomment-3706526570
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475235#issuecomment-3706562796
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[cudaPackages: default to 13](https://github.com/NixOS/nixpkgs/pull/476431)
+> Sorry, can you remove me as a maintainer? I don't have a lot of free time anymore. Thanks!
+
+I will be happy to remove you as a maintainer of that package. Once I look into adding the redox packaging team and do a move of package to pkgs/shell.
