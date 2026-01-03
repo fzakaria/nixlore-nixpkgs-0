@@ -1,49 +1,15 @@
-From: =?utf-8?q?Nicolas_M=C3=A9meint?= <git@nicomem.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/crowdsec-firewall-bouncer: Fix missing systemd dependencies to firewall services
-Date: Sat, 03 Jan 2026 17:01:21 +0000
-Message-ID: <476651.patch.e931ac1f0a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <476651@nixpkgs.nixlore.dev>
-References: <476651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.beancount: fix failing tests
+Date: Sat, 03 Jan 2026 17:01:42 +0000
+Message-ID: <476614.merged.1767459702@nixpkgs.nixlore.dev>
+In-Reply-To: <476614@nixpkgs.nixlore.dev>
+References: <476614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476651/commits/e931ac1f0a9c4b1c35102de534eb231d264509f5
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476614
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/security/crowdsec-firewall-bouncer.nix   | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-index 94a9fcd664ca..dcc61fc42817 100644
---- a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-+++ b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-@@ -306,17 +306,24 @@ in
-               # Replace the api_key placeholder with the secret
-               ${lib.getExe pkgs.replace-secret} '@API_KEY_FILE@' "$CREDENTIALS_DIRECTORY/API_KEY_FILE" ${final-config-file}
-             '';
-+
-+            isIptables = (cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset");
-+            isNftables = cfg.settings.mode == "nftables";
-           in
-           rec {
-             description = "CrowdSec Firewall Bouncer";
-             wantedBy = [ "multi-user.target" ];
--            after = [ "network.target" ] ++ (lib.optional config.services.crowdsec.enable "crowdsec.service");
-+            partOf = lib.optional isNftables "nftables.service" ++ lib.optional isIptables "firewall.service";
-+            after =
-+              lib.optional isNftables "nftables.service"
-+              ++ lib.optional isIptables "firewall.service"
-+              ++ lib.optional config.services.crowdsec.enable "crowdsec.service";
-             wants = after;
-             requires = lib.optional cfg.registerBouncer.enable "crowdsec-firewall-bouncer-register.service";
- 
-             # When using iptables/ipset modes, the bouncer calls external binaries so they must be added to the path.
-             # For nftables mode, it does not depend on external binaries.
--            path = lib.optionals ((cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset")) [
-+            path = lib.optionals isIptables [
-               pkgs.iptables
-               pkgs.ipset
-             ];
+Merged into master as 027f8821ad128cdebcb2a0d564f4b4ca91da7347.
