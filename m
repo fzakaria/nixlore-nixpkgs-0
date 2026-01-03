@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-clash: 1.11.0 -> 1.16.0
-Date: Sat, 03 Jan 2026 04:08:16 +0000
-Message-ID: <470972.merged.1767413296@nixpkgs.nixlore.dev>
-In-Reply-To: <470972@nixpkgs.nixlore.dev>
-References: <470972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Hatsune miku windows linux cursors
+Date: Sat, 03 Jan 2026 05:09:06 +0000
+Message-ID: <470876.c3706735728@nixpkgs.nixlore.dev>
+In-Reply-To: <470876@nixpkgs.nixlore.dev>
+References: <470876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470972
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470876#issuecomment-3706735728
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb6a5b23f9416753d343d914fe7c14044e59aaed.
+> lacks a formal license
+
+This is a severe issue, and even if they do provide one I'd still suspect if they have the permission to relicense the assets.
