@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mktoc: 5.0.0 -> 5.1.1
-Date: Sat, 03 Jan 2026 17:27:52 +0000
-Message-ID: <476587.c3707222493@nixpkgs.nixlore.dev>
-In-Reply-To: <476587@nixpkgs.nixlore.dev>
-References: <476587@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: add missing dependency libxshmfence
+Date: Sat, 03 Jan 2026 17:29:08 +0000
+Message-ID: <476643.c3707223575@nixpkgs.nixlore.dev>
+In-Reply-To: <476643@nixpkgs.nixlore.dev>
+References: <476643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476587#issuecomment-3707222493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476643#issuecomment-3707223575
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KevinGimbel wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: KevinGimbel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: KevinGimbel is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Just use https://nixos.org/manual/nixpkgs/stable/#sec-pkgs-appimageTools to package the appimage. There are many examples to look at in nixpkgs by searching relevant keywords. `appimage-run` can never be comprehensive, it's just a convenience program that covers _most_ usecases.
