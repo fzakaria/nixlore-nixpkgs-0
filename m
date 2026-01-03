@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: accept more symlink patterns for /etc/localtime
-Date: Sat, 03 Jan 2026 16:38:19 +0000
-Message-ID: <475466.merged.1767458299@nixpkgs.nixlore.dev>
-In-Reply-To: <475466@nixpkgs.nixlore.dev>
-References: <475466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Sat, 03 Jan 2026 16:55:46 +0000
+Message-ID: <475201.c3707197383@nixpkgs.nixlore.dev>
+In-Reply-To: <475201@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475466
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#issuecomment-3707197383
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 790ab7e895d1f3340ef84b5441d0aa32715d262a.
+@OulipianSummer Can you also check this, if the Drupal build is OK for you ?
