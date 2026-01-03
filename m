@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxmaxima: 25.04.0 -> 26.01.0
-Date: Sat, 03 Jan 2026 00:45:31 +0000
-Message-ID: <476440.patch.3665ccb2b712@nixpkgs.nixlore.dev>
-In-Reply-To: <476440@nixpkgs.nixlore.dev>
-References: <476440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings.escapeNixIdentifier: quote keywords
+Date: Sat, 03 Jan 2026 00:45:49 +0000
+Message-ID: <476354.c3706545569@nixpkgs.nixlore.dev>
+In-Reply-To: <476354@nixpkgs.nixlore.dev>
+References: <476354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476440/commits/3665ccb2b71274d76f1d4423fd3170357fb2c86d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476354#issuecomment-3706545569
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
-index 0ff54754c38b..c05d363566ea 100644
---- a/pkgs/applications/science/math/wxmaxima/default.nix
-+++ b/pkgs/applications/science/math/wxmaxima/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wxmaxima";
--  version = "25.04.0";
-+  version = "26.01.0";
- 
-   src = fetchFromGitHub {
-     owner = "wxMaxima-developers";
-     repo = "wxmaxima";
-     rev = "Version-${finalAttrs.version}";
--    hash = "sha256-AEy2a8BahV1yH67RIjcsVipuo5eUZcQZxR3HygSYGlU=";
-+    hash = "sha256-RoFOmBro8Oo6P3gglaz8ofkrhwxnwy6Rf0po3jOY5D4=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476354`
+Commit: `5018a33b626c5009072540fdbfa92e79a5ea4668`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- extra-container
+- nixos-container
+- nixpkgs-manual
