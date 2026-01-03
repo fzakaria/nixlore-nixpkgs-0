@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charis-sil: 6.200 -> 7.000, modernize and rename to charis
-Date: Sat, 03 Jan 2026 11:46:12 +0000
-Message-ID: <467431.c3706999249@nixpkgs.nixlore.dev>
-In-Reply-To: <467431@nixpkgs.nixlore.dev>
-References: <467431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regex: 2025.9.18 -> 2025.11.3
+Date: Sat, 03 Jan 2026 16:12:44 +0000
+Message-ID: <467470.c3707164550@nixpkgs.nixlore.dev>
+In-Reply-To: <467470@nixpkgs.nixlore.dev>
+References: <467470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467431#issuecomment-3706999249
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467470#issuecomment-3707164550
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping to @f--t on this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6229
