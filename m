@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin google-genai at 1.38.0
-Date: Sat, 03 Jan 2026 14:52:42 +0000
-Message-ID: <475858.c3707104569@nixpkgs.nixlore.dev>
-In-Reply-To: <475858@nixpkgs.nixlore.dev>
-References: <475858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] [Backport release-25.11] python3Packages.langchain*: security fix and updates; python3Packages.{uuid-utils,pymongo-search-utils}: init
+Date: Sat, 03 Jan 2026 15:01:44 +0000
+Message-ID: <475972.c3707112545@nixpkgs.nixlore.dev>
+In-Reply-To: <475972@nixpkgs.nixlore.dev>
+References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475858#issuecomment-3707104569
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972#issuecomment-3707112545
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #476616
+Here's a fix for you that you could really have written yourself: https://github.com/NixOS/nixpkgs/pull/476616
+It introduces `overrideAttrs` but that's up to you to remove.
