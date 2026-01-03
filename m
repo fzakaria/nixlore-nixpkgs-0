@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601021 -> 0.1.202601031
-Date: Sat, 03 Jan 2026 20:56:28 +0000
-Message-ID: <476696.c3707351159@nixpkgs.nixlore.dev>
-In-Reply-To: <476696@nixpkgs.nixlore.dev>
-References: <476696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.14.4 -> 0.14.6
+Date: Sat, 03 Jan 2026 20:59:36 +0000
+Message-ID: <476649.c3707352814@nixpkgs.nixlore.dev>
+In-Reply-To: <476649@nixpkgs.nixlore.dev>
+References: <476649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476696#issuecomment-3707351159
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476649#issuecomment-3707352814
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 476696`
-Commit: `91ac153c6af58cfe22a2b728f1f8a5fe49e313fe`
+Command: `nixpkgs-review pr 476649`
+Commit: `3c322d688b77a6bd6645b9a39a7113a1949f562e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
