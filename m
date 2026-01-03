@@ -1,53 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clapper: 0.8.0 -> 0.10.0
-Date: Sat, 03 Jan 2026 12:55:04 +0000
-Message-ID: <476560.c3707036645@nixpkgs.nixlore.dev>
-In-Reply-To: <476560@nixpkgs.nixlore.dev>
-References: <476560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pipeline: 3.0.1 -> 3.1.1
+Date: Sat, 03 Jan 2026 12:58:19 +0000
+Message-ID: <476585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476560#issuecomment-3707036645
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #454141.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 476560`
-Commit: [`a9e493f211e0fe2cedd0529068b3f964d37fd6de`](https://github.com/NixOS/nixpkgs/commit/a9e493f211e0fe2cedd0529068b3f964d37fd6de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9e493f211e0fe2cedd0529068b3f964d37fd6de..pull/476560/head))
-Merge: [`803d17663940839178e18478de28e986005e1a17`](https://github.com/NixOS/nixpkgs/commit/803d17663940839178e18478de28e986005e1a17)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20677228679
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- clapper
-- clapper-enhancers
-- clapper-unwrapped
-- clapper-unwrapped.dev
-- clapper-unwrapped.lib
-- newsflash
-- pipeline
-- televido
-- tuba
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- clapper
-- clapper-enhancers
-- clapper-unwrapped
-- clapper-unwrapped.dev
-- clapper-unwrapped.lib
-- newsflash
-- pipeline
-- televido
-- tuba
+GitHub: https://github.com/NixOS/nixpkgs/pull/476585
+base-commit: 79061839c1c77e5eab0b2b9bd5bddd87a562f618
