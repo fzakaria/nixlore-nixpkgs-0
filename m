@@ -1,46 +1,33 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] erlang_26: 26.2.5.15 -> 26.2.5.16
-Date: Sat, 03 Jan 2026 20:23:18 +0000
-Message-ID: <476689.patch.484f446dbae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] erlang_27: 27.3.4.4 -> 27.3.4.5
+Date: Sat, 03 Jan 2026 20:23:19 +0000
+Message-ID: <476689.patch.bc32bda87920@nixpkgs.nixlore.dev>
 In-Reply-To: <476689@nixpkgs.nixlore.dev>
 References: <476689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476689/commits/484f446dbae5cb1f8e286047f7b5822d9d959423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476689/commits/bc32bda87920c58d7f5d65cf61416c30769eca4b
 X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-26.2.5.16
-(cherry picked from commit 21861636298936d3c72b913c7a2cbc12910a5f37)
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.5
+(cherry picked from commit 841fb3a98c55ce90cab95852daa2d03816ee256b)
 ---
- pkgs/development/interpreters/erlang/26.nix              | 4 ++--
- pkgs/development/interpreters/erlang/generic-builder.nix | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/26.nix b/pkgs/development/interpreters/erlang/26.nix
-index 30e891baba29..1136b74c4212 100644
---- a/pkgs/development/interpreters/erlang/26.nix
-+++ b/pkgs/development/interpreters/erlang/26.nix
+diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
+index abb31418952d..d74a1e9b751b 100644
+--- a/pkgs/development/interpreters/erlang/27.nix
++++ b/pkgs/development/interpreters/erlang/27.nix
 @@ -1,6 +1,6 @@
  { mkDerivation }:
  
  mkDerivation {
--  version = "26.2.5.15";
--  sha256 = "sha256-D2JfB7D9mhbmYvJfjSMbcdNrlYNWa/BfqAeqsbjTZlE=";
-+  version = "26.2.5.16";
-+  sha256 = "sha256-3WxURI1o/CqN0KK+voUMk6al2mtsrqoniBJpDxKpxPo=";
+-  version = "27.3.4.4";
+-  sha256 = "sha256-iHpEYXzaso1ZK9XLrT04t+BoX2Y6nSbT9rNjY1JoHPM=";
++  version = "27.3.4.5";
++  sha256 = "sha256-6kFixIy74ACvNBhPWoUQDCH6N2KJ++5xAEqPQ9jvJ8o=";
  }
-diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-index de260ac2a7af..7cdd6702c55c 100644
---- a/pkgs/development/interpreters/erlang/generic-builder.nix
-+++ b/pkgs/development/interpreters/erlang/generic-builder.nix
-@@ -233,6 +233,7 @@ stdenv.mkDerivation (
-           homepage = "https://www.erlang.org/";
-           downloadPage = "https://www.erlang.org/download.html";
-           description = "Programming language used for massively scalable soft real-time systems";
-+          changelog = "https://github.com/erlang/otp/releases/tag/OTP-${version}";
- 
-           longDescription = ''
-             Erlang is a programming language used to build massively scalable
