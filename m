@@ -1,28 +1,15 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brotato: init at 1.1.13.2
-Date: Sat, 03 Jan 2026 00:50:56 +0000
-Message-ID: <476437.rc2658612741@nixpkgs.nixlore.dev>
-In-Reply-To: <476437.rc2658610756@nixpkgs.nixlore.dev>
-References: <476437@nixpkgs.nixlore.dev> <476437.rc2658610756@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_criterion:_2.4.2_=E2=86=92_2.4.3?=
+Date: Sat, 03 Jan 2026 00:55:02 +0000
+Message-ID: <476134.c3706552141@nixpkgs.nixlore.dev>
+In-Reply-To: <476134@nixpkgs.nixlore.dev>
+References: <476134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476437#discussion_r2658612741
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476134#issuecomment-3706552141
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brotato/package.nix b/pkgs/by-name/br/brotato/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    copyDesktopItems
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +
-> +    makeWrapper ${lib.getExe godot3} $out/bin/brotato \
-
-@rotaerk
-@twey
+Duplicate of #455711
