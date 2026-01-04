@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavelog: 2.2.1 -> 2.2.2
-Date: Sun, 04 Jan 2026 17:49:53 +0000
-Message-ID: <475730.c3708287736@nixpkgs.nixlore.dev>
-In-Reply-To: <475730@nixpkgs.nixlore.dev>
-References: <475730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvcat: init at 0.1.5
+Date: Sun, 04 Jan 2026 17:59:40 +0000
+Message-ID: <475795.merged.1767549580@nixpkgs.nixlore.dev>
+In-Reply-To: <475795@nixpkgs.nixlore.dev>
+References: <475795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475730#issuecomment-3708287736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475795
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-475730-to-release-25.11 origin/release-25.11
-cd .worktree/backport-475730-to-release-25.11
-git switch --create backport-475730-to-release-25.11
-git cherry-pick -x 85101a149407852a209c8ccc358c377c649dda8c
-```
+Merged into master as 7234fd2188485650bb095fcc126dae27cdfd746c.
