@@ -1,21 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throne: 1.0.8-unstable-2025-10-29 -> 1.0.13
-Date: Sun, 04 Jan 2026 21:51:59 +0000
-Message-ID: <475843.c3708457660@nixpkgs.nixlore.dev>
-In-Reply-To: <475843@nixpkgs.nixlore.dev>
-References: <475843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
+Date: Sun, 04 Jan 2026 21:52:24 +0000
+Message-ID: <475820.rc2659952582@nixpkgs.nixlore.dev>
+In-Reply-To: <475820.patch.887946d26cc0@nixpkgs.nixlore.dev>
+References: <475820@nixpkgs.nixlore.dev> <475820.patch.887946d26cc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475843#issuecomment-3708457660
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#discussion_r2659952582
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I don't know why the Xray version wouldn't show up. The logic is unconditional. You might be right about their CI being messed up.
+> diff --git a/pkgs/development/python-modules/bce-python-sdk/default.nix b/pkgs/development/python-modules/bce-python-sdk/default.nix
+> @@ -1,34 +1,45 @@
+> [...]
+> +    hash = "sha256-797kmORvaBg/W31BnPgFJLzsLAzWHe+ABdNYtP7PQ4E=";
+>    };
+>  
+> +  patches = [
+> +    # From https://github.com/baidubce/bce-sdk-python/pull/15 . Upstream
+> +    # doesn't seem to be responsive.
+> +    (fetchpatch {
+> +      url = "https://github.com/baidubce/bce-sdk-python/commit/4e5538e58bd330c609bc196b55f2936f8e8676ea.diff";
 
-Also, sidenote, the UI looks normal for me:
-
-https://github.com/user-attachments/assets/8c004d21-9b3d-47bf-b924-4c1f40acd566
-
-(I've disabled the sing-box version for now)
+I've recently saw that such patches are often vendored now. Maybe that is a good alternative to excludes?
