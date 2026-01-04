@@ -1,34 +1,131 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epsonscan2: 6.7.70.0-01-2025 -> 6.7.90.0-2026-01
-Date: Sun, 04 Jan 2026 17:15:28 +0000
-Message-ID: <475916.r3625097637@nixpkgs.nixlore.dev>
-In-Reply-To: <475916@nixpkgs.nixlore.dev>
-References: <475916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.murmurhash: 1.0.13 -> 1.0.15
+Date: Sun, 04 Jan 2026 17:34:19 +0000
+Message-ID: <475878.c3708276977@nixpkgs.nixlore.dev>
+In-Reply-To: <475878@nixpkgs.nixlore.dev>
+References: <475878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475916#pullrequestreview-3625097637
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475878#issuecomment-3708276977
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Builds okay. Not able to test scanning at the moment but I don't see anything here that would affect that.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 475916`
-Commit: `aade27e73c03ffb0fe1534827f15b37b8a882a1b`
+Command: `nixpkgs-review pr 475878`
+Commit: `4dd2592dd1f221dce283d832ffcfd058c2d24850`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 2 packages failed to build:
 
-- epsonscan2
-- nixpkgs-manual
+- python314Packages.thinc
+- python314Packages.thinc.dist
 
-Reviewed-by: james-atkins <james-atkins@users.noreply.github.com>
+  :white_check_mark: 100 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- alpaca
+- newelle
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.murmurhash
+- python313Packages.murmurhash.dist
+- python313Packages.preshed
+- python313Packages.preshed.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.thinc
+- python313Packages.thinc.dist
+- python314Packages.murmurhash
+- python314Packages.murmurhash.dist
+- python314Packages.preshed
+- python314Packages.preshed.dist
+- tts
+- tts.dist
