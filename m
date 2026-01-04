@@ -1,52 +1,45 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/69] python3Packages.pyopengltk: use finalAttrs
-Date: Sun, 04 Jan 2026 23:18:29 +0000
-Message-ID: <476981.patch.017f71b04e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/69] python3Packages.pytest-mypy: use finalAttrs
+Date: Sun, 04 Jan 2026 23:18:30 +0000
+Message-ID: <476981.patch.fc00559d5785@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/017f71b04e41dc40135c136c8528d5a28a90c2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/fc00559d5785340f8f4323cce517f4bcb39ea2ce
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopengltk/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pytest-mypy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopengltk/default.nix b/pkgs/development/python-modules/pyopengltk/default.nix
-index b50780336e50..2382815bc274 100644
---- a/pkgs/development/python-modules/pyopengltk/default.nix
-+++ b/pkgs/development/python-modules/pyopengltk/default.nix
-@@ -7,10 +7,9 @@
-   pyopengl,
-   writers,
-   tkinter,
--  pyopengltk,
+diff --git a/pkgs/development/python-modules/pytest-mypy/default.nix b/pkgs/development/python-modules/pytest-mypy/default.nix
+index bdda80f446b6..ffa787e2043d 100644
+--- a/pkgs/development/python-modules/pytest-mypy/default.nix
++++ b/pkgs/development/python-modules/pytest-mypy/default.nix
+@@ -10,14 +10,14 @@
+   setuptools-scm,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pyopengltk";
-   version = "0.0.4";
+   pname = "pytest-mypy";
+   version = "1.0.1";
    pyproject = true;
-@@ -35,9 +34,9 @@ buildPythonPackage rec {
  
-   passthru.tests = {
-     cube = writers.writePython3 "cube" {
--      libraries = [ pyopengltk ];
-+      libraries = [ finalAttrs.finalPackage ];
-       doCheck = false;
--    } (builtins.readFile "${src}/examples/cube.py");
-+    } (builtins.readFile "${finalAttrs.src}/examples/cube.py");
+   src = fetchPypi {
+     pname = "pytest_mypy";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-P1/K/3XIDczGtoz17MKOG75x6VMJRp63oov0CM5VwHQ=";
    };
  
-   meta = {
-@@ -48,4 +47,4 @@ buildPythonPackage rec {
-     # not supported yet, see: https://github.com/jonwright/pyopengltk/issues/12
-     broken = stdenv.hostPlatform.isDarwin;
+@@ -44,4 +44,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sigmanificient ];
    };
 -}
 +})
