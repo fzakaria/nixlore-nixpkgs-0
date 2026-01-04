@@ -1,68 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.astroid: 4.0.1 -> 4.0.3
-Date: Sun, 04 Jan 2026 20:59:47 +0000
-Message-ID: <476953.patch.cab2dd30f640@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pylint: 4.0.2 -> 4.0.4
+Date: Sun, 04 Jan 2026 20:59:48 +0000
+Message-ID: <476953.patch.3768d6bebd83@nixpkgs.nixlore.dev>
 In-Reply-To: <476953@nixpkgs.nixlore.dev>
 References: <476953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476953/commits/cab2dd30f6405232cd3de811165baea3b7bf2fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476953/commits/3768d6bebd83aef6b63af2f387d9ac5fefaefda9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/astroid/compare/v4.0.1...v4.0.3
+Diff: https://github.com/pylint-dev/pylint/compare/v4.0.2...v4.0.4
 
-Changelog: https://github.com/PyCQA/astroid/blob/v4.0.3/ChangeLog
+Changelog: https://github.com/pylint-dev/pylint/releases/tag/v4.0.4
 ---
- .../python-modules/astroid/default.nix         | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../python-modules/pylint/default.nix         | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-index 265e045d832f..16293f1b8a6a 100644
---- a/pkgs/development/python-modules/astroid/default.nix
-+++ b/pkgs/development/python-modules/astroid/default.nix
-@@ -10,23 +10,21 @@
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index b53e0011d383..e8b0eed334f2 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -20,20 +20,19 @@
+   tomli,
+   tomlkit,
+   typing-extensions,
++  writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "astroid";
--  version = "4.0.1"; # Check whether the version is compatible with pylint
-+  version = "4.0.3"; # Check whether the version is compatible with pylint
+   pname = "pylint";
+-  version = "4.0.2";
++  version = "4.0.4";
    pyproject = true;
  
 -  disabled = pythonOlder "3.8";
 -
    src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "astroid";
+     owner = "pylint-dev";
+     repo = "pylint";
 -    tag = "v${version}";
--    hash = "sha256-Ulifj+ym0j0LqhmKPfM8vVCjz71Gwd483ke3PkMnHb8=";
+-    hash = "sha256-DzS5ORhFWmA+eEhGDdpXdHLgWTfw198S7pQueBk44Cw=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5p1xY6EWviSgmrLVOx3w7RcG/Vpx+sUtVndoxXrIFTQ=";
++    hash = "sha256-mKI/sRYl2ZwZ3JklmqBTs7vRG9EA4zDHaW61d/Xozb4=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
+@@ -58,6 +57,7 @@ buildPythonPackage rec {
+     pytest7CheckHook
+     requests
+     typing-extensions
++    writableTmpDirAsHomeHook
+   ];
  
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.11") [ typing-extensions ];
-+  dependencies = lib.optionals (pythonOlder "3.11") [ typing-extensions ];
+   pytestFlags = [
+@@ -69,10 +69,6 @@ buildPythonPackage rec {
+     "-v"
+   ];
  
-   nativeCheckInputs = [
-     pip
-@@ -48,10 +46,10 @@ buildPythonPackage rec {
-   };
- 
+-  preCheck = ''
+-    export HOME=$TEMPDIR
+-  '';
+-
+   disabledTestPaths = [
+     "tests/benchmark"
+     # tests miss multiple input files
+@@ -109,7 +105,7 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/PyCQA/astroid/blob/v${version}/ChangeLog";
-+    changelog = "https://github.com/PyCQA/astroid/blob/${finalAttrs.src.tag}/ChangeLog";
-     description = "Abstract syntax tree for Python with inference support";
-     homepage = "https://github.com/PyCQA/astroid";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
+     description = "Bug and style checker for Python";
+     homepage = "https://pylint.readthedocs.io/en/stable/";
+-    changelog = "https://github.com/pylint-dev/pylint/releases/tag/v${version}";
++    changelog = "https://github.com/pylint-dev/pylint/releases/tag/${finalAttrs.src.tag}";
+     longDescription = ''
+       Pylint is a Python static code analysis tool which looks for programming errors,
+       helps enforcing a coding standard, sniffs for code smells and offers simple
+@@ -123,4 +119,4 @@ buildPythonPackage rec {
+     maintainers = [ ];
+     mainProgram = "pylint";
    };
 -}
 +})
