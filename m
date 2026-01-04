@@ -1,33 +1,53 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubefwd: 1.22.5 -> 1.25.9
-Date: Sun, 04 Jan 2026 02:33:52 +0000
-Message-ID: <476762.c3707551369@nixpkgs.nixlore.dev>
-In-Reply-To: <476762@nixpkgs.nixlore.dev>
-References: <476762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crossplane-cli: 2.0.2 -> 2.1.3
+Date: Sun, 04 Jan 2026 02:37:20 +0000
+Message-ID: <476766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476762#issuecomment-3707551369
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476766
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you able to use kubefwd on nixos? I got:
-```
-❯ sudo -E ./results/kubefwd-x86_64-linux/bin/kubefwd services
-sudo: preserving the entire environment is not supported, '-E' is ignored
-INFO[21:29:38]  _          _           __             _
-INFO[21:29:38] | | ___   _| |__   ___ / _|_      ____| |
-INFO[21:29:38] | |/ / | | | '_ \ / _ \ |_\ \ /\ / / _  |
-INFO[21:29:38] |   <| |_| | |_) |  __/  _|\ V  V / (_| |
-INFO[21:29:38] |_|\_\\__,_|_.__/ \___|_|   \_/\_/ \__,_|
-INFO[21:29:38]
-INFO[21:29:38] Version 1.25.8
-INFO[21:29:38] https://kubefwd.com
-INFO[21:29:38]
-INFO[21:29:38] Starting in idle mode - API enabled, waiting for namespaces/services via API
-INFO[21:29:38] Loaded hosts file /etc/hosts
-INFO[21:29:38] HostFile management: Original hosts backup already exists at /root/hosts.original (created 2026-01-03 21:28:51). Use -b to create a fresh backup.
-FATA[21:29:38] Failed to setup API network: failed to add hosts entry: open /etc/hosts: read-only file system
-```
-same as #420646
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476766
+base-commit: e0929fa3113c36ae6ce9744a2019cdf3fec1fe39
