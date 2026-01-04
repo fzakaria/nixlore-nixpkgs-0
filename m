@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobtobxx" <tobtobxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_karakeep_0.27.0_=E2=86=92_0.29.3?=
-Date: Sun, 04 Jan 2026 05:52:22 +0000
-Message-ID: <475573.c3707763438@nixpkgs.nixlore.dev>
-In-Reply-To: <475573@nixpkgs.nixlore.dev>
-References: <475573@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.printing: GTK applications freeze when opening print dialog on NixOS 25.11 (CUPS) - CLI printing works
+Date: Sun, 04 Jan 2026 09:54:04 +0000
+Message-ID: <475644.c3707925413@nixpkgs.nixlore.dev>
+In-Reply-To: <475644@nixpkgs.nixlore.dev>
+References: <475644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475573#issuecomment-3707763438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475644#issuecomment-3707925413
+X-GitHub-Login: tobtobxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any package maintainer joined the org should be able to independently apply the labels for backports.
+I tried setting `services.printing.package = pkgs-unstable.cups`, and `http://localhost:631` shows CUPS v2.4.16, but the issue still persists. does `printing.package` not work in this case?
