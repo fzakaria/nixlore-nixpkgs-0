@@ -1,17 +1,22 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-04
-Date: Sun, 04 Jan 2026 18:13:24 +0000
-Message-ID: <476025.r3625117062@nixpkgs.nixlore.dev>
-In-Reply-To: <476025@nixpkgs.nixlore.dev>
-References: <476025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build with gcc15
+Date: Sun, 04 Jan 2026 18:40:01 +0000
+Message-ID: <475996.rc2659850636@nixpkgs.nixlore.dev>
+In-Reply-To: <475996.rc2658778634@nixpkgs.nixlore.dev>
+References: <475996@nixpkgs.nixlore.dev> <475996.rc2658778634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476025#pullrequestreview-3625117062
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475996#discussion_r2659850636
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ca/cargo-spellcheck/package.nix b/pkgs/by-name/ca/cargo-spellcheck/package.nix
+> @@ -19,6 +20,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ rustPlatform.bindgenHook ];
+>  
+> +  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-std=gnu17";
 
-The `no-status` one keeps wanting to "update" to a state where the shared build logic will fail. Just keep it on 3-02 commit.
+That makes even more sense, done!
