@@ -1,18 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Sun, 04 Jan 2026 12:56:41 +0000
-Message-ID: <463029.c3708064410@nixpkgs.nixlore.dev>
-In-Reply-To: <463029@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nemorosa: init service
+Date: Sun, 04 Jan 2026 22:31:53 +0000
+Message-ID: <462968.rc2659974423@nixpkgs.nixlore.dev>
+In-Reply-To: <462968.patch.f00abc949432@nixpkgs.nixlore.dev>
+References: <462968@nixpkgs.nixlore.dev> <462968.patch.f00abc949432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-3708064410
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462968#discussion_r2659974423
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixos-rebuild-ng
-@ofborg build nixos-rebuild-ng.tests.linters
-@ofborg test nixosTests.nixos-rebuild-target-host
-@ofborg test nixos-rebuild-target-host-interrupted
+> diff --git a/nixos/modules/services/torrent/nemorosa.nix b/nixos/modules/services/torrent/nemorosa.nix
+> @@ -0,0 +1,228 @@
+> [...]
+> +    port
+> +    str
+> +    submodule
+> +    ;
+> +
+> +  settingsFormat = pkgs.formats.yaml { };
+> +  # YAML is a JSON superset
+> +  configPath = "${cfg.configDir}/config.json";
+
+Weird comment if the configuration file is `*.json`. Either it should be `config.yaml` (and keep the comment) or it should be `config.json` and not worthy of a comment.
+
+On my phone and I've forgotten which it's supposed to be, IIRC it's JSON?
