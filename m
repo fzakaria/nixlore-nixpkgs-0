@@ -1,30 +1,23 @@
-From: "nat" <nat@nekopon.pl>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine: remove surfaceflinger from maintainers
-Date: Sun, 04 Jan 2026 16:26:58 +0000
-Message-ID: <476892.patch.608b3733651c@nixpkgs.nixlore.dev>
-In-Reply-To: <476892@nixpkgs.nixlore.dev>
-References: <476892@nixpkgs.nixlore.dev>
+Subject: Re: audacity: Crashes with "Unable to initi"... something about "Inappropriate ioctl"
+Date: Sun, 04 Jan 2026 16:27:34 +0000
+Message-ID: <476865.c3708226618@nixpkgs.nixlore.dev>
+In-Reply-To: <476865@nixpkgs.nixlore.dev>
+References: <476865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476892/commits/608b3733651c637feaab6c3d7be8a9f9403cec16
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476865#issuecomment-3708226618
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limine/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+I'm also on niri. I see this in my niri logs when `xwayland-satellite` is working:
 
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 9862c8fa2314..5ee9c05a017d 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -116,7 +116,6 @@ stdenv.mkDerivation (finalAttrs: {
-       lzcunt
-       prince213
-       programmerlexi
--      surfaceflinger
-       ryand56
-     ];
-   };
+```
+$ journalctl --user --unit niri --grep X11 --boot 0
+Jan 04 16:10:09 deskpc niri[2203]: 2026-01-04T16:10:09.992382Z  INFO niri: listening on X11 socket: :0
+Jan 04 16:10:10 deskpc niri[2203]: 2026-01-04T16:10:10.482737Z DEBUG niri::utils::xwayland::satellite: connection to X11 abstract socket; spawning xwayland-satellite
+```
+
+If I unset `DISPLAY` when running Audacity (effectively preventing it from using xwayland), I just get no output and no window, is this what you're seeing?
