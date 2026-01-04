@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: 3.8.0 -> 3.8.2
-Date: Sun, 04 Jan 2026 14:01:16 +0000
-Message-ID: <476713.merged.1767535276@nixpkgs.nixlore.dev>
-In-Reply-To: <476713@nixpkgs.nixlore.dev>
-References: <476713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sun, 04 Jan 2026 14:03:29 +0000
+Message-ID: <476644.c3708114103@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476713
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3708114103
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b223c311efe6573365f1807ee237f5445ddf19e5.
+> @alapshin can you `fetchpatch` this commit?
+> 
+>     * [beancount/fava@91fba48](https://github.com/beancount/fava/commit/91fba48fe22f5061b03b2f4d0f7ea3624d0f3a1b)
+
+Decided to just update fava to latest version which contains this fix. However, there was another issue with failing tests. PR for it opened upstream https://github.com/beancount/fava/pull/2176 and patch fetched via fetchpatch2
