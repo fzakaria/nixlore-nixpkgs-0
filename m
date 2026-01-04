@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ydata-profiling: 4.18.0 -> 4.18.1
-Date: Sun, 04 Jan 2026 09:36:33 +0000
-Message-ID: <476804.patch.d6d45d3afbef@nixpkgs.nixlore.dev>
-In-Reply-To: <476804@nixpkgs.nixlore.dev>
-References: <476804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highscore-sameboy: 0-unstable-2025-12-31 -> 0-unstable-2026-01-04
+Date: Sun, 04 Jan 2026 09:42:14 +0000
+Message-ID: <476749.c3707915020@nixpkgs.nixlore.dev>
+In-Reply-To: <476749@nixpkgs.nixlore.dev>
+References: <476749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476804/commits/d6d45d3afbef54c5526a57bf1da66ef2b917111b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476749#issuecomment-3707915020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ydata-profiling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@chuangzhu wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/ydata-profiling/default.nix b/pkgs/development/python-modules/ydata-profiling/default.nix
-index 8df85d97257e..7f3a564c81c0 100644
---- a/pkgs/development/python-modules/ydata-profiling/default.nix
-+++ b/pkgs/development/python-modules/ydata-profiling/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "ydata-profiling";
--  version = "4.18.0";
-+  version = "4.18.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ydataai";
-     repo = "ydata-profiling";
-     tag = "v${version}";
--    hash = "sha256-fzHKIojgFlyYH27z0NwCkf0nIkoIyGj5IoKIdy82Da4=";
-+    hash = "sha256-CNeHsOpFkKvcCWGEholabcsqXJzINUUxFZ7I5bPBoYM=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chuangzhu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chuangzhu is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
