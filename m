@@ -1,15 +1,15 @@
-From: "Felipe-9" <Felipe-9@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gologin: init at 4.0.2
-Date: Sun, 04 Jan 2026 21:11:06 +0000
-Message-ID: <476954.c3708429603@nixpkgs.nixlore.dev>
-In-Reply-To: <476954@nixpkgs.nixlore.dev>
-References: <476954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topiary: 0.7.2 -> 0.7.3
+Date: Sun, 04 Jan 2026 21:11:41 +0000
+Message-ID: <476926.c3708430051@nixpkgs.nixlore.dev>
+In-Reply-To: <476926@nixpkgs.nixlore.dev>
+References: <476926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476954#issuecomment-3708429603
-X-GitHub-Login: Felipe-9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476926#issuecomment-3708430051
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohh i see thanks
+@NixOS/nixpkgs-merge-bot merge
