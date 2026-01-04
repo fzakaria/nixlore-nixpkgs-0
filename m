@@ -1,63 +1,53 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.netapp-ontap: relax deps
-Date: Sun, 04 Jan 2026 02:11:41 +0000
-Message-ID: <476758.c3707534726@nixpkgs.nixlore.dev>
-In-Reply-To: <476758@nixpkgs.nixlore.dev>
-References: <476758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubefwd: 1.22.5 -> 1.25.9
+Date: Sun, 04 Jan 2026 02:15:47 +0000
+Message-ID: <476762.c3707539000@nixpkgs.nixlore.dev>
+In-Reply-To: <476762@nixpkgs.nixlore.dev>
+References: <476762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476758#issuecomment-3707534726
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476762#issuecomment-3707539000
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 476758`
-Commit: [`c16411853a9e65405cacbff3ccb4f4690881bfbe`](https://github.com/NixOS/nixpkgs/commit/c16411853a9e65405cacbff3ccb4f4690881bfbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c16411853a9e65405cacbff3ccb4f4690881bfbe..pull/476758/head))
-Merge: [`924bdcd3efac78ab77bec8f61b25feda3aa2157c`](https://github.com/NixOS/nixpkgs/commit/924bdcd3efac78ab77bec8f61b25feda3aa2157c)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20685807732
+Command: `nixpkgs-review pr 476762`
+Commit: `c5952aa459a5593589c787dd57be89bae7277ea7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.netapp-ontap
-- python313Packages.netapp-ontap.dist
-- python314Packages.netapp-ontap
-- python314Packages.netapp-ontap.dist
+- kubefwd
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+Error logs: `x86_64-linux`
 
-- python313Packages.netapp-ontap
-- python313Packages.netapp-ontap.dist
-- python314Packages.netapp-ontap
-- python314Packages.netapp-ontap.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.netapp-ontap
-- python313Packages.netapp-ontap.dist
-- python314Packages.netapp-ontap
-- python314Packages.netapp-ontap.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.netapp-ontap
-- python313Packages.netapp-ontap.dist
-- python314Packages.netapp-ontap
-- python314Packages.netapp-ontap.dist
+kubefwd
+<pre>Building subPackage ./pkg/fwdcfg
+Building subPackage ./pkg/fwdhost
+Building subPackage ./pkg/fwdip
+Building subPackage ./pkg/fwdmcp
+Building subPackage ./pkg/fwdmcp/testutil
+Building subPackage ./pkg/fwdmetrics
+Building subPackage ./pkg/fwdnet
+Building subPackage ./pkg/fwdns
+Building subPackage ./pkg/fwdport
+Building subPackage ./pkg/fwdpub
+Building subPackage ./pkg/fwdservice
+Building subPackage ./pkg/fwdsvcregistry
+Building subPackage ./pkg/fwdtui
+Building subPackage ./pkg/fwdtui/components
+Building subPackage ./pkg/fwdtui/events
+Building subPackage ./pkg/fwdtui/state
+Building subPackage ./pkg/fwdtui/styles
+Building subPackage ./pkg/utils
+Building subPackage ./test/integration
+main module (github.com/txn2/kubefwd) does not contain package github.com/txn2/kubefwd/test/integration</pre>
