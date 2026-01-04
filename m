@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_5: init at 5.5.0
-Date: Sun, 04 Jan 2026 17:31:13 +0000
-Message-ID: <473564.r3625103429@nixpkgs.nixlore.dev>
-In-Reply-To: <473564@nixpkgs.nixlore.dev>
-References: <473564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.27.1 -> 1.28.0
+Date: Sun, 04 Jan 2026 17:31:34 +0000
+Message-ID: <473921.c3708274690@nixpkgs.nixlore.dev>
+In-Reply-To: <473921@nixpkgs.nixlore.dev>
+References: <473921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473564#pullrequestreview-3625103429
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473921#issuecomment-3708274690
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The diff looks reasonable to me
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Fixes CVE-2025-68932 and CVE-2025-68148. Can we backport upstream patches to stable?
