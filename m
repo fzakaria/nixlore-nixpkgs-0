@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.llama-index-vector-stores-chroma: 0.5.3 -> 0.5.5
-Date: Sun, 04 Jan 2026 02:53:36 +0000
-Message-ID: <476768.patch.be423f5a8c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.llama-index-vector-stores-chroma: remove disabled
+Date: Sun, 04 Jan 2026 02:53:37 +0000
+Message-ID: <476768.patch.fe4c7b0f3acd@nixpkgs.nixlore.dev>
 In-Reply-To: <476768@nixpkgs.nixlore.dev>
 References: <476768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476768/commits/be423f5a8c5b893f174aaf8d963c65b5a9c996b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476768/commits/fe4c7b0f3acdad69304c1b99ae13f370f11c02c7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Remove restriction for Python version older than 3.8.
 ---
- .../llama-index-vector-stores-chroma/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-vector-stores-chroma/default.nix               | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix
-index a4c40aa65462..c967c3ddb6ff 100644
+index c967c3ddb6ff..12640bfef912 100644
 --- a/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix
 +++ b/pkgs/development/python-modules/llama-index-vector-stores-chroma/default.nix
-@@ -10,7 +10,7 @@
+@@ -5,7 +5,6 @@
+   fetchPypi,
+   hatchling,
+   llama-index-core,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-vector-stores-chroma";
--  version = "0.5.3";
-+  version = "0.5.5";
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+   version = "0.5.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
    src = fetchPypi {
      pname = "llama_index_vector_stores_chroma";
      inherit version;
--    hash = "sha256-oGa57j3FEQoOE7nf6x9K4LSJMcBGRMp/U0ppBDwpFJo=";
-+    hash = "sha256-gjhlBpvOpNnekVECca4DzW6o6wEGpbXqQ//OwD7Cpwg=";
-   };
- 
-   build-system = [ hatchling ];
