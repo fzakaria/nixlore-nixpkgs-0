@@ -1,61 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: 4.1.4 -> 4.2.0
-Date: Sun, 04 Jan 2026 13:11:03 +0000
-Message-ID: <476788.c3708075083@nixpkgs.nixlore.dev>
-In-Reply-To: <476788@nixpkgs.nixlore.dev>
-References: <476788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenmonitor: change upstream to fix gcc15 compilation
+Date: Sun, 04 Jan 2026 13:12:46 +0000
+Message-ID: <476852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476788#issuecomment-3708075083
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476852
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+this is now the same upstream that AUR uses, see here https://repology.org/project/zenmonitor3/versions
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 476788`
-Commit: [`9f8745b0297a8bb82034a001678e3d613367e3e5`](https://github.com/NixOS/nixpkgs/commit/9f8745b0297a8bb82034a001678e3d613367e3e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f8745b0297a8bb82034a001678e3d613367e3e5..pull/476788/head))
-Merge: [`0745f99578d9d862406a4d0ff3cbf80de67eaf0f`](https://github.com/NixOS/nixpkgs/commit/0745f99578d9d862406a4d0ff3cbf80de67eaf0f)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/20693052794
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
-- perlPackages.Tirex.devdoc (perl5Packages.Tirex.devdoc)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
-- perlPackages.Tirex.devdoc (perl5Packages.Tirex.devdoc)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
-- perlPackages.Tirex.devdoc (perl5Packages.Tirex.devdoc)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mapnik
-- perlPackages.Tirex (perl5Packages.Tirex)
-- perlPackages.Tirex.devdoc (perl5Packages.Tirex.devdoc)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476852
+base-commit: 2066d80c9eb6cbb254250b797862a8bb6e0128c7
