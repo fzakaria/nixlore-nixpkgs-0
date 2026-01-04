@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.2.16 -> 1.2.17
-Date: Sun, 04 Jan 2026 16:25:54 +0000
-Message-ID: <476760.r3625079507@nixpkgs.nixlore.dev>
-In-Reply-To: <476760@nixpkgs.nixlore.dev>
-References: <476760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-language-server: install shell completion
+Date: Sun, 04 Jan 2026 16:26:35 +0000
+Message-ID: <476681.merged.1767543995@nixpkgs.nixlore.dev>
+In-Reply-To: <476681@nixpkgs.nixlore.dev>
+References: <476681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476760#pullrequestreview-3625079507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476681
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as ebb1708e639bb61c2d6365e7a79c1ab18913326d.
