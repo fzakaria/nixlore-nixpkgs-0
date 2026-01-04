@@ -1,61 +1,66 @@
-From: "Jaakkonen" <Jaakkonen@users.noreply.github.com>
+From: =?utf-8?q?Jaakko_Sir=C3=A9n?= <jaakko.s@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/common-config: enable fs-verity and IPE LSM
-Date: Sun, 04 Jan 2026 22:25:10 +0000
-Message-ID: <476974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel/common-config: enable fs-verity and IPE LSM
+Date: Sun, 04 Jan 2026 22:25:11 +0000
+Message-ID: <476974.patch.15ac0a5b9b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <476974@nixpkgs.nixlore.dev>
+References: <476974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476974/commits/15ac0a5b9b5c43ee28745544297bf9f662ca6432
 X-GitHub-Login: Jaakkonen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable filesystem integrity verification features. These features have no runtime impact unless explicitly used. My use case of these is for creating /nix/store with f2fs fs-verity on to enable it checking that the store has not been tampered with.
+Enable filesystem integrity verification features:
 
-- FS_VERITY: Per-file Merkle tree integrity verification, similar to dm-verity but read-write and supported by ext4, f2fs and some others. No impact if not being used.
-- SECURITY_IPE: Integrity Policy Enforcement LSM (merged in 6.12). Allows enforcing policies based on file integrity properties like fs-verity measurements or dm-verity. Useful for verified boot and ensuring only integrity-verified files can be read/executed.
-- FS_VERITY_BUILTIN_SIGNATURES: Allow verifying fs-verity signatures against keys in the kernel keyring
+- FS_VERITY: Per-file Merkle tree integrity verification. Files with
+  fs-verity enabled become immutable and are verified block-by-block
+  on read. Zero overhead when not used. Already enabled by default
+  in Fedora, Ubuntu, and Arch.
+
+- FS_VERITY_BUILTIN_SIGNATURES: Allow verifying fs-verity signatures
+  against keys in the kernel keyring.
+
+- SECURITY_IPE: Integrity Policy Enforcement LSM (merged in 6.12).
+  Allows enforcing policies based on file integrity properties like
+  fs-verity measurements or dm-verity. Useful for verified boot and
+  ensuring only integrity-verified files can be executed.
+
 - IPE_PROP_FS_VERITY: Allow IPE to use fs-verity as a trust source.
+
 - IPE_PROP_FS_VERITY_BUILTIN_SIG: Allow IPE to require signed fs-verity.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These features have no runtime impact unless explicitly used, but enable
+important security use cases like immutable package stores (NixOS /nix/store)
+and verified boot configurations.
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476974
-base-commit: 36e9b604192c73773155dd9c4f4ef2d7034aa296
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e1380b86a11f..7c1295740403 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -684,6 +684,8 @@ let
+       TMPFS = yes;
+       TMPFS_POSIX_ACL = yes;
+       FS_ENCRYPTION = yes;
++      FS_VERITY = yes;
++      FS_VERITY_BUILTIN_SIGNATURES = yes;
+ 
+       EXT2_FS_XATTR = yes;
+       EXT2_FS_POSIX_ACL = yes;
+@@ -796,6 +798,12 @@ let
+       # This does not have any effect if a program does not support it
+       SECURITY_LANDLOCK = whenAtLeast "5.13" yes;
+ 
++      # IPE (Integrity Policy Enforcement) - LSM that can enforce file integrity based on
++      # fs-verity measurements or dm-verity. Useful for verified boot and immutable /nix/store.
++      SECURITY_IPE = whenAtLeast "6.12" yes;
++      IPE_PROP_FS_VERITY = whenAtLeast "6.12" yes;
++      IPE_PROP_FS_VERITY_BUILTIN_SIG = whenAtLeast "6.12" yes;
++
+       DEVKMEM = lib.mkIf (!stdenv.hostPlatform.isAarch64) (whenOlder "5.13" no); # Disable /dev/kmem
+ 
+       USER_NS = yes; # Support for user namespaces
