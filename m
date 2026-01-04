@@ -1,27 +1,19 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ieda: add update script for r-ryantm
-Date: Sun, 04 Jan 2026 08:56:25 +0000
-Message-ID: <475512.rc2659514188@nixpkgs.nixlore.dev>
-In-Reply-To: <475512.rc2659490971@nixpkgs.nixlore.dev>
-References: <475512@nixpkgs.nixlore.dev> <475512.rc2659490971@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 09:14:00 +0000
+Message-ID: <475512.r3624902372@nixpkgs.nixlore.dev>
+In-Reply-To: <475512@nixpkgs.nixlore.dev>
+References: <475512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512#discussion_r2659514188
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512#pullrequestreview-3624902372
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ie/ieda/update.sh b/pkgs/by-name/ie/ieda/update.sh
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +[ -z "$latestCommit" ] && { echo "Failed to fetch latest commit"; exit 1; }
-> +[ -z "$commitDate" ] && { echo "Failed to fetch commit date"; exit 1; }
-> +[ -z "$latestReleaseTag" ] && { echo "Failed to fetch release tag"; exit 1; }
-> +
-> +newVersion="$latestReleaseTag-unstable-$commitDate"
-> +
-> +if [ ! "$oldVersion" = "$newVersion" ]; then
+Approved.
 
-Done:)
+LGTM!
+
+Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
