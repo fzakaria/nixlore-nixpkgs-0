@@ -1,15 +1,17 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.recoll: 1.43.5 -> 1.43.9
-Date: Sun, 04 Jan 2026 19:09:06 +0000
-Message-ID: <450270.closed.1767553746@nixpkgs.nixlore.dev>
-In-Reply-To: <450270@nixpkgs.nixlore.dev>
-References: <450270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: add updateScript
+Date: Sun, 04 Jan 2026 20:32:44 +0000
+Message-ID: <450105.r3625162027@nixpkgs.nixlore.dev>
+In-Reply-To: <450105@nixpkgs.nixlore.dev>
+References: <450105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450270
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105#pullrequestreview-3625162027
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: vringar <vringar@users.noreply.github.com>
