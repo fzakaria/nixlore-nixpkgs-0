@@ -1,27 +1,29 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsshd: init at 0.1.5
-Date: Sun, 04 Jan 2026 13:35:20 +0000
-Message-ID: <475845.rc2659670928@nixpkgs.nixlore.dev>
-In-Reply-To: <475845.rc2659657327@nixpkgs.nixlore.dev>
-References: <475845@nixpkgs.nixlore.dev> <475845.rc2659657327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
+Date: Sun, 04 Jan 2026 14:04:04 +0000
+Message-ID: <475820.rc2659690073@nixpkgs.nixlore.dev>
+In-Reply-To: <475820.rc2658800085@nixpkgs.nixlore.dev>
+References: <475820@nixpkgs.nixlore.dev> <475820.rc2658800085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475845#discussion_r2659670928
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#discussion_r2659690073
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ts/tsshd/package.nix b/pkgs/by-name/ts/tsshd/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/python-modules/bce-python-sdk/default.nix b/pkgs/development/python-modules/bce-python-sdk/default.nix
+> @@ -1,34 +1,39 @@
 > [...]
-> +    versionCheckHook
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta =
-> +    let
-> +      inherit (finalAttrs.src) owner repo tag;
+>  
+> -  disabled = pythonAtLeast "3.13";
+> -
+> -  src = fetchPypi {
+> -    pname = "bce_python_sdk";
+> -    inherit version;
+> -    hash = "sha256-S/AbIubRcszZSqIB+LxvKpjQ2keEFg53z6z8xxwmhr4=";
+> +  src = fetchFromGitHub {
 
-Resolved.
+> The code on GitHub is an older version: 0.9.54
+
+Yes you are right. Using the Pypi 0.9.57 source seems a bit more accurate, and it is possible using the PR patch, if `excludes` is used.
