@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.llama-index-workflows: 2.11.5 -> 2.11.6
-Date: Sun, 04 Jan 2026 22:30:03 +0000
-Message-ID: <475875.merged.1767565803@nixpkgs.nixlore.dev>
-In-Reply-To: <475875@nixpkgs.nixlore.dev>
-References: <475875@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromRepoOrCz no longer works due to anubis
+Date: Sun, 04 Jan 2026 22:30:04 +0000
+Message-ID: <476007.c3708484495@nixpkgs.nixlore.dev>
+In-Reply-To: <476007@nixpkgs.nixlore.dev>
+References: <476007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476007#issuecomment-3708484495
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a23b872ed195a9c2c0a8d2d0424ba9c445359c6e.
+it seems to have fixed itself, perhaps upstream disabled anubis?
