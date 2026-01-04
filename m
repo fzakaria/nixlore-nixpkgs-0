@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deezer-enhanced: 1.4.1 -> 1.4.2
-Date: Sun, 04 Jan 2026 20:56:41 +0000
-Message-ID: <476949.patch.5bacf0478d79@nixpkgs.nixlore.dev>
-In-Reply-To: <476949@nixpkgs.nixlore.dev>
-References: <476949@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [Backport release-25.11] buildPython*: support fixed-point arguments
+Date: Sun, 04 Jan 2026 20:57:29 +0000
+Message-ID: <476950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476949/commits/5bacf0478d7903bbc697f9345a05d2751c47e260
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deezer-enhanced/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #271387.
+- #271387
+- #481423
 
-diff --git a/pkgs/by-name/de/deezer-enhanced/package.nix b/pkgs/by-name/de/deezer-enhanced/package.nix
-index c5edf0651c3b..bbc0468530f3 100644
---- a/pkgs/by-name/de/deezer-enhanced/package.nix
-+++ b/pkgs/by-name/de/deezer-enhanced/package.nix
-@@ -28,11 +28,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "deezer-enhanced";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchurl {
-     url = "https://github.com/duzda/deezer-enhanced/releases/download/v${version}/deezer-enhanced_${version}_amd64.deb";
--    hash = "sha256-n7/yEzr40ApBzE+kLWehgMHwkoom4QT9fYLSuFqVA7s=";
-+    hash = "sha256-PRq5R0AXCsW+cEuf1EU+o7g6oa8K5jGAphoNC8cSNFw=";
-   };
- 
-   nativeBuildInputs = [
+Closes #514861
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476950
+base-commit: 26ef669cffa904b6f6832ab57b77892a37c1a671
