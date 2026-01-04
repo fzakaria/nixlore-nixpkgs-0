@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfyaml: 0.9 -> 0.9.3
-Date: Sun, 04 Jan 2026 01:16:00 +0000
-Message-ID: <476756.patch.3ed4bc7bbf0d@nixpkgs.nixlore.dev>
-In-Reply-To: <476756@nixpkgs.nixlore.dev>
-References: <476756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs-tools: add udev rules
+Date: Sun, 04 Jan 2026 01:17:08 +0000
+Message-ID: <476735.rc2659248317@nixpkgs.nixlore.dev>
+In-Reply-To: <476735.patch.6ae9c13dfc51@nixpkgs.nixlore.dev>
+References: <476735@nixpkgs.nixlore.dev> <476735.patch.6ae9c13dfc51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476756/commits/3ed4bc7bbf0d2cf943dd7761c29b3dbac31c4c3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476735#discussion_r2659248317
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libfyaml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/probe-rs-tools/package.nix b/pkgs/by-name/pr/probe-rs-tools/package.nix
+> @@ -8,6 +8,15 @@
+> [...]
+> +let
+> +  # udev rules are in another unversioned repo
+> +  webpage = fetchFromGitHub {
+> +    owner = "probe-rs";
+> +    repo = "webpage";
+> +    rev = "054a0b16831593091a8a5624d0e2305573e860ee";
+> +    hash = "sha256-2bUXqimnwbEhglLQvJBEvjQgmrZUi6pnFw/4J0GwGek=";
+> +  };
 
-diff --git a/pkgs/by-name/li/libfyaml/package.nix b/pkgs/by-name/li/libfyaml/package.nix
-index 82cd2b8a7357..85c300fb771e 100644
---- a/pkgs/by-name/li/libfyaml/package.nix
-+++ b/pkgs/by-name/li/libfyaml/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libfyaml";
--  version = "0.9";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "pantoniou";
-     repo = "libfyaml";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Id5pdFzjA9q67okfESO3LZH8jIz93mVgIEEuBbPjuGI=";
-+    hash = "sha256-bq8ikZMI92Cn0TMGmQwyZpKt+8D4E8FrbrwAD7dK6Ws=";
-   };
- 
-   nativeBuildInputs = [
+I think it would make more sense to fetch the `udev` rule on its own since it's the only file needed from the repo:
+
+```
+udevRules = fetchurl {
+    url = "https://raw.githubusercontent.com/probe-rs/webpage/054a0b16831593091a8a5624d0e2305573e860ee/public/files/69-probe-rs.rules";
+    hash = "sha256-yjxld5ebm2jpfyzkw+vngBfHu5Nfh2ioLUKQQDY4KYo=";
+};
+```
