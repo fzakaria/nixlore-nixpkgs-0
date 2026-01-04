@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/{shoko,shoko-webui}: fix to only use stable versions; nixos/shoko: fix linkFarm
-Date: Sun, 04 Jan 2026 18:46:32 +0000
-Message-ID: <476922.c3708327020@nixpkgs.nixlore.dev>
-In-Reply-To: <476922@nixpkgs.nixlore.dev>
-References: <476922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: remove redundant dependencies to fix build failure
+Date: Sun, 04 Jan 2026 18:47:02 +0000
+Message-ID: <476837.merged.1767552422@nixpkgs.nixlore.dev>
+In-Reply-To: <476837@nixpkgs.nixlore.dev>
+References: <476837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476922#issuecomment-3708327020
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476837
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the point of the linkfarm change? IIRC plugins worked for me.
+Merged into master as 79ed506ab7597664572f2ccc6d317702b587acbe.
