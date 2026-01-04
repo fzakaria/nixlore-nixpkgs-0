@@ -1,19 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashback: init at 2.30.0
-Date: Tue, 30 Dec 2025 00:37:15 +0000
-Message-ID: <430102.r3617015331@nixpkgs.nixlore.dev>
-In-Reply-To: <430102@nixpkgs.nixlore.dev>
-References: <430102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add support connections via Multipath TCP
+Date: Sun, 04 Jan 2026 19:22:24 +0000
+Message-ID: <430438.c3708353670@nixpkgs.nixlore.dev>
+In-Reply-To: <430438@nixpkgs.nixlore.dev>
+References: <430438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430102#pullrequestreview-3617015331
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430438#issuecomment-3708353670
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6233
