@@ -1,52 +1,46 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/69] gcovr: use finalAttrs
-Date: Sun, 04 Jan 2026 23:17:45 +0000
-Message-ID: <476981.patch.3fa73c6755fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/69] imapdedup: use finalAttrs
+Date: Sun, 04 Jan 2026 23:17:46 +0000
+Message-ID: <476981.patch.30fc174e27e8@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/3fa73c6755fef4dd1b1642f90b72c652bcd085e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/30fc174e27e816601525962e24d5210f214268e5
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gc/gcovr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/im/imapdedup/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gc/gcovr/package.nix b/pkgs/by-name/gc/gcovr/package.nix
-index d7efae7c4556..ff3c8f6789d5 100644
---- a/pkgs/by-name/gc/gcovr/package.nix
-+++ b/pkgs/by-name/gc/gcovr/package.nix
-@@ -7,7 +7,7 @@
-   gitMinimal,
+diff --git a/pkgs/by-name/im/imapdedup/package.nix b/pkgs/by-name/im/imapdedup/package.nix
+index 0e66b83b5c11..b275569cb47d 100644
+--- a/pkgs/by-name/im/imapdedup/package.nix
++++ b/pkgs/by-name/im/imapdedup/package.nix
+@@ -3,7 +3,7 @@
+   python3Packages,
+   fetchFromGitHub,
  }:
- 
--python3Packages.buildPythonPackage rec {
-+python3Packages.buildPythonPackage (finalAttrs: {
-   pname = "gcovr";
-   version = "8.4";
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "imapdedup";
+   version = "1.2";
    pyproject = true;
-@@ -17,7 +17,7 @@ python3Packages.buildPythonPackage rec {
+@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication rec {
    src = fetchFromGitHub {
-     owner = "gcovr";
-     repo = "gcovr";
+     owner = "quentinsf";
+     repo = "IMAPdedup";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-v3jNODYD9qa3mwttfuldhhIHrfR5LcsZ+WNWiOWb35E=";
+     hash = "sha256-CmWkLz9hdmedUxcojmUVTkPjqpaMmtEeHnF7aglKR+s=";
    };
  
-@@ -82,9 +82,9 @@ python3Packages.buildPythonPackage rec {
-   meta = {
-     description = "Python script for summarizing gcov data";
-     homepage = "https://www.gcovr.com/";
--    changelog = "https://github.com/gcovr/gcovr/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/gcovr/gcovr/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.bsd0;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-     mainProgram = "gcovr";
+@@ -28,4 +28,4 @@ python3Packages.buildPythonApplication rec {
+     license = with lib.licenses; [ gpl2Only ];
+     mainProgram = "imapdedup";
    };
 -}
 +})
