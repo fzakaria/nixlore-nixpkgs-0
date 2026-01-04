@@ -1,15 +1,17 @@
-From: "DroidCoil" <DroidCoil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] Merge branch 'NixOS:master' into master
-Date: Sun, 04 Jan 2026 21:32:41 +0000
-Message-ID: <476960.patch.b6c89a3285e3@nixpkgs.nixlore.dev>
-In-Reply-To: <476960@nixpkgs.nixlore.dev>
-References: <476960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitra: create mitra shell completions for bash/fish/zsh
+Date: Sun, 04 Jan 2026 21:33:13 +0000
+Message-ID: <476632.r3625180855@nixpkgs.nixlore.dev>
+In-Reply-To: <476632@nixpkgs.nixlore.dev>
+References: <476632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476960/commits/b6c89a3285e35d471898682d44918fc9ed357084
-X-GitHub-Login: DroidCoil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476632#pullrequestreview-3625180855
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b6c89a3285e35d471898682d44918fc9ed357084 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
