@@ -1,57 +1,71 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super: init at 0.1.0
-Date: Sun, 04 Jan 2026 13:35:21 +0000
-Message-ID: <476856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super: init at 0.1.0
+Date: Sun, 04 Jan 2026 13:35:22 +0000
+Message-ID: <476856.patch.fab2c437aaed@nixpkgs.nixlore.dev>
+In-Reply-To: <476856@nixpkgs.nixlore.dev>
+References: <476856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476856/commits/fab2c437aaed5d10c24c848c7ca2b7ab6da33548
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super is a replacement for `zed`, which has been discontinued. Super is still in development, so I don't think we can remove `zed` until it releases stable.
-
-I'm not sure if the tests are good this way, but I found it in the docs so I thought I'd just add those as a simple test.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/super/package.nix | 46 +++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/su/super/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476856
-base-commit: d4a8621d96fc1ce51b0415ac790d5ea174f20087
+diff --git a/pkgs/by-name/su/super/package.nix b/pkgs/by-name/su/super/package.nix
+new file mode 100644
+index 000000000000..24888acb0dc5
+--- /dev/null
++++ b/pkgs/by-name/su/super/package.nix
+@@ -0,0 +1,46 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++  runCommand,
++  super,
++}:
++buildGoModule (finalAttrs: {
++  pname = "super";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "brimdata";
++    repo = "super";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wgduBXtLnvCTV/8JgCOeD8QutIqW5m9vCJZEbsxKxwY=";
++  };
++
++  vendorHash = "sha256-yGmQmxr2RzpOOwS7qpdBJysJpsgeWDNFBOws1FQQoM8=";
++
++  ldflags = [
++    "-s"
++    "-X"
++    "github.com/brimdata/super/cli.version=${finalAttrs.version}"
++  ];
++
++  subPackages = [
++    "cmd/super"
++  ];
++
++  passthru.tests = {
++    hello-world = runCommand "${finalAttrs.pname}-test" { } ''
++      echo \"'hello, world'\" | ${super}/bin/super -color=false -f=line - > $out
++      [ "$(cat $out)" = 'hello, world' ]
++    '';
++  };
++
++  meta = {
++    changelog = "https://github.com/brimdata/super/releases/tag/v${finalAttrs.version}";
++    description = "Analytics database that puts JSON and relational tables on equal footing";
++    homepage = "https://superdb.org";
++    license = lib.licenses.bsd3;
++    mainProgram = "super";
++    maintainers = with lib.maintainers; [ hythera ];
++  };
++})
