@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtraceevent: 1.8.6 -> 1.8.7
-Date: Sun, 04 Jan 2026 16:57:09 +0000
-Message-ID: <476901.patch.dc899dbcdcbf@nixpkgs.nixlore.dev>
-In-Reply-To: <476901@nixpkgs.nixlore.dev>
-References: <476901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super: init at 0.1.0
+Date: Sun, 04 Jan 2026 16:57:19 +0000
+Message-ID: <476856.c3708248003@nixpkgs.nixlore.dev>
+In-Reply-To: <476856@nixpkgs.nixlore.dev>
+References: <476856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476901/commits/dc899dbcdcbf872ecf598bd7c9d77881f9ce1ba8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476856#issuecomment-3708248003
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libtraceevent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libtraceevent/package.nix b/pkgs/by-name/li/libtraceevent/package.nix
-index fb595a712243..0a646a97aac0 100644
---- a/pkgs/by-name/li/libtraceevent/package.nix
-+++ b/pkgs/by-name/li/libtraceevent/package.nix
-@@ -15,12 +15,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libtraceevent";
--  version = "1.8.6";
-+  version = "1.8.7";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git";
-     rev = "libtraceevent-${version}";
--    hash = "sha256-k084Sl0Uv+/mQM+Voktz3jjcKmXSi7n2VWpZLRcKSrY=";
-+    hash = "sha256-9rDgAHK1m369CGKxC+NEkW7fzOJsgKTQtk9GLfVEoLg=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476856`
+Commit: [`f31c4d80ac70f8da08f944ee787d0d006395c40f`](https://github.com/NixOS/nixpkgs/commit/f31c4d80ac70f8da08f944ee787d0d006395c40f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f31c4d80ac70f8da08f944ee787d0d006395c40f..pull/476856/head))
+Merge: [`908de960c042d6d53f88d22dda564499bf6dfe78`](https://github.com/NixOS/nixpkgs/commit/908de960c042d6d53f88d22dda564499bf6dfe78)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21926960257
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- super
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- super
