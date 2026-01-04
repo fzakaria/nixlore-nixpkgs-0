@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rns: 1.0.4 -> 1.1.0
-Date: Sun, 04 Jan 2026 16:21:45 +0000
-Message-ID: <476851.r3625078119@nixpkgs.nixlore.dev>
-In-Reply-To: <476851@nixpkgs.nixlore.dev>
-References: <476851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yolink-api: 0.6.0 -> 0.6.1
+Date: Sun, 04 Jan 2026 16:21:56 +0000
+Message-ID: <476639.merged.1767543716@nixpkgs.nixlore.dev>
+In-Reply-To: <476639@nixpkgs.nixlore.dev>
+References: <476639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476851#pullrequestreview-3625078119
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476639
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 23cba28155b02c5582a99ec8606af655a87e4cc1.
