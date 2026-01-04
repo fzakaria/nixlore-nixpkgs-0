@@ -1,15 +1,16 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "LuminarLeaf" <LuminarLeaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314: build with JIT support
-Date: Sat, 03 Jan 2026 17:23:54 +0000
-Message-ID: <446749.c3707219960@nixpkgs.nixlore.dev>
-In-Reply-To: <446749@nixpkgs.nixlore.dev>
-References: <446749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 26.23.6 -> 29.0.2
+Date: Sun, 04 Jan 2026 15:22:29 +0000
+Message-ID: <447017.c3708177003@nixpkgs.nixlore.dev>
+In-Reply-To: <447017@nixpkgs.nixlore.dev>
+References: <447017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446749#issuecomment-3707219960
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447017#issuecomment-3708177003
+X-GitHub-Login: LuminarLeaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Hey, is there any chance for a review? It appears it got stuck but it's valuable to me.
+any updates?
+@urandom2 @lucperkins
