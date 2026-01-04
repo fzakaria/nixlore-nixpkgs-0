@@ -1,15 +1,17 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newlisp: mark as broken
-Date: Sun, 04 Jan 2026 09:43:43 +0000
-Message-ID: <476249.closed.1767519823@nixpkgs.nixlore.dev>
-In-Reply-To: <476249@nixpkgs.nixlore.dev>
-References: <476249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
+Date: Sun, 04 Jan 2026 10:11:46 +0000
+Message-ID: <476387.c3707938535@nixpkgs.nixlore.dev>
+In-Reply-To: <476387@nixpkgs.nixlore.dev>
+References: <476387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476249
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387#issuecomment-3707938535
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @starius 
+
+Is this OK now @roconnor ?
