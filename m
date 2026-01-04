@@ -1,19 +1,17 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "auipga" <auipga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mangowc: add module
-Date: Sun, 04 Jan 2026 05:41:11 +0000
-Message-ID: <473047.c3707748093@nixpkgs.nixlore.dev>
-In-Reply-To: <473047@nixpkgs.nixlore.dev>
-References: <473047@nixpkgs.nixlore.dev>
+Subject: Re: lmstudio: no icon
+Date: Sun, 04 Jan 2026 15:13:26 +0000
+Message-ID: <472916.c3708170106@nixpkgs.nixlore.dev>
+In-Reply-To: <472916@nixpkgs.nixlore.dev>
+References: <472916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473047#issuecomment-3707748093
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472916#issuecomment-3708170106
+X-GitHub-Login: auipga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since you're adding a new module, you **could** squash it to be one single commit.
-> 
-> A shame that nixpkgs' quota revolves around commit quantity, though
-
-Alrighty! I'll squash now!
+Just some finding:
+Arch Linux / AUR converts the `0x0` image for each resolution.
+See lines 55-63: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=lmstudio#n55
