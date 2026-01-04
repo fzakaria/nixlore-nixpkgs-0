@@ -1,60 +1,15 @@
-From: "Suya1671" <Suya1671@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_maple-mono_7.6_=E2=86=92_7.9?=
-Date: Sun, 04 Jan 2026 19:00:36 +0000
-Message-ID: <476928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wifitui: 0.8.0 -> 0.10.0
+Date: Sun, 04 Jan 2026 19:05:18 +0000
+Message-ID: <476924.merged.1767553518@nixpkgs.nixlore.dev>
+In-Reply-To: <476924@nixpkgs.nixlore.dev>
+References: <476924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476928
-X-GitHub-Login: Suya1671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.05)
-
-### Package name
-
-maple-mono
-
-### Upstream version
-
-7.9
-
-### Nixpkgs version
-
-7.6
-
-### Changelog
-
-https://github.com/subframe7536/maple-font/releases/tag/v7.9
-
-### Additional context
-
-It seems the package name is maple-mono, but in the nixpkgs repo it's called maple-font
-
-### Notify maintainers
-
-@oluceps 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/476928
+Merged into master as 5d8cbda8e0a1dd4c5a566be9b79964a9d37a440c.
