@@ -1,19 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-27 -> GE-Proton10-28
-Date: Sun, 04 Jan 2026 03:01:39 +0000
-Message-ID: <476335.r3624643521@nixpkgs.nixlore.dev>
-In-Reply-To: <476335@nixpkgs.nixlore.dev>
-References: <476335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
+Date: Sun, 04 Jan 2026 03:09:35 +0000
+Message-ID: <476387.c3707571918@nixpkgs.nixlore.dev>
+In-Reply-To: <476387@nixpkgs.nixlore.dev>
+References: <476387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476335#pullrequestreview-3624643521
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387#issuecomment-3707571918
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't think your list is correct.  e.g. fanquake isn't among the signatures available in the file <https://bitcoincore.org/bin/bitcoin-core-28.1/SHA256SUMS.asc>.
 
-Tested.
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+(Edit: nor <https://bitcoincore.org/bin/bitcoin-core-29.0/SHA256SUMS.asc>)
