@@ -1,28 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "cursedUs64-git" <cursedUs64-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-anywhere: init at v1.0.0
-Date: Sun, 04 Jan 2026 15:26:08 +0000
-Message-ID: <476876.c3708179703@nixpkgs.nixlore.dev>
-In-Reply-To: <476876@nixpkgs.nixlore.dev>
-References: <476876@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop
+Date: Sun, 04 Jan 2026 15:28:29 +0000
+Message-ID: <476879.c3708181456@nixpkgs.nixlore.dev>
+In-Reply-To: <476879@nixpkgs.nixlore.dev>
+References: <476879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476876#issuecomment-3708179703
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476879#issuecomment-3708181456
+X-GitHub-Login: cursedUs64-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476876`
-Commit: `21a2057b2e27f392f06434bab358cf4da3bf2bae`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- emacs-anywhere
-- nixpkgs-manual
+Also, Commit 2e21f6c fixes this.
