@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grayjay: update hash to reflact re-tag of 13
-Date: Sun, 04 Jan 2026 00:26:31 +0000
-Message-ID: <475903.merged.1767486391@nixpkgs.nixlore.dev>
-In-Reply-To: <475903@nixpkgs.nixlore.dev>
-References: <475903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.11.4 -> 1.17.6
+Date: Sun, 04 Jan 2026 01:24:07 +0000
+Message-ID: <475964.merged.1767489847@nixpkgs.nixlore.dev>
+In-Reply-To: <475964@nixpkgs.nixlore.dev>
+References: <475964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475903
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475964
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e4031f28e76d0a7643fd88ec7bb6ada34b7c0a.
+Merged into master as cfbcc631dcf3c7d3ff873717f0e22a6e7c14cd4f.
