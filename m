@@ -1,56 +1,40 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: =?utf-8?q?Tim_H=C3=A4ring?= <tim.haering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evhz: unstable-2021-09-20 -> unstable-2025-10-09
-Date: Sun, 04 Jan 2026 13:53:07 +0000
-Message-ID: <476858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evhz: unstable-2021-09-20 -> unstable-2025-10-09
+Date: Sun, 04 Jan 2026 13:53:08 +0000
+Message-ID: <476858.patch.066a8e502cf6@nixpkgs.nixlore.dev>
+In-Reply-To: <476858@nixpkgs.nixlore.dev>
+References: <476858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476858/commits/066a8e502cf6d65a18597c54b466791d9334619a
 X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes gcc15 compile error, see https://github.com/NixOS/nixpkgs/issues/475479
-fixes https://github.com/NixOS/nixpkgs/issues/476854
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ev/evhz/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476858
-base-commit: 1da725608652cea6c895edce6445a034ad27583c
+diff --git a/pkgs/by-name/ev/evhz/package.nix b/pkgs/by-name/ev/evhz/package.nix
+index 127ec3de9d57..73402ef22935 100644
+--- a/pkgs/by-name/ev/evhz/package.nix
++++ b/pkgs/by-name/ev/evhz/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "evhz";
+-  version = "unstable-2021-09-20";
++  version = "unstable-2025-10-09";
+ 
+   src = fetchFromSourcehut {
+     owner = "~iank";
+     repo = "evhz";
+-    rev = "35b7526e0655522bbdf92f6384f4e9dff74f38a0";
+-    hash = "sha256-lC0CeN9YVhkSiooC59Dbom811jHvPDQcYl+KADUwVdQ=";
++    rev = "189e6c22a9acb01b6eea26659f6944e60f6cb3d8";
++    hash = "sha256-p2KH5wpw8PpsICutUnwrKmKPtQ/MauWb+DY55WIJPkE=";
+   };
+ 
+   buildPhase = "gcc -o evhz evhz.c";
