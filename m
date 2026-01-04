@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-xet: init at 0.2.0
-Date: Sun, 04 Jan 2026 17:17:27 +0000
-Message-ID: <469690.merged.1767547047@nixpkgs.nixlore.dev>
-In-Reply-To: <469690@nixpkgs.nixlore.dev>
-References: <469690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: backport update mime-types from freenginx
+Date: Sun, 04 Jan 2026 19:22:24 +0000
+Message-ID: <469891.c3708353657@nixpkgs.nixlore.dev>
+In-Reply-To: <469891@nixpkgs.nixlore.dev>
+References: <469891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469891#issuecomment-3708353657
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efcfd31d08a29fa3affd751625c88bcdd42cab66.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6233
