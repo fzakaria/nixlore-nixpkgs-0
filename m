@@ -1,19 +1,17 @@
-From: "baongoc124" <baongoc124@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-language-server: install shell completion
-Date: Sun, 04 Jan 2026 08:59:21 +0000
-Message-ID: <476681.r3624896182@nixpkgs.nixlore.dev>
-In-Reply-To: <476681@nixpkgs.nixlore.dev>
-References: <476681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 1.85.0 -> 1.87.0
+Date: Sun, 04 Jan 2026 09:03:04 +0000
+Message-ID: <476746.r3624897769@nixpkgs.nixlore.dev>
+In-Reply-To: <476746@nixpkgs.nixlore.dev>
+References: <476746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476681#pullrequestreview-3624896182
-X-GitHub-Login: baongoc124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476746#pullrequestreview-3624897769
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@kpbaks LGTM. That's a nice addition. Thank you!
-
-Reviewed-by: baongoc124 <baongoc124@users.noreply.github.com>
+Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>
