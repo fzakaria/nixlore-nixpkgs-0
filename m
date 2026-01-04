@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memento: 1.6.0 -> 1.7.0 + moved to by-name + OCR (optional) support
-Date: Sun, 04 Jan 2026 14:06:51 +0000
-Message-ID: <476399.merged.1767535611@nixpkgs.nixlore.dev>
-In-Reply-To: <476399@nixpkgs.nixlore.dev>
-References: <476399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
+Date: Sun, 04 Jan 2026 14:10:35 +0000
+Message-ID: <476387.merged.1767535835@nixpkgs.nixlore.dev>
+In-Reply-To: <476387@nixpkgs.nixlore.dev>
+References: <476387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476399
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10ac86bd4302e4802b2017f18070b64fcade6a47.
+Merged into master as 8f8e97e5e8046dc3698fa73c7a6f9b5bfc6164fc.
