@@ -1,46 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.drawsvg: migrate to finalAttrs
-Date: Sun, 04 Jan 2026 22:34:25 +0000
-Message-ID: <476975.patch.457ef782e0fa@nixpkgs.nixlore.dev>
-In-Reply-To: <476975@nixpkgs.nixlore.dev>
-References: <476975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: fix eval after #469143
+Date: Sun, 04 Jan 2026 22:38:00 +0000
+Message-ID: <476972.c3708489920@nixpkgs.nixlore.dev>
+In-Reply-To: <476972@nixpkgs.nixlore.dev>
+References: <476972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476975/commits/457ef782e0fa2a382371887ec78172b31ee77897
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476972#issuecomment-3708489920
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/drawsvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/drawsvg/default.nix b/pkgs/development/python-modules/drawsvg/default.nix
-index 2d1755dbc2f0..cb8f1d7a4adc 100644
---- a/pkgs/development/python-modules/drawsvg/default.nix
-+++ b/pkgs/development/python-modules/drawsvg/default.nix
-@@ -10,7 +10,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "drawsvg";
-   version = "2.4.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "cduck";
-     repo = "drawsvg";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-JC7u6bEB7RCJVLeYnNqACmddLI5F5PyaaBxaAZ+N/5s=";
-   };
- 
-@@ -55,4 +55,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+i ran `nixpkgs-review` on #469143 (before this fix was merged), and it _succeeded_. not sure if that's a nixpkgs-review quirk & running it before #469143 was merged would have spotted the failure? i'd have hoped there was some simple/easy thing to do differently next time that's not too burdensome...
