@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mktoc: 5.0.0 -> 5.1.1
-Date: Sun, 04 Jan 2026 17:06:56 +0000
-Message-ID: <476587.c3708255794@nixpkgs.nixlore.dev>
-In-Reply-To: <476587@nixpkgs.nixlore.dev>
-References: <476587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pfetch: 1.9.4 -> 1.10.0
+Date: Sun, 04 Jan 2026 17:09:24 +0000
+Message-ID: <476903.c3708257772@nixpkgs.nixlore.dev>
+In-Reply-To: <476903@nixpkgs.nixlore.dev>
+References: <476903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476587#issuecomment-3708255794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476903#issuecomment-3708257772
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-476587-to-release-25.11 origin/release-25.11
-cd .worktree/backport-476587-to-release-25.11
-git switch --create backport-476587-to-release-25.11
-git cherry-pick -x 3a9d78a20603e95e5f894f8e8415ee115f6cd2b9
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476903`
+Commit: [`5479190bfd7380d96e6abd2a9394ea616c1771b0`](https://github.com/NixOS/nixpkgs/commit/5479190bfd7380d96e6abd2a9394ea616c1771b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5479190bfd7380d96e6abd2a9394ea616c1771b0..pull/476903/head))
+Merge: [`c89f5c8e45ef359d5e298efd300d48b37f49cb3d`](https://github.com/NixOS/nixpkgs/commit/c89f5c8e45ef359d5e298efd300d48b37f49cb3d)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20696214157
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pfetch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pfetch
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pfetch
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pfetch
