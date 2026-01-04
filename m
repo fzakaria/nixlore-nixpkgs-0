@@ -1,33 +1,60 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] openstack-image: use pkgs.stdenv.hostPlatform.system instead of deprecated pkgs.system
-Date: Sun, 04 Jan 2026 16:47:50 +0000
-Message-ID: <476897.patch.7e454277c3bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixosTests: fix writeText warning when userData is null
+Date: Sun, 04 Jan 2026 16:47:51 +0000
+Message-ID: <476897.patch.cfaddae84dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <476897@nixpkgs.nixlore.dev>
 References: <476897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476897/commits/7e454277c3bdd1fd1c4daa09887a0e09b6d299ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476897/commits/cfaddae84dbca6b7b77d5f82b24d8dc86e25c901
 X-GitHub-Login: jrddunbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs.system is a deprecated alias that doesn't exist when
-allowAliases = false, causing evaluation failures in nixpkgs-review.
+makeEc2Test's userData parameter is required but image-contents.nix
+passes null, triggering a deprecation warning from writeText. Make
+userData optional (defaulting to null) and create an empty user-data
+file when it's not provided.
 ---
- nixos/maintainers/scripts/openstack/openstack-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/common/ec2.nix     | 7 +++++--
+ nixos/tests/image-contents.nix | 1 -
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/maintainers/scripts/openstack/openstack-image.nix b/nixos/maintainers/scripts/openstack/openstack-image.nix
-index 65ce2fec2033..66837396bb90 100644
---- a/nixos/maintainers/scripts/openstack/openstack-image.nix
-+++ b/nixos/maintainers/scripts/openstack/openstack-image.nix
-@@ -31,7 +31,7 @@ in
-       ;
-     inherit (config.image) baseName;
-     additionalSpace = "1024M";
--    pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
-+    pkgs = import ../../../.. { inherit (pkgs.stdenv.hostPlatform) system; }; # ensure we use the regular qemu-kvm package
-     configFile = pkgs.writeText "configuration.nix" ''
-       {
-         imports = [ <nixpkgs/nixos/modules/virtualisation/openstack-config.nix> ];
+diff --git a/nixos/tests/common/ec2.nix b/nixos/tests/common/ec2.nix
+index 504a2864fd5f..864afc63cb8b 100644
+--- a/nixos/tests/common/ec2.nix
++++ b/nixos/tests/common/ec2.nix
+@@ -12,7 +12,7 @@ in
+     {
+       name,
+       image,
+-      userData,
++      userData ? null,
+       script,
+       hostname ? "ec2-instance",
+       sshPublicKey ? null,
+@@ -23,7 +23,10 @@ in
+         name = "metadata";
+         buildCommand = ''
+           mkdir -p $out/1.0/meta-data
+-          ln -s ${pkgs.writeText "userData" userData} $out/1.0/user-data
++          ${optionalString (
++            userData != null
++          ) "ln -s ${pkgs.writeText "userData" userData} $out/1.0/user-data"}
++          ${optionalString (userData == null) "touch $out/1.0/user-data"}
+           echo "${hostname}" > $out/1.0/meta-data/hostname
+           echo "(unknown)" > $out/1.0/meta-data/ami-manifest-path
+           echo "i-1234567890abcdef0" > $out/1.0/meta-data/instance-id
+diff --git a/nixos/tests/image-contents.nix b/nixos/tests/image-contents.nix
+index bfa4f08adc40..1f2dce786eec 100644
+--- a/nixos/tests/image-contents.nix
++++ b/nixos/tests/image-contents.nix
+@@ -51,7 +51,6 @@ in
+ makeEc2Test {
+   name = "image-contents";
+   inherit image;
+-  userData = null;
+   script = ''
+     machine.start()
+     # Test that if contents includes a file, it is copied to the target.
