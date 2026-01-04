@@ -1,22 +1,34 @@
-From: "davidkern" <davidkern@users.noreply.github.com>
+From: "Danl2620" <Danl2620@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
-Date: Sun, 04 Jan 2026 17:38:19 +0000
-Message-ID: <428369.c3708279743@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 21:24:43 +0000
+Message-ID: <428369.c3708439347@nixpkgs.nixlore.dev>
 In-Reply-To: <428369@nixpkgs.nixlore.dev>
 References: <428369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3708279743
-X-GitHub-Login: davidkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3708439347
+X-GitHub-Login: Danl2620
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MonaMayrhofer I ported the CPM handling from #476455 to this branch if you want to merge into your PR: https://github.com/davidkern/nixpkgs/commit/61a7d66a15bd388f903445995b82b108e40363b9
+@davidkern I'm porting some of your comment from your PR here.
 
-I checked it builds on linux-x86_64 and aarch64-darwin.
+It seems like the Tracy nix pkg devendoring status can be summarized by the following lists of vendored dependencies. Is this information correct?
 
-Or your PR could get merged and I could follow up with either this or the full refactor later.
-Or I could make a new PR for the overall 0.11.1 -> 0.12.2 upgrade if you don't have time for it.
+**Likely can be devendored**
 
-For me personally, I'll still be able to put time into tracy packaging, but will be slower after today because my holiday time is over.
+- zstd
+- wayland-protocols
+- nlohmann_json
+- nativefiledialog-extended
+- html-tidy (only used for LLM integration)
+
+**Likely can't be easily devendored**
+
+- usearch: _no nix package_ (only used for LLM integration)
+- PPQSort: _no nix package_
+- base64: _no nix package?_
+- freetype: _nix package out of date_ -- Tracy uses VER-2-14-1 and nixpkgs is on VER-2-13-3.
+- ImGui: _nix package out of date_ -- also Tracy uses a docking variant with upstream patches.
+- Capstone: _nix package out of date_ -- Tracy uses 6.0.0-alpha5. @davidkern tried to use nixpkg's 5.0.3 but there are definitely API changes in 6.
