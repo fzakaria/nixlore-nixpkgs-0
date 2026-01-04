@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolreader: fix build & 3.2.57 -> 3.2.58
-Date: Sun, 04 Jan 2026 05:04:01 +0000
-Message-ID: <466281.merged.1767503041@nixpkgs.nixlore.dev>
-In-Reply-To: <466281@nixpkgs.nixlore.dev>
-References: <466281@nixpkgs.nixlore.dev>
+Subject: Re: nautilus: 100% cpu usage after upgrading to 49.1 from 25.11-beta
+Date: Sun, 04 Jan 2026 21:10:42 +0000
+Message-ID: <466548.c3708429311@nixpkgs.nixlore.dev>
+In-Reply-To: <466548@nixpkgs.nixlore.dev>
+References: <466548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466548#issuecomment-3708429311
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d410f1407c0722a50c8dfeba1be251e50655dd49.
+@antoniocorbi If the issue is fixed in current 25.11, please close this ticket.
