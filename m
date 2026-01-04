@@ -1,45 +1,60 @@
-From: "mahmoud" <moud.elsh@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] command-not-found: correct nix-channel error message and documentation
-Date: Sun, 04 Jan 2026 10:49:00 +0000
-Message-ID: <476823.patch.c79710a843d4@nixpkgs.nixlore.dev>
-In-Reply-To: <476823@nixpkgs.nixlore.dev>
-References: <476823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlmodel: 0.0.24 -> 0.0.31
+Date: Sun, 04 Jan 2026 10:50:33 +0000
+Message-ID: <476819.c3707967325@nixpkgs.nixlore.dev>
+In-Reply-To: <476819@nixpkgs.nixlore.dev>
+References: <476819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476823/commits/c79710a843d42703e5b294d792a699b4582fbe5d
-X-GitHub-Login: mse63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476819#issuecomment-3707967325
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/command-not-found/command-not-found.nix | 2 +-
- nixos/modules/programs/command-not-found/command-not-found.pl  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-index 40ee958a0a49..d1e8f91a525b 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.nix
-+++ b/nixos/modules/programs/command-not-found/command-not-found.nix
-@@ -38,7 +38,7 @@ in
-         Whether interactive shells should show which Nix package (if
-         any) provides a missing command.
- 
--        Requires nix-channels to be set and downloaded (sudo nix-channels --update.)
-+        Requires nix-channels to be set and downloaded (sudo nix-channel --update.)
- 
-         See also nix-index and nix-index-database as an alternative for flakes-based systems.
- 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-index 64f0f1a49877..6b59563bc2ae 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.pl
-+++ b/nixos/modules/programs/command-not-found/command-not-found.pl
-@@ -19,7 +19,7 @@ if (! -e $dbPath) {
-     print STDERR "This tool requires nix-channels to generate the database for the `nixos` channel.\n";
-     print STDERR "\n";
-     print STDERR "If you are using nix-channels you can run:\n";
--    print STDERR "    sudo nix-channels --update\n";
-+    print STDERR "    sudo nix-channel --update\n";
-     print STDERR "\n";
-     print STDERR "If you are using flakes, see nix-index and nix-index-database.\n";
-     print STDERR "\n";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476819 --package python314Packages.sqlmodel --package python3Packages.sqlmodel`
+Commit: `f414ff52a53b026baab8b898533892196d1e30d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.sqlmodel
+- python314Packages.sqlmodel.dist (python314Packages.sqlmodel.dist.dist)
+- python3Packages.sqlmodel
+- python3Packages.sqlmodel.dist (python3Packages.sqlmodel.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.sqlmodel
+- python314Packages.sqlmodel.dist (python314Packages.sqlmodel.dist.dist)
+- python3Packages.sqlmodel
+- python3Packages.sqlmodel.dist (python3Packages.sqlmodel.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.sqlmodel
+- python314Packages.sqlmodel.dist (python314Packages.sqlmodel.dist.dist)
+- python3Packages.sqlmodel
+- python3Packages.sqlmodel.dist (python3Packages.sqlmodel.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.sqlmodel
+- python314Packages.sqlmodel.dist (python314Packages.sqlmodel.dist.dist)
+- python3Packages.sqlmodel
+- python3Packages.sqlmodel.dist (python3Packages.sqlmodel.dist.dist)
