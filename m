@@ -1,19 +1,21 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: add mainProgram
-Date: Sun, 04 Jan 2026 20:39:46 +0000
-Message-ID: <476650.r3625164133@nixpkgs.nixlore.dev>
-In-Reply-To: <476650@nixpkgs.nixlore.dev>
-References: <476650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.18 -> 0.19
+Date: Sun, 04 Jan 2026 20:40:06 +0000
+Message-ID: <476704.r3625164225@nixpkgs.nixlore.dev>
+In-Reply-To: <476704@nixpkgs.nixlore.dev>
+References: <476704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476650#pullrequestreview-3625164133
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476704#pullrequestreview-3625164225
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks @kkllffaa!
+No further comments from me 👍 
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+To summarize: this must be merged first then we can move onto  https://github.com/NixOS/nixpkgs/pull/476719 and then https://github.com/NixOS/nixpkgs/pull/476727
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
