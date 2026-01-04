@@ -1,53 +1,39 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hujsonfmt: 0-unstable-2022-12-23 -> 0-unstable-2025-06-05
-Date: Sun, 04 Jan 2026 16:21:40 +0000
-Message-ID: <476890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hujsonfmt: 0-unstable-2022-12-23 -> 0-unstable-2025-06-05
+Date: Sun, 04 Jan 2026 16:21:41 +0000
+Message-ID: <476890.patch.85f9e9d96ffa@nixpkgs.nixlore.dev>
+In-Reply-To: <476890@nixpkgs.nixlore.dev>
+References: <476890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476890/commits/85f9e9d96ffa1662d33d3a01c391ccadbbeb324e
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hu/hujsonfmt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476890
-base-commit: 06186ea081e2e2298156b62529a0a51080290fd7
+diff --git a/pkgs/by-name/hu/hujsonfmt/package.nix b/pkgs/by-name/hu/hujsonfmt/package.nix
+index ca4b54453e38..1d34ef696e84 100644
+--- a/pkgs/by-name/hu/hujsonfmt/package.nix
++++ b/pkgs/by-name/hu/hujsonfmt/package.nix
+@@ -9,13 +9,13 @@ let
+ in
+ buildGoModule {
+   pname = "hujsonfmt";
+-  version = "0-unstable-2022-12-23";
++  version = "0-unstable-2025-06-05";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "hujson";
+-    rev = "20486734a56a3455c47994bf4942974d6f9969a0";
+-    hash = "sha256-j2HRs5zZ0jTIqWIRhHheO9eaGzMMkNuKXuhboq9KpB4=";
++    rev = "992244df8c5ad853c10f498549e0eab54e515d13";
++    hash = "sha256-5lEvWiCxU+5oKbBon8EvBUON9WtxDausRVFU1+q2TZE=";
+   };
+ 
+   proxyVendor = true;
