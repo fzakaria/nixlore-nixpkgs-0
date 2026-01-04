@@ -1,41 +1,60 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "bobberb" <bobberb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: fix build by pinning to nodejs_22
-Date: Sun, 04 Jan 2026 16:34:01 +0000
-Message-ID: <476895.patch.478ecd0c1c37@nixpkgs.nixlore.dev>
-In-Reply-To: <476895@nixpkgs.nixlore.dev>
-References: <476895@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sparrow_2.2.3_=E2=86=92_2.3.1?=
+Date: Sun, 04 Jan 2026 16:35:06 +0000
+Message-ID: <476896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476895/commits/478ecd0c1c37064ba6b1d2cfd053fd4323807ccc
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476896
+X-GitHub-Login: bobberb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/474535.
----
- pkgs/by-name/an/anytype/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 45708a641bd2..ee14c33ed65f 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   buildNpmPackage,
-+  nodejs_22,
-   pkg-config,
-   anytype-heart,
-   libsecret,
-@@ -32,6 +33,9 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsHash = "sha256-hJJK/RJnSm8QpjGcnxUsemrAsRNYCHSGSH8iUZZYXJI=";
- 
-+  # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
-+  nodejs = nodejs_22;
-+
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-   };
+- Unstable (26.05)
+
+### Package name
+
+sparrow
+
+### Upstream version
+
+2.3.1
+
+### Nixpkgs version
+
+2.2.3
+
+### Changelog
+
+https://github.com/sparrowwallet/sparrow/releases/tag/2.3.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@msgilligan @1000101
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/476896
