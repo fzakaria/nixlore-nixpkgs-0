@@ -1,29 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stripe-sync-engine: init at 0.48.1
-Date: Sun, 04 Jan 2026 17:17:15 +0000
-Message-ID: <476397.rc2659805974@nixpkgs.nixlore.dev>
-In-Reply-To: <476397.patch.c44b8ccc5f9c@nixpkgs.nixlore.dev>
-References: <476397@nixpkgs.nixlore.dev> <476397.patch.c44b8ccc5f9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlterm: 3.9.4 -> 3.9.4-unstable-2025-12-30
+Date: Sun, 04 Jan 2026 17:27:28 +0000
+Message-ID: <476122.c3708271741@nixpkgs.nixlore.dev>
+In-Reply-To: <476122@nixpkgs.nixlore.dev>
+References: <476122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476397#discussion_r2659805974
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476122#issuecomment-3708271741
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stripe-sync-engine/package.nix b/pkgs/by-name/st/stripe-sync-engine/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  pnpm = pnpm_10;
-> +
-> +  version = "0.48.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "supabase";
-> +    repo = "stripe-sync-engine";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+Ah thanks for following up with the upstream
