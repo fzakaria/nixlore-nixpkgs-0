@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autocorrect: 2.16.2 -> 2.16.3
-Date: Sun, 04 Jan 2026 07:20:54 +0000
-Message-ID: <476564.merged.1767511254@nixpkgs.nixlore.dev>
-In-Reply-To: <476564@nixpkgs.nixlore.dev>
-References: <476564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] ffmpeg: enable MinGW cross-compilation
+Date: Sun, 04 Jan 2026 07:24:31 +0000
+Message-ID: <476638.r3624862073@nixpkgs.nixlore.dev>
+In-Reply-To: <476638@nixpkgs.nixlore.dev>
+References: <476638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476564
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638#pullrequestreview-3624862073
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56673b303d60cd2c36a3f30c969493049dba23f.
+Changes requested.
+
+This is way too many intrusive hacks and non‐upstreamed patches for a low‐tier platform without CI coverage. Please try to find upstreamable cross‐platform fixes. It’s also not a Nixpkgs goal to match MSYS2 packaging exactly.
