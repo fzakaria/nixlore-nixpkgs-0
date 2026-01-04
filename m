@@ -1,18 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: don't pass local flake evaluation flags to remote builders
-Date: Sun, 04 Jan 2026 12:51:26 +0000
-Message-ID: <474413.c3708060835@nixpkgs.nixlore.dev>
-In-Reply-To: <474413@nixpkgs.nixlore.dev>
-References: <474413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/uwsm: set default for waylandCompositors
+Date: Sun, 04 Jan 2026 13:07:44 +0000
+Message-ID: <474174.c3708072420@nixpkgs.nixlore.dev>
+In-Reply-To: <474174@nixpkgs.nixlore.dev>
+References: <474174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474413#issuecomment-3708060835
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474174#issuecomment-3708072420
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Code-wise LGTM, however:
-
-- The linter checks are still failing. Please run `nix-build -A nixos-rebuild-ng.tests.linters` locally to find which issues to fix
-- As any other `nixos-rebuild-ng` PR, this needs to target `staging-nixos` branch
+Right, the `NO_UWSM` cmake flag has to be set to `false` or `!withSystemd`. I'll do that after we decide what to do with the session files when no display manager is enabled.
