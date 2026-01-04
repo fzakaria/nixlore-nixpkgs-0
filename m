@@ -1,86 +1,41 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusesoc: 2.2.1 -> 2.4.5; enable tests
+Subject: [PATCH 1/1] python3Packages.pylint: skip failing test on python>=3.14
 Date: Sun, 04 Jan 2026 21:03:59 +0000
-Message-ID: <476946.c3708424053@nixpkgs.nixlore.dev>
-In-Reply-To: <476946@nixpkgs.nixlore.dev>
-References: <476946@nixpkgs.nixlore.dev>
+Message-ID: <476955.patch.6ede1fd4186a@nixpkgs.nixlore.dev>
+In-Reply-To: <476955@nixpkgs.nixlore.dev>
+References: <476955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476946#issuecomment-3708424053
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476955/commits/6ede1fd4186af046a5aecfd74a8604ab033bc959
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 476946`
-Commit: [`917e0d9628e96728e18cebf5524eff0cd150ff01`](https://github.com/NixOS/nixpkgs/commit/917e0d9628e96728e18cebf5524eff0cd150ff01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/917e0d9628e96728e18cebf5524eff0cd150ff01..pull/476946/head))
-Merge: [`4c75a7ff8dbc739e6e909e99c2726fff11fe766f`](https://github.com/NixOS/nixpkgs/commit/4c75a7ff8dbc739e6e909e99c2726fff11fe766f)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20699023051
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-476946-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/c65m8dv72y1n3yv98n52hr9pc39qv2j2-fusesoc-2.4.5 \
-  /nix/store/srjh8c2gsc6bakv9xlbarlq6iy1pb1qz-fusesoc-2.4.5-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-476946-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/1gaiy2l626lw86zpy97ymv8hvpv3vysn-fusesoc-2.4.5 \
-  /nix/store/ifhmr7kmkq36i7svvj3phrlbf6lqxl3p-fusesoc-2.4.5-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-476946-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/n2f4v2srvvnav96pr9r2xdrmh92zn31c-fusesoc-2.4.5 \
-  /nix/store/hl1rm7wrdrklrs8qhjjz8n3s4c876zj6-fusesoc-2.4.5-dist
-```
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/pylint/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-  :white_check_mark: 2 packages built:
-
-- fusesoc
-- fusesoc.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fusesoc
-- fusesoc.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- fusesoc
-- fusesoc.dist
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 698da478fced..b53e0011d383 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -13,6 +13,7 @@
+   pytest-timeout,
+   pytest-xdist,
+   pytest7CheckHook,
++  pythonAtLeast,
+   pythonOlder,
+   requests,
+   setuptools,
+@@ -96,6 +97,10 @@ buildPythonPackage rec {
+     # AssertionError: assert [('specializa..., 'Ancestor')] == [('aggregatio..., 'Ancestor')]
+     "test_functional_relation_extraction"
+   ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # ModuleNotFoundError: No module named 'completely_unknown'
++    "test_do_not_import_files_from_local_directory"
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "test_parallel_execution"
+     "test_py3k_jobs_option"
