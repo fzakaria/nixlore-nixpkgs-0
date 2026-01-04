@@ -1,15 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "KevinGimbel" <KevinGimbel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.21.3 -> 0.21.4
-Date: Sun, 04 Jan 2026 17:33:26 +0000
-Message-ID: <476562.c3708276106@nixpkgs.nixlore.dev>
-In-Reply-To: <476562@nixpkgs.nixlore.dev>
-References: <476562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mktoc: 4.0.0 -> 5.1.1
+Date: Sun, 04 Jan 2026 17:36:25 +0000
+Message-ID: <476909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476562#issuecomment-3708276106
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476909
+X-GitHub-Login: KevinGimbel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Backport of #476587
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476909
+base-commit: 76344274ebdcd13437d736777337108b2f4b16c9
