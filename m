@@ -1,28 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gios: 6.1.2 -> 7.0.0
-Date: Sun, 04 Jan 2026 17:14:36 +0000
-Message-ID: <476465.c3708261576@nixpkgs.nixlore.dev>
-In-Reply-To: <476465@nixpkgs.nixlore.dev>
-References: <476465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stripe-sync-engine: init at 0.48.1
+Date: Sun, 04 Jan 2026 17:15:27 +0000
+Message-ID: <476397.rc2659804953@nixpkgs.nixlore.dev>
+In-Reply-To: <476397.patch.c44b8ccc5f9c@nixpkgs.nixlore.dev>
+References: <476397@nixpkgs.nixlore.dev> <476397.patch.c44b8ccc5f9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476465#issuecomment-3708261576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476397#discussion_r2659804953
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/stripe-sync-engine/package.nix b/pkgs/by-name/st/stripe-sync-engine/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +    #!/usr/bin/env bash
+> +    cd $out/lib/stripe-sync-engine/packages/fastify-app
+> +    exec ${nodejs_22}/bin/node dist/src/server.js "\$@"
+> +    EOF
+> +        chmod +x $out/bin/stripe-sync-engine
+> +
+> +        runHook postInstall
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  installPhase = ''
+    runHook preInstall
 
-Command: `nixpkgs-review pr 476465`
-Commit: `5041445769b61008d49030d52d6703cc083f78b4`
+    mkdir -p $out/lib/stripe-sync-engine
 
----
-### `x86_64-linux`
+    cp -r packages $out/lib/stripe-sync-engine/
+    cp -r node_modules $out/lib/stripe-sync-engine/
+    cp package.json $out/lib/stripe-sync-engine/
 
-  :white_check_mark: 2 packages built:
+    mkdir -p $out/bin
+    cat > $out/bin/stripe-sync-engine <<EOF
+    #!/usr/bin/env bash
+    cd $out/lib/stripe-sync-engine/packages/fastify-app
+    exec ${lib.getExe nodejs_22} dist/src/server.js "\$@"
+    EOF
+    chmod +x $out/bin/stripe-sync-engine
 
-- python314Packages.gios
-- python314Packages.gios.dist
+    runHook postInstall
+  '';
+```
