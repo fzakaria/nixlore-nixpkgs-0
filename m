@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.celery: 5.6.0 -> 5.6.1
-Date: Sun, 04 Jan 2026 21:45:24 +0000
-Message-ID: <476218.c3708453261@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 21:58:11 +0000
+Message-ID: <476218.c3708461653@nixpkgs.nixlore.dev>
 In-Reply-To: <476218@nixpkgs.nixlore.dev>
 References: <476218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476218#issuecomment-3708453261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476218#issuecomment-3708461653
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,16 +22,14 @@ Commit: `7a8e4ec7482518878b476143999ff42087d8a9c1`
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :x: 4 packages failed to build:
 
 - froide
 - froide-govplan
 - froide-govplan.dist
 - froide.dist
-- pretix
-- pretix.dist
 
-  :white_check_mark: 64 packages built:
+  :white_check_mark: 66 packages built:
 
 - dvc (python313Packages.dvc)
 - dvc-with-remotes
@@ -49,6 +47,8 @@ Commit: `7a8e4ec7482518878b476143999ff42087d8a9c1`
 - pretalx
 - pretalx.dist
 - pretalx.static
+- pretix
+- pretix.dist
 - python313Packages.celery
 - python313Packages.celery-batches
 - python313Packages.celery-batches.dist
