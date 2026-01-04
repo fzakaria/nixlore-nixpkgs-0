@@ -1,44 +1,55 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/69] python3Packages.pyevtk: use finalAttrs
-Date: Sun, 04 Jan 2026 23:18:25 +0000
-Message-ID: <476981.patch.55c0ff6be9db@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/69] python3Packages.pygments: use finalAttrs
+Date: Sun, 04 Jan 2026 23:18:26 +0000
+Message-ID: <476981.patch.70298ffa6c7e@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/55c0ff6be9db11362bb46d2b5d9f4f19ea75e11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/70298ffa6c7ec8eecc177851b6d3a0db32f02cff
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyevtk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygments/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyevtk/default.nix b/pkgs/development/python-modules/pyevtk/default.nix
-index 1e84651b6de3..e2730ab8b54b 100644
---- a/pkgs/development/python-modules/pyevtk/default.nix
-+++ b/pkgs/development/python-modules/pyevtk/default.nix
-@@ -8,13 +8,13 @@
-   pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
+index 7966f6ebd742..c3552daa7e20 100644
+--- a/pkgs/development/python-modules/pygments/default.nix
++++ b/pkgs/development/python-modules/pygments/default.nix
+@@ -13,13 +13,13 @@
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyevtk";
-   version = "1.6.0";
-   pyproject = true;
+ let
+-  pygments = buildPythonPackage rec {
++  pygments = buildPythonPackage (finalAttrs: {
+     pname = "pygments";
+     version = "2.19.2";
+     pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
+     src = fetchPypi {
+-      inherit pname version;
++      inherit (finalAttrs) pname version;
+       hash = "sha256-Y2yyR3zsf4lSU2lwvFM7xDdDVC9wOSrgJjdGAK3VuIc=";
+     };
  
-     hash = "sha256-H2vnh2o6AFyCWIYVUdpP5+RP8aLn/yqT1txR3u39pfQ=";
-   };
-@@ -40,4 +40,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-   };
--}
-+})
+@@ -47,7 +47,7 @@ let
+     };
+ 
+     meta = {
+-      changelog = "https://github.com/pygments/pygments/releases/tag/${version}";
++      changelog = "https://github.com/pygments/pygments/releases/tag/${finalAttrs.version}";
+       homepage = "https://pygments.org/";
+       description = "Generic syntax highlighter";
+       mainProgram = "pygmentize";
+@@ -57,6 +57,6 @@ let
+         ryand56
+       ];
+     };
+-  };
++  });
+ in
+ pygments
