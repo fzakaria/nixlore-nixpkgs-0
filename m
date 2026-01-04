@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapowarr: init at 1.2.0-unstable-2026-01-04
-Date: Sun, 04 Jan 2026 22:54:19 +0000
-Message-ID: <476941.c3708501223@nixpkgs.nixlore.dev>
-In-Reply-To: <476941@nixpkgs.nixlore.dev>
-References: <476941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gologin: init at 4.0.2
+Date: Sun, 04 Jan 2026 22:55:46 +0000
+Message-ID: <476954.c3708502213@nixpkgs.nixlore.dev>
+In-Reply-To: <476954@nixpkgs.nixlore.dev>
+References: <476954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476941#issuecomment-3708501223
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476954#issuecomment-3708502213
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Each of these file changes should be in its own commit. Having all four in the PR is fine. (And are you init-ing one packages or two? If two, list both on the title and in the description.)
+> You can ask in the Matrix chat or maybe ask the security team. Or just wait for another reviewer.
+
+If the previous issue on the versions doesnt have a solution its not worth pursuing someone to help with this
