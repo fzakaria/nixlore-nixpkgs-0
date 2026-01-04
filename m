@@ -1,69 +1,74 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "BIOS9" <BIOS9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nix on aarch64-darwin (all nix versions probably)
-Date: Sun, 04 Jan 2026 07:45:45 +0000
-Message-ID: <476794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] slinktool: init at 4.5.0
+Date: Sun, 04 Jan 2026 07:51:52 +0000
+Message-ID: <476795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476794
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476795
+X-GitHub-Login: BIOS9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+https://github.com/EarthScope/slinktool
+slinktool is a small command line utility to connect to and receive data from a [SeedLink ](https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html) server.
 
-- master branch (26.05)
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [X] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Actually, for me it succeeds locally.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/318351731#tabs-buildsteps
-
-### Relevant log output
-
-```console
-137/197 nix-functional-tests:ca / nix-shell                                 FAIL            4.30s   exit status 1
-193/197 nix-functional-tests:flakes / shebang                               FAIL            4.31s   exit status 1
-```
-Details: https://cache.nixos.org/log/w34am3jyv3hpycrkfv6nzs6hx519m3yg-nix-2.28.5.drv
-
-
-### Additional context
-
-This started with PR #476256.  Maybe triggered by the mdbook changes (/cc @roberth) but maybe it's something else or an impurity.
-
-### System metadata
-
-_Not very relevant; I'm not able to reproduce the issue._
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+## Manual Testing
+
+You can test the tool by connecting to a public SeedLink server such as `rtserve.iris.washington.edu`
+
+Example:
+```shell
+slinktool -Q rtserve.iris.washington.edu
+```
+You should see a list of data streams like the following:
+```plain
+YN SGBS3    VM1 D 2026-01-04 07:09:20  -  2026-01-04 08:09:09
+YN SGBS3    VM4 D 2026-01-04 07:09:20  -  2026-01-04 08:09:09
+YN SGBS3    VM5 D 2026-01-04 07:09:20  -  2026-01-04 08:09:09
+YX UNM2     HHE D 2026-01-04 07:42:41  -  2026-01-04 08:27:54
+YX UNM5     HHE D 2026-01-04 07:42:14  -  2026-01-04 08:28:35
+...
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/476794
+GitHub: https://github.com/NixOS/nixpkgs/pull/476795
+base-commit: aa6444f341766f73217ef3b1593f746e9a382888
