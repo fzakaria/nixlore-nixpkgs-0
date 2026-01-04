@@ -1,55 +1,60 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/switchable-system: remove default inhibitors and add release notes
-Date: Sun, 04 Jan 2026 10:42:49 +0000
-Message-ID: <476820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/switchable-system: don't add switch inhibitors by default
+Date: Sun, 04 Jan 2026 10:42:50 +0000
+Message-ID: <476820.patch.aff9387dd4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <476820@nixpkgs.nixlore.dev>
+References: <476820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476820/commits/aff9387dd4fbb450bb12c6d4c2c7b97790992531
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- **nixos/switchable-system: don't add switch inhibitors by default**
-- **nixos/switchable-system: add release notes to document switch inhibitors**
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/system/dbus.nix | 8 --------
+ nixos/modules/system/boot/systemd.nix  | 4 ----
+ 2 files changed, 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476820
-base-commit: 1a54f31568470434636e3dbaf2f77eda5c928ba9
+diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+index a0edb9336208..3751fa5e57fd 100644
+--- a/nixos/modules/services/system/dbus.nix
++++ b/nixos/modules/services/system/dbus.nix
+@@ -174,10 +174,6 @@ in
+         permissions = "u+rx,g+rx,o-rx";
+       };
+ 
+-      system.switch.inhibitors = [
+-        cfg.dbusPackage
+-      ];
+-
+       systemd.services.dbus = {
+         aliases = [
+           # hack aiding to prevent dbus from restarting when switching from dbus-broker back to dbus
+@@ -216,10 +212,6 @@ in
+         cfg.brokerPackage
+       ];
+ 
+-      system.switch.inhibitors = [
+-        cfg.brokerPackage
+-      ];
+-
+       # Just to be sure we don't restart through the unit alias
+       systemd.services.dbus.reloadIfChanged = true;
+       systemd.user.services.dbus.reloadIfChanged = true;
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 25bd4c624bfe..7fb5c2259062 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -567,10 +567,6 @@ in
+       );
+     };
+ 
+-    system.switch.inhibitors = [
+-      cfg.package
+-    ];
+-
+     environment.systemPackages = [ cfg.package ];
+ 
+     environment.etc =
