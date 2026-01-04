@@ -1,25 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencode: 1.0.224 -> 1.1.3
-Date: Sun, 04 Jan 2026 23:27:32 +0000
-Message-ID: <476964.rc2660004568@nixpkgs.nixlore.dev>
-In-Reply-To: <476964.patch.0770c47dab4b@nixpkgs.nixlore.dev>
-References: <476964@nixpkgs.nixlore.dev> <476964.patch.0770c47dab4b@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 23:31:37 +0000
+Message-ID: <476964.c3708529080@nixpkgs.nixlore.dev>
+In-Reply-To: <476964@nixpkgs.nixlore.dev>
+References: <476964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476964#discussion_r2660004568
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476964#issuecomment-3708529080
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -197,6 +200,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->            $out/lib/opencode/node_modules/@opentui/$pkgName
->        fi
->      done
-> +
-> +    ${lib.optionalString (stdenvNoCC.hostPlatform.system != "x86_64-darwin") ''
+## `nixpkgs-review` result
 
-Usually, we use `stdenv.buildPlatform.canExecute`: https://github.com/NixOS/nixpkgs/blob/9b172b6e3b1aaf92c7c3bd0bfc8b2899d00a821a/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix#L31-L36
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I'm not sure it would help here though.
+Command: `nixpkgs-review pr 476964`
+Commit: [`b242a7b2714ed18a94369e4903d95f0f242ce244`](https://github.com/NixOS/nixpkgs/commit/b242a7b2714ed18a94369e4903d95f0f242ce244) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b242a7b2714ed18a94369e4903d95f0f242ce244..pull/476964/head))
+Merge: [`4928a79c499854d002a8e34dcda5d795580324be`](https://github.com/NixOS/nixpkgs/commit/4928a79c499854d002a8e34dcda5d795580324be)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20700598929
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
