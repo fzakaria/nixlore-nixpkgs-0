@@ -1,19 +1,22 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] mktoc: 4.0.0 -> 5.1.1
-Date: Sun, 04 Jan 2026 20:15:55 +0000
-Message-ID: <476909.r3625156695@nixpkgs.nixlore.dev>
-In-Reply-To: <476909@nixpkgs.nixlore.dev>
-References: <476909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exaile: Fix translationSupport feature flag
+Date: Sun, 04 Jan 2026 20:16:13 +0000
+Message-ID: <476920.rc2659902358@nixpkgs.nixlore.dev>
+In-Reply-To: <476920.patch.b031240f6330@nixpkgs.nixlore.dev>
+References: <476920@nixpkgs.nixlore.dev> <476920.patch.b031240f6330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476909#pullrequestreview-3625156695
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476920#discussion_r2659902358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ex/exaile/package.nix b/pkgs/by-name/ex/exaile/package.nix
+> @@ -121,3 +120,9 @@ stdenv.mkDerivation rec {
+>      platforms = lib.platforms.all;
+>    };
+>  }
+> +// lib.optionalAttrs translationSupport {
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Can we inline this, please?
