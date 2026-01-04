@@ -1,33 +1,30 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] warpgate 0.18.0 -> 0.19.1
-Date: Sun, 04 Jan 2026 14:17:48 +0000
-Message-ID: <476835.c3708125523@nixpkgs.nixlore.dev>
-In-Reply-To: <476835@nixpkgs.nixlore.dev>
-References: <476835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easytier.services.default: init
+Date: Sun, 04 Jan 2026 14:17:57 +0000
+Message-ID: <476861.c3708125616@nixpkgs.nixlore.dev>
+In-Reply-To: <476861@nixpkgs.nixlore.dev>
+References: <476861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476835#issuecomment-3708125523
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476861#issuecomment-3708125616
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 476835`
-Commit: `e7993aa126d511650f8fb33d03ce9e331310a190`
+Command: `nixpkgs-review pr 476861 -p nixosTests.easytier-modular`
+Commit: [`3be0efae74ba10a6b9a8928476cd6159a91e55b7`](https://github.com/NixOS/nixpkgs/commit/3be0efae74ba10a6b9a8928476cd6159a91e55b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3be0efae74ba10a6b9a8928476cd6159a91e55b7..pull/476861/head))
+Merge: [`5e46dcf0f629ec5904ef680f1b7e0e29be0f7139`](https://github.com/NixOS/nixpkgs/commit/5e46dcf0f629ec5904ef680f1b7e0e29be0f7139)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20694169445
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 test built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- warpgate
+- nixosTests.easytier-modular
