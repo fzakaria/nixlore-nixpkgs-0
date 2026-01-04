@@ -1,21 +1,21 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
-Date: Sun, 04 Jan 2026 05:18:44 +0000
-Message-ID: <476387.c3707693865@nixpkgs.nixlore.dev>
-In-Reply-To: <476387@nixpkgs.nixlore.dev>
-References: <476387@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud32: notify_push broken with sqlite
+Date: Sun, 04 Jan 2026 05:37:42 +0000
+Message-ID: <476262.c3707741859@nixpkgs.nixlore.dev>
+In-Reply-To: <476262@nixpkgs.nixlore.dev>
+References: <476262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387#issuecomment-3707693865
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476262#issuecomment-3707741859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roconnor You are right! I was looking at signatures stored in guix.sigs, while our Nix script uses SHA256SUMS.asc files.
+> I think that setting the DATABASE_URL via environment of the systemd service is also probably the better way.
 
-The only two people whose signatures are present in SHA256SUMS.asc file of all of 28.x, 29.x and 30.x releases are:
- - achow101
- - Emzy
+We cannot load the DATABASE_PASSWORD env via Environment, so we cannot fully get rid of the script. 
 
-The only signer added is now `willcl-ark`. Plus pre-existing 5 signers, **glozov** commented out.
+> Configure nextcloud with sqlite
+
+This is only recommended by upstream for local development, so you should probably switch to either postgres or mariadb.
