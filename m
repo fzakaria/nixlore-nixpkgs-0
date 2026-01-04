@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matmorel" <matmorel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
-Date: Sun, 04 Jan 2026 14:32:57 +0000
-Message-ID: <473282.c3708137642@nixpkgs.nixlore.dev>
-In-Reply-To: <473282@nixpkgs.nixlore.dev>
-References: <473282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update ATLauncher from v3.4.38.2 to v3.4.40.2
+Date: Sun, 04 Jan 2026 20:09:59 +0000
+Message-ID: <473444.closed.1767557399@nixpkgs.nixlore.dev>
+In-Reply-To: <473444@nixpkgs.nixlore.dev>
+References: <473444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#issuecomment-3708137642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473444
+X-GitHub-Login: matmorel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nix is input Addressed. The derivation changes constantly. That's Sandro's point.
-> 
-> Say we bump glibc. This now forces you to restart dbus even though dbus version did not change.
-
-Yep 😅 that's nicely summarized.
+Closed without merging.
