@@ -1,15 +1,15 @@
-From: "Dev380" <Dev380@users.noreply.github.com>
+From: "matanyall" <matanyall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nohang: 0.2.0 -> 0.3.0
-Date: Sun, 04 Jan 2026 01:38:13 +0000
-Message-ID: <475134.c3707517452@nixpkgs.nixlore.dev>
-In-Reply-To: <475134@nixpkgs.nixlore.dev>
-References: <475134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kustomize-lint: init at 1.0.0
+Date: Sun, 04 Jan 2026 01:46:03 +0000
+Message-ID: <475092.c3707521411@nixpkgs.nixlore.dev>
+In-Reply-To: <475092@nixpkgs.nixlore.dev>
+References: <475092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475134#issuecomment-3707517452
-X-GitHub-Login: Dev380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475092#issuecomment-3707521411
+X-GitHub-Login: matanyall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Hey @iamanaws, I'm new to nixpkg land, but is there something I'm missing that's making this take so long? Anything I can do to help it goes though?
