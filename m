@@ -1,15 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs/firejail.nix: Cannot confine the application using AppArmor
-Date: Sun, 04 Jan 2026 00:56:12 +0000
-Message-ID: <476123.c3707495227@nixpkgs.nixlore.dev>
-In-Reply-To: <476123@nixpkgs.nixlore.dev>
-References: <476123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-codspeed: 3.0.5 -> 4.2.0, modernize, adopt
+Date: Sun, 04 Jan 2026 00:56:49 +0000
+Message-ID: <476212.r3624616289@nixpkgs.nixlore.dev>
+In-Reply-To: <476212@nixpkgs.nixlore.dev>
+References: <476212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476123#issuecomment-3707495227
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212#pullrequestreview-3624616289
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ask AppArmor maintainers @ju1m @thoughtpolice @LordGrimmauld
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
