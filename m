@@ -1,17 +1,25 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: 1.85.0 -> 1.87.0
-Date: Sun, 04 Jan 2026 15:30:06 +0000
-Message-ID: <476746.r3625057997@nixpkgs.nixlore.dev>
-In-Reply-To: <476746@nixpkgs.nixlore.dev>
-References: <476746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.18 -> 0.19
+Date: Sun, 04 Jan 2026 15:32:20 +0000
+Message-ID: <476704.rc2659743168@nixpkgs.nixlore.dev>
+In-Reply-To: <476704.rc2659259147@nixpkgs.nixlore.dev>
+References: <476704@nixpkgs.nixlore.dev> <476704.rc2659259147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476746#pullrequestreview-3625057997
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476704#discussion_r2659743168
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xd/xdg-user-dirs/package.nix b/pkgs/by-name/xd/xdg-user-dirs/package.nix
+> @@ -1,49 +1,51 @@
+>  {
+>    lib,
+>    stdenv,
+> -  autoreconfHook,
+>    fetchurl,
+> -  libxslt,
+> +  makeWrapper,
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+I've changed it to `makeBinaryWrapper`
