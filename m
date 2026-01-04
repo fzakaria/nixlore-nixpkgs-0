@@ -1,46 +1,20 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: remove redundant dependencies to fix build failure
-Date: Sun, 04 Jan 2026 12:21:50 +0000
-Message-ID: <476837.patch.3e852a247f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <476837@nixpkgs.nixlore.dev>
-References: <476837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 3.5.0 -> 3.9.2
+Date: Sun, 04 Jan 2026 12:27:57 +0000
+Message-ID: <476826.c3708043759@nixpkgs.nixlore.dev>
+In-Reply-To: <476826@nixpkgs.nixlore.dev>
+References: <476826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476837/commits/3e852a247f7c378bb112e0cd8b4ff82512c2de89
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476826#issuecomment-3708043759
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-webui/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index c263c0f70131..5b5d790a5a1e 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -112,7 +112,6 @@ python3Packages.buildPythonApplication rec {
-       ddgs
-       docx2txt
-       einops
--      extract-msg
-       fake-useragent
-       fastapi
-       faster-whisper
-@@ -126,7 +125,6 @@ python3Packages.buildPythonApplication rec {
-       google-generativeai
-       googleapis-common-protos
-       httpx
--      iso-639
-       itsdangerous
-       langchain
-       langchain-classic
-@@ -156,7 +154,6 @@ python3Packages.buildPythonApplication rec {
-       opentelemetry-instrumentation-httpx
-       opentelemetry-instrumentation-aiohttp-client
-       pandas
--      passlib
-       peewee
-       peewee-migrate
-       pgvector
+You need to add:
+```
+    substituteInPlace pyproject.toml \
+     --replace-fail 'requires = ["setuptools==80.9.0"]' 'requires = ["setuptools"]'
+```
+in `postPatch`
