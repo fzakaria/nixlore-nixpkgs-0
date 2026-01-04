@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yolink-api: 0.6.0 -> 0.6.1
-Date: Sun, 04 Jan 2026 16:16:48 +0000
-Message-ID: <476639.r3625076355@nixpkgs.nixlore.dev>
-In-Reply-To: <476639@nixpkgs.nixlore.dev>
-References: <476639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: fix build with cmake4
+Date: Sun, 04 Jan 2026 16:17:47 +0000
+Message-ID: <476671.c3708219519@nixpkgs.nixlore.dev>
+In-Reply-To: <476671@nixpkgs.nixlore.dev>
+References: <476671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476639#pullrequestreview-3625076355
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476671#issuecomment-3708219519
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think the merge bot dont work in `pkgs/servers/`, does it?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Yeah, apparently it doesn't, even though I'm a maintainer for that extension.
