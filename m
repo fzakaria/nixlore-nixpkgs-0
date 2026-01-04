@@ -1,30 +1,42 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oneko: fix build by disabling -Wincompatible-pointer-types
-Date: Sun, 04 Jan 2026 08:53:48 +0000
-Message-ID: <476800.patch.3b284ab94d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <476800@nixpkgs.nixlore.dev>
-References: <476800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sun, 04 Jan 2026 08:54:43 +0000
+Message-ID: <476644.c3707881547@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476800/commits/3b284ab94d6d9f215eeb19c297bbc45127f2024d
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3707881547
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/oneko/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/on/oneko/package.nix b/pkgs/by-name/on/oneko/package.nix
-index 050bc76770c4..524fdbfde59b 100644
---- a/pkgs/by-name/on/oneko/package.nix
-+++ b/pkgs/by-name/on/oneko/package.nix
-@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
-     "-Wno-implicit-function-declaration"
-     "-Wno-endif-labels"
-     "-Wno-implicit-int"
-+    "-Wno-incompatible-pointer-types"
-   ];
- 
-   installTargets = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476644`
+Commit: `ef101d7a431493aa9f0ad9c4235446217223efe7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- fava (python313Packages.fava)
+- fava-investor (python313Packages.fava-investor)
+- fava-investor.dist (python313Packages.fava-investor.dist)
+- fava.dist (python313Packages.fava.dist)
+- python313Packages.fava-dashboards
+- python313Packages.fava-dashboards.dist
+- python313Packages.fava-portfolio-returns
+- python313Packages.fava-portfolio-returns.dist
+- python314Packages.fava
+- python314Packages.fava-dashboards
+- python314Packages.fava-dashboards.dist
+- python314Packages.fava-investor
+- python314Packages.fava-investor.dist
+- python314Packages.fava-portfolio-returns
+- python314Packages.fava-portfolio-returns.dist
+- python314Packages.fava.dist
