@@ -1,117 +1,55 @@
-From: "utopiatopia" <98685984+utopiatopia@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auto-editor: 29.4.0 -> 29.6.1
-Date: Sun, 04 Jan 2026 04:52:03 +0000
-Message-ID: <476780.patch.2ec25e7fb3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <476780@nixpkgs.nixlore.dev>
-References: <476780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] badgemagic: init
+Date: Sun, 04 Jan 2026 04:57:42 +0000
+Message-ID: <476781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476780/commits/2ec25e7fb3b185ba1928bf30ec8be207697d5153
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476781
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auto-editor/package.nix | 48 ++++++++++++-------------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/au/auto-editor/package.nix b/pkgs/by-name/au/auto-editor/package.nix
-index 4083ec87315a..3824c3a00534 100644
---- a/pkgs/by-name/au/auto-editor/package.nix
-+++ b/pkgs/by-name/au/auto-editor/package.nix
-@@ -1,12 +1,17 @@
- {
-   lib,
-+  stdenv,
-+  config,
-   buildNimPackage,
-   fetchFromGitHub,
- 
-   withHEVC ? true,
--  withWhisper ? false,
-+  withWhisper ? false, # TODO: Investigate linker failure. See PR 476678
-+  withVpx ? true,
-+  withSvtAv1 ? true,
-+  withCuda ? false,
- 
--  ffmpeg,
-+  ffmpeg-full,
-   yt-dlp,
-   lame,
-   libopus,
-@@ -15,6 +20,7 @@
-   x265,
-   dav1d,
-   svt-av1,
-+  libvpl,
-   whisper-cpp,
- 
-   python3,
-@@ -23,42 +29,36 @@
- 
- buildNimPackage rec {
-   pname = "auto-editor";
--  version = "29.4.0";
-+  version = "29.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "WyattBlue";
-     repo = "auto-editor";
-     tag = version;
--    hash = "sha256-DzgR/GyVIUq6Dfes6OnTdYO/vyGBPcKSeD2IikF7sIM=";
-+    hash = "sha256-7/ey7nZdy1SnGdW5LjX7dtxyqqvrTuIvtJXMXYVYB6k=";
-   };
- 
-   lockFile = ./lock.json;
- 
-   buildInputs = [
--    ffmpeg
-+    ffmpeg-full
-     lame
-     libopus
--    libvpx
-     x264
-     dav1d
--    svt-av1
-   ]
--  ++ lib.optionals withHEVC [
--    x265
--  ]
--  ++ lib.optionals withWhisper [
--    whisper-cpp
--  ];
--
--  nimFlags = [
--    "--passc:-Wno-incompatible-pointer-types"
--  ]
--  ++ lib.optionals withHEVC [
--    "-d:enable_hevc"
--  ]
--  ++ lib.optionals withWhisper [
--    "-d:enable_whisper"
--  ];
-+  ++ lib.optionals withHEVC [ x265 ]
-+  ++ lib.optionals withWhisper [ whisper-cpp ]
-+  ++ lib.optionals withVpx [ libvpx ]
-+  ++ lib.optionals withSvtAv1 [ svt-av1 ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libvpl ];
-+
-+  nimFlags =
-+    lib.optionals withHEVC [ "-d:enable_hevc" ]
-+    ++ lib.optionals withWhisper [ "-d:enable_whisper" ]
-+    ++ lib.optionals withVpx [ "-d:enable_vpx" ]
-+    ++ lib.optionals withSvtAv1 [ "-d:enable_svtav1" ]
-+    ++ lib.optionals withCuda [ "-d:enable_cuda" ];
- 
-   postPatch = ''
-     substituteInPlace src/log.nim \
-@@ -77,7 +77,7 @@ buildNimPackage rec {
-   checkPhase = ''
-     runHook preCheck
- 
--    eval "nim r --nimcache:$NIX_BUILD_TOP/nimcache $nimFlags $src/tests/rationals.nim"
-+    eval "nim r --nimcache:$NIX_BUILD_TOP/nimcache $nimFlags $src/tests/unit.nim"
- 
-     substituteInPlace tests/test.py \
-       --replace-fail '"./auto-editor"' "\"$out/bin/main\""
+I went to #39c3 and didn't see these packaged, so here they are.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476781
+base-commit: b776ec9537011be419df1759481a9993c22fc4e8
