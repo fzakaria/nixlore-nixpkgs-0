@@ -1,77 +1,55 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencode: 1.0.224 -> 1.1.3
-Date: Sun, 04 Jan 2026 21:44:19 +0000
-Message-ID: <476964.patch.0770c47dab4b@nixpkgs.nixlore.dev>
-In-Reply-To: <476964@nixpkgs.nixlore.dev>
-References: <476964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages: migrate all my packages to use finalAttrs
+Date: Sun, 04 Jan 2026 21:47:06 +0000
+Message-ID: <476965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476964/commits/0770c47dab4b1c4c5924fca7b1cfe7f7b15fd8f3
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476965
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+Got too excited about #271387
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 801626c102b4..7d91031028ed 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -14,12 +14,12 @@
- }:
- let
-   pname = "opencode";
--  version = "1.0.224";
-+  version = "1.1.3";
-   src = fetchFromGitHub {
--    owner = "sst";
-+    owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${version}";
--    hash = "sha256-4ozluoXTovh1wpWVzxCN4jUO7cMxZER/0KMOBsJFO64=";
-+    hash = "sha256-uNeje6WZ/FJVOtxdTdWXbWhPl7BwMws+7/Iz2Hz/stw=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -71,7 +71,7 @@ let
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-+HEd3I11VqejTi7cikbTL5+DmNGyvUC4Cm4ysfujwes=";
-+    outputHash = "sha256-LJ7xgKQP0ows76P8QVflS6SGGowVBYVvarkmCVkfe60=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
-@@ -201,10 +201,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       fi
-     done
- 
--    ${lib.optionalString (stdenvNoCC.hostPlatform.system != "x86_64-darwin") ''
--      installShellCompletion --cmd opencode \
--        --bash <($out/bin/opencode completion)
--    ''}
-+    ${lib.optionalString
-+      (
-+        (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform)
-+        && (stdenvNoCC.hostPlatform.system != "x86_64-darwin")
-+      )
-+      ''
-+        installShellCompletion --cmd opencode \
-+          --bash <($out/bin/opencode completion)
-+      ''
-+    }
-   '';
- 
-   passthru = {
-@@ -229,7 +235,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       It combines a TypeScript/JavaScript core with a Go-based TUI
-       to provide an interactive AI coding experience.
-     '';
--    homepage = "https://github.com/sst/opencode";
-+    homepage = "https://github.com/anomalyco/opencode";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ delafthi ];
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476965
+base-commit: faa5211f176bcd6bf9445109c16037d3876a326a
