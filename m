@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: 2.3.9 -> 2.3.11
-Date: Sun, 04 Jan 2026 21:58:07 +0000
-Message-ID: <476968.patch.1ca5ddca8d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <476968@nixpkgs.nixlore.dev>
-References: <476968@nixpkgs.nixlore.dev>
+Subject: Re: aspell: No modes
+Date: Sun, 04 Jan 2026 21:59:52 +0000
+Message-ID: <476684.c3708462845@nixpkgs.nixlore.dev>
+In-Reply-To: <476684@nixpkgs.nixlore.dev>
+References: <476684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476968/commits/1ca5ddca8d5c2ecf9931dd6b1ba19c8a97346d32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476684#issuecomment-3708462845
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/biome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the report. Why exactly are you pinging me specifically? AFAIK, I'm not the maintainer for this package.
+I don't use it and am not familiar at all with how it is packaged.
 
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index b6e450ca832a..0b8119e4702c 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "biome";
--  version = "2.3.9";
-+  version = "2.3.11";
- 
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "@biomejs/biome@${finalAttrs.version}";
--    hash = "sha256-2eW60IoEeh3pnnsnZLdS6paw0f6vf+2LBM95WyOKDwc=";
-+    hash = "sha256-AWVFrzIDg+mVnUYTMLr10o8IOSvewVhVMcYd2wvT5y0=";
-   };
- 
--  cargoHash = "sha256-WSl/OObiOXx4MJcnGQtvGVfM2i5k8lLIQoPy9s+GT/U=";
-+  cargoHash = "sha256-N2TauXj1pRrYnVD0qPtruy7qwdWBGJaa47++AaY8TMQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+More generally, if you could manage to bisect the regression, I'm sure it will help a lot.
