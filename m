@@ -1,53 +1,52 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/69] python3Packages.osxphotos: use finalAttrs
-Date: Sun, 04 Jan 2026 23:18:16 +0000
-Message-ID: <476981.patch.fa14924a1095@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/69] python3Packages.outspin: use finalAttrs
+Date: Sun, 04 Jan 2026 23:18:17 +0000
+Message-ID: <476981.patch.93610de496b3@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/fa14924a1095ff44b95e8fc84d0ad735724372e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/93610de496b30d257c12a45a0842ff33fd8a4d3d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/osxphotos/default.nix | 8 ++++----
+ pkgs/development/python-modules/outspin/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/osxphotos/default.nix b/pkgs/development/python-modules/osxphotos/default.nix
-index 24fa52247d5d..b6a6d124d7c5 100644
---- a/pkgs/development/python-modules/osxphotos/default.nix
-+++ b/pkgs/development/python-modules/osxphotos/default.nix
-@@ -39,7 +39,7 @@
-   writableTmpDirAsHomeHook,
+diff --git a/pkgs/development/python-modules/outspin/default.nix b/pkgs/development/python-modules/outspin/default.nix
+index 6785689cc7ed..bddf1efb92ca 100644
+--- a/pkgs/development/python-modules/outspin/default.nix
++++ b/pkgs/development/python-modules/outspin/default.nix
+@@ -6,7 +6,7 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "osxphotos";
-   version = "0.74.2";
++buildPythonPackage (finaAttrs: {
+   pname = "outspin";
+   version = "0.3.2";
    pyproject = true;
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "RhetTbull";
-     repo = "osxphotos";
+     owner = "trag1c";
+     repo = "outspin";
 -    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-dvY6ShScIpJ+HcTJFPOBSETibzfiV8meILI4WrQLsaU=";
++    tag = "v${finaAttrs.version}";
+     hash = "sha256-j+J3n/p+DcfnhGfC4/NDBDl5bF39L5kIPeGJW0Zm7ls=";
    };
  
-@@ -111,10 +111,10 @@ buildPythonPackage rec {
+@@ -24,9 +24,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
    meta = {
-     description = "Export photos from Apple's macOS Photos app and query the Photos library database to access metadata about images";
-     homepage = "https://github.com/RhetTbull/osxphotos";
--    changelog = "https://github.com/RhetTbull/osxphotos/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/RhetTbull/osxphotos/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    changelog = "https://github.com/trag1c/outspin/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/trag1c/outspin/blob/${finaAttrs.src.tag}/CHANGELOG.md";
+     description = "Conveniently read single char inputs in the console";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ sigmanificient ];
-     # missing utitools dependency
-     broken = true && stdenv.hostPlatform.isDarwin;
    };
 -}
 +})
