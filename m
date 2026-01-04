@@ -1,49 +1,42 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/69] python3Packages.case-converter: use finalAttrs
-Date: Sun, 04 Jan 2026 23:17:52 +0000
-Message-ID: <476981.patch.3b4e40f0a36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/69] python3Packages.cgen: use finalAttrs
+Date: Sun, 04 Jan 2026 23:17:53 +0000
+Message-ID: <476981.patch.cd9d4df51377@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/3b4e40f0a36ffe5b4a94df25c4cb1da0bb67f06e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/cd9d4df513771acdabd191fb6a2fc86c94664746
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/case-converter/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/case-converter/default.nix b/pkgs/development/python-modules/case-converter/default.nix
-index b3795d39494c..77f738eaacbf 100644
---- a/pkgs/development/python-modules/case-converter/default.nix
-+++ b/pkgs/development/python-modules/case-converter/default.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/development/python-modules/cgen/default.nix b/pkgs/development/python-modules/cgen/default.nix
+index 0821e5fc84ad..453de0280a5b 100644
+--- a/pkgs/development/python-modules/cgen/default.nix
++++ b/pkgs/development/python-modules/cgen/default.nix
+@@ -9,13 +9,13 @@
    pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "case-converter";
-   version = "1.2.0";
+   pname = "cgen";
+   version = "2025.1";
    pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "chrisdoherty4";
-     repo = "python-case-converter";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-PS/9Ndl3oD9zimEf819dNoSAeNJPndVjT+dkfW7FIJs=";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-efAeAQ1JwT5YtMqPLUmWprcXiWj18tkGJiczSArnotQ=";
    };
  
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Case conversion library for Python";
-     homepage = "https://github.com/chrisdoherty4/python-case-converter";
--    changelog = "https://github.com/chrisdoherty4/python-case-converter/releases/tag/${src.tag}";
-+    changelog = "https://github.com/chrisdoherty4/python-case-converter/releases/tag/${finalAttrs.src.tag}";
+@@ -35,4 +35,4 @@ buildPythonPackage rec {
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ sigmanificient ];
    };
