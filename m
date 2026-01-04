@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lasuite-meet: 1.0.1 -> 1.1.0
-Date: Sun, 04 Jan 2026 16:10:03 +0000
-Message-ID: <474397.merged.1767543003@nixpkgs.nixlore.dev>
-In-Reply-To: <474397@nixpkgs.nixlore.dev>
-References: <474397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phing: 3.1.0 -> 3.1.1
+Date: Sun, 04 Jan 2026 17:04:30 +0000
+Message-ID: <474457.c3708253811@nixpkgs.nixlore.dev>
+In-Reply-To: <474457@nixpkgs.nixlore.dev>
+References: <474457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474397
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474457#issuecomment-3708253811
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692a175c22c913fa8a05fa1392b2b868a441a500.
+Merge conflict
