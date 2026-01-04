@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
-Date: Sun, 04 Jan 2026 16:55:25 +0000
-Message-ID: <475820.c3708246635@nixpkgs.nixlore.dev>
-In-Reply-To: <475820@nixpkgs.nixlore.dev>
-References: <475820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsshd: init at 0.1.5
+Date: Sun, 04 Jan 2026 16:55:38 +0000
+Message-ID: <475845.merged.1767545738@nixpkgs.nixlore.dev>
+In-Reply-To: <475845@nixpkgs.nixlore.dev>
+References: <475845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#issuecomment-3708246635
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475845
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, only the `document_to_workbook` function needs it. https://github.com/PaddlePaddle/PaddleX/blob/37f1ffdc1daae40bbc5e17141d064951be9796ed/paddlex/inference/utils/io/tablepyxl.py#L111
-
-Will it work correctly? https://github.com/NixOS/nixpkgs/pull/348580
+Merged into master as a9fd113b4b774bcd09f4d95d883ac6b9accf364c.
