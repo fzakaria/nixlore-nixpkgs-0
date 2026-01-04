@@ -1,27 +1,55 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.18 -> 0.19
-Date: Sun, 04 Jan 2026 19:51:58 +0000
-Message-ID: <476704.rc2659888544@nixpkgs.nixlore.dev>
-In-Reply-To: <476704.rc2659853976@nixpkgs.nixlore.dev>
-References: <476704@nixpkgs.nixlore.dev> <476704.rc2659853976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-12-29 -> 0-unstable-2026-01-04
+Date: Sun, 04 Jan 2026 20:01:31 +0000
+Message-ID: <476932.c3708381733@nixpkgs.nixlore.dev>
+In-Reply-To: <476932@nixpkgs.nixlore.dev>
+References: <476932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476704#discussion_r2659888544
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476932#issuecomment-3708381733
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-user-dirs/package.nix b/pkgs/by-name/xd/xdg-user-dirs/package.nix
-> @@ -1,49 +1,51 @@
-> [...]
-> +    meson
-> +    ninja
-> +    makeBinaryWrapper
->      libxslt
->      docbook_xsl
->      docbook_xml_dtd_43
-> -  ]
-> -  ++ lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
+## `nixpkgs-review` result
 
-If you check the reports in the PR (https://github.com/NixOS/nixpkgs/pull/476704#issuecomment-3707403598), you'll see that I was having problems with this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476932`
+Commit: [`f1d854229e74431def64ae595a02895386a2fb5c`](https://github.com/NixOS/nixpkgs/commit/f1d854229e74431def64ae595a02895386a2fb5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1d854229e74431def64ae595a02895386a2fb5c..pull/476932/head))
+Merge: [`b840dc55cbda04d9a6ca585277437c35a6b574b8`](https://github.com/NixOS/nixpkgs/commit/b840dc55cbda04d9a6ca585277437c35a6b574b8)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20698150820
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
