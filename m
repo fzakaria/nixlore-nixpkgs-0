@@ -1,25 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
-Date: Sun, 04 Jan 2026 07:04:36 +0000
-Message-ID: <473282.c3707805340@nixpkgs.nixlore.dev>
-In-Reply-To: <473282@nixpkgs.nixlore.dev>
-References: <473282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mactop: 0.2.3 -> 2.0.5, migrate to metaspartan/mactop
+Date: Sun, 04 Jan 2026 07:24:47 +0000
+Message-ID: <473488.merged.1767511487@nixpkgs.nixlore.dev>
+In-Reply-To: <473488@nixpkgs.nixlore.dev>
+References: <473488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#issuecomment-3707805340
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473488
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This first commit introduces "switch inhibitors" which are derivations that prevent a switch of a system to a new configuration if those derivations don't have the same hash in both configurations.
-> 
-> What am I missing in this thought:
-> 
-> When any dependency of systemd/dbus/dbus-broker is changed in any way, then I need to set that new env to be able to switch.
-> 
-> For my system I customize systemd.package to change the help output of systemctl which then would also require the env, right?
-> 
-> This sounds really radical to me to introduce this quickly with such little feedback especially since it could affect a lot more than initially thought.
-
-Only when the derivation changes compared to the previous generation, not every time of course.
+Merged into master as c1278c0d102c46a93fdc23f63bbea810fb1e88a3.
