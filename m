@@ -1,21 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nix on aarch64-darwin (all nix versions probably)
-Date: Sun, 04 Jan 2026 20:12:17 +0000
-Message-ID: <476794.c3708389536@nixpkgs.nixlore.dev>
-In-Reply-To: <476794@nixpkgs.nixlore.dev>
-References: <476794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.18 -> 0.19
+Date: Sun, 04 Jan 2026 20:14:33 +0000
+Message-ID: <476704.r3625156240@nixpkgs.nixlore.dev>
+In-Reply-To: <476704@nixpkgs.nixlore.dev>
+References: <476704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476794#issuecomment-3708389536
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476704#pullrequestreview-3625156240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a segfault in Nix proper, not related to mdBook.
+Approved.
 
-> ```
-> /nix/var/nix/builds/nix-97496-3659740541/nix-test/flakes/shebang/nonFlake/shebang.sh: line 6: 84675 Segmentation fault: 11     foo
-> ```
-
-@NixOS/nix-team any ideas?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
