@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cargo-codspeed: 3.0.5 -> 4.2.0, modernize, adopt
-Date: Sun, 04 Jan 2026 15:16:13 +0000
-Message-ID: <476212.merged.1767539773@nixpkgs.nixlore.dev>
-In-Reply-To: <476212@nixpkgs.nixlore.dev>
-References: <476212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlterm: force c17 on gcc to fix build with gcc15
+Date: Sun, 04 Jan 2026 15:21:52 +0000
+Message-ID: <476413.merged.1767540112@nixpkgs.nixlore.dev>
+In-Reply-To: <476413@nixpkgs.nixlore.dev>
+References: <476413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476413
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9bb3e31d2cf22302d76e4012ad2fa9f4b833591.
+Merged into master as 7dd83791359548d7c75c344d282c20677eddbd88.
