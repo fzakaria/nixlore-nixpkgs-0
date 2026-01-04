@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.awkward: 2.8.10 -> 2.8.11
-Date: Sat, 03 Jan 2026 19:59:26 +0000
-Message-ID: <471085.c3707315365@nixpkgs.nixlore.dev>
-In-Reply-To: <471085@nixpkgs.nixlore.dev>
-References: <471085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gephgui-wry: init at 5.4.1
+Date: Sun, 04 Jan 2026 01:28:29 +0000
+Message-ID: <471304.rc2659252372@nixpkgs.nixlore.dev>
+In-Reply-To: <471304.patch.bd69ab7156ca@nixpkgs.nixlore.dev>
+References: <471304@nixpkgs.nixlore.dev> <471304.patch.bd69ab7156ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471085#issuecomment-3707315365
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#discussion_r2659252372
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/475732
+> diff --git a/pkgs/by-name/ge/gephgui-wry/package.nix b/pkgs/by-name/ge/gephgui-wry/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +  wrapGAppsHook4,
+> +}:
+> +let
+> +  version = "5.4.1";
+> +  src = fetchFromGitHub {
+> +    owner = "geph-official";
+> +    repo = "gephgui-pkg";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
