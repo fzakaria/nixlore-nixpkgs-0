@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.11 -> 1.3.0
-Date: Sun, 04 Jan 2026 10:25:37 +0000
-Message-ID: <476785.merged.1767522337@nixpkgs.nixlore.dev>
-In-Reply-To: <476785@nixpkgs.nixlore.dev>
-References: <476785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sun, 04 Jan 2026 10:26:49 +0000
+Message-ID: <476644.rc2659563904@nixpkgs.nixlore.dev>
+In-Reply-To: <476644.patch.465a1f69ff0e@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev> <476644.patch.465a1f69ff0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476785
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#discussion_r2659563904
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b83f926c8eaed7b2992e214692fe0b0718ac9b.
+> diff --git a/pkgs/development/python-modules/fava-portfolio-returns/default.nix b/pkgs/development/python-modules/fava-portfolio-returns/default.nix
+> @@ -71,16 +70,8 @@ buildPythonPackage {
+> [...]
+> -  preCheck = ''
+> -    rm -rf src
+> -  '';
+> -
+> -  pytestFlags = [
+> -    "${placeholder "out"}"
+> +  pytestFlagsArray = [
+> +    "--import-mode=importlib"
+
+I'm assuming this is still related to #255262, so I'd keep the link to the issue in the comment.
