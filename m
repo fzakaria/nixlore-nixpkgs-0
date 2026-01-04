@@ -1,61 +1,46 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/69] autotrash: use finalAttrs
-Date: Sun, 04 Jan 2026 23:17:40 +0000
-Message-ID: <476981.patch.958b88cca6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/69] cavalcade: use finalAttrs
+Date: Sun, 04 Jan 2026 23:17:41 +0000
+Message-ID: <476981.patch.8e128a6b9238@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/958b88cca6a9a09c77114bf38aff8df03b7eb318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/8e128a6b9238d0bb5a1deb0fafe2016c32c4f84e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autotrash/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/cavalcade/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/au/autotrash/package.nix b/pkgs/by-name/au/autotrash/package.nix
-index ff11b549a12c..7f0cf37c2b89 100644
---- a/pkgs/by-name/au/autotrash/package.nix
-+++ b/pkgs/by-name/au/autotrash/package.nix
-@@ -6,7 +6,7 @@
-   installShellFiles,
+diff --git a/pkgs/by-name/ca/cavalcade/package.nix b/pkgs/by-name/ca/cavalcade/package.nix
+index 368c0256b850..409572deb6a7 100644
+--- a/pkgs/by-name/ca/cavalcade/package.nix
++++ b/pkgs/by-name/ca/cavalcade/package.nix
+@@ -12,7 +12,7 @@
+   fetchurl,
  }:
  
--python3Packages.buildPythonPackage rec {
-+python3Packages.buildPythonPackage (finalAttrs: {
-   pname = "autotrash";
-   version = "0.4.7";
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cavalcade";
+   version = "0.8";
    pyproject = true;
-@@ -14,13 +14,13 @@ python3Packages.buildPythonPackage rec {
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
    src = fetchFromGitHub {
-     owner = "bneijt";
-     repo = "autotrash";
+     owner = "worron";
+     repo = "cavalcade";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-qMU3jjBL5+fd9vKX5BIqES5AM8D/54aBOmdHFiBtfEo=";
+     hash = "sha256-VyWOPNidN0+pfuxsgPWq6lI5gXQsiRpmYjQYjZW6i9w=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-   '';
- 
-   build-system = [ python3Packages.poetry-core ];
-@@ -41,11 +41,11 @@ python3Packages.buildPythonPackage rec {
-     description = "Tool to automatically purge old trashed files";
-     license = lib.licenses.gpl3Plus;
-     homepage = "https://bneijt.nl/pr/autotrash";
--    changelog = "https://github.com/bneijt/autotrash/releases/tag/${version}";
-+    changelog = "https://github.com/bneijt/autotrash/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [
-       sigmanificient
-       mithicspirit
-     ];
-     mainProgram = "autotrash";
+@@ -71,4 +71,4 @@ python3Packages.buildPythonApplication rec {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ sigmanificient ];
    };
 -}
 +})
