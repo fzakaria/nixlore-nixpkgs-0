@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
-Date: Sun, 04 Jan 2026 15:57:55 +0000
-Message-ID: <475820.c3708204400@nixpkgs.nixlore.dev>
-In-Reply-To: <475820@nixpkgs.nixlore.dev>
-References: <475820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsshd: init at 0.1.5
+Date: Sun, 04 Jan 2026 16:00:16 +0000
+Message-ID: <475845.r3625070045@nixpkgs.nixlore.dev>
+In-Reply-To: <475845@nixpkgs.nixlore.dev>
+References: <475845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#issuecomment-3708204400
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475845#pullrequestreview-3625070045
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the purpose of adding premailer here?
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>
