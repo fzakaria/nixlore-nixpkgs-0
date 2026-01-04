@@ -1,21 +1,20 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] Restore tt-rss
-Date: Sun, 04 Jan 2026 16:03:42 +0000
-Message-ID: <473074.c3708208648@nixpkgs.nixlore.dev>
-In-Reply-To: <473074@nixpkgs.nixlore.dev>
-References: <473074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.causal-conv1d: 1.5.2 -> 1.5.4, add rocm support
+Date: Sun, 04 Jan 2026 16:37:18 +0000
+Message-ID: <473094.c3708233588@nixpkgs.nixlore.dev>
+In-Reply-To: <473094@nixpkgs.nixlore.dev>
+References: <473094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473074#issuecomment-3708208648
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473094#issuecomment-3708233588
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixos-release-managers can you please take a look?
+As far as I'm aware, this package doesn't work without CUDA or ROCm, there is no CPU backend or similar.
 
-Background is: TT-RSS module was removed by mistake under assumption that it will no longer be maintained. But the project instead transitioned from its original author to a community on GitHub before even 25.11 was released.
+Besides pulling in a ton of deps, I think having it default to CUDA or ROCm would mean that it expects torch to also support it, so it'd have to pull in `pkgsCuda/pkgsRocm.python3Packages.torch` which seems like unexpected behavior for the end-user
 
-Removal of the module breaks upgrade to 25.11 for people who used it. This PR restores the module. Right now in `release-25.11` the module is defined as `mkRemovedOptionModule` that forcefully prevents any mention of it in configuration making local overrides tricky (to put it mildly).
-
-The change simply restores the module as it was in `release-25.05` with the repo changed to the new repo on GitHub and commit bumped.
+Are you sure marking it as broken wouldn't be simpler/clearer here?
+Otherwise, does merging strictly require successful eval?
