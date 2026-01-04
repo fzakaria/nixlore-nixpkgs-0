@@ -1,27 +1,19 @@
-From: "Danl2620" <Danl2620@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Sun, 04 Jan 2026 20:54:38 +0000
-Message-ID: <476455.rc2659922561@nixpkgs.nixlore.dev>
-In-Reply-To: <476455.rc2659763273@nixpkgs.nixlore.dev>
-References: <476455@nixpkgs.nixlore.dev> <476455.rc2659763273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lupa: 2.5 -> 2.6
+Date: Sun, 04 Jan 2026 20:57:26 +0000
+Message-ID: <476315.r3625169636@nixpkgs.nixlore.dev>
+In-Reply-To: <476315@nixpkgs.nixlore.dev>
+References: <476315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#discussion_r2659922561
-X-GitHub-Login: Danl2620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476315#pullrequestreview-3625169636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracy/tracy-0.13.nix b/pkgs/by-name/tr/tracy/tracy-0.13.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  cpmSrcs = [
-> +    (fetchFromGitHub {
-> +      name = "zstd";
-> +      owner = "facebook";
-> +      repo = "zstd";
-> +      rev = "v1.5.7";
-> +      hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
-> +    })
+Approved.
 
-@davidkern would you mind adding a README.md to this directory that covers this devendoring info (and any other info from this PR)?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
