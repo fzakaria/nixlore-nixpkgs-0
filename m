@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.21.3 -> 0.21.4
-Date: Sun, 04 Jan 2026 21:48:57 +0000
-Message-ID: <476912.merged.1767563337@nixpkgs.nixlore.dev>
-In-Reply-To: <476912@nixpkgs.nixlore.dev>
-References: <476912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezer-enhanced: 1.4.1 -> 1.4.2
+Date: Sun, 04 Jan 2026 21:49:04 +0000
+Message-ID: <476949.merged.1767563344@nixpkgs.nixlore.dev>
+In-Reply-To: <476949@nixpkgs.nixlore.dev>
+References: <476949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476949
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e6aac8b5c378be8d89a3597aadc0fbcde347163b.
+Merged into master as faa5211f176bcd6bf9445109c16037d3876a326a.
