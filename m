@@ -1,34 +1,33 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nixosTests.ec2-image: fix systemd start-limit-hit in decompression tests
-Date: Sun, 04 Jan 2026 16:47:49 +0000
-Message-ID: <476897.patch.a35e3e977794@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] openstack-image: use pkgs.stdenv.hostPlatform.system instead of deprecated pkgs.system
+Date: Sun, 04 Jan 2026 16:47:50 +0000
+Message-ID: <476897.patch.7e454277c3bd@nixpkgs.nixlore.dev>
 In-Reply-To: <476897@nixpkgs.nixlore.dev>
 References: <476897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476897/commits/a35e3e977794dc75e66356e1a3e418097522634c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476897/commits/7e454277c3bdd1fd1c4daa09887a0e09b6d299ae
 X-GitHub-Login: jrddunbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The decompression subtests restart fetch-ec2-metadata multiple times
-in quick succession, hitting systemd's rate limiter. Reset the failure
-counter before each restart.
+pkgs.system is a deprecated alias that doesn't exist when
+allowAliases = false, causing evaluation failures in nixpkgs-review.
 ---
- nixos/tests/ec2-image.nix | 2 +-
+ nixos/maintainers/scripts/openstack/openstack-image.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index 0e0d5fde4a17..b54b153bd52e 100644
---- a/nixos/tests/ec2-image.nix
-+++ b/nixos/tests/ec2-image.nix
-@@ -195,7 +195,7 @@ in
-         test_marker = f"{format_name}-decompression-test"
-         with open(user_data_path, "wb") as f:
-             f.write(compressed_data)
--        machine.succeed("systemctl restart fetch-ec2-metadata")
-+        machine.succeed("systemctl reset-failed fetch-ec2-metadata; systemctl restart fetch-ec2-metadata")
-         result = machine.succeed("cat /etc/ec2-metadata/user-data")
-         assert test_marker in result, f"Expected '{test_marker}' in decompressed {format_name} content, got: {result}"
-         journal = machine.succeed("journalctl -u fetch-ec2-metadata --no-pager -b")
+diff --git a/nixos/maintainers/scripts/openstack/openstack-image.nix b/nixos/maintainers/scripts/openstack/openstack-image.nix
+index 65ce2fec2033..66837396bb90 100644
+--- a/nixos/maintainers/scripts/openstack/openstack-image.nix
++++ b/nixos/maintainers/scripts/openstack/openstack-image.nix
+@@ -31,7 +31,7 @@ in
+       ;
+     inherit (config.image) baseName;
+     additionalSpace = "1024M";
+-    pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
++    pkgs = import ../../../.. { inherit (pkgs.stdenv.hostPlatform) system; }; # ensure we use the regular qemu-kvm package
+     configFile = pkgs.writeText "configuration.nix" ''
+       {
+         imports = [ <nixpkgs/nixos/modules/virtualisation/openstack-config.nix> ];
