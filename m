@@ -1,19 +1,28 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
-Date: Sun, 04 Jan 2026 11:16:02 +0000
-Message-ID: <476711.r3624953796@nixpkgs.nixlore.dev>
-In-Reply-To: <476711@nixpkgs.nixlore.dev>
-References: <476711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrnl: Disable failing test
+Date: Sun, 04 Jan 2026 11:16:25 +0000
+Message-ID: <476660.c3707991619@nixpkgs.nixlore.dev>
+In-Reply-To: <476660@nixpkgs.nixlore.dev>
+References: <476660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476711#pullrequestreview-3624953796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476660#issuecomment-3707991619
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 476660`
+Commit: `d98d86fb1bed1785535c8b9ad7eedbb3bf009807`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jrnl
+- jrnl.dist
