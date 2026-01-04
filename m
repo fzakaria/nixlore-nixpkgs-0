@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gologin: init at 4.0.2
-Date: Sun, 04 Jan 2026 21:22:14 +0000
-Message-ID: <476954.c3708437752@nixpkgs.nixlore.dev>
-In-Reply-To: <476954@nixpkgs.nixlore.dev>
-References: <476954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topiary: 0.7.2 -> 0.7.3
+Date: Sun, 04 Jan 2026 21:23:10 +0000
+Message-ID: <476926.merged.1767561790@nixpkgs.nixlore.dev>
+In-Reply-To: <476926@nixpkgs.nixlore.dev>
+References: <476926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476954#issuecomment-3708437752
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just want to mention that since this is a browser (I think), it's going to need at least one committer as a maintainer (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package).
+Merged into master as 44a057058b139984800301a7eaae29374b6f80cf.
