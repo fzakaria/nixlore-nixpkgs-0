@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.hdfury: init at 1.3.0
-Date: Sun, 04 Jan 2026 16:34:46 +0000
-Message-ID: <475885.c3708231828@nixpkgs.nixlore.dev>
-In-Reply-To: <475885@nixpkgs.nixlore.dev>
-References: <475885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharpier: 1.2.4 -> 1.2.5
+Date: Sun, 04 Jan 2026 16:39:49 +0000
+Message-ID: <475911.merged.1767544789@nixpkgs.nixlore.dev>
+In-Reply-To: <475911@nixpkgs.nixlore.dev>
+References: <475911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475885#issuecomment-3708231828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> although i think it would probably be better to include this package in the same pr as the HA integration/bump?
-
-I will keep the current MO as it has proven to work over the last couple of years.
+Merged into master as cc4598c7b73bfc5daaea655f3bcc0aa5afd78fec.
