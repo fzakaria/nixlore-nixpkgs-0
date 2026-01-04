@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-25.11] buildPython*: support fixed-point arguments
-Date: Sun, 04 Jan 2026 21:19:56 +0000
-Message-ID: <476950.c3708436200@nixpkgs.nixlore.dev>
-In-Reply-To: <476950@nixpkgs.nixlore.dev>
-References: <476950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gologin: init at 4.0.2
+Date: Sun, 04 Jan 2026 21:20:12 +0000
+Message-ID: <476954.c3708436389@nixpkgs.nixlore.dev>
+In-Reply-To: <476954@nixpkgs.nixlore.dev>
+References: <476954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950#issuecomment-3708436200
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476954#issuecomment-3708436389
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires porting the `buildPythonPackage.override { stdenv = customStdenv; }` interface.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476954`
+Commit: `03459965d51c7d58b2dc1064e22daa14d70f7cad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gologin
