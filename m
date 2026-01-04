@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amber-lang: 0.4.0-alpha -> 0.5.1-alpha
-Date: Sun, 04 Jan 2026 15:44:00 +0000
-Message-ID: <476414.c3708193818@nixpkgs.nixlore.dev>
-In-Reply-To: <476414@nixpkgs.nixlore.dev>
-References: <476414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
+Date: Sun, 04 Jan 2026 16:04:10 +0000
+Message-ID: <476455.rc2659763273@nixpkgs.nixlore.dev>
+In-Reply-To: <476455.patch.add0b2ae1423@nixpkgs.nixlore.dev>
+References: <476455@nixpkgs.nixlore.dev> <476455.patch.add0b2ae1423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476414#issuecomment-3708193818
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#discussion_r2659763273
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also submit the patch?
+> diff --git a/pkgs/by-name/tr/tracy/tracy-0.13.nix b/pkgs/by-name/tr/tracy/tracy-0.13.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  cpmSrcs = [
+> +    (fetchFromGitHub {
+> +      name = "zstd";
+> +      owner = "facebook";
+> +      repo = "zstd";
+> +      rev = "v1.5.7";
+> +      hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
+> +    })
+
+We should devendor the libraries that are in nixpkgs like zstd, imgui, capstone, wayland-protocols, nlohman json and possible others.
