@@ -1,64 +1,42 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] radicle-httpd: 0.20.0 -> 0.22.0
-Date: Sun, 04 Jan 2026 13:09:30 +0000
-Message-ID: <476850.patch.72a832d4f338@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] radicle-httpd: link nixos test
+Date: Sun, 04 Jan 2026 13:09:31 +0000
+Message-ID: <476850.patch.ae05fb90b11b@nixpkgs.nixlore.dev>
 In-Reply-To: <476850@nixpkgs.nixlore.dev>
 References: <476850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476850/commits/72a832d4f3386c3fb9c793d3d2fd2df690561a3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476850/commits/ae05fb90b11becb380cd614af9183bef33c40283
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/radicle-explorer/package.nix | 2 +-
- pkgs/by-name/ra/radicle-httpd/package.nix    | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ra/radicle-httpd/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 15686e7c5a94..3976622b6d68 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -75,7 +75,7 @@ lib.fix (
-       # radicle-httpd using a more limited sparse checkout we need to carry a
-       # separate hash.
-       src = radicle-httpd.src.override {
--        hash = "sha256-1OhZ0x21NlZIiTPCRpvdUsx5UmeLecTjVzH8DWllPr8=";
-+        hash = "sha256-PzokSJkcyFDAaih5gekp4GCQMm0sfF7fAK7iZbX1/S4=";
-         sparseCheckout = [ ];
-       };
- 
 diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-index 0f816353176d..a3b1670ac501 100644
+index a3b1670ac501..490120aa2580 100644
 --- a/pkgs/by-name/ra/radicle-httpd/package.nix
 +++ b/pkgs/by-name/ra/radicle-httpd/package.nix
-@@ -14,7 +14,7 @@
+@@ -10,6 +10,7 @@
+   stdenv,
+   xdg-utils,
+   versionCheckHook,
++  nixosTests,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-httpd";
--  version = "0.20.0";
-+  version = "0.22.0";
+@@ -66,7 +67,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
-   env.RADICLE_VERSION = finalAttrs.version;
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    tests = { inherit (nixosTests) radicle; };
++    updateScript = ./update.sh;
++  };
  
-@@ -22,15 +22,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    node = "z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM";
-+    node = "z6MkwPUeUS2fJMfc2HZN1RQTQcTTuhw4HhPySB8JeUg2mVvx";
-     tag = "v${finalAttrs.version}";
-     sparseCheckout = [ "radicle-httpd" ];
--    hash = "sha256-9rJH4ECqOJ9wnYxCbEFHXo3PlhbPdeOnF+Pf1MzX25c=";
-+    hash = "sha256-NA5U+Ac6imbtNabvaeYATfUbbmT48uqWAcbJ+ukJcDs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/radicle-httpd";
- 
--  cargoHash = "sha256-1GWWtrSYzTXUAgjeWaxyOuDqTDuTMWleug8SmxTHXbI=";
-+  cargoHash = "sha256-9xyuoOuoFWu7oItQporJuGA8EIfEMrCvPaRPnwYMzmM=";
- 
-   nativeBuildInputs = [
-     asciidoctor
+   meta = {
+     description = "Radicle JSON HTTP API Daemon";
