@@ -1,19 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppad: 20250000.3 -> 20260000.0
-Date: Sun, 04 Jan 2026 18:35:24 +0000
-Message-ID: <476887.r3625123864@nixpkgs.nixlore.dev>
-In-Reply-To: <476887@nixpkgs.nixlore.dev>
-References: <476887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-js: fix build by pinning to gcc14
+Date: Sun, 04 Jan 2026 18:36:37 +0000
+Message-ID: <476867.r3625124221@nixpkgs.nixlore.dev>
+In-Reply-To: <476867@nixpkgs.nixlore.dev>
+References: <476867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476887#pullrequestreview-3625123864
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476867#pullrequestreview-3625124221
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Seems reasonable as a temporary workaround. Thank you for the PR. Will reinvestigate https://github.com/NixOS/nixpkgs/pull/413144.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
