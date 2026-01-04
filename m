@@ -1,29 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
-Date: Sun, 04 Jan 2026 14:05:55 +0000
-Message-ID: <475820.rc2659691288@nixpkgs.nixlore.dev>
-In-Reply-To: <475820.rc2656485683@nixpkgs.nixlore.dev>
-References: <475820@nixpkgs.nixlore.dev> <475820.rc2656485683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.4 -> 0.17.6
+Date: Sun, 04 Jan 2026 15:28:39 +0000
+Message-ID: <475635.r3625057423@nixpkgs.nixlore.dev>
+In-Reply-To: <475635@nixpkgs.nixlore.dev>
+References: <475635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#discussion_r2659691288
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475635#pullrequestreview-3625057423
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
-> @@ -17,57 +17,28 @@
-> [...]
->    huggingface-hub,
->    modelscope,
->    aistudio-sdk,
->    nix-update-script,
->  }:
->  
-> -let
-> -  gputil = buildPythonPackage rec {
+Approved.
 
-> The reason it's being used in a limited area is because the upstream hasn't been maintained for many years.
-
-TBH this change is not the most important change here, but I think it is more correct to make this attribute a public one.
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
