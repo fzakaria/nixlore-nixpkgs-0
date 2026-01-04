@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlterm: force c17 on gcc to fix build with gcc15
-Date: Sun, 04 Jan 2026 15:12:36 +0000
-Message-ID: <476413.c3708169475@nixpkgs.nixlore.dev>
-In-Reply-To: <476413@nixpkgs.nixlore.dev>
-References: <476413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-codspeed: 3.0.5 -> 4.2.0, modernize, adopt
+Date: Sun, 04 Jan 2026 15:16:13 +0000
+Message-ID: <476212.merged.1767539773@nixpkgs.nixlore.dev>
+In-Reply-To: <476212@nixpkgs.nixlore.dev>
+References: <476212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476413#issuecomment-3708169475
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/arakiken/mlterm/issues/157 for Darwin failures. Since the Darwin build of this package has been failing for a while now with/without GCC 15, this PR has nothing to do with it. I therefor marked it as broken for Darwin users.
+Merged into master as b9bb3e31d2cf22302d76e4012ad2fa9f4b833591.
