@@ -1,52 +1,55 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tempest: fix urllib3 compatibility
-Date: Sun, 04 Jan 2026 00:55:08 +0000
-Message-ID: <476751.patch.bcc17b86258a@nixpkgs.nixlore.dev>
-In-Reply-To: <476751@nixpkgs.nixlore.dev>
-References: <476751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alpine: set std=gnu17 to fix build with gcc15
+Date: Sun, 04 Jan 2026 00:59:41 +0000
+Message-ID: <476752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476751/commits/bcc17b86258a46361003b35eb64214090e8c4d78
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476752
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tempest/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Relevant to #475479 
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-index d73587e58626..b5050fa94bb6 100644
---- a/pkgs/development/python-modules/tempest/default.nix
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -20,7 +20,6 @@
-   pbr,
-   prettytable,
-   python,
--  pythonOlder,
-   pyyaml,
-   setuptools,
-   stestr,
-@@ -41,6 +40,11 @@ buildPythonPackage rec {
-     hash = "sha256-ddm1OE7BDwDM4T9GIB0+qK8WvU/+aC+FBIGWDm3ObHM=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace tempest/lib/common/http.py \
-+      --replace-fail 'getheaders()' 'headers'
-+  '';
-+
-   pythonRelaxDeps = [ "defusedxml" ];
- 
-   build-system = [ setuptools ];
-@@ -84,9 +88,6 @@ buildPythonPackage rec {
-     chmod +x bin/*
- 
-     stestr --test-path tempest/tests run -e <(echo "
--      tempest.tests.cmd.test_cleanup.TestTempestCleanup.test_load_json_resource_list
--      tempest.tests.cmd.test_cleanup.TestTempestCleanup.test_load_json_saved_state
--      tempest.tests.cmd.test_cleanup.TestTempestCleanup.test_take_action_got_exception
-       tempest.tests.lib.cli.test_execute.TestExecute.test_execute_with_prefix
-     ")
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476752
+base-commit: fae1961a71977212100641cc63260fa44545f5f8
