@@ -1,15 +1,27 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/uwsm: set default for waylandCompositors
-Date: Sun, 04 Jan 2026 13:07:44 +0000
-Message-ID: <474174.c3708072420@nixpkgs.nixlore.dev>
-In-Reply-To: <474174@nixpkgs.nixlore.dev>
-References: <474174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.12.5 -> 0.13.0
+Date: Sun, 04 Jan 2026 14:33:14 +0000
+Message-ID: <474524.rc2659707359@nixpkgs.nixlore.dev>
+In-Reply-To: <474524.patch.f3a7eb9e4c9b@nixpkgs.nixlore.dev>
+References: <474524@nixpkgs.nixlore.dev> <474524.patch.f3a7eb9e4c9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474174#issuecomment-3708072420
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474524#discussion_r2659707359
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, the `NO_UWSM` cmake flag has to be set to `false` or `!withSystemd`. I'll do that after we decide what to do with the session files when no display manager is enabled.
+> diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+> @@ -42,39 +56,69 @@
+> [...]
+> +    hash = "sha256-yRQMk9STf9/bykWauoZVh6CY95A0VfgC5xuHi8a87g4=";
+>      fetchSubmodules = true;
+> +
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse --abbrev-ref HEAD > $out/BRANCH
+> +      git rev-parse --short HEAD > $out/COMMIT
+
+I think the length of --short can increase as time passes. So this is not fixed output. There might be similar issues with --abbrev-ref.
