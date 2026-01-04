@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-25.11] buildPython*: support fixed-point arguments
-Date: Sun, 04 Jan 2026 20:57:29 +0000
-Message-ID: <476950@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] makeOverridablePythonPackage: allow buildPython* to take fixed-point arguments
+Date: Sun, 04 Jan 2026 20:57:30 +0000
+Message-ID: <476950.patch.80a316f3fbbc@nixpkgs.nixlore.dev>
+In-Reply-To: <476950@nixpkgs.nixlore.dev>
+References: <476950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950/commits/80a316f3fbbc8cd2f7fd622f0f04a17c2f19d63a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #271387.
-- #271387
-- #481423
-
-Closes #514861
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fb9727a19874b60d85690dc5a4046301328289b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476950
-base-commit: 26ef669cffa904b6f6832ab57b77892a37c1a671
+ .../interpreters/python/python-packages-base.nix            | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index c513561ce6fb..dfb19b651285 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -23,7 +23,11 @@ let
+       origArgs:
+       let
+         result = f origArgs;
+-        overrideWith = newArgs: origArgs // lib.toFunction newArgs origArgs;
++        overrideWith =
++          if lib.isFunction origArgs then
++            newArgs: lib.extends (_: lib.toFunction newArgs) origArgs
++          else
++            newArgs: origArgs // lib.toFunction newArgs origArgs;
+       in
+       if lib.isAttrs result then
+         result
