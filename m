@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gologin: init at 4.0.2
-Date: Sun, 04 Jan 2026 21:53:58 +0000
-Message-ID: <476954.c3708458980@nixpkgs.nixlore.dev>
-In-Reply-To: <476954@nixpkgs.nixlore.dev>
-References: <476954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-12-29 -> 0-unstable-2026-01-04
+Date: Sun, 04 Jan 2026 21:54:03 +0000
+Message-ID: <476932.merged.1767563643@nixpkgs.nixlore.dev>
+In-Reply-To: <476932@nixpkgs.nixlore.dev>
+References: <476932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476954#issuecomment-3708458980
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not about how frequent the updates are, but rather how security essential the packages is. It applies to all browser now, but I'm not sure if this applies to this package as it differs a bit from the "main" browsers. It's probably good to ask someone with more expertise on this :+1:
+Merged into master as e5bf4dc31eeeaa0693da339003bc9572d40fad3c.
