@@ -1,17 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
-Date: Sun, 04 Jan 2026 12:53:46 +0000
-Message-ID: <476644.rc2659644855@nixpkgs.nixlore.dev>
-In-Reply-To: <476644.rc2659634633@nixpkgs.nixlore.dev>
-References: <476644@nixpkgs.nixlore.dev> <476644.rc2659634633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: fix build with cmake4
+Date: Sun, 04 Jan 2026 12:53:57 +0000
+Message-ID: <476671.c3708062597@nixpkgs.nixlore.dev>
+In-Reply-To: <476671@nixpkgs.nixlore.dev>
+References: <476671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#discussion_r2659644855
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476671#issuecomment-3708062597
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fava/accept-date-range-error-message-from-py3.14.patch b/pkgs/development/python-modules/fava/accept-date-range-error-message-from-py3.14.patch
+## `nixpkgs-review` result
 
-Patch of opened prs should be vendored, not retrieved with `fetchpatch2` until they have a stable url (merged). However, it would be instead good to send this fix upstream
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476671`
+Commit: `738a650ff5247cfbc090df97e64a0b5c70ccd885`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
+- postgresql18Packages.omnigres
