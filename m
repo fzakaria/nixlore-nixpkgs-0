@@ -1,46 +1,47 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/69] tuifimanager: use finalAttrs
-Date: Sun, 04 Jan 2026 23:17:48 +0000
-Message-ID: <476981.patch.1d3bbc9b057e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/69] python3Packages.aerosandbox: use finalAttrs
+Date: Sun, 04 Jan 2026 23:17:49 +0000
+Message-ID: <476981.patch.fa34d8869673@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/1d3bbc9b057ecc185e4c2c59dd9e90d416870af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/fa34d88696734de7f078c2871c9b1b249a59cfa5
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+aerosandbox
 ---
- pkgs/by-name/tu/tuifimanager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aerosandbox/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
-index 406bae909c10..277af3218b82 100644
---- a/pkgs/by-name/tu/tuifimanager/package.nix
-+++ b/pkgs/by-name/tu/tuifimanager/package.nix
-@@ -19,7 +19,7 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
-   "Drag and drop support is only available for linux with xorg."
+diff --git a/pkgs/development/python-modules/aerosandbox/default.nix b/pkgs/development/python-modules/aerosandbox/default.nix
+index 4171664f735c..b8e0122fe1c4 100644
+--- a/pkgs/development/python-modules/aerosandbox/default.nix
++++ b/pkgs/development/python-modules/aerosandbox/default.nix
+@@ -14,14 +14,15 @@
+   casadi,
+ }:
  
-   python3Packages.buildPythonApplication
--  rec {
-+  (finalAttrs: {
-     pname = "tuifimanager";
-     version = "5.1.5";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aerosandbox";
+   version = "4.2.8";
+   format = "wheel";
  
-@@ -28,7 +28,7 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
-     src = fetchFromGitHub {
-       owner = "GiorgosXou";
-       repo = "TUIFIManager";
--      tag = "v.${version}";
-+      tag = "v.${finalAttrs.version}";
-       hash = "sha256-5ShrmjEFKGdmaGBFjMnIfcM6p8AZd13uIEFwDVAkU/8=";
-     };
+   src = fetchPypi {
+     pname = "AeroSandbox";
+-    inherit version format;
++    inherit (finalAttrs) version;
++    format = "wheel";
  
-@@ -86,4 +86,4 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
-       ];
-       mainProgram = "tuifi";
-     };
--  }
-+  })
+     python = "py3";
+     dist = "py3";
+@@ -49,4 +50,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sigmanificient ];
+   };
+-}
++})
