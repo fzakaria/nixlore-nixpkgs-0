@@ -1,15 +1,15 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossplane-cli: 2.0.2 -> 2.1.3
-Date: Sun, 04 Jan 2026 14:01:12 +0000
-Message-ID: <476766.c3708112158@nixpkgs.nixlore.dev>
-In-Reply-To: <476766@nixpkgs.nixlore.dev>
-References: <476766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-shell: 3.8.0 -> 3.8.2
+Date: Sun, 04 Jan 2026 14:01:16 +0000
+Message-ID: <476713.merged.1767535276@nixpkgs.nixlore.dev>
+In-Reply-To: <476713@nixpkgs.nixlore.dev>
+References: <476713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476766#issuecomment-3708112158
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476713
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b223c311efe6573365f1807ee237f5445ddf19e5.
