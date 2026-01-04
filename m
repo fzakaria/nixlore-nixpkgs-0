@@ -1,35 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
-Date: Sat, 03 Jan 2026 23:18:12 +0000
-Message-ID: <473079.rc2659205580@nixpkgs.nixlore.dev>
-In-Reply-To: <473079.rc2642153646@nixpkgs.nixlore.dev>
-References: <473079@nixpkgs.nixlore.dev> <473079.rc2642153646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.212.0 -> 3.216.0
+Date: Sun, 04 Jan 2026 00:19:29 +0000
+Message-ID: <473219.r3624608028@nixpkgs.nixlore.dev>
+In-Reply-To: <473219@nixpkgs.nixlore.dev>
+References: <473219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2659205580
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473219#pullrequestreview-3624608028
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
-> @@ -0,0 +1,102 @@
-> [...]
-> +import shutil
-> +import subprocess
-> +import sys
-> +import urllib
-> +
-> +# External Dependencies:
-> +import github
-> +import pygit2
+Approved.
 
-Well, I just searched and found three possibilities in Nixpkgs:
+Changes seem to work.
 
-- pygit2
-- gitpython
-- dulwich
+There has been a new release since the creation of the PR tho. Might be good to update to that: https://github.com/pulumi/pulumi/releases/tag/v3.214.1
 
-The tutorial of pygit2 was good enough to play and I followed it - and here we are :]
-The one on gitpython looked confusing.
-I pondered dulwich, but it soft-depends on Rust.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473219`
+Commit: `6e3e59738616f0c91b5f454308f87a3803ffbac4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pulumi-bin
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
