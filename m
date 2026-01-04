@@ -1,30 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gologin: init at 4.0.2
-Date: Sun, 04 Jan 2026 21:29:00 +0000
-Message-ID: <476954.rc2659939890@nixpkgs.nixlore.dev>
-In-Reply-To: <476954.patch.6b29aa2bf07a@nixpkgs.nixlore.dev>
-References: <476954@nixpkgs.nixlore.dev> <476954.patch.6b29aa2bf07a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syspower: fix typo in URL
+Date: Sun, 04 Jan 2026 21:30:03 +0000
+Message-ID: <476956.r3625179921@nixpkgs.nixlore.dev>
+In-Reply-To: <476956@nixpkgs.nixlore.dev>
+References: <476956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476954#discussion_r2659939890
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476956#pullrequestreview-3625179921
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gologin/package.nix b/pkgs/by-name/go/gologin/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  inherit pname version;
-> +
-> +  src = "${srcTar}/GoLogin-${version}";
-> +
-> +  meta = {
-> +    description = "Anti-detect browser for managing multiple accounts on a single device.";
-> +    homepage = "https://gologin.com/";
-> +    mainProgram = pname;
+Approved.
 
-```suggestion
-    mainProgram = "gologin";
-```
-I think it's preferred to set the `mainProgram` separately.
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
