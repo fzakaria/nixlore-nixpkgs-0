@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlmodel: 0.0.24 -> 0.0.31
-Date: Sun, 04 Jan 2026 20:16:43 +0000
-Message-ID: <476819.closed.1767557803@nixpkgs.nixlore.dev>
-In-Reply-To: <476819@nixpkgs.nixlore.dev>
-References: <476819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app: fix file picker
+Date: Sun, 04 Jan 2026 20:17:20 +0000
+Message-ID: <476923.r3625157135@nixpkgs.nixlore.dev>
+In-Reply-To: <476923@nixpkgs.nixlore.dev>
+References: <476923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476819
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476923#pullrequestreview-3625157135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
