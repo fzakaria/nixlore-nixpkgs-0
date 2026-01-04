@@ -1,31 +1,33 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] treewide: use overlays to pass a custom stdenv to buildPythonPackage / bulidPythonApplication
-Date: Sun, 04 Jan 2026 19:12:56 +0000
-Message-ID: <476401.rc2659867912@nixpkgs.nixlore.dev>
-In-Reply-To: <476401.patch.9667e939fa8d@nixpkgs.nixlore.dev>
-References: <476401@nixpkgs.nixlore.dev> <476401.patch.9667e939fa8d@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 19:19:57 +0000
+Message-ID: <476401.r3625132002@nixpkgs.nixlore.dev>
+In-Reply-To: <476401@nixpkgs.nixlore.dev>
+References: <476401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401#discussion_r2659867912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401#pullrequestreview-3625132002
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-> @@ -446,20 +446,6 @@ let
-> [...]
-> -      };
-> -      overridePythonAttrs-override-clangStdenv-deprecated-nested = {
-> -        expr =
-> -          (package-stub-gcc.overridePythonAttrs {
-> -            stdenv = pkgs.clangStdenv;
-> -          }).stdenv;
-> -        expected = pkgs.clangStdenv;
-> -      };
+Approved.
 
-_Ideally_, I'd like to have a test that asserts the override still works _and_ asserts the warning is printed. I don't think that's possible with the current `overriding.nix`.
+> I had thought it would only be triggered after Nixpkgs 26.05 branch-off.
 
-I think we'd need to come up with something that evaluates test cases _within_ a test derivation (similar to CI's `eval` or lib's `lib/tests/test-with-nix.nix` and ), that way we can capture the eval's stderr and make assertions on its content.
+The "oldest supported release" gets bumped when the previous oldest supported release goes from "deprecated" to "unmaintained". It's not _directly_ linked to branch-off; it usually happens a month or two _after_ branch-off, IIUC.
 
-This is too complex to be in scope for this PR, and maybe too complex to be worth it for these two test cases. But maybe it'd be useful to have a way to implement more complex `pkgs` tests, like we already have for `lib` tests?
+I.e., 25.11 becomes the "oldest supported" at some point _during_ the 26.05 cycle.
+
+> Sorry for causing the trouble.
+
+We would've had to deal with this eventually, so no need to be sorry.
+
+Thanks @leona-ya for handling it!
+
+> I evaled nixpkgs locally with [...] you may want to do something similar. Otherwise it's almost impossible to find the failures.
+
+Good idea. It'd need to allow for `pname` being missing, but I agree it makes the error much more useful.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
