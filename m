@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.securesystemslib: build w/ current hatchling
-Date: Sun, 04 Jan 2026 20:03:43 +0000
-Message-ID: <475986.c3708383231@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 20:06:48 +0000
+Message-ID: <475986.c3708385490@nixpkgs.nixlore.dev>
 In-Reply-To: <475986@nixpkgs.nixlore.dev>
 References: <475986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475986#issuecomment-3708383231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475986#issuecomment-3708385490
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,12 +20,10 @@ Command: `nixpkgs-review pr 475986`
 Commit: `e296eb55af79b1e7b5d88f4d8266e24447368a5c`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 20 packages failed to build:
+  :x: 18 packages failed to build:
 
-- python313Packages.executorch
-- python313Packages.executorch.dist
 - python313Packages.kagglehub
 - python313Packages.kagglehub.dist
 - python313Packages.model-signing
@@ -54,7 +52,7 @@ Commit: `e296eb55af79b1e7b5d88f4d8266e24447368a5c`
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-darwin`
 
 python313Packages.tuf
 <pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
