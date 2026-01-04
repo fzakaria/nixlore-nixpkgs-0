@@ -1,27 +1,24 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] badgemagic: init
-Date: Sun, 04 Jan 2026 17:05:55 +0000
-Message-ID: <476781.rc2659799495@nixpkgs.nixlore.dev>
-In-Reply-To: <476781.rc2659525733@nixpkgs.nixlore.dev>
-References: <476781@nixpkgs.nixlore.dev> <476781.rc2659525733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mktoc: 5.0.0 -> 5.1.1
+Date: Sun, 04 Jan 2026 17:06:56 +0000
+Message-ID: <476587.c3708255794@nixpkgs.nixlore.dev>
+In-Reply-To: <476587@nixpkgs.nixlore.dev>
+References: <476587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476781#discussion_r2659799495
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476587#issuecomment-3708255794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badgemagic-app/package.nix b/pkgs/by-name/ba/badgemagic-app/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-zQ7ajVHueyCJP2n81dogM5YytxOoJ/hJt/qYbmw64e0=";
-> +  };
-> +in
-> +flutter338.buildFlutterApplication {
-> +  pname = "badgemagic-app";
-> +  inherit version src;
-> +
-> +  autoPubspecLock = ./pubspec.lock;
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Is there a doc on how to do this? I couldn't find it, I followed the docs that exist on flutter applications @qzylinra
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-476587-to-release-25.11 origin/release-25.11
+cd .worktree/backport-476587-to-release-25.11
+git switch --create backport-476587-to-release-25.11
+git cherry-pick -x 3a9d78a20603e95e5f894f8e8415ee115f6cd2b9
+```
