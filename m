@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud32: notify_push broken with sqlite
-Date: Sun, 04 Jan 2026 05:47:09 +0000
-Message-ID: <476262.c3707760241@nixpkgs.nixlore.dev>
-In-Reply-To: <476262@nixpkgs.nixlore.dev>
-References: <476262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.7 -> 3.0.0-beta.8.2025
+Date: Sun, 04 Jan 2026 06:26:42 +0000
+Message-ID: <476142.c3707783612@nixpkgs.nixlore.dev>
+In-Reply-To: <476142@nixpkgs.nixlore.dev>
+References: <476142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476262#issuecomment-3707760241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476142#issuecomment-3707783612
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> DATABASE_URL=sqlite:///var/lib/nextcloud/data/nextcloud.db
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-According to https://search.nixos.org/options?channel=unstable&show=services.nextcloud.datadir&query=Nextcloud*data the database should not be there. I use nextcloud with a postgres, so I cannot test this. Please open a PR which fixes the condition and uses the proper nextcloud variables to get the sqlite directory.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6231
