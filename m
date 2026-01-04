@@ -1,109 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shoko: 5.1.0 -> 5.1.0-dev.149
-Date: Sun, 04 Jan 2026 03:29:58 +0000
-Message-ID: <476773.patch.dfc88d832db1@nixpkgs.nixlore.dev>
-In-Reply-To: <476773@nixpkgs.nixlore.dev>
-References: <476773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitra: create mitra shell completions for bash/fish/zsh
+Date: Sun, 04 Jan 2026 03:38:45 +0000
+Message-ID: <476632.c3707589238@nixpkgs.nixlore.dev>
+In-Reply-To: <476632@nixpkgs.nixlore.dev>
+References: <476632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476773/commits/dfc88d832db1e8f8cb32585b620b1c802aa8c0f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476632#issuecomment-3707589238
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shoko/deps.json   | 28 +++++++++-------------------
- pkgs/by-name/sh/shoko/package.nix |  4 ++--
- 2 files changed, 11 insertions(+), 21 deletions(-)
+> This breaks cross-compilation - see https://nixos.org/manual/nixpkgs/stable/#installshellfiles-installshellcompletion-exampleusage-guarded .
+```diff
+diff --git a/pkgs/by-name/mi/mitra/package.nix b/pkgs/by-name/mi/mitra/package.nix
+index 9329490c9f9f..a4445000edbd 100644
+--- a/pkgs/by-name/mi/mitra/package.nix
++++ b/pkgs/by-name/mi/mitra/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitea,
+   installShellFiles,
+@@ -35,7 +36,7 @@ rustPlatform.buildRustPackage rec {
+     installShellFiles
+   ];
 
-diff --git a/pkgs/by-name/sh/shoko/deps.json b/pkgs/by-name/sh/shoko/deps.json
-index 95bc329bc12d..b6a073b86b27 100644
---- a/pkgs/by-name/sh/shoko/deps.json
-+++ b/pkgs/by-name/sh/shoko/deps.json
-@@ -46,13 +46,13 @@
-   },
-   {
-     "pname": "Magick.NET-Q8-AnyCPU",
--    "version": "13.6.0",
--    "hash": "sha256-LzHv4Acau5YKP3mnqHY3S9b4TL/xZAr+LqlJkzictPA="
-+    "version": "14.9.1",
-+    "hash": "sha256-4svX77hA0bfAo9Lbbks6RfAwB4DbUI8mwduMbmyaEfQ="
-   },
-   {
-     "pname": "Magick.NET.Core",
--    "version": "13.6.0",
--    "hash": "sha256-9y7fLtgmWc830XbH6Vfj61H9W/DGqBqv+tIrg1L9U2c="
-+    "version": "14.9.1",
-+    "hash": "sha256-FkFcEeK08Jrp9y1znQzy4uyW6sMU1bVi3s5e5em2of4="
-   },
-   {
-     "pname": "MessagePack",
-@@ -299,6 +299,11 @@
-     "version": "1.1.1",
-     "hash": "sha256-fAcX4sxE0veWM1CZBtXR/Unky+6sE33yrV7ohrWGKig="
-   },
-+  {
-+    "pname": "Microsoft.Bcl.AsyncInterfaces",
-+    "version": "8.0.0",
-+    "hash": "sha256-9aWmiwMJKrKr9ohD1KSuol37y+jdDxPGJct3m2/Bknw="
-+  },
-   {
-     "pname": "Microsoft.CodeAnalysis.Analyzers",
-     "version": "3.3.4",
-@@ -1219,11 +1224,6 @@
-     "version": "1.4.2",
-     "hash": "sha256-/giVqikworG2XKqfN9uLyjUSXr35zBuZ2FX2r8X/WUY="
-   },
--  {
--    "pname": "Shoko.Plugin.Abstractions",
--    "version": "4.0.0-beta5",
--    "hash": "sha256-Tc3cOHkEFjaqWTdHvAscMUfOawH5fc93/u2ztXWGtSc="
--  },
-   {
-     "pname": "SQLitePCLRaw.bundle_e_sqlite3",
-     "version": "2.1.6",
-@@ -1294,11 +1294,6 @@
-     "version": "4.5.0",
-     "hash": "sha256-THw2znu+KibfJRfD7cE3nRYHsm7Fyn5pjOOZVonFjvs="
-   },
--  {
--    "pname": "System.Buffers",
--    "version": "4.5.1",
--    "hash": "sha256-wws90sfi9M7kuCPWkv1CEYMJtCqx9QB/kj0ymlsNaxI="
--  },
-   {
-     "pname": "System.ClientModel",
-     "version": "1.0.0",
-@@ -1624,11 +1619,6 @@
-     "version": "4.5.1",
-     "hash": "sha256-5g6C2vb0RCUiSBw/tlCUbmrIbCvT9zQ+w/45o3l6Ctg="
-   },
--  {
--    "pname": "System.Numerics.Vectors",
--    "version": "4.4.0",
--    "hash": "sha256-auXQK2flL/JpnB/rEcAcUm4vYMCYMEMiWOCAlIaqu2U="
--  },
-   {
-     "pname": "System.Numerics.Vectors",
-     "version": "4.5.0",
-diff --git a/pkgs/by-name/sh/shoko/package.nix b/pkgs/by-name/sh/shoko/package.nix
-index 1d9527d3f1d4..9c663755d3a2 100644
---- a/pkgs/by-name/sh/shoko/package.nix
-+++ b/pkgs/by-name/sh/shoko/package.nix
-@@ -11,13 +11,13 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "shoko";
--  version = "5.1.0";
-+  version = "5.1.0-dev.149";
- 
-   src = fetchFromGitHub {
-     owner = "ShokoAnime";
-     repo = "ShokoServer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZO5S0zMwzr4giaO1bmQ4dLBIPrv6eZY7k9Os4GiO4C4=";
-+    hash = "sha256-ZFCVNY8AOTesoB2FeOKszD6PGX4/BDudt6Lr/cGPrRM=";
-     fetchSubmodules = true;
-   };
- 
+-  postInstall = ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd mitra \
+       --bash <($out/bin/mitra completion --shell bash) \
+       --fish <($out/bin/mitra completion --shell fish) \
+```
+I changed package.nix as this diff. Is this OK?
