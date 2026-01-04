@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dfu-programmer: 0.7.2 -> 1.1.0
-Date: Sun, 04 Jan 2026 17:40:23 +0000
-Message-ID: <476376.rc2659819356@nixpkgs.nixlore.dev>
-In-Reply-To: <476376.patch.2772a883a964@nixpkgs.nixlore.dev>
-References: <476376@nixpkgs.nixlore.dev> <476376.patch.2772a883a964@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs/firejail.nix: Cannot confine the application using AppArmor
+Date: Sun, 04 Jan 2026 17:41:09 +0000
+Message-ID: <476123.c3708281842@nixpkgs.nixlore.dev>
+In-Reply-To: <476123@nixpkgs.nixlore.dev>
+References: <476123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476376#discussion_r2659819356
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476123#issuecomment-3708281842
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/df/dfu-programmer/package.nix b/pkgs/by-name/df/dfu-programmer/package.nix
-> @@ -1,29 +1,51 @@
-> [...]
-> -
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/dfu-programmer/${pname}-${version}.tar.gz";
-> -    sha256 = "15gr99y1z9vbvhrkd25zqhnzhg6zjmaam3vfjzf2mazd39mx7d0x";
-> +  src = fetchFromGitHub {
-> +    owner = "dfu-programmer";
-> +    repo = "dfu-programmer";
-> +    rev = "v${finalAttrs.version}";
-
-```suggestion
-    tag = "v${finalAttrs.version}";
+One potential idea i have is setting
+```nix
+security.apparmor.packages = pkgs.firejail;
+security.apparmor.policies.firejail-default.path = "${pkgs.firejail}/etc/apparmor.d/firejail-default";
 ```
+This *should* load the firejail package into the apparm or include path (make abstractions available), and the defiend policy should then be loaded in enforce mode. Whether it actually works on nixos is questionable though.
