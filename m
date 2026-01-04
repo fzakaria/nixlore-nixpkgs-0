@@ -1,46 +1,46 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/69] python3Packages.kde-material-you-colors: use finalAttrs
-Date: Sun, 04 Jan 2026 23:18:07 +0000
-Message-ID: <476981.patch.9ddec4e5eb3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/69] python3Packages.kicad-python: use finalAttrs
+Date: Sun, 04 Jan 2026 23:18:08 +0000
+Message-ID: <476981.patch.efe4fcb63b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/9ddec4e5eb3d8334c25dfd91a2a92026542d530d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/efe4fcb63b2bf40acbbeeb128bd54cb8d67d2165
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kde-material-you-colors/default.nix      | 6 +++---
+ pkgs/development/python-modules/kicad-python/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kde-material-you-colors/default.nix b/pkgs/development/python-modules/kde-material-you-colors/default.nix
-index 792ebaffaf32..cd49235e4274 100644
---- a/pkgs/development/python-modules/kde-material-you-colors/default.nix
-+++ b/pkgs/development/python-modules/kde-material-you-colors/default.nix
-@@ -10,7 +10,7 @@
-   materialyoucolor,
+diff --git a/pkgs/development/python-modules/kicad-python/default.nix b/pkgs/development/python-modules/kicad-python/default.nix
+index 3344a073b448..b0c3eb382e73 100644
+--- a/pkgs/development/python-modules/kicad-python/default.nix
++++ b/pkgs/development/python-modules/kicad-python/default.nix
+@@ -13,7 +13,7 @@
+   pythonOlder,
+   typing-extensions,
  }:
- 
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "kde-material-you-colors";
-   version = "1.10.1";
+   pname = "kicad-python";
+   version = "0.4.0";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "kde-material-you-colors";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-qiaFHu4eyX73cAbMdoP46SiiFjNWx2vXWVzEbCsTNBI=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchFromGitLab {
+     owner = "kicad/code";
+     repo = "kicad-python";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-M2vJ/lSwc1XjrG661ayNIOZKJitmy/UPM2SesQI1xYE=";
+     fetchSubmodules = true;
    };
- 
-@@ -41,4 +41,4 @@ buildPythonPackage rec {
+@@ -67,4 +67,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ sigmanificient ];
-     mainProgram = "kde-material-you-colors";
    };
 -}
 +})
