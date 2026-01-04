@@ -1,57 +1,41 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: switch to makeBinaryWrapper
-Date: Sun, 04 Jan 2026 19:33:56 +0000
-Message-ID: <476930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: switch to makeBinaryWrapper
+Date: Sun, 04 Jan 2026 19:33:57 +0000
+Message-ID: <476930.patch.004d72aa6e1b@nixpkgs.nixlore.dev>
+In-Reply-To: <476930@nixpkgs.nixlore.dev>
+References: <476930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476930/commits/004d72aa6e1b513fa21a02bf76acb384763239d9
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This one is preferred.
-
-Drive-by-fix while looking at https://github.com/NixOS/nixpkgs/pull/476929, works with and without.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/build-mozilla-mach/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476930
-base-commit: 4be8cc5f784a938433d781b34894d1f8095dff4d
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index aefd57fbe0b4..297de1b5b458 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -51,7 +51,7 @@ in
+   autoconf,
+   cargo,
+   dump_syms,
+-  makeWrapper,
++  makeBinaryWrapper,
+   mimalloc,
+   nodejs,
+   perl,
+@@ -354,7 +354,7 @@ buildStdenv.mkDerivation {
+     cargo
+     gnum4
+     llvmPackagesBuildBuild.bintools
+-    makeWrapper
++    makeBinaryWrapper
+     nodejs
+     perl
+     python3
