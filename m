@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sqlmodel: 0.0.24 -> 0.0.31
-Date: Sun, 04 Jan 2026 18:10:50 +0000
-Message-ID: <475566.c3708303381@nixpkgs.nixlore.dev>
-In-Reply-To: <475566@nixpkgs.nixlore.dev>
-References: <475566@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: protoc-gen-js
+Date: Sun, 04 Jan 2026 18:38:35 +0000
+Message-ID: <475586.closed.1767551915@nixpkgs.nixlore.dev>
+In-Reply-To: <475586@nixpkgs.nixlore.dev>
+References: <475586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475566#issuecomment-3708303381
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475586
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 would you be willing to merge this? It's needed for unbreaking langchain-*.
+Closed.
