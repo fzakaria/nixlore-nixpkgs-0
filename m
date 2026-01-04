@@ -1,17 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pantheon: screen recording does not work
-Date: Sun, 04 Jan 2026 03:57:01 +0000
-Message-ID: <476776.c3707598160@nixpkgs.nixlore.dev>
-In-Reply-To: <476776@nixpkgs.nixlore.dev>
-References: <476776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.13.2 -> 0.15.0
+Date: Sun, 04 Jan 2026 04:00:19 +0000
+Message-ID: <476772.c3707599824@nixpkgs.nixlore.dev>
+In-Reply-To: <476772@nixpkgs.nixlore.dev>
+References: <476772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476776#issuecomment-3707598160
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476772#issuecomment-3707599824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, see https://github.com/elementary/portals/issues/157
+@lonerOrz wants to merge this PR.
 
-In https://github.com/NixOS/nixpkgs/pull/470686#issuecomment-3664646037 we decided that startup delay is a more critical issue.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
