@@ -1,45 +1,43 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/69] python3Packages.sigparse: use finalAttrs
-Date: Sun, 04 Jan 2026 23:18:40 +0000
-Message-ID: <476981.patch.c3a23a445f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/69] python3Packages.sphinx-last-updated-by-git: use finalAttrs
+Date: Sun, 04 Jan 2026 23:18:41 +0000
+Message-ID: <476981.patch.0aa23c36a2f4@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/c3a23a445f7b7993a7ca7ddd0d0943a1127a7e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/0aa23c36a2f42f51985eb860ee1883a5cbf5cad6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sigparse/default.nix | 6 +++---
+ .../python-modules/sphinx-last-updated-by-git/default.nix   | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sigparse/default.nix b/pkgs/development/python-modules/sigparse/default.nix
-index 26c6e1f438dc..b28237b12fa1 100644
---- a/pkgs/development/python-modules/sigparse/default.nix
-+++ b/pkgs/development/python-modules/sigparse/default.nix
-@@ -7,7 +7,7 @@
-   fetchpatch,
+diff --git a/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix b/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix
+index 066abf244999..4b90a3c913a0 100644
+--- a/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix
++++ b/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix
+@@ -10,7 +10,7 @@
+   sphinx-pytest,
+   pytest-cov-stub,
  }:
- 
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "sigparse";
-   version = "3.0.0";
+   pname = "sphinx-last-updated-by-git";
+   version = "0.3.8";
    pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Lunarmagpie";
-     repo = "sigparse";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-VzWDqplYgwrJXXd5IUzEIp0YRuofybqmGrNKPaGqQFM=";
-   };
+@@ -55,10 +55,10 @@ buildPythonPackage rec {
+   ];
  
-@@ -38,4 +38,4 @@ buildPythonPackage rec {
-     homepage = "https://github.com/Lunarmagpie/sigparse";
+   meta = {
+-    changelog = "https://github.com/mgeier/sphinx-last-updated-by-git/blob/${version}/NEWS.rst";
++    changelog = "https://github.com/mgeier/sphinx-last-updated-by-git/blob/${finalAttrs.version}/NEWS.rst";
+     description = "Get the last updated time for each Sphinx page from Git";
+     homepage = "https://github.com/mgeier/sphinx-last-updated-by-git";
+     license = lib.licenses.bsd2;
      maintainers = with lib.maintainers; [ sigmanificient ];
    };
 -}
