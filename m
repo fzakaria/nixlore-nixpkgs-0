@@ -1,22 +1,88 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: remove default inhibitors and add release notes
-Date: Sun, 04 Jan 2026 14:35:37 +0000
-Message-ID: <476820.rc2659708778@nixpkgs.nixlore.dev>
-In-Reply-To: <476820.rc2659707138@nixpkgs.nixlore.dev>
-References: <476820@nixpkgs.nixlore.dev> <476820.rc2659707138@nixpkgs.nixlore.dev>
+Subject: audacity: Crashes with "Unable to initi"... something about "Inappropriate ioctl"
+Date: Sun, 04 Jan 2026 14:37:10 +0000
+Message-ID: <476865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476820#discussion_r2659708778
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476865
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -87,6 +87,8 @@
->    If your SQLite database is corrupted, the migration might fail and require [manual intervention](https://github.com/louislam/uptime-kuma/issues/5281).
->    See the [migration guide](https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2) for more information.
->  
-> +- Switch inhibitors were introduced, which add a pre-switch check that compares a list of strings between the previous and the new generation, and refuses to switch into the new generation when there is a difference between the two lists. This allows to avoid switching into a system when for instance the systemd version changed by adding `config.systemd.package.version` to the switch inhibitors for your system. You can still forcefully switch into any generation by setting `NIXOS_NO_CHECK=1`.
+### Nixpkgs version
 
-Yeah, or maybe we should change the pre-switch checks to continue upon failure, collect all failures, and report them all at once
+- Unstable (26.05)
+
+### Describe the bug
+
+`audacity` crashes on startup. With `strace` I get what you see in the log below.
+
+
+
+### Steps to reproduce
+
+`audacity` or `strace -o file audacity; less file`
+
+### Expected behaviour
+
+audacity starts normally
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+...
+read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\t\0\0\0\t\0\0\0\0"..., 4096) = 2298
+lseek(3, -1449, SEEK_CUR)               = 849
+read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\t\0\0\0\t\0\0\0\0"..., 4096) = 1449
+close(3)                                = 0
+fstat(2, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0
+ioctl(2, TCGETS, 0x7ffea6153370)        = -1 ENOTTY (Inappropriate ioctl for device)
+write(2, "15:24:19: Error: Unable to initi"..., 69) = 69
+exit_group(-1)                          = ?
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 25.05 (Warbler), 25.05.20251222.a6c3a61`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(m): `""`
+ - channels(root): `""`
+ - nixpkgs: `/var/src/nixpkgs`
+
+I also used `nix run github:nixos/nixpkgs/nixpkgs-unstable#audacity` to run it from unstable.
+
+### Notify maintainers
+
+@wegank and @veprbl 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/476865
