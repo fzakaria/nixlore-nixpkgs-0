@@ -1,29 +1,31 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slinktool: init at 4.5.0
-Date: Sun, 04 Jan 2026 10:00:06 +0000
-Message-ID: <476795.rc2659549635@nixpkgs.nixlore.dev>
-In-Reply-To: <476795.patch.262fd5ca58e7@nixpkgs.nixlore.dev>
-References: <476795@nixpkgs.nixlore.dev> <476795.patch.262fd5ca58e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-12-27 -> 11.7-unstable-2025-12-31
+Date: Sun, 04 Jan 2026 10:00:48 +0000
+Message-ID: <476630.c3707929987@nixpkgs.nixlore.dev>
+In-Reply-To: <476630@nixpkgs.nixlore.dev>
+References: <476630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476795#discussion_r2659549635
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476630#issuecomment-3707929987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slinktool/package.nix b/pkgs/by-name/sl/slinktool/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    owner = "EarthScope";
-> +    repo = "slinktool";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-4UUvjlSqtBTiO200pb4FEFXEvUAmA4OlegrgF4wZII4=";
-> +  };
-> +
-> +  # slinktool uses K&R-style function pointers in some places; fails with modern GCC
-> +  NIX_CFLAGS_COMPILE = [ "-std=gnu89" ];
+@rc-zb wants to merge this PR.
 
-```suggestion
-  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
