@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad: 2025.13 -> 2025.14
-Date: Sun, 04 Jan 2026 12:00:59 +0000
-Message-ID: <476833.patch.cfae37ae3f1d@nixpkgs.nixlore.dev>
-In-Reply-To: <476833@nixpkgs.nixlore.dev>
-References: <476833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iniparser: fix cross compilation, enable strictDeps
+Date: Sun, 04 Jan 2026 12:01:13 +0000
+Message-ID: <476777.r3624970702@nixpkgs.nixlore.dev>
+In-Reply-To: <476777@nixpkgs.nixlore.dev>
+References: <476777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476833/commits/cfae37ae3f1db0b4776a77db8724e4e91c8aec86
-X-GitHub-Login: DomHoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476777#pullrequestreview-3624970702
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3374e83fd48fc124c2090303b23c2843e37d6ea0)
----
- pkgs/applications/networking/mullvad/mullvad.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
-index bb64123d643e..2df2a5ab3d8a 100644
---- a/pkgs/applications/networking/mullvad/mullvad.nix
-+++ b/pkgs/applications/networking/mullvad/mullvad.nix
-@@ -30,17 +30,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "mullvad";
--  version = "2025.13";
-+  version = "2025.14";
- 
-   src = fetchFromGitHub {
-     owner = "mullvad";
-     repo = "mullvadvpn-app";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-YDHO7NpZU5rxjCMpdKvpYcy0l8AEtiSN+fP2Ii8JXDQ=";
-+    hash = "sha256-9HPOhhtbo7BocycuO7IgjyfWHXBh/5YQDNJ/VwKnKG0=";
-   };
- 
--  cargoHash = "sha256-XaVgQRJcIqeKgwxlJSrW6WI7GC02lX3NtTJOGo4irzg=";
-+  cargoHash = "sha256-PzUVwx72qkUDKCZ8hfpVT0bqnuakaitPedInn/EfW3o=";
- 
-   cargoBuildFlags = [
-     "-p mullvad-daemon --bin mullvad-daemon"
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476777 --package pkgsCross.aarch64-multiplatform.iniparser`
+Commit: `3f19657b90912b5e616719b2a78d68956f494691`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.aarch64-multiplatform.iniparser
+
+Reviewed-by: szlend <szlend@users.noreply.github.com>
