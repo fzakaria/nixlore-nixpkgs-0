@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykka: 4.4.0 -> 4.4.1
-Date: Sun, 04 Jan 2026 21:48:06 +0000
-Message-ID: <476693.r3625185972@nixpkgs.nixlore.dev>
-In-Reply-To: <476693@nixpkgs.nixlore.dev>
-References: <476693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-12-29 -> 0-unstable-2026-01-04
+Date: Sun, 04 Jan 2026 21:48:47 +0000
+Message-ID: <476932.r3625186209@nixpkgs.nixlore.dev>
+In-Reply-To: <476932@nixpkgs.nixlore.dev>
+References: <476932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476693#pullrequestreview-3625185972
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476932#pullrequestreview-3625186209
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
