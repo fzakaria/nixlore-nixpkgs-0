@@ -1,15 +1,17 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: segfaulting
-Date: Sun, 04 Jan 2026 15:58:26 +0000
-Message-ID: <448456.c3708204755@nixpkgs.nixlore.dev>
-In-Reply-To: <448456@nixpkgs.nixlore.dev>
-References: <448456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.pydantic: build offline documentation
+Date: Sun, 04 Jan 2026 17:54:37 +0000
+Message-ID: <448269.c3708290853@nixpkgs.nixlore.dev>
+In-Reply-To: <448269@nixpkgs.nixlore.dev>
+References: <448269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3708204755
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448269#issuecomment-3708290853
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @alliumm adding the license bwrap back solved it for me although the extras part did not, not sure why. it runs for me, havent tried ai related tools yet
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6232
