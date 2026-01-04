@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPython*: include package name in stdenv warning
-Date: Sun, 04 Jan 2026 20:22:35 +0000
-Message-ID: <476931.r3625158880@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 20:23:17 +0000
+Message-ID: <476931.r3625159099@nixpkgs.nixlore.dev>
 In-Reply-To: <476931@nixpkgs.nixlore.dev>
 References: <476931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476931#pullrequestreview-3625158880
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476931#pullrequestreview-3625159099
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
