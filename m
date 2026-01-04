@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.allure-python-commons-test: modernize
-Date: Sun, 04 Jan 2026 09:59:48 +0000
-Message-ID: <476806.patch.b08bed44c10a@nixpkgs.nixlore.dev>
-In-Reply-To: <476806@nixpkgs.nixlore.dev>
-References: <476806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slinktool: init at 4.5.0
+Date: Sun, 04 Jan 2026 10:00:06 +0000
+Message-ID: <476795.rc2659549635@nixpkgs.nixlore.dev>
+In-Reply-To: <476795.patch.262fd5ca58e7@nixpkgs.nixlore.dev>
+References: <476795@nixpkgs.nixlore.dev> <476795.patch.262fd5ca58e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476806/commits/b08bed44c10a9514ac9b7c2aa306daaff355a3a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476795#discussion_r2659549635
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/allure-python-commons-test/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sl/slinktool/package.nix b/pkgs/by-name/sl/slinktool/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    owner = "EarthScope";
+> +    repo = "slinktool";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-4UUvjlSqtBTiO200pb4FEFXEvUAmA4OlegrgF4wZII4=";
+> +  };
+> +
+> +  # slinktool uses K&R-style function pointers in some places; fails with modern GCC
+> +  NIX_CFLAGS_COMPILE = [ "-std=gnu89" ];
 
-diff --git a/pkgs/development/python-modules/allure-python-commons-test/default.nix b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-index 8c961b8c5b29..4b5424b6fb1f 100644
---- a/pkgs/development/python-modules/allure-python-commons-test/default.nix
-+++ b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-@@ -13,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "allure-python-commons-test";
-   version = "2.15.3";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "allure_python_commons_test";
-@@ -21,9 +21,9 @@ buildPythonPackage rec {
-     hash = "sha256-eRjjsxiXm/7nMyaJS5pXhpNmrjOhnd1o7+F9ZwGzI/I=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     pluggy
-     six
+```suggestion
+  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
+```
