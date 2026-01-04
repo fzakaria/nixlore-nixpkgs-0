@@ -1,8 +1,8 @@
 From: "52" <52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amber-lang: 0.4.0-alpha -> 0.5.1-alpha
-Date: Sun, 04 Jan 2026 19:21:37 +0000
-Message-ID: <476414.closed.1767554497@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 19:21:55 +0000
+Message-ID: <476414.reopened.1767554515@nixpkgs.nixlore.dev>
 In-Reply-To: <476414@nixpkgs.nixlore.dev>
 References: <476414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
