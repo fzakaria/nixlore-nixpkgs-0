@@ -1,31 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpinyin: 2.10.3 -> 2.11.91
-Date: Sun, 04 Jan 2026 14:13:19 +0000
-Message-ID: <476805.c3708122021@nixpkgs.nixlore.dev>
-In-Reply-To: <476805@nixpkgs.nixlore.dev>
-References: <476805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] warpgate 0.18.0 -> 0.19.1
+Date: Sun, 04 Jan 2026 14:17:48 +0000
+Message-ID: <476835.c3708125523@nixpkgs.nixlore.dev>
+In-Reply-To: <476835@nixpkgs.nixlore.dev>
+References: <476835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476805#issuecomment-3708122021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476835#issuecomment-3708125523
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linsui wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: linsui is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 476835`
+Commit: `e7993aa126d511650f8fb33d03ce9e331310a190`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- warpgate
