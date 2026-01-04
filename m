@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601021 -> 0.1.202601031
-Date: Sun, 04 Jan 2026 17:01:16 +0000
-Message-ID: <476696.merged.1767546076@nixpkgs.nixlore.dev>
-In-Reply-To: <476696@nixpkgs.nixlore.dev>
-References: <476696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pfetch: 1.9.4 -> 1.10.0
+Date: Sun, 04 Jan 2026 17:01:19 +0000
+Message-ID: <476903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd564f457f17ea97205afc6008f1115d117dec1b.
+Bot-based backport to `release-25.11`, triggered by a label in #476547.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476903
+base-commit: bea974f225ebbba19a6943e23fade3abdf0e8512
