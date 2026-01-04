@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-js: fix build by pinning to gcc14
-Date: Sun, 04 Jan 2026 18:38:34 +0000
-Message-ID: <476867.merged.1767551914@nixpkgs.nixlore.dev>
-In-Reply-To: <476867@nixpkgs.nixlore.dev>
-References: <476867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: fix build by pinning to nodejs_22
+Date: Sun, 04 Jan 2026 18:38:52 +0000
+Message-ID: <476895.r3625124938@nixpkgs.nixlore.dev>
+In-Reply-To: <476895@nixpkgs.nixlore.dev>
+References: <476895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476867
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476895#pullrequestreview-3625124938
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ee01431dc8cce8a313ccf687d18a23a73cf512c.
+Approved.
+
+LGTM.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
