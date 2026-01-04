@@ -1,17 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btcpayserver: 2.2.1 -> 2.3.2
-Date: Sun, 04 Jan 2026 14:43:03 +0000
-Message-ID: <476864.rc2659713109@nixpkgs.nixlore.dev>
-In-Reply-To: <476864.rc2659711452@nixpkgs.nixlore.dev>
-References: <476864@nixpkgs.nixlore.dev> <476864.rc2659711452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotify-server: 2.7.3 -> 2.8.0
+Date: Sun, 04 Jan 2026 14:44:52 +0000
+Message-ID: <476787.merged.1767537892@nixpkgs.nixlore.dev>
+In-Reply-To: <476787@nixpkgs.nixlore.dev>
+References: <476787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476864#discussion_r2659713109
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476787
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/btcpayserver/package.nix b/pkgs/by-name/bt/btcpayserver/package.nix
-
-Yes, btcpayserver still requires version 8, build fails with version 10.
+Merged into master as b0e5eb02cf7c1fbd77652cd40b63c79a68eaedaf.
