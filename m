@@ -1,85 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pylint: 4.0.2 -> 4.0.4
-Date: Sun, 04 Jan 2026 20:59:48 +0000
-Message-ID: <476953.patch.3768d6bebd83@nixpkgs.nixlore.dev>
-In-Reply-To: <476953@nixpkgs.nixlore.dev>
-References: <476953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topiary: 0.7.2 -> 0.7.3
+Date: Sun, 04 Jan 2026 21:01:07 +0000
+Message-ID: <476926.c3708421982@nixpkgs.nixlore.dev>
+In-Reply-To: <476926@nixpkgs.nixlore.dev>
+References: <476926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476953/commits/3768d6bebd83aef6b63af2f387d9ac5fefaefda9
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476926#issuecomment-3708421982
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pylint-dev/pylint/compare/v4.0.2...v4.0.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pylint-dev/pylint/releases/tag/v4.0.4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476926`
+Commit: [`857d873e5ac7672d12bfb2494b5f4e9bbd38b8e0`](https://github.com/NixOS/nixpkgs/commit/857d873e5ac7672d12bfb2494b5f4e9bbd38b8e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/857d873e5ac7672d12bfb2494b5f4e9bbd38b8e0..pull/476926/head))
+Merge: [`92e308f0ab9abf9b25d2b43f52f2df4bf81587da`](https://github.com/NixOS/nixpkgs/commit/92e308f0ab9abf9b25d2b43f52f2df4bf81587da)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/20698640055
+
 ---
- .../python-modules/pylint/default.nix         | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index b53e0011d383..e8b0eed334f2 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -20,20 +20,19 @@
-   tomli,
-   tomlkit,
-   typing-extensions,
-+  writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pylint";
--  version = "4.0.2";
-+  version = "4.0.4";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "pylint-dev";
-     repo = "pylint";
--    tag = "v${version}";
--    hash = "sha256-DzS5ORhFWmA+eEhGDdpXdHLgWTfw198S7pQueBk44Cw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-mKI/sRYl2ZwZ3JklmqBTs7vRG9EA4zDHaW61d/Xozb4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -58,6 +57,7 @@ buildPythonPackage rec {
-     pytest7CheckHook
-     requests
-     typing-extensions
-+    writableTmpDirAsHomeHook
-   ];
- 
-   pytestFlags = [
-@@ -69,10 +69,6 @@ buildPythonPackage rec {
-     "-v"
-   ];
- 
--  preCheck = ''
--    export HOME=$TEMPDIR
--  '';
--
-   disabledTestPaths = [
-     "tests/benchmark"
-     # tests miss multiple input files
-@@ -109,7 +105,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Bug and style checker for Python";
-     homepage = "https://pylint.readthedocs.io/en/stable/";
--    changelog = "https://github.com/pylint-dev/pylint/releases/tag/v${version}";
-+    changelog = "https://github.com/pylint-dev/pylint/releases/tag/${finalAttrs.src.tag}";
-     longDescription = ''
-       Pylint is a Python static code analysis tool which looks for programming errors,
-       helps enforcing a coding standard, sniffs for code smells and offers simple
-@@ -123,4 +119,4 @@ buildPythonPackage rec {
-     maintainers = [ ];
-     mainProgram = "pylint";
-   };
--}
-+})
+  :white_check_mark: 1 package built:
+
+- topiary
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topiary
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- topiary
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- topiary
