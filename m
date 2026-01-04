@@ -1,22 +1,37 @@
-From: "Danl2620" <Danl2620@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Sun, 04 Jan 2026 04:44:08 +0000
-Message-ID: <476455.c3707640798@nixpkgs.nixlore.dev>
-In-Reply-To: <476455@nixpkgs.nixlore.dev>
-References: <476455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: init at 5.0.1
+Date: Sun, 04 Jan 2026 05:01:27 +0000
+Message-ID: <476546.c3707663539@nixpkgs.nixlore.dev>
+In-Reply-To: <476546@nixpkgs.nixlore.dev>
+References: <476546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3707640798
-X-GitHub-Login: Danl2620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476546#issuecomment-3707663539
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd suggest it probably makes sense to get 0.12.2 out via #428369 since that is ready to go. This PR could then do some additional work on adding outputs along with the version split and cover any other refactors desired.
+## `nixpkgs-review` result
 
-Agreed. I think a rough plan would be:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-1. Merge #428369.
-2. Merge this PR.
-3. (optionally) create another PR that adds the `dev` outputs.
-4. Add a flake to the tracy repository directly that packages the server and client (which is something I'm working on) to make this process simpler for the flake workflow.
+Command: `nixpkgs-review pr 476546`
+Commit: [`c52c9e05baa7784108ad2354822d1872b977b282`](https://github.com/NixOS/nixpkgs/commit/c52c9e05baa7784108ad2354822d1872b977b282) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c52c9e05baa7784108ad2354822d1872b977b282..pull/476546/head))
+Merge: [`dfdbc8c00bcd60575f42902fad0b46d5b19de0a8`](https://github.com/NixOS/nixpkgs/commit/dfdbc8c00bcd60575f42902fad0b46d5b19de0a8)
+
+Logs: https://github.com/mlyxshi/nixpkgs-review-gha/actions/runs/20687905970
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snell
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snell
