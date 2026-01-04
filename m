@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: fix build with cmake4
-Date: Sun, 04 Jan 2026 16:24:23 +0000
-Message-ID: <476671.merged.1767543863@nixpkgs.nixlore.dev>
-In-Reply-To: <476671@nixpkgs.nixlore.dev>
-References: <476671@nixpkgs.nixlore.dev>
+Subject: Re: vscode-1.107.1: Operation not permitted
+Date: Sun, 04 Jan 2026 16:24:31 +0000
+Message-ID: <476838.c3708224400@nixpkgs.nixlore.dev>
+In-Reply-To: <476838@nixpkgs.nixlore.dev>
+References: <476838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476671
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476838#issuecomment-3708224400
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a715ba192bf6a5ad2ee1074b5486031c2f55846.
+It seems like this might be a `nix-darwin` issue? https://github.com/nix-darwin/nix-darwin/issues/1315
