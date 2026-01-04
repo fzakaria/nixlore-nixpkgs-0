@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nak: 0.17.3 -> 0.17.4
-Date: Sun, 04 Jan 2026 20:58:20 +0000
-Message-ID: <475742.merged.1767560300@nixpkgs.nixlore.dev>
-In-Reply-To: <475742@nixpkgs.nixlore.dev>
-References: <475742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] throne: 1.0.8-unstable-2025-10-29 -> 1.0.13
+Date: Sun, 04 Jan 2026 21:06:08 +0000
+Message-ID: <475843.c3708425812@nixpkgs.nixlore.dev>
+In-Reply-To: <475843@nixpkgs.nixlore.dev>
+References: <475843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475843#issuecomment-3708425812
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed293b57ea8b2f27d6b12ad6f460eb39bd535d24.
+The version at the top doesn't appear because we're not setting `INPUT_VERSION` in our build.
+https://github.com/throneproj/Throne/blob/3736fb418436e6b285f98f4d97a16e4206af7a3e/cmake/nkr.cmake#L2C23-L2C36
+
+I did `env.INPUT_VERSION = finalAttrs.version;` and it works now.
