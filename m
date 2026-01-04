@@ -1,41 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iSma" <iSma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylint: skip failing test on python>=3.14
-Date: Sun, 04 Jan 2026 21:03:59 +0000
-Message-ID: <476955.patch.6ede1fd4186a@nixpkgs.nixlore.dev>
-In-Reply-To: <476955@nixpkgs.nixlore.dev>
-References: <476955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syspower: fix typo in URL
+Date: Sun, 04 Jan 2026 21:04:52 +0000
+Message-ID: <476956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476955/commits/6ede1fd4186af046a5aecfd74a8604ab033bc959
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476956
+X-GitHub-Login: iSma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Adds the "i" back to "github", now points to the correct project URL.
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 698da478fced..b53e0011d383 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -13,6 +13,7 @@
-   pytest-timeout,
-   pytest-xdist,
-   pytest7CheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   requests,
-   setuptools,
-@@ -96,6 +97,10 @@ buildPythonPackage rec {
-     # AssertionError: assert [('specializa..., 'Ancestor')] == [('aggregatio..., 'Ancestor')]
-     "test_functional_relation_extraction"
-   ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-+    # ModuleNotFoundError: No module named 'completely_unknown'
-+    "test_do_not_import_files_from_local_directory"
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     "test_parallel_execution"
-     "test_py3k_jobs_option"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476956
+base-commit: 9d7b296b6739ede5940e558336d3d477e71e691b
