@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throne: 1.0.8-unstable-2025-10-29 -> 1.0.13
-Date: Sun, 04 Jan 2026 20:43:22 +0000
-Message-ID: <475843.c3708410110@nixpkgs.nixlore.dev>
-In-Reply-To: <475843@nixpkgs.nixlore.dev>
-References: <475843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.17.3 -> 0.17.4
+Date: Sun, 04 Jan 2026 20:45:17 +0000
+Message-ID: <475742.c3708411377@nixpkgs.nixlore.dev>
+In-Reply-To: <475742@nixpkgs.nixlore.dev>
+References: <475742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475843#issuecomment-3708410110
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475742#issuecomment-3708411377
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How are you using this PR? You have to tell the nixos module to use this updated package.  (because it might still be using the previous version's core)
+@NixOS/nixpkgs-merge-bot merge
