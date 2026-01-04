@@ -1,13 +1,13 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ieda: add update script for r-ryantm
-Date: Sun, 04 Jan 2026 08:22:41 +0000
-Message-ID: <475512.rc2659497069@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 08:26:33 +0000
+Message-ID: <475512.rc2659498807@nixpkgs.nixlore.dev>
 In-Reply-To: <475512.rc2659490971@nixpkgs.nixlore.dev>
 References: <475512@nixpkgs.nixlore.dev> <475512.rc2659490971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512#discussion_r2659497069
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512#discussion_r2659498807
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +if [ ! "$oldVersion" = "$newVersion" ]; then
 
-Thank u! I removed this in newer pushed commit.
+Then `oldVersion` could also be removed 😉
