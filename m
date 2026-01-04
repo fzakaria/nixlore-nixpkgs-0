@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: Steam fails to launch
-Date: Tue, 23 Dec 2025 02:37:15 +0000
-Message-ID: <428938.c3684837070@nixpkgs.nixlore.dev>
-In-Reply-To: <428938@nixpkgs.nixlore.dev>
-References: <428938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opengist: init module
+Date: Sun, 04 Jan 2026 21:31:36 +0000
+Message-ID: <428674.c3708444129@nixpkgs.nixlore.dev>
+In-Reply-To: <428674@nixpkgs.nixlore.dev>
+References: <428674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428938#issuecomment-3684837070
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428674#issuecomment-3708444129
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please open a new issue.
+I haven't had time to expand the Opengist module to cover more usecases yet.
+
+I'm going to close this for now until I have time to work on it.
