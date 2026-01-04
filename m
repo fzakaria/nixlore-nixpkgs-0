@@ -1,77 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.securesystemslib: build w/ current hatchling
-Date: Sun, 04 Jan 2026 20:06:48 +0000
-Message-ID: <475986.c3708385490@nixpkgs.nixlore.dev>
-In-Reply-To: <475986@nixpkgs.nixlore.dev>
-References: <475986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-04
+Date: Sun, 04 Jan 2026 20:13:49 +0000
+Message-ID: <476025.rc2659900926@nixpkgs.nixlore.dev>
+In-Reply-To: <476025.rc2659836275@nixpkgs.nixlore.dev>
+References: <476025@nixpkgs.nixlore.dev> <476025.rc2659836275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475986#issuecomment-3708385490
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476025#discussion_r2659900926
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ya/yazi/plugins/no-status/default.nix b/pkgs/by-name/ya/yazi/plugins/no-status/default.nix
+> @@ -5,13 +5,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "yazi-rs";
+>      repo = "plugins";
+> -    rev = "b44c245500b34e713732a9130bf436b13b4777e9";
+> -    hash = "sha256-nZ8yfnKvNLM5aA+mmQ3PkfM5lwSKwWnkQewcg9GwseI=";
+> +    rev = "07258518f3bffe28d87977bc3e8a88e4b825291b";
+> +    hash = "sha256-axoMrOl0pdlyRgckFi4DiS+yBKAIHDhVeZQJINh8+wk=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475986`
-Commit: `e296eb55af79b1e7b5d88f4d8266e24447368a5c`
-
----
-### `aarch64-darwin`
-
-  :x: 18 packages failed to build:
-
-- python313Packages.kagglehub
-- python313Packages.kagglehub.dist
-- python313Packages.model-signing
-- python313Packages.model-signing.dist
-- python313Packages.sigstore
-- python313Packages.sigstore.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python313Packages.tuf
-- python313Packages.tuf.dist
-- python314Packages.kagglehub
-- python314Packages.kagglehub.dist
-- python314Packages.model-signing
-- python314Packages.model-signing.dist
-- python314Packages.sigstore
-- python314Packages.sigstore.dist
-- python314Packages.tuf
-- python314Packages.tuf.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.securesystemslib
-- python313Packages.securesystemslib.dist
-- python314Packages.securesystemslib
-- python314Packages.securesystemslib.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python313Packages.tuf
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/bbpbm5i68f3vjswrpg72fnxffxfsb1pp-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/verify_release&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-
-ERROR Missing dependencies:
-	hatchling==1.27.0</pre>
+Done. Reverted and squashed. Thank you!
