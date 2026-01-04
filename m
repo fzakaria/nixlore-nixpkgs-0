@@ -1,55 +1,39 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/69] python3Packages.qtile-bonsai: use finalAttrs
+Subject: [PATCH 1/1] python3Packages.nibe: 2.20.0 -> 2.21.0
 Date: Sun, 04 Jan 2026 23:18:34 +0000
-Message-ID: <476981.patch.b163155ab9d5@nixpkgs.nixlore.dev>
-In-Reply-To: <476981@nixpkgs.nixlore.dev>
-References: <476981@nixpkgs.nixlore.dev>
+Message-ID: <476982.patch.2f039d9983b2@nixpkgs.nixlore.dev>
+In-Reply-To: <476982@nixpkgs.nixlore.dev>
+References: <476982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/b163155ab9d56b0112c0885e7d623a92739337dd
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476982/commits/2f039d9983b20e3d24b412d1d774a58fe650be35
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtile-bonsai/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/nibe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
-index f632fcceaae3..8c2310f0530e 100644
---- a/pkgs/development/python-modules/qtile-bonsai/default.nix
-+++ b/pkgs/development/python-modules/qtile-bonsai/default.nix
-@@ -12,7 +12,7 @@
-   pytestCheckHook,
-   qtile,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "qtile-bonsai";
-   version = "0.6.0";
+diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
+index b0a5909c9633..3d5d6cf6ac84 100644
+--- a/pkgs/development/python-modules/nibe/default.nix
++++ b/pkgs/development/python-modules/nibe/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "nibe";
+-  version = "2.20.0";
++  version = "2.21.0";
    pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "aravinda0";
-     repo = "qtile-bonsai";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-JCElI4Ymr99p9dj++N9lyTFNmikntBwwImYREXFsUo0=";
+     owner = "yozik04";
+     repo = "nibe";
+     tag = version;
+-    hash = "sha256-FeYM4UClx0qfv8QuDUBN3hc2MLVkmnnUC6+0wnywAuA=";
++    hash = "sha256-I4Qgwdx5alkNso0FMz4wRWZffbDQm5VblmPdwtU/jXg=";
    };
  
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "qtile_bonsai" ];
- 
-   meta = {
--    changelog = "https://github.com/aravinda0/qtile-bonsai/releases/tag/${version}";
-+    changelog = "https://github.com/aravinda0/qtile-bonsai/releases/tag/${finalAttrs.src.tag}";
-     homepage = "https://github.com/aravinda0/qtile-bonsai";
-     description = "Flexible layout for the qtile tiling window manager";
-     license = lib.licenses.mit;
-@@ -69,4 +69,4 @@ buildPythonPackage rec {
-       sigmanificient
-     ];
-   };
--}
-+})
+   pythonRelaxDeps = [ "async-modbus" ];
