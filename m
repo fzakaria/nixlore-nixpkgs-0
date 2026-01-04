@@ -1,89 +1,66 @@
-From: "Max S" <150921823+maxschipper@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmatchbox: 1.11 -> 1.14 This fixes a build error with GCC15. The license is also updated to reflect the upstream changes.
-Date: Sun, 04 Jan 2026 15:12:54 +0000
-Message-ID: <476873.patch.7ba00255d0a6@nixpkgs.nixlore.dev>
-In-Reply-To: <476873@nixpkgs.nixlore.dev>
-References: <476873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sun, 04 Jan 2026 15:15:42 +0000
+Message-ID: <476644.c3708171864@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476873/commits/7ba00255d0a68aaa8fee52c402a706fce7432952
-X-GitHub-Login: maxschipper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3708171864
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The newer releases are only available as snapshots, so we switch to using
-autoreconfHook and pkg-config.
-Dependencies are now moved to propagatedBuildInputs so downstream packages
-(matchbox) can correctly detect them via pkg-config.
-This also allows us to drop the manual NIX_LDFLAGS = "-lX11".
----
- pkgs/by-name/li/libmatchbox/package.nix | 34 +++++++++++++++----------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> 
+> Command: `nixpkgs-review pr 476644` Commit: [`f0d70d894708bc81247d6fe6e216f354e37eb211`](https://github.com/NixOS/nixpkgs/commit/f0d70d894708bc81247d6fe6e216f354e37eb211) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0d70d894708bc81247d6fe6e216f354e37eb211..pull/476644/head)) Merge: [`39c575cf9ded9a6c7933741f615555570ce12279`](https://github.com/NixOS/nixpkgs/commit/39c575cf9ded9a6c7933741f615555570ce12279)
+> 
+> Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/20694684298
+> ### `x86_64-linux`
+> ❌ 4 packages failed to build:
+> 
+>     * python313Packages.fava-dashboards
+> 
+>     * python313Packages.fava-dashboards.dist
+> 
+>     * python314Packages.fava-dashboards
+> 
+>     * python314Packages.fava-dashboards.dist
+> 
+> 
+> ✅ 12 packages built:
+> 
+> 
+> Error logs: `x86_64-linux`
+> 
+> ### `aarch64-linux`
+> ❌ 4 packages failed to build:
+> 
+> 
+> ✅ 12 packages built:
+> 
+> 
+> Error logs: `aarch64-linux`
+> 
+> ### `x86_64-darwin` (sandbox = true)
+> ❌ 4 packages failed to build:
+> 
+> 
+> ✅ 12 packages built:
+> 
+> 
+> Error logs: `x86_64-darwin`
+> 
+> ### `aarch64-darwin` (sandbox = true)
+> ❌ 4 packages failed to build:
+> 
+> 
+> ✅ 12 packages built:
+> 
+> 
+> Error logs: `aarch64-darwin`
 
-diff --git a/pkgs/by-name/li/libmatchbox/package.nix b/pkgs/by-name/li/libmatchbox/package.nix
-index c8f757899b31..2faa140afea7 100644
---- a/pkgs/by-name/li/libmatchbox/package.nix
-+++ b/pkgs/by-name/li/libmatchbox/package.nix
-@@ -2,41 +2,47 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  autoreconfHook,
-+  libICE,
-+  libjpeg,
-+  libpng,
-   libX11,
-   libXext,
--  libpng,
-   libXft,
--  libICE,
-   pango,
--  libjpeg,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libmatchbox";
--  version = "1.11";
-+  version = "1.14";
- 
--  buildInputs = [
--    libXft
--    libICE
--    pango
--    libjpeg
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-   ];
-   propagatedBuildInputs = [
-+    libICE
-+    libjpeg
-+    libpng
-     libX11
-     libXext
--    libpng
-+    libXft
-+    pango
-   ];
--  NIX_LDFLAGS = "-lX11";
- 
-   src = fetchurl {
--    url = "https://downloads.yoctoproject.org/releases/matchbox/libmatchbox/${version}/libmatchbox-${version}.tar.bz2";
--    sha256 = "0lvv44s3bf96zvkysa4ansxj2ffgj3b5kgpliln538q4wd9ank15";
-+    url = "https://git.yoctoproject.org/libmatchbox/snapshot/libmatchbox-${version}.tar.gz";
-+    sha256 = "1b66jl178pkwmswf1gqcyrpy15rll1znz38n07l9b3ybga13w31d";
-   };
- 
-   meta = {
-     description = "Library of the matchbox X window manager";
-     homepage = "http://matchbox-project.org/";
--    license = lib.licenses.gpl2Plus;
-+    license = with lib.licenses; [
-+      lgpl2Plus
-+      hpnd
-+    ];
-     platforms = lib.platforms.unix;
-   };
- }
+There is a https://github.com/andreasgerstmayr/fava-dashboards/releases/tag/v2.0.0b2 which works with new fava version. Should I bump fava-dashboards version as well?
