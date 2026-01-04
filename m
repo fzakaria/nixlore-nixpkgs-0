@@ -1,15 +1,27 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "Danl2620" <Danl2620@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prmt: 0.2.2 -> 0.2.4
-Date: Sun, 04 Jan 2026 20:54:12 +0000
-Message-ID: <476534.c3708417320@nixpkgs.nixlore.dev>
-In-Reply-To: <476534@nixpkgs.nixlore.dev>
-References: <476534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
+Date: Sun, 04 Jan 2026 20:54:38 +0000
+Message-ID: <476455.rc2659922561@nixpkgs.nixlore.dev>
+In-Reply-To: <476455.rc2659763273@nixpkgs.nixlore.dev>
+References: <476455@nixpkgs.nixlore.dev> <476455.rc2659763273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476534#issuecomment-3708417320
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#discussion_r2659922561
+X-GitHub-Login: Danl2620
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/tr/tracy/tracy-0.13.nix b/pkgs/by-name/tr/tracy/tracy-0.13.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  cpmSrcs = [
+> +    (fetchFromGitHub {
+> +      name = "zstd";
+> +      owner = "facebook";
+> +      repo = "zstd";
+> +      rev = "v1.5.7";
+> +      hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
+> +    })
+
+@davidkern would you mind adding a README.md to this directory that covers this devendoring info (and any other info from this PR)?
