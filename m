@@ -1,55 +1,101 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome: make package removals less repetitive
-Date: Sun, 04 Jan 2026 15:42:53 +0000
-Message-ID: <476882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome: make package removals less repetitive
+Date: Sun, 04 Jan 2026 15:42:54 +0000
+Message-ID: <476882.patch.9004fe02d822@nixpkgs.nixlore.dev>
+In-Reply-To: <476882@nixpkgs.nixlore.dev>
+References: <476882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476882/commits/9004fe02d822cefc7ee76ebee0f2bb0ad80291b5
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes package removals by creating a `removeExcluded` function which removes all excluded packages from a list of packages. Similar to the existing `notExcluded` function.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/desktop-managers/gnome.nix       | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476882
-base-commit: 1999490c1ae4086e2bb06c1aedfc09f1413c26cf
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index dc9f8c11b138..bfad0efc7f65 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -75,6 +75,8 @@ let
+   notExcluded =
+     pkg: mkDefault (utils.disablePackageByName pkg config.environment.gnome.excludePackages);
+ 
++  removeExcluded =
++    pkgList: utils.removePackagesByName pkgList config.environment.gnome.excludePackages;
+ in
+ 
+ {
+@@ -416,9 +418,9 @@ in
+ 
+       services.orca.enable = notExcluded pkgs.orca;
+ 
+-      fonts.packages = utils.removePackagesByName [
++      fonts.packages = removeExcluded [
+         pkgs.adwaita-fonts
+-      ] config.environment.gnome.excludePackages;
++      ];
+ 
+       # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-48/elements/core/meta-gnome-core-shell.bst
+       environment.systemPackages =
+@@ -442,13 +444,12 @@ in
+             pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
+           ];
+         in
+-        mandatoryPackages
+-        ++ utils.removePackagesByName optionalPackages config.environment.gnome.excludePackages;
++        mandatoryPackages ++ removeExcluded optionalPackages;
+     })
+ 
+     # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/-/blob/gnome-48/elements/core/meta-gnome-core-apps.bst
+     (lib.mkIf serviceCfg.core-apps.enable {
+-      environment.systemPackages = utils.removePackagesByName [
++      environment.systemPackages = removeExcluded [
+         pkgs.baobab
+         pkgs.decibels
+         pkgs.epiphany
+@@ -473,7 +474,7 @@ in
+         pkgs.simple-scan
+         pkgs.snapshot
+         pkgs.yelp
+-      ] config.environment.gnome.excludePackages;
++      ];
+ 
+       # Enable default program modules
+       # Since some of these have a corresponding package, we only
+@@ -507,7 +508,7 @@ in
+     })
+ 
+     (lib.mkIf serviceCfg.games.enable {
+-      environment.systemPackages = utils.removePackagesByName [
++      environment.systemPackages = removeExcluded [
+         pkgs.aisleriot
+         pkgs.atomix
+         pkgs.five-or-more
+@@ -528,12 +529,12 @@ in
+         pkgs.quadrapassel
+         pkgs.swell-foop
+         pkgs.tali
+-      ] config.environment.gnome.excludePackages;
++      ];
+     })
+ 
+     # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/-/blob/gnome-48/elements/core/meta-gnome-core-developer-tools.bst
+     (lib.mkIf serviceCfg.core-developer-tools.enable {
+-      environment.systemPackages = utils.removePackagesByName [
++      environment.systemPackages = removeExcluded [
+         pkgs.dconf-editor
+         pkgs.devhelp
+         pkgs.d-spy
+@@ -544,7 +545,7 @@ in
+         # https://github.com/NixOS/nixpkgs/issues/60908
+         # pkgs.gnome-boxes
+         pkgs.sysprof
+-      ] config.environment.gnome.excludePackages;
++      ];
+ 
+       services.sysprof.enable = notExcluded pkgs.sysprof;
+     })
