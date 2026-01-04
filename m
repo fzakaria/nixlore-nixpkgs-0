@@ -1,15 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-11-11 -> 0-unstable-2025-12-28
-Date: Sat, 03 Jan 2026 01:59:58 +0000
-Message-ID: <464755.closed.1767405598@nixpkgs.nixlore.dev>
-In-Reply-To: <464755@nixpkgs.nixlore.dev>
-References: <464755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: fix update scripts
+Date: Sun, 04 Jan 2026 09:52:29 +0000
+Message-ID: <464656.rc2659545427@nixpkgs.nixlore.dev>
+In-Reply-To: <464656.patch.83e57c40492f@nixpkgs.nixlore.dev>
+References: <464656@nixpkgs.nixlore.dev> <464656.patch.83e57c40492f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464755
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464656#discussion_r2659545427
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/st/stp/package.nix b/pkgs/by-name/st/stp/package.nix
+> @@ -167,7 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      updateScript = nix-update-script {
+>        extraArgs = [
+>          "--version-regex"
+> -        "^v(2\\.3\\.[0-9]+)$"
+> +        "^(2\\.3\\.[0-9]+)$"
+
+Seems correct to me: https://github.com/stp/stp/tags
