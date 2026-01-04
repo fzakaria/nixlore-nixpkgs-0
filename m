@@ -1,33 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-calculator: Fix TLS support for currency conversion
-Date: Sun, 04 Jan 2026 16:45:26 +0000
-Message-ID: <476875.c3708239300@nixpkgs.nixlore.dev>
-In-Reply-To: <476875@nixpkgs.nixlore.dev>
-References: <476875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.44.0 -> 2.46.0
+Date: Sun, 04 Jan 2026 16:45:51 +0000
+Message-ID: <476774.c3708239606@nixpkgs.nixlore.dev>
+In-Reply-To: <476774@nixpkgs.nixlore.dev>
+References: <476774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476875#issuecomment-3708239300
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476774#issuecomment-3708239606
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Looks good but could you please also mention that it is for
-currency conversions in the commit message, so that it is obvious from Git
-blame?
+Ok... when testing this on my machine running NixOS 25.11 (picking only the package.nix file), I've found a problem:
 
-On Sun, 4 Jan 2026, 16:22 nixpkgs-ci[bot], ***@***.***> wrote:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/n2pcmaklrpzr41ll085kbhjgzn8iqakq-kimai-composer-vendor-2.45.0.drv':         
+         specified: sha256-NfYDxZ1dS6gb/s/7te7PBkqja6Ln32wCRLsUtROjKBc=                                                                 
+            got:    sha256-bJg1NI1MO+JTpWVNDNRsZCSF8XNNyUtNV7KfZqMfymE=
+```
 
-> @nixpkgs-ci[bot] requested your review on: #476875
-> <https://github.com/NixOS/nixpkgs/pull/476875> gnome-calculator: Fix TLS
-> support.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/476875#event-21841893458>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY5GI6KFKE5ZGOZXH3D4FEV4LAVCNFSM6AAAAACQUZZMTSVHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMRRHA2DCOBZGM2DKOA>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+It turns out that the composer vendor directory's hash is not stable. This is something that (I think) I've seen before, but didn't bother to investigate. But now we cannot merge this without causing Hydra to fail.
+
+I'll have to investigate this, but I'm not sure if I'll have time anytime soon...
