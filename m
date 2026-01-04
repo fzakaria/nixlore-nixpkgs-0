@@ -1,19 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.14.0 -> 0.14.1
-Date: Sun, 04 Jan 2026 12:31:43 +0000
-Message-ID: <476825.r3624983003@nixpkgs.nixlore.dev>
-In-Reply-To: <476825@nixpkgs.nixlore.dev>
-References: <476825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-plugin-blurredwallpaper: 3.4.0 -> 3.5.0
+Date: Sun, 04 Jan 2026 12:32:32 +0000
+Message-ID: <476832.r3624983333@nixpkgs.nixlore.dev>
+In-Reply-To: <476832@nixpkgs.nixlore.dev>
+References: <476832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476825#pullrequestreview-3624983003
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476832#pullrequestreview-3624983333
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Briefly tested on aarch64-darwin.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Reviewed-by: dr460nf1r3 <dr460nf1r3@users.noreply.github.com>
