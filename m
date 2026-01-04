@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/autoUpgrade: re-introduce reboot triggers
-Date: Sun, 04 Jan 2026 10:47:18 +0000
-Message-ID: <476361.closed.1767523638@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 10:47:19 +0000
+Message-ID: <476361.reopened.1767523639@nixpkgs.nixlore.dev>
 In-Reply-To: <476361@nixpkgs.nixlore.dev>
 References: <476361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
