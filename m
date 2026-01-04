@@ -1,52 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/69] python3Packages.atopile-easyeda2kicad: use finalAttrs
-Date: Sun, 04 Jan 2026 23:17:50 +0000
-Message-ID: <476981.patch.c22e6f80b9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/69] python3Packages.azure-ai-vision-imageanalysis: use finalAttrs
+Date: Sun, 04 Jan 2026 23:17:51 +0000
+Message-ID: <476981.patch.ed73ab05bf10@nixpkgs.nixlore.dev>
 In-Reply-To: <476981@nixpkgs.nixlore.dev>
 References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/c22e6f80b9ad6bb5f38173ff975b71cda2766490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981/commits/ed73ab05bf10a16ef9c43e1eb9eb78da8ee2c18f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atopile-easyeda2kicad/default.nix      | 8 ++++----
+ .../azure-ai-vision-imageanalysis/default.nix             | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix b/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-index 07c71a87ff39..1ce95caf891f 100644
---- a/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-+++ b/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-@@ -13,7 +13,7 @@
-   truststore,
+diff --git a/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix b/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix
+index fd508eb915fa..6d01ee1c78e4 100644
+--- a/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix
++++ b/pkgs/development/python-modules/azure-ai-vision-imageanalysis/default.nix
+@@ -8,7 +8,7 @@
+   typing-extensions,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "atopile-easyeda2kicad";
-   version = "0.9.7";
+   pname = "azure-ai-vision-imageanalysis";
+   version = "39.0.0";
    pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -16,11 +16,11 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "atopile";
-     repo = "easyeda2kicad.py";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-l5ecNNu9vu073aK85F+tOSodEHk2wso95RYXk9DyTFo=";
+     owner = "Azure";
+     repo = "azure-sdk-for-python";
+-    tag = "azure-mgmt-containerservice_${version}";
++    tag = "azure-mgmt-containerservice_${finalAttrs.version}";
+     hash = "sha256-zufXc8LR4STHi/jjV0bcLsifcHIif2m+3Q/KZlsSkRw=";
    };
  
-@@ -43,9 +43,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Convert any LCSC components (including EasyEDA) to KiCad library";
-     homepage = "https://github.com/atopile/easyeda2kicad.py";
--    changelog = "https://github.com/atopile/easyeda2kicad.py/releases/tag/${src.tag}";
-+    changelog = "https://github.com/atopile/easyeda2kicad.py/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.agpl3Only;
+-  sourceRoot = "${src.name}/sdk/vision/azure-ai-vision-imageanalysis";
++  sourceRoot = "${finalAttrs.src.name}/sdk/vision/azure-ai-vision-imageanalysis";
+ 
+   build-system = [ setuptools ];
+ 
+@@ -40,4 +40,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ sigmanificient ];
-     mainProgram = "easyeda2kicad";
    };
 -}
 +})
