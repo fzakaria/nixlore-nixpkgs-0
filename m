@@ -1,17 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dsda-launcher: Wad selector fails to open with rg.gtk.Settings.FileChooser' is not installed
-Date: Sun, 04 Jan 2026 02:16:02 +0000
-Message-ID: <476717.c3707539348@nixpkgs.nixlore.dev>
-In-Reply-To: <476717@nixpkgs.nixlore.dev>
-References: <476717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubefwd: 1.22.5 -> 1.25.9
+Date: Sun, 04 Jan 2026 02:26:00 +0000
+Message-ID: <476762.c3707547192@nixpkgs.nixlore.dev>
+In-Reply-To: <476762@nixpkgs.nixlore.dev>
+References: <476762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476717#issuecomment-3707539348
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476762#issuecomment-3707547192
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume you are using Gnome? There has been an increasing amount of reports of file pickers not working because of gsettings schema on Gnome.
+## `nixpkgs-review` result
 
-It is working as it should for me using `xdg-desktop-portal-kde`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476762`
+Commit: `6101bac045ff913ffdd3e20b50a1d0cac3106af4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubefwd
