@@ -1,31 +1,53 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: use overlays to pass a custom stdenv to buildPythonPackage / bulidPythonApplication
-Date: Sun, 04 Jan 2026 19:00:34 +0000
-Message-ID: <476401.rc2659861622@nixpkgs.nixlore.dev>
-In-Reply-To: <476401.patch.8c40583b0e0b@nixpkgs.nixlore.dev>
-References: <476401@nixpkgs.nixlore.dev> <476401.patch.8c40583b0e0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: fix cross build for windows platforms
+Date: Sun, 04 Jan 2026 19:02:09 +0000
+Message-ID: <476283.c3708337868@nixpkgs.nixlore.dev>
+In-Reply-To: <476283@nixpkgs.nixlore.dev>
+References: <476283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401#discussion_r2659861622
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476283#issuecomment-3708337868
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-> @@ -30,12 +30,10 @@ let
->    pname = "torchvision";
->    version = "0.24.1";
->  in
-> -buildPythonPackage {
-> +(buildPythonPackage.override { stdenv = torch.stdenv; }) {
+Another way to approach this would be to set `FILE_COMPILE` to `buildPackages.file` explicitly.  I'm not actually sure why `file` is in `nativeBuildInputs` for cross.  Isn't it in all stdenvs?  It works without it from linux. 
 
-More an FYI than actual feedback, but these parens are unnecessary:
 
-```suggestion
-buildPythonPackage.override { stdenv = torch.stdenv; } {
+That would look like:
+
+```patch
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index c96214519966..dcc03de36b3f 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  file,
++  buildPackages,
+   zlib,
+   libgnurx,
+   updateAutotoolsGnuConfigScriptsHook,
+@@ -51,14 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     updateAutotoolsGnuConfigScriptsHook
+-  ]
+-  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
++  ];
+   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isMinGW libgnurx;
+ 
+   # https://bugs.astron.com/view.php?id=382
+   doCheck = !stdenv.buildPlatform.isMusl;
+ 
+-  makeFlags = lib.optional stdenv.hostPlatform.isWindows "FILE_COMPILE=file";
++  makeFlags = lib.optional (
++    !lib.systems.equals stdenv.hostPlatform stdenv.buildPlatform
++  ) "FILE_COMPILE=${lib.getExe buildPackages.file}${stdenv.buildPlatform.extensions.executable}";
+ 
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
 ```
-
-I can see the argument for them adding clarity, but personally I'd have omitted them.
-
-Same for other cases, of course.
