@@ -1,15 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactop: 0.2.3 -> 2.0.5, migrate to metaspartan/mactop
-Date: Sun, 04 Jan 2026 07:24:47 +0000
-Message-ID: <473488.merged.1767511487@nixpkgs.nixlore.dev>
-In-Reply-To: <473488@nixpkgs.nixlore.dev>
-References: <473488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
+Date: Sun, 04 Jan 2026 07:39:10 +0000
+Message-ID: <473282.c3707829221@nixpkgs.nixlore.dev>
+In-Reply-To: <473282@nixpkgs.nixlore.dev>
+References: <473282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473488
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#issuecomment-3707829221
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1278c0d102c46a93fdc23f63bbea810fb1e88a3.
+Nix is input Addressed. The derivation changes constantly. That's Sandro's point.
+
+Say we bump glibc. This now forces you to restart dbus even though dbus version did not change.
