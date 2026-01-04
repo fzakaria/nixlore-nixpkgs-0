@@ -1,29 +1,39 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.18 -> 0.19
-Date: Sun, 04 Jan 2026 19:39:07 +0000
-Message-ID: <476704.rc2659881695@nixpkgs.nixlore.dev>
-In-Reply-To: <476704.rc2659853976@nixpkgs.nixlore.dev>
-References: <476704@nixpkgs.nixlore.dev> <476704.rc2659853976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPython*: include package name in stdenv warning
+Date: Sun, 04 Jan 2026 19:40:38 +0000
+Message-ID: <476931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476704#discussion_r2659881695
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476931
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-user-dirs/package.nix b/pkgs/by-name/xd/xdg-user-dirs/package.nix
-> @@ -1,49 +1,51 @@
-> [...]
-> +    meson
-> +    ninja
-> +    makeBinaryWrapper
->      libxslt
->      docbook_xsl
->      docbook_xml_dtd_43
-> -  ]
-> -  ++ lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
+As per https://github.com/NixOS/nixpkgs/pull/476401#issuecomment-3706472153
 
-It's in the PR description: `gettext` is now used in Linux systems because the `msgfmt` executable is needed by meson to install the localization files.
+## Things done
 
-Without `gettext` in `nativeBuildInputs`, meson can't find the `msgfmt` executable (only present in `gettext`, according to `nix-locate bin/msgfmt`) and won't generate the `share/locale` folder in the derivation output.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476931
+base-commit: 4e78fb68f65c9bcdf9543cdd01b35c911bf5d283
