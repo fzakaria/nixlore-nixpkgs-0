@@ -1,15 +1,21 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastapi-cli: 0.0.8 -> 0.0.20
-Date: Sun, 04 Jan 2026 00:07:14 +0000
-Message-ID: <474303.c3707464531@nixpkgs.nixlore.dev>
-In-Reply-To: <474303@nixpkgs.nixlore.dev>
-References: <474303@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ibus march, mtune
+Date: Sun, 04 Jan 2026 06:11:30 +0000
+Message-ID: <474411.c3707774859@nixpkgs.nixlore.dev>
+In-Reply-To: <474411@nixpkgs.nixlore.dev>
+References: <474411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474303#issuecomment-3707464531
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474411#issuecomment-3707774859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source seems to have been moved from `tiangolo/fastapi-cli` to `fastapi/fastapi-cli`. I just forgot about the `meta.homepage` and `meta.changelog`.
+> march and mtune gcc compiler flags for entire system
+
+This will probably unveil many broken packages, as I have tried that myself in the past. The issues are usually a bit more complex and sometimes boil down to upstream issues or race conditions in the build system. Generally for those kinds of issues you need to dig down the issue yourself as those kinds of overlays count as custom settings where you are on your own.
+
+---
+
+Also please respect the label choices by well known and trusted users.
