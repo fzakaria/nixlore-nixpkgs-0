@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
-Date: Sun, 04 Jan 2026 12:37:11 +0000
-Message-ID: <476644.rc2659634633@nixpkgs.nixlore.dev>
-In-Reply-To: <476644@nixpkgs.nixlore.dev>
-References: <476644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataclass-wizard: 0.38.2 -> 0.39.0
+Date: Sun, 04 Jan 2026 12:38:32 +0000
+Message-ID: <476584.r3624985590@nixpkgs.nixlore.dev>
+In-Reply-To: <476584@nixpkgs.nixlore.dev>
+References: <476584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#discussion_r2659634633
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476584#pullrequestreview-3624985590
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fava/accept-date-range-error-message-from-py3.14.patch b/pkgs/development/python-modules/fava/accept-date-range-error-message-from-py3.14.patch
+Approved.
 
-This problem is not unique to Nixpkgs, please open a PR upstream and use `fetchpatch2` to retrieve the patch instead of vendoring it here.
+Reviewed-by: codifryed <codifryed@users.noreply.github.com>
