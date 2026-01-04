@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-debug-tools: init at 0.2.10
-Date: Sat, 03 Jan 2026 16:49:45 +0000
-Message-ID: <461957.merged.1767458985@nixpkgs.nixlore.dev>
-In-Reply-To: <461957@nixpkgs.nixlore.dev>
-References: <461957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: fix cross-compilation from darwin
+Date: Sun, 04 Jan 2026 05:45:23 +0000
+Message-ID: <461685.rc2659424005@nixpkgs.nixlore.dev>
+In-Reply-To: <461685.patch.72d8267198a7@nixpkgs.nixlore.dev>
+References: <461685@nixpkgs.nixlore.dev> <461685.patch.72d8267198a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461957
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461685#discussion_r2659424005
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45e8f06d0406fc5202f2e5cea7bdb8ae24efeacf.
+> diff --git a/pkgs/by-name/li/libcap/package.nix b/pkgs/by-name/li/libcap/package.nix
+> @@ -111,7 +110,7 @@ stdenv.mkDerivation rec {
+>    strictDeps = true;
+>  
+>    disallowedReferences = lib.optionals withGo [
+> -    pkgsBuildHost.go
+> +    buildPackages.go
+
+```suggestion
+    pkgsBuildBuild.go
+```
+
+(`buildPackages` is actually the same as `pkgsBuildHost`. `pkgsBuildBuild` is what `depsBuildBuild` pulls from)
