@@ -1,15 +1,17 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: fix build with cmake4
-Date: Sun, 04 Jan 2026 16:12:48 +0000
-Message-ID: <476671.c3708215898@nixpkgs.nixlore.dev>
-In-Reply-To: <476671@nixpkgs.nixlore.dev>
-References: <476671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppad: 20250000.3 -> 20260000.0
+Date: Sun, 04 Jan 2026 16:13:39 +0000
+Message-ID: <476887.r3625075147@nixpkgs.nixlore.dev>
+In-Reply-To: <476887@nixpkgs.nixlore.dev>
+References: <476887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476671#issuecomment-3708215898
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476887#pullrequestreview-3625075147
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: athas <athas@users.noreply.github.com>
