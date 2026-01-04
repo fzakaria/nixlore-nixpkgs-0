@@ -1,62 +1,89 @@
-From: "maxschipper" <maxschipper@users.noreply.github.com>
+From: "Max S" <150921823+maxschipper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmatchbox: 1.11 -> 1.14
-Date: Sun, 04 Jan 2026 15:12:53 +0000
-Message-ID: <476873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmatchbox: 1.11 -> 1.14 This fixes a build error with GCC15. The license is also updated to reflect the upstream changes.
+Date: Sun, 04 Jan 2026 15:12:54 +0000
+Message-ID: <476873.patch.7ba00255d0a6@nixpkgs.nixlore.dev>
+In-Reply-To: <476873@nixpkgs.nixlore.dev>
+References: <476873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476873/commits/7ba00255d0a68aaa8fee52c402a706fce7432952
 X-GitHub-Login: maxschipper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixos/unstable/nixpkgs.libmatchbox.x86_64-linux
-https://hydra.nixos.org/job/nixpkgs/unstable/matchbox.x86_64-linux
-
-This [fixes](https://git.yoctoproject.org/libmatchbox/commit/?id=312c04b6ba60dca0d6c4a7d1393f0ec816a265e3) a GCC15 build error.
-Also updates the license to reflect [upstream changes](https://git.yoctoproject.org/libmatchbox/commit/?id=bd46fea025212dac5e2a218a41f971d4cba92b76).
-
-The newer releases are only available as snapshots so we need to use `autoreconfHook` and `pkg-config`.
-Because of using `pkg-config` we need to propagate the build inputs, which allows us to drop the manual `NIX_LDFLAGS = "-lX11"`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The newer releases are only available as snapshots, so we switch to using
+autoreconfHook and pkg-config.
+Dependencies are now moved to propagatedBuildInputs so downstream packages
+(matchbox) can correctly detect them via pkg-config.
+This also allows us to drop the manual NIX_LDFLAGS = "-lX11".
 ---
+ pkgs/by-name/li/libmatchbox/package.nix | 34 +++++++++++++++----------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476873
-base-commit: 90a70c81d67f80381ee1bae4565f59a597378837
+diff --git a/pkgs/by-name/li/libmatchbox/package.nix b/pkgs/by-name/li/libmatchbox/package.nix
+index c8f757899b31..2faa140afea7 100644
+--- a/pkgs/by-name/li/libmatchbox/package.nix
++++ b/pkgs/by-name/li/libmatchbox/package.nix
+@@ -2,41 +2,47 @@
+   lib,
+   stdenv,
+   fetchurl,
++  autoreconfHook,
++  libICE,
++  libjpeg,
++  libpng,
+   libX11,
+   libXext,
+-  libpng,
+   libXft,
+-  libICE,
+   pango,
+-  libjpeg,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmatchbox";
+-  version = "1.11";
++  version = "1.14";
+ 
+-  buildInputs = [
+-    libXft
+-    libICE
+-    pango
+-    libjpeg
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
+   ];
+   propagatedBuildInputs = [
++    libICE
++    libjpeg
++    libpng
+     libX11
+     libXext
+-    libpng
++    libXft
++    pango
+   ];
+-  NIX_LDFLAGS = "-lX11";
+ 
+   src = fetchurl {
+-    url = "https://downloads.yoctoproject.org/releases/matchbox/libmatchbox/${version}/libmatchbox-${version}.tar.bz2";
+-    sha256 = "0lvv44s3bf96zvkysa4ansxj2ffgj3b5kgpliln538q4wd9ank15";
++    url = "https://git.yoctoproject.org/libmatchbox/snapshot/libmatchbox-${version}.tar.gz";
++    sha256 = "1b66jl178pkwmswf1gqcyrpy15rll1znz38n07l9b3ybga13w31d";
+   };
+ 
+   meta = {
+     description = "Library of the matchbox X window manager";
+     homepage = "http://matchbox-project.org/";
+-    license = lib.licenses.gpl2Plus;
++    license = with lib.licenses; [
++      lgpl2Plus
++      hpnd
++    ];
+     platforms = lib.platforms.unix;
+   };
+ }
