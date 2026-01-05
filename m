@@ -1,60 +1,60 @@
-From: "RhydianJenkins" <RhydianJenkins@users.noreply.github.com>
+From: "Rhydian Jenkins" <rhydz@mens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stoplight-studio: init at 2.10.0
-Date: Mon, 05 Jan 2026 16:55:16 +0000
-Message-ID: <477211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stoplight-studio: init at 2.10.0
+Date: Mon, 05 Jan 2026 16:55:17 +0000
+Message-ID: <477211.patch.99c53cfcc105@nixpkgs.nixlore.dev>
+In-Reply-To: <477211@nixpkgs.nixlore.dev>
+References: <477211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477211/commits/99c53cfcc1052325b33a30f88e822ca024a8f91f
 X-GitHub-Login: RhydianJenkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [stoplight-studio](https://github.com/stoplightio/studio), an OAS visual editor
-
-Tested with
-```sh
-nix build -f . stoplight-studio
-./result/bin/stoplight-studio
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/stoplight-studio/package.nix | 35 ++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/st/stoplight-studio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477211
-base-commit: 160b5052551723a27d24abc664ea60ed990fa1c9
+diff --git a/pkgs/by-name/st/stoplight-studio/package.nix b/pkgs/by-name/st/stoplight-studio/package.nix
+new file mode 100644
+index 000000000000..e5a98c90053b
+--- /dev/null
++++ b/pkgs/by-name/st/stoplight-studio/package.nix
+@@ -0,0 +1,35 @@
++{
++  appimageTools,
++  fetchurl,
++  lib,
++  stdenv,
++}:
++let
++  pname = "stoplight-studio";
++  version = "2.10.0-stable";
++
++  src = fetchurl {
++    url = "https://github.com/stoplightio/studio/releases/download/v${version}.9587.git-0533c10/stoplight-studio-linux-x86_64.AppImage";
++    sha256 = "11d58q010rmvnp0jf3c975krhfr4d10rwhnd2l4np923xnq2h9d4";
++  };
++
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
++    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++    substituteInPlace $out/share/applications/${pname}.desktop --replace-fail 'Exec=AppRun' 'Exec=${pname}'
++  '';
++
++  meta = {
++    description = "Stoplight Studio – OpenAPI (OAS) visual editor";
++    homepage = "https://stoplight.io/studio/";
++    license = lib.licenses.unfreeRedistributable;
++    mainProgram = "stoplight-studio";
++    maintainers = with lib.maintainers; [ rhydianjenkins ];
++    platforms = lib.platforms.linux;
++  };
++}
