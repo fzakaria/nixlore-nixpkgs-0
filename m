@@ -1,17 +1,36 @@
-From: "olillin" <olillin@users.noreply.github.com>
+From: "Oli" <oli@olillin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nvcat: init at 0.1.5
-Date: Mon, 05 Jan 2026 00:11:17 +0000
-Message-ID: <476993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add olillin
+Date: Mon, 05 Jan 2026 00:11:18 +0000
+Message-ID: <476993.patch.42220cfe56ae@nixpkgs.nixlore.dev>
+In-Reply-To: <476993@nixpkgs.nixlore.dev>
+References: <476993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476993/commits/42220cfe56aecb02ba8a29b51ae0c00b5180f9f8
 X-GitHub-Login: olillin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #475795
-
+(cherry picked from commit b75ec417880cea781f6f26faadafa3f754bb9e98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476993
-base-commit: 044f759a4f4629f2be41e59b859753a091e3c089
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4e8362b526d7..45c9fb4c74eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19530,6 +19530,12 @@
+     githubId = 14004859;
+     name = "Ole Mussmann";
+   };
++  olillin = {
++    email = "oli@olillin.com";
++    github = "olillin";
++    githubId = 55047947;
++    name = "Oli";
++  };
+   oliver-koss = {
+     email = "oliver.koss06@gmail.com";
+     github = "oliver-koss";
