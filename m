@@ -1,17 +1,50 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-25.11] buildPython*: support fixed-point arguments
-Date: Mon, 05 Jan 2026 07:27:27 +0000
-Message-ID: <476950.c3709240320@nixpkgs.nixlore.dev>
-In-Reply-To: <476950@nixpkgs.nixlore.dev>
-References: <476950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: fix icons on Linux
+Date: Mon, 05 Jan 2026 07:48:49 +0000
+Message-ID: <477050.c3709300118@nixpkgs.nixlore.dev>
+In-Reply-To: <477050@nixpkgs.nixlore.dev>
+References: <477050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950#issuecomment-3709240320
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477050#issuecomment-3709300118
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShamrockLee are you talking about #271762? That has been present in 25.11 since its inception.
+## `nixpkgs-review` result
 
-Just found that all the fix-up PRs for PR #271762 are already backported to `release-25.11`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477050`
+Commit: `ac46ef950c3be8763f3562cc726cc3fff4df6f2f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lmstudio
+- nixpkgs-manual
+
+Icons are there now:
+```
+$ ls ./results/lmstudio-x86_64-linux/share/icons/hicolor/*/*
+./results/lmstudio-x86_64-linux/share/icons/hicolor/128x128/apps:
+lm-studio.png
+
+./results/lmstudio-x86_64-linux/share/icons/hicolor/16x16/apps:
+lm-studio.png
+
+./results/lmstudio-x86_64-linux/share/icons/hicolor/256x256/apps:
+lm-studio.png
+
+./results/lmstudio-x86_64-linux/share/icons/hicolor/32x32/apps:
+lm-studio.png
+
+./results/lmstudio-x86_64-linux/share/icons/hicolor/48x48/apps:
+lm-studio.png
+
+./results/lmstudio-x86_64-linux/share/icons/hicolor/64x64/apps:
+lm-studio.png
+```
