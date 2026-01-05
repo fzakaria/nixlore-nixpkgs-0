@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] space-station-14-launcher: 0.33.0 -> 0.36.1
-Date: Sat, 03 Jan 2026 02:38:43 +0000
-Message-ID: <452639.merged.1767407923@nixpkgs.nixlore.dev>
-In-Reply-To: <452639@nixpkgs.nixlore.dev>
-References: <452639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pcscd: etc
+Date: Mon, 05 Jan 2026 18:09:25 +0000
+Message-ID: <452666.c3711556831@nixpkgs.nixlore.dev>
+In-Reply-To: <452666@nixpkgs.nixlore.dev>
+References: <452666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452639
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452666#issuecomment-3711556831
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1df649c25e75b7df579241cb007835ccf83c3bbf.
+pcsclite is updated to 2.4.0 [here](https://github.com/NixOS/nixpkgs/pull/477133), please review.
