@@ -1,50 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.22 -> 1.0.23
-Date: Mon, 05 Jan 2026 23:02:32 +0000
-Message-ID: <477285.c3712383821@nixpkgs.nixlore.dev>
-In-Reply-To: <477285@nixpkgs.nixlore.dev>
-References: <477285@nixpkgs.nixlore.dev>
+Subject: Re: `pypyPackages` & `python2Packages` cannot instantiate expressions with fixed-point arguments to `buildPython*`
+Date: Mon, 05 Jan 2026 23:05:35 +0000
+Message-ID: <477098.c3712398495@nixpkgs.nixlore.dev>
+In-Reply-To: <477098@nixpkgs.nixlore.dev>
+References: <477098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477285#issuecomment-3712383821
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477098#issuecomment-3712398495
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I usually test for obvious unrecoverable evaluation failures. `pypy3Packages.beets` is a recoverable failure:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ nix eval --impure --expr 'with import ./. {}; builtins.tryEval pypy3Packages.beets'
+{ success = true; value = «error: mypy-1.17.1 not supported for interpreter pypy3.11»; }
+```
 
-Command: `nixpkgs-review pr 477285 --package python3Packages.timm --package python314Packages.timm`
-Commit: `f477f3b3b1eb1af28231cbe979beaf8b1f8052c0`
+The failure is fine: it can be caught and can be dealt with (skipped when scanning for packages).
 
----
-### `x86_64-linux`
+```
+$ nix eval --impure --expr 'with import ./. {}; builtins.tryEval pypy27Packages.beets'
+error:
+       … while calling the 'tryEval' builtin
+         at «string»:1:21:
+            1| with import ./. {}; builtins.tryEval pypy27Packages.beets
+             |                     ^
 
-  :white_check_mark: 4 packages built:
+       … while evaluating a branch condition
+         at pkgs/development/interpreters/python/passthrufun.nix:43:13:
+           42|             name: value:
+           43|             if lib.isDerivation value then
+             |             ^
+           44|               lib.extendDerivation (
 
-- python314Packages.timm
-- python314Packages.timm.dist (python314Packages.timm.dist.dist)
-- python3Packages.timm
-- python3Packages.timm.dist (python3Packages.timm.dist.dist)
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
 
----
-### `aarch64-linux`
+       error: infinite recursion encountered
+       at pkgs/development/python-modules/beets/default.nix:216:5:
+          215|   disabledTestPaths =
+          216|     beets.passthru.plugins.disabledTestPaths
+             |     ^
+          217|     ++ [
+```
 
-  :white_check_mark: 4 packages built:
-
-- python314Packages.timm
-- python314Packages.timm.dist (python314Packages.timm.dist.dist)
-- python3Packages.timm
-- python3Packages.timm.dist (python3Packages.timm.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.timm
-- python314Packages.timm.dist (python314Packages.timm.dist.dist)
-- python3Packages.timm
-- python3Packages.timm.dist (python3Packages.timm.dist.dist)
+This one - not so much.
