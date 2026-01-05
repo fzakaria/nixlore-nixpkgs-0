@@ -1,15 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtpms: 0.10.1 -> 0.10.2
-Date: Mon, 05 Jan 2026 22:24:15 +0000
-Message-ID: <476434.merged.1767651855@nixpkgs.nixlore.dev>
-In-Reply-To: <476434@nixpkgs.nixlore.dev>
-References: <476434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
+Date: Mon, 05 Jan 2026 22:27:50 +0000
+Message-ID: <476504.r3628618211@nixpkgs.nixlore.dev>
+In-Reply-To: <476504@nixpkgs.nixlore.dev>
+References: <476504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476434
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#pullrequestreview-3628618211
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c3bbe185bcd7aae15073e24e133a6a34fb655c65.
+Approved.
+
+Reviewed-by: mrdev023 <mrdev023@users.noreply.github.com>
