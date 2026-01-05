@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.bpg_proxmox: 0.90.0 -> 0.91.0
-Date: Mon, 05 Jan 2026 06:46:46 +0000
-Message-ID: <477053.merged.1767595606@nixpkgs.nixlore.dev>
-In-Reply-To: <477053@nixpkgs.nixlore.dev>
-References: <477053@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sage
+Date: Mon, 05 Jan 2026 06:49:40 +0000
+Message-ID: <476812.c3709149981@nixpkgs.nixlore.dev>
+In-Reply-To: <476812@nixpkgs.nixlore.dev>
+References: <476812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477053
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476812#issuecomment-3709149981
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 872230764c83cbedb482eba4f2aeae4f573aacb1.
+It must be related to this issue https://github.com/NixOS/nixpkgs/issues/476406
