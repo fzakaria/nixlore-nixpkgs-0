@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint: skip failing test on python>=3.14
-Date: Mon, 05 Jan 2026 09:59:05 +0000
-Message-ID: <476955.r3626202805@nixpkgs.nixlore.dev>
-In-Reply-To: <476955@nixpkgs.nixlore.dev>
-References: <476955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 1.10.0 -> 1.11.0
+Date: Mon, 05 Jan 2026 09:59:50 +0000
+Message-ID: <477028.r3626206634@nixpkgs.nixlore.dev>
+In-Reply-To: <477028@nixpkgs.nixlore.dev>
+References: <477028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476955#pullrequestreview-3626202805
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477028#pullrequestreview-3626206634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
