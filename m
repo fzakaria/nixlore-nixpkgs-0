@@ -1,31 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-cryptography: 1.1-unstable-2024-02-16 -> 1.1
-Date: Mon, 05 Jan 2026 05:50:06 +0000
-Message-ID: <477046.patch.d6dbd7c68d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <477046@nixpkgs.nixlore.dev>
-References: <477046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.0.224 -> 1.1.3
+Date: Mon, 05 Jan 2026 05:51:35 +0000
+Message-ID: <476964.rc2660359487@nixpkgs.nixlore.dev>
+In-Reply-To: <476964.rc2660004568@nixpkgs.nixlore.dev>
+References: <476964@nixpkgs.nixlore.dev> <476964.rc2660004568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477046/commits/d6dbd7c68d7e9a68e1673917035c02ccdd62b989
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476964#discussion_r2660359487
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-cryptography/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -197,6 +200,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>            $out/lib/opencode/node_modules/@opentui/$pkgName
+>        fi
+>      done
+> +
+> +    ${lib.optionalString (stdenvNoCC.hostPlatform.system != "x86_64-darwin") ''
 
-diff --git a/pkgs/development/python-modules/django-cryptography/default.nix b/pkgs/development/python-modules/django-cryptography/default.nix
-index 10c3810b2269..0c26921d3fa8 100644
---- a/pkgs/development/python-modules/django-cryptography/default.nix
-+++ b/pkgs/development/python-modules/django-cryptography/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage {
-   pname = "django-cryptography";
--  version = "1.1-unstable-2024-02-16";
-+  version = "1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Thanks, I'll try that.
