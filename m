@@ -1,23 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move python packages qbisi maintain to finalAttrs
-Date: Mon, 05 Jan 2026 10:54:40 +0000
-Message-ID: <477064.rc2661090467@nixpkgs.nixlore.dev>
-In-Reply-To: <477064.rc2661060905@nixpkgs.nixlore.dev>
-References: <477064@nixpkgs.nixlore.dev> <477064.rc2661060905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vba-m: 0-unstable-2025-12-10 -> 0-unstable-2026-01-04
+Date: Mon, 05 Jan 2026 12:06:32 +0000
+Message-ID: <477059.r3626597386@nixpkgs.nixlore.dev>
+In-Reply-To: <477059@nixpkgs.nixlore.dev>
+References: <477059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477064#discussion_r2661090467
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477059#pullrequestreview-3626597386
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/petsctools/default.nix b/pkgs/development/python-modules/petsctools/default.nix
-> @@ -41,13 +41,13 @@ buildPythonPackage rec {
->    nativeCheckInputs = [
->      pytestCheckHook
->    ]
-> -  ++ optional-dependencies.petsc4py;
-> +  ++ finalAttrs.optional-dependencies.petsc4py;
+Approved.
 
-I dont think this is planned
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
