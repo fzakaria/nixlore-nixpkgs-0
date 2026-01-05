@@ -1,172 +1,57 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: 0.82.2 -> 0.82.3
-Date: Mon, 05 Jan 2026 00:47:44 +0000
-Message-ID: <476951.c3708601063@nixpkgs.nixlore.dev>
-In-Reply-To: <476951@nixpkgs.nixlore.dev>
-References: <476951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] superscs: fix build with gcc 15
+Date: Mon, 05 Jan 2026 00:48:27 +0000
+Message-ID: <477003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476951#issuecomment-3708601063
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477003
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- https://github.com/NixOS/nixpkgs/issues/475479
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+While [migrating my python packages to `finalAttrs`](https://github.com/NixOS/nixpkgs/pull/476981), I encountered this build failures, as i am indirectly dependent.
 
-Command: `nixpkgs-review pr 476951`
-Commit: `7af005798d558157fc11326eaaff98f91a850a03`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 13 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- haskellPackages.manatee-all
-- haskellPackages.manatee-terminal
-- haskellPackages.manatee-terminal.data
-- haskellPackages.manatee-terminal.doc
-- haskellPackages.termonad
-- haskellPackages.termonad.doc
-- haskellPackages.vte
-- haskellPackages.vte.data
-- haskellPackages.vte.doc
-- haskellPackages.vtegtk3
-- haskellPackages.vtegtk3.data
-- haskellPackages.vtegtk3.doc
-- termonad
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 130 packages built:
-
-- OVMFFull
-- OVMFFull.fd
-- alpaca
-- appvm
-- apx-gui
-- blackbox-terminal
-- budgie-control-center
-- budgie-control-center.debug
-- cherrytree
-- cinnamon-gsettings-overrides
-- colima
-- cot (python313Packages.cot)
-- cot.dist (python313Packages.cot.dist)
-- debos
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- envision
-- envision-unwrapped
-- field-monitor
-- gamt
-- geany-with-vte
-- germinal
-- gnome-boxes
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-color-manager
-- gnome-console
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-terminal
-- gnomeExtensions.ddterm
-- gnomeExtensions.drop-down-terminal
-- goldboot
-- gtkd
-- gtkdialog
-- gtkterm
-- guake
-- guestfs-tools
-- haskellPackages.gi-vte
-- haskellPackages.gi-vte.doc
-- ivyterm
-- kata-runtime
-- kermit-terminal
-- kermit-terminal.man
-- libguestfs (python313Packages.guestfs)
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
-- lima
-- lxterminal
-- mate.mate-terminal
-- mkosi-full
-- mkosi-full.dist
-- mkosi-full.man
-- mlterm
-- mlterm-wayland
-- nemiver
-- nemu
-- neovim-gtk
-- newelle
-- nixpkgs-manual
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- orbiton
-- out-of-tree
-- pantheon-tweaks
-- pantheon.elementary-code
-- pantheon.elementary-terminal
-- phosh
-- phosh-mobile-settings
-- pods
-- ptyxis
-- python314Packages.cot
-- python314Packages.cot.dist
-- python314Packages.guestfs
-- python314Packages.guestfs.guestfsd
-- qemu
-- qemu.debug
-- qemu.doc
-- qemu.ga
-- qemu_full
-- qemu_full.debug
-- qemu_full.doc
-- qemu_full.ga
-- qemu_kvm
-- qemu_kvm.debug
-- qemu_kvm.doc
-- qemu_kvm.ga
-- qtemu
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- remmina
-- roxterm
-- sakura
-- seabird
-- stupidterm
-- terminator
-- terminator.dist
-- termite (termite-unwrapped)
-- termite.terminfo (termite-unwrapped.terminfo)
-- themechanger
-- tilda
-- tilix
-- timeshift
-- timeshift-minimal
-- timeshift-minimal.man
-- timeshift-unwrapped
-- timeshift-unwrapped.man
-- timeshift.man
-- tym
-- vagrant
-- vala-language-server
-- virt-manager
-- virt-v2v
-- virt-viewer
-- vmctl
-- vscode-extensions.prince781.vala
-- vte
-- vte-gtk4
-- vte-gtk4.dev
-- vte-gtk4.devdoc
-- vte.dev
-- vte.devdoc
-- xemu
-- xemu.debug
-- xfce4-terminal
-- zepp-simulator
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477003
+base-commit: 11297785bd5459655303d89b23adf6ddb961ea80
