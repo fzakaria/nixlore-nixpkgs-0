@@ -1,15 +1,15 @@
 From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] home-assistant: 2026.1.3 -> 2026.2.0 (#486830)
-Date: Mon, 05 Jan 2026 06:00:45 +0000
-Message-ID: <477048.patch.392416a77d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] mdbook-plantuml: 0.8.0 -> 2.0.0 (#486919)
+Date: Mon, 05 Jan 2026 06:00:46 +0000
+Message-ID: <477048.patch.b67f37efefe2@nixpkgs.nixlore.dev>
 In-Reply-To: <477048@nixpkgs.nixlore.dev>
 References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/392416a77d5447b29a350729513b793524ed290f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/b67f37efefe23f1de6a26e4f9587cb8559bd1873
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 392416a77d5447b29a350729513b793524ed290f is a merge and has no patch of its own.]
+[nixlore: commit b67f37efefe23f1de6a26e4f9587cb8559bd1873 is a merge and has no patch of its own.]
