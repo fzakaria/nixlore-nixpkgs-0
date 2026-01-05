@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pytest-gitconfig: 0.8.0 -> 0.9.0
-Date: Mon, 05 Jan 2026 13:14:59 +0000
-Message-ID: <477130.c3710374185@nixpkgs.nixlore.dev>
-In-Reply-To: <477130@nixpkgs.nixlore.dev>
-References: <477130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adb: drop
+Date: Mon, 05 Jan 2026 13:15:44 +0000
+Message-ID: <477112.merged.1767618944@nixpkgs.nixlore.dev>
+In-Reply-To: <477112@nixpkgs.nixlore.dev>
+References: <477112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477130#issuecomment-3710374185
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python314Packages.banks` is already broken on `master`.
+Merged into master as 3ff2328f05b6438b316aeb582d4f05598b63963a.
