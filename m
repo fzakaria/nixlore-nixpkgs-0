@@ -1,61 +1,43 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] python3Packages.spherogram: add sage tests
-Date: Mon, 05 Jan 2026 23:19:14 +0000
-Message-ID: <477313.patch.ee41532961ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] python3Packages.spherogram: add updateScript
+Date: Mon, 05 Jan 2026 23:19:15 +0000
+Message-ID: <477313.patch.957535786a80@nixpkgs.nixlore.dev>
 In-Reply-To: <477313@nixpkgs.nixlore.dev>
 References: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/ee41532961ffc08a8d4b79607c354fa1a4340e40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/957535786a80e38ede03d08246381c02d7782840
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see
-https://github.com/3-manifolds/Spherogram/blob/2.4_as_released/.github/workflows/test.yml#L36
 ---
- .../python-modules/spherogram/default.nix     | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/development/python-modules/spherogram/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
-index 1589a8520e0f..7af4b90c6cef 100644
+index 7af4b90c6cef..0c927931e6f2 100644
 --- a/pkgs/development/python-modules/spherogram/default.nix
 +++ b/pkgs/development/python-modules/spherogram/default.nix
-@@ -14,6 +14,11 @@
-   networkx,
-   snappy-15-knots,
-   snappy-manifolds,
-+
-+  # tests
-+  runCommand,
-+  sage,
-+  writableTmpDirAsHomeHook,
- }:
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   python,
+   buildPythonPackage,
++  nix-update-script,
  
- buildPythonPackage rec {
-@@ -50,6 +55,25 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
+   # build-time dependencies
+   setuptools,
+@@ -74,6 +75,13 @@ buildPythonPackage rec {
+         touch $out
+       '';
  
-+  passthru.tests.sage =
-+    let
-+      sage' = sage.override {
-+        extraPythonPackages = ps: [ ps.spherogram ];
-+        requireSageTests = false;
-+      };
-+    in
-+    runCommand "spherogram-sage-tests"
-+      {
-+        nativeBuildInputs = [
-+          sage'
-+          writableTmpDirAsHomeHook
-+        ];
-+      }
-+      ''
-+        sage -python -m spherogram.test
-+        touch $out
-+      '';
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "(.*)_as_released"
++    ];
++  };
 +
    meta = {
      description = "Spherical diagrams for 3-manifold topology";
