@@ -1,77 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.0.224 -> 1.1.3
-Date: Mon, 05 Jan 2026 19:46:40 +0000
-Message-ID: <476964.c3711857455@nixpkgs.nixlore.dev>
-In-Reply-To: <476964@nixpkgs.nixlore.dev>
-References: <476964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lms: 3.73.0 -> 3.74.0
+Date: Mon, 05 Jan 2026 19:47:12 +0000
+Message-ID: <476938.merged.1767642432@nixpkgs.nixlore.dev>
+In-Reply-To: <476938@nixpkgs.nixlore.dev>
+References: <476938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476964#issuecomment-3711857455
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 476964`
-Commit: [`55c2c865cdf87e1d8a6b118fdbeb959d6b1e43e2`](https://github.com/NixOS/nixpkgs/commit/55c2c865cdf87e1d8a6b118fdbeb959d6b1e43e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55c2c865cdf87e1d8a6b118fdbeb959d6b1e43e2..pull/476964/head))
-Merge: [`c3fcbc84d329e61645780e5634d43e4723eb2423`](https://github.com/NixOS/nixpkgs/commit/c3fcbc84d329e61645780e5634d43e4723eb2423)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20726847870
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- opencode
-
----
-
-Error logs: `x86_64-darwin`
-
-opencode
-<pre>    status: undefined,
-    output: [
-  null, null, null
-],
-       pid: undefined,
-     error: [Circular],
-    stdout: null,
-    stderr: null,
-      code: &quot;ENOENT&quot;
-
-      at spawnSync (node:child_process:226:22)
-      at execFileSync (node:child_process:264:54)
-      at systemArchitectureSync (/nix/store/j4d51r2y6ap85az5q8m94p3km99jprpq-opencode-1.1.2/lib/opencode/dist/src/index.js:190868:46)
-      at is64bitSync (/nix/store/j4d51r2y6ap85az5q8m94p3km99jprpq-opencode-1.1.2/lib/opencode/dist/src/index.js:190894:54)
-      at /nix/store/j4d51r2y6ap85az5q8m94p3km99jprpq-opencode-1.1.2/lib/opencode/dist/src/index.js:190899:31
-note: missing sourcemaps for /nix/store/j4d51r2y6ap85az5q8m94p3km99jprpq-opencode-1.1.2/lib/opencode/dist/src/index.js
-note: consider bundling with &#x27;--sourcemap&#x27; to get unminified traces
-
-Bun v1.3.5 (macOS x64)
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/j4d51r2y6ap85az5q8m94p3km99jprpq-opencode-1.1.2/share/bash-completion/completions/opencode.bash&#x27; does not exist or has zero size</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Merged into master as 6e702e9e268000ce5c0e7f13a029b09634c66ae3.
