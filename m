@@ -1,31 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildPython*: extend overrideStdenvCompat to fixed-point arguments
-Date: Mon, 05 Jan 2026 18:59:37 +0000
-Message-ID: <477208.rc2662505838@nixpkgs.nixlore.dev>
-In-Reply-To: <477208.rc2662499185@nixpkgs.nixlore.dev>
-References: <477208@nixpkgs.nixlore.dev> <477208.rc2662499185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voicevox{,-engine}: 0.25.0 -> 0.25.1; voicevox-core: update modelVersion 0.16.1 -> 0.16.3
+Date: Mon, 05 Jan 2026 19:01:05 +0000
+Message-ID: <477191.rc2662509289@nixpkgs.nixlore.dev>
+In-Reply-To: <477191.rc2662417974@nixpkgs.nixlore.dev>
+References: <477191@nixpkgs.nixlore.dev> <477191.rc2662417974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477208#discussion_r2662505838
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477191#discussion_r2662509289
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -62,7 +62,7 @@ let
->            '';
->          in
->          if !(lib.isFunction args) && (args ? stdenv) then
-> -          applyMsgStdenvArg (f'.override { inherit (args) stdenv; } (removeAttrs args [ "stdenv" ]))
-> +          f'.override { stdenv = applyMsgStdenvArg args.stdenv; } (removeAttrs args [ "stdenv" ])
+> diff --git a/pkgs/by-name/vo/voicevox-core/package.nix b/pkgs/by-name/vo/voicevox-core/package.nix
+> @@ -22,7 +22,7 @@ in
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "voicevox-core";
+>    version = "0.16.2";
 
-> `<python package>.override` warning-free and make such warning [resolvable] via another override.
-
-This is a good point. Is this why you switch from `?` to `or null != null` in later commits? That's probably worth documenting as a comment.
-
----
-
-That said, the warning itself is part of the `stdenv` attr's _value_ thunk. So it should only print if this `stdenv` attr is evaluated.
-
-If we had a second override that shadowed `stdenv`, then this one should never get evaluated, so no warning is printed, right?
+Ah, I see. I'm looking back at https://github.com/NixOS/nixpkgs/pull/468859 and I'm curious why that PR was created when `voicevox-core` doesn't have an update script. Would another one be opened if we closed that?
