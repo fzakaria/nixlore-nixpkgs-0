@@ -1,17 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: fix cross build for windows platforms
-Date: Mon, 05 Jan 2026 13:56:52 +0000
-Message-ID: <476283.r3626939810@nixpkgs.nixlore.dev>
-In-Reply-To: <476283@nixpkgs.nixlore.dev>
-References: <476283@nixpkgs.nixlore.dev>
+Subject: Re: postgresql: not possible to upgrade from postgres 16 to 17 (new default on NixOS 25.11)
+Date: Mon, 05 Jan 2026 14:15:50 +0000
+Message-ID: <476263.c3710616295@nixpkgs.nixlore.dev>
+In-Reply-To: <476263@nixpkgs.nixlore.dev>
+References: <476263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476283#pullrequestreview-3626939810
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476263#issuecomment-3710616295
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@staticdev I'm not sure if your issue is the same as op's but it might be worth consulting this section on the stateVersion setting:
+https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
+namely:
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+> Do not change this value unless you have manually inspected all the changes it would make to your configuration, and migrated your data accordingly.
+
+Which means I think this behavior is expected - the user needs to migrate their data if they're going to change system.stateVersion and this shouldn't be handled by Nix.
