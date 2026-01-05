@@ -1,27 +1,27 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nginx-language-server: pin lsprotocol and pygls
-Date: Mon, 05 Jan 2026 22:11:51 +0000
-Message-ID: <477297.patch.0bf3307a7bf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] systemd-language-server: pin lsprotocol and pygls
+Date: Mon, 05 Jan 2026 22:11:52 +0000
+Message-ID: <477297.patch.de01d2a4c741@nixpkgs.nixlore.dev>
 In-Reply-To: <477297@nixpkgs.nixlore.dev>
 References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/0bf3307a7bf742dbb9f9e129f5fd66aaf7652be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/de01d2a4c7416405f2ab44caf4f7935b2fb53f54
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ng/nginx-language-server/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../sy/systemd-language-server/package.nix       | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ng/nginx-language-server/package.nix b/pkgs/by-name/ng/nginx-language-server/package.nix
-index 84f38ac203db..c2e8a2ae8b2d 100644
---- a/pkgs/by-name/ng/nginx-language-server/package.nix
-+++ b/pkgs/by-name/ng/nginx-language-server/package.nix
+diff --git a/pkgs/by-name/sy/systemd-language-server/package.nix b/pkgs/by-name/sy/systemd-language-server/package.nix
+index c0b4d6587375..f7b9fb1791c1 100644
+--- a/pkgs/by-name/sy/systemd-language-server/package.nix
++++ b/pkgs/by-name/sy/systemd-language-server/package.nix
 @@ -6,7 +6,15 @@
-   nix-update-script,
+   pandoc,
  }:
  
 -python3Packages.buildPythonApplication rec {
@@ -34,11 +34,11 @@ index 84f38ac203db..c2e8a2ae8b2d 100644
 +  );
 +in
 +pythonPackages.buildPythonApplication rec {
-   pname = "nginx-language-server";
-   version = "0.9.0";
+   pname = "systemd-language-server";
+   version = "0.3.5";
    pyproject = true;
-@@ -18,7 +26,7 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-v9+Y8NBvN8HvTdNrK9D9YQuqDB3olIu5LfYapjlVlAM=";
+@@ -18,14 +26,14 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-QRd2mV4qRh4OfVJ2/5cOm3Wh8ydsLTG9Twp346DHjs0=";
    };
  
 -  build-system = with python3Packages; [
@@ -46,12 +46,20 @@ index 84f38ac203db..c2e8a2ae8b2d 100644
      poetry-core
    ];
  
-@@ -26,7 +34,7 @@ python3Packages.buildPythonApplication rec {
-     "pydantic"
+   pythonRelaxDeps = [
+     "lxml"
    ];
- 
 -  dependencies = with python3Packages; [
 +  dependencies = with pythonPackages; [
-     crossplane
-     lsprotocol
-     pydantic
+     lxml
+     pygls
+   ];
+@@ -34,7 +42,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeCheckInputs = [
+     pandoc
+-    python3Packages.pytestCheckHook
++    pythonPackages.pytestCheckHook
+   ];
+ 
+   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
