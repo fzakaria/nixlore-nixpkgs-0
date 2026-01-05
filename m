@@ -1,63 +1,60 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] beets: test disabling plugins
-Date: Mon, 05 Jan 2026 09:00:52 +0000
-Message-ID: <477084.patch.a615e9dcab27@nixpkgs.nixlore.dev>
-In-Reply-To: <477084@nixpkgs.nixlore.dev>
-References: <477084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuf: cleanup
+Date: Mon, 05 Jan 2026 09:06:57 +0000
+Message-ID: <477083.c3709526547@nixpkgs.nixlore.dev>
+In-Reply-To: <477083@nixpkgs.nixlore.dev>
+References: <477083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477084/commits/a615e9dcab270852e0e31fe92e91e714a887d171
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477083#issuecomment-3709526547
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/beets/default.nix          | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-index ac0f2718be3f..4fe0608dc154 100644
---- a/pkgs/development/python-modules/beets/default.nix
-+++ b/pkgs/development/python-modules/beets/default.nix
-@@ -106,6 +106,7 @@
- 
-   # passthru.tests
-   runCommand,
-+  beets,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -500,6 +501,32 @@ buildPythonPackage (finalAttrs: {
-           };
-         }
-       );
-+      # Test that disabling
-+      with-mpd-plugins-disabled = beets.override {
-+        pluginOverrides = {
-+          # These two plugins require mpd2 Python dependency. If they are
-+          # disabled, this dependency shouldn't be pulled, and the `runCommand`
-+          # test below should fail with a `ModuleNotFoundError`
-+          mpdstats.enable = false;
-+          mpdupdate.enable = false;
-+        };
-+      };
-+      mpd-plugins-really-disabled = runCommand "beets-mpd-plugins-disabled-test" { } ''
-+        set -euo pipefail
-+        export HOME=$(mktemp -d)
-+        mkdir $out
-+
-+        cat << EOF > $out/config.yaml
-+        plugins:
-+          - mpdstats
-+        EOF
-+        ${finalAttrs.finalPackage.passthru.tests.with-mpd-plugins-disabled}/bin/beet \
-+          -c $out/config.yaml \
-+          --help 2> $out/help-stderr || true
-+        ${finalAttrs.finalPackage.passthru.tests.with-mpd-plugins-disabled}/bin/beet \
-+          -c $out/config.yaml \
-+          mpdstats --help 2> $out/mpdstats-help-stderr || true
-+      '';
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477083 --package python314Packages.tuf --package python3Packages.tuf`
+Commit: `f07e428eb06efc0e2259f431ea65c3190f5f0bba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tuf
+- python314Packages.tuf.dist (python314Packages.tuf.dist.dist)
+- python3Packages.tuf
+- python3Packages.tuf.dist (python3Packages.tuf.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tuf
+- python314Packages.tuf.dist (python314Packages.tuf.dist.dist)
+- python3Packages.tuf
+- python3Packages.tuf.dist (python3Packages.tuf.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tuf
+- python314Packages.tuf.dist (python314Packages.tuf.dist.dist)
+- python3Packages.tuf
+- python3Packages.tuf.dist (python3Packages.tuf.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tuf
+- python314Packages.tuf.dist (python314Packages.tuf.dist.dist)
+- python3Packages.tuf
+- python3Packages.tuf.dist (python3Packages.tuf.dist.dist)
