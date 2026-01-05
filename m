@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: unpin google-genai; home-assistant-component-tests.google_generative_ai_conversation: disable non-robust test
-Date: Mon, 05 Jan 2026 11:32:03 +0000
-Message-ID: <476624.closed.1767612723@nixpkgs.nixlore.dev>
-In-Reply-To: <476624@nixpkgs.nixlore.dev>
-References: <476624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.14.3 -> 0.14.4
+Date: Mon, 05 Jan 2026 11:34:37 +0000
+Message-ID: <476763.c3710067351@nixpkgs.nixlore.dev>
+In-Reply-To: <476763@nixpkgs.nixlore.dev>
+References: <476763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476624
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476763#issuecomment-3710067351
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476763`
+Commit: `7bdf5978cddbe5e93874d2109cefa8194fcd854e`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
