@@ -1,51 +1,35 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.pscript: migrate to finalAttrs
-Date: Mon, 05 Jan 2026 20:15:17 +0000
-Message-ID: <477264.patch.36472c9fd95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python314Packages.pscript: fix build
+Date: Mon, 05 Jan 2026 20:15:18 +0000
+Message-ID: <477264.patch.a55a53d9a124@nixpkgs.nixlore.dev>
 In-Reply-To: <477264@nixpkgs.nixlore.dev>
 References: <477264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477264/commits/36472c9fd95cb4c10b810e903f3a5f2aee4756ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477264/commits/a55a53d9a124299c1fd3d6e56a5f71b379af2cb9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pscript/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pscript/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pscript/default.nix b/pkgs/development/python-modules/pscript/default.nix
-index c6b812c7368a..542339c6caef 100644
+index 542339c6caef..73fa29f5748d 100644
 --- a/pkgs/development/python-modules/pscript/default.nix
 +++ b/pkgs/development/python-modules/pscript/default.nix
-@@ -7,7 +7,7 @@
-   nodejs,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pscript";
-   version = "0.8.0";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "flexxui";
-     repo = "pscript";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
+@@ -19,6 +19,12 @@ buildPythonPackage (finalAttrs: {
      hash = "sha256-pqjig3dFJ4zfpor6TT6fiBMS7lAtJE/bAYbzl46W/YY=";
    };
  
-@@ -41,8 +41,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python to JavaScript compiler";
-     homepage = "https://pscript.readthedocs.io";
--    changelog = "https://github.com/flexxui/pscript/blob/${src.tag}/docs/releasenotes.rst";
-+    changelog = "https://github.com/flexxui/pscript/blob/${finalAttrs.src.tag}/docs/releasenotes.rst";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ matthiasbeyer ];
-   };
--}
-+})
++  postPatch = ''
++    # https://github.com/flexxui/pscript/pull/77
++    substituteInPlace pscript/commonast.py \
++      --replace-fail "ast.Ellipsis" "ast.Constant"
++  '';
++
+   build-system = [ flit-core ];
+ 
+   nativeCheckInputs = [
