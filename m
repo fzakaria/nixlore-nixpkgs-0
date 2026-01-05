@@ -1,39 +1,53 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyrun-provider: set meta.mainProgram
-Date: Mon, 05 Jan 2026 20:52:53 +0000
-Message-ID: <477274.c3712046224@nixpkgs.nixlore.dev>
-In-Reply-To: <477274@nixpkgs.nixlore.dev>
-References: <477274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] signal-desktop: determine SOURCE_DATE_EPOCH via git and disable automatic updates
+Date: Mon, 05 Jan 2026 20:53:45 +0000
+Message-ID: <477277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477274#issuecomment-3712046224
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477277
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 477274`
-Commit: [`d7277d2c0256fb764e237f71845e0083e459967a`](https://github.com/NixOS/nixpkgs/commit/d7277d2c0256fb764e237f71845e0083e459967a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7277d2c0256fb764e237f71845e0083e459967a..pull/477274/head))
-Merge: [`b5441d21459409158ac7b42996bff801cc0f34a0`](https://github.com/NixOS/nixpkgs/commit/b5441d21459409158ac7b42996bff801cc0f34a0)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/bandithedoge/nixpkgs-review-gha/actions/runs/20728546849
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- anyrun
-- anyrun-provider
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- anyrun
-- anyrun-provider
+GitHub: https://github.com/NixOS/nixpkgs/pull/477277
+base-commit: fb17e1809986a38e804019aef88b64bc83c34a01
