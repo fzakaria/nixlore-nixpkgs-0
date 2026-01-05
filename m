@@ -1,55 +1,53 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmstudio: fix icons on Linux
-Date: Mon, 05 Jan 2026 06:24:06 +0000
-Message-ID: <477050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmstudio: fix icons on Linux
+Date: Mon, 05 Jan 2026 06:24:07 +0000
+Message-ID: <477050.patch.ac46ef950c3b@nixpkgs.nixlore.dev>
+In-Reply-To: <477050@nixpkgs.nixlore.dev>
+References: <477050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477050/commits/ac46ef950c3be8763f3562cc726cc3fff4df6f2f
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #472916 .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/lm/lmstudio/linux.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477050
-base-commit: 4978a37c9ff1809794c12f915afcb6d6313ed4e5
+diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
+index 5b6e09171819..054bb7b900c3 100644
+--- a/pkgs/by-name/lm/lmstudio/linux.nix
++++ b/pkgs/by-name/lm/lmstudio/linux.nix
+@@ -9,6 +9,7 @@
+   stdenv,
+   lib,
+   passthru,
++  graphicsmagick,
+ }:
+ let
+   src = fetchurl { inherit url hash; };
+@@ -24,11 +25,21 @@ appimageTools.wrapType2 {
+     passthru
+     ;
+ 
++  nativeBuildInputs = [ graphicsmagick ];
++
+   extraPkgs = pkgs: [ pkgs.ocl-icd ];
+ 
+   extraInstallCommands = ''
+     mkdir -p $out/share/applications
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++
++    # setup icons (see https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=lmstudio#n55 for how Arch solved this; approach adapted to here)
++    src_icon="${appimageContents}/usr/share/icons/hicolor/0x0/apps/lm-studio.png"
++    sizes=("16x16" "32x32" "48x48" "64x64" "128x128" "256x256")
++    for size in "''${sizes[@]}"; do
++      install -dm755 "$out/share/icons/hicolor/$size/apps"
++      gm convert "$src_icon" -resize "$size" "$out/share/icons/hicolor/$size/apps/lm-studio.png"
++    done
++
+     install -m 444 -D ${appimageContents}/lm-studio.desktop -t $out/share/applications
+ 
+     # Rename the main executable from lmstudio to lm-studio
