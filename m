@@ -1,15 +1,17 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 10.5.1 -> 10.6.0
-Date: Mon, 05 Jan 2026 10:14:28 +0000
-Message-ID: <474845.c3709793980@nixpkgs.nixlore.dev>
-In-Reply-To: <474845@nixpkgs.nixlore.dev>
-References: <474845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
+Date: Mon, 05 Jan 2026 13:49:01 +0000
+Message-ID: <475019.c3710495916@nixpkgs.nixlore.dev>
+In-Reply-To: <475019@nixpkgs.nixlore.dev>
+References: <475019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474845#issuecomment-3709793980
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#issuecomment-3710495916
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the backport of the 10.5.1 PR wasn't merged yet so it failed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6237
