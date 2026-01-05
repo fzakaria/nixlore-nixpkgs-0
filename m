@@ -1,19 +1,21 @@
-From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outfox: 0.5.0-pre042 -> 0.5.0-pre043
-Date: Mon, 05 Jan 2026 19:46:05 +0000
-Message-ID: <477218.r3628200484@nixpkgs.nixlore.dev>
-In-Reply-To: <477218@nixpkgs.nixlore.dev>
-References: <477218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm: fix build
+Date: Mon, 05 Jan 2026 19:46:12 +0000
+Message-ID: <477234.r3628200784@nixpkgs.nixlore.dev>
+In-Reply-To: <477234@nixpkgs.nixlore.dev>
+References: <477234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477218#pullrequestreview-3628200484
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477234#pullrequestreview-3628200784
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested, it works for me! I think it's fine to drop the 32 bit version for now, if the next release includes those they can always be added back.
+Nice! This build issue has been affecting me too.
 
-Reviewed-by: Maxwell-lt <Maxwell-lt@users.noreply.github.com>
+#476258 is actually a pretty cool example of the nixpkgs packaging process identifying that bug and seeing an upstream patch come together so quickly. Nice work everyone!
+
+Reviewed-by: josh <josh@users.noreply.github.com>
