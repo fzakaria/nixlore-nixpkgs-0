@@ -1,53 +1,27 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] func: 1.16.2 -> 1.20.1
-Date: Mon, 05 Jan 2026 14:02:59 +0000
-Message-ID: <477159.patch.156b33dcbb52@nixpkgs.nixlore.dev>
-In-Reply-To: <477159@nixpkgs.nixlore.dev>
-References: <477159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdelay: init at 1.0.4
+Date: Mon, 05 Jan 2026 14:03:21 +0000
+Message-ID: <477142.rc2661604629@nixpkgs.nixlore.dev>
+In-Reply-To: <477142.patch.6868ec29ec62@nixpkgs.nixlore.dev>
+References: <477142@nixpkgs.nixlore.dev> <477142.patch.6868ec29ec62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477159/commits/156b33dcbb522e663485eda769406b858356b762
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477142#discussion_r2661604629
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/func/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/qd/qdelay/package.nix b/pkgs/by-name/qd/qdelay/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +
+> +  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +    --replace-fail 'COPY_PLUGIN_AFTER_BUILD TRUE' 'COPY_PLUGIN_AFTER_BUILD FALSE'
 
-diff --git a/pkgs/by-name/fu/func/package.nix b/pkgs/by-name/fu/func/package.nix
-index a2a5b15cd8ef..8bbbd2f9dd96 100644
---- a/pkgs/by-name/fu/func/package.nix
-+++ b/pkgs/by-name/fu/func/package.nix
-@@ -10,24 +10,24 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "func";
--  version = "1.16.2";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "func";
-     tag = "knative-v${finalAttrs.version}";
--    hash = "sha256-nbS7X5WPu+WBtPUKShE5aWve5m2gw2naQQzNeG7pbGM=";
-+    hash = "sha256-SYqkWE7dVFy6stibcWayU2J+oIFIfwNDoK6TzchgBzo=";
-   };
- 
--  vendorHash = "sha256-Gn+nyck/VOwf8iKPeyLvsPWOpfdN/maUcQOLFAU0oic=";
-+  vendorHash = "sha256-F/TQ1QwfQfum1DOY2xrzpTlm7jvuJQUjtBLY6pZfTh8=";
- 
-   subPackages = [ "cmd/func" ];
- 
-   ldflags = [
--    "-X knative.dev/func/pkg/app.vers=v${finalAttrs.version}"
-+    "-X knative.dev/func/pkg/version.Vers=v${finalAttrs.version}"
-     "-X main.date=19700101T000000Z"
--    "-X knative.dev/func/pkg/app.hash=${finalAttrs.version}"
--    "-X knative.dev/func/pkg/app.kver=${finalAttrs.src.tag}"
-+    "-X knative.dev/func/pkg/version.Hash=${finalAttrs.version}"
-+    "-X knative.dev/func/pkg/version.Kver=${finalAttrs.src.tag}"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
+Are you sure it is impossible to use a cmake flag for this?
