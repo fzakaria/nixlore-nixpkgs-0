@@ -1,43 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] netron: 8.7.8 -> 8.8.0
-Date: Mon, 05 Jan 2026 20:58:52 +0000
-Message-ID: <477278.patch.df2c7b32db10@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] prometheus-qbittorrent-exporter: 1.12.1 -> 1.13.0
+Date: Mon, 05 Jan 2026 20:58:53 +0000
+Message-ID: <477278.patch.efaadfe097c9@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/df2c7b32db10b5d3729186a43f916463261469b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/efaadfe097c916a49e039ec9514ffe2e252d326e
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f298aa2c481d0ee3f3f4688f085168926606c21)
+(cherry picked from commit 38156a8b923e859dbd53a8d35bf931a0ab793e33)
 ---
- pkgs/by-name/ne/netron/package.nix | 6 +++---
+ pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
-index ab91cb264f7c..98d22a6294e0 100644
---- a/pkgs/by-name/ne/netron/package.nix
-+++ b/pkgs/by-name/ne/netron/package.nix
-@@ -16,16 +16,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "netron";
--  version = "8.7.8";
-+  version = "8.8.0";
+diff --git a/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix
+index f3ddde0e40e4..08b3c0e5969c 100644
+--- a/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix
+@@ -6,17 +6,17 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "prometheus-qbittorrent-exporter";
+-  version = "1.12.1";
++  version = "1.13.0";
  
    src = fetchFromGitHub {
-     owner = "lutzroeder";
-     repo = "netron";
+     owner = "martabal";
+     repo = "qbittorrent-exporter";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Q5Pj086Sd4YfO0+6EepZ2dwN/Ao56lAu792pB9SQqVQ=";
-+    hash = "sha256-sArT0xYJPY48TEIZTIUXR2v6Kf1cGaZT/GpQmTQOXRo=";
+-    hash = "sha256-9J4nGG52M7SSeXigLBJK/dqXRvSpPqOGRJ8BQx7+1eU=";
++    hash = "sha256-ivHTGj2+6c23KW5aT5a8NFzUxV13u0y9UnHttZYTkuA=";
    };
+   sourceRoot = "${finalAttrs.src.name}/src";
  
--  npmDepsHash = "sha256-tbgEpg3+BXYRhlLdOqSqDW9i7wfV0cm7d3QHxAUHVUc=";
-+  npmDepsHash = "sha256-x5ExZ4YaO9BUZ570NYJE0tS4QDc22DqW2pFYvABmPnM=";
+-  vendorHash = "sha256-jJmhRnjioeTq9Uol0lYLChPi4O1D9JnGqN7q1XK36yE=";
++  vendorHash = "sha256-FHKt2QpvianVVbAJUcaou/+Ok69a8NbkM7ymVgxUi0I=";
  
-   nativeBuildInputs = [ jq ];
- 
+   ldflags = [
+     "-s"
