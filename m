@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-clasp: fix postInstall rm on missing symlinks
-Date: Mon, 05 Jan 2026 04:11:51 +0000
-Message-ID: <476952.rc2660235737@nixpkgs.nixlore.dev>
-In-Reply-To: <476952.patch.9f0290b050ab@nixpkgs.nixlore.dev>
-References: <476952@nixpkgs.nixlore.dev> <476952.patch.9f0290b050ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gkermit: init at 2.01
+Date: Mon, 05 Jan 2026 04:13:06 +0000
+Message-ID: <477027.rc2660236969@nixpkgs.nixlore.dev>
+In-Reply-To: <477027.patch.8c669fad1e00@nixpkgs.nixlore.dev>
+References: <477027@nixpkgs.nixlore.dev> <477027.patch.8c669fad1e00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476952#discussion_r2660235737
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477027#discussion_r2660236969
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-clasp/package.nix b/pkgs/by-name/go/google-clasp/package.nix
-> @@ -19,9 +19,9 @@ buildNpmPackage rec {
+> diff --git a/pkgs/by-name/gk/gkermit/package.nix b/pkgs/by-name/gk/gkermit/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
->    # `npm run build` tries installing clasp globally
->    npmBuildScript = [ "compile" ];
-> -  # Remove dangling symlink of a dependency
-> +  # Remove dangling symlinks if they exist (npm prune may have already removed them)
->    postInstall = ''
-> -    rm $out/lib/node_modules/@google/clasp/node_modules/.bin/sshpk-{verify,sign,conv}
-> +    rm -f $out/lib/node_modules/@google/clasp/node_modules/.bin/sshpk-{verify,sign,conv}
->    '';
+> +  '';
+> +
+> +  buildPhase = ''
+> +    ${lib.getExe buildPackages.stdenv.cc} -DPOSIX -o gwart gwart.c
+> +    ./gwart gproto.w gproto.c
+> +    ${lib.getExe stdenv.cc} -DPOSIX -DNEEDUNISTD -o gkermit \
+> +      gproto.c gkermit.c gunixio.c gcmdline.c
+> +  '';
 
-You can simply drop this
+instead of manually recreating the buildPhase to pass flags, you can just set `env.NIX_CFLAGS_COMPILE = "-DPOSIX -DNEEDUNISTD";`
