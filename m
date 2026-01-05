@@ -1,57 +1,98 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cleanvision: 0.3.6 -> 0.3.7
-Date: Mon, 05 Jan 2026 23:53:21 +0000
-Message-ID: <477316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cleanvision: 0.3.6 -> 0.3.7
+Date: Mon, 05 Jan 2026 23:53:22 +0000
+Message-ID: <477316.patch.5a58f21e1c44@nixpkgs.nixlore.dev>
+In-Reply-To: <477316@nixpkgs.nixlore.dev>
+References: <477316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477316/commits/5a58f21e1c44cb12e99629545c415826c20f9835
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/cleanlab/cleanvision/compare/v0.3.6...v0.3.7
+
 Changelog: https://github.com/cleanlab/cleanvision/releases/tag/v0.3.7
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/cleanvision/default.nix    | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477316
-base-commit: 1edca39caf54476e065f18348a4c821cb54c5614
+diff --git a/pkgs/development/python-modules/cleanvision/default.nix b/pkgs/development/python-modules/cleanvision/default.nix
+index 806a9c03060f..bef73aaace86 100644
+--- a/pkgs/development/python-modules/cleanvision/default.nix
++++ b/pkgs/development/python-modules/cleanvision/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonAtLeast,
+ 
+   # build-system
+   setuptools,
+@@ -22,18 +23,19 @@
+   psutil,
+   pytestCheckHook,
+   torchvision,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cleanvision";
+-  version = "0.3.6";
++  version = "0.3.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cleanlab";
+     repo = "cleanvision";
+-    tag = "v${version}";
+-    hash = "sha256-QAydDqLJx/jYKXqxRUElTdM5dOFA6nZag8rNAjPZjRg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-L28HfvUzpZyKuG5wp3fTTHJN4Tq0HtZM+s9/7onMTDM=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -56,24 +58,32 @@ buildPythonPackage rec {
+     psutil
+     pytestCheckHook
+     torchvision
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   disabledTests = [
+     # Requires accessing s3 (online)
+     "test_s3_dataset"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # TypeError: Pickler._batch_setitems() takes 2 positional arguments but 3 were given
++    "test_build_hf_dataset"
++    "test_hf_dataset_run"
++    "test_visualize_indices_hf"
++    "test_visualize_sample_images_hf_dataset"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
++    "test_image_sets"
++    "test_imagelab_run"
++    "test_individual_images"
+   ];
+ 
+   meta = {
+     description = "Automatically find issues in image datasets and practice data-centric computer vision";
+     homepage = "https://github.com/cleanlab/cleanvision";
+-    changelog = "https://github.com/cleanlab/cleanvision/releases/tag/v${version}";
++    changelog = "https://github.com/cleanlab/cleanvision/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+-    # Fatal Python error: Aborted
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+-}
++})
