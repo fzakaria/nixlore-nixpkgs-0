@@ -1,17 +1,17 @@
-From: "NicoWeio" <NicoWeio@users.noreply.github.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thunderbird: add languagePacks config
-Date: Sun, 04 Jan 2026 22:33:57 +0000
-Message-ID: <473129.c3708487251@nixpkgs.nixlore.dev>
-In-Reply-To: <473129@nixpkgs.nixlore.dev>
-References: <473129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.53.0 -> 0.54.1
+Date: Mon, 05 Jan 2026 16:58:51 +0000
+Message-ID: <473171.r3627667308@nixpkgs.nixlore.dev>
+In-Reply-To: <473171@nixpkgs.nixlore.dev>
+References: <473171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473129#issuecomment-3708487251
-X-GitHub-Login: NicoWeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473171#pullrequestreview-3627667308
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if editing the PR description actually sent out the @mentions, so I'll drop them once more. Sorry if this ends up pinging you a second time.
+Approved.
 
-@booxter @lovesegfault @nbp @vcunat
+Reviewed-by: nokazn <nokazn@users.noreply.github.com>
