@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tuf: allow build with current hatchling
-Date: Mon, 05 Jan 2026 01:22:51 +0000
-Message-ID: <476919.c3708647952@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 01:23:52 +0000
+Message-ID: <476919.c3708649223@nixpkgs.nixlore.dev>
 In-Reply-To: <476919@nixpkgs.nixlore.dev>
 References: <476919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476919#issuecomment-3708647952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476919#issuecomment-3708649223
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,10 +20,12 @@ Command: `nixpkgs-review pr 476919`
 Commit: `be2a4ec4350fa35e8d71cbdc895fca94eb8afc3d`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :x: 8 packages failed to build:
 
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python314Packages.kagglehub
 - python314Packages.kagglehub.dist
 - python314Packages.model-signing
