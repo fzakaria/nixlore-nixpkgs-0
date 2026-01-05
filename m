@@ -1,49 +1,93 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dua: 2.32.2 -> 2.33.0
-Date: Mon, 05 Jan 2026 19:41:51 +0000
-Message-ID: <477253.patch.17a8505f27e3@nixpkgs.nixlore.dev>
-In-Reply-To: <477253@nixpkgs.nixlore.dev>
-References: <477253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: Fix build issues with GCC 15
+Date: Mon, 05 Jan 2026 19:43:59 +0000
+Message-ID: <477239.c3711849861@nixpkgs.nixlore.dev>
+In-Reply-To: <477239@nixpkgs.nixlore.dev>
+References: <477239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477253/commits/17a8505f27e3422de06320348c5e9ef87840686c
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477239#issuecomment-3711849861
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Byron/dua-cli/releases/tag/v2.33.0
-Diff: https://github.com/Byron/dua-cli/compare/v2.32.2...v2.33.0
----
- pkgs/by-name/du/dua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
-index d86c9a566447..09711f351e85 100644
---- a/pkgs/by-name/du/dua/package.nix
-+++ b/pkgs/by-name/du/dua/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dua";
--  version = "2.32.2";
-+  version = "2.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "Byron";
-     repo = "dua-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MB5uePy32jTvOtkQKcP9peFPqwR68E+NZ7UGMuLx8Eo=";
-+    hash = "sha256-3Mlhz+vYeDSoVLuBFAtgJxrECwUchSWIusrLKqhxU30=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-6H0x6I3nkCezu4/Hguv0XTdl+3QiyPL8Ue1rqTQU7VA=";
-+  cargoHash = "sha256-85I+rWomp+2G1DLbwowHDSrRm6dS4b99Ia24ffY7Fnk=";
- 
-   checkFlags = [
-     # Skip interactive tests
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477239`
+Commit: [`40a89158ab89186e29790ec868278a45f7b475c8`](https://github.com/NixOS/nixpkgs/commit/40a89158ab89186e29790ec868278a45f7b475c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40a89158ab89186e29790ec868278a45f7b475c8..pull/477239/head))
+Merge: [`8aa93d7ea98812ae3f4ea45385da1258746e7226`](https://github.com/NixOS/nixpkgs/commit/8aa93d7ea98812ae3f4ea45385da1258746e7226)
+
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/20725787172
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-477239-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/7hz5r3d21xv0pizrag4biiv20hndcdfx-atuin-desktop-0.2.11
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-477239-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/rf4d13bj48s6mndm993rx2knn7b9ymcm-atuin-desktop-0.2.11
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-477239-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/6mgsxjz5fj4a5wn33q151dyvasvckf2l-atuin-desktop-0.2.11
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-477239-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/4zr3cy5ay3fa2b4ss3lvl5dyvsc6ii4s-atuin-desktop-0.2.11
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atuin-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atuin-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atuin-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atuin-desktop
