@@ -1,39 +1,41 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python314Packages.accelerate: disable failing tests
-Date: Mon, 05 Jan 2026 19:06:52 +0000
-Message-ID: <477241.patch.0632c8b268bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.llm-ollama: 0.14.0 -> 0.15.1
+Date: Mon, 05 Jan 2026 19:06:53 +0000
+Message-ID: <477241.patch.1ec3eafdaa4c@nixpkgs.nixlore.dev>
 In-Reply-To: <477241@nixpkgs.nixlore.dev>
 References: <477241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477241/commits/0632c8b268bd49a96e73e250255f61fea0ac3110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477241/commits/1ec3eafdaa4c03d4f19a174b0f90b16bbe15fe30
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CHANGELOG: https://github.com/taketwo/llm-ollama/releases/tag/0.15.1
+DIFF: https://github.com/taketwo/llm-ollama/compare/0.14.0...0.15.1
 ---
- pkgs/development/python-modules/accelerate/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/llm-ollama/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index 3ad999e18178..811eb965dd0c 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -162,7 +162,15 @@ buildPythonPackage rec {
-   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-     # RuntimeError: torch_shm_manager: execl failed: Permission denied
-     "CheckpointTest"
--  ];
-+  ]
-+  ++
-+    lib.optionals
-+      (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (pythonAtLeast "3.14"))
-+      [
-+        # https://github.com/huggingface/accelerate/issues/3899
-+        "test_accelerate_test"
-+        "test_cpu"
-+      ];
+diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
+index 315627c2a88e..f9ea4c7feec2 100644
+--- a/pkgs/development/python-modules/llm-ollama/default.nix
++++ b/pkgs/development/python-modules/llm-ollama/default.nix
+@@ -22,14 +22,14 @@
  
-   disabledTestPaths = lib.optionals (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64)) [
-     # numerous instances of torch.multiprocessing.spawn.ProcessRaisedException:
+ buildPythonPackage rec {
+   pname = "llm-ollama";
+-  version = "0.14.0";
++  version = "0.15.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "taketwo";
+     repo = "llm-ollama";
+     tag = version;
+-    hash = "sha256-8ELjUpHaIC8BOcmyQNeyQDPxQ5vO4Pj6FFnHFhvP+r0=";
++    hash = "sha256-iSLLFC+kYcKq6VOYspkgUyTobU6qUs7FxoAXBmm8H44=";
+   };
+ 
+   build-system = [ setuptools ];
