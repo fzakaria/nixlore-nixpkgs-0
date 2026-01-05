@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lance-namespace-urllib3-client: 0.4.0 -> 0.4.4
-Date: Mon, 05 Jan 2026 08:29:00 +0000
-Message-ID: <476963.merged.1767601740@nixpkgs.nixlore.dev>
-In-Reply-To: <476963@nixpkgs.nixlore.dev>
-References: <476963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.3.0 -> 0.3.1
+Date: Mon, 05 Jan 2026 08:29:43 +0000
+Message-ID: <477044.merged.1767601783@nixpkgs.nixlore.dev>
+In-Reply-To: <477044@nixpkgs.nixlore.dev>
+References: <477044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477044
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 959013554c320a5c514df00f595f971b933bd32d.
+Merged into master as a7d6e523ff601312047473542d8a26c3c57cc984.
