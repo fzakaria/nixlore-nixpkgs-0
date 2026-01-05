@@ -1,33 +1,39 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] freepv: fix build with cmake4
-Date: Mon, 05 Jan 2026 20:59:34 +0000
-Message-ID: <477278.patch.64e715e0527d@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] edmarketconnector: 6.0.0 -> 6.0.2
+Date: Mon, 05 Jan 2026 20:59:35 +0000
+Message-ID: <477278.patch.c53ec4ccf015@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/64e715e0527d6cdc8a198e74772942142ea087d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/c53ec4ccf01511ceac0abce8ce1ae8f4743997cd
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b747ff1862902df87edd29d599edc886101b4f1c)
+(cherry picked from commit dda3062b89f2c53f23f39caa6b58336ad7477a4c)
 ---
- pkgs/by-name/fr/freepv/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ed/edmarketconnector/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freepv/package.nix b/pkgs/by-name/fr/freepv/package.nix
-index 82132fc3f677..61d1dfeb005a 100644
---- a/pkgs/by-name/fr/freepv/package.nix
-+++ b/pkgs/by-name/fr/freepv/package.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
+index a69139a8f7db..dbf80a4205c8 100644
+--- a/pkgs/by-name/ed/edmarketconnector/package.nix
++++ b/pkgs/by-name/ed/edmarketconnector/package.nix
+@@ -24,13 +24,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edmarketconnector";
+-  version = "6.0.0";
++  version = "6.0.2";
  
-   postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 2.4.0)" "cmake_minimum_required(VERSION 3.10)"
-+
-     sed -i -e '/GECKO/d' CMakeLists.txt
-     sed -i -e '/mozilla/d' src/CMakeLists.txt
-     sed -i -e '1i \
+   src = fetchFromGitHub {
+     owner = "EDCD";
+     repo = "EDMarketConnector";
+     tag = "Release/${finalAttrs.version}";
+-    hash = "sha256-FByD4JC/MZ++LcA6tWgvLpZs76Os8KZuv0quG8yW0kw=";
++    hash = "sha256-/Te7PTM/t+uN5v1DDa7zgQsVcy4CDMRSxvPqt1OwcW4=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
