@@ -1,78 +1,50 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] doc/python: document fixed-point arguments (#271387)
-Date: Mon, 05 Jan 2026 13:27:40 +0000
-Message-ID: <477149.patch.146bc8dcb2c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python.section.md: List finalAttrs.passthru only attributes
+Date: Mon, 05 Jan 2026 13:27:41 +0000
+Message-ID: <477149.patch.7dfebf9c9611@nixpkgs.nixlore.dev>
 In-Reply-To: <477149@nixpkgs.nixlore.dev>
 References: <477149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149/commits/146bc8dcb2c41f221b277042b8f6a9139947c3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149/commits/7dfebf9c96112a4e68dedb093d48a5fc1af65012
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/python.section.md | 34 ++++++++++++++++++++++
- doc/redirects.json                         |  3 ++
- 2 files changed, 37 insertions(+)
+ doc/languages-frameworks/python.section.md | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 23a03b8c259e..6472c3f57789 100644
+index 6472c3f57789..990b12d3a9db 100644
 --- a/doc/languages-frameworks/python.section.md
 +++ b/doc/languages-frameworks/python.section.md
-@@ -207,6 +207,40 @@ following are specific to `buildPythonPackage`:
- * `setupPyGlobalFlags ? []`: List of flags passed to `setup.py` command.
- * `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
+@@ -241,6 +241,27 @@ buildPythonPackage (finalAttrs: {
  
-+##### Using fixed-point arguments {#buildpythonpackage-fixed-point-arguments}
+ See the [general documentation on fixed-point arguments](#chap-build-helpers-finalAttrs) for more details on the benefits of this pattern.
+ 
++::: {.note}
 +
-+Both `buildPythonPackage` and `buildPythonApplication` support [fixed-point arguments](#chap-build-helpers-finalAttrs), similar to `stdenv.mkDerivation`.
-+This allows you to reference the final attributes of the derivation.
++Some `buildPythonPackage`/`buildPythonApplication` arguments are passed down indirectly to `stdenv.mkDerivation` via `passthru`.
++Therefore the final states of these attributes can be accessed via `finalAttrs.passthru.${name}`, and they can be overridden via [`<pkg>.overrideAttrs`](#sec-pkg-overrideAttrs) under the `passthru` attribute.
++Such arguments include:
 +
-+Instead of using `rec`:
++- `disabled`
++- `pyproject`
++- `format`
++- `build-system`
++- `dependencies`
++- `optional-dependencies`
 +
-+```nix
-+buildPythonPackage rec {
-+  pname = "pyspread";
-+  version = "2.4";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-...";
-+  };
-+}
-+```
++<!--
++TODO(@doronbehar): When `.overridePythonAttrs` will be removed, the above text might need to be revised. See:
 +
-+You can use the `finalAttrs` pattern:
-+
-+```nix
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyspread";
-+  version = "2.4";
-+  src = fetchPypi {
-+    pname = "pyspread";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-...";
-+  };
-+})
-+```
-+
-+See the [general documentation on fixed-point arguments](#chap-build-helpers-finalAttrs) for more details on the benefits of this pattern.
++- https://github.com/NixOS/nixpkgs/pull/379637
++- https://github.com/NixOS/nixpkgs/pull/469804
++-->
++:::
 +
  The [`stdenv.mkDerivation`](#sec-using-stdenv) function accepts various parameters for describing
  build inputs (see "Specifying dependencies"). The following are of special
  interest for Python packages, either because these are primarily used, or
-diff --git a/doc/redirects.json b/doc/redirects.json
-index bf2b4029e8d0..97637b55e505 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -4059,6 +4059,9 @@
-   "buildpythonpackage-parameters": [
-     "index.html#buildpythonpackage-parameters"
-   ],
-+  "buildpythonpackage-fixed-point-arguments": [
-+    "index.html#buildpythonpackage-fixed-point-arguments"
-+  ],
-   "overriding-python-build-helpers": [
-     "index.html#overriding-python-build-helpers"
-   ],
