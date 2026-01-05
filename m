@@ -1,64 +1,17 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sherpa: build with CMake, fix SHERPA_LIBRARY_PATH
-Date: Mon, 05 Jan 2026 20:31:05 +0000
-Message-ID: <477271.patch.b410bb280262@nixpkgs.nixlore.dev>
-In-Reply-To: <477271@nixpkgs.nixlore.dev>
-References: <477271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-12-30 -> 0-unstable-2026-01-04
+Date: Mon, 05 Jan 2026 20:34:44 +0000
+Message-ID: <477229.r3628338662@nixpkgs.nixlore.dev>
+In-Reply-To: <477229@nixpkgs.nixlore.dev>
+References: <477229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477271/commits/b410bb28026225f2d3908fcd95e01a1a4afff221
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477229#pullrequestreview-3628338662
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/sherpa/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sh/sherpa/package.nix b/pkgs/by-name/sh/sherpa/package.nix
-index c05b4522f66c..8639a51c646b 100644
---- a/pkgs/by-name/sh/sherpa/package.nix
-+++ b/pkgs/by-name/sh/sherpa/package.nix
-@@ -2,13 +2,11 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
--  autoconf,
--  gfortran,
-   cmake,
-+  gfortran,
-   libzip,
--  pkg-config,
-   lhapdf,
--  autoPatchelfHook,
-+  patchelf,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -27,19 +25,20 @@ stdenv.mkDerivation rec {
-   '';
- 
-   nativeBuildInputs = [
--    autoconf
--    gfortran
-     cmake
--    pkg-config
-+    gfortran
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ patchelf ];
- 
-   buildInputs = [
-     libzip
-     lhapdf
-   ];
- 
--  enableParallelBuilding = true;
-+  cmakeFlags = [
-+    # Needed to initialize a valid SHERPA_LIBRARY_PATH
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+  ];
- 
-   preFixup =
-     lib.optionalString stdenv.hostPlatform.isDarwin ''
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
