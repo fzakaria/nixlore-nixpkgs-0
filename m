@@ -1,27 +1,27 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] cmake-language-server: pin lsprotocol and pygls
-Date: Mon, 05 Jan 2026 22:11:50 +0000
-Message-ID: <477297.patch.22e7553d66ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nginx-language-server: pin lsprotocol and pygls
+Date: Mon, 05 Jan 2026 22:11:51 +0000
+Message-ID: <477297.patch.0bf3307a7bf7@nixpkgs.nixlore.dev>
 In-Reply-To: <477297@nixpkgs.nixlore.dev>
 References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/22e7553d66ffb0180d6a77cd4cfd466bd658cb0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/0bf3307a7bf742dbb9f9e129f5fd66aaf7652be6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/cm/cmake-language-server/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/by-name/ng/nginx-language-server/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cm/cmake-language-server/package.nix b/pkgs/by-name/cm/cmake-language-server/package.nix
-index c28f5967b5a9..ee5b6fae3d61 100644
---- a/pkgs/by-name/cm/cmake-language-server/package.nix
-+++ b/pkgs/by-name/cm/cmake-language-server/package.nix
-@@ -11,7 +11,15 @@
-   versionCheckHook,
+diff --git a/pkgs/by-name/ng/nginx-language-server/package.nix b/pkgs/by-name/ng/nginx-language-server/package.nix
+index 84f38ac203db..c2e8a2ae8b2d 100644
+--- a/pkgs/by-name/ng/nginx-language-server/package.nix
++++ b/pkgs/by-name/ng/nginx-language-server/package.nix
+@@ -6,7 +6,15 @@
+   nix-update-script,
  }:
  
 -python3Packages.buildPythonApplication rec {
@@ -34,30 +34,24 @@ index c28f5967b5a9..ee5b6fae3d61 100644
 +  );
 +in
 +pythonPackages.buildPythonApplication rec {
-   pname = "cmake-language-server";
-   version = "0.1.11";
+   pname = "nginx-language-server";
+   version = "0.9.0";
    pyproject = true;
-@@ -31,12 +39,12 @@ python3Packages.buildPythonApplication rec {
-         "CALL_TIMEOUT = 10"
-   '';
+@@ -18,7 +26,7 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-v9+Y8NBvN8HvTdNrK9D9YQuqDB3olIu5LfYapjlVlAM=";
+   };
  
 -  build-system = with python3Packages; [
 +  build-system = with pythonPackages; [
-     pdm-backend
+     poetry-core
    ];
-   dontUseCmakeConfigure = true;
+ 
+@@ -26,7 +34,7 @@ python3Packages.buildPythonApplication rec {
+     "pydantic"
+   ];
  
 -  dependencies = with python3Packages; [
 +  dependencies = with pythonPackages; [
-     pygls
-   ];
- 
-@@ -47,7 +55,7 @@ python3Packages.buildPythonApplication rec {
-     cmake-format
-     versionCheckHook
-   ]
--  ++ (with python3Packages; [
-+  ++ (with pythonPackages; [
-     pytest-datadir
-     pytestCheckHook
-   ]);
+     crossplane
+     lsprotocol
+     pydantic
