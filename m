@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slinktool: init at 4.5.0
-Date: Mon, 05 Jan 2026 11:04:05 +0000
-Message-ID: <476795.r3626417552@nixpkgs.nixlore.dev>
-In-Reply-To: <476795@nixpkgs.nixlore.dev>
-References: <476795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] onlyoffice-documentserver: 9.1.0 -> 9.2.1
+Date: Mon, 05 Jan 2026 11:05:58 +0000
+Message-ID: <476907.merged.1767611158@nixpkgs.nixlore.dev>
+In-Reply-To: <476907@nixpkgs.nixlore.dev>
+References: <476907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476795#pullrequestreview-3626417552
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476907
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggestion: You could add their releases as `meta.changelog` (for example https://github.com/EarthScope/slinktool/releases/tag/v4.5.0) (even though I don't think this package is going go get much updates)
+Merged into release-25.11 as e33fded0b7192d1c29ecfa62aa2abc5379ce7561.
