@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tuf: allow build with current hatchling
-Date: Mon, 05 Jan 2026 14:37:42 +0000
-Message-ID: <476919.r3627111451@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 14:42:55 +0000
+Message-ID: <476919.merged.1767624175@nixpkgs.nixlore.dev>
 In-Reply-To: <476919@nixpkgs.nixlore.dev>
 References: <476919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476919#pullrequestreview-3627111451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476919
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as b5efad3d1842ad9ec19367d22538cd5d3a4192d4.
