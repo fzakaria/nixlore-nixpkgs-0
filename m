@@ -1,36 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: 25.12.29 -> 26.1.4
-Date: Mon, 05 Jan 2026 00:27:20 +0000
-Message-ID: <476939.c3708580064@nixpkgs.nixlore.dev>
-In-Reply-To: <476939@nixpkgs.nixlore.dev>
-References: <476939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgs/{shoko,shoko-webui}: fix to only use stable versions; nixos/shoko: fix linkFarm
+Date: Mon, 05 Jan 2026 00:27:35 +0000
+Message-ID: <476922.c3708580333@nixpkgs.nixlore.dev>
+In-Reply-To: <476922@nixpkgs.nixlore.dev>
+References: <476922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476939#issuecomment-3708580064
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476922#issuecomment-3708580333
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> What's the point of the linkfarm change? IIRC plugins worked for me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476939`
-Commit: `a56cd57f820aff743ba6aaa7894f88ed77f085a9`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yazi
-- yazi-unwrapped
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- yazi
-- yazi-unwrapped
+I added a plugin and it refused to build, as the linkFarmFromDrvs function was incomplete (it was missing the `name` parameter). With this change it will also use the `lib` directory in `out` directory of the plugin, since `buildDotnetModule` will install the compiled dotnet library/program there.
