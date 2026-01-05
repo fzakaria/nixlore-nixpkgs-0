@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] home-assistant-custom-components.elegoo_printer: 2.5.1 -> 2.6.0b9
-Date: Mon, 05 Jan 2026 06:01:21 +0000
-Message-ID: <477048.patch.7a9730192f69@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] yaookctl: 0-unstable-2026-01-13 -> 0-unstable-2026-02-05
+Date: Mon, 05 Jan 2026 06:01:22 +0000
+Message-ID: <477048.patch.10eea93870ba@nixpkgs.nixlore.dev>
 In-Reply-To: <477048@nixpkgs.nixlore.dev>
 References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/7a9730192f693c2f35a6770b9e3263f324993326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/10eea93870ba579ec18b4ff6461c55806a23820e
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-components/elegoo_printer/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yaookctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-index 5272edf01d74..8b5863958e1a 100644
---- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-@@ -19,13 +19,13 @@
- buildHomeAssistantComponent rec {
-   owner = "danielcherubini";
-   domain = "elegoo_printer";
--  version = "2.5.1";
-+  version = "2.6.0b9";
+diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
+index 36e59b6fbd88..868fb32ebf12 100644
+--- a/pkgs/by-name/ya/yaookctl/package.nix
++++ b/pkgs/by-name/ya/yaookctl/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ python3.pkgs.buildPythonApplication {
+   pname = "yaookctl";
+-  version = "0-unstable-2026-01-13";
++  version = "0-unstable-2026-02-05";
  
-   src = fetchFromGitHub {
-     owner = "danielcherubini";
-     repo = "elegoo-homeassistant";
-     tag = "v${version}";
--    hash = "sha256-qug2UsLPhBL9LobUr+Tns1cmg+Z0rVaLS4J8jGCF79M=";
-+    hash = "sha256-dFbj982JVFLiAdzm6Tc6OPw/PRDxVNlGQiyEtmXW1Dg=";
+   src = fetchFromGitLab {
+     owner = "yaook";
+     repo = "yaookctl";
+-    rev = "97ff5ceb948c6e61ef5fe288d84fca8b60e1c984";
+-    hash = "sha256-+pWfm39WRybN9ldTf9Emm120NwvGQhtX0nU1CVZSot0=";
++    rev = "c0e3f92cbf15fdf985ac7dba9ed9edb320bda8f1";
++    hash = "sha256-TUAKHK/kxQHFpOGYP56lv4PmnfpkXFUY60BBZusV7b8=";
    };
  
-   dependencies = [
+   pyproject = true;
