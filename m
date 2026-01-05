@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Sun, 04 Jan 2026 17:01:11 +0000
-Message-ID: <464965.c3708251114@nixpkgs.nixlore.dev>
-In-Reply-To: <464965@nixpkgs.nixlore.dev>
-References: <464965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.8.0 -> 5.10.0
+Date: Mon, 05 Jan 2026 15:39:03 +0000
+Message-ID: <464680.c3710941069@nixpkgs.nixlore.dev>
+In-Reply-To: <464680@nixpkgs.nixlore.dev>
+References: <464680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3708251114
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464680#issuecomment-3710941069
+X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey guys, did anyone find the fix?
+Closing to https://github.com/NixOS/nixpkgs/pull/477189
