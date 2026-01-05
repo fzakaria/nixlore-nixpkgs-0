@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 2.8.1 -> 3.2.0
-Date: Sun, 04 Jan 2026 21:34:26 +0000
-Message-ID: <475239.c3708446098@nixpkgs.nixlore.dev>
-In-Reply-To: <475239@nixpkgs.nixlore.dev>
-References: <475239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvrhi: init at 0-unstable-2025-12-16
+Date: Mon, 05 Jan 2026 00:22:41 +0000
+Message-ID: <475287.c3708574779@nixpkgs.nixlore.dev>
+In-Reply-To: <475287@nixpkgs.nixlore.dev>
+References: <475287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475239#issuecomment-3708446098
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475287#issuecomment-3708574779
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the duplicate dependency affecting the package upstream? Because if it is, it might be good to open a PR / Issue for this upstream.
+@Zaechus did you see this?
