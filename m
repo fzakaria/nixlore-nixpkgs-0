@@ -1,43 +1,28 @@
-From: "moy" <moy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] auto-multiple-choice: fix dependencies and $TEXINPUTS
-Date: Mon, 05 Jan 2026 13:04:30 +0000
-Message-ID: <476948.rc2661435179@nixpkgs.nixlore.dev>
-In-Reply-To: <476948.rc2661370003@nixpkgs.nixlore.dev>
-References: <476948@nixpkgs.nixlore.dev> <476948.rc2661370003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtraceevent: 1.8.6 -> 1.8.7
+Date: Mon, 05 Jan 2026 13:09:17 +0000
+Message-ID: <476901.c3710355347@nixpkgs.nixlore.dev>
+In-Reply-To: <476901@nixpkgs.nixlore.dev>
+References: <476901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476948#discussion_r2661435179
-X-GitHub-Login: moy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476901#issuecomment-3710355347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/auto-multiple-choice/package.nix b/pkgs/by-name/au/auto-multiple-choice/package.nix
-> @@ -122,23 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    LocaleGettext
-> -    PerlMagick
-> -    TextCSV
-> -    XMLParser
-> -    XMLSimple
-> -    XMLWriter
-> -  ]);
-> +  ++ ([ perlPackages.perl ] ++ perlDeps);
+@wentasah wants to merge this PR.
 
-Actually, if you're referring to `PerlPackages.perl`, I'm not sure this is actually needed. If I apply this
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wentasah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wentasah is a maintainer of all touched packages.
 
-```diff
---- a/pkgs/by-name/au/auto-multiple-choice/package.nix
-+++ b/pkgs/by-name/au/auto-multiple-choice/package.nix
-@@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pango
-     poppler
-   ]
--  ++ ([ perlPackages.perl ] ++ perlDeps);
-+  ++ perlDeps;
- 
-   passthru = {
-     tlType = "run";
-```
-
-the package still builds and seems to execute fine (I didn't do any heavy testing though, and I'm not confident enough to actually propose to remove this...).
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
