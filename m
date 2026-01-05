@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
-Date: Mon, 05 Jan 2026 22:11:47 +0000
-Message-ID: <477297.patch.5c80ee7631ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.pygls: 1.3.1 -> 2.0.0
+Date: Mon, 05 Jan 2026 22:11:48 +0000
+Message-ID: <477297.patch.706d864defbc@nixpkgs.nixlore.dev>
 In-Reply-To: <477297@nixpkgs.nixlore.dev>
 References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/5c80ee7631ecf3a57f6a87a117d5a865d83517ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/706d864defbcd20b8492bc6a921c7b5531095a5d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,231 +14,288 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../jedi-language-server/default.nix          |  4 +-
- .../python-modules/lsprotocol/2025.nix        | 70 -------------------
- .../python-modules/lsprotocol/default.nix     | 70 +++++++++++++++++++
+ .../lsp-tree-sitter/default.nix               |  4 +-
+ pkgs/development/python-modules/pygls/2.nix   | 72 -------------------
+ .../python-modules/pygls/default.nix          | 72 +++++++++++++++++++
+ .../python-modules/pytest-lsp/default.nix     |  4 +-
+ .../python-modules/ufmt/default.nix           |  4 +-
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            | 12 +---
- 5 files changed, 76 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/development/python-modules/lsprotocol/2025.nix
- create mode 100644 pkgs/development/python-modules/lsprotocol/default.nix
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 8 files changed, 82 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pygls/2.nix
+ create mode 100644 pkgs/development/python-modules/pygls/default.nix
 
 diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
-index bc163b53b462..0eb0f036da42 100644
+index 0eb0f036da42..540d92cc93f6 100644
 --- a/pkgs/development/python-modules/jedi-language-server/default.nix
 +++ b/pkgs/development/python-modules/jedi-language-server/default.nix
-@@ -11,7 +11,7 @@
-   # dependencies
-   docstring-to-markdown,
+@@ -13,7 +13,7 @@
    jedi,
--  lsprotocol_2025,
-+  lsprotocol,
+   lsprotocol,
    cattrs,
-   pygls_2,
+-  pygls_2,
++  pygls,
  
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   dependencies = [
-     docstring-to-markdown
+   # tests
+   pytestCheckHook,
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
      jedi
--    lsprotocol_2025
-+    lsprotocol
+     lsprotocol
      cattrs
-     pygls_2
+-    pygls_2
++    pygls
    ];
-diff --git a/pkgs/development/python-modules/lsprotocol/2025.nix b/pkgs/development/python-modules/lsprotocol/2025.nix
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/lsp-tree-sitter/default.nix b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
+index 262b4155713a..7ebb78b6a8bc 100644
+--- a/pkgs/development/python-modules/lsp-tree-sitter/default.nix
++++ b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
+@@ -7,7 +7,7 @@
+   colorama,
+   jinja2,
+   jsonschema,
+-  pygls_2,
++  pygls,
+   tree-sitter,
+   pytestCheckHook,
+ }:
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     colorama
+     jinja2
+     jsonschema
+-    pygls_2
++    pygls
+     tree-sitter
+   ];
+   nativeCheckInputs = [ pytestCheckHook ];
+diff --git a/pkgs/development/python-modules/pygls/2.nix b/pkgs/development/python-modules/pygls/2.nix
 deleted file mode 100644
-index aaadea3e03d7..000000000000
---- a/pkgs/development/python-modules/lsprotocol/2025.nix
+index 7cde9005c746..000000000000
+--- a/pkgs/development/python-modules/pygls/2.nix
 +++ /dev/null
-@@ -1,70 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
--  attrs,
+-  stdenv,
 -  buildPythonPackage,
--  cattrs,
 -  fetchFromGitHub,
--  flit-core,
--  importlib-resources,
--  jsonschema,
--  pyhamcrest,
+-  poetry-core,
+-  attrs,
+-  cattrs,
+-  lsprotocol,
+-  websockets,
+-  pytest-asyncio,
 -  pytestCheckHook,
+-  nix-update-script,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "lsprotocol";
--  version = "2025.0.0";
+-  pname = "pygls";
+-  version = "2.0.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "microsoft";
--    repo = "lsprotocol";
--    tag = version;
--    hash = "sha256-DrWXHMgDZSQQ6vsmorThMrUTX3UQU+DajSEOdxoXrFQ=";
+-    owner = "openlawlibrary";
+-    repo = "pygls";
+-    tag = "v${version}";
+-    hash = "sha256-dQLK18EACiN+DpWp81Vgaan0mwtifhrmH4xwkqttKvg=";
 -  };
 -
--  sourceRoot = "${src.name}/packages/python";
--
--  build-system = [
--    flit-core
+-  nativeBuildInputs = [
+-    poetry-core
 -  ];
 -
--  dependencies = [
+-  propagatedBuildInputs = [
 -    attrs
 -    cattrs
+-    lsprotocol
 -  ];
 -
--  nativeCheckInputs = [ pytestCheckHook ];
+-  optional-dependencies = {
+-    ws = [ websockets ];
+-  };
 -
--  checkInputs = [
--    importlib-resources
--    jsonschema
--    pyhamcrest
+-  nativeCheckInputs = [
+-    pytest-asyncio
+-    pytestCheckHook
 -  ];
 -
--  disabledTests = [
--    # cattrs.errors.StructureHandlerNotFoundError: Unsupported type:
--    # typing.Union[str, lsprotocol.types.NotebookDocumentFilter_Type1,
--    # lsprotocol.types.NotebookDocumentFilter_Type2,
--    # lsprotocol.types.NotebookDocumentFilter_Type3, NoneType]. Register
--    # a structure hook for it.
--    "test_notebook_sync_options"
--  ];
+-  # Fixes hanging tests on Darwin
+-  __darwinAllowLocalNetworking = true;
 -
--  preCheck = ''
--    cd ../../
+-  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # Darwin issue: OSError: [Errno 24] Too many open files
+-    ulimit -n 1024
 -  '';
 -
--  pythonImportsCheck = [ "lsprotocol" ];
+-  pythonImportsCheck = [ "pygls" ];
 -
--  meta = {
--    description = "Python implementation of the Language Server Protocol";
--    homepage = "https://github.com/microsoft/lsprotocol";
--    changelog = "https://github.com/microsoft/lsprotocol/releases/tag/${src.tag}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      doronbehar
--      fab
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      # Skips pre-releases
+-      "--version-regex"
+-      "^v([0-9.]+)$"
 -    ];
 -  };
+-
+-  meta = {
+-    description = "Pythonic generic implementation of the Language Server Protocol";
+-    homepage = "https://github.com/openlawlibrary/pygls";
+-    changelog = "https://github.com/openlawlibrary/pygls/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ kira-bruneau ];
+-  };
 -}
-diff --git a/pkgs/development/python-modules/lsprotocol/default.nix b/pkgs/development/python-modules/lsprotocol/default.nix
+diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
 new file mode 100644
-index 000000000000..aaadea3e03d7
+index 000000000000..7cde9005c746
 --- /dev/null
-+++ b/pkgs/development/python-modules/lsprotocol/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/pygls/default.nix
+@@ -0,0 +1,72 @@
 +{
 +  lib,
-+  attrs,
++  stdenv,
 +  buildPythonPackage,
-+  cattrs,
 +  fetchFromGitHub,
-+  flit-core,
-+  importlib-resources,
-+  jsonschema,
-+  pyhamcrest,
++  poetry-core,
++  attrs,
++  cattrs,
++  lsprotocol,
++  websockets,
++  pytest-asyncio,
 +  pytestCheckHook,
++  nix-update-script,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lsprotocol";
-+  version = "2025.0.0";
++  pname = "pygls";
++  version = "2.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "lsprotocol";
-+    tag = version;
-+    hash = "sha256-DrWXHMgDZSQQ6vsmorThMrUTX3UQU+DajSEOdxoXrFQ=";
++    owner = "openlawlibrary";
++    repo = "pygls";
++    tag = "v${version}";
++    hash = "sha256-dQLK18EACiN+DpWp81Vgaan0mwtifhrmH4xwkqttKvg=";
 +  };
 +
-+  sourceRoot = "${src.name}/packages/python";
-+
-+  build-system = [
-+    flit-core
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  dependencies = [
++  propagatedBuildInputs = [
 +    attrs
 +    cattrs
++    lsprotocol
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    ws = [ websockets ];
++  };
 +
-+  checkInputs = [
-+    importlib-resources
-+    jsonschema
-+    pyhamcrest
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
 +  ];
 +
-+  disabledTests = [
-+    # cattrs.errors.StructureHandlerNotFoundError: Unsupported type:
-+    # typing.Union[str, lsprotocol.types.NotebookDocumentFilter_Type1,
-+    # lsprotocol.types.NotebookDocumentFilter_Type2,
-+    # lsprotocol.types.NotebookDocumentFilter_Type3, NoneType]. Register
-+    # a structure hook for it.
-+    "test_notebook_sync_options"
-+  ];
++  # Fixes hanging tests on Darwin
++  __darwinAllowLocalNetworking = true;
 +
-+  preCheck = ''
-+    cd ../../
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Darwin issue: OSError: [Errno 24] Too many open files
++    ulimit -n 1024
 +  '';
 +
-+  pythonImportsCheck = [ "lsprotocol" ];
++  pythonImportsCheck = [ "pygls" ];
 +
-+  meta = {
-+    description = "Python implementation of the Language Server Protocol";
-+    homepage = "https://github.com/microsoft/lsprotocol";
-+    changelog = "https://github.com/microsoft/lsprotocol/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      doronbehar
-+      fab
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      # Skips pre-releases
++      "--version-regex"
++      "^v([0-9.]+)$"
 +    ];
 +  };
++
++  meta = {
++    description = "Pythonic generic implementation of the Language Server Protocol";
++    homepage = "https://github.com/openlawlibrary/pygls";
++    changelog = "https://github.com/openlawlibrary/pygls/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ kira-bruneau ];
++  };
 +}
+diff --git a/pkgs/development/python-modules/pytest-lsp/default.nix b/pkgs/development/python-modules/pytest-lsp/default.nix
+index d1758b118cf6..5405a9f8d4f1 100644
+--- a/pkgs/development/python-modules/pytest-lsp/default.nix
++++ b/pkgs/development/python-modules/pytest-lsp/default.nix
+@@ -3,7 +3,7 @@
+   fetchPypi,
+   buildPythonPackage,
+   hatchling,
+-  pygls_2,
++  pygls,
+   pytestCheckHook,
+   pytest-asyncio,
+   packaging,
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    pygls_2
++    pygls
+     pytest-asyncio
+     packaging
+   ];
+diff --git a/pkgs/development/python-modules/ufmt/default.nix b/pkgs/development/python-modules/ufmt/default.nix
+index 47f511788994..9d1b9c633475 100644
+--- a/pkgs/development/python-modules/ufmt/default.nix
++++ b/pkgs/development/python-modules/ufmt/default.nix
+@@ -17,7 +17,7 @@
+   usort,
+ 
+   # optional-dependencies
+-  pygls_2,
++  pygls,
+   ruff-api,
+ 
+   # tests
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+   ];
+ 
+   optional-dependencies = {
+-    lsp = [ pygls_2 ];
++    lsp = [ pygls ];
+     ruff = [ ruff-api ];
+   };
+ 
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index fc422f95a703..548f5bbbe664 100644
+index 548f5bbbe664..10d2ff773b8b 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -252,6 +252,7 @@ mapAliases {
-   lmcloud = throw "'lmcloud' has been renamed to/replaced by 'pylamarzocco'"; # Converted to throw 2025-10-29
-   logilab_common = throw "'logilab_common' has been renamed to/replaced by 'logilab-common'"; # Converted to throw 2025-10-29
-   loo-py = throw "'loo-py' has been renamed to/replaced by 'loopy'"; # Converted to throw 2025-10-29
-+  lsprotocol_2025 = lsprotocol; # added 2026-01-05
-   lxml-stubs = throw "'lxml-stubs' has been removed as it was broken and unmaintained upstream. Consider using 'types-lxml' instead."; # Converted to throw 2025-11-07
-   lzstring = throw "'lzstring' has been removed as it was unmaintained upstream"; # Added 2025-11-22
-   mac_alias = throw "'mac_alias' has been renamed to/replaced by 'mac-alias'"; # Converted to throw 2025-10-29
+@@ -338,6 +338,7 @@ mapAliases {
+   pyflunearyou = throw "'pyflunearyou' has been renamed to/replaced by 'pyoutbreaksnearme'"; # Converted to throw 2025-10-29
+   pygame_sdl2 = throw "'pygame_sdl2' has been renamed to/replaced by 'pygame-sdl2'"; # Converted to throw 2025-10-29
+   PyGithub = throw "'PyGithub' has been renamed to/replaced by 'pygithub'"; # Converted to throw 2025-10-29
++  pygls_2 = pygls; # added 2026-01-05
+   pyheif = throw "pyheif has been removed due to lack of upstream maintenance and breakage. Use `pillow-heif` instead."; # added 2025-09-17
+   pyhiveapi = throw "'pyhiveapi' has been renamed to/replaced by 'pyhive-integration'"; # Converted to throw 2025-10-29
+   pyialarmxr = throw "'pyialarmxr' has been renamed to/replaced by 'pyialarmxr-homeassistant'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85854a912bbd..6a4a9c45284a 100644
+index 6a4a9c45284a..f0854d9f1692 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9126,12 +9126,10 @@ self: super: with self; {
+@@ -13490,12 +13490,10 @@ self: super: with self; {
  
-   lsp-tree-sitter = callPackage ../development/python-modules/lsp-tree-sitter { };
+   pyglossary = callPackage ../development/python-modules/pyglossary { };
  
--  lsprotocol = lsprotocol_2023;
-+  lsprotocol = callPackage ../development/python-modules/lsprotocol { };
+-  pygls = pygls_1;
++  pygls = callPackage ../development/python-modules/pygls { };
  
-   lsprotocol_2023 = callPackage ../development/python-modules/lsprotocol/2023.nix { };
+   pygls_1 = callPackage ../development/python-modules/pygls/1.nix { };
  
--  lsprotocol_2025 = callPackage ../development/python-modules/lsprotocol/2025.nix { };
+-  pygls_2 = callPackage ../development/python-modules/pygls/2.nix { };
 -
-   ltpycld2 = callPackage ../development/python-modules/ltpycld2 { };
- 
-   lttng = callPackage ../development/python-modules/lttng { };
-@@ -13494,13 +13492,9 @@ self: super: with self; {
- 
-   pygls = pygls_1;
- 
--  pygls_1 = callPackage ../development/python-modules/pygls/1.nix {
--    lsprotocol = lsprotocol_2023;
--  };
-+  pygls_1 = callPackage ../development/python-modules/pygls/1.nix { };
- 
--  pygls_2 = callPackage ../development/python-modules/pygls/2.nix {
--    lsprotocol = lsprotocol_2025;
--  };
-+  pygls_2 = callPackage ../development/python-modules/pygls/2.nix { };
- 
    pygltflib = callPackage ../development/python-modules/pygltflib { };
  
+   pygmars = callPackage ../development/python-modules/pygmars { };
