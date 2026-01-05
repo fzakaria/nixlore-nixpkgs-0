@@ -1,15 +1,25 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] skia: 129-unstable-2024-09-18 -> 144-unstable-2025-12-02, ladybird: 0-unstable-2025-12-03 -> 0-unstable-2025-12-24
-Date: Mon, 05 Jan 2026 15:18:54 +0000
-Message-ID: <477169.reopened.1767626334@nixpkgs.nixlore.dev>
-In-Reply-To: <477169@nixpkgs.nixlore.dev>
-References: <477169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfie: fix license
+Date: Mon, 05 Jan 2026 15:19:11 +0000
+Message-ID: <477179.rc2661860940@nixpkgs.nixlore.dev>
+In-Reply-To: <477179.patch.f8947d140778@nixpkgs.nixlore.dev>
+References: <477179@nixpkgs.nixlore.dev> <477179.patch.f8947d140778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477169
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477179#discussion_r2661860940
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/gf/gfie/package.nix b/pkgs/by-name/gf/gfie/package.nix
+> @@ -40,12 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    meta = {
+> -    description = "Powerful open source image editor, especially suitable for creating icons, cursors, animations and icon libraries";
+> +    description = "Powerful proprietary image editor, especially suitable for creating icons, cursors, animations and icon libraries";
+
+```suggestion
+    description = "Powerful image editor, especially suitable for creating icons, cursors, animations and icon libraries";
+```
