@@ -1,50 +1,58 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3.pkgs.beets: add a passthru.test adding a builtin plugin
-Date: Mon, 05 Jan 2026 09:00:50 +0000
-Message-ID: <477084.patch.6e5237a8e774@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] beets-audible: use beets-minimal
+Date: Mon, 05 Jan 2026 09:00:51 +0000
+Message-ID: <477084.patch.f9bdd4fed490@nixpkgs.nixlore.dev>
 In-Reply-To: <477084@nixpkgs.nixlore.dev>
 References: <477084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477084/commits/6e5237a8e774f158c07b7e403f1bc633cb3d3bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477084/commits/f9bdd4fed490fa85cdc3f7918f14a7addd779ba2
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beets/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Previously, the attribute set:
 
-diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-index 207d4c9cac9a..ac0f2718be3f 100644
---- a/pkgs/development/python-modules/beets/default.nix
-+++ b/pkgs/development/python-modules/beets/default.nix
-@@ -19,6 +19,9 @@
-   **     };
-   **   };
-   ** }
-+  **
-+  ** For an example adding a builtin plugin, see
-+  ** passthru.tests.with-new-builtin-plugin below
- */
- {
-   lib,
-@@ -486,6 +489,17 @@ buildPythonPackage (finalAttrs: {
+python3.pkgs.beets-minimal.passthru.plugins.enabled
+
+filtered out the disabled plugins from:
+
+python3.pkgs.beets.passthru.plugins.all
+
+, and not from:
+
+python3.pkgs.beets-minimal.passthru.plugins.all
+
+. This meant that before the commit titled:
+
+python3.pkgs.beets: use fixed-point arguments
+
+, the derivations `beets` and `beets-minimal` were the same. Now this
+change has significance, were as in out of context PR #477088 it didn't.
+---
+ pkgs/development/python-modules/beets-audible/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beets-audible/default.nix b/pkgs/development/python-modules/beets-audible/default.nix
+index 92bebc0c3142..42ec73c8f274 100644
+--- a/pkgs/development/python-modules/beets-audible/default.nix
++++ b/pkgs/development/python-modules/beets-audible/default.nix
+@@ -7,7 +7,7 @@
+   hatchling,
  
-             ${finalAttrs.finalPackage}/bin/beet -c $out/config.yaml > /dev/null
-           '';
-+      with-new-builtin-plugin = finalAttrs.finalPackage.overrideAttrs (
-+        newAttrs: oldAttrs: {
-+          postPatch = (oldAttrs.postPatch or "") + ''
-+            mkdir -p beetsplug/my_special_plugin
-+            touch beetsplug/my_special_plugin/__init__.py
-+          '';
-+          passthru = lib.recursiveUpdate oldAttrs.passthru {
-+            plugins.builtins.my_special_plugin = { };
-+          };
-+        }
-+      );
-     };
-   };
+   # native
+-  beets,
++  beets-minimal,
  
+   # dependencies
+   markdownify,
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    beets
++    beets-minimal
+   ];
+ 
+   pythonRelaxDeps = true;
