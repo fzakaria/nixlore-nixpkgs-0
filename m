@@ -1,44 +1,49 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/26] python3Packages.flatbencode: use finalAttrs
-Date: Mon, 05 Jan 2026 12:39:06 +0000
-Message-ID: <477139.patch.15e10e8c9bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/26] python3Packages.html-text: use finalAttrs
+Date: Mon, 05 Jan 2026 12:39:07 +0000
+Message-ID: <477139.patch.8425d3c63c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <477139@nixpkgs.nixlore.dev>
 References: <477139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477139/commits/15e10e8c9bc17e704cc6adbbe486693f0c0489b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477139/commits/8425d3c63c5d26de009c9bdf9cf6151cb5ea77ed
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flatbencode/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/html-text/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flatbencode/default.nix b/pkgs/development/python-modules/flatbencode/default.nix
-index c7511dd7e8aa..5ed38818a6a1 100644
---- a/pkgs/development/python-modules/flatbencode/default.nix
-+++ b/pkgs/development/python-modules/flatbencode/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/html-text/default.nix b/pkgs/development/python-modules/html-text/default.nix
+index 6964221e31ac..c212d4bae740 100644
+--- a/pkgs/development/python-modules/html-text/default.nix
++++ b/pkgs/development/python-modules/html-text/default.nix
+@@ -9,7 +9,7 @@
    setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "flatbencode";
-   version = "0.2.1";
+   pname = "html-text";
+   version = "0.6.2";
    pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "acatton";
-     repo = "flatbencode";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-1/4w41E8IKygJTBcQOexiDytV6BvVBwIjajKz2uCfu8=";
+     owner = "zytedata";
+     repo = "html-text";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-e9gkibQv8mn1Jbt77UmpauOeTqhJQhY9R5Sge/iYi+U=";
    };
  
-@@ -36,4 +36,4 @@ buildPythonPackage rec {
+@@ -37,8 +37,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Extract text from HTML";
+     homepage = "https://github.com/zytedata/html-text";
+-    changelog = "https://github.com/zytedata/html-text/blob/${version}/CHANGES.rst";
++    changelog = "https://github.com/zytedata/html-text/blob/${finalAttrs.version}/CHANGES.rst";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ ambroisie ];
    };
