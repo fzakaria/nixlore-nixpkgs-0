@@ -1,97 +1,176 @@
 From: "JollyDevelopment" <jolly.development@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.kapowarr: init at 1.2.0-unstable-2026-01-04
-Date: Mon, 05 Jan 2026 00:13:07 +0000
-Message-ID: <476994.patch.af5bd8d405b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/kapowarr: init service
+Date: Mon, 05 Jan 2026 00:13:08 +0000
+Message-ID: <476994.patch.ace9facdd21a@nixpkgs.nixlore.dev>
 In-Reply-To: <476994@nixpkgs.nixlore.dev>
 References: <476994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476994/commits/af5bd8d405b78e8858477c621b027b3852b9cd84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476994/commits/ace9facdd21a23631b9abe6b5af4b6c8f02b00d8
 X-GitHub-Login: JollyDevelopment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kapowarr/package.nix | 72 ++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/ka/kapowarr/package.nix
+ .../services/misc/servarr/kapowarr.nix        | 151 ++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+ create mode 100644 nixos/modules/services/misc/servarr/kapowarr.nix
 
-diff --git a/pkgs/by-name/ka/kapowarr/package.nix b/pkgs/by-name/ka/kapowarr/package.nix
+diff --git a/nixos/modules/services/misc/servarr/kapowarr.nix b/nixos/modules/services/misc/servarr/kapowarr.nix
 new file mode 100644
-index 000000000000..91dd01d52790
+index 000000000000..ec39c8aaca27
 --- /dev/null
-+++ b/pkgs/by-name/ka/kapowarr/package.nix
-@@ -0,0 +1,72 @@
++++ b/nixos/modules/services/misc/servarr/kapowarr.nix
+@@ -0,0 +1,151 @@
 +{
++  config,
 +  lib,
-+  python3,
-+  python3Packages,
-+  fetchFromGitHub,
-+  makeWrapper,
++  pkgs,
++  ...
 +}:
++with lib;
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "kapowarr";
-+  version = "1.2.0-unstable-2026-01-04";
-+  format = "other";
++let
++  cfg = config.services.kapowarr;
++in
++{
++  options = {
++    services.kapowarr = {
++      enable = mkEnableOption "Kapowarr is a software to build and manage a comic book library, fitting in the *arr suite of software.";
 +
-+  src = fetchFromGitHub {
-+    owner = "Casvt";
-+    repo = "Kapowarr";
-+    rev = "ad0c8f915d451d662a1577a3a9ad3047d6ec6094";
-+    hash = "sha256-eZZ8dkza+QqulybtuZithJgRAPoyEuU9cWcUOnaA7/0=";
++      package = mkPackageOption pkgs "kapowarr" { };
++
++      host = mkOption {
++        description = ''
++          The host Kapowarr WebUI will listen on.
++        '';
++        default = "0.0.0.0";
++        type = types.str;
++      };
++
++      port = mkOption {
++        description = ''
++          The TCP port Kapowarr WebUI will listen on.
++        '';
++        default = "5656";
++        type = types.str;
++      };
++
++      databaseDir = mkOption {
++        description = ''
++          The folder in which the database will be stored or in which a database is for Kapowarr to use
++        '';
++        default = "/var/lib/kapowarr";
++        example = "/home/myuser/.local/share/kapowarr";
++        type = types.str;
++      };
++
++      tempdownloadDir = mkOption {
++        description = ''
++          The folder that direct downloads temporarily get downloaded to before being moved to the correct location
++        '';
++        default = "/var/lib/kapowarr/temp_downloads";
++        example = "/home/myuser/.local/share/kapowarr/temp_downloads";
++        type = types.str;
++      };
++
++      logDir = mkOption {
++        description = ''
++          The folder in which the logs from Kapowarr will be stored
++        '';
++        default = "/var/lib/kapowarr/logs";
++        example = "/home/myuser/.local/share/kapowarr/logs";
++        type = types.str;
++      };
++
++      logName = mkOption {
++        description = ''
++          The filename of the file in which the logs from Kapowarr will be stored
++        '';
++        default = "Kapowarr.log";
++        example = "my_kapowarr_logs.log";
++        type = types.str;
++      };
++
++      baseUrl = mkOption {
++        description = ''
++          For reverse proxy support, makes kapower listen on http://host:port/baseurl.
++        '';
++        default = "";
++        example = "kapowarr becomes http://0.0.0.0:5656/kapowarr";
++        type = types.str;
++      };
++
++      user = mkOption {
++        description = "User account under which Kapowarr runs.";
++        default = "kapowarr";
++        type = types.str;
++      };
++
++      group = mkOption {
++        description = "Group under which Kapowarr runs.";
++        default = "kapowarr";
++        type = types.str;
++      };
++
++      openFirewall = mkOption {
++        description = "Open port in the firewall for the Kapowarr web interface.";
++        default = false;
++        type = types.bool;
++      };
++
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    typing-extensions
-+    requests
-+    beautifulsoup4
-+    flask
-+    waitress
-+    cryptography
-+    bencoding
-+    aiohttp
-+    flask-socketio
-+    websocket-client
-+  ];
++    systemd.services.kapowarr = {
++      description = "Kapowarr, a software to build and manage a comic book library";
 +
-+  # Since there's no setup.py, we need to manually install the package
-+  installPhase = ''
-+    runHook preInstall
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+    # Install the package structure
-+    mkdir -p $out/${python3.sitePackages}
-+    cp -r backend $out/${python3.sitePackages}/
-+    cp -r frontend $out/${python3.sitePackages}/
++      preStart = mkIf (cfg.databaseDir == "/var/lib/kapowarr") ''
++        # make the default folders
++        mkdir -p ${cfg.databaseDir}
++        mkdir -p ${cfg.tempdownloadDir}
++        mkdir -p ${cfg.logDir}
++        # set the owner:group for them
++        chown -R ${cfg.user}:${cfg.group} ${cfg.databaseDir}
++        chown -R ${cfg.user}:${cfg.group} ${cfg.tempdownloadDir}
++        chown -R ${cfg.user}:${cfg.group} ${cfg.logDir}
++      '';
 +
-+    # the program checks its own pyproject.toml when running
-+    # so make sure there is a copy it can find
-+    cp pyproject.toml $out/${python3.sitePackages}
++      serviceConfig = {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = mkIf (cfg.databaseDir == "/var/lib/kapowarr") "kapowarr";
++        WorkingDirectory = cfg.databaseDir;
++        ReadWritePaths = cfg.databaseDir;
++        ExecStart = "${cfg.package}/bin/kapowarr -o ${cfg.host} -p ${cfg.port} -d ${cfg.databaseDir} -l ${cfg.logDir} -f ${cfg.logName} -t ${cfg.tempdownloadDir}";
++        Restart = "on-failure";
++      };
++    };
 +
-+    # Install the main script
-+    mkdir -p $out/bin
-+    cp ${src}/Kapowarr.py $out/bin/kapowarr
-+    chmod +x $out/bin/kapowarr
++    users.users = mkIf (cfg.user == "kapowarr") {
++      kapowarr = {
++        isSystemUser = true;
++        group = cfg.group;
++        home = cfg.databaseDir;
++      };
++    };
 +
-+    # Make sure the script can find the modules
-+    wrapProgram $out/bin/kapowarr \
-+      --set PYTHONPATH "$out/${python3.sitePackages}:$PYTHONPATH"
++    users.groups = mkIf (cfg.group == "kapowarr") {
++      kapowarr = { };
++    };
 +
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Kapowarr is a software to build and manage a comic book library, fitting in the *arr suite of software.";
-+    homepage = "https://casvt.github.io/Kapowarr/";
-+    license = licenses.gpl3Only;
-+    maintainers = [
-+      maintainers.JollyDevelopment
-+    ];
-+    platforms = platforms.all;
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
 +  };
++
++  meta.maintainers = with maintainers; [ JollyDevelopment ];
 +}
