@@ -1,22 +1,52 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: added schema to build-result
-Date: Mon, 05 Jan 2026 07:04:36 +0000
-Message-ID: <476453.c3709184228@nixpkgs.nixlore.dev>
-In-Reply-To: <476453@nixpkgs.nixlore.dev>
-References: <476453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: fix cross build for windows platforms
+Date: Mon, 05 Jan 2026 08:37:33 +0000
+Message-ID: <476283.c3709433476@nixpkgs.nixlore.dev>
+In-Reply-To: <476283@nixpkgs.nixlore.dev>
+References: <476283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476453#issuecomment-3709184228
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476283#issuecomment-3709433476
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem with treefmt had nothing to do with the upstream version bump causing the schemas to be out of sync, as far as I know: the problem was that the content served at the schema URL had changed, even when the URL stayed the same.
-> 
-> The PR you linked above was reverted as part of #458791.
-> 
-> This may be a good idea still, but if it is, the treefmt hash issue doesn't have much to do with it.
+I think that the ideal diff should be:
 
-It's probably best to upstream the schema, in case if there needs to be validation on the schema.
-Also the pr I linked removed the validation, because of the hash mismatch issue this time it is upstreamed so it won't be a problem so long as you in the flake `input.nixpkgs.follows = "nixpkgs";`
+```diff
+diff --git i/pkgs/tools/misc/file/default.nix w/pkgs/tools/misc/file/default.nix
+index c96214519966..59d7960bda4e 100644
+--- i/pkgs/tools/misc/file/default.nix
++++ w/pkgs/tools/misc/file/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  file,
++  buildPackages,
+   zlib,
+   libgnurx,
+   updateAutotoolsGnuConfigScriptsHook,
+@@ -51,14 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     updateAutotoolsGnuConfigScriptsHook
+-  ]
+-  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
++  ];
+   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isMinGW libgnurx;
+ 
+   # https://bugs.astron.com/view.php?id=382
+   doCheck = !stdenv.buildPlatform.isMusl;
+ 
+-  makeFlags = lib.optional stdenv.hostPlatform.isWindows "FILE_COMPILE=file";
++  makeFlags = lib.optional (
++    stdenv.hostPlatform != stdenv.buildPlatform
++  ) "FILE_COMPILE=${lib.getExe buildPackages.file}";
+ 
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+```
+
+And in a separate commit, `lib.getExe` should be modified such that for windows platforms the `stdenv.buildPlatform.extensions.executable` extension will be appended automatically.
