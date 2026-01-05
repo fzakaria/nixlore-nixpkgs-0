@@ -1,37 +1,31 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zsnes: fix the build against `gcc-15`
-Date: Mon, 05 Jan 2026 21:58:42 +0000
-Message-ID: <477292.patch.5beb038fecab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zsnes: enable parallel building
+Date: Mon, 05 Jan 2026 21:58:43 +0000
+Message-ID: <477292.patch.1851854e5261@nixpkgs.nixlore.dev>
 In-Reply-To: <477292@nixpkgs.nixlore.dev>
 References: <477292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477292/commits/5beb038fecab0aa214c95163d38b00dbbe9562e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477292/commits/1851854e52615e334e13bd378da14c44b2cb5785
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` at `x86_640linux` as:
-
-    chips/dsp3emu.c:31:23: error: 'bool' cannot be defined via 'typedef'
-      31 | typedef unsigned char bool;
-         |                       ^~~~
 ---
- pkgs/applications/emulators/zsnes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/emulators/zsnes/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/emulators/zsnes/default.nix b/pkgs/applications/emulators/zsnes/default.nix
-index bf0a810f4866..2d54b9ec752c 100644
+index 2d54b9ec752c..383e44be626a 100644
 --- a/pkgs/applications/emulators/zsnes/default.nix
 +++ b/pkgs/applications/emulators/zsnes/default.nix
-@@ -60,7 +60,8 @@ stdenv.mkDerivation {
-   # Workaround build failure on -fno-common toolchains:
-   #   ld: initc.o:(.bss+0x28): multiple definition of `HacksDisable'; cfg.o:(.bss+0x59e3): first defined here
-   # Use pre-c++17 standard (c++17 forbids throw annotations)
--  env.NIX_CFLAGS_COMPILE = "-fcommon -std=c++14";
-+  # Use pre-c23: chips/dsp3emu.c:31:23: error: 'bool' cannot be defined via 'typedef'
-+  env.NIX_CFLAGS_COMPILE = "-fcommon -std=c++14 -std=gnu17";
+@@ -71,6 +71,8 @@ stdenv.mkDerivation {
  
-   preConfigure = ''
-     cd src
+   configureFlags = [ "--enable-release" ];
+ 
++  enableParallelBuilding = true;
++
+   postInstall = ''
+     function installIcon () {
+         mkdir -p $out/share/icons/hicolor/$1/apps/
