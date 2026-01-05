@@ -1,22 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exaile: Fix translationSupport feature flag
-Date: Mon, 05 Jan 2026 02:48:18 +0000
-Message-ID: <476920.rc2660154844@nixpkgs.nixlore.dev>
-In-Reply-To: <476920.rc2659902358@nixpkgs.nixlore.dev>
-References: <476920@nixpkgs.nixlore.dev> <476920.rc2659902358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: fix build with gcc15
+Date: Mon, 05 Jan 2026 02:49:59 +0000
+Message-ID: <476991.merged.1767581399@nixpkgs.nixlore.dev>
+In-Reply-To: <476991@nixpkgs.nixlore.dev>
+References: <476991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476920#discussion_r2660154844
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476991
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exaile/package.nix b/pkgs/by-name/ex/exaile/package.nix
-> @@ -121,3 +120,9 @@ stdenv.mkDerivation rec {
->      platforms = lib.platforms.all;
->    };
->  }
-> +// lib.optionalAttrs translationSupport {
-
-That's `nix fmt`'s doing. Is there a workaround?
+Merged into master as 3787afa18a1f1d59d745198e5d4c6c49a842b5be.
