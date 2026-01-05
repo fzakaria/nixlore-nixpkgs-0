@@ -1,60 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.meshtastic: migrate to finalAttrs
-Date: Mon, 05 Jan 2026 13:00:45 +0000
-Message-ID: <477143.patch.8e80233cad05@nixpkgs.nixlore.dev>
-In-Reply-To: <477143@nixpkgs.nixlore.dev>
-References: <477143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antares: fix build by pinning to nodejs_22
+Date: Mon, 05 Jan 2026 13:02:21 +0000
+Message-ID: <477140.c3710335065@nixpkgs.nixlore.dev>
+In-Reply-To: <477140@nixpkgs.nixlore.dev>
+References: <477140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477143/commits/8e80233cad05b6587c9cbdd57345f123f5c3ad4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477140#issuecomment-3710335065
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meshtastic/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 9c318a79f9b0..5a918b72b27e 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -31,7 +31,7 @@
-   wcwidth,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "meshtastic";
-   version = "2.7.6";
-   pyproject = true;
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "meshtastic";
-     repo = "python";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-5MvIv9/v5feqbLN60PFps0xr+k+AOczVsLwnlCJJDZI=";
-   };
- 
-@@ -91,7 +91,7 @@ buildPythonPackage rec {
-     hypothesis
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   preCheck = ''
-     export PATH="$PATH:$out/bin";
-@@ -123,8 +123,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API for talking to Meshtastic devices";
-     homepage = "https://github.com/meshtastic/python";
--    changelog = "https://github.com/meshtastic/python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/meshtastic/python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477140`
+Commit: [`df570cc38b1149bdb88213d4f8f1f4789e262e27`](https://github.com/NixOS/nixpkgs/commit/df570cc38b1149bdb88213d4f8f1f4789e262e27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df570cc38b1149bdb88213d4f8f1f4789e262e27..pull/477140/head))
+Merge: [`5cc6a9305600e8ca8d10da48fb42ccb623e15d64`](https://github.com/NixOS/nixpkgs/commit/5cc6a9305600e8ca8d10da48fb42ccb623e15d64)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/20715732699
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- antares
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- antares
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- antares
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- antares
