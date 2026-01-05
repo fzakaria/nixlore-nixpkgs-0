@@ -1,35 +1,35 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] iodash: fix build with cmake4
-Date: Mon, 05 Jan 2026 20:59:53 +0000
-Message-ID: <477278.patch.a9ed0f1276a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] igprof: fix build with cmake4
+Date: Mon, 05 Jan 2026 20:59:54 +0000
+Message-ID: <477278.patch.352584617b29@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/a9ed0f1276a25255b526d045d7043f2a668fdc7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/352584617b2924385be682bf4bf31a95fa6b203d
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit af93978187ce10313a8ef71e5fe01fdf9b306d51)
+(cherry picked from commit efb37ae85a3b82f4f3748a928e9d1d2fc377337b)
 ---
- pkgs/by-name/io/iodash/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ig/igprof/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/io/iodash/package.nix b/pkgs/by-name/io/iodash/package.nix
-index ba18acdb079c..cc2fa56e6687 100644
---- a/pkgs/by-name/io/iodash/package.nix
-+++ b/pkgs/by-name/io/iodash/package.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation {
-   # https://github.com/YukiWorkshop/IODash/pull/2
-   patches = [ ./0001-Add-cmake-install-directives.patch ];
+diff --git a/pkgs/by-name/ig/igprof/package.nix b/pkgs/by-name/ig/igprof/package.nix
+index 2b5d3cf946a0..b188a0dfbadf 100644
+--- a/pkgs/by-name/ig/igprof/package.nix
++++ b/pkgs/by-name/ig/igprof/package.nix
+@@ -20,7 +20,10 @@ stdenv.mkDerivation rec {
+   };
  
-+  postPatch = ''
+   postPatch = ''
+-    substituteInPlace src/igprof --replace libigprof.so $out/lib/libigprof.so
++    substituteInPlace src/igprof \
++      --replace-fail libigprof.so $out/lib/libigprof.so
 +    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
++      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.6)" "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)"
+   '';
+ 
+   buildInputs = [
