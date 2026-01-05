@@ -1,51 +1,55 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] python3Packages.django-js-reverse: use finalAttrs
-Date: Mon, 05 Jan 2026 12:39:02 +0000
-Message-ID: <477139.patch.6df099088128@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] python3Packages.django-scopes: use finalAttrs
+Date: Mon, 05 Jan 2026 12:39:03 +0000
+Message-ID: <477139.patch.7438f99e1a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <477139@nixpkgs.nixlore.dev>
 References: <477139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477139/commits/6df09908812866b4e5cdd93454758be13cf5a6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477139/commits/7438f99e1a4b841592c8993c7c4f3b72d3b53a10
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-js-reverse/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/django-scopes/default.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-js-reverse/default.nix b/pkgs/development/python-modules/django-js-reverse/default.nix
-index 5acf47d3a565..46f066f3246d 100644
---- a/pkgs/development/python-modules/django-js-reverse/default.nix
-+++ b/pkgs/development/python-modules/django-js-reverse/default.nix
-@@ -10,7 +10,7 @@
-   six,
+diff --git a/pkgs/development/python-modules/django-scopes/default.nix b/pkgs/development/python-modules/django-scopes/default.nix
+index 648c4c0544c9..94a1ef052f4d 100644
+--- a/pkgs/development/python-modules/django-scopes/default.nix
++++ b/pkgs/development/python-modules/django-scopes/default.nix
+@@ -7,7 +7,7 @@
+   pytest-django,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "django-js-reverse";
-   version = "0.10.2";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   pname = "django-scopes";
+   version = "2.0.0";
+   format = "setuptools";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "vintasoftware";
-     repo = "django-js-reverse";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-0S1g8tLWaJVV2QGPeiBOevhz9f0ueINxA9HOcnXuyYg=";
+     owner = "raphaelm";
+     repo = "django-scopes";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-CtToztLVvSb91pMpPNL8RysQJzlRkeXuQbpvbkX3jfM=";
    };
  
-@@ -46,8 +46,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Javascript URL handling for Django";
-     homepage = "https://django-js-reverse.readthedocs.io/";
--    changelog = "https://github.com/vintasoftware/django-js-reverse/releases/tag/${src.tag}";
-+    changelog = "https://github.com/vintasoftware/django-js-reverse/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ambroisie ];
+@@ -28,10 +28,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "django_scopes" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Safely separate multiple tenants in a Django database";
+     homepage = "https://github.com/raphaelm/django-scopes";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ ambroisie ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ambroisie ];
    };
 -}
 +})
