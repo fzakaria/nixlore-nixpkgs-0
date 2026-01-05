@@ -1,62 +1,59 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdrhistogram_c: improve pkg-config integration
-Date: Mon, 05 Jan 2026 21:52:22 +0000
-Message-ID: <477290.patch.2935fc2454a2@nixpkgs.nixlore.dev>
-In-Reply-To: <477290@nixpkgs.nixlore.dev>
-References: <477290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pip-tools: 7.5.1-unstable-2025-11-08 -> 7.5.2
+Date: Mon, 05 Jan 2026 21:52:25 +0000
+Message-ID: <477291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477290/commits/2935fc2454a2fb31b43b371e6861385b6f0d1a2d
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477291
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdrhistogram_c/package.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+Diff: https://github.com/jazzband/pip-tools/compare/785ed5e30f4c86c24141898553a356402b142adf...v7.5.2
 
-diff --git a/pkgs/by-name/hd/hdrhistogram_c/package.nix b/pkgs/by-name/hd/hdrhistogram_c/package.nix
-index 1dacf3e39d02..f05ebfe5f357 100644
---- a/pkgs/by-name/hd/hdrhistogram_c/package.nix
-+++ b/pkgs/by-name/hd/hdrhistogram_c/package.nix
-@@ -4,6 +4,9 @@
-   fetchFromGitHub,
-   cmake,
-   zlib,
-+  nix-update-script,
-+  testers,
-+  validatePkgConfig,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,15 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   buildInputs = [ zlib ];
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    validatePkgConfig
-+  ];
- 
-   doCheck = true;
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+    };
-+  };
-+
-   meta = {
-     description = "C port or High Dynamic Range (HDR) Histogram";
-     homepage = "https://github.com/HdrHistogram/HdrHistogram_c";
-     changelog = "https://github.com/HdrHistogram/HdrHistogram_c/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.publicDomain;
-     maintainers = with lib.maintainers; [ jherland ];
-+    pkgConfigModules = [ "hdr_histogram" ];
-   };
- })
+Changelog: https://github.com/jazzband/pip-tools/releases/tag/7.5.2
+
+closes https://github.com/NixOS/nixpkgs/pull/477043
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477291
+base-commit: c9109c7b8ab78dd040889bd2c84440238715951b
