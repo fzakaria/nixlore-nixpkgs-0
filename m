@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.32.2 -> 0.3.35.1
-Date: Mon, 05 Jan 2026 08:00:50 +0000
-Message-ID: <470362.c3709329698@nixpkgs.nixlore.dev>
-In-Reply-To: <470362@nixpkgs.nixlore.dev>
-References: <470362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nspawn-container: init a new nspawn-container profile
+Date: Mon, 05 Jan 2026 08:57:45 +0000
+Message-ID: <470248.rc2660740302@nixpkgs.nixlore.dev>
+In-Reply-To: <470248.rc2616825064@nixpkgs.nixlore.dev>
+References: <470248@nixpkgs.nixlore.dev> <470248.rc2616825064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470362#issuecomment-3709329698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248#discussion_r2660740302
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
+> @@ -0,0 +1,253 @@
+> [...]
+> +      example = {
+> +        enp1s0.vlan = 1;
+> +      };
+> +      description = ''
+> +        Network interfaces to add to the container.
+> +      '';
+> +      type = types.attrsOf interfaceType;
+> +    };
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-470362-to-release-25.11 origin/release-25.11
-cd .worktree/backport-470362-to-release-25.11
-git switch --create backport-470362-to-release-25.11
-git cherry-pick -x 087347fbce7606e630dcf4d1cb1700be73f493c9
-```
+> These options are almost completely duplicated between the qemu and nspawn implementations.
+
+Yes they are. I was anxious about creating the wrong abstraction: what would we call this common module? But I agree it's a distressing amount of code to copy and let drift. I'll let @kmein decide how to handle this.
