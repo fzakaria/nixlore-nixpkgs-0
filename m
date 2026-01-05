@@ -1,15 +1,19 @@
-From: "matmorel" <matmorel@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update ATLauncher from v3.4.38.2 to v3.4.40.2
-Date: Sun, 04 Jan 2026 20:09:59 +0000
-Message-ID: <473444.closed.1767557399@nixpkgs.nixlore.dev>
-In-Reply-To: <473444@nixpkgs.nixlore.dev>
-References: <473444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: 20.3 -> 20.3.1
+Date: Mon, 05 Jan 2026 02:59:39 +0000
+Message-ID: <473538.r3625372919@nixpkgs.nixlore.dev>
+In-Reply-To: <473538@nixpkgs.nixlore.dev>
+References: <473538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473444
-X-GitHub-Login: matmorel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473538#pullrequestreview-3625372919
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Built and tested on x86_64-linux.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
