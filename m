@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] clapper: 0.8.0 -> 0.10.0
-Date: Mon, 05 Jan 2026 10:32:12 +0000
-Message-ID: <476588.merged.1767609132@nixpkgs.nixlore.dev>
-In-Reply-To: <476588@nixpkgs.nixlore.dev>
-References: <476588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable fs-verity and IPE LSM
+Date: Mon, 05 Jan 2026 10:35:03 +0000
+Message-ID: <476974.c3709866142@nixpkgs.nixlore.dev>
+In-Reply-To: <476974@nixpkgs.nixlore.dev>
+References: <476974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476588
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476974#issuecomment-3709866142
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9a1c44950387e827ead0a7f49b446b1fa7e2206e.
+Target staging-nixos please.
