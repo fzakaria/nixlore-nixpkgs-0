@@ -1,15 +1,17 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vesktop
-Date: Mon, 05 Jan 2026 16:24:50 +0000
-Message-ID: <477197.c3711162593@nixpkgs.nixlore.dev>
-In-Reply-To: <477197@nixpkgs.nixlore.dev>
-References: <477197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: libbluray -> libbluray-full
+Date: Mon, 05 Jan 2026 16:25:04 +0000
+Message-ID: <477154.r3627543495@nixpkgs.nixlore.dev>
+In-Reply-To: <477154@nixpkgs.nixlore.dev>
+References: <477154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477197#issuecomment-3711162593
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477154#pullrequestreview-3627543495
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/nixos/nixpkgs/pull/476347 and backported by https://github.com/NixOS/nixpkgs/pull/476611
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
