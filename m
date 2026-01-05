@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factoriolab: 3.17.5 -> 3.18.0
-Date: Mon, 05 Jan 2026 23:01:43 +0000
-Message-ID: <477312.patch.6487a1cff539@nixpkgs.nixlore.dev>
-In-Reply-To: <477312@nixpkgs.nixlore.dev>
-References: <477312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 1.14.1 -> 1.14.3
+Date: Mon, 05 Jan 2026 23:02:01 +0000
+Message-ID: <477237.c3712381735@nixpkgs.nixlore.dev>
+In-Reply-To: <477237@nixpkgs.nixlore.dev>
+References: <477237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477312/commits/6487a1cff539258089f2690009ad9c2d824fe0ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477237#issuecomment-3712381735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factoriolab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/fa/factoriolab/package.nix b/pkgs/by-name/fa/factoriolab/package.nix
-index 0b3c53a8c7b7..d065f934c74f 100644
---- a/pkgs/by-name/fa/factoriolab/package.nix
-+++ b/pkgs/by-name/fa/factoriolab/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildNpmPackage rec {
-   pname = "factoriolab";
--  version = "3.17.5";
-+  version = "3.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "factoriolab";
-     repo = "factoriolab";
-     tag = "v${version}";
--    hash = "sha256-Ra3xnOCIzx5oCeMU8kARcup+wsxknePBO/w1xGbwgT8=";
-+    hash = "sha256-Id0o+Wxt0oNtik3lMHuvdm99HkuPY1XhE5yPCdkR8L4=";
-     fetchLFS = true;
-   };
-   buildInputs = [ vips ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
