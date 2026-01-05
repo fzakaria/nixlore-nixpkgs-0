@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway: 4.12.0 -> 4.16.1
-Date: Mon, 05 Jan 2026 05:16:25 +0000
-Message-ID: <472430.merged.1767590185@nixpkgs.nixlore.dev>
-In-Reply-To: <472430@nixpkgs.nixlore.dev>
-References: <472430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.botan-low: Enable testcases again
+Date: Mon, 05 Jan 2026 10:55:35 +0000
+Message-ID: <472498.c3709937231@nixpkgs.nixlore.dev>
+In-Reply-To: <472498@nixpkgs.nixlore.dev>
+References: <472498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472430
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472498#issuecomment-3709937231
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c21aac2f7578a0c6e5104df2ba22b2bbd6cc4347.
+@mikatammi Ampere Q80-30 (80C) https://github.com/NixOS/infra/blob/7a4d2757a43d073de06e9ebeb672d9d015b28bc6/builders/flake-module.nix#L34-L38
+
+If it's just a matter of CPU support, disabling the test suite is of course completely acceptable.
