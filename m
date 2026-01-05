@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-25.11] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
-Date: Mon, 05 Jan 2026 20:27:21 +0000
-Message-ID: <477270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lixPackageSets.*.lix: remove unneeded libsodium dependency
+Date: Mon, 05 Jan 2026 20:27:22 +0000
+Message-ID: <477270.patch.dc907def88de@nixpkgs.nixlore.dev>
+In-Reply-To: <477270@nixpkgs.nixlore.dev>
+References: <477270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477270/commits/dc907def88deaa76eb698908420c7689fd01fd0f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #466226.
+In ce375feadf84cdffebeaa89ff4a8109e4a443121, by accident the conditional
+libsodium was introduced in addition to the previously existing unconditional
+one, instead of replacing it. Correct this mistake now.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 97b8213725b290e74e3b01ec8639109c81c660f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477270
-base-commit: 66b5c713b02b44cffc13d2d71148341c1569cdaf
+ pkgs/tools/package-management/lix/common-lix.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index f792ad9b561d..5143ab284ead 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -196,7 +196,6 @@ stdenv.mkDerivation (finalAttrs: {
+     curl
+     capnproto
+     editline
+-    libsodium
+     openssl
+     sqlite
+     xz
