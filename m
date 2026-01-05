@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell: No modes
-Date: Mon, 05 Jan 2026 19:02:34 +0000
-Message-ID: <476684.c3711718364@nixpkgs.nixlore.dev>
-In-Reply-To: <476684@nixpkgs.nixlore.dev>
-References: <476684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.69 -> 0.107.71
+Date: Mon, 05 Jan 2026 19:08:31 +0000
+Message-ID: <476979.c3711738363@nixpkgs.nixlore.dev>
+In-Reply-To: <476979@nixpkgs.nixlore.dev>
+References: <476979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476684#issuecomment-3711718364
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476979#issuecomment-3711738363
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the report. Why exactly are you pinging me specifically? AFAIK, I'm not the maintainer for this package.
-
-I could've sworn … Well, sorry for the noise!
+Works on `aarch64-linux`
