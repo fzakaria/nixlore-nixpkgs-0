@@ -1,24 +1,59 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nemith" <nemith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildPython*: extend overrideStdenvCompat to fixed-point arguments
-Date: Mon, 05 Jan 2026 19:20:32 +0000
-Message-ID: <477208.rc2662555626@nixpkgs.nixlore.dev>
-In-Reply-To: <477208.patch.de48b6a845e7@nixpkgs.nixlore.dev>
-References: <477208@nixpkgs.nixlore.dev> <477208.patch.de48b6a845e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudsmith-api: 1.8.7 -> 1.11.1
+Date: Mon, 05 Jan 2026 19:20:51 +0000
+Message-ID: <477246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477208#discussion_r2662555626
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477246
+X-GitHub-Login: nemith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -29,6 +29,9 @@
->    eggUnpackHook,
->    eggBuildHook,
->    eggInstallHook,
-> +  # Handle overrideStdenvCompat deprecation message.
-> +  # This is an implementation detail of buildPythonPackage and is subject to changes.
-> +  handleMsgStdenvArg ? lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2511),
+The cloudsmith-api package was pretty out of date.  This bumps the version to 1.11.1 which was released last month.
 
-Moving this into mk-python-derivation.nix is incompatible with my other suggestion to short-circuit on `args ? stdenv`.
+https://github.com/cloudsmith-io/cloudsmith-cli/blob/master/CHANGELOG.md
+
+Upstream patches are no longer needed and were removed
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477246
+base-commit: 57f4d57830ff6b8f0f7b245964000e840459cc6e
