@@ -1,53 +1,72 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] signal-desktop: determine SOURCE_DATE_EPOCH via git and disable automatic updates
-Date: Mon, 05 Jan 2026 20:53:45 +0000
-Message-ID: <477277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signal-desktop: determine SOURCE_DATE_EPOCH via git
+Date: Mon, 05 Jan 2026 20:53:46 +0000
+Message-ID: <477277.patch.82993db6f435@nixpkgs.nixlore.dev>
+In-Reply-To: <477277@nixpkgs.nixlore.dev>
+References: <477277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477277/commits/82993db6f4352b636be27da202a6a54fdadb0552
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/si/signal-desktop/package.nix | 11 +++++++++--
+ pkgs/by-name/si/signal-desktop/update.sh   |  3 ---
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477277
-base-commit: fb17e1809986a38e804019aef88b64bc83c34a01
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index bc85b6048099..20775382dc52 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -60,7 +60,11 @@ let
+     owner = "signalapp";
+     repo = "Signal-Desktop";
+     tag = "v${version}";
+-    hash = "sha256-hzeioXrO9kdFFTGhhY4klrCxRgS1eoGY7+7fTGsN4cY=";
++    hash = "sha256-r1RB6vtG2mdRJifaKNrmQvxJxXOqkpHoWivvPPpesow=";
++    forceFetchGit = true;
++    postCheckout = ''
++      git -C "$out" show -s --format=%ct > "$out"/GIT_COMMIT_TIME
++    '';
+   };
+ 
+   sticker-creator = stdenv.mkDerivation (finalAttrs: {
+@@ -148,9 +152,12 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
+-    SOURCE_DATE_EPOCH = 1766066770;
+   };
+ 
++  preConfigure = ''
++    export SOURCE_DATE_EPOCH=`cat GIT_COMMIT_TIME`
++  '';
++
+   preBuild = ''
+     if [ "`jq -r '.engines.node' < package.json | cut -d. -f1`" != "${lib.versions.major nodejs.version}" ]
+     then
+diff --git a/pkgs/by-name/si/signal-desktop/update.sh b/pkgs/by-name/si/signal-desktop/update.sh
+index d4dca6e74ef8..a39078678c1d 100755
+--- a/pkgs/by-name/si/signal-desktop/update.sh
++++ b/pkgs/by-name/si/signal-desktop/update.sh
+@@ -13,8 +13,6 @@ releaseInfo="`curl_github \
+   "https://api.github.com/repos/signalapp/Signal-Desktop/releases/latest"`"
+ 
+ releaseTag="`jq -r ".tag_name" <<< $releaseInfo`"
+-releaseDate="`jq -r ".created_at" <<< $releaseInfo`"
+-releaseEpoch=`date -d $releaseDate +%s`
+ 
+ packageJson="`curl_github "https://raw.githubusercontent.com/signalapp/Signal-Desktop/refs/tags/$releaseTag/package.json"`"
+ 
+@@ -29,7 +27,6 @@ webrtcVersion="`grep --only-matching "^webrtc.version=.*$" <<< $ringrtcVersionPr
+ 
+ sed -E -i "s/(nodejs_)../\1$nodeVersion/" $SCRIPT_DIR/package.nix
+ sed -E -i "s/(electron_)../\1$electronVersion/" $SCRIPT_DIR/package.nix
+-sed -E -i "s/(SOURCE_DATE_EPOCH = )[0-9]+/\1$releaseEpoch/" $SCRIPT_DIR/package.nix
+ 
+ sed -E -i "s/(withAppleEmojis \? )false/\1true/" $SCRIPT_DIR/package.nix
+ nix-update signal-desktop --subpackage sticker-creator --version="$latestVersion"
