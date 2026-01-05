@@ -1,69 +1,57 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc/python: simplify packageOverrides example
-Date: Mon, 05 Jan 2026 13:27:43 +0000
-Message-ID: <477149.patch.f8f04a972e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <477149@nixpkgs.nixlore.dev>
-References: <477149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tree-sitter-grammars: add license and default meta
+Date: Mon, 05 Jan 2026 13:29:10 +0000
+Message-ID: <477150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149/commits/f8f04a972e3c53148fb9d28f6fb6fb227659ce99
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477150
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 40 +++++++++-------------
- 1 file changed, 17 insertions(+), 23 deletions(-)
+## Things done
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 28826768cd0b..da76fb682b39 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -293,29 +293,23 @@ the overrides for packages in the package set.
- ```nix
- with import <nixpkgs> { };
- 
--(
--  let
--    python =
--      let
--        packageOverrides = self: super: {
--          pandas = super.pandas.overridePythonAttrs (old: rec {
--            version = "0.19.1";
--            src = fetchPypi {
--              pname = "pandas";
--              inherit version;
--              hash = "sha256-JQn+rtpy/OA2deLszSKEuxyttqBzcAil50H+JDHUdCE=";
--            };
--          });
--        };
--      in
--      pkgs.python3.override {
--        inherit packageOverrides;
--        self = python;
--      };
--
--  in
--  python.withPackages (ps: [ ps.blaze ])
--).env
-+let
-+  python = pkgs.python3.override {
-+    packageOverrides = self: super: {
-+      pandas = super.pandas.overridePythonAttrs (
-+        finalAttrs: prevAttrs: {
-+          version = "0.19.1";
-+          src = fetchPypi {
-+            pname = "pandas";
-+            inherit (finalAttrs) version;
-+            hash = "sha256-JQn+rtpy/OA2deLszSKEuxyttqBzcAil50H+JDHUdCE=";
-+          };
-+        }
-+      );
-+    };
-+  };
-+in
-+(python.withPackages (ps: [ ps.blaze ])).env
- ```
- 
- The next example shows a non trivial overriding of the `blas` implementation to
+Adds explicitly defined licenses for all currently defined grammars and provides implicit description and homepage if not manually set.
+
+Resolves #472086.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477150
+base-commit: 313b1a258ee69737c9d07fbfa6c3a410d2f2d2aa
