@@ -1,46 +1,35 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] dotherside: fix build with cmake4
-Date: Mon, 05 Jan 2026 20:59:21 +0000
-Message-ID: <477278.patch.bff4243699bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] cppdb: fix build with cmake4
+Date: Mon, 05 Jan 2026 20:59:22 +0000
+Message-ID: <477278.patch.ace7d8906452@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/bff4243699bfe7df57fa1cc4a1c07062e1b072a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/ace7d89064528aa4e967c953dcf6fac251dd05a7
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4f6eb01535ae8be79c72b6abcd8b7c156f49ef4)
+(cherry picked from commit 67bd94fd8f1ddf2e491645f1a8c6ffaf828c33ee)
 ---
- pkgs/by-name/do/dotherside/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/cp/cppdb/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/do/dotherside/package.nix b/pkgs/by-name/do/dotherside/package.nix
-index 45d3ea221f5e..436f59be6e5b 100644
---- a/pkgs/by-name/do/dotherside/package.nix
-+++ b/pkgs/by-name/do/dotherside/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   libsForQt5,
-+  fetchpatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -22,6 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-o6RMjJz9vtfCsm+F9UYIiYPEaQn+6EU5jOTLhNHCwo4=";
+diff --git a/pkgs/by-name/cp/cppdb/package.nix b/pkgs/by-name/cp/cppdb/package.nix
+index c3f1d70d236e..eba65aeb5cc2 100644
+--- a/pkgs/by-name/cp/cppdb/package.nix
++++ b/pkgs/by-name/cp/cppdb/package.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+     sha256 = "0blr1casmxickic84dxzfmn3lm7wrsl4aa2abvpq93rdfddfy3nn";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "bump-minimal-cmake-required-version.patch";
-+      url = "https://github.com/filcuc/dotherside/commit/56cb910b368ad0f8ef1f18ef52d46ab8136ca5d6.patch?full_index=1";
-+      hash = "sha256-xPMfSbTI8HWK6UYYFPATsz29lKbunm43JnaageTBZeY=";
-+    })
-+  ];
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
++  '';
 +
+   nativeBuildInputs = [ cmake ];
    buildInputs = [
-     libsForQt5.qtbase
-     libsForQt5.qtquickcontrols2
+     sqlite
