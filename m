@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retroarch-free: fix with gcc15
-Date: Mon, 05 Jan 2026 20:02:45 +0000
-Message-ID: <477178.merged.1767643365@nixpkgs.nixlore.dev>
-In-Reply-To: <477178@nixpkgs.nixlore.dev>
-References: <477178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jaraco-test: 5.5.1 -> 5.6.0
+Date: Mon, 05 Jan 2026 20:04:03 +0000
+Message-ID: <477117.rc2662658478@nixpkgs.nixlore.dev>
+In-Reply-To: <477117.rc2661883061@nixpkgs.nixlore.dev>
+References: <477117@nixpkgs.nixlore.dev> <477117.rc2661883061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477178
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477117#discussion_r2662658478
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6d7fdd489f495020eeffe74646b5cc4adc5de88.
+> diff --git a/pkgs/development/python-modules/jaraco-test/default.nix b/pkgs/development/python-modules/jaraco-test/default.nix
+> @@ -1,54 +1,47 @@
+> [...]
+>    jaraco-functools,
+>    jaraco-context,
+> -  more-itertools,
+>    jaraco-collections,
+>    pytestCheckHook,
+>  }:
+>  
+>  buildPythonPackage rec {
+
+We could, but I'm not planning to do the treewide.
