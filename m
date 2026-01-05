@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: fix cross build for windows platforms
-Date: Mon, 05 Jan 2026 15:56:08 +0000
-Message-ID: <476283.merged.1767628568@nixpkgs.nixlore.dev>
-In-Reply-To: <476283@nixpkgs.nixlore.dev>
-References: <476283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter2: Fix build error with GCC 15
+Date: Mon, 05 Jan 2026 16:12:23 +0000
+Message-ID: <476341.r3627492575@nixpkgs.nixlore.dev>
+In-Reply-To: <476341@nixpkgs.nixlore.dev>
+References: <476341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476283
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476341#pullrequestreview-3627492575
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8fe854bcff059f435ad56d6901a6dc07c588176.
+Changes requested.
+
+We'd want to fix the package if possible and use the flag as a last resort as described in https://github.com/NixOS/nixpkgs/issues/475479.
