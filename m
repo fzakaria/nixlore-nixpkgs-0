@@ -1,15 +1,15 @@
-From: "robbevp" <robbevp@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gem-config: ruby-vips 2.3.0 support
-Date: Mon, 05 Jan 2026 15:15:56 +0000
-Message-ID: <472158.c3710848625@nixpkgs.nixlore.dev>
-In-Reply-To: <472158@nixpkgs.nixlore.dev>
-References: <472158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa: 3.0.2 -> 3.0.3
+Date: Mon, 05 Jan 2026 19:09:26 +0000
+Message-ID: <472087.c3711741425@nixpkgs.nixlore.dev>
+In-Reply-To: <472087@nixpkgs.nixlore.dev>
+References: <472087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472158#issuecomment-3710848625
-X-GitHub-Login: robbevp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472087#issuecomment-3711741425
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be backported to 25.11?
+@Sigmanificient thanks for the good pointer. This is an issue on 3.0.2 as well, I will take a look.
