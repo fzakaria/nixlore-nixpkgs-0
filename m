@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-swap: 165 -> 172
-Date: Sun, 04 Jan 2026 21:37:10 +0000
-Message-ID: <454219.closed.1767562630@nixpkgs.nixlore.dev>
-In-Reply-To: <454219@nixpkgs.nixlore.dev>
-References: <454219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildPythonPackage: add fix-point argument support
+Date: Mon, 05 Jan 2026 18:42:31 +0000
+Message-ID: <454428.c3711657474@nixpkgs.nixlore.dev>
+In-Reply-To: <454428@nixpkgs.nixlore.dev>
+References: <454428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454219
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454428#issuecomment-3711657474
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as a duplicate of https://github.com/NixOS/nixpkgs/pull/271387 (merged)
