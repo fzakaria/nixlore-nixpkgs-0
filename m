@@ -1,35 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.cmudict: 1.1.2 -> 1.1.3
-Date: Mon, 05 Jan 2026 12:07:35 +0000
-Message-ID: <477045.c3710167644@nixpkgs.nixlore.dev>
-In-Reply-To: <477045@nixpkgs.nixlore.dev>
-References: <477045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor-utils: fix cross compilation
+Date: Mon, 05 Jan 2026 12:11:03 +0000
+Message-ID: <477031.r3626609813@nixpkgs.nixlore.dev>
+In-Reply-To: <477031@nixpkgs.nixlore.dev>
+References: <477031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477045#issuecomment-3710167644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477031#pullrequestreview-3626609813
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I see `.aa-remove-unknown-wrapped` and `aa-decode` have a different shebang now, the rest is identical other than nix store paths according to diffoscope.
 
-Command: `nixpkgs-review pr 477045`
-Commit: `16a151c310104eb2d3a7771c5fe28f84e43193cb`
+I did *not* test the cross build for this, which is still broken. But the changes look reasonable and unobtrusive. Thank you.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- devtoolbox
-- python313Packages.cmudict
-- python313Packages.cmudict.dist
-- python313Packages.textstat
-- python313Packages.textstat.dist
-- python314Packages.cmudict
-- python314Packages.cmudict.dist
-- python314Packages.textstat
-- python314Packages.textstat.dist
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
