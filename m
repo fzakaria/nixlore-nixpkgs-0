@@ -1,56 +1,126 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sg-323: init at 1.0.1
-Date: Mon, 05 Jan 2026 21:21:43 +0000
-Message-ID: <477282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sg-323: init at 1.0.1
+Date: Mon, 05 Jan 2026 21:21:44 +0000
+Message-ID: <477282.patch.30794b05b1b1@nixpkgs.nixlore.dev>
+In-Reply-To: <477282@nixpkgs.nixlore.dev>
+References: <477282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477282/commits/30794b05b1b1eda9e0d569f6a24ec2b903092aa3
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ursa Major Stargate 323 reverb plugin.
-https://github.com/greyboxaudio/SG-323
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sg/sg-323/package.nix | 101 +++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/sg/sg-323/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477282
-base-commit: f8ce89e3edbc488a5b17c559ad55f083282420e9
+diff --git a/pkgs/by-name/sg/sg-323/package.nix b/pkgs/by-name/sg/sg-323/package.nix
+new file mode 100644
+index 000000000000..23c9dbc9dee2
+--- /dev/null
++++ b/pkgs/by-name/sg/sg-323/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  fontconfig,
++  freetype,
++  libX11,
++  libXcomposite,
++  libXcursor,
++  libXdmcp,
++  libXext,
++  libXinerama,
++  libXrandr,
++  libXtst,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "SG-323";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "greyboxaudio";
++    repo = "SG-323";
++    tag = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-DvA9Y7eAG0pWLmHEZmJlo0JLU+0B4c8rlkX1bbVcnL8=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++  ]
++  ++ lib.optionals stdenv.isLinux [
++    alsa-lib
++    libX11
++    libXcomposite
++    libXcursor
++    libXdmcp
++    libXext
++    libXinerama
++    libXrandr
++    libXtst
++  ];
++
++  enableParallelBuilding = true;
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
++  '';
++
++  installPhase =
++    let
++      vst3Dir =
++        if stdenv.hostPlatform.isDarwin then "$out/Library/Audio/Plug-Ins/VST3" else "$out/lib/vst3";
++      # this one's a guess, don't know where ppl have agreed to put them yet
++      clapDir =
++        if stdenv.hostPlatform.isDarwin then "$out/Library/Audio/Plug-Ins/CLAP" else "$out/lib/clap";
++      auDir = "$out/Library/Audio/Plug-Ins/Components";
++    in
++    ''
++      runHook preInstall
++
++    ''
++    + (
++      if stdenv.hostPlatform.isDarwin then
++        ''
++          mkdir -p ${auDir}
++          cp -r "SG323_artefacts/Release/AU/SG-323.component" ${auDir}
++        ''
++      else
++        ''
++          mkdir -p $out/lib/lv2
++          cp -r "SG323_artefacts/Release/LV2/SG-323.lv2" $out/lib/lv2
++        ''
++    )
++    + ''
++      mkdir -p ${vst3Dir} ${clapDir}
++      mv SG323_artefacts/Release/VST3/* ${vst3Dir}
++      mv SG323_artefacts/Release/CLAP/* ${clapDir}
++
++      runHook postInstall
++    '';
++
++  meta = {
++    description = "Ursa Major Stargate 323 reverb plugin";
++    homepage = "https://github.com/greyboxaudio/SG-323";
++    changelog = "https://github.com/greyboxaudio/SG-323/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ magnetophon ];
++    platforms = lib.platforms.all;
++  };
++})
