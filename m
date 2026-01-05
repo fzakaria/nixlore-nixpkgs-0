@@ -1,69 +1,61 @@
-From: "Oli" <oli@olillin.com>
+From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nvcat: init at 0.1.5
-Date: Mon, 05 Jan 2026 00:11:19 +0000
-Message-ID: <476993.patch.8daca609723e@nixpkgs.nixlore.dev>
-In-Reply-To: <476993@nixpkgs.nixlore.dev>
-References: <476993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.bencoding: init at 0.2.6, python3Packages.kapowarr: init at 1.2.0-unstable-2026-01-04, nixos/kapowarr: init service
+Date: Mon, 05 Jan 2026 00:13:05 +0000
+Message-ID: <476994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476993/commits/8daca609723e7f8491bdf7159e1d9b1b54b8f289
-X-GitHub-Login: olillin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476994
+X-GitHub-Login: JollyDevelopment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66a08058a972aefc4d59df9331112de027f7d75e)
----
- pkgs/by-name/nv/nvcat/package.nix | 43 +++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvcat/package.nix
+This adds [Kapowarr](https://casvt.github.io/Kapowarr/) "a software to build and manage a comic book library, fitting in the *arr suite of software."
 
-diff --git a/pkgs/by-name/nv/nvcat/package.nix b/pkgs/by-name/nv/nvcat/package.nix
-new file mode 100644
-index 000000000000..3cff0f5cd86d
---- /dev/null
-+++ b/pkgs/by-name/nv/nvcat/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "nvcat";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "brianhuster";
-+    repo = "nvcat";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-F23trNMmoifPyOVp5hK+xUM3m96PIBniO9mmyfTMnFE=";
-+  };
-+
-+  vendorHash = "sha256-IZ1+RAKKYG9TblT30FmqMGswnUrzLdrK+haNmqGdGSk=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v(.+)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "`cat` but with syntax highlighting powered by Neovim";
-+    homepage = "https://github.com/brianhuster/nvcat";
-+    changelog = "https://github.com/brianhuster/nvcat/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    longDescription = ''
-+      A command-line utility that displays files with Neovim's syntax highlighting in the terminal.
-+    '';
-+    mainProgram = "nvcat";
-+    maintainers = with lib.maintainers; [ olillin ];
-+  };
-+})
+To do that it:
+
+* creates the by-name package
+* adds a new python3 package "bencoding"
+* adds the kapowarr service module under the misc/servarr location.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476994
+base-commit: 894213711786b0d91202b61028ccb77e74aa903e
