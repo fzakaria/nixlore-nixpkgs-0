@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrep: 1.47 -> 1.48.3
-Date: Mon, 05 Jan 2026 16:22:11 +0000
-Message-ID: <477113.r3627532563@nixpkgs.nixlore.dev>
-In-Reply-To: <477113@nixpkgs.nixlore.dev>
-References: <477113@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop
+Date: Mon, 05 Jan 2026 16:24:50 +0000
+Message-ID: <477197.c3711162593@nixpkgs.nixlore.dev>
+In-Reply-To: <477197@nixpkgs.nixlore.dev>
+References: <477197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477113#pullrequestreview-3627532563
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477197#issuecomment-3711162593
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Fixed by https://github.com/nixos/nixpkgs/pull/476347 and backported by https://github.com/NixOS/nixpkgs/pull/476611
