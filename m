@@ -1,29 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nemorosa: init service
-Date: Mon, 05 Jan 2026 12:16:37 +0000
-Message-ID: <462968.rc2661306079@nixpkgs.nixlore.dev>
-In-Reply-To: <462968.rc2659976374@nixpkgs.nixlore.dev>
-References: <462968@nixpkgs.nixlore.dev> <462968.rc2659976374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.clang-tools: add support for -cxx-isystem
+Date: Mon, 05 Jan 2026 23:09:26 +0000
+Message-ID: <462747.c3712412768@nixpkgs.nixlore.dev>
+In-Reply-To: <462747@nixpkgs.nixlore.dev>
+References: <462747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462968#discussion_r2661306079
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462747#issuecomment-3712412768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/nemorosa.nix b/nixos/modules/services/torrent/nemorosa.nix
-> @@ -0,0 +1,228 @@
-> [...]
-> +          ExecStart = ''
-> +            ${getExe cfg.package} --server --config ${configPath}
-> +          '';
-> +          LoadCredential = secretsReplacement.credentials;
-> +
-> +          # DynamicUser so settings like ProtectSystem=strict are used
-> +          Type = "simple";
-> +          DynamicUser = true;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> I think removing DynamicUser is best. Do you have any suggestions for additional hardening?
-
-Whatever `systemd-analyze` suggests :-).
+https://discourse.nixos.org/t/clang-clang-and-clangd-cant-find-headers-even-with-compile-commands-json/54657/13
