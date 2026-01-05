@@ -1,31 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-converter: 0-unstable-2025-12-29 -> 1.0.0
-Date: Mon, 05 Jan 2026 14:18:06 +0000
-Message-ID: <477129.c3710623932@nixpkgs.nixlore.dev>
-In-Reply-To: <477129@nixpkgs.nixlore.dev>
-References: <477129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdelay: init at 1.0.4
+Date: Mon, 05 Jan 2026 14:19:23 +0000
+Message-ID: <477142.rc2661669304@nixpkgs.nixlore.dev>
+In-Reply-To: <477142.rc2661606772@nixpkgs.nixlore.dev>
+References: <477142@nixpkgs.nixlore.dev> <477142.rc2661606772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477129#issuecomment-3710623932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477142#discussion_r2661669304
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya wants to merge this PR.
+> diff --git a/pkgs/by-name/qd/qdelay/package.nix b/pkgs/by-name/qd/qdelay/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      "-lXcursor"
+> +      "-lXinerama"
+> +      "-lXrandr"
+> +      "-lXrender"
+> +      "-lXtst"
+> +      "-lXdmcp"
+> +    ]
+> +  );
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jaredmontoya is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+At runtime, see: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20JUCE%20dlopen&type=code
