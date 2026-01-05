@@ -1,15 +1,28 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: libbluray -> libbluray-full
-Date: Mon, 05 Jan 2026 13:42:01 +0000
-Message-ID: <477141.c3710474281@nixpkgs.nixlore.dev>
-In-Reply-To: <477141@nixpkgs.nixlore.dev>
-References: <477141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sageWithDoc: import ipython 9.7 update patch
+Date: Mon, 05 Jan 2026 13:44:48 +0000
+Message-ID: <477151.c3710482736@nixpkgs.nixlore.dev>
+In-Reply-To: <477151@nixpkgs.nixlore.dev>
+References: <477151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477141#issuecomment-3710474281
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477151#issuecomment-3710482736
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry, i accidentally force pushed on a shallow cloned copy and it commited the whole nixpkgs in one commit and now I can't reopen the pr anymore, i uhh didnt think it would just do that, my bad
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477151`
+Commit: `55e75c4f67582197253563ea9ccc702d0bb219d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sage
+- sageWithDoc
