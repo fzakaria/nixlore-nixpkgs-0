@@ -1,30 +1,15 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keyd: add homepage
-Date: Mon, 05 Jan 2026 16:26:37 +0000
-Message-ID: <477201.patch.e7289113ede8@nixpkgs.nixlore.dev>
-In-Reply-To: <477201@nixpkgs.nixlore.dev>
-References: <477201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngrep: 1.47 -> 1.48.3
+Date: Mon, 05 Jan 2026 16:27:59 +0000
+Message-ID: <477113.merged.1767630479@nixpkgs.nixlore.dev>
+In-Reply-To: <477113@nixpkgs.nixlore.dev>
+References: <477113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477201/commits/e7289113ede8d24adbb7c2c285f8e5192c9709ab
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477113
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keyd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ke/keyd/package.nix b/pkgs/by-name/ke/keyd/package.nix
-index 866c89a8fbfb..44cfc0eba9f6 100644
---- a/pkgs/by-name/ke/keyd/package.nix
-+++ b/pkgs/by-name/ke/keyd/package.nix
-@@ -72,6 +72,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "Key remapping daemon for Linux";
-+    homepage = "https://github.com/rvaiya/keyd";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ alfarel ];
-     platforms = lib.platforms.linux;
+Merged into master as 1c57863750193f2cc9136ec674ec5357e33fcc08.
