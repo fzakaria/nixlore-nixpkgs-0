@@ -1,58 +1,33 @@
-From: =?utf-8?q?David_Wei=C3=9Fe?= <david.weisse@gmx.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] json-patch: init at 5.9.11
-Date: Mon, 05 Jan 2026 06:00:14 +0000
-Message-ID: <477048.patch.acc54a1ed1f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] vscode-extensions.geequlim.godot-tools: 2.6.0 -> 2.6.1
+Date: Mon, 05 Jan 2026 06:00:15 +0000
+Message-ID: <477048.patch.a8d729a03318@nixpkgs.nixlore.dev>
 In-Reply-To: <477048@nixpkgs.nixlore.dev>
 References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/acc54a1ed1f3a65c78966fd13feeae456cd2eb8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/a8d729a0331807fdedfc04401915a88dee1faff3
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/json-patch/package.nix | 33 ++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/js/json-patch/package.nix
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/js/json-patch/package.nix b/pkgs/by-name/js/json-patch/package.nix
-new file mode 100644
-index 000000000000..d8c1b4c239f4
---- /dev/null
-+++ b/pkgs/by-name/js/json-patch/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "json-patch";
-+  version = "5.9.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "evanphx";
-+    repo = "json-patch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lRgz3Bw2mwQSfXvXmKUcWfexEf3YHBFy47tqWB6lzWs=";
-+  };
-+
-+  modRoot = "v5";
-+
-+  vendorHash = "sha256-W6XVd68MS0ungMgam8jefYMVhyiN6/DB+bliFzs2rdk=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [ "-s" ];
-+
-+  meta = {
-+    description = "CLI tool for applying RFC6902 patches";
-+    homepage = "https://github.com/evanphx/json-patch";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ davidweisse ];
-+    mainProgram = "json-patch";
-+  };
-+})
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f0d581203676..3bab00e0081c 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1851,8 +1851,8 @@ let
+         mktplcRef = {
+           name = "godot-tools";
+           publisher = "geequlim";
+-          version = "2.6.0";
+-          hash = "sha256-b6aH4LAqXjwRp2dFa7+hhQL3ac9K7Zmat5ncaRLooD0=";
++          version = "2.6.1";
++          hash = "sha256-x+u5t4HB+uM2CbhSw0h/zoYPgBPTZNFaMuzL+KB9mAM=";
+         };
+         meta = {
+           description = "VS Code extension for game development with Godot Engine and GDScript";
