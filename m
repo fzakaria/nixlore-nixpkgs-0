@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raccoon-scanner: init at 0.8.5-unstable-2025-06-10
-Date: Mon, 05 Jan 2026 11:23:21 +0000
-Message-ID: <477116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raccoon-scanner: init at 0.8.5-unstable-2025-06-10
+Date: Mon, 05 Jan 2026 11:23:22 +0000
+Message-ID: <477116.patch.209a4006f1d0@nixpkgs.nixlore.dev>
+In-Reply-To: <477116@nixpkgs.nixlore.dev>
+References: <477116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477116/commits/209a4006f1d00875c32b68119bf116856c2289a0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,57 @@ Content-Transfer-Encoding: 8bit
 Tool for reconnaissance and vulnerability scanning
 
 https://github.com/evyatarmeged/Raccoon
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ra/raccoon-scanner/package.nix | 43 +++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ra/raccoon-scanner/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477116
-base-commit: 9f6331d5b5d3087cb144a35f57e12dcb3a0bba41
+diff --git a/pkgs/by-name/ra/raccoon-scanner/package.nix b/pkgs/by-name/ra/raccoon-scanner/package.nix
+new file mode 100644
+index 000000000000..99045aefac5d
+--- /dev/null
++++ b/pkgs/by-name/ra/raccoon-scanner/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "raccoon-scanner";
++  version = "0.8.5-unstable-2025-06-10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "evyatarmeged";
++    repo = "Raccoon";
++    rev = "44024abaa6ca420b6b2c6f06285df306f360eb22";
++    hash = "sha256-jcZKjQR92brWcB1+WSKkpoE0V5TLkfDCRu8TQY/hkoc=";
++  };
++
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
++    beautifulsoup4
++    click
++    dnspython
++    fake-useragent
++    lxml
++    pysocks
++    requests
++    setuptools
++    xmltodict
++  ];
++
++  # Project has no test
++  doCheck = false;
++
++  meta = {
++    description = "Tool for reconnaissance and vulnerability scanning";
++    homepage = "https://github.com/evyatarmeged/Raccoon";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "raccoon";
++  };
++})
