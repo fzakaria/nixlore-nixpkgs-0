@@ -1,54 +1,55 @@
-From: "kb" <kim@simple.industries>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tree-sitter-grammars: insert default meta attrs
-Date: Mon, 05 Jan 2026 13:29:12 +0000
-Message-ID: <477150.patch.cf9ead61ff57@nixpkgs.nixlore.dev>
-In-Reply-To: <477150@nixpkgs.nixlore.dev>
-References: <477150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sageWithDoc: import ipython 9.7 update patch
+Date: Mon, 05 Jan 2026 13:31:12 +0000
+Message-ID: <477151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477150/commits/cf9ead61ff5732e6c5abeef79b5b3566c982841e
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477151
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a default meta.description and meta.homepage for all grammars.
----
- .../tools/parsing/tree-sitter/build-grammar.nix       | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Fixes new build failure caused by the latest IPython upgrade. Fixes #476812.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/build-grammar.nix b/pkgs/development/tools/parsing/tree-sitter/build-grammar.nix
-index dbbc8bcb83eb..86a8e19f6434 100644
---- a/pkgs/development/tools/parsing/tree-sitter/build-grammar.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/build-grammar.nix
-@@ -10,6 +10,7 @@
-   language,
-   version,
-   src,
-+  meta ? { },
-   generate ? false,
-   ...
- }@args:
-@@ -105,6 +106,15 @@ stdenv.mkDerivation (
-       fi
-       runHook postInstall
-     '';
-+
-+    # Merge default meta attrs with any explicitly defined on the source.
-+    meta = {
-+      description = "Tree-sitter grammar for ${language}";
-+    }
-+    // (lib.optionalAttrs (src ? meta.homepage) {
-+      homepage = src.meta.homepage;
-+    })
-+    // meta;
-   }
-   # FIXME: neovim and nvim-treesitter currently rely on passing location rather
-   # than a src attribute with a correctly positioned root (e.g. for grammars in
-@@ -114,5 +124,6 @@ stdenv.mkDerivation (
-   })
-   // removeAttrs args [
-     "generate"
-+    "meta"
-   ]
- )
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477151
+base-commit: 313b1a258ee69737c9d07fbfa6c3a410d2f2d2aa
