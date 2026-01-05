@@ -1,24 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inshellisense: do not build against nodejs 24
-Date: Mon, 05 Jan 2026 02:24:29 +0000
-Message-ID: <476561.rc2660130835@nixpkgs.nixlore.dev>
-In-Reply-To: <476561.rc2660117552@nixpkgs.nixlore.dev>
-References: <476561@nixpkgs.nixlore.dev> <476561.rc2660117552@nixpkgs.nixlore.dev>
+Subject: Re: anytype: build failure with GCC 15 (protoc-gen-js missing `<cstdint>`)
+Date: Mon, 05 Jan 2026 02:25:02 +0000
+Message-ID: <476934.c3708728930@nixpkgs.nixlore.dev>
+In-Reply-To: <476934@nixpkgs.nixlore.dev>
+References: <476934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476561#discussion_r2660130835
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476934#issuecomment-3708728930
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inshellisense/package.nix b/pkgs/by-name/in/inshellisense/package.nix
-> @@ -17,6 +18,10 @@ buildNpmPackage rec {
->      hash = "sha256-zERwrvioPwGm/351kYuK9S3uOrrzs/6OFPRdNSSr7Tc=";
->    };
->  
-> +  # Building against nodejs-24 is not yet supported by upstream.
-> +  # https://github.com/microsoft/inshellisense/issues/369
-> +  nodejs = pkgs.nodejs_20;
+Already fixed on master by [22d08e2](https://github.com/NixOS/nixpkgs/commit/22d08e2cb892c18a676cef8afbe698737ba4975e).  Do you want this to be backported?
 
-I think leaving as-is for now is fine.
+Closing for right now...
