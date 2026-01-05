@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Noratrieb" <Noratrieb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.4 -> 2.32.5
-Date: Mon, 05 Jan 2026 18:00:27 +0000
-Message-ID: <477176.c3711525343@nixpkgs.nixlore.dev>
-In-Reply-To: <477176@nixpkgs.nixlore.dev>
-References: <477176@nixpkgs.nixlore.dev>
+Subject: Re: nixos/speechd: fails to start with no config file found
+Date: Mon, 05 Jan 2026 18:03:08 +0000
+Message-ID: <477219.c3711534470@nixpkgs.nixlore.dev>
+In-Reply-To: <477219@nixpkgs.nixlore.dev>
+References: <477219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477176#issuecomment-3711525343
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477219#issuecomment-3711534470
+X-GitHub-Login: Noratrieb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra's currently broken on master.
+`/etc/speech-dispatcher` does not exist for me.
