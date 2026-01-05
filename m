@@ -1,27 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.34.3 -> 1.35.0
-Date: Mon, 05 Jan 2026 13:09:11 +0000
-Message-ID: <473591.c3710355062@nixpkgs.nixlore.dev>
-In-Reply-To: <473591@nixpkgs.nixlore.dev>
-References: <473591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.57 -> 1.2.59
+Date: Mon, 05 Jan 2026 13:53:02 +0000
+Message-ID: <473631.c3710508817@nixpkgs.nixlore.dev>
+In-Reply-To: <473631@nixpkgs.nixlore.dev>
+References: <473631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473591#issuecomment-3710355062
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473631#issuecomment-3710508817
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+@NixOS/nixpkgs-merge-bot merge
