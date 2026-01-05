@@ -1,53 +1,46 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] python3Packages: migrate my packages to `finalAttrs`
-Date: Mon, 05 Jan 2026 12:38:51 +0000
-Message-ID: <477139@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] python3Packages.aiobtclientapi: use finalAttrs
+Date: Mon, 05 Jan 2026 12:38:52 +0000
+Message-ID: <477139.patch.b6e2fb92ea59@nixpkgs.nixlore.dev>
+In-Reply-To: <477139@nixpkgs.nixlore.dev>
+References: <477139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477139/commits/b6e2fb92ea59157784c28e66b84a36548cc820b3
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/aiobtclientapi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477139
-base-commit: d94722c63784d440e63e3bdcbed4a800afd0f6ff
+diff --git a/pkgs/development/python-modules/aiobtclientapi/default.nix b/pkgs/development/python-modules/aiobtclientapi/default.nix
+index 6af43695037d..0bd027871905 100644
+--- a/pkgs/development/python-modules/aiobtclientapi/default.nix
++++ b/pkgs/development/python-modules/aiobtclientapi/default.nix
+@@ -12,7 +12,7 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiobtclientapi";
+   version = "1.1.4";
+   pyproject = true;
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     domain = "codeberg.org";
+     owner = "plotski";
+     repo = "aiobtclientapi";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ga3EyKhfdEKkjFktUlgLSX54QbTc/a48vmWjmRqa+4w=";
+   };
+ 
+@@ -64,4 +64,4 @@ buildPythonPackage rec {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ ambroisie ];
+   };
+-}
++})
