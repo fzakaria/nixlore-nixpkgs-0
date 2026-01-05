@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: showtime
-Date: Mon, 05 Jan 2026 11:19:18 +0000
-Message-ID: <469081.closed.1767611958@nixpkgs.nixlore.dev>
-In-Reply-To: <469081@nixpkgs.nixlore.dev>
-References: <469081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backports-zstd: 1.1.0 -> 1.2.0
+Date: Mon, 05 Jan 2026 11:21:37 +0000
+Message-ID: <469456.merged.1767612097@nixpkgs.nixlore.dev>
+In-Reply-To: <469456@nixpkgs.nixlore.dev>
+References: <469456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469081
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469456
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as b5b6b876160b0ad006c97e8fe8a317ea54a254f5.
