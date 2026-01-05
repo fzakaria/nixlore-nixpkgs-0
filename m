@@ -1,30 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.pygls_1: mark broken
-Date: Mon, 05 Jan 2026 22:11:49 +0000
-Message-ID: <477297.patch.75bac7f9c7cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] cmake-language-server: pin lsprotocol and pygls
+Date: Mon, 05 Jan 2026 22:11:50 +0000
+Message-ID: <477297.patch.22e7553d66ff@nixpkgs.nixlore.dev>
 In-Reply-To: <477297@nixpkgs.nixlore.dev>
 References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/75bac7f9c7cba3ed02e5cec4feb9e35f0d8eeea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/22e7553d66ffb0180d6a77cd4cfd466bd658cb0a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygls/1.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../by-name/cm/cmake-language-server/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygls/1.nix b/pkgs/development/python-modules/pygls/1.nix
-index 830f177f81f1..4bec2c44fd95 100644
---- a/pkgs/development/python-modules/pygls/1.nix
-+++ b/pkgs/development/python-modules/pygls/1.nix
-@@ -62,6 +62,7 @@ buildPythonPackage rec {
-   passthru.skipBulkUpdate = true;
+diff --git a/pkgs/by-name/cm/cmake-language-server/package.nix b/pkgs/by-name/cm/cmake-language-server/package.nix
+index c28f5967b5a9..ee5b6fae3d61 100644
+--- a/pkgs/by-name/cm/cmake-language-server/package.nix
++++ b/pkgs/by-name/cm/cmake-language-server/package.nix
+@@ -11,7 +11,15 @@
+   versionCheckHook,
+ }:
  
-   meta = {
-+    broken = lib.versionAtLeast lsprotocol.version "2024";
-     description = "Pythonic generic implementation of the Language Server Protocol";
-     homepage = "https://github.com/openlawlibrary/pygls";
-     changelog = "https://github.com/openlawlibrary/pygls/blob/${version}/CHANGELOG.md";
+-python3Packages.buildPythonApplication rec {
++let
++  pythonPackages = python3Packages.overrideScope (
++    self: super: {
++      lsprotocol = self.lsprotocol_2023;
++      pygls = self.pygls_1;
++    }
++  );
++in
++pythonPackages.buildPythonApplication rec {
+   pname = "cmake-language-server";
+   version = "0.1.11";
+   pyproject = true;
+@@ -31,12 +39,12 @@ python3Packages.buildPythonApplication rec {
+         "CALL_TIMEOUT = 10"
+   '';
+ 
+-  build-system = with python3Packages; [
++  build-system = with pythonPackages; [
+     pdm-backend
+   ];
+   dontUseCmakeConfigure = true;
+ 
+-  dependencies = with python3Packages; [
++  dependencies = with pythonPackages; [
+     pygls
+   ];
+ 
+@@ -47,7 +55,7 @@ python3Packages.buildPythonApplication rec {
+     cmake-format
+     versionCheckHook
+   ]
+-  ++ (with python3Packages; [
++  ++ (with pythonPackages; [
+     pytest-datadir
+     pytestCheckHook
+   ]);
