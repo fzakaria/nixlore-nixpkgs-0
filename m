@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipeline: fix playback errors; overhaul build
-Date: Mon, 05 Jan 2026 13:15:15 +0000
-Message-ID: <470280.c3710375038@nixpkgs.nixlore.dev>
-In-Reply-To: <470280@nixpkgs.nixlore.dev>
-References: <470280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix prefixKey for structuredAttrs
+Date: Mon, 05 Jan 2026 13:56:27 +0000
+Message-ID: <470397.r3626938494@nixpkgs.nixlore.dev>
+In-Reply-To: <470397@nixpkgs.nixlore.dev>
+References: <470397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470280#issuecomment-3710375038
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470397#pullrequestreview-3626938494
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-470280-to-release-25.11 origin/release-25.11
-cd .worktree/backport-470280-to-release-25.11
-git switch --create backport-470280-to-release-25.11
-git cherry-pick -x 6f9b6f8d15d0c567cabb072d511c779c6c971310 facd5effd970a92d79a5cc0ac162ecf64283e65a ce7636811b2b63d30efa1adb78e602c64481fd71
-```
+Makes sense to me. Doing a build.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
