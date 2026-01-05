@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c3lphie" <c3lphie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.schedula: 1.5.70 -> 1.5.71
-Date: Mon, 05 Jan 2026 20:58:59 +0000
-Message-ID: <477278.patch.4bc3991f0b8c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_[Backport_release-25.11]_temporal:_1.29.1_?= =?utf-8?q?=E2=86=92_1.29.2_(#475551)?=
+Date: Mon, 05 Jan 2026 20:59:00 +0000
+Message-ID: <477278.patch.366f3b82b075@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/4bc3991f0b8c5a4361f95909d2c1316da6d478d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/366f3b82b07581882d1b43175a5648c3e8020a9c
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab55c61e6d17764f7d54f813efc93851d00accfb)
----
- pkgs/development/python-modules/schedula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/schedula/default.nix b/pkgs/development/python-modules/schedula/default.nix
-index 0a411a9fa3bf..13e3b496ea64 100644
---- a/pkgs/development/python-modules/schedula/default.nix
-+++ b/pkgs/development/python-modules/schedula/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "schedula";
--  version = "1.5.70";
-+  version = "1.5.71";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vinci1it2000";
-     repo = "schedula";
-     tag = "v${version}";
--    hash = "sha256-F/mP9z+FfcOXZx8neVg5hbCNORaqwrF0jjhcs1jXFEE=";
-+    hash = "sha256-Ru9GCdhfC8WU8YxVlpBqxGvoIPhfpl9Zd7cBrom4CL0=";
-   };
- 
-   build-system = [ setuptools ];
+[nixlore: commit 366f3b82b07581882d1b43175a5648c3e8020a9c is a merge and has no patch of its own.]
