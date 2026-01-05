@@ -1,17 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: set argv to unwrapped binary name
-Date: Mon, 05 Jan 2026 10:24:36 +0000
-Message-ID: <476929.c3709830391@nixpkgs.nixlore.dev>
-In-Reply-To: <476929@nixpkgs.nixlore.dev>
-References: <476929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superscs: fix build with gcc 15
+Date: Mon, 05 Jan 2026 10:25:33 +0000
+Message-ID: <477003.rc2661009851@nixpkgs.nixlore.dev>
+In-Reply-To: <477003.patch.8edaedac0de6@nixpkgs.nixlore.dev>
+References: <477003@nixpkgs.nixlore.dev> <477003.patch.8edaedac0de6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476929#issuecomment-3709830391
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477003#discussion_r2661009851
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went down the rabbit hole of figuring out where this got introduced, and ended up at https://github.com/NixOS/nixpkgs/commit/f65b692a07bbfc83a43244bca73fd658e618be73 (by @vcunat)
+> diff --git a/pkgs/by-name/su/superscs/package.nix b/pkgs/by-name/su/superscs/package.nix
+> @@ -19,7 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-Qu7RM6Ew4hEmoIXO0utDDVmjmNX3yt3FxWZXCQ/Xjp4=";
+>    };
+>  
+> -  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +  postPatch = ''
+> +    substituteInPlace include/unit_test_util.h \
+> +      --replace-fail "typedef int bool;" ""
 
-A test invoking `firefox --version` was added in this commit, which seemingly caught issues, so if we can get all the way up to displaying `about:support`, I'd argue whatever this was mostly copied over throughout history, and whatever it was supposed to workaround is not needed anymore.
+Needs a `stdenv.cc.isGNU`
