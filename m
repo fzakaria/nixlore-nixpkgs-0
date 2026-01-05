@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hdfury: 1.3.0 -> 1.3.1
-Date: Mon, 05 Jan 2026 14:36:33 +0000
-Message-ID: <477138.merged.1767623793@nixpkgs.nixlore.dev>
-In-Reply-To: <477138@nixpkgs.nixlore.dev>
-References: <477138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seatd: 0.9.1 -> 0.9.2
+Date: Mon, 05 Jan 2026 14:38:32 +0000
+Message-ID: <477145.c3710702700@nixpkgs.nixlore.dev>
+In-Reply-To: <477145@nixpkgs.nixlore.dev>
+References: <477145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477138
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477145#issuecomment-3710702700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 579f39c0892df36f3f947a69c894d0c0b723eaff.
+@Emantor wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Emantor is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Emantor is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
