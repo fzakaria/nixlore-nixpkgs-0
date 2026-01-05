@@ -1,41 +1,15 @@
-From: "arminius-smh" <armin@sprejz.de>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlc: libbluray -> libbluray-full
-Date: Mon, 05 Jan 2026 13:40:49 +0000
-Message-ID: <477154.patch.9a7d74c9a1d2@nixpkgs.nixlore.dev>
-In-Reply-To: <477154@nixpkgs.nixlore.dev>
-References: <477154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: libbluray -> libbluray-full
+Date: Mon, 05 Jan 2026 13:42:01 +0000
+Message-ID: <477141.c3710474281@nixpkgs.nixlore.dev>
+In-Reply-To: <477141@nixpkgs.nixlore.dev>
+References: <477141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477154/commits/9a7d74c9a1d2c85a435aca4584411f58b4baea0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477141#issuecomment-3710474281
 X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add support for playback of encrypted blurays
----
- pkgs/by-name/vl/vlc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index 3880b90314b7..94af6b973cc7 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -27,7 +27,7 @@
-   libXpm,
-   libarchive,
-   libass,
--  libbluray,
-+  libbluray-full,
-   libcaca,
-   libcddb,
-   libdc1394,
-@@ -153,7 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libSM
-     libarchive
-     libass
--    libbluray
-+    libbluray-full
-     libcaca
-     libcddb
-     libdc1394
+Oops, sorry, i accidentally force pushed on a shallow cloned copy and it commited the whole nixpkgs in one commit and now I can't reopen the pr anymore, i uhh didnt think it would just do that, my bad
