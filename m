@@ -1,19 +1,21 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.22.1 -> 0.34.0
-Date: Mon, 05 Jan 2026 17:51:14 +0000
-Message-ID: <476604.r3627859638@nixpkgs.nixlore.dev>
-In-Reply-To: <476604@nixpkgs.nixlore.dev>
-References: <476604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/69] treewide: move python packages I maintain to finalAttrs
+Date: Mon, 05 Jan 2026 17:58:47 +0000
+Message-ID: <476981.c3711517415@nixpkgs.nixlore.dev>
+In-Reply-To: <476981@nixpkgs.nixlore.dev>
+References: <476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476604#pullrequestreview-3627859638
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981#issuecomment-3711517415
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Sigmanificient please see last fixup commit and squash it to the appropriate commit. I found it out in a local checkout with:
 
-Tested and works fine for me
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+```sh
+git log -n 60 --format=format:'%s' | cut -d: -f1 | cut -d. -f2 | while read pattr; do
+  grep "^  $pattr,$" pkgs/development/python-modules/"$pattr"/default.nix
+done
+```
