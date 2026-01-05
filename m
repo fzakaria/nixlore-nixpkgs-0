@@ -1,42 +1,40 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.langgraph: 1.0.4 -> 1.0.5
-Date: Mon, 05 Jan 2026 21:00:28 +0000
-Message-ID: <477278.patch.f3904d7196ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.langchain-tests: 1.0.0 -> 1.0.1
+Date: Mon, 05 Jan 2026 21:00:29 +0000
+Message-ID: <477278.patch.8df77db45a2e@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/f3904d7196ef336b110ec3f4b42fd2b39bf43a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/8df77db45a2ebdbdfd8d0b1431463c6a5730266a
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CHANGELOG: https://github.com/langchain-ai/langgraph/releases/tag/1.0.5
-DIFF: https://github.com/langchain-ai/langgraph/compare/1.0.4...1.0.5
-(cherry picked from commit 54d11d2da963c24ea33d0adb7ba75c6e20c12326)
+(cherry picked from commit 8419ef10e3985cace470c49cb58eea4f7d06bfc2)
 ---
- pkgs/development/python-modules/langgraph/default.nix | 4 ++--
+ pkgs/development/python-modules/langchain-tests/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index 8693984000c1..b72307792d0d 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -40,14 +40,14 @@
- }:
+diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+index 84f368fa507d..cd7fb68f56f2 100644
+--- a/pkgs/development/python-modules/langchain-tests/default.nix
++++ b/pkgs/development/python-modules/langchain-tests/default.nix
+@@ -30,14 +30,14 @@
+ 
  buildPythonPackage rec {
-   pname = "langgraph";
--  version = "1.0.4";
-+  version = "1.0.5";
+   pname = "langchain-tests";
+-  version = "1.0.0";
++  version = "1.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langgraph";
-     tag = version;
--    hash = "sha256-Lo/Vq48j1my+GoZATKo3gByz5WJrFJEU7pelzfFfDLQ=";
-+    hash = "sha256-QvnBb69JxOVfZ/22igX+WVatJNAUrHUrh3aIpztYmmc=";
+     repo = "langchain";
+     tag = "langchain-tests==${version}";
+-    hash = "sha256-t+3o7XoemvEALVYMx+FpkGQVx2c/npRrK3cNDp3bp9A=";
++    hash = "sha256-a7tqW4h34YbfUIAK2L417egaSNyKbvZJ+GEnPdC2wME=";
    };
  
-   postgresqlTestSetupPost = ''
+   sourceRoot = "${src.name}/libs/standard-tests";
