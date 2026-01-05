@@ -1,59 +1,50 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "Frank Moda" <fmoda3@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] homebridge-config-ui-x: 5.8.0 -> 5.14.0
-Date: Mon, 05 Jan 2026 15:38:16 +0000
-Message-ID: <477189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homebridge-config-ui-x: 5.8.0 -> 5.14.0
+Date: Mon, 05 Jan 2026 15:38:17 +0000
+Message-ID: <477189.patch.ca5e6ba12657@nixpkgs.nixlore.dev>
+In-Reply-To: <477189@nixpkgs.nixlore.dev>
+References: <477189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477189/commits/ca5e6ba126571b9f74c3ca18034870559f5ef24e
 X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating homebridge-config-ui-x from 5.8.0 to 5.14.0.
-
-Changelog can be found here: [homebridge/homebridge-config-ui-x/releases](https://github.com/homebridge/homebridge-config-ui-x/releases)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ho/homebridge-config-ui-x/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Closes: #476761
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477189
-base-commit: 9ab545876671d25152048137fd05f4293e219cc0
+diff --git a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
+index 14eb3dbe889b..2800d340ba6d 100644
+--- a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
++++ b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
+@@ -12,23 +12,23 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "homebridge-config-ui-x";
+-  version = "5.8.0";
++  version = "5.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "homebridge";
+     repo = "homebridge-config-ui-x";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pbE3s1MzZM8r29oJsZjHTCahRNuWExsvGfERue4RQv4=";
++    hash = "sha256-CAdzkFuVuJtHoUUDBIRRzxRJiOtGUJFzS/lczYXTfRw=";
+   };
+ 
+   # Deps hash for the root package
+-  npmDepsHash = "sha256-L7sC/4iHSGE9H562pbtESkFpty6eGdmkU60dpUWPQaQ=";
++  npmDepsHash = "sha256-73Xt2R3COL0WPgtqn3ZwGTmOHrNqHONrX3hQCU/v5y0=";
+ 
+   # Deps src and hash for ui subdirectory
+   npmDeps_ui = fetchNpmDeps {
+     name = "npm-deps-ui";
+     src = "${finalAttrs.src}/ui";
+-    hash = "sha256-Yhk7cplZlmcChKPmwoI192MJujuq+v8+JXT08rwfL3Q=";
++    hash = "sha256-xtXAeTBryQt4FMvK3oXHJ3DdB/3umrSrmqZ3IIDgq2s=";
+   };
+ 
+   # Need to also run npm ci in the ui subdirectory
