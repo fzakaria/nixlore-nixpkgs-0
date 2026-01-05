@@ -1,43 +1,31 @@
 From: "acxtrilla" <cazz9584@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixmon: init at 0.1.0
-Date: Mon, 05 Jan 2026 01:56:51 +0000
-Message-ID: <477014.patch.1fd34856b0b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maintainers: add 0xatrilla
+Date: Mon, 05 Jan 2026 01:56:52 +0000
+Message-ID: <477014.patch.0b3428b72df9@nixpkgs.nixlore.dev>
 In-Reply-To: <477014@nixpkgs.nixlore.dev>
 References: <477014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477014/commits/1fd34856b0b7095054f252fb8ed94982b9e23e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477014/commits/0b3428b72df90f84d0ef2cdae83f422cf3eb3a7e
 X-GitHub-Login: 0xatrilla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixmon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixmon/package.nix b/pkgs/by-name/ni/nixmon/package.nix
-index 83b29924a89e..f2b34ee2bb6c 100644
---- a/pkgs/by-name/ni/nixmon/package.nix
-+++ b/pkgs/by-name/ni/nixmon/package.nix
-@@ -55,7 +55,7 @@ in stdenv.mkDerivation rec {
-     owner = "0xatrilla";
-     repo = "nixtop";
-     rev = "main"; # Using main branch - update to "v${version}" when tag is created
--    hash = "sha256-vgeUgD2SSnxWn2rrmnKwxLX4uYXT1+BoQVfyp1jP6U0="; # Hash from nixtop repo (update if repo is renamed to nixmon)
-+    hash = "sha256-CHNwgeFt4MTCkBsiKkivOICLLEM48+R3zq1JDWvzqHk"; # Hash from nixtop repo (update if repo is renamed to nixmon)
-     # Alternative: use fetchFromGitHub with a specific commit
-     # rev = "abc123...";
-     # hash = "sha256-...";
-@@ -379,9 +379,9 @@ CSV_EOF
-       - Mouse support for scrolling
-       - Keyboard shortcuts for navigation
-     '';
--    homepage = "https://github.com/0xatrilla/nixtop";
-+    homepage = "https://github.com/yourusername/nixmon";
-     license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ _0xatrilla ];
-     platforms = platforms.unix;
-     mainProgram = "nixmon";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba21374a717f..6d494afe2d6f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -115,7 +115,7 @@
+     githubId = 54070204;
    };
+   _0xatrilla = {
+-    email = "cazz9584@gmail.com";
++    email = "acxtrilla@proton.me";
+     github = "0xatrilla";
+     githubId = 107285362;
+     name = "0xatrilla";
