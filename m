@@ -1,46 +1,37 @@
-From: "Piotr Dobrowolski" <admin@tastycode.pl>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskwarrior2: fix build with gcc 15
-Date: Mon, 05 Jan 2026 16:29:56 +0000
-Message-ID: <477204.patch.6e4cb7dd69e9@nixpkgs.nixlore.dev>
-In-Reply-To: <477204@nixpkgs.nixlore.dev>
-References: <477204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter2: clean up, adopt & 6.40 -> 6.90-1
+Date: Mon, 05 Jan 2026 16:30:01 +0000
+Message-ID: <477193.c3711182133@nixpkgs.nixlore.dev>
+In-Reply-To: <477193@nixpkgs.nixlore.dev>
+References: <477193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477204/commits/6e4cb7dd69e96b44755a20a96a95c8074b80059b
-X-GitHub-Login: Informatic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477193#issuecomment-3711182133
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taskwarrior2/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/taskwarrior2/package.nix b/pkgs/by-name/ta/taskwarrior2/package.nix
-index c5401cb6b6ca..9f41fb3363a4 100644
---- a/pkgs/by-name/ta/taskwarrior2/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior2/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   libuuid,
-   gnutls,
-@@ -22,6 +23,15 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/GothenburgBitFactory/libshared/commit/bde76fb717c8e56e5859472ba1e890abc5b94e63.patch";
-+      sha256 = "sha256-6esIya9VATtDbL3jOpXZtvMoIJ8ztznqUju4d4lE49w=";
-+      stripLen = 1;
-+      extraPrefix = "src/libshared/";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/commands/CmdNews.cpp \
-       --replace "xdg-open" "${lib.getBin xdg-utils}/bin/xdg-open"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477193`
+Commit: [`8131b441e835c655af0820a52fd2fbdacfaee006`](https://github.com/NixOS/nixpkgs/commit/8131b441e835c655af0820a52fd2fbdacfaee006) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8131b441e835c655af0820a52fd2fbdacfaee006..pull/477193/head))
+Merge: [`1934ca02dd2392f943813d22306db5dba854fa3c`](https://github.com/NixOS/nixpkgs/commit/1934ca02dd2392f943813d22306db5dba854fa3c)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20721882432
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnijfilter2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnijfilter2
