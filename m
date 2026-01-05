@@ -1,210 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
-Date: Mon, 05 Jan 2026 23:18:03 +0000
-Message-ID: <477297.c3712437010@nixpkgs.nixlore.dev>
-In-Reply-To: <477297@nixpkgs.nixlore.dev>
-References: <477297@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] python3Packages.snappy: 3.2 -> 3.3.2, modernise
+Date: Mon, 05 Jan 2026 23:19:00 +0000
+Message-ID: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297#issuecomment-3712437010
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/3-manifolds/SnapPy/releases/tag/3.3_as_released
+https://github.com/3-manifolds/SnapPy/releases/tag/3.3.1_as_released
+https://github.com/3-manifolds/SnapPy/releases/tag/3.3.2_as_released
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### See also
+- https://github.com/3-manifolds/CyPari/releases/tag/2.5.6_as_released
+- https://github.com/3-manifolds/PLink/releases/tag/2.4.8_as_released
+- https://github.com/3-manifolds/snappy_manifolds/releases/tag/1.4_as_released
+- https://github.com/3-manifolds/Spherogram/releases/tag/2.4_as_released
+- https://github.com/3-manifolds/tkinter_gl/releases/tag/v1.1_as_released
 
-Command: `nixpkgs-review pr 477297`
-Commit: `23b3b499973558c993a8774d06b31753123e126c`
+### Notes
+- Adds tests under `passthru.tests` which test extra functionality of SnapPy and Spherogram when run within Sage.
+- Adds `updateScript`s to SnapPy and many of its dependencies.
 
----
-### `x86_64-linux`
+## Things done
 
-  :fast_forward: 6 packages marked as broken and skipped:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- python314Packages.spyder
-- python314Packages.spyder.dist
-- spyder
-- spyder.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 4 packages failed to build:
-
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
-- python314Packages.atopile
-- python314Packages.atopile.dist
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-ruff.dist
-- textlsp
-- textlsp.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- python314Packages.spyder
-- python314Packages.spyder.dist
-- spyder
-- spyder.dist
-
-  :x: 4 packages failed to build:
-
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
-- python314Packages.atopile
-- python314Packages.atopile.dist
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-ruff.dist
-- textlsp
-- textlsp.dist
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-ruff.dist
-
-  :white_check_mark: 6 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- textlsp
-- textlsp.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-ruff.dist
-
-  :white_check_mark: 6 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- textlsp
-- textlsp.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-atopile
-<pre>=========================== short test summary info ============================
-FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - decimal.InvalidOperation: [&lt;class &#x27;decimal.InvalidOperation&#x27;&gt;]
-Falsifying example: test_can_evaluate_literals(
-    expr=&#x27;Round&#x27;(
-        &#x27;Multiply&#x27;(
-            (&#x27;Add&#x27;(
-                 (lit(0),
-                  lit(int_to_decimal(-999_999_999_999_999_938_964_844))),
-             ),
-             &#x27;Multiply&#x27;(
-                 (lit(int_to_decimal(-999_999_999_999_999_938_964_844)),
-                  Quantity_Interval_Disjoint(([-∞, -1000000]))),
-             )),
-        ),
-    ),
-)
-
-You can reproduce this example by temporarily adding @reproduce_failure(&#x27;6.145.1&#x27;, b&#x27;AXicczRylHVkgEImRwbv/zq2TwyNhZIWB00Bi6CLMQNFgdjjk7ynT8QcBisAG5oReA==&#x27;) as a decorator on your test case
-ERROR test/test_lsp_completion.py
-= 1 failed, 1309 passed, 26 skipped, 21 xfailed, 5 warnings, 1 error in 32.51s =</pre>
-
-python314Packages.atopile
-<pre>  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 1e-12 cannot be exactly represented as a decimal with places=12
-    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -1e-12 cannot be exactly represented as a decimal with places=12
-    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 0.1 cannot be exactly represented as a decimal with places=12
-    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -0.1 cannot be exactly represented as a decimal with places=12
-    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
-ERROR test/test_lsp_completion.py
-= 1 failed, 1309 passed, 26 skipped, 21 xfailed, 4 warnings, 1 error in 33.40s =</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-linux`
-
-atopile
-<pre>    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/ysy144f03l7i86c8s27hip04s7ig1ya1-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -1e-12 cannot be exactly represented as a decimal with places=12
-    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/ysy144f03l7i86c8s27hip04s7ig1ya1-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 0.1 cannot be exactly represented as a decimal with places=12
-    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/ysy144f03l7i86c8s27hip04s7ig1ya1-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -0.1 cannot be exactly represented as a decimal with places=12
-    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/test_muster.py::test_muster_select_returns_generator - FileNotFoundError: [Errno 2] No such file or directory: &#x27;/build/source/build/logs/latest&#x27;
-FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - hypothesis.errors.FlakyStrategyDefinition: Inconsistent data generation! Data generation behaved differently between different runs. Is your data generation depending on external state?
-ERROR test/test_lsp_completion.py
-= 2 failed, 1308 passed, 26 skipped, 21 xfailed, 4 warnings, 1 error in 42.12s =</pre>
-
-python314Packages.atopile
-<pre>    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -1e-12 cannot be exactly represented as a decimal with places=12
-    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 0.1 cannot be exactly represented as a decimal with places=12
-    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
-
-test/core/solver/test_literal_folding.py::test_can_evaluate_literals
-  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -0.1 cannot be exactly represented as a decimal with places=12
-    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/test_muster.py::test_muster_basic_dependencies - FileNotFoundError: [Errno 2] No such file or directory: &#x27;/build/source/build/logs/latest&#x27;
-FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
-ERROR test/test_lsp_completion.py
-= 2 failed, 1308 passed, 26 skipped, 21 xfailed, 4 warnings, 1 error in 70.84s (0:01:10) =</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/477313
+base-commit: 1060558431a7164fbb807026e7705345f825948c
