@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenith-nvidia: 0.14.1 -> 0.14.2
-Date: Mon, 05 Jan 2026 22:08:02 +0000
-Message-ID: <477294.patch.d7f425dc2be4@nixpkgs.nixlore.dev>
-In-Reply-To: <477294@nixpkgs.nixlore.dev>
-References: <477294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apko: 0.30.31 -> 0.30.34
+Date: Mon, 05 Jan 2026 22:08:49 +0000
+Message-ID: <477295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477294/commits/d7f425dc2be436728e762e186e108bd15e5942b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477295
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zenith/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/chainguard-dev/apko/releases/tag/v0.30.32
 
-diff --git a/pkgs/by-name/ze/zenith/package.nix b/pkgs/by-name/ze/zenith/package.nix
-index e46eb6bc9ec5..8318ed40bd4c 100644
---- a/pkgs/by-name/ze/zenith/package.nix
-+++ b/pkgs/by-name/ze/zenith/package.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zenith";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "bvaisvil";
-     repo = "zenith";
-     rev = version;
--    hash = "sha256-y+/s0TDVAFGio5uCzHjf+kHFZB0G8dDgTt2xaqSSz1c=";
-+    hash = "sha256-kMjDbWhey3SoT4hlEz2mEoSIICfI+X03PdBgTs5yxuI=";
-   };
- 
-   # remove cargo config so it can find the linker on aarch64-linux
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-     rm .cargo/config
-   '';
- 
--  cargoHash = "sha256-xfp+nR4ihaTO4AZHizYg4qqf9MR030Qb5bN2nzhbytQ=";
-+  cargoHash = "sha256-M+I7+mcXn2UM340loy4OS6z+uZMxwiO/JwD0KjHvcFw=";
- 
-   nativeBuildInputs = [ rustPlatform.bindgenHook ] ++ lib.optional nvidiaSupport makeWrapper;
- 
+https://github.com/chainguard-dev/apko/releases/tag/v0.30.33
+
+https://github.com/chainguard-dev/apko/releases/tag/v0.30.34
+
+diff: https://github.com/chainguard-dev/apko/compare/v0.30.31...v0.30.34
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477295
+base-commit: c9109c7b8ab78dd040889bd2c84440238715951b
