@@ -1,26 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome: remove geary from default apps selection
-Date: Mon, 05 Jan 2026 03:22:47 +0000
-Message-ID: <476779.rc2660188825@nixpkgs.nixlore.dev>
-In-Reply-To: <476779.rc2660163533@nixpkgs.nixlore.dev>
-References: <476779@nixpkgs.nixlore.dev> <476779.rc2660163533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
+Date: Mon, 05 Jan 2026 03:24:01 +0000
+Message-ID: <476727.rc2660189785@nixpkgs.nixlore.dev>
+In-Reply-To: <476727.patch.a46c0676118a@nixpkgs.nixlore.dev>
+References: <476727@nixpkgs.nixlore.dev> <476727.patch.a46c0676118a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476779#discussion_r2660188825
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476727#discussion_r2660189785
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -67,6 +67,8 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
->  
->  - The Bash implementation of the `nixos-rebuild` program is removed. All switchable systems now use the Python rewrite. Any prior usage of `system.rebuild.enableNg` must now be removed. If you have any outstanding issues with the new implementation, please open an issue on GitHub.
->  
-> +- `services.desktopManager.gnome` no longer contains `programs.geary` in its default install as it is not part of the GNOME [core applications](https://apps.gnome.org/) list. Geary's position in the favorite apps section has been replaced by GNOME Text Editor. No changes were made to `programs.geary` otherwise.
+> diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+> @@ -388,7 +388,11 @@ in
+>        systemd.packages = [
 
-Applied with some minor tweaks (didn't add the comma, use "default favorite apps section" and used the full word "configuration" instead of just "config")
+In the OP, you mention installing them in `systemPackages`.
 
-I actually don't know if the comma needs to be used there 😐. On second thought I think it does.
-
-edit: replaced with "since" and removed the "by default" phrase.
+Currently, this is a no-op until https://github.com/NixOS/nixpkgs/pull/476719 and #476704
