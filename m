@@ -1,15 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildPython*`: Document arguments unable to reference directly from `finalAttrs`
-Date: Mon, 05 Jan 2026 03:03:42 +0000
-Message-ID: <477007.c3708780748@nixpkgs.nixlore.dev>
-In-Reply-To: <477007@nixpkgs.nixlore.dev>
-References: <477007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.5.1 -> 3.5.2
+Date: Mon, 05 Jan 2026 03:05:03 +0000
+Message-ID: <476725.r3625377930@nixpkgs.nixlore.dev>
+In-Reply-To: <476725@nixpkgs.nixlore.dev>
+References: <476725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477007#issuecomment-3708780748
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476725#pullrequestreview-3625377930
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient In addition, do you think it is a good idea to `inherit format` from the main package in `fetchPypi`?
+Approved.
+
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
