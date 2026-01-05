@@ -1,15 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: disable more flaky tests
-Date: Mon, 05 Jan 2026 22:40:09 +0000
-Message-ID: <477300.merged.1767652809@nixpkgs.nixlore.dev>
-In-Reply-To: <477300@nixpkgs.nixlore.dev>
-References: <477300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fish: disable more flaky tests
+Date: Mon, 05 Jan 2026 22:40:41 +0000
+Message-ID: <477304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477300
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5bcd280cf56094c698200d0c9e499a923d091c3.
+Bot-based backport to `release-25.11`, triggered by a label in #477300.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477304
+base-commit: 6d342ddee265ebe66dd7ee15d0e1c4cea32f92bf
