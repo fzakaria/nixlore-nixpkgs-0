@@ -1,15 +1,17 @@
 From: "jervw" <jervw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpls: 0.16.0 -> 0.16.1
-Date: Mon, 05 Jan 2026 13:28:39 +0000
-Message-ID: <476980.c3710429226@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 13:28:47 +0000
+Message-ID: <476980.r3626849682@nixpkgs.nixlore.dev>
 In-Reply-To: <476980@nixpkgs.nixlore.dev>
 References: <476980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476980#issuecomment-3710429226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476980#pullrequestreview-3626849682
 X-GitHub-Login: jervw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: jervw <jervw@users.noreply.github.com>
