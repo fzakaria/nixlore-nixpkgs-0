@@ -1,21 +1,24 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-combined.nix: use 'lib' independent of 'currentSystem'
-Date: Mon, 05 Jan 2026 15:05:43 +0000
-Message-ID: <477127.c3710810856@nixpkgs.nixlore.dev>
-In-Reply-To: <477127@nixpkgs.nixlore.dev>
-References: <477127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] prefer-remote-fetch: Fix evaluation for all fetchers and export additional attributes
+Date: Mon, 05 Jan 2026 15:10:34 +0000
+Message-ID: <477180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477127#issuecomment-3710810856
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477180
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH I'm out of my comfort zone here as well and I'm not *entirely* sure, but you can see the problem with:
+Bot-based backport to `release-25.11`, triggered by a label in #475142.
 
-    nix eval git+https://codeberg.org/raboof/nixos-iso-flake?rev=560cb556459d5ab04adbdab47cefbeedfc93e365#graphical-iso.drvPath
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-And observe this change fixes it with:
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-    nix eval git+https://codeberg.org/raboof/nixos-iso-flake?rev=560cb556459d5ab04adbdab47cefbeedfc93e365#graphical-iso.drvPath --override-input nixpkgs github:raboof/nixpkgs?ref=nixos-release-combined-lib
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477180
+base-commit: 7294f25da234793b890070455ee5cee790f861c3
