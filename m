@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxv: init at 0.1.2
-Date: Mon, 05 Jan 2026 00:58:55 +0000
-Message-ID: <476810.merged.1767574735@nixpkgs.nixlore.dev>
-In-Reply-To: <476810@nixpkgs.nixlore.dev>
-References: <476810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nicegui: 3.1.0 -> 3.4.1
+Date: Mon, 05 Jan 2026 01:00:26 +0000
+Message-ID: <476799.r3625271479@nixpkgs.nixlore.dev>
+In-Reply-To: <476799@nixpkgs.nixlore.dev>
+References: <476799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476799#pullrequestreview-3625271479
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27cb30849da3a7b2c626acf6d52dc235879d5ae7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
