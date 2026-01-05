@@ -1,35 +1,35 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] igprof: fix build with cmake4
-Date: Mon, 05 Jan 2026 20:59:54 +0000
-Message-ID: <477278.patch.352584617b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gt: fix build with cmake4
+Date: Mon, 05 Jan 2026 20:59:55 +0000
+Message-ID: <477278.patch.dbd2f1e3353d@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/352584617b2924385be682bf4bf31a95fa6b203d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/dbd2f1e3353dfd6cf81c7230c2e102e34e39c2f6
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit efb37ae85a3b82f4f3748a928e9d1d2fc377337b)
+(cherry picked from commit 26991f996f509fd505aeb70b179eaf340db33bc5)
 ---
- pkgs/by-name/ig/igprof/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/gt/gt/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ig/igprof/package.nix b/pkgs/by-name/ig/igprof/package.nix
-index 2b5d3cf946a0..b188a0dfbadf 100644
---- a/pkgs/by-name/ig/igprof/package.nix
-+++ b/pkgs/by-name/ig/igprof/package.nix
-@@ -20,7 +20,10 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/by-name/gt/gt/package.nix b/pkgs/by-name/gt/gt/package.nix
+index 703df6551d1e..8d0aedb32a20 100644
+--- a/pkgs/by-name/gt/gt/package.nix
++++ b/pkgs/by-name/gt/gt/package.nix
+@@ -22,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
  
-   postPatch = ''
--    substituteInPlace src/igprof --replace libigprof.so $out/lib/libigprof.so
-+    substituteInPlace src/igprof \
-+      --replace-fail libigprof.so $out/lib/libigprof.so
+   sourceRoot = "${finalAttrs.src.name}/source";
+ 
++  postPatch = ''
 +    substituteInPlace CMakeLists.txt \
-+      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.6)" "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)"
++      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
++  '';
++
+   preConfigure = ''
+     cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
    '';
- 
-   buildInputs = [
