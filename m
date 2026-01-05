@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: Revert "disable checks on darwin"
-Date: Mon, 05 Jan 2026 23:17:40 +0000
-Message-ID: <476001.c3712436051@nixpkgs.nixlore.dev>
-In-Reply-To: <476001@nixpkgs.nixlore.dev>
-References: <476001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 2.0.1 -> 3.1.0
+Date: Mon, 05 Jan 2026 23:36:46 +0000
+Message-ID: <475868.c3712473904@nixpkgs.nixlore.dev>
+In-Reply-To: <475868@nixpkgs.nixlore.dev>
+References: <475868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476001#issuecomment-3712436051
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475868#issuecomment-3712473904
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the full log https://gist.github.com/adamcstephens/46f70f9db32a711c6c4d475a1a826b04
+I spoke with the package maintainer about the tests and only --bins is needed for the cargoTestFlags. The other changes are the ones you recommended/asked for. There were some updates in the meantime so I included them aswell.
+
+I think I made a mistake in syncing my branch with upstream. I not sure how to squash my commits in a good way now.
