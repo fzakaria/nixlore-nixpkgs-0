@@ -1,53 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python314Packages.pypika: add patch to fix ast deprecation
-Date: Mon, 05 Jan 2026 15:56:15 +0000
-Message-ID: <477195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python314Packages.pypika: modernize
+Date: Mon, 05 Jan 2026 15:56:16 +0000
+Message-ID: <477195.patch.3bc9bc7e922d@nixpkgs.nixlore.dev>
+In-Reply-To: <477195@nixpkgs.nixlore.dev>
+References: <477195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477195/commits/3bc9bc7e922df105325b148b0e15552b20b15d63
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/pypika/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477195
-base-commit: d8fe854bcff059f435ad56d6901a6dc07c588176
+diff --git a/pkgs/development/python-modules/pypika/default.nix b/pkgs/development/python-modules/pypika/default.nix
+index 11fa9455b4bf..b13d5511783b 100644
+--- a/pkgs/development/python-modules/pypika/default.nix
++++ b/pkgs/development/python-modules/pypika/default.nix
+@@ -4,30 +4,35 @@
+   fetchFromGitHub,
+   parameterized,
+   unittestCheckHook,
++  setuptools,
+ }:
+-buildPythonPackage rec {
++
++buildPythonPackage (finalAttrs: {
+   pname = "pypika";
+   version = "0.49.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kayak";
+     repo = "pypika";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Lawsc19sJ3U7rCOnYvDWhWqK/J+Hd3zKG6TrhDsTtVs=";
+   };
+ 
+-  pythonImportsCheck = [ "pypika" ];
++  build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [
+     parameterized
+     unittestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "pypika" ];
++
+   meta = {
+     description = "Python SQL query builder";
+     homepage = "https://github.com/kayak/pypika";
++    changelog = "https://github.com/kayak/pypika/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
