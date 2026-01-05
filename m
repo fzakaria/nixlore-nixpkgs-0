@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.msal: 1.33.0 -> 1.34.0
-Date: Mon, 05 Jan 2026 14:11:58 +0000
-Message-ID: <475873.c3710602287@nixpkgs.nixlore.dev>
-In-Reply-To: <475873@nixpkgs.nixlore.dev>
-References: <475873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 2.0.1 -> 3.1.0
+Date: Mon, 05 Jan 2026 16:11:58 +0000
+Message-ID: <475868.rc2662033792@nixpkgs.nixlore.dev>
+In-Reply-To: <475868.patch.6d580b39f846@nixpkgs.nixlore.dev>
+References: <475868@nixpkgs.nixlore.dev> <475868.patch.6d580b39f846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475873#issuecomment-3710602287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475868#discussion_r2662033792
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/476919
+> diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
+
+```suggestion
+
+nativeInstallCheckInputs = [
+  versionCheckHook
+];
+versionCheckProgramArg = "--version";
+doInstallCheck = true;
+
+```
+If it works.
