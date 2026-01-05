@@ -1,28 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-agent: 1.14.1 -> 1.14.3
-Date: Mon, 05 Jan 2026 23:02:01 +0000
-Message-ID: <477237.c3712381735@nixpkgs.nixlore.dev>
-In-Reply-To: <477237@nixpkgs.nixlore.dev>
-References: <477237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.22 -> 1.0.23
+Date: Mon, 05 Jan 2026 23:02:32 +0000
+Message-ID: <477285.c3712383821@nixpkgs.nixlore.dev>
+In-Reply-To: <477285@nixpkgs.nixlore.dev>
+References: <477285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477237#issuecomment-3712381735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477285#issuecomment-3712383821
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 477285 --package python3Packages.timm --package python314Packages.timm`
+Commit: `f477f3b3b1eb1af28231cbe979beaf8b1f8052c0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.timm
+- python314Packages.timm.dist (python314Packages.timm.dist.dist)
+- python3Packages.timm
+- python3Packages.timm.dist (python3Packages.timm.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.timm
+- python314Packages.timm.dist (python314Packages.timm.dist.dist)
+- python3Packages.timm
+- python3Packages.timm.dist (python3Packages.timm.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.timm
+- python314Packages.timm.dist (python314Packages.timm.dist.dist)
+- python3Packages.timm
+- python3Packages.timm.dist (python3Packages.timm.dist.dist)
