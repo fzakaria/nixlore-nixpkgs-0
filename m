@@ -1,15 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.92.3 -> 1.92.4
-Date: Mon, 05 Jan 2026 17:27:27 +0000
-Message-ID: <476474.c3711389469@nixpkgs.nixlore.dev>
-In-Reply-To: <476474@nixpkgs.nixlore.dev>
-References: <476474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nitrolaunch: init at 0.28.0
+Date: Mon, 05 Jan 2026 17:45:28 +0000
+Message-ID: <476478.c3711449552@nixpkgs.nixlore.dev>
+In-Reply-To: <476478@nixpkgs.nixlore.dev>
+References: <476478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476474#issuecomment-3711389469
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476478#issuecomment-3711449552
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, these tests also fail on 1.92.3 on the aarch64 machine I have access to.
+> Cargo.lock file is in the source but its not in the gui/src-tauri directory where the tauri hook can read
+
+try using a `postPatch`
+```nix
+postPatch = ''
+    cp Cargo.lock DESTINATION/Cargo.lock
+''
+```
