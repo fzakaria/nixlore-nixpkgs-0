@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] badkeys: 0.0.15 -> 0.0.16
-Date: Mon, 05 Jan 2026 00:56:28 +0000
-Message-ID: <477006.patch.d33b6e5ef2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <477006@nixpkgs.nixlore.dev>
-References: <477006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-top: 0.3.0 -> 0.4.0
+Date: Mon, 05 Jan 2026 00:56:41 +0000
+Message-ID: <476978.r3625269165@nixpkgs.nixlore.dev>
+In-Reply-To: <476978@nixpkgs.nixlore.dev>
+References: <476978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477006/commits/d33b6e5ef2fcac444cd786d7105f5497c4c7ab66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476978#pullrequestreview-3625269165
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/badkeys/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
-index 8192fb1dda7f..7847cd334612 100644
---- a/pkgs/by-name/ba/badkeys/package.nix
-+++ b/pkgs/by-name/ba/badkeys/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "badkeys";
--  version = "0.0.15";
-+  version = "0.0.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "badkeys";
-     repo = "badkeys";
-     tag = "v${version}";
--    hash = "sha256-unBPdNrXwWh1EkbTZKAy4E0aASpeyT+mz3liASTzj4o=";
-+    hash = "sha256-pWbrp+2CBU+dxyXUXT+oSS2fvPjO7qSVHEcoHpXR4JM=";
-   };
- 
-   build-system = with python3Packages; [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
