@@ -1,57 +1,69 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitmal: init at 1.0.2
-Date: Mon, 05 Jan 2026 14:09:56 +0000
-Message-ID: <477163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitmal: init at 1.0.2
+Date: Mon, 05 Jan 2026 14:09:57 +0000
+Message-ID: <477163.patch.d43db730215a@nixpkgs.nixlore.dev>
+In-Reply-To: <477163@nixpkgs.nixlore.dev>
+References: <477163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477163/commits/d43db730215a55936d045f1d1a4791a54a93b632
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Gitmal is a static page generator for Git repositories. Gitmal generates static HTML pages with files, commits, code highlighting, and markdown rendering.
-
-https://github.com/antonmedv/gitmal
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
+ pkgs/by-name/gi/gitmal/package.nix | 43 ++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/gi/gitmal/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477163
-base-commit: 59d9a17752953eece1deb3868edad42811e09e0c
+diff --git a/pkgs/by-name/gi/gitmal/package.nix b/pkgs/by-name/gi/gitmal/package.nix
+new file mode 100644
+index 000000000000..7b1da50be876
+--- /dev/null
++++ b/pkgs/by-name/gi/gitmal/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "gitmal";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "antonmedv";
++    repo = "gitmal";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RDXtB/fgyqL3b5e2BVK5si5pIcw/un3KJy1/cU0GMXo=";
++  };
++
++  vendorHash = "sha256-12kkN1rh9OWG8YIr9KyHtm1TFJQPUtSpD6ub8zokAhQ=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Static site generator for Git repositories";
++    longDescription = ''
++      Gitmal generates static HTML pages for Git repositories with features including:
++      - File browsing with syntax highlighting
++      - Commit history visualization
++      - Markdown rendering
++      - Customizable themes
++    '';
++    homepage = "https://github.com/antonmedv/gitmal";
++    changelog = "https://github.com/antonmedv/gitmal/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ vdemeester ];
++    mainProgram = "gitmal";
++  };
++})
