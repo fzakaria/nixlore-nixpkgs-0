@@ -1,40 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.atopile: add versionCheckHook
-Date: Mon, 05 Jan 2026 23:38:17 +0000
-Message-ID: <477314.patch.0c4da1947851@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.atopile: switch to finalAttrs
+Date: Mon, 05 Jan 2026 23:38:18 +0000
+Message-ID: <477314.patch.84d125d0b66d@nixpkgs.nixlore.dev>
 In-Reply-To: <477314@nixpkgs.nixlore.dev>
 References: <477314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477314/commits/0c4da194785170f4fcc0e194c8171ddb33955448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477314/commits/84d125d0b66da4c438077c4f9bc606df539882a8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/atopile/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/atopile/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index 0fe4b0fac024..8ad93b94559b 100644
+index 8ad93b94559b..84740274334a 100644
 --- a/pkgs/development/python-modules/atopile/default.nix
 +++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -58,6 +58,7 @@
-   pytest-xdist,
-   hypothesis,
-   writableTmpDirAsHomeHook,
-+  versionCheckHook,
+@@ -61,7 +61,7 @@
+   versionCheckHook,
  }:
  
- buildPythonPackage rec {
-@@ -143,7 +144,9 @@ buildPythonPackage rec {
-     pytest-datafiles
-     pytest-timeout
-     hypothesis
-+    versionCheckHook
-   ];
-+  versionCheckProgramArg = "--version";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "atopile";
+   version = "0.12.4";
+   pyproject = true;
+@@ -71,7 +71,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "atopile";
+     repo = "atopile";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
+   };
  
-   preCheck = ''
-     # do not report worker logs to filee
+@@ -228,9 +228,9 @@ buildPythonPackage rec {
+     description = "Design circuit boards with code";
+     homepage = "https://atopile.io";
+     downloadPage = "https://github.com/atopile/atopile";
+-    changelog = "https://github.com/atopile/atopile/releases/tag/${src.tag}";
++    changelog = "https://github.com/atopile/atopile/releases/tag/${finalAttrs.src.tag}";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ sigmanificient ];
+     mainProgram = "ato";
+   };
+-}
++})
