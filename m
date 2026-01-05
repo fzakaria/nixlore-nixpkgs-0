@@ -1,27 +1,33 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/nspawn-container: init a new nspawn-container profile
-Date: Mon, 05 Jan 2026 09:11:45 +0000
-Message-ID: <470248.rc2660778241@nixpkgs.nixlore.dev>
-In-Reply-To: <470248.rc2639722783@nixpkgs.nixlore.dev>
-References: <470248@nixpkgs.nixlore.dev> <470248.rc2639722783@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 10:09:20 +0000
+Message-ID: <470248.rc2660963495@nixpkgs.nixlore.dev>
+In-Reply-To: <470248.rc2639677221@nixpkgs.nixlore.dev>
+References: <470248@nixpkgs.nixlore.dev> <470248.rc2639677221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248#discussion_r2660778241
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248#discussion_r2660963495
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-> @@ -0,0 +1,206 @@
+> diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
+> @@ -0,0 +1,253 @@
 > [...]
-> +) -> None:
-> +    logging.basicConfig(
-> +        format=f"nixos-nspawn({container_name}): %(message)s",
-> +        level=logging.WARNING,
-> +    )
+> +        Command line arguments to pass to the init process (likely systemd).
+> +        Useful for debugging.
+> +      '';
+> +    };
 > +
-> +    assert os.geteuid() == 0, (
-> +        f"systemd-nspawn requires root to work. You are {os.geteuid()}"
+> +    virtualisation.rootDir = lib.mkOption {
+> +      type = types.str;
+> +      default = "./${config.system.name}-root";
 
-I'm not familiar with those tools, thanks for the pointers! I agree it would be nice to be able to run tests interactively as a normal user. My goal was to get the containers running in the build sandbox, though, where neither `systemd-nsresourced` nor `systemd-mountfsd` exist (maybe they're straightforward to run in the build sandbox, maybe not). I'd be inclined to leave this as is, and treat this as room for future improvement. What do you think?
+The QEMU disk image lands in `./` by default as well: https://github.com/NixOS/nixpkgs/blob/4978a37c9ff1809794c12f915afcb6d6313ed4e5/nixos/modules/virtualisation/qemu-vm.nix#L423-L425
+The _test-driver_ later stores the VM state in a temporary directory:
+https://github.com/NixOS/nixpkgs/blob/081f26a7ecd0a6f847221c72f2cf5dbf46fc81cc/nixos/lib/test-driver/src/test_driver/machine/__init__.py#L278
+
+`tmp_dir` is initialized like this:
+
+https://github.com/NixOS/nixpkgs/blob/8664b1882941502efc6dfc19cf5d5b00f592a69e/nixos/lib/test-driver/src/test_driver/driver.py#L38-L53
