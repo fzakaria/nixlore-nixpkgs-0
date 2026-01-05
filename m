@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tantivy-go: 1.0.4 -> 1.0.5
-Date: Mon, 05 Jan 2026 19:04:15 +0000
-Message-ID: <477240.patch.0545d68f2c9d@nixpkgs.nixlore.dev>
-In-Reply-To: <477240@nixpkgs.nixlore.dev>
-References: <477240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildPython*: extend overrideStdenvCompat to fixed-point arguments
+Date: Mon, 05 Jan 2026 19:04:30 +0000
+Message-ID: <477208.rc2662517540@nixpkgs.nixlore.dev>
+In-Reply-To: <477208.patch.de48b6a845e7@nixpkgs.nixlore.dev>
+References: <477208@nixpkgs.nixlore.dev> <477208.patch.de48b6a845e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477240/commits/0545d68f2c9d370d5a4cfa20a41e8f7a7d26da4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477208#discussion_r2662517540
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tantivy-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -418,6 +418,7 @@ lib.extendMkDerivation {
+>            optional-dependencies
+>            ;
+>          updateScript = nix-update-script { };
+> +        ${if attrs.stdenv or null != null then "__stdenvPythonCompat" else null} = attrs.stdenv;
 
-diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
-index 5c93fc203c85..fc1661dc097f 100644
---- a/pkgs/by-name/ta/tantivy-go/package.nix
-+++ b/pkgs/by-name/ta/tantivy-go/package.nix
-@@ -6,13 +6,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tantivy-go";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "tantivy-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ksHw+62JwQrzxLuXwYfTLOkC22Miz1Rpl5XX8+vPBcM=";
-+    hash = "sha256-HZCCZXD0HLL9ojL3ZtUxhso3epAKYkemd7zEfD+/P4o=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/rust";
+Q: why are we explicitly handling nulls here? Would it be ok to instead have:
+
+```nix
+${if attrs ? stdenv then "__stdenvPythonCompat" else null} = attrs.stdenv;
+```
+
+?
