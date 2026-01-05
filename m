@@ -1,51 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.gitpython: migrate to finalAttrs
-Date: Mon, 05 Jan 2026 14:50:48 +0000
-Message-ID: <477177.patch.54c36d60c068@nixpkgs.nixlore.dev>
-In-Reply-To: <477177@nixpkgs.nixlore.dev>
-References: <477177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: fix opendmarc build with gcc15
+Date: Mon, 05 Jan 2026 14:50:55 +0000
+Message-ID: <477172.rc2661768224@nixpkgs.nixlore.dev>
+In-Reply-To: <477172.patch.c1e5acee37ba@nixpkgs.nixlore.dev>
+References: <477172@nixpkgs.nixlore.dev> <477172.patch.c1e5acee37ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477177/commits/54c36d60c06830a018d246a83d06615cf7099d6b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477172#discussion_r2661768224
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gitpython/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ex/exim/package.nix b/pkgs/by-name/ex/exim/package.nix
+> @@ -144,6 +144,7 @@ stdenv.mkDerivation rec {
+>        ${lib.optionalString enableDMARC ''
+>          s:^# \(SUPPORT_DMARC\)=.*:\1=yes:
+>          s:^# \(LDFLAGS += -lopendmarc\):\1:
+> +        s:^# \(LDFLAGS += -lopendmarc\):a CFLAGS +=-std=gcc17:
 
-diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
-index 31d79fc7167e..d49ad4f323c9 100644
---- a/pkgs/development/python-modules/gitpython/default.nix
-+++ b/pkgs/development/python-modules/gitpython/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "gitpython";
-   version = "3.1.46";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "gitpython-developers";
-     repo = "GitPython";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-ymuJlxGEmWwvmVFYiIW23k5Gl2h09ugFLPosnUWg5S0=";
-   };
- 
-@@ -41,8 +41,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python Git Library";
-     homepage = "https://github.com/gitpython-developers/GitPython";
--    changelog = "https://github.com/gitpython-developers/GitPython/blob/${src.tag}/doc/source/changes.rst";
-+    changelog = "https://github.com/gitpython-developers/GitPython/blob/${finalAttrs.src.tag}/doc/source/changes.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+This doesn't look right to me for two reasons:
+1. `s:^# \(LDFLAGS += -lopendmarc\):\1:` [above](https://github.com/NixOS/nixpkgs/pull/477172/files#diff-2ba3aaaef417ba0d7c7c352d1e434b243f9284b820dbd6e9bfecc49c2b695be1L146) will already remove the `#`, meaning that this substitution will be ineffective
+2. if this substitution would take effect, it would replace the LDFLAGS-comment by something that starts with a single `a`
