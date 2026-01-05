@@ -1,22 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ty: 0.0.8 -> 0.0.9
-Date: Mon, 05 Jan 2026 14:30:09 +0000
-Message-ID: <477160.rc2661702307@nixpkgs.nixlore.dev>
-In-Reply-To: <477160.patch.f2c1233c6ed6@nixpkgs.nixlore.dev>
-References: <477160@nixpkgs.nixlore.dev> <477160.patch.f2c1233c6ed6@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 14:30:13 +0000
+Message-ID: <477160.r3627084768@nixpkgs.nixlore.dev>
+In-Reply-To: <477160@nixpkgs.nixlore.dev>
+References: <477160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477160#discussion_r2661702307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477160#pullrequestreview-3627084768
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-> @@ -62,6 +62,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      "--skip=python_environment::ty_environment_and_active_environment"
->      "--skip=python_environment::ty_environment_is_only_environment"
->      "--skip=python_environment::ty_environment_is_system_not_virtual"
-> +    "--skip=python_environment::ty_environment_and_discovered_venv"
+Approved.
 
-Turbo-nit: unsorted.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
