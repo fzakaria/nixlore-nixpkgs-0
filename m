@@ -1,55 +1,32 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: disable more flaky tests
-Date: Mon, 05 Jan 2026 22:18:03 +0000
-Message-ID: <477300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: disable more flaky tests
+Date: Mon, 05 Jan 2026 22:18:04 +0000
+Message-ID: <477300.patch.9101f1899fba@nixpkgs.nixlore.dev>
+In-Reply-To: <477300@nixpkgs.nixlore.dev>
+References: <477300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477300/commits/9101f1899fbaa89b4ea7445678bab29ab2bcc404
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/fish-shell/fish-shell/issues/12253#issuecomment-3707996020
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fi/fish/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477300
-base-commit: c9109c7b8ab78dd040889bd2c84440238715951b
+diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+index eb8748075079..e9179633a25f 100644
+--- a/pkgs/by-name/fi/fish/package.nix
++++ b/pkgs/by-name/fi/fish/package.nix
+@@ -163,6 +163,8 @@ stdenv.mkDerivation (finalAttrs: {
+     FISH_BUILD_VERSION = finalAttrs.version;
+     # Skip tests that are known to be flaky in CI
+     CI = 1;
++    # really skip them all https://github.com/fish-shell/fish-shell/issues/12253#issuecomment-3707996020
++    FISH_CI_SAN = 1;
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
