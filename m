@@ -1,46 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
-Date: Mon, 05 Jan 2026 18:00:29 +0000
-Message-ID: <476504.c3711525487@nixpkgs.nixlore.dev>
-In-Reply-To: <476504@nixpkgs.nixlore.dev>
-References: <476504@nixpkgs.nixlore.dev>
+Subject: Re: python3Package.llm: build failure in tests
+Date: Mon, 05 Jan 2026 18:28:40 +0000
+Message-ID: <476258.c3711616891@nixpkgs.nixlore.dev>
+In-Reply-To: <476258@nixpkgs.nixlore.dev>
+References: <476258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#issuecomment-3711525487
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476258#issuecomment-3711616891
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476504`
-Commit: `24fa97f9764c4d22f89911d5d63308a530cc242d`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 20 packages built:
-
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+In the meantime, I've opened https://github.com/NixOS/nixpkgs/pull/477234 to pull that patch in, since I'd like to continue to use `llm.py` on nixpkgs main.
