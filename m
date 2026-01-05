@@ -1,56 +1,40 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komikku: 1.98.0 -> 1.99.0
-Date: Mon, 05 Jan 2026 18:20:29 +0000
-Message-ID: <477231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komikku: 1.98.0 -> 1.99.0
+Date: Mon, 05 Jan 2026 18:20:30 +0000
+Message-ID: <477231.patch.b7da2a2670cd@nixpkgs.nixlore.dev>
+In-Reply-To: <477231@nixpkgs.nixlore.dev>
+References: <477231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477231/commits/b7da2a2670cd6894c1b042ef0f2786c16fd182b4
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/valos/Komikku/releases/tag/v1.99.0
-Diff: https://codeberg.org/valos/Komikku/compare/v1.98.0...v1.99.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ko/komikku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477231
-base-commit: bd2b204eb19d6efa08073d31de40da8ed20f65bf
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index 8c2677519784..3dbc15d76bbf 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -24,7 +24,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.98.0";
++  version = "1.99.0";
+   pyproject = false;
+ 
+   src = fetchFromGitea {
+@@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     tag = "v${version}";
+-    hash = "sha256-7UMCSqVj6eOjpuuMeOuvMtBELjkG4ayaJgFVwMDP0Ag=";
++    hash = "sha256-JKPAY6vfoU0FIXW8BDjUimeDkqp6K1/DG81wNWBGLbY=";
+   };
+ 
+   nativeBuildInputs = [
