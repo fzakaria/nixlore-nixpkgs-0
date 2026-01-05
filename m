@@ -1,27 +1,17 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] vesktop: 1.6.1 -> 1.6.3
-Date: Mon, 05 Jan 2026 01:13:59 +0000
-Message-ID: <476611.c3708636012@nixpkgs.nixlore.dev>
-In-Reply-To: <476611@nixpkgs.nixlore.dev>
-References: <476611@nixpkgs.nixlore.dev>
+Subject: Re: gtk3: Any gtk3 built program is glitchy
+Date: Mon, 05 Jan 2026 01:17:58 +0000
+Message-ID: <476995.c3708641434@nixpkgs.nixlore.dev>
+In-Reply-To: <476995@nixpkgs.nixlore.dev>
+References: <476995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476611#issuecomment-3708636012
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476995#issuecomment-3708641434
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+You're right, I didnt see the team.gnome list in the package derivation the first time. @bobby285271 @dasj19 @hedning @jtojnar.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476611`
-Commit: `7dce95edc10fc39c1e24b7157607a00168242c9f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vesktop
+Additionally, I am running AwesomeWM on Xorg
