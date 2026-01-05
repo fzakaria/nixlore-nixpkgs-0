@@ -1,47 +1,35 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] falcon: fix build with cmake4
-Date: Mon, 05 Jan 2026 20:59:16 +0000
-Message-ID: <477278.patch.55cb6608ba17@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] cppcms: fix build with cmake4
+Date: Mon, 05 Jan 2026 20:59:17 +0000
+Message-ID: <477278.patch.e9020aaf914d@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/55cb6608ba176adf4390ad97d9f1ce77b40983fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/e9020aaf914d3f8d33de4f491ad29c36e165dbeb
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 82d7f75791b95225882da6c33fe4cfffb6d4a639)
+(cherry picked from commit 35788858228c9294254ca1805f3a4ec2870f881d)
 ---
- pkgs/by-name/fa/falcon/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/cp/cppcms/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/fa/falcon/package.nix b/pkgs/by-name/fa/falcon/package.nix
-index 156aff2f6507..f511b92ae385 100644
---- a/pkgs/by-name/fa/falcon/package.nix
-+++ b/pkgs/by-name/fa/falcon/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   pkg-config,
-   pcre,
-@@ -20,6 +21,15 @@ stdenv.mkDerivation {
-     hash = "sha256-0yLhwDVFNbfiW23hNxrvItCCkyaOvEbFSg1ZQuJvhIs=";
+diff --git a/pkgs/by-name/cp/cppcms/package.nix b/pkgs/by-name/cp/cppcms/package.nix
+index aba0b7ceaf30..d37dce17e241 100644
+--- a/pkgs/by-name/cp/cppcms/package.nix
++++ b/pkgs/by-name/cp/cppcms/package.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-aXAxx9FB/dIVxr5QkLZuIQamO7PlLwnugSDo78bAiiE=";
    };
  
-+  patches = [
-+    # part of https://github.com/falconpl/falcon/pull/11
-+    (fetchpatch {
-+      name = "bump-minimum-cmake-required-version.patch";
-+      url = "https://github.com/falconpl/falcon/commit/a1f4fa1607249b0356c2cd2c54134cb3dc2dc231.patch";
-+      hash = "sha256-oYLB+71/oan2MOyHTr/IpgDwik+T8ToP1q7AroaBq1g=";
-+    })
-+  ];
++  postPatch = ''
++    substituteInPlace {,booster/}CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
++  '';
 +
    nativeBuildInputs = [
      cmake
-     pkg-config
+     python3
