@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 0.22.9 -> 0.22.11
-Date: Mon, 05 Jan 2026 13:57:35 +0000
-Message-ID: <477066.merged.1767621455@nixpkgs.nixlore.dev>
-In-Reply-To: <477066@nixpkgs.nixlore.dev>
-References: <477066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fava-dashboards: 1.2.0 -> 2.0.0b2
+Date: Mon, 05 Jan 2026 14:45:29 +0000
+Message-ID: <477058.c3710730339@nixpkgs.nixlore.dev>
+In-Reply-To: <477058@nixpkgs.nixlore.dev>
+References: <477058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477066
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477058#issuecomment-3710730339
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72e4f25d8d64a6eb009f89eafb619154d4b3dbb6.
+> Requires https://github.com/NixOS/nixpkgs/pull/476644 for fava>=1.30.8.
+
+Then please just make it a commit in that PR instead.
