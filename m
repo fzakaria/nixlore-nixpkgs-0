@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] keystore-explorer: 5.6.0 -> 5.6.1
-Date: Mon, 05 Jan 2026 08:14:01 +0000
-Message-ID: <477071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keystore-explorer: 5.6.0 -> 5.6.1
+Date: Mon, 05 Jan 2026 08:14:02 +0000
+Message-ID: <477071.patch.f8fa9716d71a@nixpkgs.nixlore.dev>
+In-Reply-To: <477071@nixpkgs.nixlore.dev>
+References: <477071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477071/commits/f8fa9716d71a07911dee61acb069dcf9c8cd7e6d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #476682.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit acd5bc33822cccdc43f46616a3ab5d855ede4a4f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477071
-base-commit: 83fecd9a282517276e99463a59a067c9fc86d713
+ pkgs/by-name/ke/keystore-explorer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keystore-explorer/package.nix b/pkgs/by-name/ke/keystore-explorer/package.nix
+index 6739ab2d1b0e..646028c204ac 100644
+--- a/pkgs/by-name/ke/keystore-explorer/package.nix
++++ b/pkgs/by-name/ke/keystore-explorer/package.nix
+@@ -11,13 +11,13 @@ let
+   jdk = jdk11;
+ in
+ stdenv.mkDerivation rec {
+-  version = "5.6.0";
++  version = "5.6.1";
+   pname = "keystore-explorer";
+   src = fetchzip {
+     url = "https://github.com/kaikramer/keystore-explorer/releases/download/v${version}/kse-${
+       lib.replaceStrings [ "." ] [ "" ] version
+     }.zip";
+-    sha256 = "sha256-+ZgALJaZodLmAtdCIE1SG6D0lzlETg4mMPXheXmGhPc=";
++    sha256 = "sha256-yhYQpeBoicILYEXpW+oqDdF+KieDbNmTFpxL+aA8vTw=";
+   };
+ 
+   # glib is necessary so file dialogs don't hang.
