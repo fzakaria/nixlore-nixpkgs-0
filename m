@@ -1,15 +1,15 @@
-From: "Noratrieb" <Noratrieb@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/speechd: fails to start with no config file found
-Date: Mon, 05 Jan 2026 18:04:40 +0000
-Message-ID: <477219.c3711539298@nixpkgs.nixlore.dev>
-In-Reply-To: <477219@nixpkgs.nixlore.dev>
-References: <477219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.4 -> 2.32.5
+Date: Mon, 05 Jan 2026 18:05:24 +0000
+Message-ID: <477176.merged.1767636324@nixpkgs.nixlore.dev>
+In-Reply-To: <477176@nixpkgs.nixlore.dev>
+References: <477176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477219#issuecomment-3711539298
-X-GitHub-Login: Noratrieb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477176
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right you mean `"${cfg.package}/etc/speech-dispatcher"`, which is where it's supposed to be looked up.
+Merged into master as 451cdfd4ccce407dd1f2ef038e8c57ffd02baaa4.
