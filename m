@@ -1,51 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.posthog: migrate to finalAttrs
-Date: Mon, 05 Jan 2026 16:28:25 +0000
-Message-ID: <477202.patch.3b262253109f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.posthog: 6.7.0 -> 7.0.1
+Date: Mon, 05 Jan 2026 16:28:26 +0000
+Message-ID: <477202.patch.444110509e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <477202@nixpkgs.nixlore.dev>
 References: <477202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477202/commits/3b262253109fd5a66143cc0f991cc44a6e728136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477202/commits/444110509e3ee4494f9fb85e5d6da014d748f1b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/PostHog/posthog-python/blob/v7.0.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/posthog/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/posthog/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index f2411acfa845..a02e3791c053 100644
+index a02e3791c053..7d99bb575b18 100644
 --- a/pkgs/development/python-modules/posthog/default.nix
 +++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -18,7 +18,7 @@
-   typing-extensions,
- }:
+@@ -10,8 +10,10 @@
+   monotonic,
+   openai,
+   parameterized,
++  pytest-asyncio,
+   pytestCheckHook,
+   python-dateutil,
++  pythonAtLeast,
+   requests,
+   setuptools,
+   six,
+@@ -20,14 +22,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "posthog";
-   version = "6.7.0";
+-  version = "6.7.0";
++  version = "7.0.1";
    pyproject = true;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "PostHog";
      repo = "posthog-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-//PjAWZF6FYsiG9UDg+MPv1x06Yp4msBkYkNAU9Rjsc=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-//PjAWZF6FYsiG9UDg+MPv1x06Yp4msBkYkNAU9Rjsc=";
++    hash = "sha256-YDW3FneQec09BOUh3wBbgz1ng3n6tkzoAZhIynp4wGA=";
    };
  
-@@ -73,8 +73,8 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+@@ -48,6 +50,7 @@ buildPythonPackage (finalAttrs: {
+     mock
+     openai
+     parameterized
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
+@@ -62,12 +65,15 @@ buildPythonPackage (finalAttrs: {
+     "test_upload"
+     # AssertionError: 2 != 3
+     "test_flush_interval"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # Pydantic V1 functionality isn't compatible with Python 3.14
++    "test_clean_pydantic"
+   ];
+ 
+   disabledTestPaths = [
+-    # Revisit this at the next version bump, issue open upstream
+-    # See https://github.com/PostHog/posthog-python/issues/234
+-    "posthog/test/ai/openai/test_openai.py"
++    # Missing parts
++    "posthog/test/integrations/test_middleware.py"
+   ];
+ 
    meta = {
-     description = "Module for interacting with PostHog";
-     homepage = "https://github.com/PostHog/posthog-python";
--    changelog = "https://github.com/PostHog/posthog-python/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/PostHog/posthog-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ happysalada ];
-   };
--}
-+})
