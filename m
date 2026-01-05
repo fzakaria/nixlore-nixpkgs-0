@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nicegui: 3.1.0 -> 3.4.1
-Date: Mon, 05 Jan 2026 01:05:44 +0000
-Message-ID: <476799.merged.1767575144@nixpkgs.nixlore.dev>
-In-Reply-To: <476799@nixpkgs.nixlore.dev>
-References: <476799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superscs: fix build with gcc 15
+Date: Mon, 05 Jan 2026 01:11:08 +0000
+Message-ID: <477003.r3625279039@nixpkgs.nixlore.dev>
+In-Reply-To: <477003@nixpkgs.nixlore.dev>
+References: <477003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476799
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477003#pullrequestreview-3625279039
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71a801a55a77e47c461d2d26789648ac4ded2362.
+Approved.
+
+Thanks !
+
+I'll forward that to upstream, even if they do not seem super reactive
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
