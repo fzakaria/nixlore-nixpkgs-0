@@ -1,32 +1,15 @@
-From: "DomHoney" <DomHoney@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad, nixos/mullvad-vpn: Match upstream config
-Date: Mon, 05 Jan 2026 21:46:41 +0000
-Message-ID: <476945.c3712197535@nixpkgs.nixlore.dev>
-In-Reply-To: <476945@nixpkgs.nixlore.dev>
-References: <476945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] buildPython*: support fixed-point arguments
+Date: Mon, 05 Jan 2026 21:57:06 +0000
+Message-ID: <476950.c3712224271@nixpkgs.nixlore.dev>
+In-Reply-To: <476950@nixpkgs.nixlore.dev>
+References: <476950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476945#issuecomment-3712197535
-X-GitHub-Login: DomHoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950#issuecomment-3712224271
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476945`
-Commit: `a31270fc5eb60a36a61ee33ada5bbccefb0e0b5a`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- mullvad
+There seems to be no breakage on master, and people are beginning to make changes on master that use this. Absent any reason to not merge this, I intend to merge in a couple of hours, and then we can merge follow-ups as they happen.
