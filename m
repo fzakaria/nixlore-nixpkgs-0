@@ -1,25 +1,60 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
-Date: Mon, 05 Jan 2026 22:14:22 +0000
-Message-ID: <477297.rc2662952014@nixpkgs.nixlore.dev>
-In-Reply-To: <477297.patch.706d864defbc@nixpkgs.nixlore.dev>
-References: <477297@nixpkgs.nixlore.dev> <477297.patch.706d864defbc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bruno_2.15.1_=E2=86=92_3.0.0?=
+Date: Mon, 05 Jan 2026 22:16:29 +0000
+Message-ID: <477299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297#discussion_r2662952014
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477299
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13494,13 +13492,9 @@ self: super: with self; {
->  
->    pygls = pygls_1;
->  
-> -  pygls_1 = callPackage ../development/python-modules/pygls/1.nix {
-> -    lsprotocol = lsprotocol_2023;
-> -  };
-> +  pygls_1 = callPackage ../development/python-modules/pygls/1.nix { };
+### Nixpkgs version
 
-afaict `pygls_1` is the same pattern and will never build with the 2025 lsprotocol. That should probably be cleaned up the same way.
+- Unstable (26.05)
+
+### Package name
+
+bruno
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+2.15.1
+
+### Changelog
+
+https://github.com/usebruno/bruno/releases/tag/v3.0.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@gepbird @kashw2 @lucasew @mattpolzin @redyf @water-sucks @starsep
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477299
