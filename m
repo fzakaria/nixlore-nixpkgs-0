@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfminer: 20251107 -> 20251230
-Date: Mon, 05 Jan 2026 22:57:59 +0000
-Message-ID: <474892.closed.1767653879@nixpkgs.nixlore.dev>
-In-Reply-To: <474892@nixpkgs.nixlore.dev>
-References: <474892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.makeVimPackageInfo: to help deal with plugin dependencies
+Date: Mon, 05 Jan 2026 23:23:48 +0000
+Message-ID: <474920.merged.1767655428@nixpkgs.nixlore.dev>
+In-Reply-To: <474920@nixpkgs.nixlore.dev>
+References: <474920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474892
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474920
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4220734816a0091405c33fe4c113be021c8e9c34.
