@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyrus_sasl: add support for MySQL with `auxprop_plugin: sql`
-Date: Mon, 05 Jan 2026 11:38:42 +0000
-Message-ID: <462806.c3710079832@nixpkgs.nixlore.dev>
-In-Reply-To: <462806@nixpkgs.nixlore.dev>
-References: <462806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nemorosa: init service
+Date: Mon, 05 Jan 2026 12:15:34 +0000
+Message-ID: <462968.rc2661303546@nixpkgs.nixlore.dev>
+In-Reply-To: <462968.rc2659980178@nixpkgs.nixlore.dev>
+References: <462968@nixpkgs.nixlore.dev> <462968.rc2659980178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462806#issuecomment-3710079832
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462968#discussion_r2661303546
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/nemorosa.nix b/nixos/tests/nemorosa.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6236
+The NixOS test and adding it to the package would be in a second commit.
