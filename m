@@ -1,61 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python314Packages.weasyprint: migrate to finalAttrs
-Date: Mon, 05 Jan 2026 13:45:37 +0000
-Message-ID: <477155.patch.e022fe1eff91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.primer3: remove disabled
+Date: Mon, 05 Jan 2026 13:45:38 +0000
+Message-ID: <477155.patch.daaf2d9fd6b1@nixpkgs.nixlore.dev>
 In-Reply-To: <477155@nixpkgs.nixlore.dev>
 References: <477155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477155/commits/e022fe1eff911f92caca5454ef7283b3fabfc6b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477155/commits/daaf2d9fd6b126792fe35c7e864b39df444d577b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/weasyprint/default.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/primer3/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index 0c1bbeda9833..5db33be5ab0b 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -30,7 +30,7 @@
-   writableTmpDirAsHomeHook,
+diff --git a/pkgs/development/python-modules/primer3/default.nix b/pkgs/development/python-modules/primer3/default.nix
+index 20c40c2eee43..8ac1a407dbf4 100644
+--- a/pkgs/development/python-modules/primer3/default.nix
++++ b/pkgs/development/python-modules/primer3/default.nix
+@@ -8,7 +8,6 @@
+   fetchFromGitHub,
+   gcc,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "weasyprint";
-   version = "66.0";
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "2.2.0";
    pyproject = true;
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
+ 
+-  disabled = pythonOlder "3.7";
+-
    src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "WeasyPrint";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wmEDVEbikBpOQ5394IBPWQRjWZOLfMzEGxTtq4tt2Tw=";
-   };
- 
-@@ -104,16 +104,16 @@ buildPythonPackage rec {
-   FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
- 
-   # Set env variable explicitly for Darwin, but allow overriding when invoking directly
--  makeWrapperArgs = [ "--set-default FONTCONFIG_FILE ${FONTCONFIG_FILE}" ];
-+  makeWrapperArgs = [ "--set-default FONTCONFIG_FILE ${finalAttrs.FONTCONFIG_FILE}" ];
- 
-   pythonImportsCheck = [ "weasyprint" ];
- 
-   meta = {
--    changelog = "https://github.com/Kozea/WeasyPrint/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Kozea/WeasyPrint/releases/tag/${finalAttrs.src.tag}";
-     description = "Converts web documents to PDF";
--    mainProgram = "weasyprint";
-     homepage = "https://weasyprint.org/";
-     license = lib.licenses.bsd3;
-+    mainProgram = "weasyprint";
-     teams = [ lib.teams.apm ];
-   };
--}
-+})
+     owner = "libnano";
+     repo = "primer3-py";
+@@ -37,6 +34,7 @@ buildPythonPackage rec {
+     click
+     pytestCheckHook
+   ];
++
+   # We are not sure why exactly this is need. It seems `pytestCheckHook`
+   # doesn't find extension modules installed in $out/${python.sitePackages},
+   # and the tests rely upon them. This was initially reported upstream at
