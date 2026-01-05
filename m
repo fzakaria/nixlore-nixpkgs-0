@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacectl: 1.17.0 -> 1.17.1
-Date: Mon, 05 Jan 2026 08:31:33 +0000
-Message-ID: <477077.patch.edb7d6ed5435@nixpkgs.nixlore.dev>
-In-Reply-To: <477077@nixpkgs.nixlore.dev>
-References: <477077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.11] k3s: update all packages
+Date: Mon, 05 Jan 2026 08:39:29 +0000
+Message-ID: <477079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477077/commits/edb7d6ed5435d9ff967c289449a8292b100facb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacectl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #476287.
 
-diff --git a/pkgs/by-name/sp/spacectl/package.nix b/pkgs/by-name/sp/spacectl/package.nix
-index 19ad551ca32d..dbc50d91e9d6 100644
---- a/pkgs/by-name/sp/spacectl/package.nix
-+++ b/pkgs/by-name/sp/spacectl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "spacectl";
--  version = "1.17.0";
-+  version = "1.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "spacelift-io";
-     repo = "spacectl";
-     rev = "v${version}";
--    hash = "sha256-j9c8RZfm5RWcXAy8LUtIZrztfVhXiAWmCJ/Rwq5IiKo=";
-+    hash = "sha256-hn1BCDwDhIOPxl5FkJ96gPIvjvVFwa9jscyfCkVc9/0=";
-   };
- 
--  vendorHash = "sha256-g5Y6NuG8z2Pnh3Ng690FcwOrEU2EOhftZbM8oUFj4B4=";
-+  vendorHash = "sha256-f/09XZiaYNUZzKM0jITFdUmKt8UQy90K4PGhC6ZupCk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477079
+base-commit: f73b602d4979b3e0808ab162a069513caff40464
