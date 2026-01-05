@@ -1,17 +1,17 @@
-From: "DroidCoil" <DroidCoil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Build Failures with CMake 4
-Date: Sun, 04 Jan 2026 21:20:00 +0000
-Message-ID: <445447.c3708436244@nixpkgs.nixlore.dev>
-In-Reply-To: <445447@nixpkgs.nixlore.dev>
-References: <445447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: always include libc++ in the search path
+Date: Mon, 05 Jan 2026 23:09:25 +0000
+Message-ID: <445095.c3712412716@nixpkgs.nixlore.dev>
+In-Reply-To: <445095@nixpkgs.nixlore.dev>
+References: <445095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447#issuecomment-3708436244
-X-GitHub-Login: DroidCoil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445095#issuecomment-3712412716
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient 
-I looked into this further and was actually able to get it to build and install (thanks for your PR and snippets, helped a lot to figure out the path to getting this fixed)
-I'll open a issue and PR shortly to start getting all the holes fixed up and see if I can get this all fixed up. Thanks for the time you already put into this. This will be my first PR and package fix so if you get a chance to give it a look and give any feedback it would be appreciated.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/clang-clang-and-clangd-cant-find-headers-even-with-compile-commands-json/54657/13
