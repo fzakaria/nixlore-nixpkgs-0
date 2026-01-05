@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zsnes: fix the build against `gcc-15`
-Date: Mon, 05 Jan 2026 21:58:41 +0000
-Message-ID: <477292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zsnes: fix the build against `gcc-15`
+Date: Mon, 05 Jan 2026 21:58:42 +0000
+Message-ID: <477292.patch.5beb038fecab@nixpkgs.nixlore.dev>
+In-Reply-To: <477292@nixpkgs.nixlore.dev>
+References: <477292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477292/commits/5beb038fecab0aa214c95163d38b00dbbe9562e8
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Without the change the build fails on `master` at `x86_640linux` as:
 
-        chips/dsp3emu.c:31:23: error: 'bool' cannot be defined via 'typedef'
-          31 | typedef unsigned char bool;
-             |                       ^~~~
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+    chips/dsp3emu.c:31:23: error: 'bool' cannot be defined via 'typedef'
+      31 | typedef unsigned char bool;
+         |                       ^~~~
 ---
+ pkgs/applications/emulators/zsnes/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477292
-base-commit: c9109c7b8ab78dd040889bd2c84440238715951b
+diff --git a/pkgs/applications/emulators/zsnes/default.nix b/pkgs/applications/emulators/zsnes/default.nix
+index bf0a810f4866..2d54b9ec752c 100644
+--- a/pkgs/applications/emulators/zsnes/default.nix
++++ b/pkgs/applications/emulators/zsnes/default.nix
+@@ -60,7 +60,8 @@ stdenv.mkDerivation {
+   # Workaround build failure on -fno-common toolchains:
+   #   ld: initc.o:(.bss+0x28): multiple definition of `HacksDisable'; cfg.o:(.bss+0x59e3): first defined here
+   # Use pre-c++17 standard (c++17 forbids throw annotations)
+-  env.NIX_CFLAGS_COMPILE = "-fcommon -std=c++14";
++  # Use pre-c23: chips/dsp3emu.c:31:23: error: 'bool' cannot be defined via 'typedef'
++  env.NIX_CFLAGS_COMPILE = "-fcommon -std=c++14 -std=gnu17";
+ 
+   preConfigure = ''
+     cd src
