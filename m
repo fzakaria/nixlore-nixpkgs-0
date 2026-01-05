@@ -1,45 +1,42 @@
-From: "Elec3137" <elec3137@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nftables: enable by default
-Date: Mon, 05 Jan 2026 06:01:39 +0000
-Message-ID: <477049.patch.78b4f935c9ed@nixpkgs.nixlore.dev>
-In-Reply-To: <477049@nixpkgs.nixlore.dev>
-References: <477049@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] raffi: 0.11.0 -> 0.12.0
+Date: Mon, 05 Jan 2026 06:01:40 +0000
+Message-ID: <477048.patch.8fe76aeb6466@nixpkgs.nixlore.dev>
+In-Reply-To: <477048@nixpkgs.nixlore.dev>
+References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049/commits/78b4f935c9ed667999769ed1958da8d1a4ada1a9
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/8fe76aeb646682deaf2cd64e5cc7246f9b40d7c5
+X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- nixos/modules/services/networking/nftables.nix    | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ra/raffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 95714e0c6f0a..3d53ec9c82ba 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -22,6 +22,8 @@
+diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
+index 75a81d6c690c..9cb051237013 100644
+--- a/pkgs/by-name/ra/raffi/package.nix
++++ b/pkgs/by-name/ra/raffi/package.nix
+@@ -9,16 +9,16 @@
  
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "raffi";
+-  version = "0.11.0";
++  version = "0.12.0";
  
-+- `networking.nftables` is now enabled by default.
-+
- - [](#opt-services.mealie.settings) has a proper type now:
-   - Booleans are coerced to `"true"` and `"false"` instead of `"1"` and `""`.
-   - Values other than booleans, ints, strings, paths or packages will be rejected.
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index 6f8cef316360..fe72820bd011 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -51,7 +51,7 @@ in
-   options = {
-     networking.nftables.enable = lib.mkOption {
-       type = lib.types.bool;
--      default = false;
-+      default = true;
-       description = ''
-         Whether to enable nftables and use nftables based firewall if enabled.
-         nftables is a Linux-based packet filtering framework intended to
+   src = fetchFromGitHub {
+     owner = "chmouel";
+     repo = "raffi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0Sx+NEDmBxv6ZfVVWzHLAW9a9MYLkUR8kudQEOE/Uu8=";
++    hash = "sha256-v+Y+x9DCxMDn8qtUmsq9c4Zbc5sG7mLX9Y1ZKgXcPEI=";
+   };
+ 
+-  cargoHash = "sha256-Q8RDsBBZy47VaCbMs5oqB/vYmZIIpUtpoUydV9awXuk=";
++  cargoHash = "sha256-uXZ3OWLGrYUzS5eailvMvWpr2eadvG/bIs2ZdO1WCSo=";
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
