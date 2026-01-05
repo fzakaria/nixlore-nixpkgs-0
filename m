@@ -1,55 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python314Packages.posthog: 6.7.0 -> 7.0.1
-Date: Mon, 05 Jan 2026 16:28:24 +0000
-Message-ID: <477202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python314Packages.posthog: migrate to finalAttrs
+Date: Mon, 05 Jan 2026 16:28:25 +0000
+Message-ID: <477202.patch.3b262253109f@nixpkgs.nixlore.dev>
+In-Reply-To: <477202@nixpkgs.nixlore.dev>
+References: <477202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477202/commits/3b262253109fd5a66143cc0f991cc44a6e728136
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/PostHog/posthog-python/blob/v7.0.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/posthog/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477202
-base-commit: 1c57863750193f2cc9136ec674ec5357e33fcc08
+diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
+index f2411acfa845..a02e3791c053 100644
+--- a/pkgs/development/python-modules/posthog/default.nix
++++ b/pkgs/development/python-modules/posthog/default.nix
+@@ -18,7 +18,7 @@
+   typing-extensions,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "posthog";
+   version = "6.7.0";
+   pyproject = true;
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "PostHog";
+     repo = "posthog-python";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-//PjAWZF6FYsiG9UDg+MPv1x06Yp4msBkYkNAU9Rjsc=";
+   };
+ 
+@@ -73,8 +73,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module for interacting with PostHog";
+     homepage = "https://github.com/PostHog/posthog-python";
+-    changelog = "https://github.com/PostHog/posthog-python/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/PostHog/posthog-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ happysalada ];
+   };
+-}
++})
