@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k6: 1.4.2 -> 1.5.0
-Date: Mon, 05 Jan 2026 20:00:45 +0000
-Message-ID: <477257.patch.acd62a21e81c@nixpkgs.nixlore.dev>
-In-Reply-To: <477257@nixpkgs.nixlore.dev>
-References: <477257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raffi: 0.9.0 -> 0.10.0
+Date: Mon, 05 Jan 2026 20:01:43 +0000
+Message-ID: <477244.c3711904815@nixpkgs.nixlore.dev>
+In-Reply-To: <477244@nixpkgs.nixlore.dev>
+References: <477244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477257/commits/acd62a21e81c761ce0c6781bc43f1fa48dca34a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477244#issuecomment-3711904815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k6/k6/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aos wants to merge this PR.
 
-diff --git a/pkgs/by-name/k6/k6/package.nix b/pkgs/by-name/k6/k6/package.nix
-index 3f6d489521d0..adcde1d409fa 100644
---- a/pkgs/by-name/k6/k6/package.nix
-+++ b/pkgs/by-name/k6/k6/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "k6";
--  version = "1.4.2";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "k6";
-     rev = "v${version}";
--    hash = "sha256-393Ld7V7KBW9ZnItqW9U/8XkDapwNh7T2ABeh2CikGc=";
-+    hash = "sha256-kgdJAmjk92xXBYJrfprYztBnTK4cqIpk9iwKULDVRl8=";
-   };
- 
-   subPackages = [ "./" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aos is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aos is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
