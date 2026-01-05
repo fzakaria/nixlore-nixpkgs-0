@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eid-mw: 5.1.26 -> 5.1.28
-Date: Mon, 05 Jan 2026 00:45:00 +0000
-Message-ID: <477001.patch.29d3475bda24@nixpkgs.nixlore.dev>
-In-Reply-To: <477001@nixpkgs.nixlore.dev>
-References: <477001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgdstk: 0.9.61 -> 0.9.62
+Date: Mon, 05 Jan 2026 00:45:19 +0000
+Message-ID: <476985.c3708598393@nixpkgs.nixlore.dev>
+In-Reply-To: <476985@nixpkgs.nixlore.dev>
+References: <476985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477001/commits/29d3475bda24e247846fb652cf457827720fbce0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476985#issuecomment-3708598393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eid-mw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@gonsolo wants to merge this PR.
 
-diff --git a/pkgs/by-name/ei/eid-mw/package.nix b/pkgs/by-name/ei/eid-mw/package.nix
-index b73099781e7a..8a29b9cca123 100644
---- a/pkgs/by-name/ei/eid-mw/package.nix
-+++ b/pkgs/by-name/ei/eid-mw/package.nix
-@@ -23,13 +23,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eid-mw";
-   # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
--  version = "5.1.26";
-+  version = "5.1.28";
- 
-   src = fetchFromGitHub {
-     owner = "Fedict";
-     repo = "eid-mw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1dswXwXNTN3006KHnqlVntg6uHMxNe7NQ4BdKAB2FXM=";
-+    hash = "sha256-xXzrJWQEZ5mxnv6lG+rkG1P6TSzUDELccSwUizzhEek=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: gonsolo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: gonsolo is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
