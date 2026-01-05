@@ -1,15 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.cmudict: 1.1.2 -> 1.1.3
-Date: Mon, 05 Jan 2026 22:46:18 +0000
-Message-ID: <477045.merged.1767653178@nixpkgs.nixlore.dev>
-In-Reply-To: <477045@nixpkgs.nixlore.dev>
-References: <477045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reflex: 0.8.14 -> 0.8.24
+Date: Mon, 05 Jan 2026 22:52:12 +0000
+Message-ID: <476816.c3712359985@nixpkgs.nixlore.dev>
+In-Reply-To: <476816@nixpkgs.nixlore.dev>
+References: <476816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477045
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476816#issuecomment-3712359985
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fb45ad9a05c6ddfa8e4b04065176bd2822050d7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476816 --package python3Packages.reflex --package python314Packages.reflex`
+Commit: `bfe044b916cde7e0ccab898ca57107e81f823efe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.reflex
+- python314Packages.reflex.dist (python314Packages.reflex.dist.dist)
+- python3Packages.reflex
+- python3Packages.reflex.dist (python3Packages.reflex.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.reflex
+- python314Packages.reflex.dist (python314Packages.reflex.dist.dist)
+- python3Packages.reflex
+- python3Packages.reflex.dist (python3Packages.reflex.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.reflex
+- python314Packages.reflex.dist (python314Packages.reflex.dist.dist)
+- python3Packages.reflex
+- python3Packages.reflex.dist (python3Packages.reflex.dist.dist)
