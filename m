@@ -1,15 +1,15 @@
-From: "povik" <povik@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys-slang: init at 0-unstable-2025-12-15
-Date: Mon, 05 Jan 2026 16:53:56 +0000
-Message-ID: <472800.c3711273198@nixpkgs.nixlore.dev>
-In-Reply-To: <472800@nixpkgs.nixlore.dev>
-References: <472800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtree: init at 1.0.0-unstable-2022-05-19
+Date: Mon, 05 Jan 2026 17:32:59 +0000
+Message-ID: <472558.c3711408083@nixpkgs.nixlore.dev>
+In-Reply-To: <472558@nixpkgs.nixlore.dev>
+References: <472558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472800#issuecomment-3711273198
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472558#issuecomment-3711408083
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good
+Closing this PR due to `freebsd.mtree` being exactly what I desired.
