@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiosmb: 0.4.13 -> 0.4.14
-Date: Mon, 05 Jan 2026 09:58:03 +0000
-Message-ID: <476987.merged.1767607083@nixpkgs.nixlore.dev>
-In-Reply-To: <476987@nixpkgs.nixlore.dev>
-References: <476987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylint: skip failing test on python>=3.14
+Date: Mon, 05 Jan 2026 09:58:53 +0000
+Message-ID: <476955.rc2660930440@nixpkgs.nixlore.dev>
+In-Reply-To: <476955.patch.6ede1fd4186a@nixpkgs.nixlore.dev>
+References: <476955@nixpkgs.nixlore.dev> <476955.patch.6ede1fd4186a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476987
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476955#discussion_r2660930440
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 081f26a7ecd0a6f847221c72f2cf5dbf46fc81cc.
+> diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+> @@ -96,6 +97,10 @@ buildPythonPackage rec {
+>      # AssertionError: assert [('specializa..., 'Ancestor')] == [('aggregatio..., 'Ancestor')]
+>      "test_functional_relation_extraction"
+>    ]
+> +  ++ lib.optionals (pythonAtLeast "3.14") [
+> +    # ModuleNotFoundError: No module named 'completely_unknown'
+> +    "test_do_not_import_files_from_local_directory"
+
+this test passes in updated version
+
+conversation starter, use pytest xfail and xfail_strict=true to catch tests that start passing ?
