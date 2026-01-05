@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lurk: 0.3.10 -> 0.3.11
-Date: Mon, 05 Jan 2026 19:45:02 +0000
-Message-ID: <477254.patch.70acf2ba20d2@nixpkgs.nixlore.dev>
-In-Reply-To: <477254@nixpkgs.nixlore.dev>
-References: <477254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outfox: 0.5.0-pre042 -> 0.5.0-pre043
+Date: Mon, 05 Jan 2026 19:46:05 +0000
+Message-ID: <477218.r3628200484@nixpkgs.nixlore.dev>
+In-Reply-To: <477218@nixpkgs.nixlore.dev>
+References: <477218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477254/commits/70acf2ba20d2939eb2feb859f8a2f390cd88ca3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477218#pullrequestreview-3628200484
+X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lurk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lu/lurk/package.nix b/pkgs/by-name/lu/lurk/package.nix
-index f6ff6aee0e48..f3a737cefadd 100644
---- a/pkgs/by-name/lu/lurk/package.nix
-+++ b/pkgs/by-name/lu/lurk/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lurk";
--  version = "0.3.10";
-+  version = "0.3.11";
- 
-   src = fetchFromGitHub {
-     owner = "jakwai01";
-     repo = "lurk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5riwosaT7QjRFnIFRAcyLul7i1g8OpHyUuuJNOROTF0=";
-+    hash = "sha256-Sng+mMMKDuI1aSgusJDRFMT5iKNUlp9arp9ruRn0bb0=";
-   };
- 
--  cargoHash = "sha256-CDrqcKNhQYbtDaasyCQ6VPGdIrW34VBKPDpbFeommAc=";
-+  cargoHash = "sha256-Cmlhhda35FmNg/OvfMRPHBLPRXF5bs0ebBYT7KfierA=";
- 
-   postPatch = ''
-     substituteInPlace src/lib.rs \
+Tested, it works for me! I think it's fine to drop the 32 bit version for now, if the next release includes those they can always be added back.
+
+Reviewed-by: Maxwell-lt <Maxwell-lt@users.noreply.github.com>
