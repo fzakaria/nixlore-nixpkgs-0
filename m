@@ -1,42 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "forder0000" <forder0000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turso: 0.3.2 -> 0.4.0
-Date: Mon, 05 Jan 2026 16:01:40 +0000
-Message-ID: <477196.patch.e557ef7532e6@nixpkgs.nixlore.dev>
-In-Reply-To: <477196@nixpkgs.nixlore.dev>
-References: <477196@nixpkgs.nixlore.dev>
+Subject: Build failure: vesktop
+Date: Mon, 05 Jan 2026 16:07:31 +0000
+Message-ID: <477197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477196/commits/e557ef7532e6ffe2c1b0b3897b3ace1d2b41c3e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477197
+X-GitHub-Login: forder0000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turso/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tu/turso/package.nix b/pkgs/by-name/tu/turso/package.nix
-index 17f653dfe44a..2b5e45919ee8 100644
---- a/pkgs/by-name/tu/turso/package.nix
-+++ b/pkgs/by-name/tu/turso/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "turso";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "turso";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-biElXD4d6h28Nq7LIjuL+at/y69TxnsJzvnEX8cOM9E=";
-+    hash = "sha256-94ow9LUouifdE3ml2iyo72Y0nQSSLfnU5qnNHiJHqKw=";
-   };
- 
--  cargoHash = "sha256-G2VowcxnCRulQ4pJcpfJbH73vkG+KIteeUF1Hq8TEZg=";
-+  cargoHash = "sha256-c6PIrbRclU/l7wuhOIANBgCnRu2Y/UoUeZA/eg13KoA=";
- 
-   cargoBuildFlags = [
-     "-p"
+- Unstable (26.05)
+
+### Steps to reproduce
+
+- add the package to a **home-manager config**
+- try to build
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.vesktop.x86_64-linux
+
+### Relevant log output
+
+```console
+• executing @electron/fuses  electronPath=dist/linux-unpacked/vesktop
+  ⨯ EACCES: permission denied, open '/build/source/dist/linux-unpacked/vesktop'  failedTask=build stackTrace=Error: EACCES: permission denied, open '/build/source/dist/linux-unpacked/vesktop'
+```
+
+### Additional context
+
+- For me, this only fails when building through home manager and it seems to work just fine when using the os config, though I see the hydra task failed with the exact same error log.
+- The config which resulted in this error is the exact same as a few days ago where it built successfully suggesting it's caused by a recent change.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11.20250919.8eaee11`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/081zspnjiwbq85jqhx89gkk2nbyrfg3y-source`
+
+### Notify maintainers
+
+@getchoo @Scrumplex @vgskye @pluiedev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477197
