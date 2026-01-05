@@ -1,15 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.returns: fix test and re-enable mypy tests
-Date: Mon, 05 Jan 2026 17:45:46 +0000
-Message-ID: <476911.c3711450835@nixpkgs.nixlore.dev>
-In-Reply-To: <476911@nixpkgs.nixlore.dev>
-References: <476911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.22.1 -> 0.34.0
+Date: Mon, 05 Jan 2026 17:51:14 +0000
+Message-ID: <476604.r3627859638@nixpkgs.nixlore.dev>
+In-Reply-To: <476604@nixpkgs.nixlore.dev>
+References: <476604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476911#issuecomment-3711450835
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476604#pullrequestreview-3627859638
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed on python 3.14.
+Approved.
+
+Tested and works fine for me
+
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
