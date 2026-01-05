@@ -1,55 +1,34 @@
-From: "FraGag" <FraGag@users.noreply.github.com>
+From: =?utf-8?q?Francis_Gagn=C3=A9?= <fragag1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srb2: fix build with gcc15
-Date: Mon, 05 Jan 2026 00:05:21 +0000
-Message-ID: <476991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srb2: fix build with gcc15
+Date: Mon, 05 Jan 2026 00:05:22 +0000
+Message-ID: <476991.patch.f03278f29018@nixpkgs.nixlore.dev>
+In-Reply-To: <476991@nixpkgs.nixlore.dev>
+References: <476991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476991/commits/f03278f29018884660086ab233b3625c0a4cfc2f
 X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package `srb2` currently fails to build, due to GCC 15 switching to `-std=gnu23` by default. This fix is inspired by #470974. As noted in the patch, upstream has fixed compatibility with C23, but that hasn't been officially released yet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sr/srb2/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476991
-base-commit: 04ac25b5fc8b494dfc6c8a99c44fbd040828d9f8
+diff --git a/pkgs/by-name/sr/srb2/package.nix b/pkgs/by-name/sr/srb2/package.nix
+index 92989db0bccf..0a9567759ff9 100644
+--- a/pkgs/by-name/sr/srb2/package.nix
++++ b/pkgs/by-name/sr/srb2/package.nix
+@@ -66,6 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  # Fix build with gcc15 (-std=gnu23)
++  # Note that upstream fixed compatibility with C23 as of commit 639b58c6d718452ef343a0bc927d043bed9e40d6,
++  # so it's likely this can be removed on the next version after 2.2.15.
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
++
+   cmakeFlags = [
+     "-DSRB2_ASSET_DIRECTORY=${finalAttrs.assets}/share/srb2"
+     "-DGME_INCLUDE_DIR=${game-music-emu}/include"
