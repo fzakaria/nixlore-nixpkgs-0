@@ -1,39 +1,58 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python3Packages.snappy-manifolds: 1.2.1 -> 1.4
-Date: Mon, 05 Jan 2026 23:19:12 +0000
-Message-ID: <477313.patch.97b62f92c8ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python3Packages.spherogram: add checkPhase
+Date: Mon, 05 Jan 2026 23:19:13 +0000
+Message-ID: <477313.patch.b2a36cb64d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <477313@nixpkgs.nixlore.dev>
 References: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/97b62f92c8ba93e4c43b596b35a114ae5372ca58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/b2a36cb64d7b0b97c128eaa1ebaf88121f79e4eb
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/snappy-manifolds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/spherogram/default.nix       | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snappy-manifolds/default.nix b/pkgs/development/python-modules/snappy-manifolds/default.nix
-index d9d1fe69baa4..8136174762bc 100644
---- a/pkgs/development/python-modules/snappy-manifolds/default.nix
-+++ b/pkgs/development/python-modules/snappy-manifolds/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/spherogram/default.nix b/pkgs/development/python-modules/spherogram/default.nix
+index e71af9540741..1589a8520e0f 100644
+--- a/pkgs/development/python-modules/spherogram/default.nix
++++ b/pkgs/development/python-modules/spherogram/default.nix
+@@ -1,14 +1,19 @@
+ {
+   lib,
+-  buildPythonPackage,
+   fetchFromGitHub,
++  python,
++  buildPythonPackage,
++
++  # build-time dependencies
+   setuptools,
+   cython,
+-  networkx,
++
++  # runtime dependencies
+   decorator,
+   knot-floer-homology,
+-  snappy-manifolds,
++  networkx,
+   snappy-15-knots,
++  snappy-manifolds,
+ }:
  
  buildPythonPackage rec {
-   pname = "snappy-manifolds";
--  version = "1.2.1";
-+  version = "1.4";
-   pyproject = true;
+@@ -39,6 +44,12 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "3-manifolds";
-     repo = "snappy_manifolds";
-     tag = "${version}_as_released";
--    hash = "sha256-vxG3z6zWzG4S11fBxYGn4/c2f2sWOCIrzT+R27TR144=";
-+    hash = "sha256-e+BoPvg0cuEqLq2f9ZPgqFMEYw7eeSEDkY42+l+kDCk=";
-   };
+   pythonImportsCheck = [ "spherogram" ];
  
-   build-system = [ setuptools ];
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m spherogram.test
++    runHook postCheck
++  '';
++
+   meta = {
+     description = "Spherical diagrams for 3-manifold topology";
+     homepage = "https://snappy.computop.org/spherogram.html";
