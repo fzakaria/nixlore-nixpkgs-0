@@ -1,41 +1,55 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] flow: 0.288.0 -> 0.295.0
-Date: Mon, 05 Jan 2026 14:23:50 +0000
-Message-ID: <477168.patch.17ef1d0b1cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flow: fix build with GCC 15
+Date: Mon, 05 Jan 2026 14:23:51 +0000
+Message-ID: <477168.patch.99404e70a23f@nixpkgs.nixlore.dev>
 In-Reply-To: <477168@nixpkgs.nixlore.dev>
 References: <477168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477168/commits/17ef1d0b1cc2fb66a6f41ccd443e6f34922e8981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477168/commits/99404e70a23f07cdc107c66144ba1ab666fe8e2d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/flow/compare/v0.288.0...v0.295.0
-
-Changelog: https://github.com/facebook/flow/blob/v0.295.0/Changelog.md
+Tracking: https://github.com/NixOS/nixpkgs/issues/475479
 ---
- pkgs/by-name/fl/flow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fl/flow/gcc-15-compat.patch | 12 ++++++++++++
+ pkgs/by-name/fl/flow/package.nix         |  5 +++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flow/gcc-15-compat.patch
 
+diff --git a/pkgs/by-name/fl/flow/gcc-15-compat.patch b/pkgs/by-name/fl/flow/gcc-15-compat.patch
+new file mode 100644
+index 000000000000..670e4ac0a4cf
+--- /dev/null
++++ b/pkgs/by-name/fl/flow/gcc-15-compat.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/third-party/fuzzy-path/vendor/MatcherBase.h b/src/third-party/fuzzy-path/vendor/MatcherBase.h
++index fbaabc3d92..57c0c58fb2 100644
++--- a/src/third-party/fuzzy-path/vendor/MatcherBase.h
+++++ b/src/third-party/fuzzy-path/vendor/MatcherBase.h
++@@ -1,6 +1,7 @@
++ #pragma once
++ 
++ #include <memory>
+++#include <cstdint>
++ #include <string>
++ #include <unordered_map>
++ #include <vector>
 diff --git a/pkgs/by-name/fl/flow/package.nix b/pkgs/by-name/fl/flow/package.nix
-index 363a511d27a0..ddd421d71fdc 100644
+index ddd421d71fdc..2ba10797e23c 100644
 --- a/pkgs/by-name/fl/flow/package.nix
 +++ b/pkgs/by-name/fl/flow/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flow";
--  version = "0.288.0";
-+  version = "0.295.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9KApZvjOSwR9wcO7nRmpPf2M5SzmV0Z0bM7O8StqZK0=";
-+    hash = "sha256-Mqx07dJAYIesp09RmKr74rLKRkG46nHQERhuQ7AyAiM=";
+@@ -25,6 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Mqx07dJAYIesp09RmKr74rLKRkG46nHQERhuQ7AyAiM=";
    };
  
++  patches = [
++    # error: 'uint64_t' does not name a type
++    ./gcc-15-compat.patch
++  ];
++
    makeFlags = [ "FLOW_RELEASE=1" ];
+ 
+   strictDeps = true;
