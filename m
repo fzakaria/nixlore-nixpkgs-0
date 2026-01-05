@@ -1,15 +1,15 @@
-From: "jrddunbr" <jrddunbr@users.noreply.github.com>
+From: "senorsmile" <senorsmile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amazon-init: Does not wait for network to be operational
-Date: Sun, 04 Jan 2026 17:06:09 +0000
-Message-ID: <449166.c3708255147@nixpkgs.nixlore.dev>
-In-Reply-To: <449166@nixpkgs.nixlore.dev>
-References: <449166@nixpkgs.nixlore.dev>
+Subject: Re: Sway: coredump starting around mid Sept 2025
+Date: Mon, 05 Jan 2026 21:17:50 +0000
+Message-ID: <449198.c3712119285@nixpkgs.nixlore.dev>
+In-Reply-To: <449198@nixpkgs.nixlore.dev>
+References: <449198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449166#issuecomment-3708255147
-X-GitHub-Login: jrddunbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449198#issuecomment-3712119285
+X-GitHub-Login: senorsmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That workaround is not really great. IPv4 addresses cost $0.005/hr ($3.65/month) in AWS these days. I've made a PR to address this issue: https://github.com/NixOS/nixpkgs/pull/476897
+I can confirm zero crashes on 2 devices since 25.11 (over a month now).  Closing.
