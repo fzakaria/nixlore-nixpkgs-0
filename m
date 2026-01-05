@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pkgsite: 0-unstable-2025-12-15 -> 0-unstable-2025-12-23
-Date: Mon, 05 Jan 2026 04:31:00 +0000
-Message-ID: <477038.patch.4b4ae6e84ac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pkgsite: 0-unstable-2025-12-23 -> 0-unstable-2026-01-01
+Date: Mon, 05 Jan 2026 04:31:01 +0000
+Message-ID: <477038.patch.3b901a02e2d7@nixpkgs.nixlore.dev>
 In-Reply-To: <477038@nixpkgs.nixlore.dev>
 References: <477038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477038/commits/4b4ae6e84ac127818a46cc085dffcf85db76cd77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477038/commits/3b901a02e2d70691f63a1cd8dcc139a5962b1459
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1a34e84586f01a4a2d0e9e8e79ba142720599fe2)
+(cherry picked from commit 2b154b7762436bcd9255eca161911ba01ce6e25d)
 ---
- pkgs/by-name/pk/pkgsite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pk/pkgsite/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
-index 6dfc66220b0f..5c4562bfa15d 100644
+index 5c4562bfa15d..ead7791f81bf 100644
 --- a/pkgs/by-name/pk/pkgsite/package.nix
 +++ b/pkgs/by-name/pk/pkgsite/package.nix
-@@ -7,13 +7,13 @@
+@@ -7,16 +7,16 @@
  
  buildGoModule {
    pname = "pkgsite";
--  version = "0-unstable-2025-12-15";
-+  version = "0-unstable-2025-12-23";
+-  version = "0-unstable-2025-12-23";
++  version = "0-unstable-2026-01-01";
  
    src = fetchFromGitHub {
      owner = "golang";
      repo = "pkgsite";
--    rev = "4eb0af2c34bf5ae5d7e04cc47cd8f7b6269ef079";
--    hash = "sha256-BpNB8wrb3vR5NXAxwRfrQjwcSllWB1YlQJU25OlS8Hw=";
-+    rev = "1a3bd3c788fea11057a8e696fd274c4c3f3e952c";
-+    hash = "sha256-GnjzJhmH9mOBdpc+r3Hco0KFsTp4LMkbTn/oMBthemQ=";
+-    rev = "1a3bd3c788fea11057a8e696fd274c4c3f3e952c";
+-    hash = "sha256-GnjzJhmH9mOBdpc+r3Hco0KFsTp4LMkbTn/oMBthemQ=";
++    rev = "3a74f05acd7522e74e16a35bdf80301dae44cfc9";
++    hash = "sha256-1YTCjaPf6t0Tn/u1ERBxoHeXAIMO4wsPIcODBPJjrlM=";
    };
  
-   vendorHash = "sha256-6wgJNDzUzSCkwzjqGwzpa63+0HoN5PapKxMBFBuu16M=";
+-  vendorHash = "sha256-6wgJNDzUzSCkwzjqGwzpa63+0HoN5PapKxMBFBuu16M=";
++  vendorHash = "sha256-rruIjtXtFZ0MOJkWx4n+7apKGv4Pq6GrOWoQ3o+8KFs=";
+ 
+   subPackages = [ "cmd/pkgsite" ];
+ 
