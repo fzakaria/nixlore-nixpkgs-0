@@ -1,27 +1,34 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gkermit: init at 2.01
-Date: Mon, 05 Jan 2026 05:19:41 +0000
-Message-ID: <477027.rc2660314879@nixpkgs.nixlore.dev>
-In-Reply-To: <477027.rc2660235031@nixpkgs.nixlore.dev>
-References: <477027@nixpkgs.nixlore.dev> <477027.rc2660235031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.45.0 -> 1.46.0
+Date: Mon, 05 Jan 2026 05:20:09 +0000
+Message-ID: <477040.c3708976931@nixpkgs.nixlore.dev>
+In-Reply-To: <477040@nixpkgs.nixlore.dev>
+References: <477040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477027#discussion_r2660314879
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477040#issuecomment-3708976931
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gk/gkermit/package.nix b/pkgs/by-name/gk/gkermit/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    hash = "sha256-GfmsANeyMNCoQZKKJWdiaTY8KSWvwj5icEzeUW/Bq70=";
-> +  };
-> +
-> +  unpackPhase = ''
-> +    mkdir -p src
-> +    pushd src
-> +    tar xvzf $src
-> +  '';
+## `nixpkgs-review` result
 
-If you set `stripRoot=false` in fetchzip, then yes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477040`
+Commit: `90296b1ed2b090583bfb1fbca831970a8c12667f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- aba
+- celeste
+- just
+- just.doc
+- just.man
+- kabeljau
+- ssh-openpgp-auth
+- sshd-openpgp-auth
