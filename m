@@ -1,34 +1,59 @@
-From: "whoomee" <tobias@miglix.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qui: add maintainer tmarkus
-Date: Mon, 05 Jan 2026 11:22:48 +0000
-Message-ID: <477115.patch.356f351f4393@nixpkgs.nixlore.dev>
-In-Reply-To: <477115@nixpkgs.nixlore.dev>
-References: <477115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raccoon-scanner: init at 0.8.5-unstable-2025-06-10
+Date: Mon, 05 Jan 2026 11:23:21 +0000
+Message-ID: <477116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477115/commits/356f351f43939161ee38dd4ae63f1aa13d1eefad
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qui/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Tool for reconnaissance and vulnerability scanning
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 9f8d4563d836..89a73f6946a6 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -84,7 +84,10 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     homepage = "https://github.com/autobrr/qui";
-     changelog = "https://github.com/autobrr/qui/releases/tag/v${finalAttrs.version}";
--    maintainers = with lib.maintainers; [ pta2002 ];
-+    maintainers = with lib.maintainers; [
-+      pta2002
-+      tmarkus
-+    ];
-     mainProgram = "qui";
-     platforms = lib.platforms.unix;
-   };
+https://github.com/evyatarmeged/Raccoon
+
+Related https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477116
+base-commit: 9f6331d5b5d3087cb144a35f57e12dcb3a0bba41
