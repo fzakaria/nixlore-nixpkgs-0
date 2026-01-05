@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "christoph-blessing" <christoph-blessing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.12 -> 0.8.13
-Date: Mon, 05 Jan 2026 09:54:20 +0000
-Message-ID: <477085.merged.1767606860@nixpkgs.nixlore.dev>
-In-Reply-To: <477085@nixpkgs.nixlore.dev>
-References: <477085@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.nvim-treesitter.withAllGrammars: "module nvim-treesitter.configs not found"
+Date: Mon, 05 Jan 2026 09:57:26 +0000
+Message-ID: <477072.c3709730321@nixpkgs.nixlore.dev>
+In-Reply-To: <477072@nixpkgs.nixlore.dev>
+References: <477072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477085
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477072#issuecomment-3709730321
+X-GitHub-Login: christoph-blessing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30611375e8146a84b89c47ce56e947582bb13c60.
+I had the same error but I fixed it by removing the following line from my Lazy configuration for `nvim-treesitter`:
+
+```
+main = "nvim-treesitter.configs"
+```
