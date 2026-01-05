@@ -1,24 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildPython*: extend overrideStdenvCompat to fixed-point arguments
-Date: Mon, 05 Jan 2026 20:38:12 +0000
-Message-ID: <477208.rc2662739204@nixpkgs.nixlore.dev>
-In-Reply-To: <477208.rc2662555626@nixpkgs.nixlore.dev>
-References: <477208@nixpkgs.nixlore.dev> <477208.rc2662555626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-12-30 -> 0-unstable-2026-01-04
+Date: Mon, 05 Jan 2026 20:39:59 +0000
+Message-ID: <477229.merged.1767645599@nixpkgs.nixlore.dev>
+In-Reply-To: <477229@nixpkgs.nixlore.dev>
+References: <477229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477208#discussion_r2662739204
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477229
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -29,6 +29,9 @@
->    eggUnpackHook,
->    eggBuildHook,
->    eggInstallHook,
-> +  # Handle overrideStdenvCompat deprecation message.
-> +  # This is an implementation detail of buildPythonPackage and is subject to changes.
-> +  handleMsgStdenvArg ? lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2511),
-
-I workaround such incompatibility by making `buildPython*` re-export `handleMsgStdenvArg` and use it inside `overrideStdenvCompat`.
+Merged into master as e7a8fa575ef7c7d605f77ff9cfe14d28d865b684.
