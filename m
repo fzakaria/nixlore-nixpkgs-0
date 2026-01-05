@@ -1,49 +1,40 @@
-From: "Jack Cummings" <jack@mudshark.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] widelands: 1.2.1 -> 1.3
-Date: Mon, 05 Jan 2026 21:00:26 +0000
-Message-ID: <477278.patch.679cac89cc01@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.langgraph: 1.0.1 -> 1.0.4
+Date: Mon, 05 Jan 2026 21:00:27 +0000
+Message-ID: <477278.patch.21eeae6229d3@nixpkgs.nixlore.dev>
 In-Reply-To: <477278@nixpkgs.nixlore.dev>
 References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/679cac89cc014762da7b24ba6d5b79c70443e9fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278/commits/21eeae6229d3278cd36c69b0754c49df8df13d91
 X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b42ee21f0eff3e0b24e59bba686379c6080ed52)
+(cherry picked from commit d87e137744931233c583de21c43e46f2dd76cee3)
 ---
- pkgs/by-name/wi/widelands/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/langgraph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wi/widelands/package.nix b/pkgs/by-name/wi/widelands/package.nix
-index 692cab29ced2..8a2ba417c0a6 100644
---- a/pkgs/by-name/wi/widelands/package.nix
-+++ b/pkgs/by-name/wi/widelands/package.nix
-@@ -30,23 +30,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "widelands";
--  version = "1.2.1";
-+  version = "1.3";
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 8c0ac5e6875a..8693984000c1 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -40,14 +40,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "langgraph";
+-  version = "1.0.1";
++  version = "1.0.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "widelands";
-     repo = "widelands";
-     rev = "v${version}";
--    sha256 = "sha256-/MEeb0KnefK812w5y238Icd4gW85d/pvZ08xnlVXDdk=";
-+    sha256 = "sha256-943/pkxiIbhnZQMwMNpeu5KKkS+j58zU6r9i6mZGSMg=";
+     owner = "langchain-ai";
+     repo = "langgraph";
+     tag = version;
+-    hash = "sha256-YjO8KfDx7lZOps+dG7CPsY7LOqhKIBdfCXexPsR2pB4=";
++    hash = "sha256-Lo/Vq48j1my+GoZATKo3gByz5WJrFJEU7pelzfFfDLQ=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "modern-asio.patch";
--      url = "https://codeberg.org/wl/widelands/pulls/5025.patch";
--      sha256 = "sha256-ip9ZG9u/z7G+yG7xrEvi+DH9vsjRzYWhEe0rEjxHzzY=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace xdg/org.widelands.Widelands.desktop \
-       --replace 'Exec=widelands' "Exec=$out/bin/widelands"
+   postgresqlTestSetupPost = ''
