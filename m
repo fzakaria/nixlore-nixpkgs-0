@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpls: 0.16.0 -> 0.16.1
-Date: Mon, 05 Jan 2026 13:37:14 +0000
-Message-ID: <476980.merged.1767620234@nixpkgs.nixlore.dev>
-In-Reply-To: <476980@nixpkgs.nixlore.dev>
-References: <476980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
+Date: Mon, 05 Jan 2026 13:40:21 +0000
+Message-ID: <477049.c3710469005@nixpkgs.nixlore.dev>
+In-Reply-To: <477049@nixpkgs.nixlore.dev>
+References: <477049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476980
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-3710469005
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fa9810f7d9c37cf569f914b4d783316b79ba9ed.
+Doesn't this break a lot of stuff? Does it enable `iptables-nft` for backward compatibility?
