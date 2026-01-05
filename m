@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyme: 2.2.8 -> 2.2.11
-Date: Mon, 05 Jan 2026 15:38:43 +0000
-Message-ID: <477190.patch.2be0e15b5565@nixpkgs.nixlore.dev>
-In-Reply-To: <477190@nixpkgs.nixlore.dev>
-References: <477190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] func: 1.16.2 -> 1.20.1
+Date: Mon, 05 Jan 2026 15:38:47 +0000
+Message-ID: <477159.c3710940068@nixpkgs.nixlore.dev>
+In-Reply-To: <477159@nixpkgs.nixlore.dev>
+References: <477159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477190/commits/2be0e15b5565666d149d980026f3cc108949e414
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477159#issuecomment-3710940068
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ ## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
-index 7da2e189040d..64298a40e71d 100644
---- a/pkgs/by-name/cy/cyme/package.nix
-+++ b/pkgs/by-name/cy/cyme/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cyme";
--  version = "2.2.8";
-+  version = "2.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "tuna-f1sh";
-     repo = "cyme";
-     rev = "v${version}";
--    hash = "sha256-PHYzaynxzKYYNTB/pJVuSZoiN3/zwixjqoxXzbxToVc=";
-+    hash = "sha256-DRlK7QsZvydC05kHIWLR1a01/Cc+9TZN0Z4hUCfShjQ=";
-   };
- 
--  cargoHash = "sha256-NTsiAW9SLN6vuNtbdrXqtvutnI/2DLCgMjYxG6tTtFM=";
-+  cargoHash = "sha256-vh7VUTI+FKWtwYmcpEeADq/OF69M38yekPySXkFJ5ZA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477159`
+Commit: [`d0a81e9b4e939ec87e6684540e7554441a17c7ac`](https://github.com/NixOS/nixpkgs/commit/d0a81e9b4e939ec87e6684540e7554441a17c7ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0a81e9b4e939ec87e6684540e7554441a17c7ac..pull/477159/head))
+Merge: [`5358cf9cbda29aafcaf8db8a280626fedf738600`](https://github.com/NixOS/nixpkgs/commit/5358cf9cbda29aafcaf8db8a280626fedf738600)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20717787585
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- func
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- func
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- func
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- func
