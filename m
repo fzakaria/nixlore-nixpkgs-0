@@ -1,76 +1,57 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngrep: 1.47 -> 1.48.3
-Date: Mon, 05 Jan 2026 11:15:01 +0000
-Message-ID: <477113.patch.bf0b1cb0b903@nixpkgs.nixlore.dev>
-In-Reply-To: <477113@nixpkgs.nixlore.dev>
-References: <477113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minimacy: 1.2.0 -> 2.0.0
+Date: Mon, 05 Jan 2026 11:17:44 +0000
+Message-ID: <477114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477113/commits/bf0b1cb0b9039636bc10a56f3d3391cd162a83a8
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477114
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jpr5/ngrep/compare/refs/tags/V1_47...refs/tags/v1.48.3
----
- pkgs/by-name/ng/ngrep/package.nix | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+Update to [2.0.0 release](https://github.com/ambermind/minimacy/releases/tag/2.0.0) of Minimacy.
 
-diff --git a/pkgs/by-name/ng/ngrep/package.nix b/pkgs/by-name/ng/ngrep/package.nix
-index 028e8e8f8f68..b29a1e025e64 100644
---- a/pkgs/by-name/ng/ngrep/package.nix
-+++ b/pkgs/by-name/ng/ngrep/package.nix
-@@ -2,39 +2,31 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   autoreconfHook,
-   libpcap,
--  pcre,
-+  pcre2,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ngrep";
--  version = "1.47";
-+  version = "1.48.3";
- 
-   src = fetchFromGitHub {
-     owner = "jpr5";
-     repo = "ngrep";
--    rev = "V${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "1x2fyd7wdqlj1r76ilal06cl2wmbz0ws6i3ys204sbjh1cj6dcl7";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2fYv9iLS+YLFLMjTpi/K4BLRSLTbkLGATlToA2ivrTo=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/jpr5/ngrep/pull/11.patch";
--      sha256 = "0k5qzvj8j3r1409qwwvzp7m3clgs2g7hs4q68bhrqbrsvvb2h5dh";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [
-     libpcap
--    pcre
-+    pcre2
-   ];
- 
-   configureFlags = [
-     "--enable-ipv6"
--    "--enable-pcre"
-+    "--enable-pcre2"
-     "--disable-pcap-restart"
-     "--with-pcap-includes=${libpcap}/include"
-   ];
-@@ -65,4 +57,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.bjornfor ];
-     mainProgram = "ngrep";
-   };
--}
-+})
+This addresses #472813.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477114
+base-commit: bb5cdabdffa829625e8cdaba9e39a813efddc4f4
