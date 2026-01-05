@@ -1,16 +1,17 @@
-From: "piotr-yuxuan" <piotr-yuxuan@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
-Date: Mon, 05 Jan 2026 17:05:48 +0000
-Message-ID: <475202.c3711313518@nixpkgs.nixlore.dev>
-In-Reply-To: <475202@nixpkgs.nixlore.dev>
-References: <475202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] tzdata: 2025b -> 2025c
+Date: Mon, 05 Jan 2026 17:37:49 +0000
+Message-ID: <475342.r3627814378@nixpkgs.nixlore.dev>
+In-Reply-To: <475342@nixpkgs.nixlore.dev>
+References: <475342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3711313518
-X-GitHub-Login: piotr-yuxuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475342#pullrequestreview-3627814378
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that the problem occurred to me, and was fixed by downgrading the packages and restarting `wireplumber` 
-`pipewire`, and `pipewire-pulse` systemd units.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
