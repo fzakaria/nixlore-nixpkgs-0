@@ -1,51 +1,30 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.0.224 -> 1.1.3
-Date: Mon, 05 Jan 2026 20:20:10 +0000
-Message-ID: <476964.c3711956438@nixpkgs.nixlore.dev>
-In-Reply-To: <476964@nixpkgs.nixlore.dev>
-References: <476964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.alphaess: ini at 0.7.3
+Date: Mon, 05 Jan 2026 20:20:41 +0000
+Message-ID: <476619.c3711957755@nixpkgs.nixlore.dev>
+In-Reply-To: <476619@nixpkgs.nixlore.dev>
+References: <476619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476964#issuecomment-3711956438
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476619#issuecomment-3711957755
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 476964`
-Commit: [`0a7a4a0390352568271d627f9c294f4ed2426524`](https://github.com/NixOS/nixpkgs/commit/0a7a4a0390352568271d627f9c294f4ed2426524) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a7a4a0390352568271d627f9c294f4ed2426524..pull/476964/head))
-Merge: [`0be533d10796aefcade2f1a452a01f6838947ddc`](https://github.com/NixOS/nixpkgs/commit/0be533d10796aefcade2f1a452a01f6838947ddc)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20727478780
+Command: `nixpkgs-review pr 476619`
+Commit: `a98d386107b1a432ac52894ee24cab404e1f4fb3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- opencode
+- python313Packages.alphaessopenapi
+- python313Packages.alphaessopenapi.dist
+- python314Packages.alphaessopenapi
+- python314Packages.alphaessopenapi.dist
