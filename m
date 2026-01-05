@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pytest-gitconfig: 0.8.0 -> 0.9.0
-Date: Mon, 05 Jan 2026 12:20:16 +0000
-Message-ID: <477130.patch.9de8b096dafe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pytest-gitconfig: migrate to finalAttrs
+Date: Mon, 05 Jan 2026 12:20:17 +0000
+Message-ID: <477130.patch.4ae70791c380@nixpkgs.nixlore.dev>
 In-Reply-To: <477130@nixpkgs.nixlore.dev>
 References: <477130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477130/commits/9de8b096dafeabcc509896068e07e117e48950bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477130/commits/4ae70791c38066e24d84d39b8385bbf3ec4a4360
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/noirbizarre/pytest-gitconfig/compare/0.8.0...0.9.0
-
-Changelog: https://github.com/noirbizarre/pytest-gitconfig/blob/refs/tags/0.9.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/pytest-gitconfig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-gitconfig/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-gitconfig/default.nix b/pkgs/development/python-modules/pytest-gitconfig/default.nix
-index b1f5e4206e50..ed815f658cf6 100644
+index ed815f658cf6..a243a4063291 100644
 --- a/pkgs/development/python-modules/pytest-gitconfig/default.nix
 +++ b/pkgs/development/python-modules/pytest-gitconfig/default.nix
-@@ -10,14 +10,14 @@
+@@ -8,7 +8,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pytest-gitconfig";
--  version = "0.8.0";
-+  version = "0.9.0";
+   version = "0.9.0";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "noirbizarre";
      repo = "pytest-gitconfig";
-     tag = version;
--    hash = "sha256-5DfG74mEvsWHH2xPyG1mNcWp9/DgpveLbaSEOoRzD+g=";
-+    hash = "sha256-z3W9AL74i47k/eYCbFMn3foVaD2h7lFrGzyOnbDwkyc=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-z3W9AL74i47k/eYCbFMn3foVaD2h7lFrGzyOnbDwkyc=";
    };
  
-   build-system = [ pdm-backend ];
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Pytest gitconfig sandbox";
+     homepage = "https://github.com/noirbizarre/pytest-gitconfig";
+-    changelog = "https://github.com/noirbizarre/pytest-gitconfig/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/noirbizarre/pytest-gitconfig/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
