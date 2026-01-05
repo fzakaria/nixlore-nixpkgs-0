@@ -1,51 +1,64 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdelay: init at 1.0.4
-Date: Mon, 05 Jan 2026 15:17:40 +0000
-Message-ID: <477142.c3710855043@nixpkgs.nixlore.dev>
-In-Reply-To: <477142@nixpkgs.nixlore.dev>
-References: <477142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_32: 2.32.4 -> 2.32.5
+Date: Mon, 05 Jan 2026 15:17:54 +0000
+Message-ID: <477176.c3710855856@nixpkgs.nixlore.dev>
+In-Reply-To: <477176@nixpkgs.nixlore.dev>
+References: <477176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477142#issuecomment-3710855043
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477176#issuecomment-3710855856
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 477142`
-Commit: [`b79d90b5f99216bb9a2a4c36f2ca49028d34d15d`](https://github.com/NixOS/nixpkgs/commit/b79d90b5f99216bb9a2a4c36f2ca49028d34d15d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b79d90b5f99216bb9a2a4c36f2ca49028d34d15d..pull/477142/head))
-Merge: [`a03bbebe53485dce4e0463174ca4d2ebde47ba81`](https://github.com/NixOS/nixpkgs/commit/a03bbebe53485dce4e0463174ca4d2ebde47ba81)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20719421962
+Command: `nixpkgs-review pr 477176`
+Commit: `dad8d3a09f0a898c5106cce1088aee49c78d7a18`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- qdelay
+- hydra
+- hydra.doc
+
+  :white_check_mark: 9 packages built:
+
+- colmena
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+- nixVersions.latest (nixVersions.nix_2_32)
+- nixVersions.latest.dev (nixVersions.nix_2_32.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_32.doc)
+- nixVersions.latest.man (nixVersions.nix_2_32.man)
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Error logs: `x86_64-linux`
 
-- qdelay
+hydra
+<pre>      CPU Usage: 575%
+    --&gt;  Result: FAILED  &lt;--
 
----
-### `x86_64-darwin` (sandbox = true)
+1..1
+not ok 1 - Passed tests when run by yath
+stderr:
+test.pl: Defaulting $YATH_JOB_COUNT to $NIX_BUILD_CORES (32)
+yath exited with 256
 
-  :white_check_mark: 1 package built:
+Summary of Failures:
 
-- qdelay
+1/2 perlcritic FAIL            4.45s   exit status 2
+2/2 testsuite  FAIL           80.38s   (exit status 255 or signal 127 SIGinvalid)
 
----
-### `aarch64-darwin` (sandbox = true)
+Ok:                0
+Fail:              2
 
-  :white_check_mark: 1 package built:
-
-- qdelay
+Full log written to /build/source/build/meson-logs/testlog.txt</pre>
