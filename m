@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sdaugherty" <sdaugherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 0.9.18 -> 0.9.21
-Date: Mon, 05 Jan 2026 03:08:22 +0000
-Message-ID: <475802.merged.1767582502@nixpkgs.nixlore.dev>
-In-Reply-To: <475802@nixpkgs.nixlore.dev>
-References: <475802@nixpkgs.nixlore.dev>
+Subject: Re: firefox: crashes associated with libgallium-25.2.6.so and nvidia cards
+Date: Mon, 05 Jan 2026 07:03:54 +0000
+Message-ID: <475673.c3709182510@nixpkgs.nixlore.dev>
+In-Reply-To: <475673@nixpkgs.nixlore.dev>
+References: <475673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475673#issuecomment-3709182510
+X-GitHub-Login: sdaugherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0071277d97eb36b5b7e15f048ccb0010d6e085b5.
+[firefox-stack.txt](https://github.com/user-attachments/files/24428425/firefox-stack.txt)
+
+Got another crash. However it doesn't look like the main firefox process actually dropped its core here, just the webextensions threads as they were going down with the ship. I'll check core dump settings and make sure the size isn't the issue.
