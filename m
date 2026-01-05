@@ -1,34 +1,26 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfie: fix license
-Date: Mon, 05 Jan 2026 14:56:29 +0000
-Message-ID: <477179.patch.f8947d140778@nixpkgs.nixlore.dev>
-In-Reply-To: <477179@nixpkgs.nixlore.dev>
-References: <477179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retroarch-free: fix with gcc15
+Date: Mon, 05 Jan 2026 15:00:01 +0000
+Message-ID: <477178.rc2661799349@nixpkgs.nixlore.dev>
+In-Reply-To: <477178@nixpkgs.nixlore.dev>
+References: <477178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477179/commits/f8947d14077830db873bcd04b595184a5cffb16a
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477178#discussion_r2661799349
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gfie/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/libretro/cores/parallel-n64.nix b/pkgs/applications/emulators/libretro/cores/parallel-n64.nix
+> @@ -37,10 +29,16 @@ mkLibretroCore {
+>      "HAVE_PARALLEL_RSP=1"
+>      "ARCH=${stdenv.hostPlatform.parsed.cpu.name}"
+>    ];
+> -  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
+> -    sed -i -e '1 i\CPUFLAGS += -DARM_FIX -DNO_ASM -DARM_ASM -DDONT_WANT_ARM_OPTIMIZATIONS -DARM64' Makefile \
+> -    && sed -i -e 's,CPUFLAGS  :=,,g' Makefile
+> -  '';
+> +  postPatch =
 
-diff --git a/pkgs/by-name/gf/gfie/package.nix b/pkgs/by-name/gf/gfie/package.nix
-index efd8202a761e..81f0a0052ce6 100644
---- a/pkgs/by-name/gf/gfie/package.nix
-+++ b/pkgs/by-name/gf/gfie/package.nix
-@@ -40,9 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    description = "Powerful open source image editor, especially suitable for creating icons, cursors, animations and icon libraries";
-+    description = "Powerful image editor, especially suitable for creating icons, cursors, animations and icon libraries";
-     homepage = "https://greenfishsoftware.org/gfie.php";
--    license = with lib.licenses; [ gpl3 ];
-+    license = with lib.licenses; [ unfree ];
-     maintainers = with lib.maintainers; [ pluiedev ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "gfie";
+This has been fixed on master. Not sure why GitHub is presenting a slightly outdated diff. https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/emulators/libretro/cores/parallel-n64.nix#L26
