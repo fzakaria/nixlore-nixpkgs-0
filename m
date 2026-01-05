@@ -1,19 +1,15 @@
-From: "queeup" <queeup@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: restic: --no-cache option is not working
-Date: Sun, 04 Jan 2026 21:35:13 +0000
-Message-ID: <475016.c3708446617@nixpkgs.nixlore.dev>
-In-Reply-To: <475016@nixpkgs.nixlore.dev>
-References: <475016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.5.1 -> 10.6.0
+Date: Mon, 05 Jan 2026 10:10:32 +0000
+Message-ID: <474845.c3709780094@nixpkgs.nixlore.dev>
+In-Reply-To: <474845@nixpkgs.nixlore.dev>
+References: <474845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475016#issuecomment-3708446617
-X-GitHub-Login: queeup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474845#issuecomment-3709780094
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes main directory created by systemd you are right, but because of `RESTIC_CACHE_DIR` environment set I think `--no-cache` option ignored.
-
-> But it should probably be empty
-
-Nope cache created on the second run.
+@JohnRTitor @programmerlexi Could you please have a look why backporting fails? 10.5.1 broke something on my side and it is fixed in 10.6.0
