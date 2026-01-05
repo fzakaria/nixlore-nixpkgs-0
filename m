@@ -1,51 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgformatter: 5.6 -> 5.9
-Date: Mon, 05 Jan 2026 09:10:55 +0000
-Message-ID: <474167.c3709539469@nixpkgs.nixlore.dev>
-In-Reply-To: <474167@nixpkgs.nixlore.dev>
-References: <474167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxengine-evo: 2.6.4 -> 2.6.5-1
+Date: Mon, 05 Jan 2026 11:29:50 +0000
+Message-ID: <474169.c3710050879@nixpkgs.nixlore.dev>
+In-Reply-To: <474169@nixpkgs.nixlore.dev>
+References: <474169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474167#issuecomment-3709539469
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474169#issuecomment-3710050879
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#474167](https://github.com/NixOS/nixpkgs/pull/474167)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 474167`
-Commit: [`46703aff94d0bc02e3c176d22da9ae4811d03d7e`](https://github.com/NixOS/nixpkgs/commit/46703aff94d0bc02e3c176d22da9ae4811d03d7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46703aff94d0bc02e3c176d22da9ae4811d03d7e..pull/474167/head))
-Merge: [`550b6e0c6207fcfd8523d2e587c1cb1224c8107c`](https://github.com/NixOS/nixpkgs/commit/550b6e0c6207fcfd8523d2e587c1cb1224c8107c)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/20710013525
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6235
