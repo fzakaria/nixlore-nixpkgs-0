@@ -1,27 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdelay: init at 1.0.4
-Date: Mon, 05 Jan 2026 14:15:31 +0000
-Message-ID: <477142.rc2661657536@nixpkgs.nixlore.dev>
-In-Reply-To: <477142.rc2661604629@nixpkgs.nixlore.dev>
-References: <477142@nixpkgs.nixlore.dev> <477142.rc2661604629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] pipeline: fix playback errors; overhaul build
+Date: Mon, 05 Jan 2026 14:15:52 +0000
+Message-ID: <477165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477142#discussion_r2661657536
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdelay/package.nix b/pkgs/by-name/qd/qdelay/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +
-> +  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace CMakeLists.txt \
-> +    --replace-fail 'COPY_PLUGIN_AFTER_BUILD TRUE' 'COPY_PLUGIN_AFTER_BUILD FALSE'
+Bot-based backport to `release-25.11`, triggered by a label in #470280.
 
-Let me check.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477165
+base-commit: 7294f25da234793b890070455ee5cee790f861c3
