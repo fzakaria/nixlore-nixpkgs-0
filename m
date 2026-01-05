@@ -1,53 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
-Date: Mon, 05 Jan 2026 22:11:45 +0000
-Message-ID: <477297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] tclint: override python3Packages
+Date: Mon, 05 Jan 2026 22:11:46 +0000
+Message-ID: <477297.patch.477d5d119132@nixpkgs.nixlore.dev>
+In-Reply-To: <477297@nixpkgs.nixlore.dev>
+References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297/commits/477d5d11913210b839f00d2b833a442957685cb1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tc/tclint/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477297
-base-commit: 6f02fdea65130cc463cc125b1a65609d5e0870b4
+diff --git a/pkgs/by-name/tc/tclint/package.nix b/pkgs/by-name/tc/tclint/package.nix
+index 7e1735efcb6b..19f29c445656 100644
+--- a/pkgs/by-name/tc/tclint/package.nix
++++ b/pkgs/by-name/tc/tclint/package.nix
+@@ -6,7 +6,15 @@
+   versionCheckHook,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++let
++  pythonPackages = python3Packages.overrideScope (
++    self: super: {
++      lsprotocol = self.lsprotocol_2023;
++      pygls = self.pygls_1;
++    }
++  );
++in
++pythonPackages.buildPythonApplication rec {
+   pname = "tclint";
+   version = "0.7.0";
+   pyproject = true;
+@@ -18,7 +26,7 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-GkWQlOmPh/IpkdcNKkaHJoVDD2r5wCSFeMZA96dxiXM=";
+   };
+ 
+-  build-system = with python3Packages; [
++  build-system = with pythonPackages; [
+     setuptools
+     setuptools-scm
+   ];
+@@ -27,12 +35,12 @@ python3Packages.buildPythonApplication rec {
+     "importlib-metadata"
+     "pathspec"
+   ];
+-  dependencies = with python3Packages; [
++  dependencies = with pythonPackages; [
+     importlib-metadata
+     pathspec
+     ply
+-    pygls_1
+-    lsprotocol_2023
++    pygls
++    lsprotocol
+     tomli
+     voluptuous
+   ];
+@@ -41,7 +49,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeCheckInputs = [
+     addBinToPathHook
+-    python3Packages.pytestCheckHook
++    pythonPackages.pytestCheckHook
+     versionCheckHook
+   ];
+   versionCheckProgramArg = "--version";
