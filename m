@@ -1,55 +1,63 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redisinsight: 2.70.0 -> 3.0.0
-Date: Mon, 05 Jan 2026 17:39:54 +0000
-Message-ID: <477226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redisinsight: 2.70.0 -> 3.0.0
+Date: Mon, 05 Jan 2026 17:39:55 +0000
+Message-ID: <477226.patch.652abc13a7dc@nixpkgs.nixlore.dev>
+In-Reply-To: <477226@nixpkgs.nixlore.dev>
+References: <477226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477226/commits/652abc13a7dc5050bf8e524810c1116b14c0cb91
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/redis/RedisInsight/releases
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/redisinsight/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477226
-base-commit: c8ba0d39ac852f040726e33bb08c24a953934568
+diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
+index 9e60587cda32..ab3f3e65849a 100644
+--- a/pkgs/by-name/re/redisinsight/package.nix
++++ b/pkgs/by-name/re/redisinsight/package.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redisinsight";
+-  version = "2.70.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RedisInsight";
+     repo = "RedisInsight";
+     rev = finalAttrs.version;
+-    hash = "sha256-b97/hBhXqSFDzcyrQKu5Ebu1Ud3wpWEjyzUehj0PP9w=";
++    hash = "sha256-4Ag+uUUicCqpWZWa2ZGw0NZKYymrAtXTFaA4F/S268Q=";
+   };
+ 
+   patches = [
+@@ -42,21 +42,21 @@ stdenv.mkDerivation (finalAttrs: {
+   baseOfflineCache = fetchYarnDeps {
+     name = "redisinsight-${finalAttrs.version}-base-offline-cache";
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-m3relh3DZGReEi4dVOJcIXU9QVClisXw+f7K5i25x24=";
++    hash = "sha256-ObbLV1ifmmLRUBwHXAyVjRVQCK0vtdmOWYQUYQbzXik=";
+   };
+ 
+   innerOfflineCache = fetchYarnDeps {
+     name = "redisinsight-${finalAttrs.version}-inner-offline-cache";
+     inherit (finalAttrs) src patches;
+     postPatch = "cd redisinsight";
+-    hash = "sha256-rqmrETlc2XoZDM4GP1+qI4eK4oGmtpmc6TVvAam2+W8=";
++    hash = "sha256-T51oVqf5Ne6sIst07Pygpi37vu+WeDTuPjA4osIM2Gs=";
+   };
+ 
+   apiOfflineCache = fetchYarnDeps {
+     name = "redisinsight-${finalAttrs.version}-api-offline-cache";
+     inherit (finalAttrs) src patches;
+     postPatch = "cd redisinsight/api";
+-    hash = "sha256-KFtmq3iYAnsAi5ysvGCzBk9RHV7EE7SIPbzPza7vBdA=";
++    hash = "sha256-w5iUh0Ut+FLO9NXPKP3QDvOzg9mzfJ7pMlgi8WF/nlY=";
+   };
+ 
+   nativeBuildInputs = [
