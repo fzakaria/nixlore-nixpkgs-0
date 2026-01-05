@@ -1,15 +1,15 @@
 From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] applewin: init at 1.30.21.0.b (#482284)
-Date: Mon, 05 Jan 2026 06:01:16 +0000
-Message-ID: <477048.patch.15a19ff44f9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] dbeaver-bin: 25.3.3 -> 25.3.4 (#487294)
+Date: Mon, 05 Jan 2026 06:01:17 +0000
+Message-ID: <477048.patch.c2402bbabafb@nixpkgs.nixlore.dev>
 In-Reply-To: <477048@nixpkgs.nixlore.dev>
 References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/15a19ff44f9ed1b52b55a394b4e41114b91f3417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/c2402bbabafbd1495a63434e46925e31c80ddd51
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 15a19ff44f9ed1b52b55a394b4e41114b91f3417 is a merge and has no patch of its own.]
+[nixlore: commit c2402bbabafbd1495a63434e46925e31c80ddd51 is a merge and has no patch of its own.]
