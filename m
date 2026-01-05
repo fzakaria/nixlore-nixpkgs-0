@@ -1,55 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] onnxruntime, protobuf: enable separate debug info
-Date: Mon, 05 Jan 2026 15:33:13 +0000
-Message-ID: <477186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] onnxruntime: enable separate debug info
+Date: Mon, 05 Jan 2026 15:33:14 +0000
+Message-ID: <477186.patch.e9d9ad55f67a@nixpkgs.nixlore.dev>
+In-Reply-To: <477186@nixpkgs.nixlore.dev>
+References: <477186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477186/commits/e9d9ad55f67aa11cfdeb6c4b200f568d07f91d26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Collecting further intel on the crash seen in #476181.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This requires enabling structured attrs due to the use of
+disallowedRequisites.
 ---
+ pkgs/by-name/on/onnxruntime/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477186
-base-commit: a80d2e610824c1bb1db2bb434280d7d35278f273
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index bd9e9242239b..f376bd903847 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -211,6 +211,8 @@ effectiveStdenv.mkDerivation rec {
+   ]
+   ++ lib.optionals pythonSupport [ "dist" ];
+ 
++  separateDebugInfo = true;
++
+   enableParallelBuilding = true;
+ 
+   cmakeDir = "../cmake";
+@@ -333,6 +335,8 @@ effectiveStdenv.mkDerivation rec {
+   '';
+   disallowedRequisites = lib.optionals cudaSupport [ (lib.getBin cuda_nvcc) ];
+ 
++  __structuredAttrs = true;
++
+   passthru = {
+     inherit cudaSupport cudaPackages ncclSupport; # for the python module
+     inherit protobuf;
