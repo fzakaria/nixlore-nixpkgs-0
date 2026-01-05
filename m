@@ -1,66 +1,57 @@
-From: "Samuel Hierholzer (Adfinis AG)" <samuel.hierholzer@adfinis.com>
+From: "kevinrudde" <kevinrudde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnijfilter2: 6.40 -> 6.90
-Date: Mon, 05 Jan 2026 07:39:01 +0000
-Message-ID: <477061.patch.2ab02844b9e2@nixpkgs.nixlore.dev>
-In-Reply-To: <477061@nixpkgs.nixlore.dev>
-References: <477061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerospace: 0.20.0-Beta -> 0.20.2-Beta
+Date: Mon, 05 Jan 2026 07:40:23 +0000
+Message-ID: <477062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477061/commits/2ab02844b9e2182f1daa9bed977293b4ee373f18
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477062
+X-GitHub-Login: kevinrudde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnijfilter2/package.nix           |  5 +++--
- .../cn/cnijfilter2/patches/gcc15-fix.patch        | 15 +++++++++++++++
- 2 files changed, 18 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/cn/cnijfilter2/patches/gcc15-fix.patch
+See
+- https://github.com/nikitabobko/AeroSpace/releases/tag/v0.20.1-Beta
+- https://github.com/nikitabobko/AeroSpace/releases/tag/v0.20.2-Beta
 
-diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
-index aca035cd916f..91dc97bb7e7d 100644
---- a/pkgs/by-name/cn/cnijfilter2/package.nix
-+++ b/pkgs/by-name/cn/cnijfilter2/package.nix
-@@ -15,10 +15,10 @@
- stdenv.mkDerivation {
-   pname = "cnijfilter2";
- 
--  version = "6.40";
-+  version = "6.90";
- 
-   src = fetchzip {
--    url = "https://gdlp01.c-wss.com/gds/1/0100011381/01/cnijfilter2-source-6.40-1.tar.gz";
-+    url = "https://gdlp01.c-wss.com/gds/1/0100011381/01/cnijfilter2-source-6.90-1.tar.gz";
-     sha256 = "3RoG83jLOsdTEmvUkkxb7wa8oBrJA4v1mGtxTGwSowU=";
-   };
- 
-@@ -37,6 +37,7 @@ stdenv.mkDerivation {
-   patches = [
-     ./patches/get_protocol.patch
-     ./patches/add_missing_import.patch
-+    ./patches/gcc15-fix.patch
-   ];
- 
-   # lgmon3's --enable-libdir flag is used solely for specifying in which
-diff --git a/pkgs/by-name/cn/cnijfilter2/patches/gcc15-fix.patch b/pkgs/by-name/cn/cnijfilter2/patches/gcc15-fix.patch
-new file mode 100644
-index 000000000000..18203151e5de
---- /dev/null
-+++ b/pkgs/by-name/cn/cnijfilter2/patches/gcc15-fix.patch
-@@ -0,0 +1,15 @@
-+--- cnijfilter2-source-6.90-1/lgmon3/src/common/libcnnet2_type.h	2025-06-30 16:56:58.000000000 +1200
-++++ cnijfilter2-source-6.90-1.new/lgmon3/src/common/libcnnet2_type.h	2025-11-02 01:38:14.944227622 +1300
-+@@ -47,8 +47,10 @@
-+   CNNET2_SETTING_FLAG_DISCOVER_PACKET_WAIT_MILLIS,         /*æ¤œç´¢ãƒ‘ã‚±ãƒƒãƒˆè¤‡æ•°é€ä¿¡æ™‚ã®å¾…ã¡æ™‚é–“*/
-+ } CNNET2_SETTING_FLAGS;
-+ 
-+-#ifndef __cplusplus
-+-typedef char bool;
-++#if defined(__GNUC__) && __GNUC__ < 15
-++  #ifndef __cplusplus
-++  typedef char bool;
-++  #endif
-+ #endif
-+ 
-+ typedef struct {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477062
+base-commit: 4978a37c9ff1809794c12f915afcb6d6313ed4e5
