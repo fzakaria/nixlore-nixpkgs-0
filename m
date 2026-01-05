@@ -1,47 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ed: 1.22.3 -> 1.22.4
-Date: Mon, 05 Jan 2026 22:56:47 +0000
-Message-ID: <477309.patch.a743aaee0054@nixpkgs.nixlore.dev>
-In-Reply-To: <477309@nixpkgs.nixlore.dev>
-References: <477309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioconsole: disable failing test on Darwin
+Date: Mon, 05 Jan 2026 22:59:24 +0000
+Message-ID: <477238.c3712373808@nixpkgs.nixlore.dev>
+In-Reply-To: <477238@nixpkgs.nixlore.dev>
+References: <477238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477309/commits/a743aaee0054c9c2e81d435880243c50f71db7f0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477238#issuecomment-3712373808
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.gnu.org/archive/html/info-gnu/2026-01/msg00002.html
----
- pkgs/by-name/ed/ed/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ed/ed/package.nix b/pkgs/by-name/ed/ed/package.nix
-index a541f87ea020..e8b781af7ffd 100644
---- a/pkgs/by-name/ed/ed/package.nix
-+++ b/pkgs/by-name/ed/ed/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ed";
--  version = "1.22.3"; # Check if Darwin tests were fixed before updating.
-+  version = "1.22.4";
- 
-   src = fetchurl {
-     url = "mirror://gnu/ed/ed-${finalAttrs.version}.tar.lz";
--    hash = "sha256-R6Vd38UtSh/291WfvQDPlIoWts8VHsUgOSdhrq5Ol74=";
-+    hash = "sha256-mHoeu7rT/PY6H/qeKbP6feBlFQ0WMZ0KSd2LV/gdPpw=";
-   };
- 
-   nativeBuildInputs = [ lzip ];
-@@ -31,8 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  # https://github.com/NixOS/nixpkgs/pull/471828
--  doCheck = !stdenv.buildPlatform.isDarwin;
-+  doCheck = true;
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477238`
+Commit: `69e685e2196d266578066b2d7019fb4751b1b61d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- home-assistant-component-tests.bang_olufsen
+- home-assistant-component-tests.melnor
+- home-assistant-component-tests.whirlpool
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python313Packages.aioconsole
+- python313Packages.aioconsole.dist
+- python313Packages.bless
+- python313Packages.bless.dist
+- python313Packages.melnor-bluetooth
+- python313Packages.melnor-bluetooth.dist
+- python313Packages.mozart-api
+- python313Packages.mozart-api.dist
+- python313Packages.whirlpool-sixth-sense
+- python313Packages.whirlpool-sixth-sense.dist
+- python314Packages.aioconsole
+- python314Packages.aioconsole.dist
+- python314Packages.bless
+- python314Packages.bless.dist
+- python314Packages.melnor-bluetooth
+- python314Packages.melnor-bluetooth.dist
+- python314Packages.mozart-api
+- python314Packages.mozart-api.dist
+- python314Packages.whirlpool-sixth-sense
+- python314Packages.whirlpool-sixth-sense.dist
