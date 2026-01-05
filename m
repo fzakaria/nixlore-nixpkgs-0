@@ -1,38 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.home-assistant-chip-wheels: depends on tomli
-Date: Mon, 05 Jan 2026 21:52:28 +0000
-Message-ID: <477291.patch.b717bc90ccfb@nixpkgs.nixlore.dev>
-In-Reply-To: <477291@nixpkgs.nixlore.dev>
-References: <477291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lib50: 3.1.4 -> 3.2.0
+Date: Mon, 05 Jan 2026 21:52:45 +0000
+Message-ID: <477242.c3712212930@nixpkgs.nixlore.dev>
+In-Reply-To: <477242@nixpkgs.nixlore.dev>
+References: <477242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477291/commits/b717bc90ccfb904947d09b16e44cc442d916b476
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477242#issuecomment-3712212930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/home-assistant-chip-wheels/default.nix       | 2 ++
- 1 file changed, 2 insertions(+)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-index 63c8c2951de7..bb1b2331e6c0 100644
---- a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
-@@ -54,6 +54,7 @@
-   sphinx-design,
-   stdenv,
-   tabulate,
-+  tomli,
-   tornado,
-   types-pyyaml,
-   types-requests,
-@@ -232,6 +233,7 @@ stdenv.mkDerivation rec {
-         sphinx-argparse
-         sphinx-design
-         tabulate
-+        tomli
-         tornado
-         types-pyyaml
-         types-requests
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
