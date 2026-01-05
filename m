@@ -1,42 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] onnxruntime: enable separate debug info
-Date: Mon, 05 Jan 2026 15:33:14 +0000
-Message-ID: <477186.patch.e9d9ad55f67a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] protobuf: enable separate debug info
+Date: Mon, 05 Jan 2026 15:33:15 +0000
+Message-ID: <477186.patch.63eeed098d09@nixpkgs.nixlore.dev>
 In-Reply-To: <477186@nixpkgs.nixlore.dev>
 References: <477186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477186/commits/e9d9ad55f67aa11cfdeb6c4b200f568d07f91d26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477186/commits/63eeed098d091431e341a82540c27d2f3b0624bc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires enabling structured attrs due to the use of
-disallowedRequisites.
 ---
- pkgs/by-name/on/onnxruntime/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/protobuf/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index bd9e9242239b..f376bd903847 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -211,6 +211,8 @@ effectiveStdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals pythonSupport [ "dist" ];
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index 45b8fc5565c9..e75a9c4cb926 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -83,6 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
  
 +  separateDebugInfo = true;
 +
-   enableParallelBuilding = true;
- 
-   cmakeDir = "../cmake";
-@@ -333,6 +335,8 @@ effectiveStdenv.mkDerivation rec {
-   '';
-   disallowedRequisites = lib.optionals cudaSupport [ (lib.getBin cuda_nvcc) ];
- 
-+  __structuredAttrs = true;
-+
-   passthru = {
-     inherit cudaSupport cudaPackages ncclSupport; # for the python module
-     inherit protobuf;
+   cmakeDir = if lib.versionOlder version "22" then "../cmake" else null;
+   cmakeFlags = [
+     "-Dprotobuf_USE_EXTERNAL_GTEST=ON"
