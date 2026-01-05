@@ -1,35 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python314Packages.pscript: fix build
-Date: Mon, 05 Jan 2026 20:15:18 +0000
-Message-ID: <477264.patch.a55a53d9a124@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python314Packages.timetagger: 25.12.1 -> 26.1.1
+Date: Mon, 05 Jan 2026 20:15:19 +0000
+Message-ID: <477264.patch.9dc472491ae8@nixpkgs.nixlore.dev>
 In-Reply-To: <477264@nixpkgs.nixlore.dev>
 References: <477264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477264/commits/a55a53d9a124299c1fd3d6e56a5f71b379af2cb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477264/commits/9dc472491ae87759af80b5b5238cc870525717b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/almarklein/timetagger/releases/tag/v26.1.1
 ---
- pkgs/development/python-modules/pscript/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/timetagger/default.nix      | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pscript/default.nix b/pkgs/development/python-modules/pscript/default.nix
-index 542339c6caef..73fa29f5748d 100644
---- a/pkgs/development/python-modules/pscript/default.nix
-+++ b/pkgs/development/python-modules/pscript/default.nix
-@@ -19,6 +19,12 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-pqjig3dFJ4zfpor6TT6fiBMS7lAtJE/bAYbzl46W/YY=";
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+index 83e75a5e419d..fd7c2873754c 100644
+--- a/pkgs/development/python-modules/timetagger/default.nix
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -12,22 +12,23 @@
+   pscript,
+   pyjwt,
+   pytestCheckHook,
++  pythonAtLeast,
+   requests,
+   setuptools,
+   uvicorn,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "timetagger";
+-  version = "25.12.1";
++  version = "26.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "almarklein";
+     repo = "timetagger";
+-    tag = "v${version}";
+-    hash = "sha256-XuYxle5U5Ui8ITsCgiJjwaRdfHwEa9cF0lAMoXwJamw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BGu+L3bUBGYj18D4qUemUMEs2tk0wLu8DvO9h/7FiJo=";
    };
  
-+  postPatch = ''
-+    # https://github.com/flexxui/pscript/pull/77
-+    substituteInPlace pscript/commonast.py \
-+      --replace-fail "ast.Ellipsis" "ast.Constant"
-+  '';
-+
-   build-system = [ flit-core ];
+   build-system = [ setuptools ];
+@@ -53,12 +54,17 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [
+   pythonImportsCheck = [ "timetagger" ];
+ 
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
++    #  RuntimeError: There is no current event loop in thread 'MainThread'
++    "tests/test_server_apiserver.py"
++  ];
++
+   meta = {
+     description = "Library to interact with TimeTagger";
+     homepage = "https://github.com/almarklein/timetagger";
+-    changelog = "https://github.com/almarklein/timetagger/releases/tag/${src.tag}";
++    changelog = "https://github.com/almarklein/timetagger/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ matthiasbeyer ];
+     mainProgram = "timetagger";
+   };
+-}
++})
