@@ -1,48 +1,113 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] python3Packages.tkinter-gl: 1.0 -> 1.1
-Date: Mon, 05 Jan 2026 23:19:05 +0000
-Message-ID: <477313.patch.58ee9486422c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] python3Packages.cypari: rename static library derivation inputs
+Date: Mon, 05 Jan 2026 23:19:06 +0000
+Message-ID: <477313.patch.f2233d187d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <477313@nixpkgs.nixlore.dev>
 References: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/58ee9486422c65ba0ba51743cfce452f4c69d4ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/f2233d187d1fd9067bf061506bc4ea65a73afc4b
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tkinter-gl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/cypari/default.nix         | 31 +++++++++++++++----
+ pkgs/top-level/python-packages.nix            | 18 +----------
+ 2 files changed, 26 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
-index 14bc74925810..8a4787f025fb 100644
---- a/pkgs/development/python-modules/tkinter-gl/default.nix
-+++ b/pkgs/development/python-modules/tkinter-gl/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/cypari/default.nix b/pkgs/development/python-modules/cypari/default.nix
+index 7bba34e3a9a8..7b263b26720e 100644
+--- a/pkgs/development/python-modules/cypari/default.nix
++++ b/pkgs/development/python-modules/cypari/default.nix
+@@ -1,14 +1,33 @@
+ {
+   lib,
++  fetchFromGitHub,
+   python,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchurl,
+   fetchpatch,
++
++  # build-time dependencies
+   setuptools,
+   cython,
+-  gmp,
+-  pari,
+   perl,
++
++  # static libraries
++  pkgsStatic,
++  gmpStatic ? pkgsStatic.gmp,
++  pari,
++  pariStatic_2_15 ? pari.overrideAttrs (
++    finalAttrs: oldAttrs: {
++      version = "2.15.4";
++      src = fetchurl {
++        url = "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor finalAttrs.version}/pari-${finalAttrs.version}.tar.gz";
++        hash = "sha256-w1Rb/uDG37QLd/tLurr5mdguYAabn20ovLbPAEyMXA8=";
++      };
++      installTargets = [
++        "install"
++        "install-lib-sta"
++      ];
++    }
++  ),
+ }:
  
  buildPythonPackage rec {
-   pname = "tkinter-gl";
--  version = "1.0";
-+  version = "1.1";
-   pyproject = true;
+@@ -38,8 +57,8 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "3-manifolds";
-     repo = "tkinter_gl";
-     tag = "v${version}_as_released";
--    hash = "sha256-ObI8EEQ7mAOAuV6f+Ld4HH0xkFzqiAZqHDvzjwPA/wM";
-+    hash = "sha256-PNxxjyVGoMw4J/SXWvVITuGMq/HypxUwDkSxeFy2Vag=";
-   };
- 
-   postPatch = ''
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     rm -r src/tkinter_gl/tk
-     # Platform-specific directories are only necessary when using compiled TkGL
-     substituteInPlace src/tkinter_gl/__init__.py \
--      --replace-fail "pkg_dir = os.path.join(__path__[0], 'tk', sys.platform,)" \
-+      --replace-fail "pkg_dir = os.path.join(__path__[0], 'tk', target)" \
-                      "pkg_dir = os.path.join(__path__[0], 'tk')"
+   preBuild = ''
+     mkdir libcache
+-    ln -s ${gmp} libcache/gmp
+-    ln -s ${pari} libcache/pari
++    ln -s ${gmpStatic} libcache/gmp
++    ln -s ${pariStatic_2_15} libcache/pari
    '';
+ 
+   build-system = [
+@@ -62,11 +81,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Sage's PARI extension, modified to stand alone";
+     homepage = "https://github.com/3-manifolds/CyPari";
++    changelog = "https://github.com/3-manifolds/CyPari/releases/tag/${src.tag}";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [
+       noiioiu
+       alejo7797
+     ];
+-    changelog = "https://github.com/3-manifolds/CyPari/releases/tag/${src.tag}";
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fcf19791ac15..2551a0b78598 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3476,23 +3476,7 @@ self: super: with self; {
+ 
+   cynthion = callPackage ../development/python-modules/cynthion { };
+ 
+-  cypari = callPackage ../development/python-modules/cypari {
+-
+-    inherit (pkgs.pkgsStatic) gmp;
+-
+-    pari = pkgs.pari.overrideAttrs rec {
+-      version = "2.15.4";
+-      src = pkgs.fetchurl {
+-        url = "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor version}/pari-${version}.tar.gz";
+-        hash = "sha256-w1Rb/uDG37QLd/tLurr5mdguYAabn20ovLbPAEyMXA8=";
+-      };
+-      installTargets = [
+-        "install"
+-        "install-lib-sta"
+-      ];
+-    };
+-
+-  };
++  cypari = callPackage ../development/python-modules/cypari { };
+ 
+   cypari2 = callPackage ../development/python-modules/cypari2 { };
  
