@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] phpExtensions.mongodb: 2.1.7 -> 2.1.8
-Date: Mon, 05 Jan 2026 06:00:07 +0000
-Message-ID: <477048.patch.b33ae2d70296@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] vampire: add nix-update-script
+Date: Mon, 05 Jan 2026 06:00:08 +0000
+Message-ID: <477048.patch.03613923463a@nixpkgs.nixlore.dev>
 In-Reply-To: <477048@nixpkgs.nixlore.dev>
 References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/b33ae2d70296f19a0d862bace044d0b270d05c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/03613923463aae5be24cd58a3d9cfe45771f0e27
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/va/vampire/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index bced37bd9712..ce5fb7f5d6f1 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/va/vampire/package.nix b/pkgs/by-name/va/vampire/package.nix
+index 89224bc491b6..f0324e379638 100644
+--- a/pkgs/by-name/va/vampire/package.nix
++++ b/pkgs/by-name/va/vampire/package.nix
+@@ -13,6 +13,7 @@
+       hash = "sha256-Bv7+0J7ilJNFM5feYJqDpYsOjj7h7t1Bx/4OIar43EI=";
+     };
+   },
++  nix-update-script,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vampire";
+@@ -39,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -rf z3
+   '';
  
- buildPecl rec {
-   pname = "mongodb";
--  version = "2.1.7";
-+  version = "2.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-07Sc9bg5MHWhAyhrghqGjblMrgP/kuKwIjtt0WUCnDo=";
-+    hash = "sha256-KX4e14D3oA8OpvoeeM6z/OY6Xtvf7OgxPjJM66DbJlw=";
-     fetchSubmodules = true;
-   };
- 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://vprover.github.io/";
+     description = "Vampire Theorem Prover";
