@@ -1,39 +1,49 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] tkgl: 1.2.1-unstable-2025-06-01 -> 1.2.1-unstable-2026-01-07
-Date: Mon, 05 Jan 2026 23:19:02 +0000
-Message-ID: <477313.patch.889fa3550c86@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] python3Packages.tkinter-gl: add setuptools to build-system
+Date: Mon, 05 Jan 2026 23:19:03 +0000
+Message-ID: <477313.patch.23f098949d8a@nixpkgs.nixlore.dev>
 In-Reply-To: <477313@nixpkgs.nixlore.dev>
 References: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/889fa3550c869038f5125f694c1858081c57de70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/23f098949d8a8a82c0e4e9c9aeeecafca5e25091
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tk/tkgl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tkinter-gl/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
-index efdcb54d0c79..915df735331b 100644
---- a/pkgs/by-name/tk/tkgl/package.nix
-+++ b/pkgs/by-name/tk/tkgl/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
+index a39a6d940d4d..a93398094380 100644
+--- a/pkgs/development/python-modules/tkinter-gl/default.nix
++++ b/pkgs/development/python-modules/tkinter-gl/default.nix
+@@ -1,11 +1,12 @@
+ {
+   lib,
++  fetchFromGitHub,
+   python,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  setuptools,
+   setuptools-scm,
+-  tkinter,
+   tkgl,
++  tkinter,
+ }:
  
- tcl.mkTclDerivation {
-   pname = "tkgl";
--  version = "1.2.1-unstable-2025-06-01";
-+  version = "1.2.1-unstable-2026-01-07";
+ buildPythonPackage rec {
+@@ -29,7 +30,10 @@ buildPythonPackage rec {
+                      "pkg_dir = os.path.join(__path__[0], 'tk')"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "3-manifolds";
-     repo = "TkGL";
--    rev = "45bf16e6c28a070c70fc9a0eb8c47a0b6ff8a2e3";
--    hash = "sha256-AA5LZGhMTWmTZqI/wtycUYLsUe9BwO3voGMS7vGlCM0=";
-+    rev = "e47636bc56f02ddca503f98abc65e31a0f0f0a7c";
-+    hash = "sha256-Y5NIKWUjbtVn9qiVzc8TsKCm4M3KbNPiBjVTBWf7ALA=";
-   };
+-  build-system = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+   dependencies = [ tkinter ];
+ 
