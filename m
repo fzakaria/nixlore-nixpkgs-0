@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pcsclite: 2.3.0 -> 2.4.1
-Date: Mon, 05 Jan 2026 12:53:40 +0000
-Message-ID: <477133.closed.1767617620@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 12:53:41 +0000
+Message-ID: <477133.reopened.1767617621@nixpkgs.nixlore.dev>
 In-Reply-To: <477133@nixpkgs.nixlore.dev>
 References: <477133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
