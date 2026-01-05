@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: move rust toolchain to `nativeBuildInputs`
-Date: Mon, 05 Jan 2026 13:26:22 +0000
-Message-ID: <477018.merged.1767619582@nixpkgs.nixlore.dev>
-In-Reply-To: <477018@nixpkgs.nixlore.dev>
-References: <477018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrnl: Disable failing test
+Date: Mon, 05 Jan 2026 13:26:57 +0000
+Message-ID: <476660.merged.1767619617@nixpkgs.nixlore.dev>
+In-Reply-To: <476660@nixpkgs.nixlore.dev>
+References: <476660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477018
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476660
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a84ea23622cb93a23f55c75e19376ec2857ad5.
+Merged into master as f43f7f8a03c05bf2882986d8bf54ad5498a7d832.
