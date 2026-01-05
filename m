@@ -1,13 +1,13 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Mon, 05 Jan 2026 21:44:05 +0000
-Message-ID: <446307.rc2662889620@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 21:49:57 +0000
+Message-ID: <446307.rc2662901851@nixpkgs.nixlore.dev>
 In-Reply-To: <446307.rc2662144487@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev> <446307.rc2662144487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2662889620
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2662901851
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (config: config.services.crowdsec.settings.lapi.credentialsFile)
 > +    )
 
-@gaelj what is your email? I'd like to add you to the `Co-authored` list.
+gaeljames (at) gmail (dot) com
