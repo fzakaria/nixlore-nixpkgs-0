@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxengine-evo: 2.6.4 -> 2.6.5-1
-Date: Mon, 05 Jan 2026 11:29:50 +0000
-Message-ID: <474169.c3710050879@nixpkgs.nixlore.dev>
-In-Reply-To: <474169@nixpkgs.nixlore.dev>
-References: <474169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/vscode: add policy config option
+Date: Mon, 05 Jan 2026 11:32:43 +0000
+Message-ID: <474330.rc2661192582@nixpkgs.nixlore.dev>
+In-Reply-To: <474330.patch.981028f29a50@nixpkgs.nixlore.dev>
+References: <474330@nixpkgs.nixlore.dev> <474330.patch.981028f29a50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474169#issuecomment-3710050879
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474330#discussion_r2661192582
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/vscode.nix b/nixos/modules/programs/vscode.nix
+> @@ -65,7 +66,7 @@ in
+>      ];
+>  
+>      environment.etc."vscode/policy.json" = lib.mkIf (cfg.policies != { }) {
+> -      text = builtins.toJSON cfg.policies;
+> +      text = json.generate "policy.json" cfg.policies;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6235
+Maybe `format.generate` ? (Answering from my phone so I couldn't test it)
