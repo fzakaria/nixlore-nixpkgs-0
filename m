@@ -1,129 +1,75 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linear-cli: init at 1.5.0
-Date: Mon, 05 Jan 2026 02:51:35 +0000
-Message-ID: <476537.c3708764165@nixpkgs.nixlore.dev>
-In-Reply-To: <476537@nixpkgs.nixlore.dev>
-References: <476537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
+Date: Mon, 05 Jan 2026 03:10:07 +0000
+Message-ID: <476504.c3708789474@nixpkgs.nixlore.dev>
+In-Reply-To: <476504@nixpkgs.nixlore.dev>
+References: <476504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476537#issuecomment-3708764165
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#issuecomment-3708789474
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 476537`
-Commit: [`9cfdfb9a8f42da9fe0a2f402f1badd777f58e08c`](https://github.com/NixOS/nixpkgs/commit/9cfdfb9a8f42da9fe0a2f402f1badd777f58e08c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9cfdfb9a8f42da9fe0a2f402f1badd777f58e08c..pull/476537/head))
-Merge: [`8c3d97500ed6c98ca5de435b1a0ce5e39d42b21c`](https://github.com/NixOS/nixpkgs/commit/8c3d97500ed6c98ca5de435b1a0ce5e39d42b21c)
-
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/20703399348
+Command: `nixpkgs-review pr 476504`
+Commit: `524e342fb8a311f2a8b55147b75559ea1db0e5a4`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :x: 6 packages failed to build:
 
-- linear-cli
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
 
----
+  :white_check_mark: 14 packages built:
 
-Error logs: `x86_64-linux`
-
-linear-cli
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/d75ry2r5pyfdk1l3qh7f248nza9941yw-linear-x86_64-unknown-linux-gnu.tar.xz
-source root is linear-x86_64-unknown-linux-gnu
-setting SOURCE_DATE_EPOCH to timestamp 1765900261 of file &quot;linear-x86_64-unknown-linux-gnu/README.md&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-/nix/store/n1k7lm072r5k3g6v6wb91d2q4sxcxddm-stdenv-linux/setup: line 259: /nix/store/8265d9srnc7b16c4w2kpi052829ji9c2-linear-cli-1.5.0/bin/linear: cannot execute: required file not found
-/nix/store/n1k7lm072r5k3g6v6wb91d2q4sxcxddm-stdenv-linux/setup: line 259: /nix/store/8265d9srnc7b16c4w2kpi052829ji9c2-linear-cli-1.5.0/bin/linear: cannot execute: required file not found
-/nix/store/n1k7lm072r5k3g6v6wb91d2q4sxcxddm-stdenv-linux/setup: line 259: /nix/store/8265d9srnc7b16c4w2kpi052829ji9c2-linear-cli-1.5.0/bin/linear: cannot execute: required file not found
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/8265d9srnc7b16c4w2kpi052829ji9c2-linear-cli-1.5.0/share/bash-completion/completions/linear.bash&#x27; does not exist or has zero size</pre>
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- linear-cli
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
 
 ---
 
-Error logs: `aarch64-linux`
+Error logs: `aarch64-darwin`
 
-linear-cli
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/vshihm3frd5c8crl8z6ks6ncfbcg2cg4-linear-aarch64-unknown-linux-gnu.tar.xz
-source root is linear-aarch64-unknown-linux-gnu
-setting SOURCE_DATE_EPOCH to timestamp 1765900265 of file &quot;linear-aarch64-unknown-linux-gnu/linear&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-/nix/store/623vq1jy7wsmy3fgz0m5x5rlkr3f566i-stdenv-linux/setup: line 259: /nix/store/jviiqa062a98gg9kag44v3f0a2h78ncr-linear-cli-1.5.0/bin/linear: cannot execute: required file not found
-/nix/store/623vq1jy7wsmy3fgz0m5x5rlkr3f566i-stdenv-linux/setup: line 259: /nix/store/jviiqa062a98gg9kag44v3f0a2h78ncr-linear-cli-1.5.0/bin/linear: cannot execute: required file not found
-/nix/store/623vq1jy7wsmy3fgz0m5x5rlkr3f566i-stdenv-linux/setup: line 259: /nix/store/jviiqa062a98gg9kag44v3f0a2h78ncr-linear-cli-1.5.0/bin/linear: cannot execute: required file not found
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/jviiqa062a98gg9kag44v3f0a2h78ncr-linear-cli-1.5.0/share/bash-completion/completions/linear.bash&#x27; does not exist or has zero size</pre>
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- linear-cli
-
----
-
-Error logs: `x86_64-darwin`
-
-linear-cli
-<pre>Using versionCheckHook
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/1i4k9kknrc1q6f5k0w4pvq7r6lpyp1hg-linear-x86_64-apple-darwin.tar.xz
-source root is linear-x86_64-apple-darwin
-setting SOURCE_DATE_EPOCH to timestamp 1765900272 of file &quot;linear-x86_64-apple-darwin/linear&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-error: Could not find standalone binary section.
-error: Could not find standalone binary section.
-error: Could not find standalone binary section.
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/fqlrcgd33wmw96rljrp11g7ivc6p2q25-linear-cli-1.5.0/share/bash-completion/completions/linear.bash&#x27; does not exist or has zero size</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- linear-cli
+python314Packages.langchain-mongodb
+<pre>ERROR tests/unit_tests/test_tools.py::TestListMongoDBDatabaseToolUnit::test_init_from_env - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestListMongoDBDatabaseToolUnit::test_has_name - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestListMongoDBDatabaseToolUnit::test_has_input_schema - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestListMongoDBDatabaseToolUnit::test_input_schema_matches_invoke_params - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestQueryMongoDBCheckerToolUnit::test_no_overrides_DO_NOT_OVERRIDE - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestQueryMongoDBCheckerToolUnit::test_init - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestQueryMongoDBCheckerToolUnit::test_init_from_env - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestQueryMongoDBCheckerToolUnit::test_has_name - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestQueryMongoDBCheckerToolUnit::test_has_input_schema - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::TestQueryMongoDBCheckerToolUnit::test_input_schema_matches_invoke_params - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_tools.py::test_database_parse_command - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::test_initialization - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::test_init_from_texts - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::TestMongoDBAtlasVectorSearch::test_from_documents - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::TestMongoDBAtlasVectorSearch::test_from_texts - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::TestMongoDBAtlasVectorSearch::test_from_texts_with_metadatas - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::TestMongoDBAtlasVectorSearch::test_from_texts_with_metadatas_and_pre_filter - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::TestMongoDBAtlasVectorSearch::test_mmr - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+ERROR tests/unit_tests/test_vectorstores.py::TestMongoDBAtlasVectorSearch::test_auto_create_index - DeprecationWarning: &#x27;asyncio.get_event_loop_policy&#x27; is deprecated and slate...
+============================== 58 errors in 2.34s ==============================</pre>
