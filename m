@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] limine: remove surfaceflinger from maintainers
-Date: Mon, 05 Jan 2026 07:52:29 +0000
-Message-ID: <477063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limine: remove surfaceflinger from maintainers
+Date: Mon, 05 Jan 2026 07:52:30 +0000
+Message-ID: <477063.patch.8c7717e06d0a@nixpkgs.nixlore.dev>
+In-Reply-To: <477063@nixpkgs.nixlore.dev>
+References: <477063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477063/commits/8c7717e06d0ae34b5faf6ed0122de3ac4ef29458
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #476892.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 608b3733651c637feaab6c3d7be8a9f9403cec16)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477063
-base-commit: cb08ba9a097fe0cb782b6400bbe1e8586714f382
+ pkgs/by-name/li/limine/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index a83dc8824125..f5400cf8fc40 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -116,7 +116,6 @@ stdenv.mkDerivation (finalAttrs: {
+       lzcunt
+       prince213
+       programmerlexi
+-      surfaceflinger
+       ryand56
+     ];
+   };
