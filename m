@@ -1,62 +1,58 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/openrgb: systemd service cleanup
-Date: Mon, 05 Jan 2026 16:08:39 +0000
-Message-ID: <477198.patch.e1eb3592c26b@nixpkgs.nixlore.dev>
-In-Reply-To: <477198@nixpkgs.nixlore.dev>
-References: <477198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.pypika: add patch to fix ast deprecation
+Date: Mon, 05 Jan 2026 16:09:26 +0000
+Message-ID: <477195.c3711092290@nixpkgs.nixlore.dev>
+In-Reply-To: <477195@nixpkgs.nixlore.dev>
+References: <477195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477198/commits/e1eb3592c26b635af1e705accce2c4475b241f2f
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477195#issuecomment-3711092290
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Run service after lm_sensors:
-  Align with upstream's systemd ordering.
-- Sync service description with upstream.
-- Cleanup `ExecStart` using `escapeShellArgs`:
-  Avoid ad-hoc `toString` and `escapeShellArg` by wrapping the whole
-  thing in `escapeShellArgs`.
----
- nixos/modules/services/hardware/openrgb.nix | 22 ++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
-index 9d5d598db913..09b9d06201e6 100644
---- a/nixos/modules/services/hardware/openrgb.nix
-+++ b/nixos/modules/services/hardware/openrgb.nix
-@@ -59,16 +59,28 @@ in
-     ++ lib.optionals (cfg.motherboard == "intel") [ "i2c-i801" ];
- 
-     systemd.services.openrgb = {
--      description = "OpenRGB server daemon";
--      after = [ "network.target" ];
-+      description = "OpenRGB SDK Server";
-+      after = [
-+        "network.target"
-+        "lm_sensors.service"
-+      ];
-       wants = [ "dev-usb.device" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
-         StateDirectory = "OpenRGB";
-         WorkingDirectory = "/var/lib/OpenRGB";
--        ExecStart =
--          "${cfg.package}/bin/openrgb --server --server-port ${toString cfg.server.port}"
--          + lib.optionalString (builtins.isString cfg.startupProfile) " --profile ${lib.escapeShellArg cfg.startupProfile}";
-+        ExecStart = lib.escapeShellArgs (
-+          [
-+            (lib.getExe cfg.package)
-+            "--server"
-+            "--server-port"
-+            cfg.server.port
-+          ]
-+          ++ lib.optionals (lib.isString cfg.startupProfile) [
-+            "--profile"
-+            cfg.startupProfile
-+          ]
-+        );
-         Restart = "always";
-       };
-     };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477195`
+Commit: `cbccbf934de511f2cceea39dca260bf308db5fa2`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python314Packages.chromadb
+- python314Packages.chromadb.dist
+- python314Packages.crewai
+- python314Packages.crewai.dist
+- python314Packages.langchain-chroma
+- python314Packages.langchain-chroma.dist
+
+  :white_check_mark: 21 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- python313Packages.pypika
+- python313Packages.pypika.dist
+- python314Packages.pypika
+- python314Packages.pypika.dist
+- seagoat
+- seagoat.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
