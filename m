@@ -1,61 +1,63 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] voicevox{,-engine}: 0.25.0 -> 0.25.1; voicevox-core: update modelVersion 0.16.1 -> 0.16.3
-Date: Mon, 05 Jan 2026 15:40:28 +0000
-Message-ID: <477191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] voicevox-core: update modelVersion 0.16.1 -> 0.16.3
+Date: Mon, 05 Jan 2026 15:40:29 +0000
+Message-ID: <477191.patch.5b755fd06f84@nixpkgs.nixlore.dev>
+In-Reply-To: <477191@nixpkgs.nixlore.dev>
+References: <477191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477191/commits/5b755fd06f84c1f60b419babaef6a91d2255b6fd
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/VOICEVOX/voicevox/releases/tag/0.25.1
-https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.25.1
-https://github.com/VOICEVOX/voicevox_vvm/releases/tag/0.16.3
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/468859
-
-I changed `modelVersion` to `passthru.modelVersion` so that the rust package doesn't need to be rebuilt when it changes next time.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vo/voicevox-core/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477191
-base-commit: e7945c637e028043e3ebdeb6706a326ead22cf82
+diff --git a/pkgs/by-name/vo/voicevox-core/package.nix b/pkgs/by-name/vo/voicevox-core/package.nix
+index 10e99f0c29d8..3b43aeba66d8 100644
+--- a/pkgs/by-name/vo/voicevox-core/package.nix
++++ b/pkgs/by-name/vo/voicevox-core/package.nix
+@@ -21,8 +21,11 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "voicevox-core";
++
++  # Update only together with voicevox and voicevox-engine
++  # nixpkgs-update: no auto update
+   version = "0.16.2";
+-  modelVersion = "0.16.1";
++  passthru.modelVersion = "0.16.3";
+ 
+   src = fetchFromGitHub {
+     owner = "VOICEVOX";
+@@ -61,13 +64,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru.models = stdenv.mkDerivation {
+     pname = "voicevox-models";
+-    version = finalAttrs.modelVersion;
++    version = finalAttrs.passthru.modelVersion;
+ 
+     src = fetchFromGitHub {
+       owner = "VOICEVOX";
+       repo = "voicevox_vvm";
+-      tag = finalAttrs.modelVersion;
+-      hash = "sha256-OY+xuvNjgmH/bxhL61XJZ3JVOxyec6kifkoGD4eN7HA=";
++      tag = finalAttrs.passthru.modelVersion;
++      hash = "sha256-VqSNEHJV/g9R+4XknRGi/s4C7/uXEGCK5/NC2XwiPcI=";
+     };
+ 
+     nativeBuildInputs = [ python3 ];
+@@ -77,6 +80,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+       # convert multipart zip archive into single file
+       python scripts/merge_vvm.py
++
++      # Exclude VOICEVOX Nemo models similar to upstream's CI, as voicevox-engine doesn't use them
++      rm vvms/n*
++
+       mkdir -p "$out"
+       cp vvms/* "$out"
+ 
