@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indilib: 2.1.6 -> 2.1.9; indi-3rdparty: 2.1.6.2 -> 2.1.9
-Date: Mon, 05 Jan 2026 00:10:26 +0000
-Message-ID: <472825.c3708560766@nixpkgs.nixlore.dev>
-In-Reply-To: <472825@nixpkgs.nixlore.dev>
-References: <472825@nixpkgs.nixlore.dev>
+Subject: Re: lmstudio: no icon
+Date: Mon, 05 Jan 2026 03:43:30 +0000
+Message-ID: <472916.c3708839386@nixpkgs.nixlore.dev>
+In-Reply-To: <472916@nixpkgs.nixlore.dev>
+References: <472916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472825#issuecomment-3708560766
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472916#issuecomment-3708839386
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then we should just disable the tests
+Good find @auipga !
+
+~~I guess the question I have is...do we want to introduce a dependency on imagemagick (or similar) to do that image generation at install time, or should we try and package the files here?~~
+
+On further reflection, I think it's clearly worth a shot.
