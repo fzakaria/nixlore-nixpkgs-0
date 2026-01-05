@@ -1,44 +1,51 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pgformatter: 5.6 -> 5.9
-Date: Mon, 05 Jan 2026 09:00:23 +0000
-Message-ID: <474167.r3625989302@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 09:10:55 +0000
+Message-ID: <474167.c3709539469@nixpkgs.nixlore.dev>
 In-Reply-To: <474167@nixpkgs.nixlore.dev>
 References: <474167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474167#pullrequestreview-3625989302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474167#issuecomment-3709539469
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result for [#474167](https://github.com/NixOS/nixpkgs/pull/474167)
 
-Thanks, and welcome to nixpkgs! ✨
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This fixes a runtime error I'm currently seeing on `master`, presumably since the Perl 5.42 bump:
+Command: `nixpkgs-review pr 474167`
+Commit: [`46703aff94d0bc02e3c176d22da9ae4811d03d7e`](https://github.com/NixOS/nixpkgs/commit/46703aff94d0bc02e3c176d22da9ae4811d03d7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46703aff94d0bc02e3c176d22da9ae4811d03d7e..pull/474167/head))
+Merge: [`550b6e0c6207fcfd8523d2e587c1cb1224c8107c`](https://github.com/NixOS/nixpkgs/commit/550b6e0c6207fcfd8523d2e587c1cb1224c8107c)
 
-```
-Uncaught exception: Uncaught exception: Uncaught exception: Uncaught exception: Possible precedence problem between ! and string eq at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/Beautify.pm line 510.
- at result/bin/pg_format line 20.
-        main::__ANON__("Possible precedence problem between ! and string eq at /nix/s"...) called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/Beautify.pm line 510
-        require pgFormatter/Beautify.pm called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        pgFormatter::CLI::BEGIN() called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        eval {...} called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        require pgFormatter/CLI.pm called at result/bin/pg_format line 46
-Compilation failed in require at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26.
- at result/bin/pg_format line 20.
-        main::__ANON__("Uncaught exception: Possible precedence problem between ! and"...) called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        pgFormatter::CLI::BEGIN() called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        eval {...} called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        require pgFormatter/CLI.pm called at result/bin/pg_format line 46
-BEGIN failed--compilation aborted at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26.
- at result/bin/pg_format line 20.
-        main::__ANON__("Uncaught exception: Uncaught exception: Possible precedence p"...) called at /nix/store/qi9a463479f6hbp88m460wqjl17nd4d8-perl5.42.0-pgformatter-5.6/bin/lib/pgFormatter/CLI.pm line 26
-        require pgFormatter/CLI.pm called at result/bin/pg_format line 46
-Compilation failed in require at result/bin/pg_format line 46.
- at result/bin/pg_format line 20.
-        main::__ANON__("Uncaught exception: Uncaught exception: Uncaught exception: P"...) called at result/bin/pg_format line 46
-```
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/20710013525
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgformatter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgformatter
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgformatter
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgformatter
