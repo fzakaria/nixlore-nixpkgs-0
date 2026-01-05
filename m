@@ -1,23 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fava-dashboards: 1.2.0 -> 2.0.0b2
-Date: Mon, 05 Jan 2026 14:46:29 +0000
-Message-ID: <477058.rc2661754396@nixpkgs.nixlore.dev>
-In-Reply-To: <477058.patch.af34ff1e5d88@nixpkgs.nixlore.dev>
-References: <477058@nixpkgs.nixlore.dev> <477058.patch.af34ff1e5d88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter2: 6.40 -> 6.90
+Date: Mon, 05 Jan 2026 16:13:56 +0000
+Message-ID: <477061.rc2662041004@nixpkgs.nixlore.dev>
+In-Reply-To: <477061.patch.2ab02844b9e2@nixpkgs.nixlore.dev>
+References: <477061@nixpkgs.nixlore.dev> <477061.patch.2ab02844b9e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477058#discussion_r2661754396
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477061#discussion_r2662041004
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fava-dashboards/default.nix b/pkgs/development/python-modules/fava-dashboards/default.nix
-> @@ -37,8 +37,8 @@ buildPythonPackage rec {
->    meta = {
->      description = "Custom Dashboards for Beancount in Fava";
->      homepage = "https://github.com/andreasgerstmayr/fava-dashboards";
-> -    changelog = "https://github.com/andreasgerstmayr/fava-dashboards/blob/main/CHANGELOG.md";
-> +    changelog = "https://github.com/andreasgerstmayr/fava-dashboards/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
+> @@ -15,10 +15,10 @@
+> [...]
+>  
+> -  version = "6.40";
+> +  version = "6.90";
+>  
+>    src = fetchzip {
+> -    url = "https://gdlp01.c-wss.com/gds/1/0100011381/01/cnijfilter2-source-6.40-1.tar.gz";
+> +    url = "https://gdlp01.c-wss.com/gds/1/0100011381/01/cnijfilter2-source-6.90-1.tar.gz";
+>      sha256 = "3RoG83jLOsdTEmvUkkxb7wa8oBrJA4v1mGtxTGwSowU=";
 
-Highly disagree with using `src.tag` as part of the URL.
+The hash needs to be updated or it won't work.
