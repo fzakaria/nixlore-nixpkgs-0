@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytier: 2.4.5 -> 2.5.0
-Date: Mon, 05 Jan 2026 03:47:58 +0000
-Message-ID: <476775.c3708845576@nixpkgs.nixlore.dev>
-In-Reply-To: <476775@nixpkgs.nixlore.dev>
-References: <476775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.5.1 -> 3.5.2
+Date: Mon, 05 Jan 2026 03:47:59 +0000
+Message-ID: <476725.c3708845601@nixpkgs.nixlore.dev>
+In-Reply-To: <476725@nixpkgs.nixlore.dev>
+References: <476725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476775#issuecomment-3708845576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476725#issuecomment-3708845601
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
