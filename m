@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
-Date: Mon, 05 Jan 2026 16:41:08 +0000
-Message-ID: <477199.c3711221459@nixpkgs.nixlore.dev>
-In-Reply-To: <477199@nixpkgs.nixlore.dev>
-References: <477199@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.nvim-treesitter.withAllGrammars: "module nvim-treesitter.configs not found"
+Date: Mon, 05 Jan 2026 16:43:25 +0000
+Message-ID: <477072.c3711231444@nixpkgs.nixlore.dev>
+In-Reply-To: <477072@nixpkgs.nixlore.dev>
+References: <477072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#issuecomment-3711221459
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477072#issuecomment-3711231444
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Please just merge that PR. This is far from the first time such confusion has happened and will happen
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6238
+@NixOS/neovim
