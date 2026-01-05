@@ -1,78 +1,42 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] isabelle: remove z3 as vampire dependency
-Date: Mon, 05 Jan 2026 06:00:09 +0000
-Message-ID: <477048.patch.1c1bf1b8daba@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] files-cli: 2.15.195 -> 2.15.200
+Date: Mon, 05 Jan 2026 06:00:10 +0000
+Message-ID: <477048.patch.e889c24547f6@nixpkgs.nixlore.dev>
 In-Reply-To: <477048@nixpkgs.nixlore.dev>
 References: <477048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/1c1bf1b8dabacac016819661592ea756b41453c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048/commits/e889c24547f6b9be2c69d0b0ac4440dff32078a8
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/is/isabelle/package.nix | 49 +++++++++++++++-------------
- 1 file changed, 27 insertions(+), 22 deletions(-)
+ pkgs/by-name/fi/files-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 0e483c20773e..297fb7c15a3d 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -51,28 +51,33 @@ let
-   # Isabelle uses a branch of vampire that is not in the normal release line
-   # that adds support for higher order goals
-   vampireStdenv = if stdenv.hostPlatform.isLinux then gcc14Stdenv else stdenv;
--  vampire' = (vampire.override { stdenv = vampireStdenv; }).overrideAttrs (_: {
--    pname = "vampire-for-isabelle";
--    version = "4.8";
--
--    src = fetchFromGitHub {
--      owner = "vprover";
--      repo = "vampire";
--      tag = "v4.8HO4Sledgahammer";
--      hash = "sha256-CmppaGa4M9tkE1b25cY1LSPFygJy5yV4kpHKbPqvcVE=";
--    };
--
--    patches = [ ./vampire-add-install-directive.patch ];
--
--    postInstall = ''
--      mv $out/bin/vampire_rel $out/bin/vampire
--    '';
--
--    cmakeFlags = [
--      (lib.cmakeFeature "CMAKE_BUILD_HOL" "On")
--      (lib.cmakeFeature "CMAKE_DISABLE_FIND_PACKAGE_Z3" "On")
--    ];
--  });
-+  vampire' =
-+    (vampire.override {
-+      stdenv = vampireStdenv;
-+      z3' = null;
-+    }).overrideAttrs
-+      (_: {
-+        pname = "vampire-for-isabelle";
-+        version = "4.8";
-+
-+        src = fetchFromGitHub {
-+          owner = "vprover";
-+          repo = "vampire";
-+          tag = "v4.8HO4Sledgahammer";
-+          hash = "sha256-CmppaGa4M9tkE1b25cY1LSPFygJy5yV4kpHKbPqvcVE=";
-+        };
-+
-+        patches = [ ./vampire-add-install-directive.patch ];
-+
-+        postInstall = ''
-+          mv $out/bin/vampire_rel $out/bin/vampire
-+        '';
-+
-+        cmakeFlags = [
-+          (lib.cmakeFeature "CMAKE_BUILD_HOL" "On")
-+          (lib.cmakeFeature "CMAKE_DISABLE_FIND_PACKAGE_Z3" "On")
-+        ];
-+      });
+diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
+index 63bdcc535478..f3c8f3c0fcc0 100644
+--- a/pkgs/by-name/fi/files-cli/package.nix
++++ b/pkgs/by-name/fi/files-cli/package.nix
+@@ -8,16 +8,16 @@
  
-   sha1 = stdenv.mkDerivation {
-     pname = "isabelle-sha1";
+ buildGoModule rec {
+   pname = "files-cli";
+-  version = "2.15.195";
++  version = "2.15.200";
+ 
+   src = fetchFromGitHub {
+     repo = "files-cli";
+     owner = "files-com";
+     rev = "v${version}";
+-    hash = "sha256-tr1l+5JcGIKsT4EvoYM4Nb9KS8DEoSiFRANNSb4lKBY=";
++    hash = "sha256-z3Zcrb9cPhiKe/Pj2W4Mr7QVOwBaDNq3AwjruioiHJI=";
+   };
+ 
+-  vendorHash = "sha256-ctld8euKWNwmfk9qfwSAdkBeuPGcklbIBaIs+r9nHT4=";
++  vendorHash = "sha256-bkLHprUxr14LmkEEVzFYtTxTXhSESadjm1y32xzHaJY=";
+ 
+   ldflags = [
+     "-s"
