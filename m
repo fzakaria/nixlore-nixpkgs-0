@@ -1,39 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.pscript: remove disabled
-Date: Mon, 05 Jan 2026 20:15:16 +0000
-Message-ID: <477264.patch.7b4c3308e388@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.pscript: migrate to finalAttrs
+Date: Mon, 05 Jan 2026 20:15:17 +0000
+Message-ID: <477264.patch.36472c9fd95c@nixpkgs.nixlore.dev>
 In-Reply-To: <477264@nixpkgs.nixlore.dev>
 References: <477264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477264/commits/7b4c3308e388a973679a4825ce9cc84dbd3ab5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477264/commits/36472c9fd95cb4c10b810e903f3a5f2aee4756ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pscript/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/pscript/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pscript/default.nix b/pkgs/development/python-modules/pscript/default.nix
-index e1344052d1e1..c6b812c7368a 100644
+index c6b812c7368a..542339c6caef 100644
 --- a/pkgs/development/python-modules/pscript/default.nix
 +++ b/pkgs/development/python-modules/pscript/default.nix
-@@ -5,7 +5,6 @@
-   flit-core,
-   pytestCheckHook,
+@@ -7,7 +7,7 @@
    nodejs,
--  pythonOlder,
  }:
  
- buildPythonPackage rec {
-@@ -13,8 +12,6 @@ buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pscript";
    version = "0.8.0";
    pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "flexxui";
      repo = "pscript";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-pqjig3dFJ4zfpor6TT6fiBMS7lAtJE/bAYbzl46W/YY=";
+   };
+ 
+@@ -41,8 +41,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python to JavaScript compiler";
+     homepage = "https://pscript.readthedocs.io";
+-    changelog = "https://github.com/flexxui/pscript/blob/${src.tag}/docs/releasenotes.rst";
++    changelog = "https://github.com/flexxui/pscript/blob/${finalAttrs.src.tag}/docs/releasenotes.rst";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ matthiasbeyer ];
+   };
+-}
++})
