@@ -1,37 +1,57 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp: add dev output
-Date: Mon, 05 Jan 2026 17:26:50 +0000
-Message-ID: <477221.patch.2fe0aea20b61@nixpkgs.nixlore.dev>
-In-Reply-To: <477221@nixpkgs.nixlore.dev>
-References: <477221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi-games: 1.13.0 -> 1.16.2
+Date: Mon, 05 Jan 2026 17:29:08 +0000
+Message-ID: <477222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477221/commits/2fe0aea20b614595f66044e5a534f29bed0d7a3d
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477222
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shaves off around 5 MiBs from the main output.
+https://github.com/Rolv-Apneseth/rofi-games/blob/v1.16.2/CHANGELOG.md
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+Supersedes: https://github.com/NixOS/nixpkgs/pull/486368
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ab/abseil-cpp/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ab/abseil-cpp/package.nix b/pkgs/by-name/ab/abseil-cpp/package.nix
-index a264041af441..5419ae381c67 100644
---- a/pkgs/by-name/ab/abseil-cpp/package.nix
-+++ b/pkgs/by-name/ab/abseil-cpp/package.nix
-@@ -19,6 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SCQDORhmJmTb0CYm15zjEa7dkwc+lpW2s1d4DsMRovI=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   cmakeFlags = [
-     (lib.cmakeBool "ABSL_BUILD_TEST_HELPERS" true)
-     (lib.cmakeBool "ABSL_USE_EXTERNAL_GOOGLETEST" true)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477222
+base-commit: 6e37542868341603c265d54a03673de5706273bc
