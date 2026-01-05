@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gfie: fix license
-Date: Mon, 05 Jan 2026 15:19:11 +0000
-Message-ID: <477179.rc2661860940@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 15:19:30 +0000
+Message-ID: <477179.rc2661861923@nixpkgs.nixlore.dev>
 In-Reply-To: <477179.patch.f8947d140778@nixpkgs.nixlore.dev>
 References: <477179@nixpkgs.nixlore.dev> <477179.patch.f8947d140778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477179#discussion_r2661860940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477179#discussion_r2661861923
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,8 @@ Content-Transfer-Encoding: 8bit
 >    meta = {
 > -    description = "Powerful open source image editor, especially suitable for creating icons, cursors, animations and icon libraries";
 > +    description = "Powerful proprietary image editor, especially suitable for creating icons, cursors, animations and icon libraries";
+>      homepage = "https://greenfishsoftware.org/gfie.php";
+> -    license = with lib.licenses; [ gpl3 ];
+> +    license = with lib.licenses; [ unfreeRedistributable ];
 
-```suggestion
-    description = "Powerful image editor, especially suitable for creating icons, cursors, animations and icon libraries";
-```
+Note: source not available
