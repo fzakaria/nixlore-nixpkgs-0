@@ -1,49 +1,44 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] python3Packages.tkinter-gl: add setuptools to build-system
-Date: Mon, 05 Jan 2026 23:19:03 +0000
-Message-ID: <477313.patch.23f098949d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] python3Packages.tkinter-gl: add updateScript
+Date: Mon, 05 Jan 2026 23:19:04 +0000
+Message-ID: <477313.patch.623dbeed8b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <477313@nixpkgs.nixlore.dev>
 References: <477313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/23f098949d8a8a82c0e4e9c9aeeecafca5e25091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477313/commits/623dbeed8b8f7fb49778e00d80eded3bbd95eec1
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tkinter-gl/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tkinter-gl/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/python-modules/tkinter-gl/default.nix b/pkgs/development/python-modules/tkinter-gl/default.nix
-index a39a6d940d4d..a93398094380 100644
+index a93398094380..14bc74925810 100644
 --- a/pkgs/development/python-modules/tkinter-gl/default.nix
 +++ b/pkgs/development/python-modules/tkinter-gl/default.nix
-@@ -1,11 +1,12 @@
- {
-   lib,
-+  fetchFromGitHub,
-   python,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  setuptools,
+@@ -7,6 +7,7 @@
    setuptools-scm,
--  tkinter,
    tkgl,
-+  tkinter,
+   tkinter,
++  nix-update-script,
  }:
  
  buildPythonPackage rec {
-@@ -29,7 +30,10 @@ buildPythonPackage rec {
-                      "pkg_dir = os.path.join(__path__[0], 'tk')"
-   '';
+@@ -48,6 +49,13 @@ buildPythonPackage rec {
  
--  build-system = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
+   pythonImportsCheck = [ "tkinter_gl" ];
  
-   dependencies = [ tkinter ];
- 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "v(.*)_as_released"
++    ];
++  };
++
+   meta = {
+     description = "Base class for GL rendering surfaces in tkinter";
+     changelog = "https://github.com/3-manifolds/tkinter_gl/releases/tag/${src.tag}";
