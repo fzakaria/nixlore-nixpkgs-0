@@ -1,15 +1,24 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nspawn-container: init a new nspawn-container profile
-Date: Mon, 05 Jan 2026 07:31:49 +0000
-Message-ID: <470248.c3709251558@nixpkgs.nixlore.dev>
-In-Reply-To: <470248@nixpkgs.nixlore.dev>
-References: <470248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.32.2 -> 0.3.35.1
+Date: Mon, 05 Jan 2026 08:00:50 +0000
+Message-ID: <470362.c3709329698@nixpkgs.nixlore.dev>
+In-Reply-To: <470362@nixpkgs.nixlore.dev>
+References: <470362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248#issuecomment-3709251558
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470362#issuecomment-3709329698
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone! I’m taking over this PR in coordination with @jfly and @tfc, as I’ve just joined the team and will be seeing this through to completion. I'll be addressing the remaining feedback shortly.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-470362-to-release-25.11 origin/release-25.11
+cd .worktree/backport-470362-to-release-25.11
+git switch --create backport-470362-to-release-25.11
+git cherry-pick -x 087347fbce7606e630dcf4d1cb1700be73f493c9
+```
