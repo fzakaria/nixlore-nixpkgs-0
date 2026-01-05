@@ -1,61 +1,83 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <jawsi@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.elpaca: refactor
-Date: Mon, 05 Jan 2026 20:17:19 +0000
-Message-ID: <477267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.elpaca: refactor
+Date: Mon, 05 Jan 2026 20:17:20 +0000
+Message-ID: <477267.patch.5e85b4543807@nixpkgs.nixlore.dev>
+In-Reply-To: <477267@nixpkgs.nixlore.dev>
+References: <477267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477267/commits/5e85b4543807852e422d1194980b535fa2da0d8b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactors the derivation builder based on the suggestions given by @jian-lin in the previous related PR (https://github.com/NixOS/nixpkgs/pull/470901)
-
-Context: https://github.com/progfolio/elpaca#installer
-
-I've also expanded the comments on the patches made to better explain the context in which they are given and why the particular change was made downstream. In short, all the patches were made to adapt the package for nix instead of being imperatively installed, rather than fix upstream bugs or risk regressions.
-
-There might be a consideration to work upstream to change it so that elpaca doesn't expect its own installer to be used, but I don't believe it's worth it considering there doesn't seem to be other regressions from my testing.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../manual-packages/elpaca/default.nix        | 47 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477267
-base-commit: 561daa658d7c2e5fe9b6a7f032ed18e20bcc2eca
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
+index 6c7883418d78..717569f751b4 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elpaca/default.nix
+@@ -6,7 +6,7 @@
+   lib,
+ }:
+ 
+-melpaBuild rec {
++melpaBuild {
+   pname = "elpaca";
+   version = "0-unstable-2025-11-06";
+ 
+@@ -19,23 +19,34 @@ melpaBuild rec {
+ 
+   nativeBuildInputs = [ git ];
+ 
+-  # Moves extensions into the source root directory to install them.
+-  # Disables warnings related to being used with package.el and not matching the installer
+-  # Points the elpaca-repos-directory to the installed package in the nix store
+-  postPatch =
+-    let
+-      siteVersion = lib.concatStrings (lib.drop 2 (lib.splitVersion version));
+-    in
+-    ''
+-      mv extensions/* .
+-      substituteInPlace elpaca.el \
+-        --replace-fail "lwarn '(elpaca installer)" \
+-                       "ignore '(elpaca installer)" \
+-        --replace-fail "warn \"Package.el" \
+-                       "ignore \"Package.el" \
+-        --replace-fail "(expand-file-name \"elpaca/\" elpaca-repos-directory)" \
+-                       "\"${placeholder "out"}/share/emacs/site-lisp/elpa/elpaca-${siteVersion}.0\""
+-    '';
++  files = ''(:defaults "extensions/*.el")'';
++
++  # elpaca uses a installer bootstrap via the user's init.el to install itself
++  # https://github.com/progfolio/elpaca#installer
++  #
++  # elpaca checks to see if `elpaca-installer-version` variable is set
++  # to a fixed value, this doesn't apply to nix since we don't use the
++  # bootstrapped installer; silence this warning
++  #
++  # elpaca also checks if package.el loads before it, which in this
++  # case, package.el always is and has to be. This does not affect
++  # normal usage of elpaca with nix, other than packages installed
++  # with elpaca will take precedence over packages installed via Nix
++  # and imperatively installed via package.el; silence this warning.
++  #
++  # Since elpaca is not bootstrapped here, it cannot find itself in the
++  # `elpaca-repos-directory` and so will fail to install any package.
++  # Fix by substituting the `expand-file-name` s-exp to the string
++  # filepath of elpaca's install location in the nix store.
++  postPatch = ''
++    substituteInPlace elpaca.el \
++      --replace-fail "lwarn '(elpaca installer)" \
++                     "ignore '(elpaca installer)" \
++      --replace-fail "warn \"Package.el" \
++                     "ignore \"Package.el" \
++      --replace-fail "(expand-file-name \"elpaca/\" elpaca-repos-directory)" \
++                     "\"${placeholder "out"}/share/emacs/site-lisp/elpa/$ename-$melpaVersion\""
++  '';
+ 
+   passthru.updateScript = unstableGitUpdater { };
+ 
