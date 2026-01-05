@@ -1,12 +1,12 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python3Packages.python-mapnik: remove superfluous stdenv parameter to buildPythonApplication
-Date: Mon, 05 Jan 2026 20:40:30 +0000
-Message-ID: <477273.patch.28a475f3cd1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python3Packages.torchaudio: pass custom stdenv to buildPythonApplication with an override
+Date: Mon, 05 Jan 2026 20:40:31 +0000
+Message-ID: <477273.patch.ed1270813bae@nixpkgs.nixlore.dev>
 In-Reply-To: <477273@nixpkgs.nixlore.dev>
 References: <477273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477273/commits/28a475f3cd1fd94053b591154698f56cc1216341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477273/commits/ed1270813baeab9b7389be4eafe53e1aedd65d86
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Passing `stdenv` directly to `buildPythonPackage` or `buildPythonApplication`
 is deprecated with `oldestSupportedRelease = 2511`.
-Passing `python.stdenv` to `buildPythonApplication` doensn't do anything
 
-(cherry picked from commit abb6ad9548ead9055f869f1c4b99014a6778b6c4)
+(cherry picked from commit 6a673c97295baeb2a08aa0f1291e258d354df293)
 ---
- pkgs/development/python-modules/python-mapnik/default.nix | 5 ++---
+ pkgs/development/python-modules/torchaudio/default.nix | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
-index 5a37c6cc8d32..8c5874ea7f19 100644
---- a/pkgs/development/python-modules/python-mapnik/default.nix
-+++ b/pkgs/development/python-modules/python-mapnik/default.nix
-@@ -5,6 +5,7 @@
-   replaceVars,
-   isPyPy,
-   python,
-+  stdenv,
-   setuptools,
-   pillow,
-   pycairo,
-@@ -27,7 +28,7 @@
-   pybind11,
- }:
- 
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index 1b22d4efdf59..afea38e2ab98 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -74,14 +74,13 @@ let
+     else
+       throw "No GPU targets specified"
+   );
++  stdenv = torch.stdenv;
+ in
 -buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "python-mapnik";
-   version = "4.1.3.unstable-2025-09-25";
++buildPythonPackage.override { inherit stdenv; } rec {
+   pname = "torchaudio";
+   version = "2.9.1";
    pyproject = true;
-@@ -49,8 +50,6 @@ buildPythonPackage rec {
-     })
-   ];
  
--  stdenv = python.stdenv;
+-  stdenv = torch.stdenv;
 -
-   build-system = [ setuptools ];
- 
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "audio";
