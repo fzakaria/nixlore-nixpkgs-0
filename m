@@ -1,17 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "DomHoney" <DomHoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pip-tools: 7.5.1-unstable-2025-11-08 -> 7.5.2
-Date: Mon, 05 Jan 2026 21:34:24 +0000
-Message-ID: <477043.r3628498340@nixpkgs.nixlore.dev>
-In-Reply-To: <477043@nixpkgs.nixlore.dev>
-References: <477043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad, nixos/mullvad-vpn: Match upstream config
+Date: Mon, 05 Jan 2026 21:46:41 +0000
+Message-ID: <476945.c3712197535@nixpkgs.nixlore.dev>
+In-Reply-To: <476945@nixpkgs.nixlore.dev>
+References: <476945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477043#pullrequestreview-3628498340
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476945#issuecomment-3712197535
+X-GitHub-Login: DomHoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Update `src.tag`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476945`
+Commit: `a31270fc5eb60a36a61ee33ada5bbccefb0e0b5a`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- mullvad
