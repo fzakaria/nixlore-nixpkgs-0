@@ -1,42 +1,59 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antares: fix build by pinning to nodejs_22
-Date: Mon, 05 Jan 2026 12:41:16 +0000
-Message-ID: <477140.patch.df570cc38b11@nixpkgs.nixlore.dev>
-In-Reply-To: <477140@nixpkgs.nixlore.dev>
-References: <477140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: libbluray -> libbluray-full
+Date: Mon, 05 Jan 2026 12:42:08 +0000
+Message-ID: <477141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477140/commits/df570cc38b1149bdb88213d4f8f1f4789e262e27
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477141
+X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antares/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This is a proposal for VLC to use libbluray-full instead of libbluray which adds support for playback of encrypted blurays and removes the need of rebuilding of vlc for full bluray support
 
-diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
-index a83b1f09bede..be56fc44203a 100644
---- a/pkgs/by-name/an/antares/package.nix
-+++ b/pkgs/by-name/an/antares/package.nix
-@@ -3,7 +3,7 @@
-   lib,
-   buildNpmPackage,
-   electron,
--  nodejs,
-+  nodejs_22,
-   makeDesktopItem,
-   copyDesktopItems,
-   icoutils,
-@@ -29,7 +29,9 @@ buildNpmPackage rec {
-     ./npm-lock.patch
-   ];
- 
--  buildInputs = [ nodejs ];
-+  nodejs = nodejs_22;
-+
-+  buildInputs = [ nodejs_22 ];
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+See:
+https://github.com/NixOS/nixpkgs/issues/63641
+https://discourse.nixos.org/t/new-to-nixos-and-cant-play-blu-rays/62560
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477141
+base-commit: 909d4e70015addc4e11300c9659cf3c9b41d5b02
