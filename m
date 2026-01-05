@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imran-iq" <imran-iq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
-Date: Mon, 05 Jan 2026 13:49:01 +0000
-Message-ID: <475019.c3710495916@nixpkgs.nixlore.dev>
-In-Reply-To: <475019@nixpkgs.nixlore.dev>
-References: <475019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stash: Fix default auth config + add tests
+Date: Mon, 05 Jan 2026 19:40:50 +0000
+Message-ID: <474937.c3711840775@nixpkgs.nixlore.dev>
+In-Reply-To: <474937@nixpkgs.nixlore.dev>
+References: <474937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#issuecomment-3710495916
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474937#issuecomment-3711840775
+X-GitHub-Login: imran-iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+this is already being tracked here, with a different pr so closing for now
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6237
+https://github.com/NixOS/nixpkgs/issues/380282
