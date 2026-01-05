@@ -1,40 +1,17 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.98.0 -> 1.99.0
-Date: Mon, 05 Jan 2026 18:20:30 +0000
-Message-ID: <477231.patch.b7da2a2670cd@nixpkgs.nixlore.dev>
-In-Reply-To: <477231@nixpkgs.nixlore.dev>
-References: <477231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGithub: use fetchgit when postCheckout is not an empty string
+Date: Mon, 05 Jan 2026 18:20:53 +0000
+Message-ID: <477213.c3711593071@nixpkgs.nixlore.dev>
+In-Reply-To: <477213@nixpkgs.nixlore.dev>
+References: <477213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477231/commits/b7da2a2670cd6894c1b042ef0f2786c16fd182b4
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477213#issuecomment-3711593071
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Sorry for that, I should've checked.
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 8c2677519784..3dbc15d76bbf 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -24,7 +24,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.98.0";
-+  version = "1.99.0";
-   pyproject = false;
- 
-   src = fetchFromGitea {
-@@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-7UMCSqVj6eOjpuuMeOuvMtBELjkG4ayaJgFVwMDP0Ag=";
-+    hash = "sha256-JKPAY6vfoU0FIXW8BDjUimeDkqp6K1/DG81wNWBGLbY=";
-   };
- 
-   nativeBuildInputs = [
+Nevermind. Thank gou for reviewing and approval.
