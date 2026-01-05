@@ -1,17 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goconvey: fix go 1.25 build error by explicitly using buildGo124Module
-Date: Mon, 05 Jan 2026 12:48:32 +0000
-Message-ID: <475675.r3626713343@nixpkgs.nixlore.dev>
-In-Reply-To: <475675@nixpkgs.nixlore.dev>
-References: <475675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: fix fetchedMavenDeps hash
+Date: Mon, 05 Jan 2026 13:19:10 +0000
+Message-ID: <475604.c3710391256@nixpkgs.nixlore.dev>
+In-Reply-To: <475604@nixpkgs.nixlore.dev>
+References: <475604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475675#pullrequestreview-3626713343
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475604#issuecomment-3710391256
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+So apparently the hash changed again?
