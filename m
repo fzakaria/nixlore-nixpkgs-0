@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 16.12.0 -> 16.13.0
-Date: Mon, 05 Jan 2026 22:50:41 +0000
-Message-ID: <473852.closed.1767653441@nixpkgs.nixlore.dev>
-In-Reply-To: <473852@nixpkgs.nixlore.dev>
-References: <473852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`"
+Date: Tue, 06 Jan 2026 02:18:05 +0000
+Message-ID: <473619.closed.1767665885@nixpkgs.nixlore.dev>
+In-Reply-To: <473619@nixpkgs.nixlore.dev>
+References: <473619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473852
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473619
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
