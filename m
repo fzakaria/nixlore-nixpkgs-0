@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] angr-management: init at 9.2.154
-Date: Tue, 06 Jan 2026 20:28:49 +0000
-Message-ID: <477533.c3716207610@nixpkgs.nixlore.dev>
-In-Reply-To: <477533@nixpkgs.nixlore.dev>
-References: <477533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.243.0 -> 1.244.0
+Date: Tue, 06 Jan 2026 20:29:07 +0000
+Message-ID: <477536.c3716209180@nixpkgs.nixlore.dev>
+In-Reply-To: <477536@nixpkgs.nixlore.dev>
+References: <477536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477533#issuecomment-3716207610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477536#issuecomment-3716209180
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous PR [#360310](https://github.com/NixOS/nixpkgs/pull/360310)
+@NixOS/nixpkgs-merge-bot merge
