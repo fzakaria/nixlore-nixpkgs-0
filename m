@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] starlark: 0-unstable-2025-12-22 -> 0-unstable-2026-01-02
-Date: Tue, 06 Jan 2026 06:00:50 +0000
-Message-ID: <477364.patch.1ab22cd410ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lrcsnc: 0.1.1 -> 0.1.2
+Date: Tue, 06 Jan 2026 06:00:51 +0000
+Message-ID: <477364.patch.f423df9b84e2@nixpkgs.nixlore.dev>
 In-Reply-To: <477364@nixpkgs.nixlore.dev>
 References: <477364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477364/commits/1ab22cd410ff858656b32eeb652d361d62df3bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477364/commits/f423df9b84e245b414d09124b3a37efc05da44e3
 X-GitHub-Login: pslind17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/starlark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lr/lrcsnc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/starlark/package.nix b/pkgs/by-name/st/starlark/package.nix
-index 7186bd2b4f85..1bba566daa00 100644
---- a/pkgs/by-name/st/starlark/package.nix
-+++ b/pkgs/by-name/st/starlark/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule {
-   pname = "starlark";
--  version = "0-unstable-2025-12-22";
-+  version = "0-unstable-2026-01-02";
+diff --git a/pkgs/by-name/lr/lrcsnc/package.nix b/pkgs/by-name/lr/lrcsnc/package.nix
+index 198bb78c6a09..11bc0c2905c2 100644
+--- a/pkgs/by-name/lr/lrcsnc/package.nix
++++ b/pkgs/by-name/lr/lrcsnc/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lrcsnc";
+-  version = "0.1.1";
++  version = "0.1.2";
  
    src = fetchFromGitHub {
-     owner = "google";
-     repo = "starlark-go";
--    rev = "15019ee33dea8b618e081116e29a613c9aa050ea";
--    hash = "sha256-BIWOmJwtTxjXTc48Mamm6uqPTNd7DMeURfQ2rYX4Ecs=";
-+    rev = "3fee463870c9e2f24e391952f5cf5e95463357b4";
-+    hash = "sha256-5tqa2W7OxBJJzO187LSwDluwjGIbFtMvOjhHpgaNGZk=";
+     owner = "Endg4meZer0";
+     repo = "lrcsnc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fXsXRv6h7HfEUhszxSIxv2mnkrm7DLm4Zpw7/beNn2I=";
++    hash = "sha256-U1wq3x9GkwJYoR7jA3EtRcFd6UkMf5UGWuBeG+6DYLY=";
    };
  
-   vendorHash = "sha256-8drlCBy+KROyqXzm/c+HBe/bMVOyvwRoLHxOApJhMfo=";
+   vendorHash = "sha256-ww+SXy29woGlb120sj1oGb4MIQJzpBCKGpUKYsYxTMk=";
