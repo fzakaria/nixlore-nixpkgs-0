@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abra: init at 0.11.0-beta
-Date: Sat, 03 Jan 2026 04:33:29 +0000
-Message-ID: <441439.r3624190796@nixpkgs.nixlore.dev>
-In-Reply-To: <441439@nixpkgs.nixlore.dev>
-References: <441439@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.dash
+Date: Tue, 06 Jan 2026 19:02:52 +0000
+Message-ID: <441542.closed.1767726172@nixpkgs.nixlore.dev>
+In-Reply-To: <441542@nixpkgs.nixlore.dev>
+References: <441542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441439#pullrequestreview-3624190796
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441542
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed.
