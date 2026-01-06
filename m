@@ -1,36 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: Support setting custom media sub directories
-Date: Tue, 06 Jan 2026 12:49:28 +0000
-Message-ID: <477135.rc2664823329@nixpkgs.nixlore.dev>
-In-Reply-To: <477135.patch.3dde085a74fc@nixpkgs.nixlore.dev>
-References: <477135@nixpkgs.nixlore.dev> <477135.patch.3dde085a74fc@nixpkgs.nixlore.dev>
+Subject: Re: nvim-treesitter-textobjects: loop or previous error loading module 'nvim-treesitter-textobjects'
+Date: Tue, 06 Jan 2026 12:51:49 +0000
+Message-ID: <477425.c3714590808@nixpkgs.nixlore.dev>
+In-Reply-To: <477425@nixpkgs.nixlore.dev>
+References: <477425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477135#discussion_r2664823329
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477425#issuecomment-3714590808
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -76,9 +76,44 @@ in
-> [...]
-> -      description = "Directory used to store media files. If it is not the default, the directory has to be created manually such that the immich user is able to read and write to it.";
-> +      type = types.coercedTo types.path (path: { inherit path; }) (
-> +        types.submodule {
-> +          options = {
-> +            path = mkOption {
-> +              type = types.path;
-> +              default = "/var/lib/immich";
-> +              description = "Directory used to store media files. If it is not the default, the directory has to be created manually such that the immich user is able to read and write to it.";
-
-Use multi line for this would look better:
-
-
-```suggestion
-              description = ''
-                Directory used to store media files. If it is not the default,
-                the directory has to be created manually such that the
-                immich user is able to read and write to it.
-              '';
-```
+Updating the package to https://github.com/nvim-treesitter/nvim-treesitter-textobjects/commit/28a3494c075ef0f353314f627546537e43c09592 helped
