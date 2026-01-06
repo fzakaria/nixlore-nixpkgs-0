@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 25.12.0-0 -> 25.12.1-0
-Date: Tue, 06 Jan 2026 20:44:03 +0000
-Message-ID: <477528.c3716268766@nixpkgs.nixlore.dev>
-In-Reply-To: <477528@nixpkgs.nixlore.dev>
-References: <477528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.40.3 -> 0.40.4
+Date: Tue, 06 Jan 2026 20:44:52 +0000
+Message-ID: <477156.merged.1767732292@nixpkgs.nixlore.dev>
+In-Reply-To: <477156@nixpkgs.nixlore.dev>
+References: <477156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477528#issuecomment-3716268766
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477156
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DataHearth wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: DataHearth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DataHearth is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as fad9b6ed29e9caa200e3b76558c76e11c2dfd610.
