@@ -1,17 +1,15 @@
-From: "jeLee6gi" <jeLee6gi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passage: Make getopt available in PATH in wrapper
-Date: Tue, 06 Jan 2026 14:51:02 +0000
-Message-ID: <477217.c3714998838@nixpkgs.nixlore.dev>
-In-Reply-To: <477217@nixpkgs.nixlore.dev>
-References: <477217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.225.0 -> 2.228.0
+Date: Tue, 06 Jan 2026 14:51:26 +0000
+Message-ID: <477447.merged.1767711086@nixpkgs.nixlore.dev>
+In-Reply-To: <477447@nixpkgs.nixlore.dev>
+References: <477447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477217#issuecomment-3714998838
-X-GitHub-Login: jeLee6gi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I just found this is a duplicate of #386850 from 9 months ago~
-
-edit: this PR uses `unixtools.getopt` now
+Merged into master as dceb569952695477fc9e2d407175e079343f42ae.
