@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: 10.7.5 -> 10.9.1
-Date: Tue, 06 Jan 2026 12:49:26 +0000
-Message-ID: <477429.patch.49832036887e@nixpkgs.nixlore.dev>
-In-Reply-To: <477429@nixpkgs.nixlore.dev>
-References: <477429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: Support setting custom media sub directories
+Date: Tue, 06 Jan 2026 12:49:28 +0000
+Message-ID: <477135.rc2664823329@nixpkgs.nixlore.dev>
+In-Reply-To: <477135.patch.3dde085a74fc@nixpkgs.nixlore.dev>
+References: <477135@nixpkgs.nixlore.dev> <477135.patch.3dde085a74fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477429/commits/49832036887e95cdbfd059e8c36f98642f145837
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477135#discussion_r2664823329
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rocksdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -76,9 +76,44 @@ in
+> [...]
+> -      description = "Directory used to store media files. If it is not the default, the directory has to be created manually such that the immich user is able to read and write to it.";
+> +      type = types.coercedTo types.path (path: { inherit path; }) (
+> +        types.submodule {
+> +          options = {
+> +            path = mkOption {
+> +              type = types.path;
+> +              default = "/var/lib/immich";
+> +              description = "Directory used to store media files. If it is not the default, the directory has to be created manually such that the immich user is able to read and write to it.";
 
-diff --git a/pkgs/by-name/ro/rocksdb/package.nix b/pkgs/by-name/ro/rocksdb/package.nix
-index f2b4c98885fc..fa27a619c9b5 100644
---- a/pkgs/by-name/ro/rocksdb/package.nix
-+++ b/pkgs/by-name/ro/rocksdb/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocksdb";
--  version = "10.7.5";
-+  version = "10.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "rocksdb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kKMwgRcjELla/9aak5gZbUHg1bkgGhlobr964wdatxI=";
-+    hash = "sha256-AdYt97tcZdj4Kyq0mGl+JreOybKn04tSVvdyaFQWuy4=";
-   };
- 
-   patches = lib.optional (
+Use multi line for this would look better:
+
+
+```suggestion
+              description = ''
+                Directory used to store media files. If it is not the default,
+                the directory has to be created manually such that the
+                immich user is able to read and write to it.
+              '';
+```
