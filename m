@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_resticprofile_0.31.0_=E2=86=92_0.32.0?=
-Date: Tue, 06 Jan 2026 23:31:00 +0000
-Message-ID: <477440.c3716726506@nixpkgs.nixlore.dev>
-In-Reply-To: <477440@nixpkgs.nixlore.dev>
-References: <477440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kahole.magit: 0.6.67 -> 0.6.68
+Date: Tue, 06 Jan 2026 23:47:06 +0000
+Message-ID: <477544.merged.1767743226@nixpkgs.nixlore.dev>
+In-Reply-To: <477544@nixpkgs.nixlore.dev>
+References: <477544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477440#issuecomment-3716726506
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477544
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have opened https://github.com/NixOS/nixpkgs/pull/477588
-It needs some testing with the changed functionality.
+Merged into master as c58fb791c89b5b1bd81e2ebdaf16a4aee086f928.
