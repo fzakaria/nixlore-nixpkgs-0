@@ -1,17 +1,21 @@
-From: "vendion" <vendion@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vimplugin-go.nvim
-Date: Tue, 06 Jan 2026 00:19:16 +0000
-Message-ID: <476883.c3712558220@nixpkgs.nixlore.dev>
-In-Reply-To: <476883@nixpkgs.nixlore.dev>
-References: <476883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gkermit: init at 2.01
+Date: Tue, 06 Jan 2026 03:00:16 +0000
+Message-ID: <477027.r3629165738@nixpkgs.nixlore.dev>
+In-Reply-To: <477027@nixpkgs.nixlore.dev>
+References: <477027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476883#issuecomment-3712558220
-X-GitHub-Login: vendion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477027#pullrequestreview-3629165738
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it may have been caused by [#470883](https://github.com/NixOS/nixpkgs/pull/470883) which should be fixed by [#472119](https://github.com/NixOS/nixpkgs/pull/472119) ??
+Changes requested.
 
-I wouldn't call falling back on an older version fixing it, but it would at least be a workaround until the underlying issues that prevent the plugin from working (in this case, guihua.lua getting packaged) get resolved.
+You're still missing `runHook`s for buildPhase, and since you aren't referencing the attribute, you don't need to use finalAttrs 
+
+Your commits should be reworded as well to fit convention:
+- maintainers: add nwf
+- gkermit: init at 2.01
