@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] coqPackages_9_1.dpdgraph: init at 1.0+9.1
-Date: Tue, 06 Jan 2026 19:54:54 +0000
-Message-ID: <477479.merged.1767729294@nixpkgs.nixlore.dev>
-In-Reply-To: <477479@nixpkgs.nixlore.dev>
-References: <477479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.blosc2: 3.11.1 -> 3.12.2; python3Package.mne: disable failing test on Python 3.14
+Date: Tue, 06 Jan 2026 19:55:12 +0000
+Message-ID: <477340.r3632284086@nixpkgs.nixlore.dev>
+In-Reply-To: <477340@nixpkgs.nixlore.dev>
+References: <477340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477479
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477340#pullrequestreview-3632284086
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 97ffb0c404dbecce0c9fbb4963563b21676954ff.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
