@@ -1,15 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-serialization: 5.8.0 -> 5.9.0
-Date: Tue, 06 Jan 2026 23:02:27 +0000
-Message-ID: <474561.merged.1767740547@nixpkgs.nixlore.dev>
-In-Reply-To: <474561@nixpkgs.nixlore.dev>
-References: <474561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: allow automatic creation of a local database
+Date: Tue, 06 Jan 2026 23:34:57 +0000
+Message-ID: <474570.r3632852293@nixpkgs.nixlore.dev>
+In-Reply-To: <474570@nixpkgs.nixlore.dev>
+References: <474570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474561
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474570#pullrequestreview-3632852293
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0ed9a81d1a3f5eb332ac08313aa21ff6ed35ce.
+Approved.
+
+Basically OK. I think the option name could be a bit confusing, but I don't have any better ideas right now.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
