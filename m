@@ -1,55 +1,39 @@
-From: "9R" <9R@users.noreply.github.com>
+From: "9R" <git@9-r.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mainsail: fix build by pinning to nodejs_20
-Date: Tue, 06 Jan 2026 18:40:24 +0000
-Message-ID: <477516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mainsail: fix build by pinning to nodejs_20
+Date: Tue, 06 Jan 2026 18:40:25 +0000
+Message-ID: <477516.patch.b21644b82283@nixpkgs.nixlore.dev>
+In-Reply-To: <477516@nixpkgs.nixlore.dev>
+References: <477516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477516/commits/b21644b8228397503609b94acde52a0318e5da3e
 X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #477515
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/mainsail/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477516
-base-commit: f8ce89e3edbc488a5b17c559ad55f083282420e9
+diff --git a/pkgs/by-name/ma/mainsail/package.nix b/pkgs/by-name/ma/mainsail/package.nix
+index 36a2ace37bb2..020d336e30de 100644
+--- a/pkgs/by-name/ma/mainsail/package.nix
++++ b/pkgs/by-name/ma/mainsail/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  nodejs_20,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -17,6 +18,8 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-8rUhDo1l0oLENWwy56UzwlSGIBJtTPsH6w5OX8tnp6U=";
+ 
++  nodejs = nodejs_20;
++
+   # Prevent Cypress binary download.
+   CYPRESS_INSTALL_BINARY = 0;
+ 
