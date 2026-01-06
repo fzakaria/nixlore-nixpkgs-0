@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: Revert "disable checks on darwin"
-Date: Tue, 06 Jan 2026 14:36:10 +0000
-Message-ID: <476001.c3714942807@nixpkgs.nixlore.dev>
-In-Reply-To: <476001@nixpkgs.nixlore.dev>
-References: <476001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.lvm: fix the check that the extra-tools work
+Date: Tue, 06 Jan 2026 15:12:02 +0000
+Message-ID: <476037.r3631282866@nixpkgs.nixlore.dev>
+In-Reply-To: <476037@nixpkgs.nixlore.dev>
+References: <476037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476001#issuecomment-3714942807
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476037#pullrequestreview-3631282866
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly. I'm not going to diagnose the darwin test failures further myself though, in case someone else wants to take that on.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
