@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.asttokens: 3.0.0-unstable-2025-11-08 -> 3.0.1
-Date: Tue, 06 Jan 2026 00:40:27 +0000
-Message-ID: <475409.closed.1767660027@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 00:40:28 +0000
+Message-ID: <475409.reopened.1767660028@nixpkgs.nixlore.dev>
 In-Reply-To: <475409@nixpkgs.nixlore.dev>
 References: <475409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
