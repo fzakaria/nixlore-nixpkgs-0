@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.27.4 -> 0.28.0
-Date: Tue, 06 Jan 2026 16:34:27 +0000
-Message-ID: <477489.patch.72e579fd2199@nixpkgs.nixlore.dev>
-In-Reply-To: <477489@nixpkgs.nixlore.dev>
-References: <477489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-sdk-for-cpp: use finalAttrs.src.name for sourceRoot
+Date: Tue, 06 Jan 2026 16:34:30 +0000
+Message-ID: <477487.r3631602821@nixpkgs.nixlore.dev>
+In-Reply-To: <477487@nixpkgs.nixlore.dev>
+References: <477487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477489/commits/72e579fd21990db2d2cf7ba09859d31264e60313
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477487#pullrequestreview-3631602821
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index 4d0c0961ea19..b692b15038ec 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "flannel";
--  version = "0.27.4";
-+  version = "0.28.0";
-   rev = "v${version}";
- 
--  vendorHash = "sha256-JchHjQh1ZP6wdpgUwfNyhD93Wlf4FvCD0h4Tte47z3U=";
-+  vendorHash = "sha256-w3Z6iP65HASQD79lNXbVVuBbsYLfMl8dFGLzLszF+wE=";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-wsblDh/xAXycq85spBezGZU1vikQD5wDhtFQSrCm4SI=";
-+    sha256 = "sha256-h2eNdZw84YgOfPktVVZIFPGPHf4JgEFOaqt1txeLxZ0=";
-   };
- 
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
