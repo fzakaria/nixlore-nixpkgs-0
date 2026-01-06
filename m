@@ -1,17 +1,15 @@
-From: "ok-nick" <ok-nick@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.8 -> 0.26.9
-Date: Tue, 06 Jan 2026 00:57:09 +0000
-Message-ID: <477329.r3628907829@nixpkgs.nixlore.dev>
-In-Reply-To: <477329@nixpkgs.nixlore.dev>
-References: <477329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python314Packages.{sentence-transformers, llm, accelerate, llm-ollama, pydevd}: Python 3.14 fixes
+Date: Tue, 06 Jan 2026 00:58:34 +0000
+Message-ID: <477241.merged.1767661114@nixpkgs.nixlore.dev>
+In-Reply-To: <477241@nixpkgs.nixlore.dev>
+References: <477241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477329#pullrequestreview-3628907829
-X-GitHub-Login: ok-nick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477241
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ok-nick <ok-nick@users.noreply.github.com>
+Merged into master as f33b78ebf437df4ed87cb1fc174e5b07c97cb5f8.
