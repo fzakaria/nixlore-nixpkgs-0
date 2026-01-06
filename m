@@ -1,37 +1,57 @@
-From: "tm-drtina" <tm-drtina@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netsniff-ng: fix build with GCC 15
-Date: Tue, 06 Jan 2026 23:22:16 +0000
-Message-ID: <477587.c3716707937@nixpkgs.nixlore.dev>
-In-Reply-To: <477587@nixpkgs.nixlore.dev>
-References: <477587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Tue, 06 Jan 2026 23:22:32 +0000
+Message-ID: <477589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477587#issuecomment-3716707937
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A lot of juce based audio packages disable lto because they don't build otherwise.
+By using ``-ffat-lto-objects`` instead, we should get faster binaries.
+I've also compared the size of the resulting store paths for most of these packages, and each one I checked was smaller with ``-ffat-lto-objects``; so win-win.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 477587`
-Commit: [`f6f3c09830abe8589f931a05821599434276bb02`](https://github.com/NixOS/nixpkgs/commit/f6f3c09830abe8589f931a05821599434276bb02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6f3c09830abe8589f931a05821599434276bb02..pull/477587/head))
-Merge: [`db489a5525e2a03449ff40490876645763e0bc8f`](https://github.com/NixOS/nixpkgs/commit/db489a5525e2a03449ff40490876645763e0bc8f)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/tm-drtina/nixpkgs-review-gha/actions/runs/20765123932
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- netsniff-ng
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netsniff-ng
+GitHub: https://github.com/NixOS/nixpkgs/pull/477589
+base-commit: c0fc386a2f5f7027de84c302659f16c93f8da151
