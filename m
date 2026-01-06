@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] glslang: drop unused nativeBuildInputs
-Date: Tue, 06 Jan 2026 11:21:27 +0000
-Message-ID: <477412.patch.9ab760a94fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] glslang: change rev to tag
+Date: Tue, 06 Jan 2026 11:21:28 +0000
+Message-ID: <477412.patch.135884893385@nixpkgs.nixlore.dev>
 In-Reply-To: <477412@nixpkgs.nixlore.dev>
 References: <477412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477412/commits/9ab760a94fe7ed28e9e20275b0bf6df30685985d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477412/commits/1358848933851395cc6ae81c6931e7f1532f78fb
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/gl/glslang/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/gl/glslang/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gl/glslang/package.nix b/pkgs/by-name/gl/glslang/package.nix
-index 7a6bc8db8f66..0e1da5e5a81d 100644
+index 0e1da5e5a81d..5eadb09b215f 100644
 --- a/pkgs/by-name/gl/glslang/package.nix
 +++ b/pkgs/by-name/gl/glslang/package.nix
-@@ -2,9 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  bison,
-   cmake,
--  jq,
-   python3,
-   spirv-headers,
-   spirv-tools,
-@@ -29,8 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     python3
--    bison
--    jq
-   ];
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-cEREniYgSd62mnvKaQkgs69ETL5pLl5Gyv3hKOtSv3w=";
+   };
  
-   propagatedBuildInputs = [
