@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pdfminer-six: 20251107 -> 20251227
-Date: Mon, 05 Jan 2026 22:56:09 +0000
-Message-ID: <474685.merged.1767653769@nixpkgs.nixlore.dev>
-In-Reply-To: <474685@nixpkgs.nixlore.dev>
-References: <474685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] mpg123: 1.33.3 -> 1.33.4
+Date: Tue, 06 Jan 2026 00:45:25 +0000
+Message-ID: <474803.r3628884569@nixpkgs.nixlore.dev>
+In-Reply-To: <474803@nixpkgs.nixlore.dev>
+References: <474803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474685
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474803#pullrequestreview-3628884569
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae38ba9145eff6ae8605c3af626c9cd861363a92.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
