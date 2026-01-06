@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.preshed: 3.0.10 -> 3.0.12
-Date: Tue, 06 Jan 2026 20:36:14 +0000
-Message-ID: <476740.merged.1767731774@nixpkgs.nixlore.dev>
-In-Reply-To: <476740@nixpkgs.nixlore.dev>
-References: <476740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vytautassurvila.csharp-ls: 0.0.27 -> 0.0.28
+Date: Tue, 06 Jan 2026 20:40:27 +0000
+Message-ID: <476741.merged.1767732027@nixpkgs.nixlore.dev>
+In-Reply-To: <476741@nixpkgs.nixlore.dev>
+References: <476741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476741
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdcfc177e5bf0deeda62e1c8b067027683552e23.
+Merged into master as 88c52ef9fdb205cde2dca1d654a7204dda4db2a0.
