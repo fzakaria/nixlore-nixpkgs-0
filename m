@@ -1,48 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rumdl: 0.0.203 -> 0.0.213
-Date: Tue, 06 Jan 2026 18:09:28 +0000
-Message-ID: <477357.c3715755234@nixpkgs.nixlore.dev>
-In-Reply-To: <477357@nixpkgs.nixlore.dev>
-References: <477357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable on darwin
+Date: Tue, 06 Jan 2026 18:09:48 +0000
+Message-ID: <477359.c3715756532@nixpkgs.nixlore.dev>
+In-Reply-To: <477359@nixpkgs.nixlore.dev>
+References: <477359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477357#issuecomment-3715755234
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477359#issuecomment-3715756532
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477357`
-Commit: `9457d0593e6f216e4867804e2278728d8d6f21f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
+I've removed the unrelated formatting changes. I've moved the comment of mr source for the patch next to ./darwin.patch on line `36`. I've removed the commented code line which contained the deprecated "broken on darwin".
