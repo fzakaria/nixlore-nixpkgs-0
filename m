@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.botocore-stubs: 1.42.21 -> 1.42.22, python313Packages.boto3-stubs: 1.42.21 -> 1.42.22
-Date: Tue, 06 Jan 2026 08:12:14 +0000
-Message-ID: <477322.merged.1767687134@nixpkgs.nixlore.dev>
-In-Reply-To: <477322@nixpkgs.nixlore.dev>
-References: <477322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "vimPlugins.kulala.nvim: 5.3.3-unstable-2025-12-16 -> 5.3.3-unstable-2025-12-25"
+Date: Tue, 06 Jan 2026 08:12:29 +0000
+Message-ID: <477369.r3629888343@nixpkgs.nixlore.dev>
+In-Reply-To: <477369@nixpkgs.nixlore.dev>
+References: <477369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477322
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477369#pullrequestreview-3629888343
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cebe12818c8d0bdcb6c8981f583f51f0f1561d27.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
