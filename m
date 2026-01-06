@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openlist: 4.1.7 -> 4.1.8
-Date: Tue, 06 Jan 2026 16:37:17 +0000
-Message-ID: <477488.c3715408931@nixpkgs.nixlore.dev>
-In-Reply-To: <477488@nixpkgs.nixlore.dev>
-References: <477488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glslang: modernize
+Date: Tue, 06 Jan 2026 16:41:09 +0000
+Message-ID: <477412.rc2665551894@nixpkgs.nixlore.dev>
+In-Reply-To: <477412.rc2665418288@nixpkgs.nixlore.dev>
+References: <477412@nixpkgs.nixlore.dev> <477412.rc2665418288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477488#issuecomment-3715408931
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477412#discussion_r2665551894
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/pkgs/by-name/gl/glslang/package.nix b/pkgs/by-name/gl/glslang/package.nix
+> @@ -26,48 +24,32 @@ stdenv.mkDerivation rec {
+>      "dev"
+>    ];
+>  
+> -  # These get set at all-packages, keep onto them for child drvs
+> -  passthru = {
+> -    spirv-tools = spirv-tools;
+> -    spirv-headers = spirv-headers;
+> -  };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+The "keep them on for child derivations" comment makes me believe there exist derivations that refer to `glslang.spirv-tools` and `glslang.spirv-headers` and those will no longer resolve, leading to an eval failure.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+The way to do this nicely, maybe, is to keep the passthrough with a throw telling the story you tell in the previous comment, under `lib.optionalAttrs config.allowAliases`.
+
+What do you think?
