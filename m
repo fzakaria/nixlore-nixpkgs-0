@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nativefiledialog-extended: 1.2.1 -> 1.3.0
-Date: Tue, 06 Jan 2026 20:59:23 +0000
-Message-ID: <477549.patch.a2b7bc14838e@nixpkgs.nixlore.dev>
-In-Reply-To: <477549@nixpkgs.nixlore.dev>
-References: <477549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.70.1 -> 0.70.2
+Date: Tue, 06 Jan 2026 21:00:19 +0000
+Message-ID: <477259.r3632489243@nixpkgs.nixlore.dev>
+In-Reply-To: <477259@nixpkgs.nixlore.dev>
+References: <477259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477549/commits/a2b7bc14838e8d342aeac724ff0f2d0fae160574
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477259#pullrequestreview-3632489243
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nativefiledialog-extended/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/nativefiledialog-extended/package.nix b/pkgs/by-name/na/nativefiledialog-extended/package.nix
-index d9ff1ca3b206..4e42acaf486e 100644
---- a/pkgs/by-name/na/nativefiledialog-extended/package.nix
-+++ b/pkgs/by-name/na/nativefiledialog-extended/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nativefiledialog-extended";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "btzy";
-     repo = "nativefiledialog-extended";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GwT42lMZAAKSJpUJE6MYOpSLKUD5o9nSe9lcsoeXgJY=";
-+    hash = "sha256-JrwJP7zt/4oW4OQHCEM23k+zm6j1AVglGJowwkWc29k=";
-   };
- 
-   outputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
