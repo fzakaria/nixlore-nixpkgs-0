@@ -1,17 +1,19 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.53.0 -> 0.54.1
-Date: Mon, 05 Jan 2026 16:58:51 +0000
-Message-ID: <473171.r3627667308@nixpkgs.nixlore.dev>
-In-Reply-To: <473171@nixpkgs.nixlore.dev>
-References: <473171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thunderbird: add languagePacks config
+Date: Tue, 06 Jan 2026 02:14:43 +0000
+Message-ID: <473129.c3712831535@nixpkgs.nixlore.dev>
+In-Reply-To: <473129@nixpkgs.nixlore.dev>
+References: <473129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473171#pullrequestreview-3627667308
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473129#issuecomment-3712831535
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I do not use the NixOS module to configure Thunderbird so I can't really comment on whether it works. But the PR seems to be an honest replication of the Firefox PR.
 
-Reviewed-by: nokazn <nokazn@users.noreply.github.com>
+I'd prefer if the list of languages would be fetched with an update script instead of requiring an update if/when a new language is added or removed. But Firefox module doesn't do it this way either, so probably not a blocker.
+
+I hope someone more knowledgeable chimes in here though.
