@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl-impersonate: 1.2.0 -> 1.4.2
-Date: Tue, 06 Jan 2026 06:20:46 +0000
-Message-ID: <477365.reopened.1767680446@nixpkgs.nixlore.dev>
-In-Reply-To: <477365@nixpkgs.nixlore.dev>
-References: <477365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rumdl: 0.0.203 -> 0.0.213
+Date: Tue, 06 Jan 2026 06:33:38 +0000
+Message-ID: <477357.r3629611570@nixpkgs.nixlore.dev>
+In-Reply-To: <477357@nixpkgs.nixlore.dev>
+References: <477357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477365
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477357#pullrequestreview-3629611570
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Built and ran successfully on `aarch64-darwin` 👍
+
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
