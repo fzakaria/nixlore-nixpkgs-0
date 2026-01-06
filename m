@@ -1,31 +1,27 @@
-From: "chordtoll" <git@chordtoll.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ppl: switch to new mirror
-Date: Tue, 06 Jan 2026 04:04:07 +0000
-Message-ID: <477350.patch.971a6b027beb@nixpkgs.nixlore.dev>
-In-Reply-To: <477350@nixpkgs.nixlore.dev>
-References: <477350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmal: init at 1.0.2
+Date: Tue, 06 Jan 2026 04:06:13 +0000
+Message-ID: <477163.c3713026481@nixpkgs.nixlore.dev>
+In-Reply-To: <477163@nixpkgs.nixlore.dev>
+References: <477163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477350/commits/971a6b027bebf7b2f8c1e2bd1c76119e1751a303
-X-GitHub-Login: chordtoll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477163#issuecomment-3713026481
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pp/ppl/package.nix b/pkgs/by-name/pp/ppl/package.nix
-index d02dd8dd787a..344eebad0d88 100644
---- a/pkgs/by-name/pp/ppl/package.nix
-+++ b/pkgs/by-name/pp/ppl/package.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-   inherit version;
- 
-   src = fetchurl {
--    url = "http://bugseng.com/products/ppl/download/ftp/releases/${version}/ppl-${version}.tar.bz2";
-+    url = "https://mirror.metanet.ch/sage/spkg/upstream/ppl/ppl-${version}.tar.bz2";
-     sha256 = "1wgxcbgmijgk11df43aiqfzv31r3bkxmgb4yl68g21194q60nird";
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477163`
+Commit: `a1e326691cdc9b965bffe5c0187a454a84de3ef8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gitmal
