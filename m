@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: 0.9.0 -> 0.10.0
-Date: Tue, 06 Jan 2026 09:41:23 +0000
-Message-ID: <477395.r3630200411@nixpkgs.nixlore.dev>
-In-Reply-To: <477395@nixpkgs.nixlore.dev>
-References: <477395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] direwolf-unstable: 1.8.1-unstable-2025-12-28 -> 1.8.1-unstable-2026-01-03
+Date: Tue, 06 Jan 2026 09:43:31 +0000
+Message-ID: <477397.merged.1767692611@nixpkgs.nixlore.dev>
+In-Reply-To: <477397@nixpkgs.nixlore.dev>
+References: <477397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477395#pullrequestreview-3630200411
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477397
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Merged into release-25.11 as f73b602d4979b3e0808ab162a069513caff40464.
