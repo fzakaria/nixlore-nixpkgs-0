@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.104 -> 1.105.3
-Date: Tue, 06 Jan 2026 09:28:38 +0000
-Message-ID: <477125.c3713894405@nixpkgs.nixlore.dev>
-In-Reply-To: <477125@nixpkgs.nixlore.dev>
-References: <477125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] direwolf-unstable: 1.8.1-unstable-2025-12-28 -> 1.8.1-unstable-2026-01-03
+Date: Tue, 06 Jan 2026 09:28:44 +0000
+Message-ID: <477397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477125#issuecomment-3713894405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477397
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.11`, triggered by a label in #477035.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-477125-to-release-25.11 origin/release-25.11
-cd .worktree/backport-477125-to-release-25.11
-git switch --create backport-477125-to-release-25.11
-git cherry-pick -x 88012eed12eb0ea8f0d53bbd5457396e55f77f7a
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477397
+base-commit: 1f891009ab6993a94ca1761e9cb3ff83ccbbf8be
