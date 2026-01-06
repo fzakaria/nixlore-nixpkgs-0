@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vytautassurvila.csharp-ls: 0.0.27 -> 0.0.28
-Date: Tue, 06 Jan 2026 20:40:27 +0000
-Message-ID: <476741.merged.1767732027@nixpkgs.nixlore.dev>
-In-Reply-To: <476741@nixpkgs.nixlore.dev>
-References: <476741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airos: 0.6.0 -> 0.6.1
+Date: Tue, 06 Jan 2026 20:40:46 +0000
+Message-ID: <476744.merged.1767732046@nixpkgs.nixlore.dev>
+In-Reply-To: <476744@nixpkgs.nixlore.dev>
+References: <476744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476744
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88c52ef9fdb205cde2dca1d654a7204dda4db2a0.
+Merged into master as a1bf82dec20bff3058a7397f93c15a60506cdd22.
