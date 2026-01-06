@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildPython*`: Document arguments unable to reference directly from `finalAttrs`
-Date: Tue, 06 Jan 2026 20:07:57 +0000
-Message-ID: <477007.c3716136424@nixpkgs.nixlore.dev>
-In-Reply-To: <477007@nixpkgs.nixlore.dev>
-References: <477007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upcloud-cli: 3.26.0 -> 3.27.0
+Date: Tue, 06 Jan 2026 20:08:01 +0000
+Message-ID: <476557.r3632323726@nixpkgs.nixlore.dev>
+In-Reply-To: <476557@nixpkgs.nixlore.dev>
+References: <476557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477007#issuecomment-3716136424
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476557#pullrequestreview-3632323726
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh i thought only `format = "setuptools" was deprecated 🤔
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
