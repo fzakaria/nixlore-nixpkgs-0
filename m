@@ -1,73 +1,182 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-alembic: 3.1.1 -> 3.2.0
-Date: Tue, 06 Jan 2026 00:16:25 +0000
-Message-ID: <477288.c3712552800@nixpkgs.nixlore.dev>
-In-Reply-To: <477288@nixpkgs.nixlore.dev>
-References: <477288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
+Date: Tue, 06 Jan 2026 00:17:22 +0000
+Message-ID: <477297.c3712554677@nixpkgs.nixlore.dev>
+In-Reply-To: <477297@nixpkgs.nixlore.dev>
+References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477288#issuecomment-3712552800
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297#issuecomment-3712554677
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#477288](https://github.com/NixOS/nixpkgs/pull/477288)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 477288`
-Commit: [`fc8bdeed7f4a1fe0a8a7ee76456566f83c456bd0`](https://github.com/NixOS/nixpkgs/commit/fc8bdeed7f4a1fe0a8a7ee76456566f83c456bd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc8bdeed7f4a1fe0a8a7ee76456566f83c456bd0..pull/477288/head))
-Merge: [`ad7a79a2df7bbc67c0c4a2886f4c9424b59cada0`](https://github.com/NixOS/nixpkgs/commit/ad7a79a2df7bbc67c0c4a2886f4c9424b59cada0)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20730224659
+Command: `nixpkgs-review pr 477297`
+Commit: `23b3b499973558c993a8774d06b31753123e126c`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- canaille
-- canaille.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- python314Packages.spyder
+- python314Packages.spyder.dist
+- spyder
+- spyder.dist
 
-  :white_check_mark: 4 packages built:
+  :x: 4 packages failed to build:
 
-- python313Packages.flask-alembic
-- python313Packages.flask-alembic.dist
-- python314Packages.flask-alembic
-- python314Packages.flask-alembic.dist
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- python314Packages.atopile
+- python314Packages.atopile.dist
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python314Packages.python-lsp-ruff
+- python314Packages.python-lsp-ruff.dist
+- textlsp
+- textlsp.dist
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- canaille
-- canaille.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- python314Packages.spyder
+- python314Packages.spyder.dist
+- spyder
+- spyder.dist
 
-  :white_check_mark: 4 packages built:
+  :x: 4 packages failed to build:
 
-- python313Packages.flask-alembic
-- python313Packages.flask-alembic.dist
-- python314Packages.flask-alembic
-- python314Packages.flask-alembic.dist
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- python314Packages.atopile
+- python314Packages.atopile.dist
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python314Packages.python-lsp-ruff
+- python314Packages.python-lsp-ruff.dist
+- textlsp
+- textlsp.dist
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.flask-alembic
-- python313Packages.flask-alembic.dist
-- python314Packages.flask-alembic
-- python314Packages.flask-alembic.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python314Packages.python-lsp-ruff
+- python314Packages.python-lsp-ruff.dist
+- textlsp
+- textlsp.dist
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.flask-alembic
-- python313Packages.flask-alembic.dist
-- python314Packages.flask-alembic
-- python314Packages.flask-alembic.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python314Packages.python-lsp-ruff
+- python314Packages.python-lsp-ruff.dist
+- textlsp
+- textlsp.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+atopile
+<pre>  /nix/store/4kapcnqd68677nfyqzkdyszxlqzp1bz8-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 1e-12 cannot be exactly represented as a decimal with places=12
+    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/4kapcnqd68677nfyqzkdyszxlqzp1bz8-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -1e-12 cannot be exactly represented as a decimal with places=12
+    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/4kapcnqd68677nfyqzkdyszxlqzp1bz8-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 0.1 cannot be exactly represented as a decimal with places=12
+    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/4kapcnqd68677nfyqzkdyszxlqzp1bz8-python3.13-hypothesis-6.145.1/lib/python3.13/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -0.1 cannot be exactly represented as a decimal with places=12
+    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - hypothesis.errors.FlakyStrategyDefinition: Inconsistent data generation! Data generation behaved differently between different runs. Is your data generation depending on external state?
+ERROR test/test_lsp_completion.py
+= 1 failed, 1309 passed, 26 skipped, 21 xfailed, 4 warnings, 1 error in 25.33s =</pre>
+
+python314Packages.atopile
+<pre>  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 1e-12 cannot be exactly represented as a decimal with places=12
+    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -1e-12 cannot be exactly represented as a decimal with places=12
+    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 0.1 cannot be exactly represented as a decimal with places=12
+    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/sns1drfdykbcz3rsyrl0lqpq6wz527z4-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -0.1 cannot be exactly represented as a decimal with places=12
+    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+ERROR test/test_lsp_completion.py
+= 1 failed, 1309 passed, 26 skipped, 21 xfailed, 4 warnings, 1 error in 31.70s =</pre>
+
+---
+
+Error logs: `aarch64-linux`
+
+python314Packages.atopile
+<pre>  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 1e-12 cannot be exactly represented as a decimal with places=12
+    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -1e-12 cannot be exactly represented as a decimal with places=12
+    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1776: HypothesisDeprecationWarning: 0.1 cannot be exactly represented as a decimal with places=12
+    min_value = _as_finite_decimal(min_value, &quot;min_value&quot;, allow_infinity, places)
+
+test/core/solver/test_literal_folding.py::test_can_evaluate_literals
+  /nix/store/pws9162yfbsqy6mach0ln9j588nd1wmk-python3.14-hypothesis-6.145.1/lib/python3.14/site-packages/hypothesis/strategies/_internal/core.py:1777: HypothesisDeprecationWarning: -0.1 cannot be exactly represented as a decimal with places=12
+    max_value = _as_finite_decimal(max_value, &quot;max_value&quot;, allow_infinity, places)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/core/solver/test_literal_folding.py::test_can_evaluate_literals - ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+ERROR test/test_lsp_completion.py
+= 1 failed, 1309 passed, 26 skipped, 21 xfailed, 4 warnings, 1 error in 73.24s (0:01:13) =</pre>
