@@ -1,15 +1,15 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: epsonscan2
-Date: Tue, 06 Jan 2026 17:45:22 +0000
-Message-ID: <477500.closed.1767721522@nixpkgs.nixlore.dev>
-In-Reply-To: <477500@nixpkgs.nixlore.dev>
-References: <477500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruijn: 0-unstable-2025-11-01 -> 0-unstable-2025-12-07, remove version override
+Date: Tue, 06 Jan 2026 17:47:25 +0000
+Message-ID: <477471.merged.1767721645@nixpkgs.nixlore.dev>
+In-Reply-To: <477471@nixpkgs.nixlore.dev>
+References: <477471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477500
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477471
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Merged into master as a746b2c740665451bcc0c268d84ff392774c1d74.
