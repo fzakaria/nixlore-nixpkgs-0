@@ -1,17 +1,51 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasticscm-client-gui-unwrapped: 11.0.16.9791 -> 11.0.16.9843, plasticscm-client-core-unwrapped: 11.0.16.9791 -> 11.0.16.9843, plasticscm-theme: 11.0.16.9791 -> 11.0.16.9843
-Date: Tue, 06 Jan 2026 15:52:50 +0000
-Message-ID: <477013.c3715237218@nixpkgs.nixlore.dev>
-In-Reply-To: <477013@nixpkgs.nixlore.dev>
-References: <477013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 6.2.4->6.3.10
+Date: Tue, 06 Jan 2026 16:25:50 +0000
+Message-ID: <476590.c3715361478@nixpkgs.nixlore.dev>
+In-Reply-To: <476590@nixpkgs.nixlore.dev>
+References: <476590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477013#issuecomment-3715237218
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476590#issuecomment-3715361478
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! The packages are currently suffering from some unforeseen reproducibility issues. It turns out `.deb` archive contains trivial metadata files that slightly changes between releases, even within the same version. See here for details: https://github.com/NixOS/nixpkgs/issues/476860#issuecomment-3715218726.
+## `nixpkgs-review` result
 
-So ideally, I'll try to address that first before the packages are updated.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476590`
+Commit: [`379f0cd70b8b451b26e8146a25f6ee7f09f56042`](https://github.com/NixOS/nixpkgs/commit/379f0cd70b8b451b26e8146a25f6ee7f09f56042) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/379f0cd70b8b451b26e8146a25f6ee7f09f56042..pull/476590/head))
+Merge: [`da62fdf2e4f8883c783d25bfd31c8452254804af`](https://github.com/NixOS/nixpkgs/commit/da62fdf2e4f8883c783d25bfd31c8452254804af)
+
+Logs: https://github.com/s0me1newithhand7s/nixpkgs-review-gha/actions/runs/20750695682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ayugram-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ayugram-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ayugram-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ayugram-desktop
