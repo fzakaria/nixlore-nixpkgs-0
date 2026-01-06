@@ -1,29 +1,30 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg-323: init at 1.0.1
-Date: Tue, 06 Jan 2026 19:47:13 +0000
-Message-ID: <477282.rc2666086177@nixpkgs.nixlore.dev>
-In-Reply-To: <477282.rc2666046930@nixpkgs.nixlore.dev>
-References: <477282@nixpkgs.nixlore.dev> <477282.rc2666046930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cleanvision: 0.3.6 -> 0.3.7
+Date: Tue, 06 Jan 2026 19:47:35 +0000
+Message-ID: <477316.c3716073578@nixpkgs.nixlore.dev>
+In-Reply-To: <477316@nixpkgs.nixlore.dev>
+References: <477316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477282#discussion_r2666086177
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477316#issuecomment-3716073578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sg/sg-323/package.nix b/pkgs/by-name/sg/sg-323/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    fetchSubmodules = true;
-> +    hash = "sha256-DvA9Y7eAG0pWLmHEZmJlo0JLU+0B4c8rlkX1bbVcnL8=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    # writableTmpDirAsHomeHook # fontconfig cache
+## `nixpkgs-review` result
 
-Oh, sorry, my bad.
-That was a leftover from the qdelay PR.
-Gone now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477316`
+Commit: `5a58f21e1c44cb12e99629545c415826c20f9835`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cleanvision
+- python313Packages.cleanvision.dist
+- python314Packages.cleanvision
+- python314Packages.cleanvision.dist
