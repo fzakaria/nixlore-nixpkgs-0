@@ -1,76 +1,55 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asciidoctor-with-extensions: add 'text-hyphen' gem
-Date: Tue, 06 Jan 2026 18:52:50 +0000
-Message-ID: <477518.patch.2da1afa6a892@nixpkgs.nixlore.dev>
-In-Reply-To: <477518@nixpkgs.nixlore.dev>
-References: <477518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.go-nvim: add guihua-lua to dependencies
+Date: Tue, 06 Jan 2026 18:53:48 +0000
+Message-ID: <477519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477518/commits/2da1afa6a892e62d5d96ddb754567cfe001c28f0
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477519
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to control hyphenation in the PDF backend[1], or else:
+Fixes https://github.com/NixOS/nixpkgs/issues/476883
 
-  asciidoctor: WARNING: optional gem 'text-hyphen' is not available (reason: cannot load 'text/hyphen'). Functionality disabled.
+## Things done
 
-[1] https://docs.asciidoctor.org/pdf-converter/latest/asciidoc-attributes/
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/as/asciidoctor-with-extensions/Gemfile    |  1 +
- .../as/asciidoctor-with-extensions/Gemfile.lock        |  2 ++
- pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix | 10 ++++++++++
- 3 files changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-index 1aa6e1cd4dc3..148ef6846b2b 100644
---- a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-@@ -11,4 +11,5 @@ gem 'asciidoctor-revealjs'
- gem 'coderay'
- gem 'pygments.rb'
- gem 'rouge'
-+gem 'text-hyphen'
- gem 'tilt'
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-index c9222a82c88e..38b0dcc0a794 100644
---- a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-@@ -128,6 +128,7 @@ GEM
-       rb-fsevent (~> 0.9, >= 0.9.4)
-       rb-inotify (~> 0.9, >= 0.9.7)
-     stringio (3.1.8)
-+    text-hyphen (1.5.0)
-     thread_safe (0.3.6)
-     tilt (2.6.1)
-     time (0.4.1)
-@@ -153,6 +154,7 @@ DEPENDENCIES
-   coderay
-   pygments.rb
-   rouge
-+  text-hyphen
-   tilt
- 
- BUNDLED WITH
-diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix b/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-index bc1f0bc87758..9b396bb6b7b0 100644
---- a/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-+++ b/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-@@ -666,6 +666,16 @@
-     };
-     version = "3.1.8";
-   };
-+  text-hyphen = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "01js0wxz84cc5hzxgqbcqnsa0y6crhdi6plmgkzyfm55p0rlajn4";
-+      type = "gem";
-+    };
-+    version = "1.5.0";
-+  };
-   thread_safe = {
-     groups = [ "default" ];
-     platforms = [ ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477519
+base-commit: c3aac646ab32b9a0f5ece11efcb74f0b6871c633
