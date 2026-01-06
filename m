@@ -1,53 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.atopile: fix build with pygls v2
-Date: Tue, 06 Jan 2026 09:58:00 +0000
-Message-ID: <477400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.atopile: fix build with pygls v2
+Date: Tue, 06 Jan 2026 09:58:01 +0000
+Message-ID: <477400.patch.4eec23626fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <477400@nixpkgs.nixlore.dev>
+References: <477400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477400/commits/4eec23626fdc0aef0bfa3b2c92749f09494506e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/atopile/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477400
-base-commit: e0bb389fe2b2ed22a57cad61abc51f954156f7d2
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+index 84740274334a..29efa818ec59 100644
+--- a/pkgs/development/python-modules/atopile/default.nix
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   cmake,
+   ninja,
+@@ -75,6 +76,14 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "migrate-to-pygls-v2.patch";
++      url = "https://github.com/atopile/atopile/pull/1533.patch";
++      hash = "sha256-yyRtYFwwcwliz38l7WkzT+zvi+uxWzHdZ06cl8q09Ec=";
++    })
++  ];
++
+   build-system = [
+     hatchling
+     scikit-build-core
