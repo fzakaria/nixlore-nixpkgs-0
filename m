@@ -1,34 +1,51 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcalc: fix build with GCC 15
-Date: Tue, 06 Jan 2026 14:23:47 +0000
-Message-ID: <477450.patch.4b9dc0116fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <477450@nixpkgs.nixlore.dev>
-References: <477450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon-buggy: fix build with GCC 15
+Date: Tue, 06 Jan 2026 14:24:22 +0000
+Message-ID: <477444.c3714900147@nixpkgs.nixlore.dev>
+In-Reply-To: <477444@nixpkgs.nixlore.dev>
+References: <477444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477450/commits/4b9dc0116fe69b880b7b4b7f37552de9bc7a91aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477444#issuecomment-3714900147
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcalc/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pc/pcalc/package.nix b/pkgs/by-name/pc/pcalc/package.nix
-index 2cecb56e3d01..b59ed2da4bd6 100644
---- a/pkgs/by-name/pc/pcalc/package.nix
-+++ b/pkgs/by-name/pc/pcalc/package.nix
-@@ -17,6 +17,11 @@ stdenv.mkDerivation {
-     sha256 = "sha256-m4xdsEJGKxLgp/d5ipxQ+cKG3z7rlvpPL6hELnDu6Hk=";
-   };
- 
-+  # Since C23, coercing functions with different parameter lists to a function pointer with no
-+  # parameter specified triggers a hard error: `symbol.c:92:22: error: initialization of
-+  # 'int (*)(void)' from incompatible pointer type 'int (*)(double)' [-Wincompatible-pointer-types]`
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   makeFlags = [ "DESTDIR= BINDIR=$(out)/bin" ];
-   nativeBuildInputs = [
-     bison
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477444`
+Commit: [`f834e66c7c04deddddcd38191a1c3c18833264d2`](https://github.com/NixOS/nixpkgs/commit/f834e66c7c04deddddcd38191a1c3c18833264d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f834e66c7c04deddddcd38191a1c3c18833264d2..pull/477444/head))
+Merge: [`6831ea6502c672fa81aa498470f975affdfcf10d`](https://github.com/NixOS/nixpkgs/commit/6831ea6502c672fa81aa498470f975affdfcf10d)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/20750650126
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moon-buggy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moon-buggy
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- moon-buggy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- moon-buggy
