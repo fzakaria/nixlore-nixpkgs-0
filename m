@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] auto-multiple-choice: fix dependencies and $TEXINPUTS
-Date: Tue, 06 Jan 2026 13:11:27 +0000
-Message-ID: <476948.c3714646376@nixpkgs.nixlore.dev>
-In-Reply-To: <476948@nixpkgs.nixlore.dev>
-References: <476948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: 14.1 -> 15.0
+Date: Tue, 06 Jan 2026 13:22:31 +0000
+Message-ID: <476640.c3714681252@nixpkgs.nixlore.dev>
+In-Reply-To: <476640@nixpkgs.nixlore.dev>
+References: <476640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476948#issuecomment-3714646376
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476640#issuecomment-3714681252
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is fine if the changes are small/uncontroversial. If they need more discussion, they'll block this PR which you may not want.
+> Can you update the `meta.changelog`? The current one is a 404, just change the `.txt` to `.md`.
 
-Still, must be a separate commit per change.
+Done.
