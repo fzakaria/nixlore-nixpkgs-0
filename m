@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flow: update, cleanup, fix
-Date: Tue, 06 Jan 2026 22:38:19 +0000
-Message-ID: <477168.c3716617230@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 22:38:33 +0000
+Message-ID: <477168.c3716617766@nixpkgs.nixlore.dev>
 In-Reply-To: <477168@nixpkgs.nixlore.dev>
 References: <477168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477168#issuecomment-3716617230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477168#issuecomment-3716617766
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
