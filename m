@@ -1,19 +1,53 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "vendion" <vendion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: failed to start transient service unit - invalid environment block
-Date: Tue, 06 Jan 2026 15:33:03 +0000
-Message-ID: <476801.c3715151059@nixpkgs.nixlore.dev>
-In-Reply-To: <476801@nixpkgs.nixlore.dev>
-References: <476801@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimplugin-go.nvim
+Date: Tue, 06 Jan 2026 15:33:23 +0000
+Message-ID: <476883.c3715152320@nixpkgs.nixlore.dev>
+In-Reply-To: <476883@nixpkgs.nixlore.dev>
+References: <476883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476801#issuecomment-3715151059
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476883#issuecomment-3715152320
+X-GitHub-Login: vendion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we shouldn't use `systemd-run` for this particular case to be honest. `systemd-run` is supposed to be used when we want to switch inside a NixOS system only, but your case is a corner case (during NixOS lustrate process).
+I took a stab at trying to package `guihua.lua`, but `vimplugin-go.nvim` still fails to build.
 
-I am not sure if I want in this case to:
-- Add a flag to run activation without `systemd-run` (like we do for the fallback case)
-- Detect if the target host system is running NixOS
+```nix
+{ pkgs }:
+pkgs.vimUtils.buildVimPlugin {
+  pname = "guihua-lua";
+  version = "2025-11-12";
+  src = pkgs.fetchFromGitHub {
+    owner = "ray-x";
+    repo = "guihua.lua";
+    rev = "master";
+    hash = "sha256-9iFqh12orsGnQniDloO+aXoBYuTqOW4pGHi3LBB2m4Q=";
+  };
+
+  buildPhase = ''
+    cd lua/fzy
+    make
+    cd ../..
+  '';
+
+  nvimSkipModule = [
+    "fzy.fzy-lua-native"
+    "guihua.ts_obsolete.fold"
+    "guihua.ts_obsolete.locals"
+    "guihua.ts_obsolete.parsers"
+    "guihua.ts_obsolete.query"
+    "guihua.ts_obsolete.ts_utils"
+    "guihua.ts_obsolete.tsrange"
+  ];
+}
+```
+
+```
+> Require check failed for the following modules:
+>   - go.fixplurals
+>   - go.ts.utils
+>
+> Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
+```
