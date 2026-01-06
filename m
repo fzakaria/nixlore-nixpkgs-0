@@ -1,61 +1,56 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.11] k3s: update all packages
-Date: Tue, 06 Jan 2026 10:58:41 +0000
-Message-ID: <477410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] k3s: adapt variable names in update script
+Date: Tue, 06 Jan 2026 10:58:42 +0000
+Message-ID: <477410.patch.05b995aa7929@nixpkgs.nixlore.dev>
+In-Reply-To: <477410@nixpkgs.nixlore.dev>
+References: <477410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477410/commits/05b995aa79294ba9dcc25066b64835a1daa8b76a
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Upstream removed remaining references to drone, leading to changed
+variable names in `scripts/git_version.sh`.
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/476287. The changes to the builder lead to eval errors for the EOL package `k3s_1_31`. This adds variables to make the build theoretically work, however, the version check hook also fails with the new builder.
+See
+https://github.com/k3s-io/k3s/commit/96ed4393c11c88d54e5a2dc19d3d79aedf6561f2
 
-As a result, `k3s_1_31` is now also marked as broken. The package can be built if the version check hook is removed from `builder.nix`.
-
-Replaces https://github.com/NixOS/nixpkgs/pull/477079
-
-@NixOS/k3s
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit d1ed69618868c9a40e57ab0dde481f7492cc5c9d)
 ---
+ pkgs/applications/networking/cluster/k3s/builder.nix      | 4 ++--
+ pkgs/applications/networking/cluster/k3s/update-script.sh | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477410
-base-commit: 4fc081cfc6b71d5a524be3bafad8323929518e26
+diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+index 731e1e5955f8..fd968e386bbe 100644
+--- a/pkgs/applications/networking/cluster/k3s/builder.nix
++++ b/pkgs/applications/networking/cluster/k3s/builder.nix
+@@ -426,8 +426,8 @@ buildGoModule (finalAttrs: {
+     rsync -a --no-perms --chmod u=rwX ${k3sRoot}/etc/ ./etc/
+ 
+     export ARCH=$GOARCH
+-    export DRONE_TAG="v${k3sVersion}"
+-    export DRONE_COMMIT="${k3sCommit}"
++    export TAG="v${k3sVersion}"
++    export GITHUB_SHA="${k3sCommit}"
+     # use ./scripts/package-cli to run 'go generate' + 'go build'
+ 
+     ./scripts/package-cli
+diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+index aced5253abf1..ac4209ee8490 100755
+--- a/pkgs/applications/networking/cluster/k3s/update-script.sh
++++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
+@@ -35,8 +35,8 @@ K3S_REPO_SHA256=${PREFETCH_META%$'\n'*}
+ 
+ cd "$K3S_STORE_PATH"
+ # Set the DRONE variables as they are expected to be set in version.sh
+-DRONE_TAG="$LATEST_TAG_NAME"
+-DRONE_COMMIT="$K3S_COMMIT"
++TAG="$LATEST_TAG_NAME"
++GITHUB_SHA="$K3S_COMMIT"
+ NO_DAPPER="" # Source git_version.sh in scripts/version.sh#L8
+ source "${K3S_STORE_PATH}/scripts/version.sh"
+ 
