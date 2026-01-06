@@ -1,18 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.20.8 -> 0.21.0
-Date: Tue, 06 Jan 2026 22:23:44 +0000
-Message-ID: <475256.c3716582462@nixpkgs.nixlore.dev>
-In-Reply-To: <475256@nixpkgs.nixlore.dev>
-References: <475256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sidplayfp: 2.15.2 -> 2.16.0
+Date: Tue, 06 Jan 2026 23:23:04 +0000
+Message-ID: <475268.c3716709738@nixpkgs.nixlore.dev>
+In-Reply-To: <475268@nixpkgs.nixlore.dev>
+References: <475268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475256#issuecomment-3716582462
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475268#issuecomment-3716709738
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would there even be one now all the development effort is on the go rewrite?
+## `nixpkgs-review` result
 
-I mean, if mautrix-telegram switches the language, then of course we can just go through with merging.
-But doing this right now doesn't make any sense if the consumers in nixpkgs are all broken by that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475268`
+Commit: `832eadfa8bdf6c73334ece81b75ba56d12d0fe8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- sidplayfp
+
+---
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-475268]$ sidplayfp ~/Downloads/I_Dug_Some_Graves_Youll_Never_Find.sid 
++------------------------------------------------------+
+|  SIDPLAYFP - Music Player and C64 SID Chip Emulator  |
+|       Sidplayfp V2.16.0, Libsidplayfp V2.16.0        |
++------------------------------------------------------+
+| Title        : I Dug Graves You'll Never Find        |
+| Author       : Sascha Zeidler (Linus)                |
+| Released     : 2017 MultiStyle Labs                  |
++------------------------------------------------------+
+| Playlist     : 1/1 (tune 1/1[1])                     |
+| Song Length  : NO SLDB                               |
++------------------------------------------------------+
+| Kernal ROM   : None - Some tunes may not play!       |
+| BASIC ROM    : None - Basic tunes will not play!     |
+| Chargen ROM  : None                                  |
++------------------------------------------------------+
+Playing, press ESC to stop...00:02
+```
