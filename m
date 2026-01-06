@@ -1,17 +1,15 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] openlist: 4.1.7 -> 4.1.8
-Date: Tue, 06 Jan 2026 16:32:31 +0000
-Message-ID: <477488.r3631594991@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 16:32:39 +0000
+Message-ID: <477488.c3715388646@nixpkgs.nixlore.dev>
 In-Reply-To: <477488@nixpkgs.nixlore.dev>
 References: <477488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477488#pullrequestreview-3631594991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477488#issuecomment-3715388646
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
