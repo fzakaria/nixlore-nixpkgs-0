@@ -1,30 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.myst-parser: fix build, cleanup
-Date: Tue, 06 Jan 2026 09:57:45 +0000
-Message-ID: <477399.c3714017142@nixpkgs.nixlore.dev>
-In-Reply-To: <477399@nixpkgs.nixlore.dev>
-References: <477399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1767172180-g2c9ff0 -> 0.0.1767672851-gfc2f63
+Date: Tue, 06 Jan 2026 09:57:54 +0000
+Message-ID: <477361.r3630265473@nixpkgs.nixlore.dev>
+In-Reply-To: <477361@nixpkgs.nixlore.dev>
+References: <477361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477399#issuecomment-3714017142
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477361#pullrequestreview-3630265473
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 477399 --package python314Packages.myst-parser --package python313Packages.myst-parser`
-Commit: `fe701ec4b91310291953dfc4f413ebde75fefd49`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.myst-parser
-- python313Packages.myst-parser.dist (python313Packages.myst-parser.dist.dist)
-- python314Packages.myst-parser
-- python314Packages.myst-parser.dist (python314Packages.myst-parser.dist.dist)
+Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
