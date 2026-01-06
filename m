@@ -1,17 +1,28 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: include nativeHostMessaging
-Date: Tue, 06 Jan 2026 17:32:43 +0000
-Message-ID: <475883.c3715631850@nixpkgs.nixlore.dev>
-In-Reply-To: <475883@nixpkgs.nixlore.dev>
-References: <475883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epsonscan2: 6.7.70.0-01-2025 -> 6.7.90.0-2026-01
+Date: Tue, 06 Jan 2026 17:36:53 +0000
+Message-ID: <475916.c3715646066@nixpkgs.nixlore.dev>
+In-Reply-To: <475916@nixpkgs.nixlore.dev>
+References: <475916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475883#issuecomment-3715631850
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475916#issuecomment-3715646066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great addition. It does indeed work. Thank you.
+@james-atkins wants to merge this PR.
 
-Just realized I forgot to mark as tested. Oops.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: james-atkins is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: james-atkins is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
