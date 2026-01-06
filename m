@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treemd: 0.5.4 -> 0.5.5
-Date: Tue, 06 Jan 2026 20:38:29 +0000
-Message-ID: <477545.patch.a84ef31402d0@nixpkgs.nixlore.dev>
-In-Reply-To: <477545@nixpkgs.nixlore.dev>
-References: <477545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.243.0 -> 1.244.0
+Date: Tue, 06 Jan 2026 20:39:50 +0000
+Message-ID: <477536.merged.1767731990@nixpkgs.nixlore.dev>
+In-Reply-To: <477536@nixpkgs.nixlore.dev>
+References: <477536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477545/commits/a84ef31402d045d5969cdc86531804799177d735
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477536
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/treemd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tr/treemd/package.nix b/pkgs/by-name/tr/treemd/package.nix
-index 3048289a2380..97b587c28717 100644
---- a/pkgs/by-name/tr/treemd/package.nix
-+++ b/pkgs/by-name/tr/treemd/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "treemd";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "Epistates";
-     repo = "treemd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EIAKppVPPSQWH+2jX/z4Wdc9qm09THEnD3J1erva1lY=";
-+    hash = "sha256-WpZBV9OarbcTw4QaXz8AkxuihgGAomWgcW+dHAOErY4=";
-   };
- 
--  cargoHash = "sha256-OtHwKp3uTYDZMyl0/hNw83VwGMIh2WrWkU+nC8JShAw=";
-+  cargoHash = "sha256-u/u+z2dFD6Pswin4JQCQZ0NBjvcEcbkAur18QClmkd8=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Merged into master as 127a1c74ab6daab40f5a77399c2cfb4fe8ee3440.
