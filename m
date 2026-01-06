@@ -1,28 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glslang: modernize
-Date: Tue, 06 Jan 2026 16:24:27 +0000
-Message-ID: <477412.rc2665496400@nixpkgs.nixlore.dev>
-In-Reply-To: <477412.rc2665418288@nixpkgs.nixlore.dev>
-References: <477412@nixpkgs.nixlore.dev> <477412.rc2665418288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.20.61 -> 2.20.65
+Date: Tue, 06 Jan 2026 16:25:11 +0000
+Message-ID: <477484.c3715358780@nixpkgs.nixlore.dev>
+In-Reply-To: <477484@nixpkgs.nixlore.dev>
+References: <477484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477412#discussion_r2665496400
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477484#issuecomment-3715358780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glslang/package.nix b/pkgs/by-name/gl/glslang/package.nix
-> @@ -26,48 +24,32 @@ stdenv.mkDerivation rec {
->      "dev"
->    ];
->  
-> -  # These get set at all-packages, keep onto them for child drvs
-> -  passthru = {
-> -    spirv-tools = spirv-tools;
-> -    spirv-headers = spirv-headers;
-> -  };
+@Moraxyc wants to merge this PR.
 
-They were previously pinned in case someone wanted to rely on the same versions as glslang, see https://github.com/nixos/nixpkgs/commit/00946dc283ad0b3018490331802b77e16731a1f1.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-I moved them to propagated since without this patch `spirv-tools` and spirv-headers are built as subprojects and installed. Some packages rely on `spirv-tools` being present when `glslang` is in buildInputs, e.g., `shader-slang`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
