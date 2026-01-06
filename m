@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2025-10-11 -> 0.99.0-unstable-2026-01-02
-Date: Tue, 06 Jan 2026 17:17:51 +0000
-Message-ID: <460940.c3715582885@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 17:33:41 +0000
+Message-ID: <460940.merged.1767720821@nixpkgs.nixlore.dev>
 In-Reply-To: <460940@nixpkgs.nixlore.dev>
 References: <460940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460940#issuecomment-3715582885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460940
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pasqui23 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pasqui23 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as e6a5638063b9a16405e02a5dd95d01cb5284c033.
