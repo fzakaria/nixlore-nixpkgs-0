@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.35.1 -> 0.3.36.1
-Date: Tue, 06 Jan 2026 04:29:07 +0000
-Message-ID: <477080.r3629310823@nixpkgs.nixlore.dev>
-In-Reply-To: <477080@nixpkgs.nixlore.dev>
-References: <477080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optinix: 0.1.4 -> 0.2.0
+Date: Tue, 06 Jan 2026 04:31:15 +0000
+Message-ID: <477235.merged.1767673875@nixpkgs.nixlore.dev>
+In-Reply-To: <477235@nixpkgs.nixlore.dev>
+References: <477235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477080#pullrequestreview-3629310823
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Merged into master as cb7ec19dd9baa6c2a100ce67fcf4b2f3a629e89b.
