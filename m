@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jaxtyping: 0.3.4 -> 0.3.5
-Date: Tue, 06 Jan 2026 21:33:32 +0000
-Message-ID: <477110.r3632602438@nixpkgs.nixlore.dev>
-In-Reply-To: <477110@nixpkgs.nixlore.dev>
-References: <477110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.pagelabels: make pdfrw a (propagated) dependency
+Date: Tue, 06 Jan 2026 21:36:07 +0000
+Message-ID: <477554.c3716452644@nixpkgs.nixlore.dev>
+In-Reply-To: <477554@nixpkgs.nixlore.dev>
+References: <477554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477110#pullrequestreview-3632602438
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477554#issuecomment-3716452644
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thanks :).
