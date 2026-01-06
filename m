@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corsix-th: 0.69.1 -> 0.69.2
-Date: Tue, 06 Jan 2026 21:06:15 +0000
-Message-ID: <477550.patch.dd16ef8da6ce@nixpkgs.nixlore.dev>
-In-Reply-To: <477550@nixpkgs.nixlore.dev>
-References: <477550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tantivy-go: 1.0.4 -> 1.0.5
+Date: Tue, 06 Jan 2026 21:06:23 +0000
+Message-ID: <477240.merged.1767733583@nixpkgs.nixlore.dev>
+In-Reply-To: <477240@nixpkgs.nixlore.dev>
+References: <477240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477550/commits/dd16ef8da6ce71afe582d0895e2c204fa2d6e5b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477240
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/corsix-th/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/corsix-th/package.nix b/pkgs/by-name/co/corsix-th/package.nix
-index 5ee92f2a0952..0296281edf25 100644
---- a/pkgs/by-name/co/corsix-th/package.nix
-+++ b/pkgs/by-name/co/corsix-th/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "corsix-th";
--  version = "0.69.1";
-+  version = "0.69.2";
- 
-   src = fetchFromGitHub {
-     owner = "CorsixTH";
-     repo = "CorsixTH";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Jrf3PhgnJUBGy+ZcSPjU5tQFyuTmnn5+8P6LujsoSAg=";
-+    hash = "sha256-Dohql0AJspcnGhoDKvszw84/YKGy7IlIfk4pWvjG+8o=";
-   };
- 
-   patches = [
+Merged into master as f0e07e8b65198a428d05d6b85c57dd848dd7acaf.
