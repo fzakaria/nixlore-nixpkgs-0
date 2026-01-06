@@ -1,36 +1,99 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-neoxihei: 1.236 -> 1.237
-Date: Tue, 06 Jan 2026 03:11:21 +0000
-Message-ID: <477347.patch.8a897ed886a1@nixpkgs.nixlore.dev>
-In-Reply-To: <477347@nixpkgs.nixlore.dev>
-References: <477347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.blosc2: 3.11.1 -> 3.12.2; python3Package.mne: disable failing test on Python 3.14
+Date: Tue, 06 Jan 2026 03:11:44 +0000
+Message-ID: <477340.c3712938918@nixpkgs.nixlore.dev>
+In-Reply-To: <477340@nixpkgs.nixlore.dev>
+References: <477340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477347/commits/8a897ed886a11bbbc671efb0523f7d63f2e669f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477340#issuecomment-3712938918
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-neoxihei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lx/lxgw-neoxihei/package.nix b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-index c306574fc947..571fe749852b 100644
---- a/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-+++ b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.236";
-+  version = "1.237";
- 
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-cH6i4Jp0fhgpkv6yrs3EkiSN7jAHFOPJC8+Kbk4tKIs=";
-+    hash = "sha256-yeHBsWn9XyZOaRaHxb1n6Q1dPt5O35hp7Tzu7M6JeJQ=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477340`
+Commit: `844735ff6ec6976255c0a5f186471ef11e1a8400`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 73 packages built:
+
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.h5io
+- python313Packages.h5io.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mayavi
+- python313Packages.mayavi.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python314Packages.apptools
+- python314Packages.apptools.dist
+- python314Packages.blosc2
+- python314Packages.blosc2.dist
+- python314Packages.deepdish
+- python314Packages.deepdish.dist
+- python314Packages.envisage
+- python314Packages.envisage.dist
+- python314Packages.flammkuchen
+- python314Packages.flammkuchen.dist
+- python314Packages.h5io
+- python314Packages.h5io.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.mayavi
+- python314Packages.mayavi.dist
+- python314Packages.mdtraj
+- python314Packages.mdtraj.dist
+- python314Packages.mne
+- python314Packages.mne.dist
+- python314Packages.pandantic
+- python314Packages.pandantic.dist
+- python314Packages.pandas-stubs
+- python314Packages.pandas-stubs.dist
+- python314Packages.pandera
+- python314Packages.pandera.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
+- python314Packages.pyseries
+- python314Packages.pyseries.dist
+- python314Packages.tables
+- python314Packages.tables.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
