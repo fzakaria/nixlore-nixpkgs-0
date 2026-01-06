@@ -1,25 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "moy" <moy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cryptsetup: make systemd token modules discoverable
-Date: Tue, 06 Jan 2026 13:08:01 +0000
-Message-ID: <477048.rc2664871234@nixpkgs.nixlore.dev>
-In-Reply-To: <477048@nixpkgs.nixlore.dev>
-References: <477048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] auto-multiple-choice: fix dependencies and $TEXINPUTS
+Date: Tue, 06 Jan 2026 13:08:23 +0000
+Message-ID: <476948.c3714637496@nixpkgs.nixlore.dev>
+In-Reply-To: <476948@nixpkgs.nixlore.dev>
+References: <476948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477048#discussion_r2664871234
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476948#issuecomment-3714637496
+X-GitHub-Login: moy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
-> @@ -11,6 +11,8 @@
->    popt,
->    nixosTests,
->    libargon2,
-> +  systemd,
-> +  withLuks2ExternalTokens ? true,
-
-```suggestion
-  withLuks2ExternalTokens ? !stdenv.hostPlatform.isStatic,
-```
+I have unrelated fixes for the same package, what's the preferred method here: a big PR with all commits, or one PR per change?
