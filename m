@@ -1,40 +1,31 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] karakeep: v0.27.0 -> v0.29.3
-Date: Tue, 06 Jan 2026 20:30:05 +0000
-Message-ID: <477539.c3716212655@nixpkgs.nixlore.dev>
-In-Reply-To: <477539@nixpkgs.nixlore.dev>
-References: <477539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.243.0 -> 1.244.0
+Date: Tue, 06 Jan 2026 20:31:13 +0000
+Message-ID: <477536.c3716217636@nixpkgs.nixlore.dev>
+In-Reply-To: <477536@nixpkgs.nixlore.dev>
+References: <477536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477539#issuecomment-3716212655
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477536#issuecomment-3716217636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ereslibre wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ereslibre is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 477539`
-Commit: [`2d98ad54a52d1bde886934d05778be15c08bb6cd`](https://github.com/NixOS/nixpkgs/commit/2d98ad54a52d1bde886934d05778be15c08bb6cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d98ad54a52d1bde886934d05778be15c08bb6cd..pull/477539/head))
-Merge: [`6fb42fc4068624038c4ebdbe4d7feffe940bb474`](https://github.com/NixOS/nixpkgs/commit/6fb42fc4068624038c4ebdbe4d7feffe940bb474)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/20760789575
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
