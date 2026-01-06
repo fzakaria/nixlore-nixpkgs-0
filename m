@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsies: 2025.12.22 -> 2026.01.03
-Date: Tue, 06 Jan 2026 11:54:22 +0000
-Message-ID: <477334.merged.1767700462@nixpkgs.nixlore.dev>
-In-Reply-To: <477334@nixpkgs.nixlore.dev>
-References: <477334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtkclient: 2.1.2 -> 2.1.4.1
+Date: Tue, 06 Jan 2026 12:00:16 +0000
+Message-ID: <477417.r3630647419@nixpkgs.nixlore.dev>
+In-Reply-To: <477417@nixpkgs.nixlore.dev>
+References: <477417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477334
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477417#pullrequestreview-3630647419
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9055d0f69b74a9f7c2a7a10010ae1d0c50abfb0c.
+Changes requested.
+
+Wrong way around, and broken anyway.
