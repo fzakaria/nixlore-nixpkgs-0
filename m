@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdf-parser: python version changes unexpectedly
-Date: Tue, 06 Jan 2026 20:04:39 +0000
-Message-ID: <477525.c3716126608@nixpkgs.nixlore.dev>
-In-Reply-To: <477525@nixpkgs.nixlore.dev>
-References: <477525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terramate: 0.15.2 -> 0.15.3
+Date: Tue, 06 Jan 2026 20:06:13 +0000
+Message-ID: <477524.r3632318366@nixpkgs.nixlore.dev>
+In-Reply-To: <477524@nixpkgs.nixlore.dev>
+References: <477524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477525#issuecomment-3716126608
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477524#pullrequestreview-3632318366
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i suspect this is due to a naughty package in the transitive build closure of pdf-parser putting `python3` in `propagatedBuildInputs`
+Approved.
+
+Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>
