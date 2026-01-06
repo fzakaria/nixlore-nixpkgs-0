@@ -1,17 +1,17 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.kahole.magit: 0.6.67 -> 0.6.68
-Date: Tue, 06 Jan 2026 21:07:09 +0000
-Message-ID: <477544.r3632515980@nixpkgs.nixlore.dev>
-In-Reply-To: <477544@nixpkgs.nixlore.dev>
-References: <477544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rasm: 3.0.3 -> 3.0.4
+Date: Tue, 06 Jan 2026 21:08:07 +0000
+Message-ID: <477470.r3632520733@nixpkgs.nixlore.dev>
+In-Reply-To: <477470@nixpkgs.nixlore.dev>
+References: <477470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477544#pullrequestreview-3632515980
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477470#pullrequestreview-3632520733
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Azd325 <Azd325@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
