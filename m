@@ -1,48 +1,28 @@
-From: "Philipp Jungkamp" <p.jungkamp@gmx.net>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-sdk: Disable tests
-Date: Tue, 06 Jan 2026 18:04:31 +0000
-Message-ID: <477509.patch.917556e83426@nixpkgs.nixlore.dev>
-In-Reply-To: <477509@nixpkgs.nixlore.dev>
-References: <477509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxfmt: 0.18.0 -> 0.23.0, oxlint: 1.35.0 -> 1.38.0
+Date: Tue, 06 Jan 2026 18:05:34 +0000
+Message-ID: <477508.c3715741144@nixpkgs.nixlore.dev>
+In-Reply-To: <477508@nixpkgs.nixlore.dev>
+References: <477508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477509/commits/917556e83426ce86f0e31c25f880ae84df28a0ed
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477508#issuecomment-3715741144
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-media-sdk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intel-media-sdk/package.nix b/pkgs/by-name/in/intel-media-sdk/package.nix
-index dd04951d2fac..453cd9f8cc6d 100644
---- a/pkgs/by-name/in/intel-media-sdk/package.nix
-+++ b/pkgs/by-name/in/intel-media-sdk/package.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-     cmake
-     pkg-config
-   ];
-+
-   buildInputs = [
-     libdrm
-     libva
-@@ -51,15 +52,14 @@ stdenv.mkDerivation rec {
-     libXdmcp
-     libpthreadstubs
-   ];
--  nativeCheckInputs = [ gtest ];
- 
-   cmakeFlags = [
-     "-DBUILD_SAMPLES=OFF"
--    "-DBUILD_TESTS=${if doCheck then "ON" else "OFF"}"
-+    "-DBUILD_TESTS=OFF"
-     "-DUSE_SYSTEM_GTEST=ON"
-   ];
- 
--  doCheck = true;
-+  doCheck = false;
- 
-   meta = {
-     description = "Intel Media SDK";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477508`
+Commit: `c86476be75cee94cc66f48fc2269afcd7a2088a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oxfmt
+- oxlint
