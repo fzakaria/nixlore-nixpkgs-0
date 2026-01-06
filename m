@@ -1,17 +1,27 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso: 0.3.2 -> 0.4.0
-Date: Tue, 06 Jan 2026 01:08:03 +0000
-Message-ID: <477196.r3628931899@nixpkgs.nixlore.dev>
-In-Reply-To: <477196@nixpkgs.nixlore.dev>
-References: <477196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed: 1.22.3 -> 1.22.4
+Date: Tue, 06 Jan 2026 01:10:26 +0000
+Message-ID: <477309.c3712693422@nixpkgs.nixlore.dev>
+In-Reply-To: <477309@nixpkgs.nixlore.dev>
+References: <477309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477196#pullrequestreview-3628931899
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477309#issuecomment-3712693422
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477309 --package ed`
+Commit: `d7979e65c280e3d3e9f85af4b5906c810c194535`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed
