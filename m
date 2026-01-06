@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.31.0 -> 1.31.2
-Date: Tue, 06 Jan 2026 15:36:25 +0000
-Message-ID: <473957.merged.1767713785@nixpkgs.nixlore.dev>
-In-Reply-To: <473957@nixpkgs.nixlore.dev>
-References: <473957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxlint: correct updateScript and 1.12.0 -> 1.35.0
+Date: Tue, 06 Jan 2026 17:43:12 +0000
+Message-ID: <474006.r3631851350@nixpkgs.nixlore.dev>
+In-Reply-To: <474006@nixpkgs.nixlore.dev>
+References: <474006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473957
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474006#pullrequestreview-3631851350
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e44f70842c70e1a3f87f09024d52c9d3ec6d9416.
+Approved.
+
+LGTM, thanks!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
