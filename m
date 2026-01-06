@@ -1,28 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrcsnc: 0.1.1 -> 0.1.2
-Date: Tue, 06 Jan 2026 03:59:08 +0000
-Message-ID: <477320.c3713015002@nixpkgs.nixlore.dev>
-In-Reply-To: <477320@nixpkgs.nixlore.dev>
-References: <477320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shogihome: 1.26.0 -> 1.26.1
+Date: Tue, 06 Jan 2026 04:00:01 +0000
+Message-ID: <477345.r3629263064@nixpkgs.nixlore.dev>
+In-Reply-To: <477345@nixpkgs.nixlore.dev>
+References: <477345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477320#issuecomment-3713015002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477345#pullrequestreview-3629263064
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lonerOrz wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+## `nixpkgs-review` result
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477345`
+Commit: `80840ad28cdfdddc7032c47553f8914ff647b52d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
