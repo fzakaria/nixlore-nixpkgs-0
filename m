@@ -1,27 +1,46 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Tue, 06 Jan 2026 00:25:26 +0000
-Message-ID: <446307.rc2663173890@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: celeste-classic
+Date: Tue, 06 Jan 2026 21:00:27 +0000
+Message-ID: <446150.c3716331717@nixpkgs.nixlore.dev>
+In-Reply-To: <446150@nixpkgs.nixlore.dev>
+References: <446150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2663173890
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446150#issuecomment-3716331717
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -63,18 +88,99 @@ in
-> [...]
-> +            type = lib.types.str;
-> +            default = "master";
->              description = ''
-> -              A list of acquisition specifications, which define the data sources you want to be parsed.
-> +              The git branch on which cscli is going to fetch configurations.
-> 
-> -              See <https://docs.crowdsec.net/docs/data_sources/intro> for details.
-> +              See `https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#hub_branch` for more information.
+the URL is behind cloudflare. for me, it works so long as i use a browser-like User-Agent, e.g.:
+```console
+$ curl -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0' --verbose 'https://www.speedrun.com/static/resource/174ye.zip?v=f3dc98f' -o 174ye.zip
+```
 
-style consistency: all other links in this file are formatted as `<url>`
+you could encode that into the fetchzip, like this:
+```diff
+diff --git a/pkgs/by-name/ce/celeste-classic/package.nix b/pkgs/by-name/ce/celeste-classic/package.nix
+index 8674a1c3de5b..aa8346c74c27 100644
+--- a/pkgs/by-name/ce/celeste-classic/package.nix
++++ b/pkgs/by-name/ce/celeste-classic/package.nix
+@@ -16,16 +16,17 @@ stdenvNoCC.mkDerivation {
+   pname = outbin;
+   version = "unstable-2020-12-08";
+
+   # From https://www.speedrun.com/celestep8/resources
+   src = fetchzip {
+     url = "https://www.speedrun.com/static/resource/174ye.zip?v=f3dc98f";
+     hash = "sha256-GANHqKB0N905QJOLaePKWkUuPl9UlL1iqvkMMvw/CC8=";
+     extension = "zip";
++    curlOptsList = [ "-H" "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0" ];
+   };
+
+   nativeBuildInputs = [
+     autoPatchelfHook
+   ];
+
+   buildInputs = [ SDL2 ];
+
+```
+
+i think you could also override fetchzip (rather, fetchurl) to use `curl = curl-impersonate`? idk the details. and more importantly, idk how predictable cloudflare is -- maybe setting User-Agent like this works only for some IPs and not for others.
