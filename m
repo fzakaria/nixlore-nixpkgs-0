@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: disable on python3.14 due to upstream error
+Subject: Re: [PATCH 0/1] libtracefs: 1.8.2 -> 1.8.3
 Date: Tue, 06 Jan 2026 08:20:28 +0000
-Message-ID: <477348.merged.1767687628@nixpkgs.nixlore.dev>
-In-Reply-To: <477348@nixpkgs.nixlore.dev>
-References: <477348@nixpkgs.nixlore.dev>
+Message-ID: <477370.merged.1767687628@nixpkgs.nixlore.dev>
+In-Reply-To: <477370@nixpkgs.nixlore.dev>
+References: <477370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477348
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbda2ac1be45c151d8370fa23dc741e40033e901.
+Merged into master as be1c93491cbf08dbacf413cea3574481e44f9e99.
