@@ -1,39 +1,31 @@
-From: "9R" <git@9-r.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mainsail: fix build by pinning to nodejs_20
-Date: Tue, 06 Jan 2026 18:40:25 +0000
-Message-ID: <477516.patch.b21644b82283@nixpkgs.nixlore.dev>
-In-Reply-To: <477516@nixpkgs.nixlore.dev>
-References: <477516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.7 -> 0.11.10
+Date: Tue, 06 Jan 2026 18:41:10 +0000
+Message-ID: <477385.c3715862867@nixpkgs.nixlore.dev>
+In-Reply-To: <477385@nixpkgs.nixlore.dev>
+References: <477385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477516/commits/b21644b8228397503609b94acde52a0318e5da3e
-X-GitHub-Login: 9R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477385#issuecomment-3715862867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mainsail/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/ma/mainsail/package.nix b/pkgs/by-name/ma/mainsail/package.nix
-index 36a2ace37bb2..020d336e30de 100644
---- a/pkgs/by-name/ma/mainsail/package.nix
-+++ b/pkgs/by-name/ma/mainsail/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  nodejs_20,
- }:
- 
- buildNpmPackage rec {
-@@ -17,6 +18,8 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-8rUhDo1l0oLENWwy56UzwlSGIBJtTPsH6w5OX8tnp6U=";
- 
-+  nodejs = nodejs_20;
-+
-   # Prevent Cypress binary download.
-   CYPRESS_INSTALL_BINARY = 0;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
