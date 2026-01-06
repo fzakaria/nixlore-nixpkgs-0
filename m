@@ -1,19 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdelay: init at 1.0.4
-Date: Tue, 06 Jan 2026 17:33:05 +0000
-Message-ID: <477142.rc2665701965@nixpkgs.nixlore.dev>
-In-Reply-To: <477142.rc2661606772@nixpkgs.nixlore.dev>
-References: <477142@nixpkgs.nixlore.dev> <477142.rc2661606772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sg-323: init at 1.0.1
+Date: Tue, 06 Jan 2026 17:34:22 +0000
+Message-ID: <477282.rc2665705335@nixpkgs.nixlore.dev>
+In-Reply-To: <477282.rc2665685972@nixpkgs.nixlore.dev>
+References: <477282@nixpkgs.nixlore.dev> <477282.rc2665685972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477142#discussion_r2665701965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477282#discussion_r2665705335
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdelay/package.nix b/pkgs/by-name/qd/qdelay/package.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/by-name/sg/sg-323/package.nix b/pkgs/by-name/sg/sg-323/package.nix
+> @@ -0,0 +1,124 @@
 > [...]
 > +      "-lXcursor"
 > +      "-lXinerama"
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +  );
 
-I checked it out locally and it ran fine without it.
+Commented in #477142 there.
