@@ -1,40 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdmap: missing non-obvious runtime dependencies on GSettings
-Date: Tue, 06 Jan 2026 08:27:20 +0000
-Message-ID: <476512.c3713672059@nixpkgs.nixlore.dev>
-In-Reply-To: <476512@nixpkgs.nixlore.dev>
-References: <476512@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.weasyprint
+Date: Tue, 06 Jan 2026 09:26:18 +0000
+Message-ID: <476202.c3713885284@nixpkgs.nixlore.dev>
+In-Reply-To: <476202@nixpkgs.nixlore.dev>
+References: <476202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476512#issuecomment-3713672059
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476202#issuecomment-3713885284
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to reproduce on my NixOS/GNOME system, but I think this patch should fix it:
+Until #477155 is merged and lands in nixos-unstable the following overlay can be used to fix the build failure:
 
-```patch
-diff --git a/pkgs/by-name/gd/gdmap/package.nix b/pkgs/by-name/gd/gdmap/package.nix
-index 37e26d4f4ada..b021bbf3bd02 100644
---- a/pkgs/by-name/gd/gdmap/package.nix
-+++ b/pkgs/by-name/gd/gdmap/package.nix
-@@ -9,6 +9,7 @@
-   pkg-config,
-   libxml2,
-   gettext,
-+  wrapGAppsHook3,
- }:
- 
- stdenv.mkDerivation {
-@@ -26,6 +27,7 @@ stdenv.mkDerivation {
-     meson
-     ninja
-     pkg-config
-+    wrapGAppsHook3
-   ];
-   buildInputs = [
-     gtk3
+```nix
+final: prev: {
+  # https://github.com/NixOS/nixpkgs/pull/477155
+  python3 = prev.python3.override {
+    packageOverrides = pyfinal: pyprev: {
+      weasyprint = pyprev.weasyprint.overrideAttrs (attrs: {
+        disabledTests = attrs.disabledTests ++ [ "test_2d_transform" ];
+      });
+    };
+  };
 ```
-
-Can you test it?
