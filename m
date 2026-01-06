@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShawkMusic" <ShawkMusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2025-12-28 -> 1.8.1-unstable-2026-01-03
-Date: Tue, 06 Jan 2026 09:28:45 +0000
-Message-ID: <477035.c3713894825@nixpkgs.nixlore.dev>
-In-Reply-To: <477035@nixpkgs.nixlore.dev>
-References: <477035@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wineWowPackages.yabridge
+Date: Tue, 06 Jan 2026 09:31:07 +0000
+Message-ID: <476868.c3713908188@nixpkgs.nixlore.dev>
+In-Reply-To: <476868@nixpkgs.nixlore.dev>
+References: <476868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477035#issuecomment-3713894825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476868#issuecomment-3713908188
+X-GitHub-Login: ShawkMusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #477397
+> Thanks for the report [@emenel](https://github.com/emenel), this is fixed by [#476467](https://github.com/NixOS/nixpkgs/pull/476467), but will probably take about 1-2 days before the fix is available in the unstable channel.
+
+Hey, sorry if this is the wrong place to ask, but when this happens, how am I supposed to update my system and change my configuration? What am I normally supposed to do in this situation?
+As it stands, any time any package breaks and cancels the rebuild, I'm essentially locked away from being able to modify my configuration or add any other packages until the fix gets pushed or I remove the broken packages, but I might need those packages.
+Isn't there any way to just tell the rebuild to just ignore the new broken version of just that one package and keep the old version, and rebuild the rest of the system? Or at least maybe a way to undo the `nixos-rebuild switch --upgrade` and revert to the version I was using when I last successfully rebuilt my system?
