@@ -1,17 +1,15 @@
-From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outfox: 0.5.0-pre042 -> 0.5.0-pre043
-Date: Tue, 06 Jan 2026 21:01:46 +0000
-Message-ID: <477218.c3716336928@nixpkgs.nixlore.dev>
-In-Reply-To: <477218@nixpkgs.nixlore.dev>
-References: <477218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rops: 0.1.5 -> 0.1.6
+Date: Tue, 06 Jan 2026 21:02:03 +0000
+Message-ID: <477351.merged.1767733323@nixpkgs.nixlore.dev>
+In-Reply-To: <477351@nixpkgs.nixlore.dev>
+References: <477351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477218#issuecomment-3716336928
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477351
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting is definitely worth it.
-
-Right after I added the previous release to Nixpkgs, I realized that there was a relatively critical bug where the game tries to write settings to the install folder: https://github.com/NixOS/nixpkgs/pull/277255#issuecomment-1974877683, so we should definitely backport so that it will be usable on stable without the workaround.
+Merged into master as 451f2771b0e1a14d426afdd9f005e00b46d536a1.
