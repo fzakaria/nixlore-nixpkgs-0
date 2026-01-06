@@ -1,30 +1,29 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
-Date: Tue, 06 Jan 2026 20:41:42 +0000
-Message-ID: <475183.rc2666231911@nixpkgs.nixlore.dev>
-In-Reply-To: <475183.patch.340274bddbcf@nixpkgs.nixlore.dev>
-References: <475183@nixpkgs.nixlore.dev> <475183.patch.340274bddbcf@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 20:45:28 +0000
+Message-ID: <475183.rc2666240712@nixpkgs.nixlore.dev>
+In-Reply-To: <475183.patch.bd6f98bad956@nixpkgs.nixlore.dev>
+References: <475183@nixpkgs.nixlore.dev> <475183.patch.bd6f98bad956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2666231911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2666240712
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/darwin.nix b/pkgs/applications/editors/jetbrains/builder/darwin.nix
-> @@ -1,3 +1,8 @@
-> +# Darwin-specific base builder.
-> +# TODO:
-> +#   This actually just ignores a lot of options passed to it... (e.g. buildInputs)
-> +#   - not entirely sure how this hasn't caused big problems yet.
+> diff --git a/pkgs/applications/editors/jetbrains/ides/aqua.nix b/pkgs/applications/editors/jetbrains/ides/aqua.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    };
+> +    x86_64-darwin = {
+> +      url = "https://download.jetbrains.com/aqua/aqua-2024.3.2.dmg";
+> +      sha256 = "423d492e9849beb7edbbd1771650a04e8df9f469bf1789b41bc5878c84cee393";
+> +    };
+> +    aarch64-darwin = {
+> +      url = "https://download.jetbrains.com/aqua/aqua-2024.3.2-aarch64.dmg";
+> +      sha256 = "43974cdbbb71aaf5bfcfaf2cfd0e69e9920dda3973e64671936c1d52b267494d";
 
-I agree, this seems entirely broken. Maybe no one is using the Nixpkgs jetbrains packages on darwin?
+Other files are using SRI hashes, but this still has base64 encoding. Did it get missed when tweaking the update script?
 
-Maybe the binary packages get away with missing buildInputs because the dependencies happen to be available impurely on the system?
-
-I'm not really familiar with darwin so I'm just guessing.
-
-Either way, using the `}@args: mkDerivation (removeAttrs args excludeAttrs // {` pattern,[^1] or switching to `extendMkDerivation` (which does that under the hood), will resolve this.
-
-[^1]: As per https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961
+EDIT: ah, I see all these instances are in _deprecated_ packages.
