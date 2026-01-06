@@ -1,15 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2025-12-21 -> 0-unstable-2026-01-01
-Date: Tue, 06 Jan 2026 20:20:48 +0000
-Message-ID: <477502.merged.1767730848@nixpkgs.nixlore.dev>
-In-Reply-To: <477502@nixpkgs.nixlore.dev>
-References: <477502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/python: document fixed-point arguments (#271387)
+Date: Tue, 06 Jan 2026 20:21:03 +0000
+Message-ID: <477149.rc2666180334@nixpkgs.nixlore.dev>
+In-Reply-To: <477149.rc2665621884@nixpkgs.nixlore.dev>
+References: <477149@nixpkgs.nixlore.dev> <477149.rc2665621884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477502
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#discussion_r2666180334
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99fc617319db3e69f21ecb699cfbce1c1ebc149a.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -207,6 +207,45 @@ following are specific to `buildPythonPackage`:
+> [...]
+> +```
+> +
+> +See the [general documentation on fixed-point arguments](#chap-build-helpers-finalAttrs) for more details on the benefits of this pattern.
+> +
+> +NOTE: The following attributes, are not available in `finalAttrs`, but are available in `finalAttrs.passthru`:
+> +
+> +- `format`
+> +- `optional-dependencies`
+
+As always, we could polish the wording a little. But, yes it LGTM.
+
+I still feel like a followup PR may be able to consolidate some of the "be aware: the args you pass to `buildPythonPackage` are not the same as what's in `finalAttrs`" documentation, as per my rambling in https://github.com/NixOS/nixpkgs/pull/477149#issuecomment-3715229527
