@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/virtualization/ec2: add IPv6 IMDS fetch capability
-Date: Tue, 06 Jan 2026 13:35:21 +0000
-Message-ID: <476897.c3714723693@nixpkgs.nixlore.dev>
-In-Reply-To: <476897@nixpkgs.nixlore.dev>
-References: <476897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: Package for Darwin
+Date: Tue, 06 Jan 2026 13:36:56 +0000
+Message-ID: <476601.rc2664954336@nixpkgs.nixlore.dev>
+In-Reply-To: <476601.patch.0576f7fc9724@nixpkgs.nixlore.dev>
+References: <476601@nixpkgs.nixlore.dev> <476601.patch.0576f7fc9724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476897#issuecomment-3714723693
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476601#discussion_r2664954336
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm gonna give this a test drive later to make sure it works
+> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+> @@ -1,74 +1,18 @@
+> [...]
+> -      '';
+> -    });
+> -
+> -    # needed for nix-update
+> -    inherit src;
+> -  };
+> +callPackage (if isDarwin then ./darwin.nix else ./linux.nix) {
+> +  inherit src version;
+
+It would be better to put the version in main nix file. Otherwise r-ryantm will consider update to be failed
