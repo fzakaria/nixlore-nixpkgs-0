@@ -1,27 +1,15 @@
-From: "Kyubai" <Kyubai@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dfir-ntfs: init at 1.1.19
-Date: Tue, 06 Jan 2026 00:34:26 +0000
-Message-ID: <456982.rc2663185994@nixpkgs.nixlore.dev>
-In-Reply-To: <456982.rc2655641267@nixpkgs.nixlore.dev>
-References: <456982@nixpkgs.nixlore.dev> <456982.rc2655641267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
+Date: Tue, 06 Jan 2026 11:48:41 +0000
+Message-ID: <456839.c3714413540@nixpkgs.nixlore.dev>
+In-Reply-To: <456839@nixpkgs.nixlore.dev>
+References: <456839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#discussion_r2663185994
-X-GitHub-Login: Kyubai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#issuecomment-3714413540
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/df/dfir_ntfs/package.nix b/pkgs/by-name/df/dfir_ntfs/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +        inherit src;
-> +      }
-> +      ''
-> +        unpackPhase
-> +        cd source
-> +        pytest -vv | tee result.log
-> +        mkdir -p $out
-> +        cp result.log $out/
-
-this is fine for me. Is output for test cases generally not echoed to a file and just printed to STDOUT?
+Resolved merge conflict.
