@@ -1,15 +1,48 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] mpg123: 1.33.3 -> 1.33.4
-Date: Tue, 06 Jan 2026 00:53:27 +0000
-Message-ID: <474803.merged.1767660807@nixpkgs.nixlore.dev>
-In-Reply-To: <474803@nixpkgs.nixlore.dev>
-References: <474803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 17.7.1 -> 17.8.1
+Date: Tue, 06 Jan 2026 13:56:03 +0000
+Message-ID: <474816.c3714791331@nixpkgs.nixlore.dev>
+In-Reply-To: <474816@nixpkgs.nixlore.dev>
+References: <474816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474803
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474816#issuecomment-3714791331
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 61fa0186b255dd436df381136a00d3258d3620f5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474816`
+Commit: `63e4d92bacf3be5f274395ad6142e4b28cddb1d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.eamodio.gitlens
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.eamodio.gitlens
