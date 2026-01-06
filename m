@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg-323: init at 1.0.1
-Date: Tue, 06 Jan 2026 19:30:55 +0000
-Message-ID: <477282.rc2666046930@nixpkgs.nixlore.dev>
-In-Reply-To: <477282.patch.30794b05b1b1@nixpkgs.nixlore.dev>
-References: <477282@nixpkgs.nixlore.dev> <477282.patch.30794b05b1b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.123.5 -> 2.3.0
+Date: Tue, 06 Jan 2026 19:31:57 +0000
+Message-ID: <477422.rc2666049554@nixpkgs.nixlore.dev>
+In-Reply-To: <477422.rc2665966415@nixpkgs.nixlore.dev>
+References: <477422@nixpkgs.nixlore.dev> <477422.rc2665966415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477282#discussion_r2666046930
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477422#discussion_r2666049554
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sg/sg-323/package.nix b/pkgs/by-name/sg/sg-323/package.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+> @@ -18,20 +18,20 @@
 > [...]
-> +    fetchSubmodules = true;
-> +    hash = "sha256-DvA9Y7eAG0pWLmHEZmJlo0JLU+0B4c8rlkX1bbVcnL8=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    # writableTmpDirAsHomeHook # fontconfig cache
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs) pname version src;
+>      pnpm = pnpm_10;
+> -    fetcherVersion = 2;
+> -    hash = "sha256-JlW08N9LuwmWqZsXmu4uMAHO0cb8XtOmtER7Bt/Vg8A=";
+> +    fetcherVersion = 3;
+> +    hash = "sha256-sLBchFVGxxCIidxOtgN8sjXcryHx/zGdcmtuqY3EmfE=";
 
-Could you decide if this is needed or not?
+Anyways, fixed the hash, and successfully build locally. Sorry.
