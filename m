@@ -1,67 +1,26 @@
-From: "Yethal" <26117918+Yethal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailsnitch: init at 1.4.0
-Date: Tue, 06 Jan 2026 10:18:54 +0000
-Message-ID: <477405.patch.c52675475c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <477405@nixpkgs.nixlore.dev>
-References: <477405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.atopile: fix build with pygls v2
+Date: Tue, 06 Jan 2026 10:19:54 +0000
+Message-ID: <477400.rc2664414670@nixpkgs.nixlore.dev>
+In-Reply-To: <477400.patch.4eec23626fdc@nixpkgs.nixlore.dev>
+References: <477400@nixpkgs.nixlore.dev> <477400.patch.4eec23626fdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477405/commits/c52675475c1b866bcb15c280a46d6b9180e901bc
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477400#discussion_r2664414670
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailsnitch/package.nix | 42 ++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ta/tailsnitch/package.nix
+> diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+> @@ -75,6 +76,14 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "migrate-to-pygls-v2.patch";
+> +      url = "https://github.com/atopile/atopile/pull/1533.patch";
 
-diff --git a/pkgs/by-name/ta/tailsnitch/package.nix b/pkgs/by-name/ta/tailsnitch/package.nix
-new file mode 100644
-index 000000000000..265f381d9f9a
---- /dev/null
-+++ b/pkgs/by-name/ta/tailsnitch/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "tailsnitch";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Adversis";
-+    repo = "tailsnitch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LvAOIDM1YIB4LmOm6zXrzr5SOH7tyF4t79XCLDg6p2Q=";
-+  };
-+
-+  vendorHash = "sha256-khw9K4sKhubhkccoC4f923Aw2Cj9eKpVqLHZICdkTXw=";
-+
-+  ldflags = [
-+    "-w"
-+    "-s"
-+    "-X=github.com/Adversis/tailsnitch/cmd.Version=${finalAttrs.version}"
-+    "-X=github.com/Adversis/tailsnitch/cmd.BuildID=${finalAttrs.version}"
-+    "-X=github.com/Adversis/tailsnitch/cmd.BuildDate=1970-01-01T00:00:00Z"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  meta = {
-+    homepage = "https://github.com/Adversis/tailsnitch";
-+    changelog = "https://github.com/Adversis/tailsnitch/releases/tag/v${finalAttrs.version}";
-+    description = "Security auditor for Tailscale configurations. Scans your tailnet for misconfigurations, overly permissive access controls, and security best practice violations";
-+    mainProgram = "tailsnitch";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      yethal
-+    ];
-+  };
-+})
+Shouldn't we be using _stable_ urls instead of dynamic `pull/` ones?
+Here it would be `https://github.com/atopile/atopile/commit/1dabd5250a108ea42ab11f2ac124556a886935d2.patch`.
