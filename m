@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dezic8-commits" <dezic8-commits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psycopg: don't use pytest-randomly
-Date: Tue, 06 Jan 2026 22:18:12 +0000
-Message-ID: <477564.c3716569570@nixpkgs.nixlore.dev>
-In-Reply-To: <477564@nixpkgs.nixlore.dev>
-References: <477564@nixpkgs.nixlore.dev>
+Subject: Package Request
+Date: Tue, 06 Jan 2026 22:18:40 +0000
+Message-ID: <477569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477564#issuecomment-3716569570
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477569
+X-GitHub-Login: dezic8-commits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either way, isn't it good to reduce the number of test dependencies if possible?
+### Issues for new package requests are not accepted. Please open a Pull Request instead.
+
+- [x] I didn't read any of that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477569
