@@ -1,31 +1,27 @@
-From: "qdlmcfresh" <qdlmcfresh@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstpd: fix build with GCC 15
-Date: Tue, 06 Jan 2026 17:00:02 +0000
-Message-ID: <477495.patch.6f129bd2cc41@nixpkgs.nixlore.dev>
-In-Reply-To: <477495@nixpkgs.nixlore.dev>
-References: <477495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/python: document fixed-point arguments (#271387)
+Date: Tue, 06 Jan 2026 17:04:10 +0000
+Message-ID: <477149.rc2665621884@nixpkgs.nixlore.dev>
+In-Reply-To: <477149.patch.f8f04a972e3c@nixpkgs.nixlore.dev>
+References: <477149@nixpkgs.nixlore.dev> <477149.patch.f8f04a972e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477495/commits/6f129bd2cc41b164025fe031f2c09e6df5c89237
-X-GitHub-Login: qdlmcfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#discussion_r2665621884
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/mstpd/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -207,6 +207,45 @@ following are specific to `buildPythonPackage`:
+> [...]
+> +```
+> +
+> +See the [general documentation on fixed-point arguments](#chap-build-helpers-finalAttrs) for more details on the benefits of this pattern.
+> +
+> +NOTE: The following attributes, are not available in `finalAttrs`, but are available in `finalAttrs.passthru`:
+> +
+> +- `format`
+> +- `optional-dependencies`
 
-diff --git a/pkgs/by-name/ms/mstpd/package.nix b/pkgs/by-name/ms/mstpd/package.nix
-index 1dd6c8600653..01be837af2ab 100644
---- a/pkgs/by-name/ms/mstpd/package.nix
-+++ b/pkgs/by-name/ms/mstpd/package.nix
-@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
-     "--libexecdir=$(out)/lib"
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   meta = with lib; {
-     description = "Multiple Spanning Tree Protocol daemon";
-     homepage = "https://github.com/mstpd/mstpd";
+@ShamrockLee please suggest something different here.
