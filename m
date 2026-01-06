@@ -1,18 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.adaptive_lighting: 1.29.0 -> 1.30.0
+Subject: [PATCH 0/1] programmer-calculator: 3.0 -> 3.0-unstable-2025-11-06
 Date: Tue, 06 Jan 2026 12:04:26 +0000
-Message-ID: <477420@nixpkgs.nixlore.dev>
+Message-ID: <477421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477420
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477421
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.30.0
-
 ## Things done
+
+Update to upstream `master` in order to fix #477419
 
 - Built on platform:
   - [x] x86_64-linux
@@ -24,7 +24,7 @@ https://github.com/basnijholt/adaptive-lighting/releases/tag/v1.30.0
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -51,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477420
-base-commit: 9055d0f69b74a9f7c2a7a10010ae1d0c50abfb0c
+GitHub: https://github.com/NixOS/nixpkgs/pull/477421
+base-commit: 4dcacbf7bce6b3341486c30e6f8ddbd15898444c
