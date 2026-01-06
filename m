@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lmstudio: fix icons on Linux
-Date: Mon, 05 Jan 2026 22:01:04 +0000
-Message-ID: <477067.merged.1767650464@nixpkgs.nixlore.dev>
-In-Reply-To: <477067@nixpkgs.nixlore.dev>
-References: <477067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.11.7 -> 1.12.0
+Date: Tue, 06 Jan 2026 01:47:03 +0000
+Message-ID: <477073.r3629028135@nixpkgs.nixlore.dev>
+In-Reply-To: <477073@nixpkgs.nixlore.dev>
+References: <477073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477067
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477073#pullrequestreview-3629028135
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6d342ddee265ebe66dd7ee15d0e1c4cea32f92bf.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
