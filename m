@@ -1,45 +1,53 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netsniff-ng: fix build with GCC 15
-Date: Tue, 06 Jan 2026 23:16:35 +0000
-Message-ID: <477587.patch.f6f3c09830ab@nixpkgs.nixlore.dev>
-In-Reply-To: <477587@nixpkgs.nixlore.dev>
-References: <477587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] resticprofile: 0.31.0 -> 0.32.0
+Date: Tue, 06 Jan 2026 23:19:33 +0000
+Message-ID: <477588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477587/commits/f6f3c09830abe8589f931a05821599434276bb02
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477588
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netsniff-ng/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ne/netsniff-ng/package.nix b/pkgs/by-name/ne/netsniff-ng/package.nix
-index 118b70c858e2..94109f2d976d 100644
---- a/pkgs/by-name/ne/netsniff-ng/package.nix
-+++ b/pkgs/by-name/ne/netsniff-ng/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   makeWrapper,
-   bison,
-   flex,
-@@ -30,6 +31,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-P1xZqhZ/HJV3fAvh4xhhApZ0+FLDFqvYrZlbvb+FV7I=";
-   };
- 
-+  patches = [
-+    # GCC 15 compatibility
-+    (fetchpatch {
-+      url = "https://github.com/netsniff-ng/netsniff-ng/commit/1af7ae33e3e8178ab5c649c3a52838d4375c4228.patch";
-+      sha256 = "sha256-aNV1Srnr396HsyAKVQoCeGBo/oduxLrUidlZLuI5Rlk=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     bison
-     flex
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477588
+base-commit: 6dc9b7737e880f1bafa6a437408ba6e57f88b420
