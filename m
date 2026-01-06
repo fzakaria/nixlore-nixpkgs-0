@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jamesbrink" <jamesbrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvfb-run: enable structuredAttrs, use hash
-Date: Thu, 10 Dec 2026 18:24:59 +0000
-Message-ID: <600038.merged.1796927099@nixpkgs.nixlore.dev>
-In-Reply-To: <600038@nixpkgs.nixlore.dev>
-References: <600038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nxv: enable darwin local networking for tests
+Date: Tue, 06 Jan 2026 04:34:58 +0000
+Message-ID: <477355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600038
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477355
+X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d0b0af339ebd67265fcb638a0627a2b82f625c0a.
+Fixes test failures on darwin by enabling `__darwinAllowLocalNetworking`.
+
+The tests use mockito to create a local HTTP mock server, which needs to bind to localhost. Without this flag, the darwin sandbox blocks the connection causing 11 tests to fail.
+
+Fixes: https://github.com/jamesbrink/nxv/issues/16
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477355
+base-commit: 91fe5b9c7e2fe8af311aa7cd0adb7d93b2d65bce
