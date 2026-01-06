@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 3.10.4 -> 3.10.7
-Date: Tue, 06 Jan 2026 20:33:53 +0000
-Message-ID: <472831.c3716229057@nixpkgs.nixlore.dev>
-In-Reply-To: <472831@nixpkgs.nixlore.dev>
-References: <472831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] draupnir: remove usage of mkYarnPackage, modernize, 2.8.0 -> 2.9.0
+Date: Tue, 06 Jan 2026 20:50:08 +0000
+Message-ID: <472990.c3716292159@nixpkgs.nixlore.dev>
+In-Reply-To: <472990@nixpkgs.nixlore.dev>
+References: <472990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472831#issuecomment-3716229057
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472990#issuecomment-3716292159
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dart currently doesn't have a maintainer who can approve updates / care for the package. It would be good if someone who is interested in this could step up and become one for this package, as about 50 packages depend on it :)
+lgtm.
