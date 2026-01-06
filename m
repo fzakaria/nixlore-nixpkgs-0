@@ -1,13 +1,13 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/scx: support temporarily overriding scheduler
-Date: Sat, 03 Jan 2026 14:15:57 +0000
-Message-ID: <453196.rc2658944826@nixpkgs.nixlore.dev>
-In-Reply-To: <453196.patch.6316b883f1f4@nixpkgs.nixlore.dev>
-References: <453196@nixpkgs.nixlore.dev> <453196.patch.6316b883f1f4@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 17:38:09 +0000
+Message-ID: <453196.rc2665714932@nixpkgs.nixlore.dev>
+In-Reply-To: <453196.rc2658944826@nixpkgs.nixlore.dev>
+References: <453196@nixpkgs.nixlore.dev> <453196.rc2658944826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453196#discussion_r2658944826
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453196#discussion_r2665714932
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SCX_SCHEDULER = cfg.scheduler;
 > +        SCX_FLAGS = lib.escapeShellArgs cfg.extraArgs;
 
-`lib.escapeShellArgs`
-
-This breaks the configurable argument, e.g. `--foobar 123`
-
-`SCX_FLAGS = "'--foobar 123'"`
-
-> error: unexpected argument ''--foobar' found
-> Usage: scx_flash [OPTIONS]
-> For more information, try '--help'.
+You're right, that this breaks `--foobar 123` and therefore the [extraArgs example](https://search.nixos.org/options?channel=unstable&show=services.scx.extraArgs&query=scx), but `[ "--foobar" "123" ]` still works. Do you think we should modify the example or should we perhaps compose args in a different way?
