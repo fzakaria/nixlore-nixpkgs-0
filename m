@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade: 3.2.9 -> 3.2.10
-Date: Mon, 05 Jan 2026 18:07:07 +0000
-Message-ID: <477076.merged.1767636427@nixpkgs.nixlore.dev>
-In-Reply-To: <477076@nixpkgs.nixlore.dev>
-References: <477076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacectl: 1.17.0 -> 1.17.1
+Date: Tue, 06 Jan 2026 01:47:17 +0000
+Message-ID: <477077.r3629028452@nixpkgs.nixlore.dev>
+In-Reply-To: <477077@nixpkgs.nixlore.dev>
+References: <477077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477076
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477077#pullrequestreview-3629028452
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 180bde1f64c29f2cd68c3a1cbb15c3bc438d152b.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
