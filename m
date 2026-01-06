@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kine: 0.14.5 -> 0.14.9
-Date: Tue, 06 Jan 2026 16:54:07 +0000
-Message-ID: <477478.c3715480315@nixpkgs.nixlore.dev>
-In-Reply-To: <477478@nixpkgs.nixlore.dev>
-References: <477478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tail-tray: 0.2.27 -> 0.2.28
+Date: Tue, 06 Jan 2026 16:56:59 +0000
+Message-ID: <477490.merged.1767718619@nixpkgs.nixlore.dev>
+In-Reply-To: <477490@nixpkgs.nixlore.dev>
+References: <477490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477478#issuecomment-3715480315
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477490
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the darwin build failure expected? If so, you should consider setting `meta.platforms = lib.platforms.linux` or adding darwin to [`meta.badPlatforms`](https://nixos.org/manual/nixpkgs/unstable/#var-meta-badPlatforms) (as appropriate). If the failure is not expected, do you plan to fix it before merging?
+Merged into release-25.11 as 500be54fbe6b33ec5fd7e4eb2aad6f5e29eaefeb.
