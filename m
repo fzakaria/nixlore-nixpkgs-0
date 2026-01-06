@@ -1,18 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] direwolf-unstable: 1.8.1-unstable-2025-11-30 -> 1.8.1-unstable-2025-12-19
-Date: Tue, 06 Jan 2026 09:05:56 +0000
-Message-ID: <477387.c3713804167@nixpkgs.nixlore.dev>
-In-Reply-To: <477387@nixpkgs.nixlore.dev>
-References: <477387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "vimPlugins.kulala.nvim: 5.3.3-unstable-2025-12-16 -> 5.3.3-unstable-2025-12-25"
+Date: Tue, 06 Jan 2026 09:07:10 +0000
+Message-ID: <477369.merged.1767690430@nixpkgs.nixlore.dev>
+In-Reply-To: <477369@nixpkgs.nixlore.dev>
+References: <477369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477387#issuecomment-3713804167
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477369
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To backport next:
-
-https://github.com/NixOS/nixpkgs/pull/475251
-https://github.com/NixOS/nixpkgs/pull/477035
+Merged into master as 32cb09dfbe778e1731e639a891ede796708a4d39.
