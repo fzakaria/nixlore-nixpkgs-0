@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] super-productivity: 16.5.5 -> 16.6.1
-Date: Tue, 06 Jan 2026 20:24:32 +0000
-Message-ID: <476959.c3716190989@nixpkgs.nixlore.dev>
-In-Reply-To: <476959@nixpkgs.nixlore.dev>
-References: <476959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textlsp: 0.3.2 -> 0.4.0
+Date: Tue, 06 Jan 2026 20:25:35 +0000
+Message-ID: <476817.r3632377971@nixpkgs.nixlore.dev>
+In-Reply-To: <476817@nixpkgs.nixlore.dev>
+References: <476817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476959#issuecomment-3716190989
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476817#pullrequestreview-3632377971
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's fine backporting this as no breaking changes are mentioned in the changelog.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
