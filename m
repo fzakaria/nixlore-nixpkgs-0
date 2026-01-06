@@ -1,36 +1,31 @@
-From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mistral-vibe: nuke store reference in comment
-Date: Tue, 06 Jan 2026 02:47:13 +0000
-Message-ID: <477343.patch.cd7460c66836@nixpkgs.nixlore.dev>
-In-Reply-To: <477343@nixpkgs.nixlore.dev>
-References: <477343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.26.0 -> 1.26.1
+Date: Tue, 06 Jan 2026 02:49:47 +0000
+Message-ID: <477339.c3712900213@nixpkgs.nixlore.dev>
+In-Reply-To: <477339@nixpkgs.nixlore.dev>
+References: <477339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477343/commits/cd7460c66836deb1f344c877e6aff41fee286048
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477339#issuecomment-3712900213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This caused fetchFromGitHub to fail when fetching nixpkgs with the
-error:
+@kachick wants to merge this PR.
 
-error: the fixed-output derivation '/nix/store/k9blc69hymk2mhl0fyhbhr8rgv4rcn84-source.drv' must not reference store paths but 1 such references were found:
-         /nix/store/rlq03x4cwf8zn73hxaxnx0zn5q9kifls-bash-5.3p3
----
- pkgs/by-name/mi/mistral-vibe/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-index 43b518af068a..c989ef78e11a 100644
---- a/pkgs/by-name/mi/mistral-vibe/package.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/package.nix
-@@ -72,7 +72,7 @@ python3Packages.buildPythonApplication rec {
-   pytestFlags = [ "tests/cli/test_clipboard.py" ];
- 
-   disabledTests = [
--    # AssertionError: assert '/nix/store/rlq03x4cwf8zn73hxaxnx0zn5q9kifls-bash-5.3p3/bin/sh:
-+    # AssertionError: assert '/nix/store/00000000000000000000000000000000-bash-5.3p3/bin/sh:
-     # warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory\n' == ''
-     "test_decodes_non_utf8_bytes"
-     "test_runs_echo_successfully"
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
