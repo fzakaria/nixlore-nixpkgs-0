@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crowdsec-firewall-bouncer: use cscli from the nix store instead of /run/current-system/sw/bin
-Date: Tue, 06 Jan 2026 21:39:31 +0000
-Message-ID: <476312.c3716461732@nixpkgs.nixlore.dev>
-In-Reply-To: <476312@nixpkgs.nixlore.dev>
-References: <476312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-bin-unwrapped: add 2 co-maintainers; 143.0.4-1 -> 146.0.1-1
+Date: Tue, 06 Jan 2026 21:51:11 +0000
+Message-ID: <476461.c3716496187@nixpkgs.nixlore.dev>
+In-Reply-To: <476461@nixpkgs.nixlore.dev>
+References: <476461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476312#issuecomment-3716461732
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476461#issuecomment-3716496187
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting... In my case it gave me some errors. Maybe because I have setup rootless containers via home-manager ?
-
-Anyway several parts of my configs would need to be adapted to switch to nftables so I'd rather stick with iptables, at least for the time being.
+Just FYI I'm not complaining about the verdict (as eclairevoyant has stated, we already have an alternative solution in place and we're discussing alternatives) but hiding a relevant comment as "spam" while it's very much relevant, and even more so *valid* is a little rude if you ask me. eclairevoyant has made a fair point, whether you like it or not.
