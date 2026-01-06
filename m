@@ -1,15 +1,21 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbit-manage: init at 4.6.5
-Date: Tue, 06 Jan 2026 20:32:56 +0000
-Message-ID: <466747.c3716224959@nixpkgs.nixlore.dev>
-In-Reply-To: <466747@nixpkgs.nixlore.dev>
-References: <466747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: fix whisper-cpp FFmpeg format conversions
+Date: Tue, 06 Jan 2026 21:51:01 +0000
+Message-ID: <466621.c3716495757@nixpkgs.nixlore.dev>
+In-Reply-To: <466621@nixpkgs.nixlore.dev>
+References: <466621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747#issuecomment-3716224959
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466621#issuecomment-3716495757
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have submitted a PR to qbit_manage to change from bencodepy to bencode.py as well as included a patch which changes to bencode.py in case my PR doesn't get merged. The methods are the same for both of them so it is a drop in replacement.
+It's all defined here https://gitlab.com/gaj-nixos/shared/-/tree/main/features/webApps/localLLM?ref_type=heads
+
+With an example here https://gitlab.com/gaj-nixos/shared/-/blob/main/resources/test-config.nix?ref_type=heads#L237
+
+I got a little carried await with this library which uses its own custom framework so feel free to ping me if you have any questions.
+
+Great job finding out that upstream whisper-cpp will soon make this change obsolete ! I'll be glad to see it reverted once it isn't needed any more.
