@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnictl: 1.4.6 -> 1.4.7
-Date: Tue, 06 Jan 2026 15:47:29 +0000
-Message-ID: <477476.patch.fdb035dcf60b@nixpkgs.nixlore.dev>
-In-Reply-To: <477476@nixpkgs.nixlore.dev>
-References: <477476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_qcheck: 0.7 -> 0.9
+Date: Tue, 06 Jan 2026 15:48:08 +0000
+Message-ID: <477473.c3715220080@nixpkgs.nixlore.dev>
+In-Reply-To: <477473@nixpkgs.nixlore.dev>
+References: <477473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477476/commits/fdb035dcf60b8d1c3f984fd0abc0e4596a194177
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477473#issuecomment-3715220080
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omnictl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
-index ebf206ee8489..4b2d1719412c 100644
---- a/pkgs/by-name/om/omnictl/package.nix
-+++ b/pkgs/by-name/om/omnictl/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "omnictl";
--  version = "1.4.6";
-+  version = "1.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "omni";
-     rev = "v${version}";
--    hash = "sha256-p2DKfDf76xr42LLvtVFrSfxJkrpOeFUhtrViI/cD66Y=";
-+    hash = "sha256-+lfA8IGMLGdLAHkrBWCwTuZ1PFcYE3jmr9PJQveEoPQ=";
-   };
- 
-   vendorHash = "sha256-lVUe1XQr46uzx3kfj7KmoiGFUGEb7UT16IQSI8In8RU=";
+This update makes me wonder whether we shouldn't try better to keep ppx_deriving_qcheck and qcheck in lockstep (at least the `src`; the versions don't match). Like right now ppx_deriving_qcheck in nixpkgs is broken because it produces qcheck code that is deprecated.
