@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.9.21 -> 0.9.22
-Date: Tue, 06 Jan 2026 13:03:12 +0000
-Message-ID: <477432.patch.0e15dbf2dd82@nixpkgs.nixlore.dev>
-In-Reply-To: <477432@nixpkgs.nixlore.dev>
-References: <477432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.atopile: fix build with pygls v2
+Date: Tue, 06 Jan 2026 13:03:16 +0000
+Message-ID: <477400.rc2664859319@nixpkgs.nixlore.dev>
+In-Reply-To: <477400.rc2664414670@nixpkgs.nixlore.dev>
+References: <477400@nixpkgs.nixlore.dev> <477400.rc2664414670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477432/commits/0e15dbf2dd82716f2e1a27aa9235a9a50c619e38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477400#discussion_r2664859319
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+> @@ -75,6 +76,14 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "migrate-to-pygls-v2.patch";
+> +      url = "https://github.com/atopile/atopile/pull/1533.patch";
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index c92c9362668c..11086b6e757b 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.9.21";
-+  version = "0.9.22";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-/Fis5719wA76HzyfVCOboXUhCVXBtGvNZm2lIhESv5o=";
-+    hash = "sha256-6LdOzNnmPPpfoi3/QtsZgiAb39ClZVRpNqzZ0w/gQrE=";
-   };
- 
--  cargoHash = "sha256-N0D0PSehHKioI4SWqLfCV/eoLjM6MbNySOWYabzKd4I=";
-+  cargoHash = "sha256-2u9OAFoSD4XvEAG4bzQSGFKnMI3XljLL8dgJdk4hlf0=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Because the PR is a nicer interface for viewing what the change does. I'd put a comment with a link to the PR otherwise.
