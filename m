@@ -1,17 +1,23 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cryptography: 1.1-unstable-2024-02-16 -> 1.1
-Date: Tue, 06 Jan 2026 21:43:31 +0000
-Message-ID: <477046.r3632627107@nixpkgs.nixlore.dev>
-In-Reply-To: <477046@nixpkgs.nixlore.dev>
-References: <477046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/69] treewide: move python packages I maintain to finalAttrs
+Date: Tue, 06 Jan 2026 22:00:42 +0000
+Message-ID: <476981.rc2666429899@nixpkgs.nixlore.dev>
+In-Reply-To: <476981.rc2666279865@nixpkgs.nixlore.dev>
+References: <476981@nixpkgs.nixlore.dev> <476981.rc2666279865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477046#pullrequestreview-3632627107
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981#discussion_r2666429899
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/crossandra/default.nix b/pkgs/development/python-modules/crossandra/default.nix
+> @@ -33,10 +33,10 @@ buildPythonPackage rec {
+>    '';
+>  
+>    meta = {
+> -    changelog = "https://github.com/trag1c/crossandra/blob/${src.rev}/CHANGELOG.md";
+> +    changelog = "https://github.com/trag1c/crossandra/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 
-Reviewed-by: centromere <centromere@users.noreply.github.com>
+both seems to work, but i can use `finalAttrs.src.tag`
