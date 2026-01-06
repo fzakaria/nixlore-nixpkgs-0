@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/{vim,neovim,vscode,emacs}: prefer `environment.sessionVariables.EDITOR` over `environment.variables.EDITOR`
-Date: Mon, 05 Jan 2026 11:38:38 +0000
-Message-ID: <444058.c3710079664@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 13:46:48 +0000
+Message-ID: <444058.r3630960586@nixpkgs.nixlore.dev>
 In-Reply-To: <444058@nixpkgs.nixlore.dev>
 References: <444058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444058#issuecomment-3710079664
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444058#pullrequestreview-3630960586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6236
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
