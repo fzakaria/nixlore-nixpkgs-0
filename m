@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: 13.9.3 -> 14.1.1
-Date: Tue, 06 Jan 2026 12:56:15 +0000
-Message-ID: <475497.c3714602940@nixpkgs.nixlore.dev>
-In-Reply-To: <475497@nixpkgs.nixlore.dev>
-References: <475497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.20.8 -> 0.21.0
+Date: Tue, 06 Jan 2026 13:11:37 +0000
+Message-ID: <475256.r3630844758@nixpkgs.nixlore.dev>
+In-Reply-To: <475256@nixpkgs.nixlore.dev>
+References: <475256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475497#issuecomment-3714602940
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475256#pullrequestreview-3630844758
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rc-zb wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rc-zb is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Is anything meaningful using that except for tulir bridges? For instance, mautrix-telegram would break with that update, no?
