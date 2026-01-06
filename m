@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.11.7 -> 1.12.0
-Date: Tue, 06 Jan 2026 01:47:03 +0000
-Message-ID: <477073.r3629028135@nixpkgs.nixlore.dev>
-In-Reply-To: <477073@nixpkgs.nixlore.dev>
-References: <477073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debian-devscripts: 2.25.33 -> 2.26.1
+Date: Tue, 06 Jan 2026 15:28:20 +0000
+Message-ID: <477057.merged.1767713300@nixpkgs.nixlore.dev>
+In-Reply-To: <477057@nixpkgs.nixlore.dev>
+References: <477057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477073#pullrequestreview-3629028135
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477057
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Merged into master as a6295b1098c897961f1e9650d4bf7c8665274cc8.
