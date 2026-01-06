@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.13.3 -> 1.14.0
-Date: Tue, 06 Jan 2026 15:19:14 +0000
-Message-ID: <475487.merged.1767712754@nixpkgs.nixlore.dev>
-In-Reply-To: <475487@nixpkgs.nixlore.dev>
-References: <475487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.20.8 -> 0.21.0
+Date: Tue, 06 Jan 2026 15:28:51 +0000
+Message-ID: <475256.c3715135608@nixpkgs.nixlore.dev>
+In-Reply-To: <475256@nixpkgs.nixlore.dev>
+References: <475256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475256#issuecomment-3715135608
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78d0143f8bbb2c80a4bab24252a29551defd9ff3.
+> Is anything meaningful using that except for tulir bridges? For instance, mautrix-telegram would break with that update, no?
+
+Yes you are right this PR should be put on hold ontil next mautric-telegram update
