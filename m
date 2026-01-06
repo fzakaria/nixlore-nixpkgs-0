@@ -1,56 +1,72 @@
-From: "AgentElement" <AgentElement@users.noreply.github.com>
+From: "agentelement" <agentelement@agentelement.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] llama-cpp.service: add support for --models-dir flag
-Date: Tue, 06 Jan 2026 23:34:13 +0000
-Message-ID: <477593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] llama-cpp: add support for --models-dir flag
+Date: Tue, 06 Jan 2026 23:34:14 +0000
+Message-ID: <477593.patch.d05f1a02a1dc@nixpkgs.nixlore.dev>
+In-Reply-To: <477593@nixpkgs.nixlore.dev>
+References: <477593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477593/commits/d05f1a02a1dc5c2dca139f9e05aa41a371dcd026
 X-GitHub-Login: AgentElement
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-* Add a new `modelsDir` option to services.llama-cpp. The `modelsDir` option is of type path or null, and its value is passed to `llama-server` with the `--models-dir` flag.
-* Change the `models` option of services.llama-cpp to type path or null.
-* Assert that either one of `models` or `modelsDir` is not null.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/misc/llama-cpp.nix | 25 +++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477593
-base-commit: 1cc129e426b291ba3b006d01fc45b5ead31d54d1
+diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+index fbbd8125db36..82c92f99afd6 100644
+--- a/nixos/modules/services/misc/llama-cpp.nix
++++ b/nixos/modules/services/misc/llama-cpp.nix
+@@ -19,11 +19,17 @@ in
+       package = lib.mkPackageOption pkgs "llama-cpp" { };
+ 
+       model = lib.mkOption {
+-        type = lib.types.path;
++        type = lib.types.nullOr lib.types.path;
+         example = "/models/mistral-instruct-7b/ggml-model-q4_0.gguf";
+         description = "Model path.";
+       };
+ 
++      modelsDir = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        example = "/models/";
++        description = "Models directory.";
++      };
++
+       extraFlags = lib.mkOption {
+         type = lib.types.listOf lib.types.str;
+         description = "Extra flags passed to llama-cpp-server.";
+@@ -61,6 +67,13 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    # Enforce that either model or modelDir is set
++    assertions = [
++      {
++        assertion = cfg.model != null || cfg.modelsDir != null;
++        message = "services.llama-cpp: Either 'model' or 'modelDir' must be set.";
++      }
++    ];
+ 
+     systemd.services.llama-cpp = {
+       description = "LLaMA C++ server";
+@@ -70,7 +83,15 @@ in
+       serviceConfig = {
+         Type = "idle";
+         KillSignal = "SIGINT";
+-        ExecStart = "${cfg.package}/bin/llama-server --log-disable --host ${cfg.host} --port ${toString cfg.port} -m ${cfg.model} ${utils.escapeSystemdExecArgs cfg.extraFlags}";
++        ExecStart = let
++          args = [
++            "--host" cfg.host
++            "--port" (toString cfg.port)
++          ]
++          ++ lib.optionals (cfg.model != null) [ "-m" cfg.model ]
++          ++ lib.optionals (cfg.modelsDir != null) [ "--models-dir" cfg.modelsDir ]
++          ++ cfg.extraFlags;
++        in "${cfg.package}/bin/llama-server ${utils.escapeSystemdExecArgs args}";
+         Restart = "on-failure";
+         RestartSec = 300;
+ 
