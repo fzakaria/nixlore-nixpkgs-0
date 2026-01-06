@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiogram: 3.23.0 -> 3.24.0
-Date: Tue, 06 Jan 2026 16:42:10 +0000
-Message-ID: <476407.merged.1767717730@nixpkgs.nixlore.dev>
-In-Reply-To: <476407@nixpkgs.nixlore.dev>
-References: <476407@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.weasyprint
+Date: Tue, 06 Jan 2026 16:49:57 +0000
+Message-ID: <476202.c3715463228@nixpkgs.nixlore.dev>
+In-Reply-To: <476202@nixpkgs.nixlore.dev>
+References: <476202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476407
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476202#issuecomment-3715463228
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0b8e40476363f30dc56ff6e75186575601e2713.
+Thanks. I already use a patch locally, but I am very happy to see this resolved (in the pipeline).
