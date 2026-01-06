@@ -1,31 +1,57 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] diffoscope: override sqlalchemy to unbreak dataset
-Date: Tue, 06 Jan 2026 21:52:05 +0000
-Message-ID: <477562.patch.6ffe711a135b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] quark-engine: override sqlalchemy to unbreak dataset
+Date: Tue, 06 Jan 2026 21:52:06 +0000
+Message-ID: <477562.patch.57dae9946d39@nixpkgs.nixlore.dev>
 In-Reply-To: <477562@nixpkgs.nixlore.dev>
 References: <477562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477562/commits/6ffe711a135bdc9f65d18560958cf1d002051a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477562/commits/57dae9946d39deca8a446f45ecfa29330fa92523
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/diffoscope/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/qu/quark-engine/package.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index c3b3324d098b..3fe649e98b41 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -84,6 +84,8 @@ let
-   python = python3.override {
-     self = python;
-     packageOverrides = final: prev: {
-+      # version 2 breaks dataset and thus androguard
-+      sqlalchemy = prev.sqlalchemy_1_4;
-       # version 4 or newer would log the following error but tests currently don't fail because radare2 is disabled
-       # ValueError: argument TNULL is not a TLSH hex string
-       tlsh = prev.tlsh.overridePythonAttrs (
+diff --git a/pkgs/by-name/qu/quark-engine/package.nix b/pkgs/by-name/qu/quark-engine/package.nix
+index 9896b7bae9fb..ddea8d5b5033 100644
+--- a/pkgs/by-name/qu/quark-engine/package.nix
++++ b/pkgs/by-name/qu/quark-engine/package.nix
+@@ -2,10 +2,20 @@
+   lib,
+   fetchFromGitHub,
+   gitMinimal,
+-  python3,
++  python3Packages,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++let
++  pythonPackages = python3Packages.overrideScope (
++    self: super: {
++      pytest-randomly = super.pytest-randomly.overridePythonAttrs {
++        doCheck = false;
++      };
++      sqlalchemy = self.sqlalchemy_1_4;
++    }
++  );
++in
++pythonPackages.buildPythonApplication rec {
+   pname = "quark-engine";
+   version = "25.6.1";
+   pyproject = true;
+@@ -17,9 +27,9 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-DAD37fzswY3c0d+ubOCYImxs4qyD4fhC3m2l0iD977A=";
+   };
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with pythonPackages; [ setuptools ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with pythonPackages; [
+     androguard
+     click
+     colorama
