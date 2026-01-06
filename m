@@ -1,49 +1,53 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: drop gbpdt
-Date: Tue, 06 Jan 2026 14:57:06 +0000
-Message-ID: <477460.patch.a2c9030e31fc@nixpkgs.nixlore.dev>
-In-Reply-To: <477460@nixpkgs.nixlore.dev>
-References: <477460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2p: use jre_minimal
+Date: Tue, 06 Jan 2026 14:57:41 +0000
+Message-ID: <477461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477460/commits/a2c9030e31fca68e2b3112f2a0defd6a8c8149bd
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477461
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inactive since 2023/2024, does not react to maintainer pings.
----
- maintainers/maintainer-list.nix                   | 6 ------
- pkgs/by-name/ap/apache-airflow/python-package.nix | 1 -
- 2 files changed, 7 deletions(-)
+## Things done
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e656a6687ed4..12bf2e4f5b49 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9351,12 +9351,6 @@
-     githubId = 16470252;
-     name = "Gemini Lasswell";
-   };
--  gbpdt = {
--    email = "nix@pdtpartners.com";
--    github = "gbpdt";
--    githubId = 25106405;
--    name = "Graham Bennett";
--  };
-   gbtb = {
-     email = "goodbetterthebeast3@gmail.com";
-     github = "gbtb";
-diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
-index e315c6ed3c91..bf4281e0baad 100644
---- a/pkgs/by-name/ap/apache-airflow/python-package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
-@@ -346,7 +346,6 @@ buildPythonPackage rec {
-     changelog = "https://airflow.apache.org/docs/apache-airflow/${version}/release_notes.html";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
--      gbpdt
-       taranarmo
-     ];
-   };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477461
+base-commit: 3c5604c916e764e85bac089274b27a6f1b619073
