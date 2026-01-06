@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surface-control: 0.4.10-1 -> 0.4.12-1
-Date: Tue, 06 Jan 2026 20:53:11 +0000
-Message-ID: <476996.merged.1767732791@nixpkgs.nixlore.dev>
-In-Reply-To: <476996@nixpkgs.nixlore.dev>
-References: <476996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badkeys: 0.0.15 -> 0.0.16
+Date: Tue, 06 Jan 2026 20:54:24 +0000
+Message-ID: <477006.merged.1767732864@nixpkgs.nixlore.dev>
+In-Reply-To: <477006@nixpkgs.nixlore.dev>
+References: <477006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477006
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f0d16918fe486ecc6480d57b2036fff842991af.
+Merged into master as ab72a0438415a98f6a7db0c4c39182b7129269e5.
