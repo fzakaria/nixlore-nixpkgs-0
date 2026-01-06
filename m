@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 12.16.0 -> 12.17.0
-Date: Tue, 06 Jan 2026 18:41:12 +0000
-Message-ID: <477499.c3715862975@nixpkgs.nixlore.dev>
-In-Reply-To: <477499@nixpkgs.nixlore.dev>
-References: <477499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 6.0.0 -> 6.1.1
+Date: Tue, 06 Jan 2026 18:41:13 +0000
+Message-ID: <477512.c3715863011@nixpkgs.nixlore.dev>
+In-Reply-To: <477512@nixpkgs.nixlore.dev>
+References: <477512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477499#issuecomment-3715862975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477512#issuecomment-3715863011
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mariuskimmina wants to merge this PR.
+@aduh95 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mariuskimmina is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mariuskimmina is a maintainer of all touched packages.
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
