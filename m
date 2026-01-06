@@ -1,15 +1,22 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jsonpath: 2.0.1 -> 2.0.2
-Date: Tue, 06 Jan 2026 12:09:39 +0000
-Message-ID: <477401.merged.1767701379@nixpkgs.nixlore.dev>
-In-Reply-To: <477401@nixpkgs.nixlore.dev>
-References: <477401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passage: Make getopt available in PATH in wrapper
+Date: Tue, 06 Jan 2026 12:12:11 +0000
+Message-ID: <477217.rc2664727179@nixpkgs.nixlore.dev>
+In-Reply-To: <477217.patch.f6fdce76a9ff@nixpkgs.nixlore.dev>
+References: <477217@nixpkgs.nixlore.dev> <477217.patch.f6fdce76a9ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477217#discussion_r2664727179
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d979a270bc699956d6e2ac09bf569b56136333f.
+> diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
+> @@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        age
+>        coreutils
+>        findutils
+> +      getopt
+
+Not sure if this is the one the program wants. It's written by another person and not the one shipped with util-linux.
