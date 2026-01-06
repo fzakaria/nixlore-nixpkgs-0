@@ -1,86 +1,104 @@
-From: "Spencer Pogorzelski" <34356756+spencerpogo@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] angr-management: init at 9.2.130
-Date: Tue, 06 Jan 2026 19:53:05 +0000
-Message-ID: <477533.patch.75a1257881cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] angr-management: 9.2.130 -> 9.2.147
+Date: Tue, 06 Jan 2026 19:53:06 +0000
+Message-ID: <477533.patch.2674da26dbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <477533@nixpkgs.nixlore.dev>
 References: <477533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477533/commits/75a1257881cf72453ef0575da9b14a3f45ad86b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477533/commits/2674da26dbe4acd70779572ebdb87747b2cd8dda
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/angr-management/compare/refs/tags/v9.2.130...v9.2.147
+
+Changelog: https://github.com/angr/angr-management/releases/tag/v9.2.147
 ---
- pkgs/by-name/an/angr-management/package.nix | 61 +++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/an/angr-management/package.nix
+ pkgs/by-name/an/angr-management/package.nix | 34 ++++++++++++---------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/an/angr-management/package.nix b/pkgs/by-name/an/angr-management/package.nix
-new file mode 100644
-index 000000000000..a6d2d6131b12
---- /dev/null
+index a6d2d6131b12..f1562a2137f0 100644
+--- a/pkgs/by-name/an/angr-management/package.nix
 +++ b/pkgs/by-name/an/angr-management/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
+@@ -1,21 +1,23 @@
+ {
+   lib,
+-  python3,
+   fetchFromGitHub,
 +  python3,
-+  fetchFromGitHub,
-+}:
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "angr-management";
+-  version = "9.2.137";
++  version = "9.2.147";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "angr-management";
+-    rev = "v${version}";
+-    hash = "sha256-2ZKCTgQUcCSmg1/tm8n+3IfDw6Eey4reYgyWYlc7+4w=";
++    tag = "v${version}";
++    hash = "sha256-WPnrLgYae8rRwdhciGrc+z+OjYtkGFslODmBZx+3KPU=";
+   };
+ 
++  pythonRelaxDeps = [ "binsync" ];
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "angr-management";
-+  version = "9.2.137";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = "angr-management";
-+    rev = "v${version}";
-+    hash = "sha256-2ZKCTgQUcCSmg1/tm8n+3IfDw6Eey4reYgyWYlc7+4w=";
-+  };
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies =
-+    with python3.pkgs;
-+    (
-+      [
-+        # requirements from setup.cfg
-+        pyside6
-+        pyside6-qtads
-+        qtawesome
-+        qtpy
+   build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies =
+@@ -23,30 +25,31 @@ python3.pkgs.buildPythonApplication rec {
+     (
+       [
+         # requirements from setup.cfg
 +        angr
 +        bidict
-+        ipython
-+        pyqodeng
-+        requests
-+        tomlkit
-+        thefuzz
 +        binsync
-+        rpyc
-+        # requirements from setup.cfg -- vendorized qtconsole package
-+        traitlets
-+        jupyter-core
-+        jupyter-client
-+        pygments
++        ipython
++        pyqodeng-angr
+         pyside6
+         pyside6-qtads
+         qtawesome
+         qtpy
+-        angr
+-        bidict
+-        ipython
+-        pyqodeng
+         requests
+-        tomlkit
+-        thefuzz
+-        binsync
+         rpyc
++        thefuzz
++        tomlkit
+         # requirements from setup.cfg -- vendorized qtconsole package
+-        traitlets
+-        jupyter-core
 +        ipykernel
-+        pyzmq
+         jupyter-client
++        jupyter-core
 +        packaging
-+      ]
-+      ++ angr.optional-dependencies.AngrDB
-+      ++ requests.optional-dependencies.socks
-+    );
-+
-+  pythonImportsCheck = [ "angrmanagement" ];
-+
-+  meta = {
-+    description = "The official angr GUI";
-+    homepage = "https://github.com/angr/angr-management";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ scoder12 ];
-+    mainProgram = "angr-management";
-+  };
-+}
+         pygments
+-        ipykernel
+         pyzmq
+-        packaging
++        traitlets
+       ]
+       ++ angr.optional-dependencies.AngrDB
+       ++ requests.optional-dependencies.socks
++      ++ thefuzz.optional-dependencies.speedup
+     );
+ 
+   pythonImportsCheck = [ "angrmanagement" ];
+@@ -54,6 +57,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "The official angr GUI";
+     homepage = "https://github.com/angr/angr-management";
++    changelog = "https://github.com/angr/angr-management/releases/tag/${src.tag}";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ scoder12 ];
+     mainProgram = "angr-management";
