@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] libpcap: 1.10.5 -> 1.10.6
-Date: Tue, 06 Jan 2026 15:44:42 +0000
-Message-ID: <477475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpcap: 1.10.5 -> 1.10.6
+Date: Tue, 06 Jan 2026 15:44:43 +0000
+Message-ID: <477475.patch.8c0288d9a859@nixpkgs.nixlore.dev>
+In-Reply-To: <477475@nixpkgs.nixlore.dev>
+References: <477475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477475/commits/8c0288d9a8596ff1803f84438ebe4f1ceb565296
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #475594.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4ba51512654ebd116348b17eb106eb3b03fc6228)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477475
-base-commit: 61fa0186b255dd436df381136a00d3258d3620f5
+ pkgs/by-name/li/libpcap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libpcap/package.nix b/pkgs/by-name/li/libpcap/package.nix
+index 57304a6e3951..55573a77c7e2 100644
+--- a/pkgs/by-name/li/libpcap/package.nix
++++ b/pkgs/by-name/li/libpcap/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpcap";
+-  version = "1.10.5";
++  version = "1.10.6";
+ 
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     url = "https://www.tcpdump.org/release/${pname}-${version}.tar.gz";
+-    hash = "sha256-N87ZChmjAqfzLkWCJKAMNlwReQXCzTWsVEtogKgUiPA=";
++    hash = "sha256-hy3REzf+GrAq2dT+4EfJ2iRNaVxt3zTi67cz79Ttiqk=";
+   };
+ 
+   outputs = [
