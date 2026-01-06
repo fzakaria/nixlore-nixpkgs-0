@@ -1,55 +1,28 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.beets-alternatives: 0.13.4 -> 0.14.0
-Date: Tue, 06 Jan 2026 16:26:08 +0000
-Message-ID: <477474.c3715362629@nixpkgs.nixlore.dev>
-In-Reply-To: <477474@nixpkgs.nixlore.dev>
-References: <477474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha: 1.14.10 -> 1.14.12
+Date: Tue, 06 Jan 2026 16:26:18 +0000
+Message-ID: <477485.c3715363295@nixpkgs.nixlore.dev>
+In-Reply-To: <477485@nixpkgs.nixlore.dev>
+References: <477485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477474#issuecomment-3715362629
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477485#issuecomment-3715363295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 477474`
-Commit: [`25c349fc68bb29e343e4a2867a0d5b4545959861`](https://github.com/NixOS/nixpkgs/commit/25c349fc68bb29e343e4a2867a0d5b4545959861) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25c349fc68bb29e343e4a2867a0d5b4545959861..pull/477474/head))
-Merge: [`37602d24ea0fcea874b2f290b944796e2420bb2d`](https://github.com/NixOS/nixpkgs/commit/37602d24ea0fcea874b2f290b944796e2420bb2d)
-
-Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/20753739315
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.beets-alternatives
-- python313Packages.beets-alternatives.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.beets-alternatives
-- python313Packages.beets-alternatives.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.beets-alternatives
-- python313Packages.beets-alternatives.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.beets-alternatives
-- python313Packages.beets-alternatives.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
