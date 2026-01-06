@@ -1,18 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpflinter: init at v0.1.5
-Date: Tue, 06 Jan 2026 16:39:47 +0000
-Message-ID: <474393.c3715418919@nixpkgs.nixlore.dev>
-In-Reply-To: <474393@nixpkgs.nixlore.dev>
-References: <474393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-init: conflict with postBootCommands and powerUpCommands
+Date: Tue, 06 Jan 2026 16:53:46 +0000
+Message-ID: <474454.r3631679026@nixpkgs.nixlore.dev>
+In-Reply-To: <474454@nixpkgs.nixlore.dev>
+References: <474454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474393#issuecomment-3715418919
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474454#pullrequestreview-3631679026
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we use fetchCrate to get a lock file?
+Changes requested.
 
-Wow I didn't know about that -- thank you.
-Updated it although now it's an older version but that's OK.
+This breaks the nixos-init test. You need to forcibly set `postBootCommands = "";` in the test. qemu-vm injects a postBootCommand into every test closure.
