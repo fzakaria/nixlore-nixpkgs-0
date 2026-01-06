@@ -1,15 +1,17 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] karakeep: v0.27.0 -> v0.29.3
-Date: Tue, 06 Jan 2026 20:35:11 +0000
-Message-ID: <477539.c3716234136@nixpkgs.nixlore.dev>
-In-Reply-To: <477539@nixpkgs.nixlore.dev>
-References: <477539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.meshtastic: 2.7.5 -> 2.7.6
+Date: Tue, 06 Jan 2026 20:35:27 +0000
+Message-ID: <477143.r3632411314@nixpkgs.nixlore.dev>
+In-Reply-To: <477143@nixpkgs.nixlore.dev>
+References: <477143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477539#issuecomment-3716234136
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477143#pullrequestreview-3632411314
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already done.. I checked against nixos-25.11 not release-25.11
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
