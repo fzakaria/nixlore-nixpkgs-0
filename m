@@ -1,57 +1,39 @@
-From: "nikore" <nikore@users.noreply.github.com>
+From: "Matt Christiansen" <matt@nikore.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zx: pin nodejs to nodejs_22
-Date: Tue, 06 Jan 2026 00:26:25 +0000
-Message-ID: <477321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: pin nodejs to nodejs_22
+Date: Tue, 06 Jan 2026 00:26:26 +0000
+Message-ID: <477321.patch.19e0eaa43c91@nixpkgs.nixlore.dev>
+In-Reply-To: <477321@nixpkgs.nixlore.dev>
+References: <477321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477321/commits/19e0eaa43c917bc2cbc3557396c1a73b3328a04e
 X-GitHub-Login: nikore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #477245
-
-Fixes the build issue by pining the version of nodejs to nodejs_22. I was able to test this by rebuilding my system with this fix, as well as my rpi images.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zx/zx/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477321
-base-commit: 3c3fbfe495a317c7d5d77ec1960bd4f3bc4f4ada
+diff --git a/pkgs/by-name/zx/zx/package.nix b/pkgs/by-name/zx/zx/package.nix
+index ada370da25cd..32a8094310d6 100644
+--- a/pkgs/by-name/zx/zx/package.nix
++++ b/pkgs/by-name/zx/zx/package.nix
+@@ -4,6 +4,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   esbuild,
++  nodejs_22,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -45,6 +46,8 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsHash = "sha256-yr4oPr4tTFfl+uUc2RJnVkmzSVHrw2adzWuZ+R2bQaU=";
+ 
++  nodejs = nodejs_22;
++
+   makeCacheWritable = true;
+ 
+   npmFlags = [ "--legacy-peer-deps" ];
