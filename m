@@ -1,21 +1,21 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gkermit: init at 2.01
-Date: Tue, 06 Jan 2026 03:00:16 +0000
-Message-ID: <477027.r3629165738@nixpkgs.nixlore.dev>
-In-Reply-To: <477027@nixpkgs.nixlore.dev>
-References: <477027@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager: 10-second delay for wifi after wake
+Date: Tue, 06 Jan 2026 03:49:46 +0000
+Message-ID: <476906.c3712999906@nixpkgs.nixlore.dev>
+In-Reply-To: <476906@nixpkgs.nixlore.dev>
+References: <476906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477027#pullrequestreview-3629165738
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3712999906
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-You're still missing `runHook`s for buildPhase, and since you aren't referencing the attribute, you don't need to use finalAttrs 
-
-Your commits should be reworded as well to fit convention:
-- maintainers: add nwf
-- gkermit: init at 2.01
+I've also started noticing the same
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 26.05 (Yarara), 26.05.20251230.cad22e7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+1`
+ - nixpkgs: `/nix/store/lv4kcr2y4b9k4ynhkga157507zxf372b-source`
