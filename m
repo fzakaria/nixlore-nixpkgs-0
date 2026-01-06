@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.59 -> 1.8.60
-Date: Tue, 06 Jan 2026 12:28:59 +0000
-Message-ID: <477230.c3714527284@nixpkgs.nixlore.dev>
-In-Reply-To: <477230@nixpkgs.nixlore.dev>
-References: <477230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts: 2025.12.01 -> 2026.01.01
+Date: Tue, 06 Jan 2026 12:29:42 +0000
+Message-ID: <477366.merged.1767702582@nixpkgs.nixlore.dev>
+In-Reply-To: <477366@nixpkgs.nixlore.dev>
+References: <477366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477230#issuecomment-3714527284
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477366
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Vonfry is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Merged into master as 4f893f461ea205c96d452d05ebadd4d36df82ad1.
