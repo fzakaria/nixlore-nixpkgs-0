@@ -1,44 +1,26 @@
-From: "sparky3387" <sparky3387@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wayqt (indirect qtgreet)
-Date: Mon, 05 Jan 2026 11:23:27 +0000
-Message-ID: <455827.c3710028452@nixpkgs.nixlore.dev>
-In-Reply-To: <455827@nixpkgs.nixlore.dev>
-References: <455827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pygls_2: init at 2.0.0
+Date: Tue, 06 Jan 2026 09:26:05 +0000
+Message-ID: <455573.rc2664251371@nixpkgs.nixlore.dev>
+In-Reply-To: <455573.patch.9679d5c14347@nixpkgs.nixlore.dev>
+References: <455573@nixpkgs.nixlore.dev> <455573.patch.9679d5c14347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455827#issuecomment-3710028452
-X-GitHub-Login: sparky3387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455573#discussion_r2664251371
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone wanting to use qtgreet now, add this to you modules block
-```
-        modules = [
-          ./configuration.nix
-          ./hardware-configuration.nix
-({ config, pkgs, ... }: {
-          nixpkgs.overlays = [
-            (final: prev: {
-              qtgreet = (prev.qtgreet.override {
-                kdePackages = prev.kdePackages.overrideScope (kdeFinal: kdePrev: {
-                  wayqt = kdePrev.wayqt.overrideAttrs (oldAttrs: {
-                    pname = "wayqt-fixed";
-                    version = "0.3.0-unstable-2026-01-05";
-                    src = final.fetchFromGitLab {
-                      owner = "desktop-frameworks";
-                      repo = "wayqt";
-                      rev = "2750cd93a3110bff6345f9e2a1a3090a3e3f7203";
-                      hash = "sha256-WGIZ3OgeGkQWEzc/m0/Moo9Qgr3vg4dFfQhba2vx0do=";
-                    };
-                    patches = []; 
-                  });
-                });
-              }).overrideAttrs (oldAttrs: {
-                # You need this otherwise you get "DSO missing"
-                NIX_LDFLAGS = "${oldAttrs.NIX_LDFLAGS or ""} -lwayqt-utils-qt6";
-              });
-            })
-          ];
-        })
-...and the rest of the block
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13130,7 +13130,15 @@ self: super: with self; {
+>  
+>    pyglossary = callPackage ../development/python-modules/pyglossary { };
+>  
+> -  pygls = callPackage ../development/python-modules/pygls { };
+> +  pygls = pygls_1;
+> +
+> +  pygls_1 = callPackage ../development/python-modules/pygls/1.nix {
+> +    lsprotocol = lsprotocol_2023;
+
+Not allowed 👎
