@@ -1,15 +1,22 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.133.0 -> 2.135.1
-Date: Tue, 06 Jan 2026 09:47:12 +0000
-Message-ID: <477327.c3713978539@nixpkgs.nixlore.dev>
-In-Reply-To: <477327@nixpkgs.nixlore.dev>
-References: <477327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
+Date: Tue, 06 Jan 2026 09:51:15 +0000
+Message-ID: <477297.c3713993549@nixpkgs.nixlore.dev>
+In-Reply-To: <477297@nixpkgs.nixlore.dev>
+References: <477297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477327#issuecomment-3713978539
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297#issuecomment-3713993549
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+
+
+
+> > Cause you didn't fix it properly using overrideScope.
+> 
+> Yes, but this was not required at the time I made my fix, right? Am I understanding this incorrectly?
+
+Correct.
