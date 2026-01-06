@@ -1,21 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "richiejp" <richiejp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/etc-overlay with hardened profile: failed to mount /run/nixos-etc-metadata
-Date: Tue, 06 Jan 2026 17:14:39 +0000
-Message-ID: <474942.c3715570012@nixpkgs.nixlore.dev>
-In-Reply-To: <474942@nixpkgs.nixlore.dev>
-References: <474942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
+Date: Tue, 06 Jan 2026 17:18:48 +0000
+Message-ID: <475019.rc2665662733@nixpkgs.nixlore.dev>
+In-Reply-To: <475019.rc2664923771@nixpkgs.nixlore.dev>
+References: <475019@nixpkgs.nixlore.dev> <475019.rc2664923771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474942#issuecomment-3715570012
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#discussion_r2665662733
+X-GitHub-Login: richiejp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or simply remove it from that list.
+> diff --git a/nixos/modules/services/accessibility/voxinput.nix b/nixos/modules/services/accessibility/voxinput.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +        VOXINPUT_LANG = cfg.lang;
+> +      }
+> +      // optionalAttrs (cfg.captureDevice != null) {
+> +        VOXINPUT_CAPTURE_DEVICE = cfg.captureDevice;
+> +      }
+> +      // optionalAttrs (cfg.outputFile != null) {
+> +        VOXINPUT_OUTPUT_FILE = toString cfg.outputFile;
+> +      };
 
-I dug through the history and couldn't find a single reason why it was ever included in that list or in the list from SUSE that ours is based on. It definitely does not belong on that list.
-
-> I continue to think [dropping the profile](https://discourse.nixos.org/t/proposal-to-deprecate-the-hardened-profile/63081/5) is probably the best way forward for now.
-
-I agree.
+Yes, that is nice! Also I will remove the CLI parameters here and create env vars for them upstream.
