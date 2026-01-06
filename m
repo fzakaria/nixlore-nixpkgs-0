@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-machete: 3.38.0 -> 3.38.1
-Date: Tue, 06 Jan 2026 12:42:13 +0000
-Message-ID: <477426.patch.d7c1af4db4f3@nixpkgs.nixlore.dev>
-In-Reply-To: <477426@nixpkgs.nixlore.dev>
-References: <477426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.atopile: fix build with pygls v2
+Date: Tue, 06 Jan 2026 12:43:32 +0000
+Message-ID: <477400.rc2664807832@nixpkgs.nixlore.dev>
+In-Reply-To: <477400.rc2664414670@nixpkgs.nixlore.dev>
+References: <477400@nixpkgs.nixlore.dev> <477400.rc2664414670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477426/commits/d7c1af4db4f3df8abf79b30378e9be7abc809b25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477400#discussion_r2664807832
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-machete/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+> @@ -75,6 +76,14 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "migrate-to-pygls-v2.patch";
+> +      url = "https://github.com/atopile/atopile/pull/1533.patch";
 
-diff --git a/pkgs/by-name/gi/git-machete/package.nix b/pkgs/by-name/gi/git-machete/package.nix
-index ba8d9e1ecc52..291ed51fc88d 100644
---- a/pkgs/by-name/gi/git-machete/package.nix
-+++ b/pkgs/by-name/gi/git-machete/package.nix
-@@ -9,14 +9,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "git-machete";
--  version = "3.38.0";
-+  version = "3.38.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "virtuslab";
-     repo = "git-machete";
-     tag = "v${version}";
--    hash = "sha256-cn++U2Vy6LCEZvtmvDOTQydnAxapUZxLUE+6Kxg7Rq8=";
-+    hash = "sha256-m/GstZAxBi4Q8GRv2GRrJNzChV1Rzw1vNuNP0Ao+GIY=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Sure, but why not use the final commit revision then?
