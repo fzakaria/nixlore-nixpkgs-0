@@ -1,15 +1,40 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-10339 -> 0.1-10413
-Date: Tue, 06 Jan 2026 08:21:42 +0000
-Message-ID: <476442.merged.1767687702@nixpkgs.nixlore.dev>
-In-Reply-To: <476442@nixpkgs.nixlore.dev>
-References: <476442@nixpkgs.nixlore.dev>
+Subject: Re: gdmap: missing non-obvious runtime dependencies on GSettings
+Date: Tue, 06 Jan 2026 08:27:20 +0000
+Message-ID: <476512.c3713672059@nixpkgs.nixlore.dev>
+In-Reply-To: <476512@nixpkgs.nixlore.dev>
+References: <476512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476442
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476512#issuecomment-3713672059
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd761b88a6c603c7f4b04057a69063460aa324cd.
+I'm unable to reproduce on my NixOS/GNOME system, but I think this patch should fix it:
+
+```patch
+diff --git a/pkgs/by-name/gd/gdmap/package.nix b/pkgs/by-name/gd/gdmap/package.nix
+index 37e26d4f4ada..b021bbf3bd02 100644
+--- a/pkgs/by-name/gd/gdmap/package.nix
++++ b/pkgs/by-name/gd/gdmap/package.nix
+@@ -9,6 +9,7 @@
+   pkg-config,
+   libxml2,
+   gettext,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -26,6 +27,7 @@ stdenv.mkDerivation {
+     meson
+     ninja
+     pkg-config
++    wrapGAppsHook3
+   ];
+   buildInputs = [
+     gtk3
+```
+
+Can you test it?
