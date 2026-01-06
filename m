@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftool: 0.1.18 -> 0.1.19
-Date: Tue, 06 Jan 2026 21:11:45 +0000
-Message-ID: <477462.r3632535617@nixpkgs.nixlore.dev>
-In-Reply-To: <477462@nixpkgs.nixlore.dev>
-References: <477462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.28.0 -> 1.28.1
+Date: Tue, 06 Jan 2026 21:12:32 +0000
+Message-ID: <477393.r3632537607@nixpkgs.nixlore.dev>
+In-Reply-To: <477393@nixpkgs.nixlore.dev>
+References: <477393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477462#pullrequestreview-3632535617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477393#pullrequestreview-3632537607
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
