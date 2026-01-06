@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 9.3.5 -> 9.3.9
-Date: Tue, 06 Jan 2026 20:45:22 +0000
-Message-ID: <477034.r3632442273@nixpkgs.nixlore.dev>
-In-Reply-To: <477034@nixpkgs.nixlore.dev>
-References: <477034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 2.3.0 -> 2.3.1
+Date: Tue, 06 Jan 2026 20:46:55 +0000
+Message-ID: <477054.r3632446923@nixpkgs.nixlore.dev>
+In-Reply-To: <477054@nixpkgs.nixlore.dev>
+References: <477054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477034#pullrequestreview-3632442273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477054#pullrequestreview-3632446923
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
