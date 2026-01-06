@@ -1,59 +1,123 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <225773816+qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlpage: 0.40.0 -> 0.41.0
-Date: Tue, 06 Jan 2026 00:04:56 +0000
-Message-ID: <477319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlpage: 0.40.0 -> 0.41.0
+Date: Tue, 06 Jan 2026 00:04:57 +0000
+Message-ID: <477319.patch.1c06d56289c9@nixpkgs.nixlore.dev>
+In-Reply-To: <477319@nixpkgs.nixlore.dev>
+References: <477319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477319/commits/1c06d56289c9624a7e9d9b5d5827ee0faca4e5a6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lovasoa/SQLpage/compare/v0.40.0...v0.41.0
-
-Changelog: https://github.com/lovasoa/SQLpage/blob/refs/tags/v0.41.0/CHANGELOG.md
-
-https://github.com/sqlpage/SQLPage/releases/tag/v0.41.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sq/sqlpage/package.nix | 54 ++++++++++++++---------------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477319
-base-commit: 1edca39caf54476e065f18348a4c821cb54c5614
+diff --git a/pkgs/by-name/sq/sqlpage/package.nix b/pkgs/by-name/sq/sqlpage/package.nix
+index 31c6706bb988..f6231a08b016 100644
+--- a/pkgs/by-name/sq/sqlpage/package.nix
++++ b/pkgs/by-name/sq/sqlpage/package.nix
+@@ -10,31 +10,31 @@
+ }:
+ 
+ let
+-  apexcharts = fetchurl {
+-    url = "https://cdn.jsdelivr.net/npm/apexcharts@5.3.0/dist/apexcharts.min.js";
+-    hash = "sha256-OtfH8igG4/XVMWV1155dCl8kGhruowISVUm7ZZF0VwU=";
++  apexcharts = {
++    url = "https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js";
++    hash = "sha256-qNJtESJROYHRKwS/u3zdu4Fev69db17hKHZvrqGiqRs=";
+   };
+-  tablerCss = fetchurl {
++  tablerCss = {
+     url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css";
+     hash = "sha256-fvdQvRBUamldCxJ2etgEi9jz7F3n2u+xBn+dDao9HJo=";
+   };
+-  tomSelectCss = fetchurl {
++  tomSelectCss = {
+     url = "https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.css";
+     hash = "sha256-vW5UjM/Ka9/jIY8I5s5KcudaTRWh/cCGE1ZUsrJvlI0=";
+   };
+-  tablerVendorsCss = fetchurl {
++  tablerVendorsCss = {
+     url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler-vendors.min.css";
+     hash = "sha256-/VPz9GtiH1Es1KGLY706UIayEEgG93B6aIBa3WzwKYc=";
+   };
+-  tablerJs = fetchurl {
++  tablerJs = {
+     url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js";
+     hash = "sha256-tgx2Fg6XYkV027jPEKvmrummSTtgCW/fwV3R3SvZnrk=";
+   };
+-  tablerIcons = fetchurl {
++  tablerIcons = {
+     url = "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.34.0/dist/tabler-sprite.svg";
+     hash = "sha256-pCPkhrx0GnPg5/EthJ7pLdMxb7wbYMJ0R7WchDcffpg=";
+   };
+-  tomselect = fetchurl {
++  tomselect = {
+     url = "https://cdn.jsdelivr.net/npm/tom-select@2.4.1/dist/js/tom-select.popular.min.js";
+     hash = "sha256-Cb1Xmb9qQO8I1mMVkz4t2bT8l7HX+1JeKncGBSytSHQ=";
+   };
+@@ -42,41 +42,41 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sqlpage";
+-  version = "0.40.0";
++  version = "0.41.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lovasoa";
+     repo = "SQLpage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CmsAImnySdXlPQGWNMkPYhVj0HsvCzFB2LXeqFnjWG4=";
++    hash = "sha256-rUij1nhXcLEwdUUVpKoUbgNqV47TvmMCEds4ihP9QL4=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace sqlpage/apexcharts.js \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/apexcharts@5.3.0/dist/apexcharts.min.js */' \
+-      "$(cat ${apexcharts})"
++      --replace-fail '/* !include ${apexcharts.url} */' \
++      "$(cat ${fetchurl apexcharts})"
+     substituteInPlace sqlpage/sqlpage.css \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css */' \
+-      "$(cat ${tablerCss})" \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler-vendors.min.css */' \
+-      "$(cat ${tablerVendorsCss})" \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.css */' \
+-      "$(cat ${tomSelectCss})"
++      --replace-fail '/* !include ${tablerCss.url} */' \
++      "$(cat ${fetchurl tablerCss})" \
++      --replace-fail '/* !include ${tablerVendorsCss.url} */' \
++      "$(cat ${fetchurl tablerVendorsCss})" \
++      --replace-fail '/* !include ${tomSelectCss.url} */' \
++      "$(cat ${fetchurl tomSelectCss})"
+     substituteInPlace sqlpage/sqlpage.js \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js */' \
+-      "$(cat ${tablerJs})"
++      --replace-fail '/* !include ${tablerJs.url} */' \
++      "$(cat ${fetchurl tablerJs})"
+     substituteInPlace sqlpage/tabler-icons.svg \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.34.0/dist/tabler-sprite.svg */' \
+-      "$(cat ${tablerIcons})"
++      --replace-fail '/* !include ${tablerIcons.url} */' \
++      "$(cat ${fetchurl tablerIcons})"
+     substituteInPlace sqlpage/tomselect.js \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.4.1/dist/js/tom-select.popular.min.js */' \
+-      "$(cat ${tomselect})"
++      --replace-fail '/* !include ${tomselect.url} */' \
++      "$(cat ${fetchurl tomselect})"
+     substituteInPlace build.rs \
+-      --replace-fail "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.35.0/dist/tabler-sprite.svg" "${tablerIcons}" \
++      --replace-fail "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.35.0/dist/tabler-sprite.svg" "${fetchurl tablerIcons}" \
+       --replace-fail "copy_url_to_opened_file(&client, sprite_url, &mut sprite_content).await;" "sprite_content = std::fs::read(sprite_url).unwrap();"
+   '';
+ 
+-  cargoHash = "sha256-CTJYFzSOLYFq7I9lJhD3JcO2PuqQjqtXnBCEk2VfLfI=";
++  cargoHash = "sha256-jyhvhViPz/tj76mvmaIih4LaCH+ODFa8gs0/MTYbuQg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
