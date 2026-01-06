@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] direwolf-unstable: 1.8.1-unstable-2025-12-19 -> 1.8.1-unstable-2025-12-28
-Date: Tue, 06 Jan 2026 09:17:10 +0000
-Message-ID: <477392.c3713847572@nixpkgs.nixlore.dev>
-In-Reply-To: <477392@nixpkgs.nixlore.dev>
-References: <477392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] koto: 0.16.0 -> 0.16.1
+Date: Tue, 06 Jan 2026 09:17:26 +0000
+Message-ID: <477381.merged.1767691046@nixpkgs.nixlore.dev>
+In-Reply-To: <477381@nixpkgs.nixlore.dev>
+References: <477381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477392#issuecomment-3713847572
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477381
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To backport next:
-
-https://github.com/NixOS/nixpkgs/pull/477035
+Merged into release-25.11 as 375ea9f48d01cbb6935202ccc6b88dd65858fb3b.
