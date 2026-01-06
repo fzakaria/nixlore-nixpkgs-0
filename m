@@ -1,64 +1,24 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.cut: init at 2.2.0-unstable-2023-11-21
-Date: Tue, 06 Jan 2026 22:44:14 +0000
-Message-ID: <477579.patch.171d889f2616@nixpkgs.nixlore.dev>
-In-Reply-To: <477579@nixpkgs.nixlore.dev>
-References: <477579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 143.0.7499.169 -> 143.0.7499.192
+Date: Tue, 06 Jan 2026 22:44:21 +0000
+Message-ID: <477580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477579/commits/171d889f2616f4413e183ed3301c218c8e539a5b
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477580
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/familyfriendlymikey/mpv-cut
----
- pkgs/by-name/mp/mpv/scripts/cut.nix | 38 +++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/mp/mpv/scripts/cut.nix
+Bot-based backport to `release-25.11`, triggered by a label in #477563.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/cut.nix b/pkgs/by-name/mp/mpv/scripts/cut.nix
-new file mode 100644
-index 000000000000..592afadcb1e5
---- /dev/null
-+++ b/pkgs/by-name/mp/mpv/scripts/cut.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "mpv-cut";
-+  version = "2.2.0-unstable-2023-11-21";
-+
-+  src = fetchFromGitHub {
-+    owner = "familyfriendlymikey";
-+    repo = "mpv-cut";
-+    rev = "3b18f1161ffb2ff822c88cb97e099772d4b3c26d";
-+    hash = "sha256-c4NHJM1qeXXBz8oyGUzS9QiAzRYiNKjmArM1K0Q2Xo0=";
-+  };
-+
-+  dontBuild = true;
-+  dontCheck = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 main.lua $out/share/mpv/scripts/cut.lua
-+    install -Dm644 utils $out/share/mpv/scripts/cut/utils
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.scriptName = "cut.lua";
-+
-+  meta = with lib; {
-+    description = "An mpv plugin for cutting videos incredibly quickly";
-+    homepage = "https://github.com/familyfriendlymikey/mpv-cut";
-+    license = licenses.unfree; # the repository doesn't have a license
-+    maintainers = with maintainers; [ ncfavier ];
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477580
+base-commit: 7b3c5b2b7a5cb552e9a87615f6b3439c00f34b5f
