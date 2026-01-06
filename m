@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heynote: 2.6.2 -> 2.7.0
-Date: Tue, 06 Jan 2026 15:00:50 +0000
-Message-ID: <477374.c3715033925@nixpkgs.nixlore.dev>
-In-Reply-To: <477374@nixpkgs.nixlore.dev>
-References: <477374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.70.1 -> 0.70.2
+Date: Tue, 06 Jan 2026 15:00:59 +0000
+Message-ID: <477259.c3715034558@nixpkgs.nixlore.dev>
+In-Reply-To: <477259@nixpkgs.nixlore.dev>
+References: <477259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477374#issuecomment-3715033925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477259#issuecomment-3715034558
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jasoncrevier wants to merge this PR.
+@ShadowApex wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jasoncrevier is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jasoncrevier is a maintainer of all touched packages.
+- :white_check_mark: ShadowApex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ShadowApex is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
