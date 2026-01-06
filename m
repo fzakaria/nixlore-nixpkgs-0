@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
-Date: Tue, 06 Jan 2026 00:18:03 +0000
-Message-ID: <477297.c3712555988@nixpkgs.nixlore.dev>
-In-Reply-To: <477297@nixpkgs.nixlore.dev>
-References: <477297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-12-17 -> 0-unstable-2026-01-02
+Date: Tue, 06 Jan 2026 00:20:20 +0000
+Message-ID: <477308.r3628835322@nixpkgs.nixlore.dev>
+In-Reply-To: <477308@nixpkgs.nixlore.dev>
+References: <477308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477297#issuecomment-3712555988
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477308#pullrequestreview-3628835322
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll review this tomorrow (if nobody beats me to it). In the meantime, I fixed `atopile` in #477314.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
