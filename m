@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmjit: 0-unstable-2025-12-13 -> 0-unstable-2026-01-03
-Date: Tue, 06 Jan 2026 18:54:49 +0000
-Message-ID: <476844.c3715907410@nixpkgs.nixlore.dev>
-In-Reply-To: <476844@nixpkgs.nixlore.dev>
-References: <476844@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimplugin-go.nvim
+Date: Tue, 06 Jan 2026 18:56:20 +0000
+Message-ID: <476883.c3715912242@nixpkgs.nixlore.dev>
+In-Reply-To: <476883@nixpkgs.nixlore.dev>
+References: <476883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476844#issuecomment-3715907410
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476883#issuecomment-3715912242
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@vendion, I created #477519. Let me know if that resolves your issue. Also, could you test their fuzzy finder, please? I am not sure if it works in nixpkgs
