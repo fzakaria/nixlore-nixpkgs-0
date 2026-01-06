@@ -1,19 +1,27 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: 1.34.3 -> 1.35.0
-Date: Tue, 06 Jan 2026 22:07:27 +0000
-Message-ID: <472603.r3632685292@nixpkgs.nixlore.dev>
-In-Reply-To: <472603@nixpkgs.nixlore.dev>
-References: <472603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: add support for auto-login
+Date: Tue, 06 Jan 2026 22:34:34 +0000
+Message-ID: <473013.rc2666501944@nixpkgs.nixlore.dev>
+In-Reply-To: <473013.rc2661043476@nixpkgs.nixlore.dev>
+References: <473013@nixpkgs.nixlore.dev> <473013.rc2661043476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472603#pullrequestreview-3632685292
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473013#discussion_r2666501944
+X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+> @@ -82,17 +88,31 @@ in
+> [...]
+> +    security.pam.services = {
+> +      ly = {
+> +        startSession = true;
+> +        unixAuth = true;
+> +        enableGnomeKeyring = lib.mkDefault config.services.gnome.gnome-keyring.enable;
+> +      };
+> +
+> +      ly-autologin.text = ''
 
-Tests now pass both locally and with ofborg :rocket:
-
-Reviewed-by: johanot <johanot@users.noreply.github.com>
+Right, wouldn't have hurt if it was always included but it's not needed anyway so I made the changes.
