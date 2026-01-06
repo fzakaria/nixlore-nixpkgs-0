@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcdio: 2.2.0 -> 2.3.0
-Date: Tue, 06 Jan 2026 00:50:43 +0000
-Message-ID: <474142.r3628891670@nixpkgs.nixlore.dev>
-In-Reply-To: <474142@nixpkgs.nixlore.dev>
-References: <474142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-c: 0.10.15 -> 0.10.19
+Date: Tue, 06 Jan 2026 00:51:46 +0000
+Message-ID: <474124.r3628894697@nixpkgs.nixlore.dev>
+In-Reply-To: <474124@nixpkgs.nixlore.dev>
+References: <474124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474142#pullrequestreview-3628891670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474124#pullrequestreview-3628894697
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
