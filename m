@@ -1,27 +1,27 @@
 From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Tue, 06 Jan 2026 00:24:03 +0000
-Message-ID: <446307.rc2663171876@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 00:25:26 +0000
+Message-ID: <446307.rc2663173890@nixpkgs.nixlore.dev>
+In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2663171876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2663173890
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -18,21 +14,19 @@
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -63,18 +88,99 @@ in
 > [...]
->  
-> -- `cargo-codspeed` has been updated from `3.0.5` to `4.2.0`. Version `4.0.0` includes breaking changes. For more information read the [changelog for 4.0.0](https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v4.0.0).
-> -
->  - `corepack_latest` has been removed, as Corepack is no longer distributed with Node.js.
->  
->  - `spoof` has been removed, as there are many issues upstream with it working on modern OS versions, and it appears to be unmaintained.
->  
-> +- `crowdsec` module refactored to fix some bugs and improve UX
+> +            type = lib.types.str;
+> +            default = "master";
+>              description = ''
+> -              A list of acquisition specifications, which define the data sources you want to be parsed.
+> +              The git branch on which cscli is going to fetch configurations.
+> 
+> -              See <https://docs.crowdsec.net/docs/data_sources/intro> for details.
+> +              See `https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#hub_branch` for more information.
 
-`crowdsec` module has been rewritten to fix bugs and apply sane default values
+style consistency: all other links in this file are formatted as `<url>`
