@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.MIP: fix broken, disable tests
-Date: Tue, 06 Jan 2026 08:39:25 +0000
-Message-ID: <474911.r3629953602@nixpkgs.nixlore.dev>
-In-Reply-To: <474911@nixpkgs.nixlore.dev>
-References: <474911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/voxinput: init at 1.0.0
+Date: Tue, 06 Jan 2026 13:23:41 +0000
+Message-ID: <475019.rc2664914631@nixpkgs.nixlore.dev>
+In-Reply-To: <475019.patch.2c8ea428d073@nixpkgs.nixlore.dev>
+References: <475019@nixpkgs.nixlore.dev> <475019.patch.2c8ea428d073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474911#pullrequestreview-3629953602
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475019#discussion_r2664914631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have done the move of MIP-glpk to broken in a separate commit; let me me know if you want them squashed.
+> diff --git a/nixos/modules/services/accessibility/voxinput.nix b/nixos/modules/services/accessibility/voxinput.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
+> +
 
-Yes, they should be squashed into one commit, since they form one logical unit.
+```suggestion
+```
+Please prefix lib usages with `lib.` instead.
