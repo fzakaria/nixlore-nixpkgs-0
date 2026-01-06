@@ -1,15 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
-Date: Tue, 06 Jan 2026 18:58:58 +0000
-Message-ID: <476504.c3715920498@nixpkgs.nixlore.dev>
-In-Reply-To: <476504@nixpkgs.nixlore.dev>
-References: <476504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet-refresh: 3.0.34 -> 3.0.39
+Date: Tue, 06 Jan 2026 19:50:09 +0000
+Message-ID: <476510.r3632263901@nixpkgs.nixlore.dev>
+In-Reply-To: <476510@nixpkgs.nixlore.dev>
+References: <476510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#issuecomment-3715920498
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476510#pullrequestreview-3632263901
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 the reason x86_64-darwin isn't building is that clang fails to build. Out of scope for this fix.
+Approved.
+
+Diff: https://github.com/blueprint-freespeech/ricochet-refresh/compare/v3.0.34-release...v3.0.39-release
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
