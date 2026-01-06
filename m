@@ -1,19 +1,17 @@
-From: "KucharczykL" <KucharczykL@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydrus: no module named "pillow_jxl"
-Date: Tue, 06 Jan 2026 10:22:09 +0000
-Message-ID: <477403.c3714116868@nixpkgs.nixlore.dev>
-In-Reply-To: <477403@nixpkgs.nixlore.dev>
-References: <477403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailsnitch: init at 1.4.0
+Date: Tue, 06 Jan 2026 10:24:59 +0000
+Message-ID: <477405.c3714130825@nixpkgs.nixlore.dev>
+In-Reply-To: <477405@nixpkgs.nixlore.dev>
+References: <477405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477403#issuecomment-3714116868
-X-GitHub-Login: KucharczykL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477405#issuecomment-3714130825
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This maintainer line should also be fixed:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/blob/1432953962933c95182812923d3e8a4a19c442d5/pkgs/by-name/hy/hydrus/package.nix#L166
-
-The actual GitHub username is D4ndellion, see the original commit that added it: https://github.com/NixOS/nixpkgs/pull/131298/changes/2a8936a081666a032f35717cb273b41d84f43ed1
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6242
