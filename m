@@ -1,42 +1,31 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mne: fix failing test on Python 3.14
-Date: Tue, 06 Jan 2026 02:02:13 +0000
-Message-ID: <477340.patch.844735ff6ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <477340@nixpkgs.nixlore.dev>
-References: <477340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso: 0.3.2 -> 0.4.0
+Date: Tue, 06 Jan 2026 02:02:57 +0000
+Message-ID: <477196.c3712807380@nixpkgs.nixlore.dev>
+In-Reply-To: <477196@nixpkgs.nixlore.dev>
+References: <477196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477340/commits/844735ff6ec6976255c0a5f186471ef11e1a8400
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477196#issuecomment-3712807380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mne-tools/mne-python/issues/13577
----
- pkgs/development/python-modules/mne/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@nartsisss wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/mne/default.nix b/pkgs/development/python-modules/mne/default.nix
-index 3e90d29ff904..b967acbe362c 100644
---- a/pkgs/development/python-modules/mne/default.nix
-+++ b/pkgs/development/python-modules/mne/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonAtLeast,
-   hatchling,
-   hatch-vcs,
-   numpy,
-@@ -90,6 +91,10 @@ buildPythonPackage rec {
-     # flaky
-     "test_fine_cal_systems"
-     "test_simulate_raw_bem"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-+    #https://github.com/mne-tools/mne-python/issues/13577
-+    "test_set_montage_artinis_basic"
-   ];
- 
-   pytestFlag = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nartsisss is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
