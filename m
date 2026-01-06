@@ -1,15 +1,20 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.12.1 -> 1.12.2
-Date: Tue, 06 Jan 2026 18:31:37 +0000
-Message-ID: <477481.merged.1767724297@nixpkgs.nixlore.dev>
-In-Reply-To: <477481@nixpkgs.nixlore.dev>
-References: <477481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-12-27 -> 0-unstable-2026-01-03
+Date: Tue, 06 Jan 2026 18:31:49 +0000
+Message-ID: <477513.c3715834469@nixpkgs.nixlore.dev>
+In-Reply-To: <477513@nixpkgs.nixlore.dev>
+References: <477513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477481
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477513#issuecomment-3715834469
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7521392b0b929fa8ddf081b2a6c37614fac82042.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477513`
+Commit: `7d7e47c13bb8a4ace04281a03a512d301ad07ad6`
