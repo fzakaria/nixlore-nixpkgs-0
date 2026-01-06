@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.315 -> 0.6.316
-Date: Tue, 06 Jan 2026 19:50:54 +0000
-Message-ID: <476514.r3632266691@nixpkgs.nixlore.dev>
-In-Reply-To: <476514@nixpkgs.nixlore.dev>
-References: <476514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-fortran: 9.0.5 -> 9.1.0
+Date: Tue, 06 Jan 2026 19:51:23 +0000
+Message-ID: <476524.r3632268601@nixpkgs.nixlore.dev>
+In-Reply-To: <476524@nixpkgs.nixlore.dev>
+References: <476524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476514#pullrequestreview-3632266691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476524#pullrequestreview-3632268601
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
