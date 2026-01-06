@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] direwolf-unstable: 1.8.1-unstable-2025-12-28 -> 1.8.1-unstable-2026-01-03
-Date: Tue, 06 Jan 2026 09:43:31 +0000
-Message-ID: <477397.merged.1767692611@nixpkgs.nixlore.dev>
-In-Reply-To: <477397@nixpkgs.nixlore.dev>
-References: <477397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlfmt: 0.20.0 -> 0.21.0
+Date: Tue, 06 Jan 2026 09:43:43 +0000
+Message-ID: <477325.merged.1767692623@nixpkgs.nixlore.dev>
+In-Reply-To: <477325@nixpkgs.nixlore.dev>
+References: <477325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477397
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f73b602d4979b3e0808ab162a069513caff40464.
+Merged into master as e0bb389fe2b2ed22a57cad61abc51f954156f7d2.
