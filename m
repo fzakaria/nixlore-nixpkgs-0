@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "KneeCapStealer" <KneeCapStealer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2025-12-21 -> 0-unstable-2026-01-01
-Date: Tue, 06 Jan 2026 20:10:50 +0000
-Message-ID: <477502.r3632332496@nixpkgs.nixlore.dev>
-In-Reply-To: <477502@nixpkgs.nixlore.dev>
-References: <477502@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Unstable "Switch Inhibitor" Failure
+Date: Tue, 06 Jan 2026 20:11:00 +0000
+Message-ID: <477507.c3716146450@nixpkgs.nixlore.dev>
+In-Reply-To: <477507@nixpkgs.nixlore.dev>
+References: <477507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477502#pullrequestreview-3632332496
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477507#issuecomment-3716146450
+X-GitHub-Login: KneeCapStealer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Great thank you for the info. How do I do the env var? Do I put it into the command or into my configuration.nix?
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+If you havn't figured it out yet, you just put it behind the command: `NIXOS_NO_CHECK=1 nixos-rebuild switch`
+
+edit: Nope that doesn't work for some reason...
