@@ -1,111 +1,55 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procyon: build from source
-Date: Tue, 06 Jan 2026 08:59:57 +0000
-Message-ID: <477386.patch.1552d972a411@nixpkgs.nixlore.dev>
-In-Reply-To: <477386@nixpkgs.nixlore.dev>
-References: <477386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: 9.4 -> 10.0.0
+Date: Tue, 06 Jan 2026 09:01:05 +0000
+Message-ID: <477362.c3713786529@nixpkgs.nixlore.dev>
+In-Reply-To: <477362@nixpkgs.nixlore.dev>
+References: <477362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477386/commits/1552d972a411bcb2962d1b087902809ad7d94156
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477362#issuecomment-3713786529
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/procyon/package.nix | 64 ++++++++++++++++++++++-------
- 1 file changed, 49 insertions(+), 15 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/procyon/package.nix b/pkgs/by-name/pr/procyon/package.nix
-index f143df9d3f23..51e70d41c56f 100644
---- a/pkgs/by-name/pr/procyon/package.nix
-+++ b/pkgs/by-name/pr/procyon/package.nix
-@@ -1,39 +1,73 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
--  runtimeShell,
--  jre_headless,
-+  fetchFromGitHub,
-+  makeShellWrapper,
-+  jdk_headless,
-+  jre_minimal,
-+  gradle,
- }:
- 
-+let
-+  jre = jre_minimal.override {
-+    modules = [
-+      "java.base"
-+      "java.compiler"
-+      "java.logging"
-+    ];
-+  };
-+  jcommander-src = fetchFromGitHub {
-+    owner = "cbeust";
-+    repo = "jcommander";
-+    tag = "1.78";
-+    hash = "sha256-zoPymohdU8HhVmw7ACoPbgNGgzdsIDVD3bl7Fh3qf2g=";
-+  };
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "procyon";
-   version = "0.6.0";
- 
--  src = fetchurl {
--    url = "https://github.com/mstrobel/procyon/releases/download/v${version}/procyon-decompiler-${version}.jar";
--    sha256 = "sha256-gh2pYBL8aSRPoeopjJBFXuTgIUNLx5bTuVRqskYBt3k=";
-+  src = fetchFromGitHub {
-+    owner = "mstrobel";
-+    repo = "procyon";
-+    tag = "v${version}";
-+    hash = "sha256-l8+eEdJtneZY1s6rvh9h87XwL7ioU3Y9T64CH7LdjXo=";
-   };
- 
--  dontUnpack = true;
-+  postPatch = ''
-+    sed -i build.gradle \
-+      -e '/subprojects {/,/^}/d' \
-+      -e '/uploadArchives/d' \
-+      -e "/'maven'/d" \
-+      -e '/sourceCompatibility/d'
-+    sed -i -e 's/compile /implementation /' -e 's/testCompile/testImplementation/' {.,*}/build.gradle
-+    sed -i Procyon.Decompiler/build.gradle \
-+      -e '/uploadArchives/d' \
-+      -e 's/configurations.compile/configurations.runtimeClasspath/' \
-+      -e "/jcommander/d"
-+    cp -a ${jcommander-src}/src Procyon.Decompiler
-+  '';
-+
-+  nativeBuildInputs = [
-+    jdk_headless
-+    gradle
-+    makeShellWrapper
-+  ];
- 
-   installPhase = ''
-     mkdir -p $out/bin $out/share/procyon
--    cp $src $out/share/procyon/procyon-decompiler.jar
-+    mv build/Procyon.Decompiler/libs/Procyon.Decompiler-${version}.jar $out/share/procyon/procyon-decompiler.jar
- 
--    cat << EOF > $out/bin/procyon
--    #!${runtimeShell}
--    exec ${jre_headless}/bin/java -jar $out/share/procyon/procyon-decompiler.jar "\$@"
--    EOF
--    chmod +x $out/bin/procyon
-+    makeWrapper ${jre}/bin/java $out/bin/procyon \
-+      --add-flags "-jar $out/share/procyon/procyon-decompiler.jar"
-   '';
- 
-   meta = {
-     description = "Suite of Java metaprogramming tools including a Java decompiler";
--    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     homepage = "https://github.com/mstrobel/procyon/";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ linsui ];
-     mainProgram = "procyon";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477362`
+Commit: [`ab0821a8289da5bd2cde49ae89cbf6db1e5931ae`](https://github.com/NixOS/nixpkgs/commit/ab0821a8289da5bd2cde49ae89cbf6db1e5931ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab0821a8289da5bd2cde49ae89cbf6db1e5931ae..pull/477362/head))
+Merge: [`bcbe72c3c679b690d7a97134515d598bdfb74f42`](https://github.com/NixOS/nixpkgs/commit/bcbe72c3c679b690d7a97134515d598bdfb74f42)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/20742234856
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- prismlauncher
+- prismlauncher-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- prismlauncher
+- prismlauncher-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- prismlauncher
+- prismlauncher-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- prismlauncher
+- prismlauncher-unwrapped
