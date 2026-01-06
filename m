@@ -1,27 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnijfilter2: clean up, adopt & 6.40 -> 6.90-1
-Date: Tue, 06 Jan 2026 04:49:23 +0000
-Message-ID: <477193.rc2663587702@nixpkgs.nixlore.dev>
-In-Reply-To: <477193.rc2662375102@nixpkgs.nixlore.dev>
-References: <477193@nixpkgs.nixlore.dev> <477193.rc2662375102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lmstudio: 0.3.35.1 -> 0.3.36.1
+Date: Tue, 06 Jan 2026 04:51:23 +0000
+Message-ID: <477354.r3629356019@nixpkgs.nixlore.dev>
+In-Reply-To: <477354@nixpkgs.nixlore.dev>
+References: <477354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477193#discussion_r2663587702
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477354#pullrequestreview-3629356019
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
-> @@ -1,174 +1,155 @@
-> [...]
-> +    runHook postInstall
-> +  '';
->  
-> -    mkdir -p $out/share/cups/model
-> -    cp ppd/*.ppd $out/share/cups/model
-> +  postInstall = ''
-> +    install -Dm755 -t $out/lib ${blobDir}/*
-> +    # The drivers attempt to dlopen $out/lib/cups/filter/libcnbpcnclapicom2.so
+Approved.
 
-`autoPatchelfHook` seems to work.
+Builds, runs.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
