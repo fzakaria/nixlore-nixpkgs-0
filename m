@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: nuke store reference in comment
-Date: Tue, 06 Jan 2026 03:23:18 +0000
-Message-ID: <477343.merged.1767669798@nixpkgs.nixlore.dev>
-In-Reply-To: <477343@nixpkgs.nixlore.dev>
-References: <477343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyrun-provider: set meta.mainProgram
+Date: Tue, 06 Jan 2026 03:27:17 +0000
+Message-ID: <477274.r3629210567@nixpkgs.nixlore.dev>
+In-Reply-To: <477274@nixpkgs.nixlore.dev>
+References: <477274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477343
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477274#pullrequestreview-3629210567
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37d6d1a639e913cf60fe49e6b27702251d18228e.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
