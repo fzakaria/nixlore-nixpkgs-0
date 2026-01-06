@@ -1,19 +1,31 @@
-From: "Janrupf" <Janrupf@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: webcord
-Date: Mon, 05 Jan 2026 22:23:52 +0000
-Message-ID: <476071.c3712293793@nixpkgs.nixlore.dev>
-In-Reply-To: <476071@nixpkgs.nixlore.dev>
-References: <476071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dylib: init at 3.0.1
+Date: Tue, 06 Jan 2026 15:29:01 +0000
+Message-ID: <476097.rc2665315948@nixpkgs.nixlore.dev>
+In-Reply-To: <476097.patch.dd436857ed74@nixpkgs.nixlore.dev>
+References: <476097@nixpkgs.nixlore.dev> <476097.patch.dd436857ed74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476071#issuecomment-3712293793
-X-GitHub-Login: Janrupf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476097#discussion_r2665315948
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Even if I empty the hash it will produce the same hash, but then setting the hash again produces this error.
+> diff --git a/pkgs/by-name/dy/dylib/package.nix b/pkgs/by-name/dy/dylib/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  cmakeFlags = [
+> +    "-DDYLIB_BUILD_TESTS=OFF"
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
 
-I suspect whats happening here is that the newer NodeJS version (presumably?) pulls in a new dependency through some chain of events. So the reason it magically stops working is because under certain circumstances a new dependency gets pulled by a newer NodeJS version. The package lock hash thus doesn't really change (afterall, the hash is from upstream), but its just that the lockfile is now effectively outdated.
+```suggestion
+  meta = {
+```
 
-Either the lockfile gets updated upstream, or NodeJS gets pinned to a package specific version
+It's preferred to not use `with lib` here (see #208242).
