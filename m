@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osv-scanner: 2.3.0 -> 2.3.1
-Date: Tue, 06 Jan 2026 20:52:00 +0000
-Message-ID: <477054.merged.1767732720@nixpkgs.nixlore.dev>
-In-Reply-To: <477054@nixpkgs.nixlore.dev>
-References: <477054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surface-control: 0.4.10-1 -> 0.4.12-1
+Date: Tue, 06 Jan 2026 20:53:11 +0000
+Message-ID: <476996.merged.1767732791@nixpkgs.nixlore.dev>
+In-Reply-To: <476996@nixpkgs.nixlore.dev>
+References: <476996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476996
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff078684d9aa8e5fb550f46591ac65cc71233aaa.
+Merged into master as 7f0d16918fe486ecc6480d57b2036fff842991af.
