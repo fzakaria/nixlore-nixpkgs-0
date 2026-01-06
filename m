@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labrador: init at 0-unstable-2026-01-05
-Date: Tue, 06 Jan 2026 13:35:54 +0000
-Message-ID: <477199.rc2664951158@nixpkgs.nixlore.dev>
-In-Reply-To: <477199.patch.7e039ff1c859@nixpkgs.nixlore.dev>
-References: <477199@nixpkgs.nixlore.dev> <477199.patch.7e039ff1c859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: Support setting custom media sub directories
+Date: Tue, 06 Jan 2026 13:35:57 +0000
+Message-ID: <477135.rc2664951349@nixpkgs.nixlore.dev>
+In-Reply-To: <477135.rc2664819341@nixpkgs.nixlore.dev>
+References: <477135@nixpkgs.nixlore.dev> <477135.rc2664819341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477199#discussion_r2664951158
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477135#discussion_r2664951349
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/labrador/package.nix b/pkgs/by-name/la/labrador/package.nix
-> @@ -0,0 +1,164 @@
-> [...]
-> +      The EspoTek Labrador is an open-source board that turns your PC into a
-> +      full-featured electronics lab bench, complete with oscilloscope, signal
-> +      generator, logic analyzer, and more. This package provides the Qt5
-> +      desktop application for interfacing with the Labrador hardware.
-> +    '';
-> +    homepage = "https://github.com/espotek-org/Labrador";
-> +    license = lib.licenses.gpl3Only;
-> +    # maintainers = with lib.maintainers; [ randomizedcoder ];
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -76,9 +76,44 @@ in
+>      package = lib.mkPackageOption pkgs "immich" { };
+>  
+>      mediaLocation = mkOption {
 
-```suggestion
-    maintainers = with lib.maintainers; [ randomizedcoder ];
-```
+It is written in a way that it stays backwards compatible, but I can change to use an extra option.
