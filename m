@@ -1,60 +1,40 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] curv: add gcc wrapper for -Ojit
-Date: Tue, 06 Jan 2026 22:23:30 +0000
-Message-ID: <477571.patch.7a3da12e6c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] curv: use eigen_5
+Date: Tue, 06 Jan 2026 22:23:31 +0000
+Message-ID: <477571.patch.f3385542358c@nixpkgs.nixlore.dev>
 In-Reply-To: <477571@nixpkgs.nixlore.dev>
 References: <477571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477571/commits/7a3da12e6c5e4fdbe7f7ad3fa636275a8e37f5b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477571/commits/f3385542358ca1d2a71f66b7dd53ae9918e5ffba
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/curv/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/cu/curv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/cu/curv/package.nix b/pkgs/by-name/cu/curv/package.nix
-index c55391fcf135..1bb2201f2ae2 100644
+index 1bb2201f2ae2..865b021bf54e 100644
 --- a/pkgs/by-name/cu/curv/package.nix
 +++ b/pkgs/by-name/cu/curv/package.nix
-@@ -8,8 +8,10 @@
+@@ -6,7 +6,7 @@
+   git,
+   pkg-config,
    boost,
-   eigen_3_4_0,
+-  eigen_3_4_0,
++  eigen_5,
    glm,
-+  gcc,
+   gcc,
    libGL,
-   libpng,
-+  makeWrapper,
-   openexr,
-   onetbb,
-   xorg,
-@@ -36,6 +38,7 @@ stdenv.mkDerivation {
-     cmake
-     git
-     pkg-config
-+    makeWrapper
-   ];
+@@ -43,7 +43,7 @@ stdenv.mkDerivation {
  
    buildInputs = [
-@@ -75,6 +78,18 @@ stdenv.mkDerivation {
-       --replace-fail "cmake_minimum_required(VERSION 2.6.2)" "cmake_minimum_required(VERSION 3.10)"
-   '';
- 
-+  ## support runtime compilation with -Ojit
-+  fixupPhase = ''
-+    wrapProgram $out/bin/curv \
-+      --set NIX_CFLAGS_COMPILE_${gcc.suffixSalt} "$NIX_CFLAGS_COMPILE" \
-+      --set NIX_LDFLAGS_${gcc.suffixSalt} "$NIX_LDFLAGS" \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          gcc
-+        ]
-+      }"
-+  '';
-+
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = {
+     boost
+-    eigen_3_4_0
++    eigen_5
+     glm
+     libGL
+     libpng
