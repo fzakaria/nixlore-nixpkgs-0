@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iputils.apparmor: only include local/bin if exists
-Date: Tue, 06 Jan 2026 00:00:35 +0000
-Message-ID: <477030.closed.1767657635@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 00:00:36 +0000
+Message-ID: <477030.reopened.1767657636@nixpkgs.nixlore.dev>
 In-Reply-To: <477030@nixpkgs.nixlore.dev>
 References: <477030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
