@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 30.0 -> 30.1
-Date: Tue, 06 Jan 2026 18:43:08 +0000
-Message-ID: <476387.c3715869357@nixpkgs.nixlore.dev>
-In-Reply-To: <476387@nixpkgs.nixlore.dev>
-References: <476387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
+Date: Tue, 06 Jan 2026 18:47:40 +0000
+Message-ID: <476518.c3715885704@nixpkgs.nixlore.dev>
+In-Reply-To: <476518@nixpkgs.nixlore.dev>
+References: <476518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476387#issuecomment-3715869357
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#issuecomment-3715885704
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we purge the hydra binaries, if any?
+@ofborg build python3Packages.supabase-auth
