@@ -1,104 +1,112 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] angr-management: 9.2.130 -> 9.2.147
-Date: Tue, 06 Jan 2026 19:53:06 +0000
-Message-ID: <477533.patch.2674da26dbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] angr-management: 9.2.147 -> 9.2.154
+Date: Tue, 06 Jan 2026 19:53:07 +0000
+Message-ID: <477533.patch.16b6ea334b61@nixpkgs.nixlore.dev>
 In-Reply-To: <477533@nixpkgs.nixlore.dev>
 References: <477533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477533/commits/2674da26dbe4acd70779572ebdb87747b2cd8dda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477533/commits/16b6ea334b6172b973297f04c3a9d0e2508873c6
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr-management/compare/refs/tags/v9.2.130...v9.2.147
+Diff: https://github.com/angr/angr-management/compare/refs/tags/v9.2.147...v9.2.154
 
-Changelog: https://github.com/angr/angr-management/releases/tag/v9.2.147
+Changelog: https://github.com/angr/angr-management/releases/tag/v9.2.154
+
+Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
 ---
- pkgs/by-name/an/angr-management/package.nix | 34 ++++++++++++---------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+ maintainers/maintainer-list.nix             |  5 ++++
+ pkgs/by-name/an/angr-management/package.nix | 30 ++++++++++++++-------
+ 2 files changed, 25 insertions(+), 10 deletions(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c8d977b36e53..c61d9948f86e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5336,6 +5336,11 @@
+     name = "Connor Baker";
+     githubId = 3880346;
+   };
++  connornelson = {
++    github = "ConnorNelson";
++    githubId = 5953003;
++    name = "Connor Nelson";
++  };
+   conradmearns = {
+     email = "conradmearns+github@pm.me";
+     github = "ConradMearns";
 diff --git a/pkgs/by-name/an/angr-management/package.nix b/pkgs/by-name/an/angr-management/package.nix
-index a6d2d6131b12..f1562a2137f0 100644
+index f1562a2137f0..de685658d86f 100644
 --- a/pkgs/by-name/an/angr-management/package.nix
 +++ b/pkgs/by-name/an/angr-management/package.nix
-@@ -1,21 +1,23 @@
+@@ -1,27 +1,34 @@
  {
    lib,
--  python3,
    fetchFromGitHub,
-+  python3,
+-  python3,
++  python312,
++  xorg,
  }:
  
- python3.pkgs.buildPythonApplication rec {
+-python3.pkgs.buildPythonApplication rec {
++python312.pkgs.buildPythonApplication rec {
    pname = "angr-management";
--  version = "9.2.137";
-+  version = "9.2.147";
+-  version = "9.2.147";
++  version = "9.2.154";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "angr";
      repo = "angr-management";
--    rev = "v${version}";
--    hash = "sha256-2ZKCTgQUcCSmg1/tm8n+3IfDw6Eey4reYgyWYlc7+4w=";
-+    tag = "v${version}";
-+    hash = "sha256-WPnrLgYae8rRwdhciGrc+z+OjYtkGFslODmBZx+3KPU=";
+     tag = "v${version}";
+-    hash = "sha256-WPnrLgYae8rRwdhciGrc+z+OjYtkGFslODmBZx+3KPU=";
++    hash = "sha256-ZaQRXCt6u5FGApiXTToJdIXBnBLv3emo13YG5ip0lJA=";
    };
  
-+  pythonRelaxDeps = [ "binsync" ];
+-  pythonRelaxDeps = [ "binsync" ];
++  pythonRelaxDeps = [
++    "angr"
++    "binsync"
++    "qtawesome"
++  ];
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  buildInputs = [ xorg.xcbutilcursor ];
 +
-   build-system = with python3.pkgs; [ setuptools ];
++  build-system = with python312.pkgs; [ setuptools ];
  
    dependencies =
-@@ -23,30 +25,31 @@ python3.pkgs.buildPythonApplication rec {
+-    with python3.pkgs;
++    with python312.pkgs;
      (
        [
          # requirements from setup.cfg
-+        angr
-+        bidict
-+        binsync
-+        ipython
-+        pyqodeng-angr
-         pyside6
-         pyside6-qtads
-         qtawesome
-         qtpy
--        angr
--        bidict
--        ipython
--        pyqodeng
-         requests
--        tomlkit
--        thefuzz
--        binsync
-         rpyc
-+        thefuzz
-+        tomlkit
-         # requirements from setup.cfg -- vendorized qtconsole package
--        traitlets
--        jupyter-core
-+        ipykernel
-         jupyter-client
-+        jupyter-core
-+        packaging
-         pygments
--        ipykernel
+@@ -47,7 +54,7 @@ python3.pkgs.buildPythonApplication rec {
          pyzmq
--        packaging
-+        traitlets
+         traitlets
        ]
-       ++ angr.optional-dependencies.AngrDB
+-      ++ angr.optional-dependencies.AngrDB
++      ++ angr.optional-dependencies.angrdb
        ++ requests.optional-dependencies.socks
-+      ++ thefuzz.optional-dependencies.speedup
+       ++ thefuzz.optional-dependencies.speedup
      );
- 
+@@ -55,11 +62,14 @@ python3.pkgs.buildPythonApplication rec {
    pythonImportsCheck = [ "angrmanagement" ];
-@@ -54,6 +57,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
    meta = {
-     description = "The official angr GUI";
+-    description = "The official angr GUI";
++    description = "Graphical binary analysis tool powered by the angr binary analysis platform";
      homepage = "https://github.com/angr/angr-management";
-+    changelog = "https://github.com/angr/angr-management/releases/tag/${src.tag}";
+     changelog = "https://github.com/angr/angr-management/releases/tag/${src.tag}";
      license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ scoder12 ];
+-    maintainers = with lib.maintainers; [ scoder12 ];
++    maintainers = with lib.maintainers; [
++      connornelson
++      scoder12
++    ];
      mainProgram = "angr-management";
+   };
+ }
