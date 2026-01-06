@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lrcsnc: 0.1.1 -> 0.1.2
-Date: Tue, 06 Jan 2026 06:00:51 +0000
-Message-ID: <477364.patch.f423df9b84e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] hyprlang: 0.6.7 -> 0.6.8
+Date: Tue, 06 Jan 2026 06:00:52 +0000
+Message-ID: <477364.patch.2a4ae8ddd207@nixpkgs.nixlore.dev>
 In-Reply-To: <477364@nixpkgs.nixlore.dev>
 References: <477364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477364/commits/f423df9b84e245b414d09124b3a37efc05da44e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477364/commits/2a4ae8ddd207e19e52c64b4dab045f005f806d86
 X-GitHub-Login: pslind17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lr/lrcsnc/package.nix | 4 ++--
+ pkgs/by-name/hy/hyprlang/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lr/lrcsnc/package.nix b/pkgs/by-name/lr/lrcsnc/package.nix
-index 198bb78c6a09..11bc0c2905c2 100644
---- a/pkgs/by-name/lr/lrcsnc/package.nix
-+++ b/pkgs/by-name/lr/lrcsnc/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/hy/hyprlang/package.nix b/pkgs/by-name/hy/hyprlang/package.nix
+index 57edd414661f..54ba47a80171 100644
+--- a/pkgs/by-name/hy/hyprlang/package.nix
++++ b/pkgs/by-name/hy/hyprlang/package.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "lrcsnc";
--  version = "0.1.1";
-+  version = "0.1.2";
+ gcc15Stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprlang";
+-  version = "0.6.7";
++  version = "0.6.8";
  
    src = fetchFromGitHub {
-     owner = "Endg4meZer0";
-     repo = "lrcsnc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fXsXRv6h7HfEUhszxSIxv2mnkrm7DLm4Zpw7/beNn2I=";
-+    hash = "sha256-U1wq3x9GkwJYoR7jA3EtRcFd6UkMf5UGWuBeG+6DYLY=";
+     owner = "hyprwm";
+     repo = "hyprlang";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-54ltTSbI6W+qYGMchAgCR6QnC1kOdKXN6X6pJhOWxFg=";
++    hash = "sha256-ZGzcH3gKD9nj8oDLV1+o6ice6kMHZRXkNx24cfyPkRs=";
    };
  
-   vendorHash = "sha256-ww+SXy29woGlb120sj1oGb4MIQJzpBCKGpUKYsYxTMk=";
+   nativeBuildInputs = [
