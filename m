@@ -1,56 +1,46 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] k3s: adapt variable names in update script
-Date: Tue, 06 Jan 2026 10:58:42 +0000
-Message-ID: <477410.patch.05b995aa7929@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] k3s: remove outdated substitution from builder
+Date: Tue, 06 Jan 2026 10:58:43 +0000
+Message-ID: <477410.patch.583fcd7985b8@nixpkgs.nixlore.dev>
 In-Reply-To: <477410@nixpkgs.nixlore.dev>
 References: <477410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477410/commits/05b995aa79294ba9dcc25066b64835a1daa8b76a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477410/commits/583fcd7985b82d732000d2972a63b162157f0cc4
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream removed remaining references to drone, leading to changed
-variable names in `scripts/git_version.sh`.
+Upstream removed `go generate` from scripts/package-cli as codegen is no
+longer used in the k3s repo.
 
 See
-https://github.com/k3s-io/k3s/commit/96ed4393c11c88d54e5a2dc19d3d79aedf6561f2
+https://github.com/k3s-io/k3s/commit/ed57fb5e61260b804d3f80482d18c5d2c658715d
 
-(cherry picked from commit d1ed69618868c9a40e57ab0dde481f7492cc5c9d)
+(cherry picked from commit 0cc8862013137c5c0736ad9999ff0dce0f0c029c)
 ---
- pkgs/applications/networking/cluster/k3s/builder.nix      | 4 ++--
- pkgs/applications/networking/cluster/k3s/update-script.sh | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/cluster/k3s/builder.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index 731e1e5955f8..fd968e386bbe 100644
+index fd968e386bbe..ec9532584d07 100644
 --- a/pkgs/applications/networking/cluster/k3s/builder.nix
 +++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -426,8 +426,8 @@ buildGoModule (finalAttrs: {
-     rsync -a --no-perms --chmod u=rwX ${k3sRoot}/etc/ ./etc/
+@@ -346,16 +346,6 @@ buildGoModule (finalAttrs: {
+       --replace-fail '"$LDFLAGS $STATIC" -o' \
+                 '"$LDFLAGS" -o'
  
-     export ARCH=$GOARCH
--    export DRONE_TAG="v${k3sVersion}"
--    export DRONE_COMMIT="${k3sCommit}"
-+    export TAG="v${k3sVersion}"
-+    export GITHUB_SHA="${k3sCommit}"
-     # use ./scripts/package-cli to run 'go generate' + 'go build'
- 
-     ./scripts/package-cli
-diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
-index aced5253abf1..ac4209ee8490 100755
---- a/pkgs/applications/networking/cluster/k3s/update-script.sh
-+++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
-@@ -35,8 +35,8 @@ K3S_REPO_SHA256=${PREFETCH_META%$'\n'*}
- 
- cd "$K3S_STORE_PATH"
- # Set the DRONE variables as they are expected to be set in version.sh
--DRONE_TAG="$LATEST_TAG_NAME"
--DRONE_COMMIT="$K3S_COMMIT"
-+TAG="$LATEST_TAG_NAME"
-+GITHUB_SHA="$K3S_COMMIT"
- NO_DAPPER="" # Source git_version.sh in scripts/version.sh#L8
- source "${K3S_STORE_PATH}/scripts/version.sh"
- 
+-    # Upstream codegen fails with trimpath set. Removes "trimpath" for 'go generate':
+-
+-    substituteInPlace scripts/package-cli \
+-      --replace-fail '"''${GO}" generate' \
+-                'GOFLAGS="" \
+-                 GOOS="${pkgsBuildBuild.go.GOOS}" \
+-                 GOARCH="${pkgsBuildBuild.go.GOARCH}" \
+-                 CC="${pkgsBuildBuild.stdenv.cc}/bin/cc" \
+-                 "''${GO}" generate'
+-
+     # Add the -e flag to process "errornous" packages. We need to modify this because the upstream
+     # build-time version detection doesn't work with a vendor directory.
+     substituteInPlace scripts/version.sh \
