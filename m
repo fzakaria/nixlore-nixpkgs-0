@@ -1,23 +1,22 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] asciidoctor-with-extensions: add 'tilt' gem
-Date: Tue, 06 Jan 2026 18:52:49 +0000
-Message-ID: <477518.patch.77313b3184cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] asciidoctor-with-extensions: add 'text-hyphen' gem
+Date: Tue, 06 Jan 2026 18:52:50 +0000
+Message-ID: <477518.patch.2da1afa6a892@nixpkgs.nixlore.dev>
 In-Reply-To: <477518@nixpkgs.nixlore.dev>
 References: <477518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477518/commits/77313b3184cf0f39f930938fcdb65e92ecf13476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477518/commits/2da1afa6a892e62d5d96ddb754567cfe001c28f0
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tilt was added to asciidoctor in 2023, and I think it's good to sync up
-asciidoctor-with-extensions, so that it becomes a *superset* of the base
-asciidoctor package.
+Needed to control hyphenation in the PDF backend[1], or else:
 
-tilt is a dependency for
-https://docs.asciidoctor.org/asciidoctor/latest/convert/templates/.
+  asciidoctor: WARNING: optional gem 'text-hyphen' is not available (reason: cannot load 'text/hyphen'). Functionality disabled.
+
+[1] https://docs.asciidoctor.org/pdf-converter/latest/asciidoc-attributes/
 ---
  pkgs/by-name/as/asciidoctor-with-extensions/Gemfile    |  1 +
  .../as/asciidoctor-with-extensions/Gemfile.lock        |  2 ++
@@ -25,52 +24,53 @@ https://docs.asciidoctor.org/asciidoctor/latest/convert/templates/.
  3 files changed, 13 insertions(+)
 
 diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-index a13c8e6750bc..1aa6e1cd4dc3 100644
+index 1aa6e1cd4dc3..148ef6846b2b 100644
 --- a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
 +++ b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile
-@@ -11,3 +11,4 @@ gem 'asciidoctor-revealjs'
+@@ -11,4 +11,5 @@ gem 'asciidoctor-revealjs'
  gem 'coderay'
  gem 'pygments.rb'
  gem 'rouge'
-+gem 'tilt'
++gem 'text-hyphen'
+ gem 'tilt'
 diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-index 8983362c91ec..c9222a82c88e 100644
+index c9222a82c88e..38b0dcc0a794 100644
 --- a/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
 +++ b/pkgs/by-name/as/asciidoctor-with-extensions/Gemfile.lock
-@@ -129,6 +129,7 @@ GEM
+@@ -128,6 +128,7 @@ GEM
+       rb-fsevent (~> 0.9, >= 0.9.4)
        rb-inotify (~> 0.9, >= 0.9.7)
      stringio (3.1.8)
++    text-hyphen (1.5.0)
      thread_safe (0.3.6)
-+    tilt (2.6.1)
+     tilt (2.6.1)
      time (0.4.1)
-       date
-     treetop (1.6.18)
-@@ -152,6 +153,7 @@ DEPENDENCIES
+@@ -153,6 +154,7 @@ DEPENDENCIES
    coderay
    pygments.rb
    rouge
-+  tilt
++  text-hyphen
+   tilt
  
  BUNDLED WITH
-    2.7.2
 diff --git a/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix b/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-index a1f70de4e910..bc1f0bc87758 100644
+index bc1f0bc87758..9b396bb6b7b0 100644
 --- a/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
 +++ b/pkgs/by-name/as/asciidoctor-with-extensions/gemset.nix
-@@ -676,6 +676,16 @@
+@@ -666,6 +666,16 @@
      };
-     version = "0.3.6";
+     version = "3.1.8";
    };
-+  tilt = {
++  text-hyphen = {
 +    groups = [ "default" ];
 +    platforms = [ ];
 +    source = {
 +      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0w27v04d7rnxjr3f65w1m7xyvr6ch6szjj2v5wv1wz6z5ax9pa9m";
++      sha256 = "01js0wxz84cc5hzxgqbcqnsa0y6crhdi6plmgkzyfm55p0rlajn4";
 +      type = "gem";
 +    };
-+    version = "2.6.1";
++    version = "1.5.0";
 +  };
-   time = {
-     dependencies = [ "date" ];
+   thread_safe = {
      groups = [ "default" ];
+     platforms = [ ];
