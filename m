@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pakku: 1.3.2 -> 1.3.3
-Date: Tue, 06 Jan 2026 19:24:59 +0000
-Message-ID: <477527.patch.88c5ae548f95@nixpkgs.nixlore.dev>
-In-Reply-To: <477527@nixpkgs.nixlore.dev>
-References: <477527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mainsail: fix build by pinning to nodejs_20
+Date: Tue, 06 Jan 2026 19:25:38 +0000
+Message-ID: <477516.c3716006328@nixpkgs.nixlore.dev>
+In-Reply-To: <477516@nixpkgs.nixlore.dev>
+References: <477516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477527/commits/88c5ae548f9505405823e6c8e923e4d5ba4dcf10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477516#issuecomment-3716006328
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pakku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
-index 09974b1d8b11..8b7556dc3cc2 100644
---- a/pkgs/by-name/pa/pakku/package.nix
-+++ b/pkgs/by-name/pa/pakku/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pakku";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "juraj-hrivnak";
-     repo = "Pakku";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PVET+A9LVWnqLCXz3R9EP7gk6GOViSzhRLrXTjNFPaA=";
-+    hash = "sha256-iCBD9al7TbueG2kwkI6qzZT2Rixm1OanNBz1MuLapXI=";
-   };
- 
-   gradleBuildTask = "jvmJar";
+It looks like mainsail targets node 20 in their Dockerfile; if we are going to pin a version it should probably be the same as upstream, no?
