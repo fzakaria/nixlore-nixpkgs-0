@@ -1,37 +1,65 @@
-From: "Defelo" <mail@defelo.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bruijn: 0-unstable-2025-11-01 -> 0-unstable-2025-12-07
-Date: Tue, 06 Jan 2026 15:32:56 +0000
-Message-ID: <477471.patch.c5d36d11b554@nixpkgs.nixlore.dev>
-In-Reply-To: <477471@nixpkgs.nixlore.dev>
-References: <477471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chhoto-url: 6.5.3 -> 6.5.4
+Date: Tue, 06 Jan 2026 15:34:00 +0000
+Message-ID: <477466.c3715154633@nixpkgs.nixlore.dev>
+In-Reply-To: <477466@nixpkgs.nixlore.dev>
+References: <477466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477471/commits/c5d36d11b5540258f7ac07de4f11fb79fe9a83c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477466#issuecomment-3715154633
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marvinborner/bruijn/compare/c37a9d27b9f654b1e0118d32269a1548800b062b...3f329f0299c944205293eceec72be25418fd9f0b
----
- pkgs/by-name/br/bruijn/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/bruijn/generated.nix b/pkgs/by-name/br/bruijn/generated.nix
-index 4f1bf046f911..e1111044faf4 100644
---- a/pkgs/by-name/br/bruijn/generated.nix
-+++ b/pkgs/by-name/br/bruijn/generated.nix
-@@ -22,10 +22,10 @@
- }:
- mkDerivation {
-   pname = "bruijn";
--  version = "0-unstable-2025-11-01";
-+  version = "0-unstable-2025-12-07";
-   src = fetchzip {
--    url = "https://github.com/marvinborner/bruijn/archive/c37a9d27b9f654b1e0118d32269a1548800b062b.tar.gz";
--    sha256 = "1a667693agsc559yy4k04gxv1hlsgkn3aw64yvg876fbn5dr7sk3";
-+    url = "https://github.com/marvinborner/bruijn/archive/3f329f0299c944205293eceec72be25418fd9f0b.tar.gz";
-+    sha256 = "0qx7x50bz0yw0iwg4ymxipzqbh7ki729rbfwxrmijnwbxijlsr01";
-   };
-   isLibrary = true;
-   isExecutable = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477466 -a chhoto-url.tests`
+Commit: [`2eb9c9e3ca089a7fd76fa389848c29926862bb03`](https://github.com/NixOS/nixpkgs/commit/2eb9c9e3ca089a7fd76fa389848c29926862bb03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2eb9c9e3ca089a7fd76fa389848c29926862bb03..pull/477466/head))
+Merge: [`7520c31211ff7a9c050accf580fd7964c2e09a2e`](https://github.com/NixOS/nixpkgs/commit/7520c31211ff7a9c050accf580fd7964c2e09a2e)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/20752986552
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-477466-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/q8lby62gw5xbn740a6cf95wflkw2kqq2-chhoto-url-6.5.4 \
+  /nix/store/g4krxj0cvy5kdpvvhj5inapk8vd6kvpf-vm-test-run-chhoto-url
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-477466-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/n5y6jz701sg1z6x62mp6hivd594j6wnr-chhoto-url-6.5.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- chhoto-url
+- chhoto-url.tests.chhoto-url
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chhoto-url
+
+  :grey_question: 1 package not supported by the current system:
+
+- chhoto-url.tests.chhoto-url
