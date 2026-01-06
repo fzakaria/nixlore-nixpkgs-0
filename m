@@ -1,15 +1,24 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_qcheck: 0.7 -> 0.9
-Date: Tue, 06 Jan 2026 15:48:08 +0000
-Message-ID: <477473.c3715220080@nixpkgs.nixlore.dev>
-In-Reply-To: <477473@nixpkgs.nixlore.dev>
-References: <477473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lasso: 2.8.2 -> 2.9.0
+Date: Tue, 06 Jan 2026 15:48:12 +0000
+Message-ID: <477477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477473#issuecomment-3715220080
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477477
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update makes me wonder whether we shouldn't try better to keep ppx_deriving_qcheck and qcheck in lockstep (at least the `src`; the versions don't match). Like right now ppx_deriving_qcheck in nixpkgs is broken because it produces qcheck code that is deprecated.
+Bot-based backport to `release-25.11`, triggered by a label in #474281.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477477
+base-commit: c6b6e87dc8e97780e9011fd1eb5d52ca6b512959
