@@ -1,15 +1,60 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [perl-updates] Fix cross compilations of perl and modules required for nixos-container
-Date: Mon, 05 Jan 2026 17:23:30 +0000
-Message-ID: <452218.c3711377795@nixpkgs.nixlore.dev>
-In-Reply-To: <452218@nixpkgs.nixlore.dev>
-References: <452218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.euporie: 2.8.14 -> 2.9.1
+Date: Tue, 06 Jan 2026 15:19:24 +0000
+Message-ID: <452214.c3715100562@nixpkgs.nixlore.dev>
+In-Reply-To: <452214@nixpkgs.nixlore.dev>
+References: <452214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452218#issuecomment-3711377795
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452214#issuecomment-3715100562
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a look, thinking so far that this might be side-stepped by patching in `JSON::PP` which is in core already as the PERL_JSON_BACKEND
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 452214`
+Commit: `d5170b4f44a71908f03dbb15838061beb47347d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
