@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inputplumber: 0.70.1 -> 0.70.2
-Date: Tue, 06 Jan 2026 21:06:39 +0000
-Message-ID: <477259.merged.1767733599@nixpkgs.nixlore.dev>
-In-Reply-To: <477259@nixpkgs.nixlore.dev>
-References: <477259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqls: 0.2.30 -> 0.2.32
+Date: Tue, 06 Jan 2026 21:06:47 +0000
+Message-ID: <477468.r3632514953@nixpkgs.nixlore.dev>
+In-Reply-To: <477468@nixpkgs.nixlore.dev>
+References: <477468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477259
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477468#pullrequestreview-3632514953
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62205b6877e1e3bc8645f7d12f358a4c192b3aab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
