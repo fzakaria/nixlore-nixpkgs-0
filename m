@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: 1.34.3 -> 1.35.0
-Date: Tue, 06 Jan 2026 05:25:15 +0000
-Message-ID: <472603.c3713163160@nixpkgs.nixlore.dev>
-In-Reply-To: <472603@nixpkgs.nixlore.dev>
-References: <472603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 4.3.1 -> 4.4
+Date: Tue, 06 Jan 2026 05:40:40 +0000
+Message-ID: <472822.r3629457456@nixpkgs.nixlore.dev>
+In-Reply-To: <472822@nixpkgs.nixlore.dev>
+References: <472822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472603#issuecomment-3713163160
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472822#pullrequestreview-3629457456
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, let me take a look at your recommendation :)
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
