@@ -1,19 +1,22 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "vimPlugins.kulala.nvim: 5.3.3-unstable-2025-12-16 -> 5.3.3-unstable-2025-12-25"
-Date: Tue, 06 Jan 2026 08:12:29 +0000
-Message-ID: <477369.r3629888343@nixpkgs.nixlore.dev>
-In-Reply-To: <477369@nixpkgs.nixlore.dev>
-References: <477369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtracefs: 1.8.2 -> 1.8.3
+Date: Tue, 06 Jan 2026 08:12:40 +0000
+Message-ID: <477370.r3629888986@nixpkgs.nixlore.dev>
+In-Reply-To: <477370@nixpkgs.nixlore.dev>
+References: <477370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477369#pullrequestreview-3629888343
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477370#pullrequestreview-3629888986
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+- [Changelog](https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/tag/?h=libtracefs-1.8.3): mostly fixes and minor things
+- `trace-cmd` works
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
