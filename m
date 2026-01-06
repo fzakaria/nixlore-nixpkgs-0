@@ -1,27 +1,28 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailsnitch: init at 1.4.0
-Date: Tue, 06 Jan 2026 14:45:07 +0000
-Message-ID: <477405.rc2665169122@nixpkgs.nixlore.dev>
-In-Reply-To: <477405.rc2664965805@nixpkgs.nixlore.dev>
-References: <477405@nixpkgs.nixlore.dev> <477405.rc2664965805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.225.0 -> 2.228.0
+Date: Tue, 06 Jan 2026 14:46:09 +0000
+Message-ID: <477447.c3714981455@nixpkgs.nixlore.dev>
+In-Reply-To: <477447@nixpkgs.nixlore.dev>
+References: <477447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477405#discussion_r2665169122
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477447#issuecomment-3714981455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailsnitch/package.nix b/pkgs/by-name/ta/tailsnitch/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Adversis/tailsnitch";
-> +    changelog = "https://github.com/Adversis/tailsnitch/releases/tag/v${finalAttrs.version}";
-> +    description = "A security auditor for Tailscale configurations. Scans your tailnet for misconfigurations, overly permissive access controls, and security best practice violations";
+@Moraxyc wants to merge this PR.
 
-Fixed
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
