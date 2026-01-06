@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig-mo: 6.24.0-mo1 -> 6.25.0-mo1
-Date: Tue, 06 Jan 2026 02:57:36 +0000
-Message-ID: <477346.patch.3b03e197146f@nixpkgs.nixlore.dev>
-In-Reply-To: <477346@nixpkgs.nixlore.dev>
-References: <477346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter2: clean up, adopt & 6.40 -> 6.90-1
+Date: Tue, 06 Jan 2026 03:03:30 +0000
+Message-ID: <477193.rc2663431621@nixpkgs.nixlore.dev>
+In-Reply-To: <477193.rc2662377730@nixpkgs.nixlore.dev>
+References: <477193@nixpkgs.nixlore.dev> <477193.rc2662377730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477346/commits/3b03e197146fe2cbf635adbd652b233ffeb10deb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477193#discussion_r2663431621
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmrig-mo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
+> @@ -1,174 +1,155 @@
+> [...]
+> +      TS9000, TS9100, TS9180, TS9500, TS9580, XK50, XK60, XK70, XK80, XK90,
+> +      XK100, XK110, XK120, XK130, XK140, XK500, XK510.
+>      '';
+> -    homepage = "https://hk.canon/en/support/0101048401/1";
+> +    downloadPage = "https://hk.canon/en/support/0101281901";
+>      license = lib.licenses.unfree;
+> +    maintainers = with lib.maintainers; [ prince213 ];
+>      platforms = [
 
-diff --git a/pkgs/by-name/xm/xmrig-mo/package.nix b/pkgs/by-name/xm/xmrig-mo/package.nix
-index d6f550b366a4..cca1e11cabe1 100644
---- a/pkgs/by-name/xm/xmrig-mo/package.nix
-+++ b/pkgs/by-name/xm/xmrig-mo/package.nix
-@@ -6,13 +6,13 @@
- 
- xmrig.overrideAttrs (oldAttrs: rec {
-   pname = "xmrig-mo";
--  version = "6.24.0-mo1";
-+  version = "6.25.0-mo1";
- 
-   src = fetchFromGitHub {
-     owner = "MoneroOcean";
-     repo = "xmrig";
-     rev = "v${version}";
--    hash = "sha256-l3dN1lKn+Vt2JPmBm452kRe39UCnW3TIhUbHXkHXBrM=";
-+    hash = "sha256-+537nSbTi3IjU1PtKrGKoBMxYmdT2sxMJSk4RxoFpiw=";
-   };
- 
-   meta = {
+Building the package requires linking to some prebuilt libraries and upstream only provides these libraries for said platforms.
