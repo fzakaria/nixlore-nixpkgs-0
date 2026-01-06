@@ -1,27 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jaxtyping: 0.3.4 -> 0.3.5
-Date: Tue, 06 Jan 2026 20:41:26 +0000
-Message-ID: <477110.rc2666231305@nixpkgs.nixlore.dev>
-In-Reply-To: <477110.patch.3be8a68ad3aa@nixpkgs.nixlore.dev>
-References: <477110@nixpkgs.nixlore.dev> <477110.patch.3be8a68ad3aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.meshtastic: 2.7.5 -> 2.7.6
+Date: Tue, 06 Jan 2026 20:41:59 +0000
+Message-ID: <477143.merged.1767732119@nixpkgs.nixlore.dev>
+In-Reply-To: <477143@nixpkgs.nixlore.dev>
+References: <477143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477110#discussion_r2666231305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477143
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-> @@ -18,58 +18,58 @@
-> [...]
-> -        doCheck = false;
-> -        catchConflicts = false;
-> -      };
-> +  # Enable tests via passthru to avoid cyclic dependency with equinox.
-> +  passthru.tests = {
-> +    check = jaxtyping.overridePythonAttrs {
-> +      # We disable tests because they complain about the version of typeguard being too new.
-> +      doCheck = false;
-
-And this does, nothing?
+Merged into master as 4c15ffe70de21dfc4b0e05d2d9bde37d3dc0adb0.
