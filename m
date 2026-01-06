@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: 0.111.0 -> 0.112.0
-Date: Tue, 06 Jan 2026 10:43:38 +0000
-Message-ID: <476793.merged.1767696218@nixpkgs.nixlore.dev>
-In-Reply-To: <476793@nixpkgs.nixlore.dev>
-References: <476793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Tue, 06 Jan 2026 11:45:30 +0000
+Message-ID: <476943.merged.1767699930@nixpkgs.nixlore.dev>
+In-Reply-To: <476943@nixpkgs.nixlore.dev>
+References: <476943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476793
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476943
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4736804c234f63930335b7ef2824714dcc0e4059.
+Merged into master as 515c92bc2271aa036c95a861264ebe938f8152b0.
