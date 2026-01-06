@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [Backport release 25.11] freerpd: SLD2 -> SDL3, Option for UWAC, 3.18.0 -> 3.19.1, add updateScript, Assign maintainer
-Date: Tue, 06 Jan 2026 06:57:28 +0000
-Message-ID: <477371.closed.1767682648@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 06:57:29 +0000
+Message-ID: <477371.reopened.1767682649@nixpkgs.nixlore.dev>
 In-Reply-To: <477371@nixpkgs.nixlore.dev>
 References: <477371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
