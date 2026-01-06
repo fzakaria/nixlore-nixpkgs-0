@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyd: add homepage
-Date: Tue, 06 Jan 2026 12:17:45 +0000
-Message-ID: <477201.merged.1767701865@nixpkgs.nixlore.dev>
-In-Reply-To: <477201@nixpkgs.nixlore.dev>
-References: <477201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.59 -> 1.8.60
+Date: Tue, 06 Jan 2026 12:18:47 +0000
+Message-ID: <477230.r3630696680@nixpkgs.nixlore.dev>
+In-Reply-To: <477230@nixpkgs.nixlore.dev>
+References: <477230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477201
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477230#pullrequestreview-3630696680
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e447b1ca2578bf1d1273f6c2e42b747847375956.
+Approved.
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
