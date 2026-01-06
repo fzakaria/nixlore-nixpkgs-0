@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1767172180-g2c9ff0 -> 0.0.1767672851-gfc2f63
-Date: Tue, 06 Jan 2026 10:09:39 +0000
-Message-ID: <477361.merged.1767694179@nixpkgs.nixlore.dev>
-In-Reply-To: <477361@nixpkgs.nixlore.dev>
-References: <477361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxfs: 6.17.0 -> 6.19.0
+Date: Tue, 06 Jan 2026 10:09:55 +0000
+Message-ID: <477303.c3714062233@nixpkgs.nixlore.dev>
+In-Reply-To: <477303@nixpkgs.nixlore.dev>
+References: <477303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477361
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477303#issuecomment-3714062233
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bc3a46601dd3df44b23b559f8c39e44e53ddf72.
+This enables new things by default (https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git/tree/doc/CHANGES?id=8b892adad226bb9fef4009c4cba4dbc25b70b011), so we should add a changelog for that IMO.
