@@ -1,55 +1,67 @@
-From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] anki: update links to the nixpkgs' source
-Date: Tue, 06 Jan 2026 09:18:58 +0000
-Message-ID: <477394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.timm: 1.0.22 -> 1.0.23
+Date: Tue, 06 Jan 2026 09:18:59 +0000
+Message-ID: <477394.patch.844b331321f3@nixpkgs.nixlore.dev>
+In-Reply-To: <477394@nixpkgs.nixlore.dev>
+References: <477394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477394/commits/844b331321f33ffbd95fae1b2314e10ad4918bff
 X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The links that point to the source are outdated. This PR fixes these links.
+Diff: https://github.com/huggingface/pytorch-image-models/compare/v1.0.22...v1.0.23
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.23/README.md#whats-new
 ---
+ pkgs/development/python-modules/timm/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477394
-base-commit: ce6991855c25bfd07d240f30780192a0aaa495e9
+diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
+index f3b6b2acc884..cd300cbc4eb5 100644
+--- a/pkgs/development/python-modules/timm/default.nix
++++ b/pkgs/development/python-modules/timm/default.nix
+@@ -21,16 +21,16 @@
+   pytest-timeout,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "timm";
+-  version = "1.0.22";
++  version = "1.0.23";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "pytorch-image-models";
+-    tag = "v${version}";
+-    hash = "sha256-ilOnC1tqSb4TuSGRafMNl8hi9P2qdsBWbv3G9azy6Gs=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TOIg5/ddkAvFqqpnq/P0yURb/1wF2bgyQ0Odzc9WPEc=";
+   };
+ 
+   build-system = [ pdm-backend ];
+@@ -55,6 +55,9 @@ buildPythonPackage rec {
+     lib.optionals (pythonAtLeast "3.14") [
+       # RuntimeError: torch.compile is not supported on Python 3.14+
+       "test_kron"
++
++      # AttributeError: 'LsePlus2d' object has no attribute '__annotations__'. Did you mean: '__annotate_func__'?
++      "test_torchscript"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
+@@ -76,8 +79,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "PyTorch image models, scripts, and pretrained weights";
+     homepage = "https://huggingface.co/docs/timm/index";
+-    changelog = "https://github.com/huggingface/pytorch-image-models/blob/v${version}/README.md#whats-new";
++    changelog = "https://github.com/huggingface/pytorch-image-models/blob/${finalAttrs.src.tag}/README.md#whats-new";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+-}
++})
