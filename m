@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.walrus: 0.9.5 -> 0.9.6
-Date: Wed, 07 Jan 2026 09:43:06 +0000
-Message-ID: <477682.patch.5aeae3b547dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.walrus: remove disabled
+Date: Wed, 07 Jan 2026 09:43:07 +0000
+Message-ID: <477682.patch.95a4247e013d@nixpkgs.nixlore.dev>
 In-Reply-To: <477682@nixpkgs.nixlore.dev>
 References: <477682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477682/commits/5aeae3b547dc19e2f405b5e62d1807ee73564c4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477682/commits/95a4247e013d2fee66f490a1b54f61615877f9d7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Remove the pythonOlder dependency check for version 3.7.
 ---
- pkgs/development/python-modules/walrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/walrus/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/walrus/default.nix b/pkgs/development/python-modules/walrus/default.nix
-index feab6ef503b7..26fc48f38580 100644
+index 26fc48f38580..ca571459b55d 100644
 --- a/pkgs/development/python-modules/walrus/default.nix
 +++ b/pkgs/development/python-modules/walrus/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "walrus";
--  version = "0.9.5";
-+  version = "0.9.6";
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+   redis,
+   redisTestHook,
+   setuptools,
+@@ -14,8 +13,6 @@ buildPythonPackage rec {
+   version = "0.9.6";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "coleifer";
      repo = "walrus";
-     tag = version;
--    hash = "sha256-iZe0jqIzbGKjkhlVwJQXPz9UTBzLcnnO2IuKa3sHaMw=";
-+    hash = "sha256-9YUN1OJKOmAHpMnM9gQ0J2sy/iYuadrT/fgH9d1RIZ8=";
-   };
- 
-   build-system = [ setuptools ];
