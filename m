@@ -1,37 +1,19 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmspub: fix build
-Date: Wed, 07 Jan 2026 11:02:19 +0000
-Message-ID: <477701.patch.3e09be1d4bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <477701@nixpkgs.nixlore.dev>
-References: <477701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Revert "python3Packages.dataset: use sqlalchemy_1_4"
+Date: Wed, 07 Jan 2026 11:03:35 +0000
+Message-ID: <477562.c3718355774@nixpkgs.nixlore.dev>
+In-Reply-To: <477562@nixpkgs.nixlore.dev>
+References: <477562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477701/commits/3e09be1d4bd41b1e2b08f2068aaf0a264e83acaf
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477562#issuecomment-3718355774
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmspub/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> > The above was written purely from the by-name perspective.
+> 
+> Even in `pkgs/by-name`, `overrideScope` should be used instead of versioned Python packages.
 
-diff --git a/pkgs/by-name/li/libmspub/package.nix b/pkgs/by-name/li/libmspub/package.nix
-index 803be7ab7e32..5b7f35bb7755 100644
---- a/pkgs/by-name/li/libmspub/package.nix
-+++ b/pkgs/by-name/li/libmspub/package.nix
-@@ -33,9 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     (fetchpatch {
--      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/libmspub/-/raw/main/buildfix.diff?ref_type=heads";
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/libmspub/-/raw/8721a52e09e14f905311abd3d5f2ad9bb3fe78a2/buildfix.diff";
-       hash = "sha256-evxEoQ0a6YHoymR+SEJwqfr7rkWp3JnsWOD1tfYfZOw=";
-     })
-+    (fetchpatch {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/libmspub/-/raw/9d565015753364fa458da19e5dd4ce8224cf9246/includes.patch";
-+      hash = "sha256-oHXEWSOSod9VnOrFtdMQcHYm7EdKkG+S7Q9rfM0DaTg=";
-+    })
-   ];
- 
-   meta = {
+I was not talking about python at all, but about the *interface* for by-name packages and whether they put stuff in `all-packages.nix` or not. This is independent of which language/ecosystem the package is built with.
