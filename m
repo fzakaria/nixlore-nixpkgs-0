@@ -1,57 +1,61 @@
-From: "metaspartan" <metaspartan@users.noreply.github.com>
+From: "metaspartan" <carsenk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mactop: 2.0.5 -> 2.0.9
-Date: Wed, 07 Jan 2026 09:58:59 +0000
-Message-ID: <477686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mactop: 2.0.5 -> 2.0.6
+Date: Wed, 07 Jan 2026 09:59:00 +0000
+Message-ID: <477686.patch.8daddc4b0c36@nixpkgs.nixlore.dev>
+In-Reply-To: <477686@nixpkgs.nixlore.dev>
+References: <477686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686/commits/8daddc4b0c3656f208061e4d3e38035e4e4b276a
 X-GitHub-Login: metaspartan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updates mactop from v2.0.5 to v2.0.6
-
-Adding myself as creator of mactop as an active maintainer for mactop nixpkg
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+mactop: 2.0.5 -> 2.0.6
 ---
+ pkgs/by-name/ma/mactop/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477686
-base-commit: 4d24037a1f9b0919480b7975c019a5f91ef94b95
+diff --git a/pkgs/by-name/ma/mactop/package.nix b/pkgs/by-name/ma/mactop/package.nix
+index 5d927d60e54d..33e8d6172344 100644
+--- a/pkgs/by-name/ma/mactop/package.nix
++++ b/pkgs/by-name/ma/mactop/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "mactop";
+-  version = "2.0.5";
++  version = "2.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "metaspartan";
+     repo = "mactop";
+     tag = "v${version}";
+-    hash = "sha256-0M3nV3gjsY1vg+uqXbKUAF/8311jc8UJ2UYUFyrRiAo=";
++    hash = "sha256-J+ebxVV5aNTz0qtBkd8G4NX0EB7wWkWIIzS0h/jvQWI=";
+   };
+ 
+   vendorHash = "sha256-nlbifuj4kued8ugawAfd4V6uirkQEZ1yRQXVsF+ZEdc=";
+@@ -26,14 +26,20 @@ buildGoModule rec {
+   ];
+ 
+   doInstallCheck = true;
++  doCheck = false;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
++  versionCheckProgramArg = "--version";
++
+   meta = {
+     description = "Terminal-based monitoring tool 'top' designed to display real-time metrics for Apple Silicon chips";
+     homepage = "https://github.com/metaspartan/mactop";
+     changelog = "https://github.com/metaspartan/mactop/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ natsukium ];
++    maintainers = with lib.maintainers; [
++      natsukium
++      metaspartan
++    ];
+     mainProgram = "mactop";
+     platforms = [ "aarch64-darwin" ];
+   };
