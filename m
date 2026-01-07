@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.4.7 -> 26.5.0
-Date: Wed, 07 Jan 2026 21:45:27 +0000
-Message-ID: <477407.merged.1767822327@nixpkgs.nixlore.dev>
-In-Reply-To: <477407@nixpkgs.nixlore.dev>
-References: <477407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hl-log-viewer: 0.33.2 -> 0.34.1
+Date: Wed, 07 Jan 2026 21:53:34 +0000
+Message-ID: <477391.c3720965876@nixpkgs.nixlore.dev>
+In-Reply-To: <477391@nixpkgs.nixlore.dev>
+References: <477391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477407
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477391#issuecomment-3720965876
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b7025f833b0edc1c2878202297d2868a820da27.
+@NixOS/nixpkgs-merge-bot merge
