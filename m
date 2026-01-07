@@ -1,57 +1,89 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsgolint: init at 0.10.1
-Date: Wed, 07 Jan 2026 14:32:01 +0000
-Message-ID: <477753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsgolint: init at 0.10.1
+Date: Wed, 07 Jan 2026 14:32:02 +0000
+Message-ID: <477753.patch.421c80bdd851@nixpkgs.nixlore.dev>
+In-Reply-To: <477753@nixpkgs.nixlore.dev>
+References: <477753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477753/commits/421c80bdd851fc39e25a1c7c9859eb6eb5d52bc4
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Creates a new package for [tsgolint](https://github.com/oxc-project/tsgolint).
-
-Thanks to @katexochen for the assistance!
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/by-name/ts/tsgolint/package.nix | 63 ++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ts/tsgolint/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477753
-base-commit: dadcbda645a8b41f4301c7bef8d5995679ab6795
+diff --git a/pkgs/by-name/ts/tsgolint/package.nix b/pkgs/by-name/ts/tsgolint/package.nix
+new file mode 100644
+index 000000000000..c2e683725582
+--- /dev/null
++++ b/pkgs/by-name/ts/tsgolint/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  findutils,
++  applyPatches,
++  go,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "tsgolint";
++  version = "v0.10.1";
++
++  src = applyPatches rec {
++    src = fetchFromGitHub {
++      owner = "oxc-project";
++      repo = "tsgolint";
++      tag = finalAttrs.version;
++      hash = "sha256-6cDQjYVNfujIh3s+9pNCfqUEtfdvgx66oZoENqpJ7jE=";
++      fetchSubmodules = true;
++    };
++    prePatch = ''
++      cd typescript-go
++    '';
++    # These patches are applied to the typescript-go submodule in justfile's "init" target upstream.
++    patches = [
++      (src + "/patches/0001-Parallel-readDirectory-visitor.patch")
++      (src + "/patches/0002-Adapt-project-service-for-single-run-mode.patch")
++      (src + "/patches/0003-patch-expose-more-functions-via-the-shim-with-type-f.patch")
++      (src + "/patches/0004-feat-improve-panic-message-for-extracting-TS-extensi.patch")
++      (src + "/patches/0005-fix-early-return-from-invalid-tsconfig-for-better-er.patch")
++    ];
++    # We don't want to build with go.work, so we add the replacement to
++    # the local module to the go.mod instead.
++    postPatch = ''
++      cd ..
++      ${lib.getExe go} mod edit --replace=github.com/microsoft/typescript-go=./typescript-go
++    '';
++  };
++
++  nativeBuildInputs = [ findutils ];
++
++  # From justfile's "init" target upstream.
++  postPatch = ''
++    rm go.work{,.sum}
++    mkdir -p internal/collections && find ./typescript-go/internal/collections -type f ! -name '*_test.go' -exec cp {} internal/collections/ \;
++  '';
++
++  proxyVendor = true;
++  vendorHash = "sha256-t1qyCdMeA5rh5/9yQ9LAhRO+0nSiMyFHp3sSPOJQWQA=";
++
++  subPackages = [ "cmd/tsgolint" ];
++
++  env.GOEXPERIMENT = "greenteagc";
++
++  meta = {
++    description = "Type aware linting for oxlint";
++    homepage = "https://github.com/oxc-project/tsgolint";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jnsgruk ];
++    mainProgram = "tsgolint";
++  };
++})
