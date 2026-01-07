@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: always include libc++ in the search path
-Date: Mon, 05 Jan 2026 23:09:25 +0000
-Message-ID: <445095.c3712412716@nixpkgs.nixlore.dev>
-In-Reply-To: <445095@nixpkgs.nixlore.dev>
-References: <445095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-kyodialog: 9.3 -> 9.4
+Date: Wed, 07 Jan 2026 20:01:01 +0000
+Message-ID: <445074.rc2669899149@nixpkgs.nixlore.dev>
+In-Reply-To: <445074.patch.a28c3b633799@nixpkgs.nixlore.dev>
+References: <445074@nixpkgs.nixlore.dev> <445074.patch.a28c3b633799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445095#issuecomment-3712412716
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445074#discussion_r2669899149
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/cu/cups-kyodialog/package.nix b/pkgs/by-name/cu/cups-kyodialog/package.nix
+> @@ -40,9 +40,8 @@ stdenv.mkDerivation rec {
+>      # 3. Locate e.g. "Linux Print Driver (9.3)" in the list
+>      urls = [
+>        "https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/KyoceraLinuxPackages_${date}_tar_gz.download.gz"
+> -      "https://web.archive.org/web/20231021143259/https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/KyoceraLinuxPackages_${date}_tar_gz.download.gz"
 
-https://discourse.nixos.org/t/clang-clang-and-clangd-cant-find-headers-even-with-compile-commands-json/54657/13
+Maybe we should renew the web.archive.org link if things go missing from time to time?
