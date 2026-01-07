@@ -1,64 +1,93 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keyd: cleanup, nixos/keyd: cleanup
-Date: Wed, 07 Jan 2026 22:39:53 +0000
-Message-ID: <477894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keyd: cleanup
+Date: Wed, 07 Jan 2026 22:39:54 +0000
+Message-ID: <477894.patch.4ee2a9a01856@nixpkgs.nixlore.dev>
+In-Reply-To: <477894@nixpkgs.nixlore.dev>
+References: <477894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477894/commits/4ee2a9a01856d534e7c52ef305995f83306f83bf
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in #474495, cleans up the `keyd` package and module:
-
-- Remove irrelevant comments.
-- Remove no-longer-useful environment variable.
-- Add `mainProgram`.
-- Use `python3Packages`.
-- Use the `inherit (lib.section) function;` syntax that I prefer for readability (as the current maintainer).
-- Add `versionCheckHook`.
-
-Shouldn't touch functionality at all, unless you count making `getExe` work.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Remove use of rec and python3.pkgs.
+Add mainProgram, versionCheckHook.
 ---
+ pkgs/by-name/ke/keyd/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477894
-base-commit: da1a98afa33751284b2ece09b1fd9f5f5e7372e9
+diff --git a/pkgs/by-name/ke/keyd/package.nix b/pkgs/by-name/ke/keyd/package.nix
+index 406f3d2fe3c5..3faaee367268 100644
+--- a/pkgs/by-name/ke/keyd/package.nix
++++ b/pkgs/by-name/ke/keyd/package.nix
+@@ -4,10 +4,10 @@
+   fetchFromGitHub,
+   systemd,
+   runtimeShell,
+-  python3,
++  python3Packages,
+   nixosTests,
++  versionCheckHook,
+ }:
+-
+ let
+   version = "2.6.0";
+ 
+@@ -18,28 +18,26 @@ let
+     hash = "sha256-l7yjGpicX1ly4UwF7gcOTaaHPRnxVUMwZkH70NDLL5M=";
+   };
+ 
+-  pypkgs = python3.pkgs;
+-
+-  appMap = pypkgs.buildPythonApplication rec {
++  appMap = python3Packages.buildPythonApplication (finalAttrs: {
+     pname = "keyd-application-mapper";
+     inherit version src;
+     pyproject = false;
+ 
+     postPatch = ''
+-      substituteInPlace scripts/${pname} \
++      substituteInPlace scripts/${finalAttrs.pname} \
+         --replace-fail /bin/sh ${runtimeShell}
+     '';
+ 
+-    propagatedBuildInputs = with pypkgs; [ xlib ];
++    propagatedBuildInputs = with python3Packages; [ xlib ];
+ 
+     dontBuild = true;
+ 
+     installPhase = ''
+-      install -Dm555 -t $out/bin scripts/${pname}
++      install -Dm555 -t $out/bin scripts/${finalAttrs.pname}
+     '';
+ 
+     meta.mainProgram = "keyd-application-mapper";
+-  };
++  });
+ 
+ in
+ stdenv.mkDerivation {
+@@ -58,10 +56,10 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ systemd ];
+ 
+-  enableParallelBuilding = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+-  # post-2.4.2 may need this to unbreak the test
+-  # makeFlags = [ "SOCKET_PATH/run/keyd/keyd.socket" ];
++  enableParallelBuilding = true;
+ 
+   postInstall = ''
+     ln -sf ${lib.getExe appMap} $out/bin/${appMap.pname}
+@@ -74,6 +72,7 @@ stdenv.mkDerivation {
+     description = "Key remapping daemon for Linux";
+     homepage = "https://github.com/rvaiya/keyd";
+     license = lib.licenses.mit;
++    mainProgram = "keyd";
+     maintainers = with lib.maintainers; [ alfarel ];
+     platforms = lib.platforms.linux;
+   };
