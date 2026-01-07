@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sharkey: fix build failure
-Date: Wed, 07 Jan 2026 14:35:02 +0000
-Message-ID: <477103.merged.1767796502@nixpkgs.nixlore.dev>
-In-Reply-To: <477103@nixpkgs.nixlore.dev>
-References: <477103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit-project: 16.4.1 -> 16.5.0
+Date: Wed, 07 Jan 2026 14:43:03 +0000
+Message-ID: <477171.c3719199089@nixpkgs.nixlore.dev>
+In-Reply-To: <477171@nixpkgs.nixlore.dev>
+References: <477171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477103
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477171#issuecomment-3719199089
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5798efabb24b321325c59d3871d7f29f57653540.
+@NixOS/nixpkgs-merge-bot merge
