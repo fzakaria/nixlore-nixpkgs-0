@@ -1,19 +1,17 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Wed, 07 Jan 2026 22:06:35 +0000
-Message-ID: <477868.r3636976193@nixpkgs.nixlore.dev>
-In-Reply-To: <477868@nixpkgs.nixlore.dev>
-References: <477868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: enable strictDeps
+Date: Wed, 07 Jan 2026 22:06:48 +0000
+Message-ID: <477782.rc2670220934@nixpkgs.nixlore.dev>
+In-Reply-To: <477782.rc2670068214@nixpkgs.nixlore.dev>
+References: <477782@nixpkgs.nixlore.dev> <477782.rc2670068214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477868#pullrequestreview-3636976193
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477782#discussion_r2670220934
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
 
-Nevermind, just saw that PR was backported as well, nice!
-
-Reviewed-by: limwa <limwa@users.noreply.github.com>
+done
