@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pakku: 1.3.2 -> 1.3.3
-Date: Wed, 07 Jan 2026 00:46:48 +0000
-Message-ID: <477603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pakku: 1.3.2 -> 1.3.3
+Date: Wed, 07 Jan 2026 00:46:49 +0000
+Message-ID: <477603.patch.abe8c9dce561@nixpkgs.nixlore.dev>
+In-Reply-To: <477603@nixpkgs.nixlore.dev>
+References: <477603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477603/commits/abe8c9dce5618b63f2ab229c082ea53a8851a1fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477527.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 88c5ae548f9505405823e6c8e923e4d5ba4dcf10)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477603
-base-commit: 7b3c5b2b7a5cb552e9a87615f6b3439c00f34b5f
+ pkgs/by-name/pa/pakku/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
+index aca01a279a31..78fd032c4c17 100644
+--- a/pkgs/by-name/pa/pakku/package.nix
++++ b/pkgs/by-name/pa/pakku/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pakku";
+-  version = "1.3.2";
++  version = "1.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "juraj-hrivnak";
+     repo = "Pakku";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PVET+A9LVWnqLCXz3R9EP7gk6GOViSzhRLrXTjNFPaA=";
++    hash = "sha256-iCBD9al7TbueG2kwkI6qzZT2Rixm1OanNBz1MuLapXI=";
+   };
+ 
+   gradleBuildTask = "jvmJar";
