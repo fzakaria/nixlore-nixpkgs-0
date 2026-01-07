@@ -1,43 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/57] python314Packages.aiounittest: disable
-Date: Wed, 07 Jan 2026 18:10:58 +0000
-Message-ID: <477824.patch.4561dae69d93@nixpkgs.nixlore.dev>
-In-Reply-To: <477824@nixpkgs.nixlore.dev>
-References: <477824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
+Date: Wed, 07 Jan 2026 18:11:38 +0000
+Message-ID: <477800.c3720123804@nixpkgs.nixlore.dev>
+In-Reply-To: <477800@nixpkgs.nixlore.dev>
+References: <477800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/4561dae69d9381aebb3c2cf710b4226752313f1d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#issuecomment-3720123804
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails with
+New version:
 
-    AttributeError: 'TestCaseFunction' object has no attribute '_instance'.
----
- pkgs/development/python-modules/aiounittest/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+```
+       > Checking switch inhibitors...
+       > There are changes to critical components of the system:
+       >
+       > foo : bar -> baz
+       > quz : bor -> boz
+       >
+       > Switching into this system is not recommended.
+       > You probably want to run 'nixos-rebuild boot' and reboot your system instead.
+       >
+       > If you really want to switch into this configuration directly, then
+       > you can set NIXOS_NO_CHECK=1 to ignore pre-switch checks.
+       >
+       > WARNING: doing so might cause the switch to fail or your system to become unstable.
+       >
+       > Pre-switch check 'switchInhibitors' failed
+       > Pre-switch checks failed
+```
 
-diff --git a/pkgs/development/python-modules/aiounittest/default.nix b/pkgs/development/python-modules/aiounittest/default.nix
-index 064dd13703ef..320b1ed0dcdc 100644
---- a/pkgs/development/python-modules/aiounittest/default.nix
-+++ b/pkgs/development/python-modules/aiounittest/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   setuptools,
-   pytestCheckHook,
-+  pythonAtLeast,
-   wrapt,
- }:
- 
-@@ -12,6 +13,9 @@ buildPythonPackage rec {
-   version = "1.5.0";
-   pyproject = true;
- 
-+  # https://github.com/kwarunek/aiounittest/issues/28
-+  disabled = pythonAtLeast "3.14";
-+
-   src = fetchFromGitHub {
-     owner = "kwarunek";
-     repo = "aiounittest";
+What do you think?
