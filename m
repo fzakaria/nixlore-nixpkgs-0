@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
-Date: Wed, 07 Jan 2026 00:32:39 +0000
-Message-ID: <477589.rc2666694332@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 00:33:46 +0000
+Message-ID: <477589.rc2666695900@nixpkgs.nixlore.dev>
 In-Reply-To: <477589.rc2666691331@nixpkgs.nixlore.dev>
 References: <477589@nixpkgs.nixlore.dev> <477589.rc2666691331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#discussion_r2666694332
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#discussion_r2666695900
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  env.NIX_CFLAGS_COMPILE = toString [
 > +    # Accommodate -flto:
 
-What would you suggest?
+Haha I don't know what to suggest because I don't understand why this flag is needed :sweat_smile: .
