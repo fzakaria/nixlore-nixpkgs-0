@@ -1,15 +1,31 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: 10.0.0 -> 10.0.1
-Date: Wed, 07 Jan 2026 13:17:05 +0000
-Message-ID: <477653.merged.1767791825@nixpkgs.nixlore.dev>
-In-Reply-To: <477653@nixpkgs.nixlore.dev>
-References: <477653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.14 -> 1.12.15
+Date: Wed, 07 Jan 2026 13:17:13 +0000
+Message-ID: <477739.c3718832980@nixpkgs.nixlore.dev>
+In-Reply-To: <477739@nixpkgs.nixlore.dev>
+References: <477739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477653
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477739#issuecomment-3718832980
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7532982b776d899ef66221fab2197381f484d3a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package nixosTests.sing-box --package sing-box`
+Commit: `536ca4e2896fa6071ac212b2754d90ca879227d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
