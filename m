@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-anywhere: init at v1.0.0
-Date: Wed, 07 Jan 2026 21:34:19 +0000
-Message-ID: <476876.merged.1767821659@nixpkgs.nixlore.dev>
-In-Reply-To: <476876@nixpkgs.nixlore.dev>
-References: <476876@nixpkgs.nixlore.dev>
+Subject: Re: gtk3: Any gtk3 built program is glitchy
+Date: Wed, 07 Jan 2026 21:44:02 +0000
+Message-ID: <476995.c3720934566@nixpkgs.nixlore.dev>
+In-Reply-To: <476995@nixpkgs.nixlore.dev>
+References: <476995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476876
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476995#issuecomment-3720934566
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2dc58ee9f495567f852e01da955173dda5c628b.
+Thank you for the pointer to that issue, that definitely seems like it's what I am experiencing. I'll try the suggestions in the Picom issue (https://github.com/yshui/picom/issues/1488) later today
