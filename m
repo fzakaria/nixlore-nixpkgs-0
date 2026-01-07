@@ -1,15 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keychron-udev-rules: add hidraw uaccess tag
-Date: Wed, 07 Jan 2026 23:25:39 +0000
-Message-ID: <477609.c3721253975@nixpkgs.nixlore.dev>
-In-Reply-To: <477609@nixpkgs.nixlore.dev>
-References: <477609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: enable strictDeps
+Date: Wed, 07 Jan 2026 23:25:52 +0000
+Message-ID: <477782.merged.1767828352@nixpkgs.nixlore.dev>
+In-Reply-To: <477782@nixpkgs.nixlore.dev>
+References: <477782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477609#issuecomment-3721253975
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477782
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mistake - forgot about that feature. Will give give this some more thorough testing a submit another PR if needed.
+Merged into staging as 547c4327910c7296e95ec5da783ddcd6eb23b20a.
