@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2ffi: 0-unstable-2024-04-20 -> 0-unstable-2026-01-04
-Date: Wed, 07 Jan 2026 05:59:14 +0000
-Message-ID: <477641.patch.3e29b7294749@nixpkgs.nixlore.dev>
-In-Reply-To: <477641@nixpkgs.nixlore.dev>
-References: <477641@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.ppxlib:_0.33.0_=E2=86=92_0.34.0?=
+Date: Wed, 07 Jan 2026 06:00:39 +0000
+Message-ID: <477642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477641/commits/3e29b7294749e09b86328dfdb3ae48d487e2157b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477642
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2ffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Note that this does not affect the default version of `ocamlPackages`.
 
-diff --git a/pkgs/by-name/c2/c2ffi/package.nix b/pkgs/by-name/c2/c2ffi/package.nix
-index 6389832770d0..375ee9b73fe3 100644
---- a/pkgs/by-name/c2/c2ffi/package.nix
-+++ b/pkgs/by-name/c2/c2ffi/package.nix
-@@ -13,13 +13,13 @@ in
- 
- llvmPackages.stdenv.mkDerivation {
-   pname = "c2ffi-${c2ffiBranch}";
--  version = "0-unstable-2024-04-20";
-+  version = "0-unstable-2026-01-04";
- 
-   src = fetchFromGitHub {
-     owner = "rpav";
-     repo = "c2ffi";
--    rev = "0de81efb64acc82c08c5eee4a7108ddcb1b00d86";
--    hash = "sha256-q81Vxq/6h/5jgQ1Leq15klN/8L+UiavlxkARGo2SrJ0=";
-+    rev = "d6eba0d91dfd58831e5c3133e868c62892595680";
-+    hash = "sha256-9bRHsVdj0VOeJyEE9sdN4xKIRSrB05viAOoxjeqWW2Q=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater {
+The first two commits are not directly related but avoid build failures:
+- landmark-ppx has been failing due to GCC 15
+- ocaml-lsp has been broken by a dune update, some time ago
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477642
+base-commit: 4c1dbc8f0e852285647eacdfb7b586bd97e523ca
