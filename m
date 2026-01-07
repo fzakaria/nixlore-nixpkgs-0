@@ -1,15 +1,15 @@
-From: "rkuklik" <rkuklik@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kanidm: add support for kanidm unixd config v2
-Date: Mon, 05 Jan 2026 21:36:02 +0000
-Message-ID: <432765.c3712169604@nixpkgs.nixlore.dev>
-In-Reply-To: <432765@nixpkgs.nixlore.dev>
-References: <432765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: init at 0.3.1-unstable-2025-05-09
+Date: Wed, 07 Jan 2026 12:02:40 +0000
+Message-ID: <432796.c3718556185@nixpkgs.nixlore.dev>
+In-Reply-To: <432796@nixpkgs.nixlore.dev>
+References: <432796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432765#issuecomment-3712169604
-X-GitHub-Login: rkuklik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432796#issuecomment-3718556185
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I the [docs](https://kanidm.github.io/kanidm/master/integrations/pam_and_nsswitch.html#nsswitch) say that both `group` and `passwd` should be before `files`.
+@Sigmanificient GitHub says this PR is currently blocked by your review. Any chance you could take another look?
