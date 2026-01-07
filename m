@@ -1,13 +1,13 @@
-From: "darkyzhou" <darkyzhou@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libopenraw: set meta.platforms to lib.platforms.linux
-Date: Wed, 07 Jan 2026 16:23:38 +0000
-Message-ID: <477781.rc2669125899@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 16:24:55 +0000
+Message-ID: <477781.rc2669130085@nixpkgs.nixlore.dev>
 In-Reply-To: <477781.rc2669014333@nixpkgs.nixlore.dev>
 References: <477781@nixpkgs.nixlore.dev> <477781.rc2669014333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477781#discussion_r2669125899
-X-GitHub-Login: darkyzhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477781#discussion_r2669130085
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      "loongarch64-linux"
 >      ];
 
-Thanks, can you open a new PR for this? I am closing this one.
+Why?
