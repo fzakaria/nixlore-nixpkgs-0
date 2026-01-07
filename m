@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wget2: 2.2.0 -> 2.2.1
-Date: Wed, 07 Jan 2026 07:22:02 +0000
-Message-ID: <477654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wget2: 2.2.0 -> 2.2.1
+Date: Wed, 07 Jan 2026 07:22:03 +0000
+Message-ID: <477654.patch.8a80d9b3c8e2@nixpkgs.nixlore.dev>
+In-Reply-To: <477654@nixpkgs.nixlore.dev>
+References: <477654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477654/commits/8a80d9b3c8e24ccc4c12a9af5fe03af8874800ca
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +16,68 @@ Fixes CVE-2025-69194 and CVE-2025-69195.
 https://www.openwall.com/lists/oss-security/2026/01/07/1
 
 https://lists.gnu.org/archive/html/info-gnu/2026-01/msg00000.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477654`
-Commit: `8a80d9b3c8e24ccc4c12a9af5fe03af8874800ca`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/wg/wget2/gettext-0.25.patch | 25 ------------------------
+ pkgs/by-name/wg/wget2/package.nix        |  8 ++------
+ 2 files changed, 2 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/wg/wget2/gettext-0.25.patch
 
-  :white_check_mark: 3 packages built:
-
-- wget2
-- wget2.dev
-- wget2.lib
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477654
-base-commit: 4c1dbc8f0e852285647eacdfb7b586bd97e523ca
+diff --git a/pkgs/by-name/wg/wget2/gettext-0.25.patch b/pkgs/by-name/wg/wget2/gettext-0.25.patch
+deleted file mode 100644
+index b165eba642d9..000000000000
+--- a/pkgs/by-name/wg/wget2/gettext-0.25.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index 7429f614..67b0bf0c 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -410,17 +410,11 @@ test "${ENABLE_XATTR}" = "yes" && AC_DEFINE([ENABLE_XATTR], 1,
+- #
+- # Gettext
+- #
+--m4_ifdef([AM_GNU_GETTEXT], [
+--  AM_GNU_GETTEXT([external],[need-ngettext])
+--  AC_CONFIG_FILES([po/Makefile.in])
+--  have_po=yes
+--], [
+--  have_po=no
+--])
+--m4_ifdef([AM_GNU_GETTEXT_VERSION], [
+-+AM_GNU_GETTEXT([external],[need-ngettext])
+-+AC_CONFIG_FILES([po/Makefile.in])
+-+have_po=yes
+- #do not indent here
+- AM_GNU_GETTEXT_VERSION([0.21])
+--])
+- AM_CONDITIONAL([HAVE_PO], [ test "$have_po" = "yes" ])
+- 
+- #
+diff --git a/pkgs/by-name/wg/wget2/package.nix b/pkgs/by-name/wg/wget2/package.nix
+index 8e02b1141b68..3245c5703325 100644
+--- a/pkgs/by-name/wg/wget2/package.nix
++++ b/pkgs/by-name/wg/wget2/package.nix
+@@ -28,7 +28,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wget2";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   outputs = [
+     "out"
+@@ -40,13 +40,9 @@ stdenv.mkDerivation rec {
+     owner = "gnuwget";
+     repo = "wget2";
+     tag = "v${version}";
+-    hash = "sha256-0tOoStZHr5opehFmuQdFRPYvOv8IMrDTBNFtoweY3VM=";
++    hash = "sha256-od5Zyeod3auMY3u0IxMEMHnGeKGzEgMk+W5jjMQqSXc=";
+   };
+ 
+-  patches = [
+-    ./gettext-0.25.patch
+-  ];
+-
+   # wget2_noinstall contains forbidden reference to /build/
+   postPatch = ''
+     substituteInPlace src/Makefile.am \
