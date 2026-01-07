@@ -1,15 +1,17 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.scenedetect: 0.6.6 -> 0.6.7.1
-Date: Wed, 07 Jan 2026 15:59:11 +0000
-Message-ID: <477598.c3719569986@nixpkgs.nixlore.dev>
-In-Reply-To: <477598@nixpkgs.nixlore.dev>
-References: <477598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
+Date: Wed, 07 Jan 2026 15:59:40 +0000
+Message-ID: <477783.c3719572047@nixpkgs.nixlore.dev>
+In-Reply-To: <477783@nixpkgs.nixlore.dev>
+References: <477783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477598#issuecomment-3719569986
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477783#issuecomment-3719572047
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah the exact same thing happened again, wonderful
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6249
