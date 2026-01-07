@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/system-path: remove more wrappers
-Date: Wed, 07 Jan 2026 11:10:44 +0000
-Message-ID: <477696.closed.1767784244@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 11:10:45 +0000
+Message-ID: <477696.reopened.1767784245@nixpkgs.nixlore.dev>
 In-Reply-To: <477696@nixpkgs.nixlore.dev>
 References: <477696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
