@@ -1,20 +1,60 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-check: 2.0.4 -> 2.0.5
-Date: Wed, 07 Jan 2026 08:15:50 +0000
-Message-ID: <477656.r3633790052@nixpkgs.nixlore.dev>
-In-Reply-To: <477656@nixpkgs.nixlore.dev>
-References: <477656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_curl_8.17.0_=E2=86=92_8.18.0?=
+Date: Wed, 07 Jan 2026 08:16:29 +0000
+Message-ID: <477664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477656#pullrequestreview-3633790052
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477664
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Tested build on `{x86_,aarch}64-darwin` & `x86_64-linux`, looking good.
-Tested binary on `aarch64-darwin`, LGTM.
+- Unstable (26.05)
 
-Reviewed-by: bryango <bryango@users.noreply.github.com>
+### Package name
+
+curl(withGnuTls|Minimal|Full)
+
+### Upstream version
+
+8.18.0
+
+### Nixpkgs version
+
+8.17.0
+
+### Changelog
+
+https://curl.se/ch/8.18.0.html
+
+### Additional context
+
+https://github.com/curl/curl/releases/tag/curl-8_18_0
+
+### Notify maintainers
+
+@lovek323 @Scrumplex
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477664
