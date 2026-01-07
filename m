@@ -1,48 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/57] python3Packages.python-pooldose: 0.8.0 -> 0.8.1
-Date: Wed, 07 Jan 2026 18:10:21 +0000
-Message-ID: <477824.patch.9fe3cde8c5cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/57] python3Packages.tesla-fleet-api: 1.2.7 -> 1.4.0
+Date: Wed, 07 Jan 2026 18:10:22 +0000
+Message-ID: <477824.patch.ae3321ed29fd@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/9fe3cde8c5cde8ff2bf14f50c912d7b70f2d6ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/ae3321ed29fd8e3382180960af1feed452bded2d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lmaertin/python-pooldose/compare/0.8.0...0.8.1
+Diff: https://github.com/Teslemetry/python-tesla-fleet-api/compare/v1.2.7...v1.4.0
 
-Changelog: https://github.com/lmaertin/python-pooldose/blob/0.8.1/CHANGELOG.md
+Changelog: https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v1.4.0
 ---
- .../python-modules/python-pooldose/default.nix            | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-pooldose/default.nix b/pkgs/development/python-modules/python-pooldose/default.nix
-index e0cc2e089ea3..14fadd6d424b 100644
---- a/pkgs/development/python-modules/python-pooldose/default.nix
-+++ b/pkgs/development/python-modules/python-pooldose/default.nix
-@@ -12,20 +12,16 @@
+diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+index 6d50e7e59922..8943f16d775b 100644
+--- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
++++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "python-pooldose";
--  version = "0.8.0";
-+  version = "0.8.1";
+   pname = "tesla-fleet-api";
+-  version = "1.2.7";
++  version = "1.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "lmaertin";
-     repo = "python-pooldose";
-     tag = version;
--    hash = "sha256-zOl+c/bJmCH3ZUKcZDbRhnfctiQoq6z+C6LGHN6Jrhc=";
-+    hash = "sha256-NhUl9wFUuMhkarswVSM4I98rkCFV/iPYoq49Hl59i00=";
+     owner = "Teslemetry";
+     repo = "python-tesla-fleet-api";
+     tag = "v${version}";
+-    hash = "sha256-wZS/o795v5luHdSKBDnEgPeX8HQdN190UQspXJV/dQE=";
++    hash = "sha256-ey0HJw1IE6vNmTeUN26Vusz6D+90hSzgvx1hJ7O5QOc=";
    };
  
--  postPatch = ''
--    rm -r src/pooldose/values/__pycache__
--  '';
--
    build-system = [ setuptools ];
- 
-   dependencies = [
