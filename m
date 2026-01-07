@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pybravia: 0.3.4 -> 0.4.1
-Date: Wed, 07 Jan 2026 11:58:05 +0000
-Message-ID: <477717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pybravia: 0.3.4 -> 0.4.1
+Date: Wed, 07 Jan 2026 11:58:06 +0000
+Message-ID: <477717.patch.b7e01e697bee@nixpkgs.nixlore.dev>
+In-Reply-To: <477717@nixpkgs.nixlore.dev>
+References: <477717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477717/commits/b7e01e697beec039e587e04b5422cd9eeba9a26a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Drafteed/pybravia/compare/v0.3.4...v0.4.1
 
 Changelog: https://github.com/Drafteed/pybravia/releases/tag/v0.4.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pybravia/default.nix         | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477717
-base-commit: 334d1df510571ed2f26def1da6ff64bafbb6e8f0
+diff --git a/pkgs/development/python-modules/pybravia/default.nix b/pkgs/development/python-modules/pybravia/default.nix
+index 31c3b6f60b12..c082e7bd75ce 100644
+--- a/pkgs/development/python-modules/pybravia/default.nix
++++ b/pkgs/development/python-modules/pybravia/default.nix
+@@ -3,27 +3,24 @@
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
+-  pythonOlder,
++  hatchling,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pybravia";
+-  version = "0.3.4";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.8";
++  version = "0.4.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Drafteed";
+     repo = "pybravia";
+     tag = "v${version}";
+-    hash = "sha256-1LfYEVclRneU3eD52kvzjLYyGdzYSWVDQ5EADOviglw=";
++    hash = "sha256-VNdjdNmWcl8s1jRlA40DHlku3CPL59nJ4pZklZ452FU=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  dependencies = [ aiohttp ];
+ 
+   # Module has no tests
+   doCheck = false;
+@@ -33,7 +30,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for remote control of Sony Bravia TVs 2013 and newer";
+     homepage = "https://github.com/Drafteed/pybravia";
+-    changelog = "https://github.com/Drafteed/pybravia/releases/tag/v${version}";
++    changelog = "https://github.com/Drafteed/pybravia/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
