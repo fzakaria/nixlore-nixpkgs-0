@@ -1,19 +1,15 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: fix GOFLAGS for structuredAttrs
-Date: Wed, 07 Jan 2026 10:36:22 +0000
-Message-ID: <470709.c3718262560@nixpkgs.nixlore.dev>
-In-Reply-To: <470709@nixpkgs.nixlore.dev>
-References: <470709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/OWNERS: assign @uninsane to mpvScripts scope
+Date: Wed, 07 Jan 2026 15:31:59 +0000
+Message-ID: <470655.c3719442230@nixpkgs.nixlore.dev>
+In-Reply-To: <470655@nixpkgs.nixlore.dev>
+References: <470655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470709#issuecomment-3718262560
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470655#issuecomment-3719442230
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure this would help? https://nixos.org/manual/nixpkgs/stable/#var-stdenv-checkFlags says the following:
-
-`A list of strings passed as additional flags to make. Like makeFlags and makeFlagsArray, but only used by the check phase. Unlike with buildFlags, the checkTarget is automatically added to the make invocation in addition to any checkFlags specified.`
-
-We don't use `make` in the project.
+Hey @uninsane. Wouldn't it make more sense if you'd add yourself as a maintainer to mpv? I'm getting automatic review requests for the scripts too, without the need of ci/owners.
