@@ -1,15 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Wed, 07 Jan 2026 19:01:36 +0000
-Message-ID: <476727.c3720328078@nixpkgs.nixlore.dev>
-In-Reply-To: <476727@nixpkgs.nixlore.dev>
-References: <476727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] rtkit: 0.13 -> 0.14, refactor; nixos/rtkit: refactor
+Date: Wed, 07 Jan 2026 19:20:53 +0000
+Message-ID: <476610.merged.1767813653@nixpkgs.nixlore.dev>
+In-Reply-To: <476610@nixpkgs.nixlore.dev>
+References: <476610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476727#issuecomment-3720328078
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476610
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging! This PR should be backported to staging-25.11
+Merged into release-25.11 as 8bb27ae1fd8c22635211a9c90c9c44133cafc70e.
