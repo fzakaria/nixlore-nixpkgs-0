@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gephgui-wry: init at 5.4.1
-Date: Wed, 07 Jan 2026 08:14:27 +0000
-Message-ID: <471304.rc2667467290@nixpkgs.nixlore.dev>
-In-Reply-To: <471304.patch.bd69ab7156ca@nixpkgs.nixlore.dev>
-References: <471304@nixpkgs.nixlore.dev> <471304.patch.bd69ab7156ca@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 09:27:03 +0000
+Message-ID: <471304.rc2667677353@nixpkgs.nixlore.dev>
+In-Reply-To: <471304.rc2667467290@nixpkgs.nixlore.dev>
+References: <471304@nixpkgs.nixlore.dev> <471304.rc2667467290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#discussion_r2667467290
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#discussion_r2667677353
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    inherit pac-cmd;
 > +    updateScript = nix-update-script { };
 
-Will this bump all dependencies?
+> Will this bump all dependencies?
+
+Not sure, but `pac-cmd` likely doesn't need update checks anymore. Everything else should be good to go.
