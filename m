@@ -1,36 +1,65 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ./maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh: nix-instantiate failing
-Date: Wed, 07 Jan 2026 01:26:52 +0000
-Message-ID: <477610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitcoin: 30.1 -> 29.1
+Date: Wed, 07 Jan 2026 01:48:26 +0000
+Message-ID: <477611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477610
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477611
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Original discussion](https://github.com/NixOS/nixpkgs/pull/475922#issuecomment-3707428498)
+See https://groups.google.com/g/bitcoindev/c/QsC_FWPNGr4/m/t6MSDT6pBQAJ
 
-When I run [script](https://github.com/NixOS/nixpkgs/blob/haskell-updates/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh) `./maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh` (and thus `regenerate-hackage-package.sh`) it results in the following error:
-```
-error: access to absolute path '/nix/var/nix/profiles/per-user/root/channels-2-link' is forbidden in restricted mode
-```
-This error comes from the `nix-instantiate` line. I believe this is due to my `NIX_PATH` environment variable. Even in the script's Nix shell (I put `echo $NIX_PATH` into the script to debug), I see my `NIX_PATH` as:
-```
-nixpkgs=flake:nixpkgs:/nix/var/nix/profiles/per-user/root/channels
-```
-Another person was unable to reproduce my error.
+This undoes https://github.com/NixOS/nixpkgs/pull/476387 and https://github.com/NixOS/nixpkgs/pull/451606
 
-I can make the command work by tacking on `NIX_PATH=nixpkgs=. nix-instantiate <command>` but given someone couldn't reproduce my error, I raised this issue.
+Bitcoin 30.1 and 30.0 are affected by a rare bug in the wallet compound, which may result in a loss of funds. Rolling back to safety.
 
-If the script works fine for you: what is your `NIX_PATH`?
+Note that code signer **willcl-ark** which we added in https://github.com/NixOS/nixpkgs/pull/476387 is still in the list. He has signed 29.1, so we should keep him.
 
-I am on WSL2, using a flake and home-manager. Attached is my config.
+I propose to use 29.1 and not update to 29.2, because Ava Chow mentioned in the mailing list, that version 30 will be fixed in 30.2 and we can update right to it.
 
-[configuration-redacted.nix.txt](https://github.com/user-attachments/files/24462325/configuration-redacted.nix.txt)
-[flake-redacted.nix.txt](https://github.com/user-attachments/files/24462327/flake-redacted.nix.txt)
-[home-redacted.nix.txt](https://github.com/user-attachments/files/24462326/home-redacted.nix.txt)
+Analyzing release notes for [30.0](https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-30.0.md) and [30.1](https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-30.1.md) I haven't found any downgrade risks. The only caveat is [coinstat index rebuilding](https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-30.0.md#indexes), but they have accounted for it in the release notes.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/477610
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477611
+base-commit: 2b732299379165f0a5655b20b4ad39c1d9ea309a
