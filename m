@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proteus: fix build with CMake 4
-Date: Wed, 07 Jan 2026 02:07:46 +0000
-Message-ID: <477538.merged.1767751666@nixpkgs.nixlore.dev>
-In-Reply-To: <477538@nixpkgs.nixlore.dev>
-References: <477538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxfmt: 0.18.0 -> 0.23.0, oxlint: 1.35.0 -> 1.38.0
+Date: Wed, 07 Jan 2026 02:48:10 +0000
+Message-ID: <477508.r3633165100@nixpkgs.nixlore.dev>
+In-Reply-To: <477508@nixpkgs.nixlore.dev>
+References: <477508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477538
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477508#pullrequestreview-3633165100
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11bce875cd07162df6446761fe65f4c235d967bf.
+Approved.
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
