@@ -1,15 +1,27 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: Link with libxml2_13
-Date: Wed, 07 Jan 2026 15:44:21 +0000
-Message-ID: <475147.c3719508576@nixpkgs.nixlore.dev>
-In-Reply-To: <475147@nixpkgs.nixlore.dev>
-References: <475147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] treewide: prepare Rust packages for structuredAttrs by putting RUSTFLAGS in env
+Date: Wed, 07 Jan 2026 16:23:12 +0000
+Message-ID: <475545.rc2669124455@nixpkgs.nixlore.dev>
+In-Reply-To: <475545.patch.5132f55921dc@nixpkgs.nixlore.dev>
+References: <475545@nixpkgs.nixlore.dev> <475545.patch.5132f55921dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475147#issuecomment-3719508576
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545#discussion_r2669124455
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[See my comment here](https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3700868578) - I just copy the file into my configuration directory and add it as an overlay.
+> diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
+> @@ -78,18 +78,19 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    "-lwayland-client"
+> -    "-lxkbcommon"
+> -    "-Wl,--pop-state"
+> -  ];
+> -
+>    cargoBuildFlags = [
+> -    "--exclude alvr_xtask"
+> +    "--exclude=alvr_xtask"
+
+Is this required and/or was it incorrect before?
