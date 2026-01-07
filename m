@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jugendhacker" <jugendhacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hl-log-viewer: 0.33.2 -> 0.34.1
-Date: Wed, 07 Jan 2026 21:54:56 +0000
-Message-ID: <477391.c3720969484@nixpkgs.nixlore.dev>
-In-Reply-To: <477391@nixpkgs.nixlore.dev>
-References: <477391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fdroidserver: 2.4.3 -> 2.4.3-unstable-2026-01-05
+Date: Wed, 07 Jan 2026 21:59:00 +0000
+Message-ID: <477514.rc2670203689@nixpkgs.nixlore.dev>
+In-Reply-To: <477514.patch.d7dd6f410829@nixpkgs.nixlore.dev>
+References: <477514@nixpkgs.nixlore.dev> <477514.patch.d7dd6f410829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477391#issuecomment-3720969484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477514#discussion_r2670203689
+X-GitHub-Login: jugendhacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petrzjunior wants to merge this PR.
+> diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
+> @@ -54,48 +47,49 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> -  dependencies = with python3Packages; [
+> -    androguard
+> -    biplist
+> -    clint
+> -    defusedxml
+> -    gitpython
+> -    libcloud
+> -    libvirt
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: petrzjunior is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: petrzjunior is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Libvirt was intentionally added in #351951 should we really remove it? What's your opinion @Golbinex ?
