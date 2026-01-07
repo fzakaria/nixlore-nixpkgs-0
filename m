@@ -1,107 +1,55 @@
-From: "uku" <hi@uku.moe>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tyrolienne: add darwin support
-Date: Wed, 07 Jan 2026 22:27:22 +0000
-Message-ID: <477888.patch.1c1fc7a59f16@nixpkgs.nixlore.dev>
-In-Reply-To: <477888@nixpkgs.nixlore.dev>
-References: <477888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtorrent: 0.16.5 -> 0.16.6
+Date: Wed, 07 Jan 2026 22:28:01 +0000
+Message-ID: <477889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477888/commits/1c1fc7a59f16a2786e4bac1b2b28f08225af65c2
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477889
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/tyrolienne/package.nix | 40 ++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 12 deletions(-)
+Changes: https://github.com/rakshasa/rtorrent/releases/tag/v0.16.6
 
-diff --git a/pkgs/by-name/ty/tyrolienne/package.nix b/pkgs/by-name/ty/tyrolienne/package.nix
-index f5e808ce2040..5755a66a995c 100644
---- a/pkgs/by-name/ty/tyrolienne/package.nix
-+++ b/pkgs/by-name/ty/tyrolienne/package.nix
-@@ -1,6 +1,8 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-+  cargo-bundle,
-   copyDesktopItems,
-   fetchFromGitea,
-   ffmpeg,
-@@ -10,7 +12,6 @@
-   nix-update-script,
-   pkg-config,
-   wrapGAppsHook4,
--  zenity,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tyrolienne";
-@@ -27,10 +28,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-J/gS8tyy+5ZG1xl4NrYCU26lD0yvsVyRUoOXntCgVSE=";
- 
-   nativeBuildInputs = [
--    copyDesktopItems
--    imagemagick
-     pkg-config
-     wrapGAppsHook4
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    copyDesktopItems
-+    imagemagick
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    cargo-bundle
-   ];
- 
-   buildInputs = [ libadwaita ];
-@@ -38,7 +44,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Tests are disabled because there are none, avoids having to recompile everything twice
-   doCheck = false;
- 
--  postInstall = ''
-+  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    runHook preInstall
-+
-+    # cargo-bundle expects the binary in target/release
-+    release_target="target/${stdenv.hostPlatform.rust.cargoShortTarget}/release"
-+    mv $release_target/tyrolienne target/release/tyrolienne
-+
-+    export CARGO_BUNDLE_SKIP_BUILD=true
-+    app_path=$(cargo bundle --release | xargs)
-+    mkdir -p $out/Applications
-+    mv $app_path $out/Applications/
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     for size in 16 32 48 128 256; do
-       dir="$out/share/icons/hicolor/''${size}x''${size}/apps"
-       mkdir -p "$dir"
-@@ -46,14 +67,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     done
-   '';
- 
--  preFixup = ''
-+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     gappsWrapperArgs+=(
--      --prefix PATH : ${
--        lib.makeBinPath [
--          ffmpeg
--          zenity
--        ]
--      }
-+      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
-     )
-   '';
- 
-@@ -75,7 +91,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Simple tool to convert, upload, and embed videos to Zipline";
-     homepage = "https://git.uku3lig.net/uku/tyrolienne";
-     license = lib.licenses.mpl20;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ uku3lig ];
-     mainProgram = "tyrolienne";
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477889
+base-commit: 3ebffba317ce94d670bf32a652f1d7112b6fd0a5
