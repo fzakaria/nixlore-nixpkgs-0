@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmspub: fix build
-Date: Wed, 07 Jan 2026 14:23:48 +0000
-Message-ID: <477701.c3719118761@nixpkgs.nixlore.dev>
-In-Reply-To: <477701@nixpkgs.nixlore.dev>
-References: <477701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Wed, 07 Jan 2026 14:23:54 +0000
+Message-ID: <477589.c3719119150@nixpkgs.nixlore.dev>
+In-Reply-To: <477589@nixpkgs.nixlore.dev>
+References: <477589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477701#issuecomment-3719118761
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#issuecomment-3719119150
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6245
+Without further comments on this, this PR should be good to go in a day or two.
