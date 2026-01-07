@@ -1,17 +1,55 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
-Date: Wed, 07 Jan 2026 16:27:16 +0000
-Message-ID: <477756.c3719691158@nixpkgs.nixlore.dev>
-In-Reply-To: <477756@nixpkgs.nixlore.dev>
-References: <477756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.22.5 -> 0.23.0
+Date: Wed, 07 Jan 2026 16:27:34 +0000
+Message-ID: <477740.c3719692861@nixpkgs.nixlore.dev>
+In-Reply-To: <477740@nixpkgs.nixlore.dev>
+References: <477740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3719691158
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477740#issuecomment-3719692861
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but it doesn't seem a good idea to me to switch to a fork
+## `nixpkgs-review` result
 
-Version 1.3.1 was released in 2014. The fork from OpenROAD is at least updated to compile.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477740`
+Commit: [`8a1d15f1abd304356eed58219ebb9ee3b757efb5`](https://github.com/NixOS/nixpkgs/commit/8a1d15f1abd304356eed58219ebb9ee3b757efb5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a1d15f1abd304356eed58219ebb9ee3b757efb5..pull/477740/head))
+Merge: [`8fa37d575874b700ba92146cba1c5d21c13b43d4`](https://github.com/NixOS/nixpkgs/commit/8fa37d575874b700ba92146cba1c5d21c13b43d4)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/20787619962
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
