@@ -1,43 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-sendxmpp: 0.15.4 -> 0.15.5
-Date: Wed, 07 Jan 2026 06:21:24 +0000
-Message-ID: <477644.patch.8b3441e33d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <477644@nixpkgs.nixlore.dev>
-References: <477644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aseprite: add darwin support
+Date: Wed, 07 Jan 2026 06:24:44 +0000
+Message-ID: <477632.c3717493342@nixpkgs.nixlore.dev>
+In-Reply-To: <477632@nixpkgs.nixlore.dev>
+References: <477632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477644/commits/8b3441e33d1f7fe2298727f27ce15ab0c2bdc9dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477632#issuecomment-3717493342
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-sendxmpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
-index 0ec5f284bab9..6cfd1d7884e5 100644
---- a/pkgs/by-name/go/go-sendxmpp/package.nix
-+++ b/pkgs/by-name/go/go-sendxmpp/package.nix
-@@ -9,17 +9,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-sendxmpp";
--  version = "0.15.4";
-+  version = "0.15.5";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "mdosch";
-     repo = "go-sendxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gZbUSzUfVWJ0cTwKOuPEsynhj0dAXHrpILjpR2NZNWE=";
-+    hash = "sha256-uOJ7pI+6ETjb0iRMM3XDeztXHjxNQlU05ODTiBi72LY=";
-   };
- 
--  vendorHash = "sha256-GNIfmh6GZYh3vOLrjsgSW0ZWanXZkzBiq0H72RxdOJI=";
-+  vendorHash = "sha256-tt70h/JG8t9tbhqJoPu0KPVJ8ZbNKq0h7oLfiPAL4jg=";
- 
-   passthru = {
-     tests = { inherit (nixosTests) ejabberd prosody; };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477632`
+Commit: [`a132e8b50057a1064decc95bae87e2aebc6cf985`](https://github.com/NixOS/nixpkgs/commit/a132e8b50057a1064decc95bae87e2aebc6cf985) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a132e8b50057a1064decc95bae87e2aebc6cf985..pull/477632/head))
+Merge: [`f62d9271213b851ec490a16a2adf2ce412db1d27`](https://github.com/NixOS/nixpkgs/commit/f62d9271213b851ec490a16a2adf2ce412db1d27)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/20771474129
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- aseprite
+- skia-aseprite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- aseprite
+- skia-aseprite
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- aseprite
+- skia-aseprite
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- aseprite
+- skia-aseprite
