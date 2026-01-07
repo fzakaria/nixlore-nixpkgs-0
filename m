@@ -1,15 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.langchain-{community,experimental,mongodb}: fixes
-Date: Wed, 07 Jan 2026 07:57:47 +0000
-Message-ID: <476504.c3717722880@nixpkgs.nixlore.dev>
-In-Reply-To: <476504@nixpkgs.nixlore.dev>
-References: <476504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: init at 5.0.1
+Date: Wed, 07 Jan 2026 14:58:04 +0000
+Message-ID: <476546.c3719265048@nixpkgs.nixlore.dev>
+In-Reply-To: <476546@nixpkgs.nixlore.dev>
+References: <476546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476504#issuecomment-3717722880
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476546#issuecomment-3719265048
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! =)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6246
