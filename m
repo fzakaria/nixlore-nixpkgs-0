@@ -1,15 +1,15 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rcar-flash: init at 0.1.0-unstable-2025-07-18
-Date: Wed, 07 Jan 2026 11:44:51 +0000
-Message-ID: <468494.c3718499457@nixpkgs.nixlore.dev>
-In-Reply-To: <468494@nixpkgs.nixlore.dev>
-References: <468494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Wed, 07 Jan 2026 13:31:52 +0000
+Message-ID: <468378.c3718911672@nixpkgs.nixlore.dev>
+In-Reply-To: <468378@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468494#issuecomment-3718499457
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#issuecomment-3718911672
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converting it to a draft until [this PR](https://github.com/xen-troops/rcar_flash/pull/38) gets resolved, then I'll make this PR ready (with updated version).
+Wow! I always thought we'd need some special builtin in Nix to do SPDX properly.  I probably won't have time to review the implementation in detail but I'm very happy to see this.
