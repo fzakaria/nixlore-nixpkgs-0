@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pengwius" <pengwius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sapling: 0.2.20240718-145624+f4e9df48 -> 0.2.20250521-115337+25ed6ac4
-Date: Wed, 07 Jan 2026 19:08:21 +0000
-Message-ID: <459586.merged.1767812901@nixpkgs.nixlore.dev>
-In-Reply-To: <459586@nixpkgs.nixlore.dev>
-References: <459586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
+Date: Wed, 07 Jan 2026 21:14:52 +0000
+Message-ID: <459764.c3720844731@nixpkgs.nixlore.dev>
+In-Reply-To: <459764@nixpkgs.nixlore.dev>
+References: <459764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459586
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764#issuecomment-3720844731
+X-GitHub-Login: pengwius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3942990e1872df3e5ecfcfb3ccd73dfe7b47c7b.
+I wanted to follow up. The upstream repo owner hasn’t been active at all, and after the last changes in Telegram, the upstream repo completely broke. I managed to fix it and I really believe it’s reasonable to create a package from my fork.
+
+I’m using this tool myself, and I know it would be useful for many others too. So I’d love to get this project added.
