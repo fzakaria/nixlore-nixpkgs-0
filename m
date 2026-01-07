@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sd-image: mark the firmware partition as bootable, not root
-Date: Wed, 07 Jan 2026 15:40:22 +0000
-Message-ID: <477779.closed.1767800422@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 15:40:24 +0000
+Message-ID: <477779.reopened.1767800424@nixpkgs.nixlore.dev>
 In-Reply-To: <477779@nixpkgs.nixlore.dev>
 References: <477779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
