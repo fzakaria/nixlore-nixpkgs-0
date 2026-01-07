@@ -1,59 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.ppxlib:_0.33.0_=E2=86=92_0.34.0?=
-Date: Wed, 07 Jan 2026 06:00:39 +0000
-Message-ID: <477642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.landmarks-ppx: disable tests for OCaml < 5.1
+Date: Wed, 07 Jan 2026 06:00:40 +0000
+Message-ID: <477642.patch.3db8656e35cb@nixpkgs.nixlore.dev>
+In-Reply-To: <477642@nixpkgs.nixlore.dev>
+References: <477642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477642/commits/3db8656e35cbaee20d75556fde4b925016dcc494
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this does not affect the default version of `ocamlPackages`.
-
-The first two commits are not directly related but avoid build failures:
-- landmark-ppx has been failing due to GCC 15
-- ocaml-lsp has been broken by a dune update, some time ago
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/ocaml-modules/landmarks-ppx/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477642
-base-commit: 4c1dbc8f0e852285647eacdfb7b586bd97e523ca
+diff --git a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
+index 724d8c10c73e..4d70169e2c4f 100644
+--- a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
++++ b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
+@@ -8,14 +8,13 @@
+ 
+ buildDunePackage {
+   pname = "landmarks-ppx";
+-  minimalOCamlVersion = "4.08";
+ 
+   inherit (landmarks) src version;
+ 
+   buildInputs = [ ppxlib ];
+   propagatedBuildInputs = [ landmarks ];
+ 
+-  doCheck = lib.versionAtLeast ocaml.version "4.08" && lib.versionOlder ocaml.version "5.0";
++  doCheck = lib.versionAtLeast ocaml.version "5.1";
+ 
+   meta = landmarks.meta // {
+     description = "Preprocessor instrumenting code using the landmarks library";
