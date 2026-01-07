@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] corsix-th: 0.69.1 -> 0.69.2
-Date: Wed, 07 Jan 2026 07:58:48 +0000
-Message-ID: <477661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corsix-th: 0.69.1 -> 0.69.2
+Date: Wed, 07 Jan 2026 07:58:49 +0000
+Message-ID: <477661.patch.3e68336623c3@nixpkgs.nixlore.dev>
+In-Reply-To: <477661@nixpkgs.nixlore.dev>
+References: <477661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477661/commits/3e68336623c3cb4217b0646b9bf4c1d6c9ee7d0a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477550.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dd16ef8da6ce71afe582d0895e2c204fa2d6e5b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477661
-base-commit: 573fcf075efc162044ac8637a4276eabcc05d37f
+ pkgs/by-name/co/corsix-th/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/corsix-th/package.nix b/pkgs/by-name/co/corsix-th/package.nix
+index 5ee92f2a0952..0296281edf25 100644
+--- a/pkgs/by-name/co/corsix-th/package.nix
++++ b/pkgs/by-name/co/corsix-th/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "corsix-th";
+-  version = "0.69.1";
++  version = "0.69.2";
+ 
+   src = fetchFromGitHub {
+     owner = "CorsixTH";
+     repo = "CorsixTH";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Jrf3PhgnJUBGy+ZcSPjU5tQFyuTmnn5+8P6LujsoSAg=";
++    hash = "sha256-Dohql0AJspcnGhoDKvszw84/YKGy7IlIfk4pWvjG+8o=";
+   };
+ 
+   patches = [
