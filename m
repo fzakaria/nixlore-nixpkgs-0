@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lla: fix build with gcc15
-Date: Wed, 07 Jan 2026 04:57:48 +0000
-Message-ID: <477232.closed.1767761868@nixpkgs.nixlore.dev>
-In-Reply-To: <477232@nixpkgs.nixlore.dev>
-References: <477232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: update links to the nixpkgs' source
+Date: Wed, 07 Jan 2026 04:58:33 +0000
+Message-ID: <477394.r3633347898@nixpkgs.nixlore.dev>
+In-Reply-To: <477394@nixpkgs.nixlore.dev>
+References: <477394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477232
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477394#pullrequestreview-3633347898
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Or oops, missed that the commit message wasn't formatted correctly for a second, undoing the approval until that gets updated, sorry for the extra noise :sweat_smile:
