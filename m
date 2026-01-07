@@ -1,38 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "schickling" <schickling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python313Packages.boto3-stubs: 1.42.22 -> 1.42.23
-Date: Wed, 07 Jan 2026 09:55:44 +0000
-Message-ID: <477684.patch.d9a3906ca4c1@nixpkgs.nixlore.dev>
-In-Reply-To: <477684@nixpkgs.nixlore.dev>
-References: <477684@nixpkgs.nixlore.dev>
+Subject: nix_2_28: meson unit-tests fail on Darwin (rapidcheck missing)
+Date: Wed, 07 Jan 2026 09:58:14 +0000
+Message-ID: <477685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477684/commits/d9a3906ca4c1cd135e811b64f64a05cc3f33563e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477685
+X-GitHub-Login: schickling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+On macOS (nix-darwin), building nix_2_28 with tests enabled fails during meson unit-tests because rapidcheck is not found.
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 86b74fbefb53..0db45ec1d229 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.42.22";
-+  version = "1.42.23";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-jPNMLFuZ2/UfSKpIaB9SqY38o4LGQp87nNcnxpsYXyo=";
-+    hash = "sha256-QMdhJiN8flf/bt7iAfj/9Cu5jLaiuyxEEibq35lVQ+4=";
-   };
- 
-   build-system = [ setuptools ];
+### To Reproduce
+1. On macOS, run: `nix build nixpkgs#nix_2_28` (or a `darwin-rebuild switch --flake ...` that pulls nix_2_28 with checks enabled).
+2. Build fails in meson unit-tests with an error about rapidcheck missing.
+
+### Expected behavior
+nix_2_28 should build with tests, or the rapidcheck dependency should be wired in.
+
+### Workaround
+We locally override nix_2_28 on Darwin to disable `doCheck`/`doInstallCheck` and set `-Dunit-tests=false` in meson until this is fixed.
+
+_(Filed on behalf of @schickling via Codex)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477685
