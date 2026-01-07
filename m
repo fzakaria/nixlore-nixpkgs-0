@@ -1,42 +1,449 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra-check: 2.0.4 -> 2.0.5
-Date: Wed, 07 Jan 2026 07:30:40 +0000
-Message-ID: <477656.patch.87c33d1e771f@nixpkgs.nixlore.dev>
-In-Reply-To: <477656@nixpkgs.nixlore.dev>
-References: <477656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.21 -> 0.9.22
+Date: Wed, 07 Jan 2026 07:31:27 +0000
+Message-ID: <477627.c3717657459@nixpkgs.nixlore.dev>
+In-Reply-To: <477627@nixpkgs.nixlore.dev>
+References: <477627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477656/commits/87c33d1e771f04d91833abe83286b5e98c660169
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477627#issuecomment-3717657459
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydra-check/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
-index 494007bbecf5..ea9a09b06c68 100644
---- a/pkgs/by-name/hy/hydra-check/package.nix
-+++ b/pkgs/by-name/hy/hydra-check/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: rec {
-   pname = "hydra-check";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "hydra-check";
-     tag = "v${version}";
--    hash = "sha256-TdMZC/EE52UiJ+gYQZHV4/ReRzMOdCGH+n7pg1vpCCQ=";
-+    hash = "sha256-rOqLAI0r11Tfi6crKAxnj/HHBgUKcCGb4MCdxqLv4uE=";
-   };
- 
--  cargoHash = "sha256-G9M+1OWp2jlDeSDFagH/YOCdxGQbcru1KFyKEUcMe7g=";
-+  cargoHash = "sha256-B5shiONb9XTbi6/T9pDHmx6Bvz6kkj/VhaJvupuHNEQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477627`
+Commit: [`805c23c9a254778eb3cc4f39336403047df284e0`](https://github.com/NixOS/nixpkgs/commit/805c23c9a254778eb3cc4f39336403047df284e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/805c23c9a254778eb3cc4f39336403047df284e0..pull/477627/head))
+Merge: [`6bddb47d29e868ce0f2400e08bbfd96b95663982`](https://github.com/NixOS/nixpkgs/commit/6bddb47d29e868ce0f2400e08bbfd96b95663982)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20771108855
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.clarifai
+- python312Packages.clarifai.dist
+- python312Packages.crewai
+- python312Packages.crewai.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.clarifai
+- python313Packages.clarifai.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- servo
+- uv
+- windmill
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.clarifai
+- python312Packages.clarifai.dist
+- python312Packages.crewai
+- python312Packages.crewai.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.clarifai
+- python313Packages.clarifai.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- servo
+- uv
+- windmill
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 19 packages failed to build:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prek
+- python312Packages.nox
+- python312Packages.nox.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+
+  :white_check_mark: 11 packages built:
+
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
+
+---
+
+Error logs: `x86_64-darwin`
+
+anki
+<pre>   0: std::panicking::begin_panic
+   1: reqwest::async_impl::client::ClientBuilder::build
+   2: uv_client::base_client::BaseClientBuilder::create_client
+   3: uv_client::base_client::BaseClientBuilder::build
+   4: uv_python::installation::PythonInstallation::find_or_download::{{closure}}.65812
+   5: uv::commands::project::export::export::{{closure}}
+   6: uv::run_project::{{closure}}
+   7: uv::run::{{closure}}::{{closure}}
+   8: &lt;core::pin::Pin&lt;P&gt; as core::future::future::Future&gt;::poll
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+DEBUG Released lock at `/nix/build/nix-14105-2018309835/tmp.DjyFxtodua/.cache/uv/.lock`
+
+thread &#x27;main&#x27; (281597) panicked at /nix/build/nix-14105-2018309834/source/crates/uv/src/lib.rs:2543:10:
+Tokio executor failed, was there a panic?: Any { .. }
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::result::unwrap_failed
+   3: uv::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.</pre>
+
+fromager
+<pre>DEBUG    fromager.packagesettings:packagesettings.py:906 test-pkg: max_num_job_cores=1, cpu_cores_per_job=4, cpu_count=3
+DEBUG    fromager.packagesettings:packagesettings.py:914 test-pkg: max_num_jobs_memory=1, memory_per_job_gb=4.0, free_memory=1.0 GiB
+DEBUG    fromager.packagesettings:packagesettings.py:922 test-pkg: parallel builds parallel_builds=1 (free_memory=1.0 GiB, cpu_count=3, max_jobs=1)
+DEBUG    fromager.build_environment:build_environment.py:174 creating build environment in /nix/build/nix-14105-2018309840/pytest-of-_nixbld1/pytest-0/test_pbi_test_pkg_extra_enviro0/build-3.13.9
+DEBUG    fromager.external_commands:external_commands.py:73 running:  uv venv --verbose --python /nix/store/hdr9sza3ynri6g2365fzklakfxkxzhyx-python3-3.13.9/bin/python3.13 --no-project /nix/build/nix-14105-2018309840/pytest-of-_nixbld1/pytest-0/test_pbi_test_pkg_extra_enviro0/build-3.13.9 in .
+ERROR    fromager.external_commands:external_commands.py:102 [&#x27;uv&#x27;, &#x27;venv&#x27;, &#x27;--verbose&#x27;, &#x27;--python&#x27;, &#x27;/nix/store/hdr9sza3ynri6g2365fzklakfxkxzhyx-python3-3.13.9/bin/python3.13&#x27;, &#x27;--no-project&#x27;, &#x27;/nix/build/nix-14105-2018309840/pytest-of-_nixbld1/pytest-0/test_pbi_test_pkg_extra_enviro0/build-3.13.9&#x27;] failed with DEBUG uv 0.9.22
+DEBUG Acquired shared lock for `/nix/build/nix-14105-2018309840/.home/.cache/uv`
+DEBUG Using Python request `/nix/store/hdr9sza3ynri6g2365fzklakfxkxzhyx-python3-3.13.9/bin/python3.13` from explicit request
+DEBUG Using request timeout of 30s
+
+thread &#x27;main2&#x27; (299217) panicked at /nix/build/nix-14105-2018309834/uv-0.9.22-vendor/system-configuration-0.6.1/src/dynamic_store.rs:154:1:
+Attempted to create a NULL object.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+DEBUG Released lock at `/nix/build/nix-14105-2018309840/.home/.cache/uv/.lock`
+
+thread &#x27;main&#x27; (299200) panicked at /nix/build/nix-14105-2018309834/source/crates/uv/src/lib.rs:2543:10:
+Tokio executor failed, was there a panic?: Any { .. }
+=========================== short test summary info ============================
+FAILED tests/test_packagesettings.py::test_pbi_test_pkg_extra_environ - subprocess.CalledProcessError: Command &#x27;[&#x27;uv&#x27;, &#x27;venv&#x27;, &#x27;--verbose&#x27;, &#x27;--pyth...
+=========== 1 failed, 280 passed, 1 skipped, 4 deselected in 11.53s ============</pre>
+
+hatch
+<pre>FAILED tests/cli/run/test_run.py::test_incompatible_matrix_partial - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_create.py::test_no_project_file - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_incompatible_missing_python - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_create.py::test_plugin_dependencies_unmet - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_env_detection - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_create.py::test_plugin_dependencies_met - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_env_detection_override - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_create.py::test_plugin_dependencies_met_as_app - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_inclusion - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_create.py::test_no_compatible_python_ok_if_not_installed - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_exclusion - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_find.py::test_single - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_inclusion_multiple_variables - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/env/test_find.py::test_matrix - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_context_formatting_recursion - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::test_plugin_dependencies_unmet - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_python_version_constraint_from_tool_config - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/dep/test_sync.py::test_no_dependencies - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+FAILED tests/dep/test_sync.py::test_marker_met - OSError: Unable to locate executables directory within: /nix/build/nix-1410...
+=========== 54 failed, 1437 passed, 113 skipped in 100.49s (0:01:40) ===========</pre>
+
+prek
+<pre>  Cancelling [ 00:00:25] =&gt;          22/214: 1 running, 0 passed, 0 skipped
+             [ 00:00:01] prek::install workspace_install
+
+        PASS [   1.661s] prek::install workspace_install
+------------
+     Summary [  25.844s] 23/214 tests run: 22 passed, 1 failed, 109 skipped
+        FAIL [   1.108s] prek::install workspace_install_hooks
+warning: 191/214 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+  Cancelling [ 00:00:25] =&gt;          23/214: 1 running, 0 passed, 0 skipped
+             [ 00:00:01] prek::install workspace_install
+
+error: test run failed</pre>
+
+python312Packages.nox
+<pre>SKIPPED [1] tests/test_virtualenv.py:154: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:163: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:172: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:200: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:213: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:228: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:246: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:259: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:264: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:551: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:566: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:582: Missing conda command.
+SKIPPED [4] tests/test_virtualenv.py:603: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:631: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:1039: Python 2.7 unsupported for virtualenv&gt;=20.22.0
+SKIPPED [1] tests/test_virtualenv.py:1609: could not import &#x27;pbs_installer&#x27;: No module named &#x27;pbs_installer&#x27;
+XPASS tests/test_logger.py::test_no_color_timestamp[color]
+FAILED tests/test_virtualenv.py::test_stale_environment[uv-virtualenv-False] - nox.command.CommandFailed: Returned code 101
+FAILED tests/test_virtualenv.py::test_create_reuse_uv_environment - nox.command.CommandFailed: Returned code 101
+= 2 failed, 633 passed, 27 skipped, 15 deselected, 1 xpassed in 188.88s (0:03:08) =</pre>
+
+python313Packages.nox
+<pre>SKIPPED [1] tests/test_virtualenv.py:154: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:163: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:172: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:200: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:213: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:228: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:246: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:259: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:264: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:551: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:566: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:582: Missing conda command.
+SKIPPED [4] tests/test_virtualenv.py:603: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:631: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:1039: Python 2.7 unsupported for virtualenv&gt;=20.22.0
+SKIPPED [1] tests/test_virtualenv.py:1609: could not import &#x27;pbs_installer&#x27;: No module named &#x27;pbs_installer&#x27;
+XPASS tests/test_logger.py::test_no_color_timestamp[color]
+FAILED tests/test_virtualenv.py::test_stale_environment[uv-virtualenv-False] - nox.command.CommandFailed: Returned code 101
+FAILED tests/test_virtualenv.py::test_create_reuse_uv_environment - nox.command.CommandFailed: Returned code 101
+= 2 failed, 633 passed, 27 skipped, 15 deselected, 1 xpassed in 114.64s (0:01:54) =</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 19 packages failed to build:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prek
+- python312Packages.nox
+- python312Packages.nox.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+
+  :white_check_mark: 11 packages built:
+
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
+
+---
+
+Error logs: `aarch64-darwin`
+
+anki
+<pre>   0: std::panicking::begin_panic
+   1: reqwest::async_impl::client::ClientBuilder::build
+   2: uv_client::base_client::BaseClientBuilder::create_client
+   3: uv_client::base_client::BaseClientBuilder::build
+   4: uv_python::installation::PythonInstallation::find_or_download::{{closure}}.60362
+   5: uv::commands::project::export::export::{{closure}}
+   6: uv::run_project::{{closure}}
+   7: uv::run::{{closure}}::{{closure}}
+   8: &lt;core::pin::Pin&lt;P&gt; as core::future::future::Future&gt;::poll
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+DEBUG Released lock at `/nix/build/nix-6933-2405729064/tmp.i7WC5Dngrn/.cache/uv/.lock`
+
+thread &#x27;main&#x27; (183720) panicked at /nix/build/nix-6933-2405729063/source/crates/uv/src/lib.rs:2543:10:
+Tokio executor failed, was there a panic?: Any { .. }
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::result::unwrap_failed
+   3: uv::main
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.</pre>
+
+fromager
+<pre>DEBUG    fromager.packagesettings:packagesettings.py:906 test-pkg: max_num_job_cores=1, cpu_cores_per_job=4, cpu_count=3
+DEBUG    fromager.packagesettings:packagesettings.py:914 test-pkg: max_num_jobs_memory=1, memory_per_job_gb=4.0, free_memory=4.7 GiB
+DEBUG    fromager.packagesettings:packagesettings.py:922 test-pkg: parallel builds parallel_builds=1 (free_memory=4.7 GiB, cpu_count=3, max_jobs=1)
+DEBUG    fromager.build_environment:build_environment.py:174 creating build environment in /nix/build/nix-6933-2405729069/pytest-of-_nixbld3/pytest-0/test_pbi_test_pkg_extra_enviro0/build-3.13.9
+DEBUG    fromager.external_commands:external_commands.py:73 running:  uv venv --verbose --python /nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13 --no-project /nix/build/nix-6933-2405729069/pytest-of-_nixbld3/pytest-0/test_pbi_test_pkg_extra_enviro0/build-3.13.9 in .
+ERROR    fromager.external_commands:external_commands.py:102 [&#x27;uv&#x27;, &#x27;venv&#x27;, &#x27;--verbose&#x27;, &#x27;--python&#x27;, &#x27;/nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13&#x27;, &#x27;--no-project&#x27;, &#x27;/nix/build/nix-6933-2405729069/pytest-of-_nixbld3/pytest-0/test_pbi_test_pkg_extra_enviro0/build-3.13.9&#x27;] failed with DEBUG uv 0.9.22
+DEBUG Acquired shared lock for `/nix/build/nix-6933-2405729069/.home/.cache/uv`
+DEBUG Using Python request `/nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13` from explicit request
+DEBUG Using request timeout of 30s
+
+thread &#x27;main2&#x27; (183512) panicked at /nix/build/nix-6933-2405729063/uv-0.9.22-vendor/system-configuration-0.6.1/src/dynamic_store.rs:154:1:
+Attempted to create a NULL object.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+DEBUG Released lock at `/nix/build/nix-6933-2405729069/.home/.cache/uv/.lock`
+
+thread &#x27;main&#x27; (183499) panicked at /nix/build/nix-6933-2405729063/source/crates/uv/src/lib.rs:2543:10:
+Tokio executor failed, was there a panic?: Any { .. }
+=========================== short test summary info ============================
+FAILED tests/test_packagesettings.py::test_pbi_test_pkg_extra_environ - subprocess.CalledProcessError: Command &#x27;[&#x27;uv&#x27;, &#x27;venv&#x27;, &#x27;--verbose&#x27;, &#x27;--pyth...
+============ 1 failed, 280 passed, 1 skipped, 4 deselected in 6.53s ============</pre>
+
+hatch
+<pre>FAILED tests/cli/run/test_run.py::test_no_compatibility_check_if_exists - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_enter_project_directory - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_scripts - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_scripts_specific_environment - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_error - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_ignore_error - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_command_expansion_error - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_verbosity - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_matrix - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_incompatible_matrix_partial - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_incompatible_missing_python - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_env_detection - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_env_detection_override - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_inclusion - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_exclusion - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_matrix_variable_selection_inclusion_multiple_variables - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_context_formatting_recursion - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::test_plugin_dependencies_unmet - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_python_version_constraint_from_tool_config - OSError: Unable to locate executables directory within: /nix/build/nix-6933...
+================ 54 failed, 1425 passed, 107 skipped in 53.65s =================</pre>
+
+prek
+<pre>  Cancelling [ 00:00:07] =&gt;          25/214: 1 running, 0 passed, 0 skipped
+             [ 00:00:00] prek::languages fail::fail
+
+        PASS [   0.465s] prek::languages fail::fail
+------------
+     Summary [   7.731s] 26/214 tests run: 25 passed, 1 failed, 109 skipped
+        FAIL [   0.849s] prek::install workspace_install_hooks
+warning: 188/214 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+  Cancelling [ 00:00:07] =&gt;          26/214: 1 running, 0 passed, 0 skipped
+             [ 00:00:00] prek::languages fail::fail
+
+error: test run failed</pre>
+
+python312Packages.nox
+<pre>SKIPPED [1] tests/test_virtualenv.py:154: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:163: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:172: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:200: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:213: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:228: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:246: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:259: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:264: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:551: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:566: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:582: Missing conda command.
+SKIPPED [4] tests/test_virtualenv.py:603: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:631: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:1039: Python 2.7 unsupported for virtualenv&gt;=20.22.0
+SKIPPED [1] tests/test_virtualenv.py:1609: could not import &#x27;pbs_installer&#x27;: No module named &#x27;pbs_installer&#x27;
+XPASS tests/test_logger.py::test_no_color_timestamp[color]
+FAILED tests/test_virtualenv.py::test_stale_environment[uv-virtualenv-False] - nox.command.CommandFailed: Returned code 101
+FAILED tests/test_virtualenv.py::test_create_reuse_uv_environment - nox.command.CommandFailed: Returned code 101
+= 2 failed, 633 passed, 27 skipped, 15 deselected, 1 xpassed in 131.62s (0:02:11) =</pre>
+
+python313Packages.nox
+<pre>SKIPPED [1] tests/test_virtualenv.py:154: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:163: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:172: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:200: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:213: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:228: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:246: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:259: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:264: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:551: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:566: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:582: Missing conda command.
+SKIPPED [4] tests/test_virtualenv.py:603: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:631: Missing conda command.
+SKIPPED [1] tests/test_virtualenv.py:1039: Python 2.7 unsupported for virtualenv&gt;=20.22.0
+SKIPPED [1] tests/test_virtualenv.py:1609: could not import &#x27;pbs_installer&#x27;: No module named &#x27;pbs_installer&#x27;
+XPASS tests/test_logger.py::test_no_color_timestamp[color]
+FAILED tests/test_virtualenv.py::test_stale_environment[uv-virtualenv-False] - nox.command.CommandFailed: Returned code 101
+FAILED tests/test_virtualenv.py::test_create_reuse_uv_environment - nox.command.CommandFailed: Returned code 101
+= 2 failed, 633 passed, 27 skipped, 15 deselected, 1 xpassed in 66.50s (0:01:06) =</pre>
