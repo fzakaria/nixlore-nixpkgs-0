@@ -1,15 +1,16 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "mkannwischer" <mkannwischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lla: 0.5.0 -> 0.5.3
-Date: Wed, 07 Jan 2026 04:58:11 +0000
-Message-ID: <463708.closed.1767761891@nixpkgs.nixlore.dev>
-In-Reply-To: <463708@nixpkgs.nixlore.dev>
-References: <463708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] update and fix `scipopt-*` packages
+Date: Wed, 07 Jan 2026 13:21:27 +0000
+Message-ID: <463827.c3718858588@nixpkgs.nixlore.dev>
+In-Reply-To: <463827@nixpkgs.nixlore.dev>
+References: <463827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463708
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827#issuecomment-3718858588
+X-GitHub-Login: mkannwischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@andersk, @david-r-cox, could one of you please take a look at this PR?
+It would be great to have ortools working on MacOS again.
