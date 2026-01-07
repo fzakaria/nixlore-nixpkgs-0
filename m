@@ -1,29 +1,57 @@
-From: "schickling" <schickling@users.noreply.github.com>
+From: "metaspartan" <metaspartan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix_2_28: meson unit-tests fail on Darwin (rapidcheck missing)
-Date: Wed, 07 Jan 2026 09:58:14 +0000
-Message-ID: <477685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] mactop: 2.0.5 -> 2.0.9
+Date: Wed, 07 Jan 2026 09:58:59 +0000
+Message-ID: <477686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477685
-X-GitHub-Login: schickling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686
+X-GitHub-Login: metaspartan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On macOS (nix-darwin), building nix_2_28 with tests enabled fails during meson unit-tests because rapidcheck is not found.
+## Things done
 
-### To Reproduce
-1. On macOS, run: `nix build nixpkgs#nix_2_28` (or a `darwin-rebuild switch --flake ...` that pulls nix_2_28 with checks enabled).
-2. Build fails in meson unit-tests with an error about rapidcheck missing.
+Updates mactop from v2.0.5 to v2.0.6
 
-### Expected behavior
-nix_2_28 should build with tests, or the rapidcheck dependency should be wired in.
+Adding myself as creator of mactop as an active maintainer for mactop nixpkg
 
-### Workaround
-We locally override nix_2_28 on Darwin to disable `doCheck`/`doInstallCheck` and set `-Dunit-tests=false` in meson until this is fixed.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-_(Filed on behalf of @schickling via Codex)_
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/477685
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477686
+base-commit: 4d24037a1f9b0919480b7975c019a5f91ef94b95
