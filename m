@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] responder: 3.1.7.0 -> 3.2.0.0
-Date: Wed, 07 Jan 2026 21:09:16 +0000
-Message-ID: <477622.r3636814639@nixpkgs.nixlore.dev>
-In-Reply-To: <477622@nixpkgs.nixlore.dev>
-References: <477622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin: 0.2.13 -> 0.2.14
+Date: Wed, 07 Jan 2026 21:09:22 +0000
+Message-ID: <477592.r3636815025@nixpkgs.nixlore.dev>
+In-Reply-To: <477592@nixpkgs.nixlore.dev>
+References: <477592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477622#pullrequestreview-3636814639
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477592#pullrequestreview-3636815025
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
