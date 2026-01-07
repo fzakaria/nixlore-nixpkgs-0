@@ -1,35 +1,25 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: add overridable global RUSTFLAGS
-Date: Mon, 05 Jan 2026 04:07:21 +0000
-Message-ID: <443299.c3708870460@nixpkgs.nixlore.dev>
-In-Reply-To: <443299@nixpkgs.nixlore.dev>
-References: <443299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
+Date: Wed, 07 Jan 2026 08:43:49 +0000
+Message-ID: <443520.c3717856984@nixpkgs.nixlore.dev>
+In-Reply-To: <443520@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443299#issuecomment-3708870460
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#issuecomment-3717856984
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this might be better (hopefully passes CI). In any case, it handles the merge conflicts.
+update: I change them to use https://github.com/deepin-community/aic8800, which is modified by myself to make it works on NixOS. I have been using it for months on my Radxa Q6A and it works will.
 
-I tested it briefly with:
+We(deepin&radxa&some other vendors) have still not got any feedback from AIC about the firmware's redistributable license in legel, but we(deepin) have the confidence that they won't want to sue us(laugh). So I also copy to deepin's repo and just mark it as unfree in the PR.
 
-```
- nix-build --expr '
-     let
-       pkgs = import /home/jrestivo/dev/nixpkgs {
-         overlays = [
-           (final: prev: {
-             rustPlatform = prev.rustPlatform.overrideScope (rfinal: rprev: {
-               GLOBAL_RUSTFLAGS = "-C target-cpu=znver3";
-             });
-           })
-         ];
-       };
-     in
-     pkgs.tdf'
-```
+The latest commit is signed-off by my deepin's email.
 
-and confirmed with elfx86exts that the vector instructions were getting added. I will ping once I put my machine through a world update with lots of rust packages using this overlay.
+This is the best I can do at this stage. Thank you everyone.
+
+---
+
+tips: for who want to use it on your device now, ref: https://github.com/Cryolitia/nixos-config/blob/de29451e2f2d1460e6686e4151ed7845ecc6daac/hosts/q6a/common.nix#L34-L49
