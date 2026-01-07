@@ -1,74 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/57] python3Packages.pysilero-vad: 2.1.1 -> 3.0.1
-Date: Wed, 07 Jan 2026 18:10:18 +0000
-Message-ID: <477824.patch.816647ef4e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/57] python313Packages.python-bsblan: 3.1.1 -> 3.1.4
+Date: Wed, 07 Jan 2026 18:10:19 +0000
+Message-ID: <477824.patch.ec3f7cad94c6@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/816647ef4e7666423c40f8a34b4dc2e69b571a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/ec3f7cad94c6a8a02d5e13164b9002f56062520d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/pysilero-vad/blob/v3.0.1/CHANGELOG.md
+Changelog: https://github.com/liudger/python-bsblan/releases/tag/v3.1.4
 ---
- .../python-modules/pysilero-vad/default.nix   | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/python-bsblan/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysilero-vad/default.nix b/pkgs/development/python-modules/pysilero-vad/default.nix
-index 8030df431d92..c7f2296bf646 100644
---- a/pkgs/development/python-modules/pysilero-vad/default.nix
-+++ b/pkgs/development/python-modules/pysilero-vad/default.nix
-@@ -7,42 +7,38 @@
-   # build-system
-   setuptools,
- 
--  # dependencies
--  numpy,
--  onnxruntime,
--
-   # tests
+diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
+index 38ffcdaf1155..6764fe60f377 100644
+--- a/pkgs/development/python-modules/python-bsblan/default.nix
++++ b/pkgs/development/python-modules/python-bsblan/default.nix
+@@ -13,20 +13,21 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytest-mock,
++  pytest-xdist,
    pytestCheckHook,
+   yarl,
  }:
  
  buildPythonPackage rec {
-   pname = "pysilero-vad";
--  version = "2.1.1";
-+  version = "3.0.1";
+   pname = "python-bsblan";
+-  version = "3.1.1";
++  version = "3.1.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "pysilero-vad";
+     owner = "liudger";
+     repo = "python-bsblan";
      tag = "v${version}";
--    hash = "sha256-zxvYvPnL99yIVHrzbRbKmTazzlefOS+s2TAWLweRSYE=";
-+    hash = "sha256-DZjinW4jXsygJSUq3iNt82mbnVj7DN8hUxUDe1NkpHM=";
+-    hash = "sha256-U/JlwJoNlRUm7gMEw5AHuazl+qXeF+pnqfICbVuvnQQ=";
++    hash = "sha256-P063G4YD4IlNP0ezYGhELjK4AKFQ4wPXFhgYb9OjRf0=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+@@ -52,6 +53,7 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-cov-stub
+     pytest-mock
++    pytest-xdist
+     pytestCheckHook
+   ];
  
--  dependencies = [
--    numpy
--    onnxruntime
--  ];
--
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pysilero_vad" ];
- 
-   # aarch64-linux onnxruntime tries to get cpu information from /sys, which isn't available
-   # inside the nix build sandbox.
--  doCheck = stdenv.buildPlatform.system != "aarch64-linux";
-+  #doCheck = stdenv.buildPlatform.system != "aarch64-linux";
-   dontUsePythonImportsCheck = stdenv.buildPlatform.system == "aarch64-linux";
- 
-+  preCheck = ''
-+    # don't shadow the build result during tests
-+    rm -rf pysilero_vad
-+  '';
-+
-   meta = {
-     description = "Pre-packaged voice activity detector using silero-vad";
-     homepage = "https://github.com/rhasspy/pysilero-vad";
