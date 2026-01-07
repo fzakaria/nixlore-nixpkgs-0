@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-spice: 0.21.0 -> 0.22.0
-Date: Wed, 07 Jan 2026 23:34:05 +0000
-Message-ID: <477906.patch.8864bf07d389@nixpkgs.nixlore.dev>
-In-Reply-To: <477906@nixpkgs.nixlore.dev>
-References: <477906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plugdata: 0.9.1 -> 0.9.2, fix build on gcc15+
+Date: Wed, 07 Jan 2026 23:35:19 +0000
+Message-ID: <477825.r3637184216@nixpkgs.nixlore.dev>
+In-Reply-To: <477825@nixpkgs.nixlore.dev>
+References: <477825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477906/commits/8864bf07d389a01035b65a31fe29b214062b20be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477825#pullrequestreview-3637184216
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-spice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
-index 522598eae58f..a69b764a7c60 100644
---- a/pkgs/by-name/gi/git-spice/package.nix
-+++ b/pkgs/by-name/gi/git-spice/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-spice";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhinav";
-     repo = "git-spice";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w7MBbR5eEtpP1ydSAEYlsmg+SOQTwHVRp8rrFMhgqfc=";
-+    hash = "sha256-+k+uwOobHDMIqsFRLIMx64YV+64qh8qDAqGOpig1VXY=";
-   };
- 
--  vendorHash = "sha256-4We8i/A1YDcmR/9MIf6D+z3oKZ3ZGQvdPuKRuhmJPyY=";
-+  vendorHash = "sha256-fd4G6xBeso0jbHSZmyPR7zblSpbqvcPlMMy4RBIzTwU=";
- 
-   subPackages = [ "." ];
- 
+LGTM, nixpkgs-review result incoming
+
+https://github.com/PowerUser64/nixpkgs-review-gha/actions/runs/20799955733
+
+(testing out [Defelo/nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha) that I saw @magnetophon using on #477589)
+
+Reviewed-by: PowerUser64 <PowerUser64@users.noreply.github.com>
