@@ -1,28 +1,28 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] autocast: init at 0.1.0
-Date: Wed, 07 Jan 2026 21:22:23 +0000
-Message-ID: <477871.patch.87ef00f280a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] scriptty: init at 0.1.0
+Date: Wed, 07 Jan 2026 21:22:24 +0000
+Message-ID: <477871.patch.8bae2394f068@nixpkgs.nixlore.dev>
 In-Reply-To: <477871@nixpkgs.nixlore.dev>
 References: <477871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477871/commits/87ef00f280a755a5d119d77a67ddc14e26454010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477871/commits/8bae2394f068e51a4e7bed9d312d7777bd31dc34
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autocast/package.nix | 32 ++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/au/autocast/package.nix
+ pkgs/by-name/sc/scriptty/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scriptty/package.nix
 
-diff --git a/pkgs/by-name/au/autocast/package.nix b/pkgs/by-name/au/autocast/package.nix
+diff --git a/pkgs/by-name/sc/scriptty/package.nix b/pkgs/by-name/sc/scriptty/package.nix
 new file mode 100644
-index 000000000000..f40757b09dcd
+index 000000000000..f5b0b19ce7c7
 --- /dev/null
-+++ b/pkgs/by-name/au/autocast/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/sc/scriptty/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  rustPlatform,
@@ -31,27 +31,29 @@ index 000000000000..f40757b09dcd
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "autocast";
++  pname = "scriptty";
 +  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "k9withabone";
-+    repo = "autocast";
++    owner = "justpresident";
++    repo = "scriptty";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-F8RTXcBe3eqzwR48CcU1DpqRzhMBztGIXJrJsQdjgks=";
++    hash = "sha256-7ZjQT0XUoyc1Q2ZOI8hxnNABgFH+W79EF6JHYZ5k6Ko=";
 +  };
 +
-+  cargoHash = "sha256-VeOFYaN5HJHTfMjUF4IBT54mxPjfdnZNB8ptUQRfAYk=";
++  cargoHash = "sha256-4ie8e9R4RcVOxEpPyhT/WYUnd0UUK9D5lWGIMuKslCA=";
++
++  # Tests require a TTY to run
++  doCheck = false;
 +
 +  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +
 +  meta = {
-+    description = "Automate terminal demos";
-+    homepage = "https://github.com/k9withabone/autocast";
-+    changelog = "https://github.com/k9withabone/autocast/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
++    description = "Terminal Proxy Demo Engine";
++    homepage = "https://github.com/justpresident/scriptty";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "autocast";
++    mainProgram = "scriptty";
 +  };
 +})
