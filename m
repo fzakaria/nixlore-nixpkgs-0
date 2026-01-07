@@ -1,39 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/41] python313Packages.google-cloud-pubsub: remove disabled
-Date: Wed, 07 Jan 2026 03:35:28 +0000
-Message-ID: <477620.patch.29d32f34b7c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/41] nixosTests.dep-scan: reuse src for test
+Date: Wed, 07 Jan 2026 03:35:29 +0000
+Message-ID: <477620.patch.eb9616943580@nixpkgs.nixlore.dev>
 In-Reply-To: <477620@nixpkgs.nixlore.dev>
 References: <477620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477620/commits/29d32f34b7c6c8d474eae668ecd6ad0b103d6867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477620/commits/eb96169435802a57684ea2c857f6c739f4cceadc
 X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-pubsub/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Use the dep-scan src for the package test as the closure is already
+present in the store. This should marginally speed up the test plus
+reduces maintenance overhead of the beta tag were to ever disappear.
 
-diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-index 16316cab6829..64a4aa53702d 100644
---- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-@@ -14,7 +14,6 @@
-   protobuf,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+---
+ nixos/tests/dep-scan.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/nixos/tests/dep-scan.nix b/nixos/tests/dep-scan.nix
+index ffb43d85367f..8d7bdde8578e 100644
+--- a/nixos/tests/dep-scan.nix
++++ b/nixos/tests/dep-scan.nix
+@@ -22,12 +22,7 @@
  
-@@ -23,8 +22,6 @@ buildPythonPackage rec {
-   version = "2.34.0";
-   pyproject = true;
+     # code repo to scan for vulnerabilites, could be anything
+     # I just happened to pick the source of the package
+-    environment.etc."dep-scan-source".source = pkgs.fetchFromGitHub {
+-      owner = "owasp-dep-scan";
+-      repo = "dep-scan";
+-      tag = "v6.0.0b3";
+-      hash = "sha256-GdrFsECcBZ2J47ojM33flqOtrY3avchGpsZk6pt8Aks=";
+-    };
++    environment.etc."dep-scan-source".source = pkgs.dep-scan.src;
  
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     pname = "google_cloud_pubsub";
-     inherit version;
+     # we need to download the database before the vm starts, otherwise
+     # the program will try to download them at runtime.
