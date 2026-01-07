@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 9.4 -> 10.0.0
-Date: Wed, 07 Jan 2026 19:16:55 +0000
-Message-ID: <477362.c3720386472@nixpkgs.nixlore.dev>
-In-Reply-To: <477362@nixpkgs.nixlore.dev>
-References: <477362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable on darwin
+Date: Wed, 07 Jan 2026 19:30:14 +0000
+Message-ID: <477359.c3720431245@nixpkgs.nixlore.dev>
+In-Reply-To: <477359@nixpkgs.nixlore.dev>
+References: <477359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477362#issuecomment-3720386472
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477359#issuecomment-3720431245
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #477841
+What @alyssais said. We should work towards upstreaming this, rather than vendoring things for such integral software.
