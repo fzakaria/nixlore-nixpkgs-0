@@ -1,49 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiomqtt: 2.4.0 -> 2.5.0
-Date: Wed, 07 Jan 2026 11:32:54 +0000
-Message-ID: <477711.patch.50b1ee45bfaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-roborock: 4.2.0 -> 4.2.1
+Date: Wed, 07 Jan 2026 11:32:55 +0000
+Message-ID: <477711.patch.61a70a8a1477@nixpkgs.nixlore.dev>
 In-Reply-To: <477711@nixpkgs.nixlore.dev>
 References: <477711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477711/commits/50b1ee45bfaa34bf297af0a624ebc3a1300057bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477711/commits/61a70a8a1477646f2f065428ac141d9b4bae4c64
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sbtinstruments/aiomqtt/compare/v2.4.0...v2.5.0
+Diff: https://github.com/Python-roborock/python-roborock/compare/v4.2.0...v4.2.1
 
-Changelog: https://github.com/sbtinstruments/aiomqtt/blob/v2.5.0/CHANGELOG.md
+Changelog: https://github.com/Python-roborock/python-roborock/blob/v4.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiomqtt/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomqtt/default.nix b/pkgs/development/python-modules/aiomqtt/default.nix
-index 7c9ef0ec9555..65fe2f03031a 100644
---- a/pkgs/development/python-modules/aiomqtt/default.nix
-+++ b/pkgs/development/python-modules/aiomqtt/default.nix
-@@ -6,21 +6,18 @@
-   hatchling,
-   paho-mqtt,
-   pytestCheckHook,
--  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+index f291cf2d38f3..7aaf322d74c3 100644
+--- a/pkgs/development/python-modules/python-roborock/default.nix
++++ b/pkgs/development/python-modules/python-roborock/default.nix
+@@ -23,14 +23,14 @@
  
  buildPythonPackage rec {
-   pname = "aiomqtt";
--  version = "2.4.0";
-+  version = "2.5.0";
+   pname = "python-roborock";
+-  version = "4.2.0";
++  version = "4.2.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.10";
--
    src = fetchFromGitHub {
-     owner = "sbtinstruments";
-     repo = "aiomqtt";
+     owner = "Python-roborock";
+     repo = "python-roborock";
      tag = "v${version}";
--    hash = "sha256-b7kCLpJzZGx8YpC0M4O4fqFh3xP73CXFWbKaggD6bOI=";
-+    hash = "sha256-S18jHHM1r077du/EO3WvCwLaYF70tIGdHatFxuTPhBs=";
+-    hash = "sha256-2XY07JJ4t8jOqthBi41hrC0tEIgWKF7OmMcxlPoX8bw=";
++    hash = "sha256-DdygXq2AZz/W1NoM0wjqJ+ftrvM+D1PnQc+nzpWicxE=";
    };
  
-   build-system = [ hatchling ];
+   pythonRelaxDeps = [ "pycryptodome" ];
