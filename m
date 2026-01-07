@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xenia-canary: 0-unstable-2025-12-30 -> 0-unstable-2026-01-06
-Date: Wed, 07 Jan 2026 05:23:57 +0000
-Message-ID: <477634.patch.c585ae1c330c@nixpkgs.nixlore.dev>
-In-Reply-To: <477634@nixpkgs.nixlore.dev>
-References: <477634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limine: 10.6.1 -> 10.6.2
+Date: Wed, 07 Jan 2026 05:27:18 +0000
+Message-ID: <477635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477634/commits/c585ae1c330cfb96f32c03b5a588da0e3fdc128e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477635
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xenia-canary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://codeberg.org/Limine/Limine/src/tag/v10.6.2/ChangeLog
 
-diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-index 7a128276a8d8..95b41d6b1599 100644
---- a/pkgs/by-name/xe/xenia-canary/package.nix
-+++ b/pkgs/by-name/xe/xenia-canary/package.nix
-@@ -19,14 +19,14 @@
- }:
- llvmPackages_20.stdenv.mkDerivation {
-   pname = "xenia-canary";
--  version = "0-unstable-2025-12-30";
-+  version = "0-unstable-2026-01-06";
- 
-   src = fetchFromGitHub {
-     owner = "xenia-canary";
-     repo = "xenia-canary";
-     fetchSubmodules = true;
--    rev = "53c0178766f3370794bd123ee5634702d40f6e44";
--    hash = "sha256-zZY+490yHHRga1O2VI0Mtc7gS95Nj82Igbh4TrMnf5Q=";
-+    rev = "4b73839bf1eec853e926bf999f0f9e650c6ec39d";
-+    hash = "sha256-Pg3K9G00mXdsku5wDY+UxapPBIXsuivwVCtBjk+GzBo=";
-   };
- 
-   dontConfigure = true;
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477635
+base-commit: 9e5f9ca29f1458f458492a8012b51f046c0fac3a
