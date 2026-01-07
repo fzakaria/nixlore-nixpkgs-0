@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Wed, 07 Jan 2026 21:16:34 +0000
-Message-ID: <477868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
+Date: Wed, 07 Jan 2026 21:16:35 +0000
+Message-ID: <477868.patch.fcea73015248@nixpkgs.nixlore.dev>
+In-Reply-To: <477868@nixpkgs.nixlore.dev>
+References: <477868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477868/commits/fcea730152483cb0bb070bb45b2defd7a699666f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #476727.
+GNOME 49 has completely removed the built-in service manager, which allowed
+.desktop files to be used for launching services. This mechanism was used by
+xdg-user-dirs and xdg-user-dirs-gtk to update the xdg user directories.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+In recent versions of xdg-user-dirs and xdg-user-dirs-gtk, systemd units are
+included in the installation to work around that. This commit installs those
+units when gnome-shell is enabled.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Link: https://gitlab.gnome.org/GNOME/gnome-session/-/blob/49.2/NEWS?ref_type=tags#L51-54
+Link: https://gitlab.freedesktop.org/xdg/xdg-user-dirs/-/commit/2a63d3f0ffb76135790bb1168a3270a599904380
+(cherry picked from commit a46c0676118a011612ff6ff2fca51c85734ce8b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/477868
-base-commit: 040074086707c2e04037e503c7147fa585724c2e
+ nixos/modules/services/desktop-managers/gnome.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index bfad0efc7f65..4fddcf9903cb 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -390,6 +390,10 @@ in
+       systemd.packages = [
+         pkgs.gnome-session
+         pkgs.gnome-shell
++      ]
++      ++ removeExcluded [
++        pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
++        pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
+       ];
+ 
+       services.udev.packages = [
