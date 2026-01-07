@@ -1,42 +1,27 @@
-From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: Make system tray icons work
-Date: Wed, 07 Jan 2026 20:53:15 +0000
-Message-ID: <477784.c3720746007@nixpkgs.nixlore.dev>
-In-Reply-To: <477784@nixpkgs.nixlore.dev>
-References: <477784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
+Date: Wed, 07 Jan 2026 20:53:21 +0000
+Message-ID: <477859.c3720746758@nixpkgs.nixlore.dev>
+In-Reply-To: <477859@nixpkgs.nixlore.dev>
+References: <477859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477784#issuecomment-3720746007
-X-GitHub-Login: MaxWipfli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477859#issuecomment-3720746758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@aionescu wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: aionescu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 477784`
-Commit: [`3464af1959b2d8023a5d22f7cbc61348b775c203`](https://github.com/NixOS/nixpkgs/commit/3464af1959b2d8023a5d22f7cbc61348b775c203) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3464af1959b2d8023a5d22f7cbc61348b775c203..pull/477784/head))
-Merge: [`1e475cd245412780340c0a0ae91a707bfe462c6d`](https://github.com/NixOS/nixpkgs/commit/1e475cd245412780340c0a0ae91a707bfe462c6d)
-
-Logs: https://github.com/MaxWipfli/nixpkgs-review-gha/actions/runs/20795769009
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- insync
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:x: Pull Request could not be merged (#305350)
