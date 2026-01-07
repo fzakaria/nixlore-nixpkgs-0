@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiocomelit: 1.1.2 -> 2.0.0
-Date: Wed, 07 Jan 2026 16:20:00 +0000
-Message-ID: <468685.closed.1767802800@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 16:20:02 +0000
+Message-ID: <468685.reopened.1767802802@nixpkgs.nixlore.dev>
 In-Reply-To: <468685@nixpkgs.nixlore.dev>
 References: <468685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
