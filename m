@@ -1,15 +1,19 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.12 -> 0.8.13
-Date: Wed, 07 Jan 2026 15:41:02 +0000
-Message-ID: <477085.c3719495435@nixpkgs.nixlore.dev>
-In-Reply-To: <477085@nixpkgs.nixlore.dev>
-References: <477085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-12-23 -> 0-unstable-2026-01-06
+Date: Wed, 07 Jan 2026 15:43:49 +0000
+Message-ID: <477480.r3635515775@nixpkgs.nixlore.dev>
+In-Reply-To: <477480@nixpkgs.nixlore.dev>
+References: <477480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477085#issuecomment-3719495435
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477480#pullrequestreview-3635515775
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that the build is broken in 25.11, too, would it be possible to backport this?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
