@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aionescu" <aionescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.antfu.icons-carbon: 0.2.8 -> 0.2.9
-Date: Wed, 07 Jan 2026 21:03:49 +0000
-Message-ID: <477726.r3636794381@nixpkgs.nixlore.dev>
-In-Reply-To: <477726@nixpkgs.nixlore.dev>
-References: <477726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] libfprint-2-tod1-broadcom: 5.12.018 -> 5.15.285-5.15.010.0; libfprint-2-tod1-broadcom-cv3plus: init at 6.3.299-6.3.040.0
+Date: Wed, 07 Jan 2026 21:03:59 +0000
+Message-ID: <477859.c3720797876@nixpkgs.nixlore.dev>
+In-Reply-To: <477859@nixpkgs.nixlore.dev>
+References: <477859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477726#pullrequestreview-3636794381
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477859#issuecomment-3720797876
+X-GitHub-Login: aionescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oops, I forgot this also touches the `maintainers` file.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@SuperSandro2000 Sorry to keep pinging you, but could you please merge this backport too?
