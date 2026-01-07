@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/scx: support temporarily overriding scheduler
-Date: Tue, 06 Jan 2026 17:38:09 +0000
-Message-ID: <453196.rc2665714932@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 00:16:18 +0000
+Message-ID: <453196.rc2666662815@nixpkgs.nixlore.dev>
 In-Reply-To: <453196.rc2658944826@nixpkgs.nixlore.dev>
 References: <453196@nixpkgs.nixlore.dev> <453196.rc2658944826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453196#discussion_r2665714932
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453196#discussion_r2666662815
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SCX_SCHEDULER = cfg.scheduler;
 > +        SCX_FLAGS = lib.escapeShellArgs cfg.extraArgs;
 
-You're right, that this breaks `--foobar 123` and therefore the [extraArgs example](https://search.nixos.org/options?channel=unstable&show=services.scx.extraArgs&query=scx), but `[ "--foobar" "123" ]` still works. Do you think we should modify the example or should we perhaps compose args in a different way?
+Based on practices observed in other open-source projects, I believe the example for `extraArgs` should be amended.
