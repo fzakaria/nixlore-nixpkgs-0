@@ -1,15 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
-Date: Wed, 07 Jan 2026 04:46:12 +0000
-Message-ID: <477589.c3717301402@nixpkgs.nixlore.dev>
-In-Reply-To: <477589@nixpkgs.nixlore.dev>
-References: <477589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uv: 0.9.21 -> 0.9.22
+Date: Wed, 07 Jan 2026 04:47:12 +0000
+Message-ID: <477627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#issuecomment-3717301402
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this hurt reproducibility?
+Bot-based backport to `release-25.11`, triggered by a label in #477432.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477627
+base-commit: 7a43f38ef617aef094f32099d1f5fd0fab64d2ea
