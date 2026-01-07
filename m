@@ -1,55 +1,55 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aseprite: add darwin support
-Date: Wed, 07 Jan 2026 06:24:44 +0000
-Message-ID: <477632.c3717493342@nixpkgs.nixlore.dev>
-In-Reply-To: <477632@nixpkgs.nixlore.dev>
-References: <477632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.systems: add uefi support
+Date: Wed, 07 Jan 2026 06:30:01 +0000
+Message-ID: <477645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477632#issuecomment-3717493342
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477645
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add uefi build support based on #353050.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 477632`
-Commit: [`a132e8b50057a1064decc95bae87e2aebc6cf985`](https://github.com/NixOS/nixpkgs/commit/a132e8b50057a1064decc95bae87e2aebc6cf985) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a132e8b50057a1064decc95bae87e2aebc6cf985..pull/477632/head))
-Merge: [`f62d9271213b851ec490a16a2adf2ce412db1d27`](https://github.com/NixOS/nixpkgs/commit/f62d9271213b851ec490a16a2adf2ce412db1d27)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/20771474129
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aseprite
-- skia-aseprite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- aseprite
-- skia-aseprite
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- aseprite
-- skia-aseprite
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- aseprite
-- skia-aseprite
+GitHub: https://github.com/NixOS/nixpkgs/pull/477645
+base-commit: 0ff696585c4854081387b630042cd3460e6f73db
