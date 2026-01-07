@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_tetrio-desktop_9_=E2=86=92_10?=
-Date: Wed, 07 Jan 2026 22:58:21 +0000
-Message-ID: <477898.c3721174169@nixpkgs.nixlore.dev>
-In-Reply-To: <477898@nixpkgs.nixlore.dev>
-References: <477898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] home-assistant: 2025.12.5 -> 2026.1.0
+Date: Wed, 07 Jan 2026 23:01:06 +0000
+Message-ID: <477824.c3721182507@nixpkgs.nixlore.dev>
+In-Reply-To: <477824@nixpkgs.nixlore.dev>
+References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477898#issuecomment-3721174169
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824#issuecomment-3721182507
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right I forgot about stable
+Yeah, let's do that.
