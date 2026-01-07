@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdt: 1.27.1612021-unstable-2025-11-18 -> 1.27.1612021-unstable-2026-01-05
-Date: Wed, 07 Jan 2026 21:13:57 +0000
-Message-ID: <477764.r3636827711@nixpkgs.nixlore.dev>
-In-Reply-To: <477764@nixpkgs.nixlore.dev>
-References: <477764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: 5.16.0 -> 5.17.0
+Date: Wed, 07 Jan 2026 21:14:24 +0000
+Message-ID: <477767.r3636829930@nixpkgs.nixlore.dev>
+In-Reply-To: <477767@nixpkgs.nixlore.dev>
+References: <477767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477764#pullrequestreview-3636827711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477767#pullrequestreview-3636829930
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
