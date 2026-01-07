@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "naomieow" <naomieow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2025-11-16 -> 1.8.1-unstable-2025-11-30
-Date: Tue, 06 Jan 2026 08:40:14 +0000
-Message-ID: <467770.c3713710725@nixpkgs.nixlore.dev>
-In-Reply-To: <467770@nixpkgs.nixlore.dev>
-References: <467770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shiru: init at 6.6.0
+Date: Wed, 07 Jan 2026 14:18:34 +0000
+Message-ID: <467929.c3719098136@nixpkgs.nixlore.dev>
+In-Reply-To: <467929@nixpkgs.nixlore.dev>
+References: <467929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467770#issuecomment-3713710725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467929#issuecomment-3719098136
+X-GitHub-Login: naomieow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #477383
+Everything that @claymorwan said should have been addressed now.
+
+As for the other problems, the 153 Error was fixed in v6.4.6 so I could update the PR to a version that has the fix. 
+
+I have chased back the webSecurity stuff, no definitive answer yet but it doesn't seem like anything breaks when it is enabled.
