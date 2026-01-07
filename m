@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debian-devscripts: 2.25.33 -> 2.26.1
-Date: Tue, 06 Jan 2026 15:28:20 +0000
-Message-ID: <477057.merged.1767713300@nixpkgs.nixlore.dev>
-In-Reply-To: <477057@nixpkgs.nixlore.dev>
-References: <477057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.11.7 -> 1.12.0
+Date: Wed, 07 Jan 2026 04:28:11 +0000
+Message-ID: <477073.merged.1767760091@nixpkgs.nixlore.dev>
+In-Reply-To: <477073@nixpkgs.nixlore.dev>
+References: <477073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477057
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477073
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6295b1098c897961f1e9650d4bf7c8665274cc8.
+Merged into master as 1447a83da22da309aa3feaba509eea44c15f41ac.
