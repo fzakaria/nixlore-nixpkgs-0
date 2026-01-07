@@ -1,19 +1,95 @@
 From: "mlaga97" <mlaga97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
-Date: Wed, 07 Jan 2026 16:43:32 +0000
-Message-ID: <447043.c3719763151@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 17:19:09 +0000
+Message-ID: <447043.c3719909087@nixpkgs.nixlore.dev>
 In-Reply-To: <447043@nixpkgs.nixlore.dev>
 References: <447043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3719763151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3719909087
 X-GitHub-Login: mlaga97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3508296824
+Adding to the above, current working (for me) configuration for cockpit-machines using Flakes:
 
-In addition to this, I had to add `${pkgs.gobject-introspection}/lib/girepository-1.0` to `GI_TYPELIB_PATH` in the `postInstall` to avoid another error about not being able to find libxml2.
+flake.nix
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    cockpit-plugins.url = "github:andre4ik3/nixpkgs/cockpit-plugins";
+  };
 
-I have a strong suspicion that is probably not the right way to do that but it does appear to work now, and after adding that I am able to create, view, and install a new VM entirely from the web interface without issue.
+  outputs = { nixpkgs, ... }@inputs: {
+    nixosConfigurations.test = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./cockpit.nix
+      ];
+    };
+  };
+}
+```
+
+cockpit.nix
+```nix
+{ inputs, pkgs, ... }: let
+  pkgs-cockpit = inputs.cockpit-plugins.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in {
+  disabledModules = [
+    "services/monitoring/cockpit.nix"
+  ];
+
+  imports = [
+    "${inputs.cockpit-plugins}/nixos/modules/services/monitoring/cockpit.nix"
+  ];
+
+  users = {
+    users.libvirtdbus = {
+      isSystemUser = true;
+      group = "libvirtdbus";
+      description = "Libvirt D-Bus bridge";
+    };
+    groups.libvirtdbus = {};
+  };
+
+  systemd.packages = with pkgs-cockpit; [ libvirt-dbus ];
+
+  environment.systemPackages = with pkgs-cockpit; [
+    virt-manager
+    libvirt-dbus
+
+    cockpit
+    (cockpit-machines.overrideAttrs (finalAttrs: previousAttrs: let
+      python_with_gio = (
+        pkgs.python3.withPackages (
+          ps: with ps; [
+            pygobject3
+          ]
+        )
+      );
+    in {
+      postPatch = previousAttrs.postPatch + ''
+        substituteInPlace pkg/lib/python.ts --replace-fail "/usr/libexec/platform-python" "${python_with_gio.interpreter}"
+      '';
+
+      postInstall = ''
+        substituteInPlace $out/share/cockpit/machines/index.js \
+         --replace-fail 'var pyinvoke = [' \
+         'var pyinvoke = ["env",
+           "GI_TYPELIB_PATH=${libosinfo}/lib/girepository-1.0:${glib.out}/lib/girepository-1.0:${pkgs.gobject-introspection}/lib/girepository-1.0",
+           "XDG_DATA_DIRS=${libosinfo}/share:${osinfo-db}/share",
+         '
+      '';
+    }))
+  ];
+
+  services.cockpit = {
+    enable = true;
+    openFirewall = true;
+    allowed-origins = [ "*" ];
+  };
+}
+```
