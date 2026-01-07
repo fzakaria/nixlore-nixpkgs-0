@@ -1,25 +1,24 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokuwiki: fix caddy route rewrite for /_detail
-Date: Wed, 07 Jan 2026 07:57:44 +0000
-Message-ID: <477650.r3633737574@nixpkgs.nixlore.dev>
-In-Reply-To: <477650@nixpkgs.nixlore.dev>
-References: <477650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] corsix-th: 0.69.1 -> 0.69.2
+Date: Wed, 07 Jan 2026 07:58:48 +0000
+Message-ID: <477661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477650#pullrequestreview-3633737574
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #477550.
 
-LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```
-λ ~/nixpkgs/ bdcf325fe11d nix-build -A nixosTests.dokuwiki
-/nix/store/khk656bfwx8hmb24147ndx1wsn1vq62f-vm-test-run-dokuwiki
-```
-Not mentioned in the PR message, but the existing dokuwiki nixos tests do pass.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477661
+base-commit: 573fcf075efc162044ac8637a4276eabcc05d37f
