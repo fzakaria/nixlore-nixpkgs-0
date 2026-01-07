@@ -1,19 +1,17 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "wingej0" <wingej0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
-Date: Wed, 07 Jan 2026 16:41:18 +0000
-Message-ID: <477049.c3719754302@nixpkgs.nixlore.dev>
-In-Reply-To: <477049@nixpkgs.nixlore.dev>
-References: <477049@nixpkgs.nixlore.dev>
+Subject: Re: anytype: build failure with GCC 15 (protoc-gen-js missing `<cstdint>`)
+Date: Wed, 07 Jan 2026 16:51:04 +0000
+Message-ID: <476934.c3719795152@nixpkgs.nixlore.dev>
+In-Reply-To: <476934@nixpkgs.nixlore.dev>
+References: <476934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-3719754302
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476934#issuecomment-3719795152
+X-GitHub-Login: wingej0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just noticed this in the 25.11 patch notes:
+> Thank you
 
-> libvirt now supports using nftables backend.
-
-More testing is certainly needed
+I just updated successfully on the unstable branch.  This issue is now fixed.
