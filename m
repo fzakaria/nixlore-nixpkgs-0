@@ -1,108 +1,185 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: hdapsd
-Date: Wed, 07 Jan 2026 02:26:12 +0000
-Message-ID: <477614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Wed, 07 Jan 2026 02:29:20 +0000
+Message-ID: <477589.c3717083407@nixpkgs.nixlore.dev>
+In-Reply-To: <477589@nixpkgs.nixlore.dev>
+References: <477589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477614
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#issuecomment-3717083407
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 477589`
+Commit: [`30b87dd66964b2b7876de346350e7bcad409d147`](https://github.com/NixOS/nixpkgs/commit/30b87dd66964b2b7876de346350e7bcad409d147) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30b87dd66964b2b7876de346350e7bcad409d147..pull/477589/head))
+Merge: [`3389fb0977649e19fd67766260ac721e97b24343`](https://github.com/NixOS/nixpkgs/commit/3389fb0977649e19fd67766260ac721e97b24343)
 
-build hdapsd(will provide more details if this successfully posts, I was more thorough earlier and it was deleted on reboot)
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20766573794
 
-### Can Hydra reproduce this build failure?
+---
+### `x86_64-linux`
 
-Yes, Hydra can reproduce this build failure.
+  :white_check_mark: 11 packages built:
 
-### Link to Hydra build job
+- ctagdrc
+- dexed
+- fire
+- qdelay
+- ripplerx
+- sg-323
+- sonobus
+- vaporizer2
+- zlcompressor
+- zlequalizer
+- zlsplitter
 
-https://hydra.nixos.org/build/318030944
+---
+### `aarch64-linux`
 
-### Relevant log output
+  :white_check_mark: 11 packages built:
 
-```console
-error: builder for '/nix/store/hdkb3lqyr91c6a627z6hzmphf6zbaz9l-hdapsd-20141203.drv' failed with exit code 2;
-       last 25 log lines:
-       > Making all in src
-       > make[1]: Entering directory '/build/hdapsd-20141203/src'
-       > make  all-am
-       > make[2]: Entering directory '/build/hdapsd-20141203/src'
-       > gcc -DHAVE_CONFIG_H -I.  -DSYSCONFDIR='"/nix/store/9kbdlxny26h1m7qlrj9vlq034jhk1mzj-hdapsd-20141203/etc"'   -g -O2 -c -o hdapsd-hdapsd.o `test -f 'hdapsd.c' || echo './'`hdapsd.c
-       > hdapsd.c: In function 'main':
-       > hdapsd.c:1024:17: error: too many arguments to function 'usage'; expected 0, have 1
-       >  1024 |                 usage(argv);
-       >       |                 ^~~~~ ~~~~
-       > hdapsd.c:397:6: note: declared here
-       >   397 | void usage ()
-       >       |      ^~~~~
-       > hdapsd.c: In function 'select_interface':
-       > hdapsd.c:675:25: warning: ignoring return value of 'system' declared with attribute 'warn_unused_result' [-Wunused-result]
-       >   675 |                         system(command);
-       >       |                         ^~~~~~~~~~~~~~~
-       > hdapsd.c: In function 'main':
-       > hdapsd.c:1136:17: warning: ignoring return value of 'daemon' declared with attribute 'warn_unused_result' [-Wunused-result]
-       >  1136 |                 daemon(0,0);
-       >       |                 ^~~~~~~~~~~
-       > make[2]: *** [Makefile:384: hdapsd-hdapsd.o] Error 1
-       > make[2]: Leaving directory '/build/hdapsd-20141203/src'
-       > make[1]: *** [Makefile:260: all] Error 2
-       > make[1]: Leaving directory '/build/hdapsd-20141203/src'
-       > make: *** [Makefile:384: all-recursive] Error 1
-       For full logs, run:
-        nix log /nix/store/hdkb3lqyr91c6a627z6hzmphf6zbaz9l-hdapsd-20141203.drv
-```
+- ctagdrc
+- dexed
+- fire
+- qdelay
+- ripplerx
+- sg-323
+- sonobus
+- vaporizer2
+- zlcompressor
+- zlequalizer
+- zlsplitter
 
-### Additional context
+---
+### `x86_64-darwin` (sandbox = true)
 
-NO CLUE where this comes from, and I dont think I need it?
+  :x: 2 packages failed to build:
 
-### System metadata
+- dexed
+- fire
 
-- system: `"x86_64-linux"`
- - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20251225.3e2499d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.95.0
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/cdockter/.config/nix/nix.conf:/nix/store/xs2fib5mb2nrjjzm5c8qx0w1vj54vwmj-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/cdockter/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/cdockter/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/cdockter/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/y0grsj3spxv6rx9rzsihnibw9s3l5bcv-lix-2.95.0-pre-20251121_b707403a3080/share`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/0lc6kbmhkqk8vmgflpn2n1d1qb3vl2f5-source`
+  :white_check_mark: 5 packages built:
 
-### Notify maintainers
-
-NONE last version is old enough to go to elementary school
+- qdelay
+- sg-323
+- zlcompressor
+- zlequalizer
+- zlsplitter
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-darwin`
 
+dexed
+<pre>      |       ^
+/nix/store/1jfvmacg17fwd9g5l040c5715q9487gr-libcxx-19.1.2+apple-sdk-15.5/include/c++/v1/__memory/unique_ptr.h:262:71: note: in instantiation of member function &#x27;std::unique_ptr&lt;NSAccessibilityElement&lt;NSAccessibility&gt;, juce::AccessibleObjCClassDeleter&gt;::reset&#x27; requested here
+  262 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }
+      |                                                                       ^
+/nix/build/nix-33328-250233649/source/libs/JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_mac.mm:38:14: note: in instantiation of member function &#x27;std::unique_ptr&lt;NSAccessibilityElement&lt;NSAccessibility&gt;, juce::AccessibleObjCClassDeleter&gt;::~unique_ptr&#x27; requested here
+   38 |     explicit AccessibilityNativeImpl (AccessibilityHandler&amp; handler)
+      |              ^
+/nix/build/nix-33328-250233649/source/libs/JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_mac.mm:27:13: note: &#x27;juceFreeAccessibilityPlatformSpecificData&#x27; has been marked as being introduced in macOS 10.10 here, but the deployment target is macOS 10.9.0
+   27 | static void juceFreeAccessibilityPlatformSpecificData (NSAccessibilityElement&lt;NSAccessibility&gt;*)  {}
+      |             ^
+/nix/build/nix-33328-250233649/source/libs/JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilitySharedCode_mac.mm:35:9: note: enclose &#x27;juceFreeAccessibilityPlatformSpecificData&#x27; in an @available check to silence this warning
+   35 |         juceFreeAccessibilityPlatformSpecificData (element);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 55%] Building CXX object Source/CMakeFiles/Dexed.dir/__/libs/JUCE/modules/juce_events/juce_events.mm.o
+[ 56%] Building CXX object Source/CMakeFiles/Dexed.dir/__/libs/JUCE/modules/juce_core/juce_core.mm.o
+1 error generated.
+make[2]: *** [Source/CMakeFiles/Dexed.dir/build.make:559: Source/CMakeFiles/Dexed.dir/__/libs/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:497: Source/CMakeFiles/Dexed.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+fire
+<pre>[100%] Linking CXX CFBundle shared module Fire_artefacts/Release/VST3/Fire.vst3/Contents/MacOS/Fire
+warning: unhandled Platform key FamilyDisplayName
+error: tool &#x27;codesign&#x27; not found
+-- Replacing invalid signature with ad-hoc signature
+warning: unhandled Platform key FamilyDisplayName
+error: tool &#x27;codesign&#x27; not found
+make[2]: *** [CMakeFiles/Fire_LV2.dir/build.make:265: Fire_artefacts/Release/LV2/Fire.lv2/libFire.so] Segmentation fault: 11
+make[2]: *** Deleting file &#x27;Fire_artefacts/Release/LV2/Fire.lv2/libFire.so&#x27;
+make[1]: *** [CMakeFiles/Makefile2:387: CMakeFiles/Fire_LV2.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[100%] Built target Fire_CLAP
+warning: unhandled Platform key FamilyDisplayName
+error: tool &#x27;codesign&#x27; not found
+-- Replacing invalid signature with ad-hoc signature
+warning: unhandled Platform key FamilyDisplayName
+error: tool &#x27;codesign&#x27; not found
+removing moduleinfo.json
+creating /nix/build/nix-33328-250233650/source/build/Fire_artefacts/Release/VST3/Fire.vst3
+[100%] Built target Fire_VST3
+make: *** [Makefile:146: all] Error 2</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/477614
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- dexed
+- fire
+
+  :white_check_mark: 5 packages built:
+
+- qdelay
+- sg-323
+- zlcompressor
+- zlequalizer
+- zlsplitter
+
+---
+
+Error logs: `aarch64-darwin`
+
+dexed
+<pre>      |       ^
+/nix/store/5mhwf4lq5sjl102jk850i6a18al4x0jp-libcxx-19.1.2+apple-sdk-15.5/include/c++/v1/__memory/unique_ptr.h:262:71: note: in instantiation of member function &#x27;std::unique_ptr&lt;NSAccessibilityElement&lt;NSAccessibility&gt;, juce::AccessibleObjCClassDeleter&gt;::reset&#x27; requested here
+  262 |   _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }
+      |                                                                       ^
+/nix/build/nix-6213-2899467576/source/libs/JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_mac.mm:38:14: note: in instantiation of member function &#x27;std::unique_ptr&lt;NSAccessibilityElement&lt;NSAccessibility&gt;, juce::AccessibleObjCClassDeleter&gt;::~unique_ptr&#x27; requested here
+   38 |     explicit AccessibilityNativeImpl (AccessibilityHandler&amp; handler)
+      |              ^
+/nix/build/nix-6213-2899467576/source/libs/JUCE/modules/juce_gui_basics/native/accessibility/juce_Accessibility_mac.mm:27:13: note: &#x27;juceFreeAccessibilityPlatformSpecificData&#x27; has been marked as being introduced in macOS 10.10 here, but the deployment target is macOS 10.9.0
+   27 | static void juceFreeAccessibilityPlatformSpecificData (NSAccessibilityElement&lt;NSAccessibility&gt;*)  {}
+      |             ^
+/nix/build/nix-6213-2899467576/source/libs/JUCE/modules/juce_gui_basics/native/accessibility/juce_AccessibilitySharedCode_mac.mm:35:9: note: enclose &#x27;juceFreeAccessibilityPlatformSpecificData&#x27; in an @available check to silence this warning
+   35 |         juceFreeAccessibilityPlatformSpecificData (element);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 55%] Building CXX object Source/CMakeFiles/Dexed.dir/__/libs/JUCE/modules/juce_events/juce_events.mm.o
+[ 56%] Building CXX object Source/CMakeFiles/Dexed.dir/__/libs/JUCE/modules/juce_core/juce_core.mm.o
+1 error generated.
+make[2]: *** [Source/CMakeFiles/Dexed.dir/build.make:559: Source/CMakeFiles/Dexed.dir/__/libs/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:497: Source/CMakeFiles/Dexed.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
+
+fire
+<pre>ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_xmlwriter.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_container_properties.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_exception.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_floating_point.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_predicate.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_quantifiers.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_string.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_templated.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+ld: warning: object file (/nix/store/2cmn7azxqlji4m37hl0j0wkhc32k0rbx-catch2-3.11.0/lib/libCatch2.a(catch_matchers_impl.cpp.o)) was built for newer macOS version (14.0) than being linked (11.0)
+warning: unhandled Platform key FamilyDisplayName
+error: tool &#x27;codesign&#x27; not found
+-- Replacing invalid signature with ad-hoc signature
+warning: unhandled Platform key FamilyDisplayName
+error: tool &#x27;codesign&#x27; not found
+removing moduleinfo.json
+creating /nix/build/nix-6213-2899467577/source/build/Fire_artefacts/Release/VST3/Fire.vst3
+[ 99%] Built target Fire_VST3
+[ 99%] Built target Benchmarks
+make: *** [Makefile:146: all] Error 2</pre>
