@@ -1,52 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.pydeps: migrate to finalAttrs
-Date: Wed, 07 Jan 2026 01:09:12 +0000
-Message-ID: <477605.patch.602d7aa18c79@nixpkgs.nixlore.dev>
-In-Reply-To: <477605@nixpkgs.nixlore.dev>
-References: <477605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pakku: 1.3.2 -> 1.3.3
+Date: Wed, 07 Jan 2026 01:09:59 +0000
+Message-ID: <477603.c3716928970@nixpkgs.nixlore.dev>
+In-Reply-To: <477603@nixpkgs.nixlore.dev>
+References: <477603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477605/commits/602d7aa18c791b31e56f36e9ea5ecad9faacb781
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477603#issuecomment-3716928970
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydeps/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pydeps/default.nix b/pkgs/development/python-modules/pydeps/default.nix
-index 41e4feb27eba..f4cc9687de19 100644
---- a/pkgs/development/python-modules/pydeps/default.nix
-+++ b/pkgs/development/python-modules/pydeps/default.nix
-@@ -10,7 +10,7 @@
-   toml,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pydeps";
-   version = "3.0.2";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "thebjorn";
-     repo = "pydeps";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ZHD8ux3GLm5OsTkaEZfix5zgsdbLHpIxVtwKByduEzk=";
-   };
- 
-@@ -53,9 +53,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module dependency visualization";
-     homepage = "https://github.com/thebjorn/pydeps";
--    changelog = "https://github.com/thebjorn/pydeps/releases/tag/v${version}";
-+    changelog = "https://github.com/thebjorn/pydeps/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "pydeps";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477603`
+Commit: [`abe8c9dce5618b63f2ab229c082ea53a8851a1fc`](https://github.com/NixOS/nixpkgs/commit/abe8c9dce5618b63f2ab229c082ea53a8851a1fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abe8c9dce5618b63f2ab229c082ea53a8851a1fc..pull/477603/head))
+Merge: [`bbefec06ff3b50dfb547a9cfb556e77ccb34280e`](https://github.com/NixOS/nixpkgs/commit/bbefec06ff3b50dfb547a9cfb556e77ccb34280e)
+
+Logs: https://github.com/Redlonghead/nixpkgs-review-gha/actions/runs/20766854316
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pakku
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pakku
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pakku
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- pakku
