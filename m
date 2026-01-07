@@ -1,24 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: use tags instead of rev, remove unnecessary string interpolation
-Date: Wed, 07 Jan 2026 13:28:35 +0000
-Message-ID: <473846.c3718893436@nixpkgs.nixlore.dev>
-In-Reply-To: <473846@nixpkgs.nixlore.dev>
-References: <473846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: 14.3.rel1 -> 15.2.rel1
+Date: Wed, 07 Jan 2026 15:37:55 +0000
+Message-ID: <473572.c3719474507@nixpkgs.nixlore.dev>
+In-Reply-To: <473572@nixpkgs.nixlore.dev>
+References: <473572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846#issuecomment-3718893436
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473572#issuecomment-3719474507
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed srcbot: https://github.com/DieracDelta/srcbot. To test, it should be:
+> Would like to get this merged. Is there an easy way to suggest changes to this PR given @r-ryantm is a bot?
 
-```
-cargo run --release \
-  -- verify --full-eval \
-  --prs 473846 --false-positive \
-  --nixpkgs $PATH_TO_LOCAL_NIXPKGS_CHECKOUT
-```
-
-but the compute on my machine is occupied. I also only did a couple of spot tests on the --false-positive flag. I will run the checks this weekend when the compute frees up.
+Just create a new PR.
