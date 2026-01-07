@@ -1,38 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talhelper: 3.0.44 -> 3.0.45
-Date: Wed, 07 Jan 2026 05:37:17 +0000
-Message-ID: <477639.patch.99bd58800747@nixpkgs.nixlore.dev>
-In-Reply-To: <477639@nixpkgs.nixlore.dev>
-References: <477639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.6.1 -> 10.6.2
+Date: Wed, 07 Jan 2026 05:48:53 +0000
+Message-ID: <477635.c3717414999@nixpkgs.nixlore.dev>
+In-Reply-To: <477635@nixpkgs.nixlore.dev>
+References: <477635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477639/commits/99bd5880074710de4203369bc662ebb18d47b492
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477635#issuecomment-3717414999
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talhelper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
-index 08c26b485005..a338ec1ea609 100644
---- a/pkgs/by-name/ta/talhelper/package.nix
-+++ b/pkgs/by-name/ta/talhelper/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talhelper";
--  version = "3.0.44";
-+  version = "3.0.45";
- 
-   src = fetchFromGitHub {
-     owner = "budimanjojo";
-     repo = "talhelper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CAeUoh+JPlQswcZPNwQD/LNEGVJDqSZWg9aF6zIiSRc=";
-+    hash = "sha256-9oZM6vIyJH8Vw/QhE9SIbrMa4r2LCZdIDRFztFYVVk0=";
-   };
- 
-   vendorHash = "sha256-jn5zwEvFqasjQt6FTQpcX8qJ11lM03aMhGyapOOjclA=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477635 -p limine -p limine.passthru.tests`
+Commit: [`fa92a19d2e38251987f10ec9bbb561a08976fa41`](https://github.com/NixOS/nixpkgs/commit/fa92a19d2e38251987f10ec9bbb561a08976fa41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa92a19d2e38251987f10ec9bbb561a08976fa41..pull/477635/head))
+Merge: [`9ff77141c5b8a79186dacb012ec1e28560c38562`](https://github.com/NixOS/nixpkgs/commit/9ff77141c5b8a79186dacb012ec1e28560c38562)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20771699525
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 3 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 3 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
