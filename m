@@ -1,17 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.cut: init at 2.2.0-unstable-2023-11-21
-Date: Wed, 07 Jan 2026 13:06:26 +0000
-Message-ID: <477579.r3634787052@nixpkgs.nixlore.dev>
-In-Reply-To: <477579@nixpkgs.nixlore.dev>
-References: <477579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjvcprojector: 1.1.2 -> 1.1.3
+Date: Wed, 07 Jan 2026 13:07:35 +0000
+Message-ID: <477705.merged.1767791255@nixpkgs.nixlore.dev>
+In-Reply-To: <477705@nixpkgs.nixlore.dev>
+References: <477705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477579#pullrequestreview-3634787052
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477705
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Overall it looks good to me. I'm not sure about the required install permission though.
+Merged into master as a33045ece9d6f024cc66d9526043aad769b8a2de.
