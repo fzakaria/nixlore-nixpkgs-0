@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-12-27 -> 0-unstable-2026-01-02
-Date: Wed, 07 Jan 2026 14:52:20 +0000
-Message-ID: <476818.merged.1767797540@nixpkgs.nixlore.dev>
-In-Reply-To: <476818@nixpkgs.nixlore.dev>
-References: <476818@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wineWowPackages.yabridge
+Date: Wed, 07 Jan 2026 15:03:06 +0000
+Message-ID: <476868.c3719290846@nixpkgs.nixlore.dev>
+In-Reply-To: <476868@nixpkgs.nixlore.dev>
+References: <476868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476818
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476868#issuecomment-3719290846
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 775d17f5c68983cc74d7f256cd20e0ac650652c1.
+> Thanks for the report [@emenel](https://github.com/emenel), this is fixed by [#476467](https://github.com/NixOS/nixpkgs/pull/476467), but will probably take about 1-2 days before the fix is available in the unstable channel.
+
+It looks like this PR is live everywhere except nixpkgs-unstable. I haven't been able to figure out why.
