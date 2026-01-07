@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/gnome: make package removals less repetitive
-Date: Wed, 07 Jan 2026 21:44:04 +0000
-Message-ID: <477869.merged.1767822244@nixpkgs.nixlore.dev>
-In-Reply-To: <477869@nixpkgs.nixlore.dev>
-References: <477869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 143.0.7499.169 -> 143.0.7499.192
+Date: Wed, 07 Jan 2026 21:46:25 +0000
+Message-ID: <477667.r3636916697@nixpkgs.nixlore.dev>
+In-Reply-To: <477667@nixpkgs.nixlore.dev>
+References: <477667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477869
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477667#pullrequestreview-3636916697
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ad8b9e4ccac8fafd66ee0723e2532d987f59ad4e.
+Approved.
+
+Tested on x86_64-linux; verified versions/hashes are as expected.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
