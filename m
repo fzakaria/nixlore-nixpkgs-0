@@ -1,31 +1,37 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus: patch lxc/rootfs directory to fix tmpfs-overlay
-Date: Wed, 07 Jan 2026 16:07:38 +0000
-Message-ID: <477631.c3719605629@nixpkgs.nixlore.dev>
-In-Reply-To: <477631@nixpkgs.nixlore.dev>
-References: <477631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
+Date: Wed, 07 Jan 2026 16:08:09 +0000
+Message-ID: <477783.rc2669072824@nixpkgs.nixlore.dev>
+In-Reply-To: <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
+References: <477783@nixpkgs.nixlore.dev> <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477631#issuecomment-3719605629
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477783#discussion_r2669072824
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "unixorn";
+> +    repo = "fzf-zsh-plugin";
+> +    rev = "cdd9d5cc3b41a3a390a0fb8605c40de652da6309";
+> +    hash = "sha256-i6qoaMWVofhD3K6/RaaNatzA2aokiNQ5ilqmahprJFU=";
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 477631 --additional-package incus.tests --additional-package incus-lts.tests`
-Commit: `1af136f785fb5e5da7a772cc8a3e4fd744994f6b`
+  strictDeps = true;
+  
+  buildInputs = [
+    bash
+    zsh
+  ];
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- incus
-- incus-lts.tests
-- incus.agent_loader
-- incus.doc
-- incus.tests
+This is for fixing up shebang. https://github.com/unixorn/fzf-zsh-plugin/blob/main/bin/fzf-git-branch is zsh.
