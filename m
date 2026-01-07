@@ -1,17 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtach: cleanup
-Date: Wed, 07 Jan 2026 16:32:51 +0000
-Message-ID: <477356.r3635726100@nixpkgs.nixlore.dev>
-In-Reply-To: <477356@nixpkgs.nixlore.dev>
-References: <477356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Fix homepage URL typo in prometheus-opnsense-exporter
+Date: Wed, 07 Jan 2026 16:34:22 +0000
+Message-ID: <477278.c3719724367@nixpkgs.nixlore.dev>
+In-Reply-To: <477278@nixpkgs.nixlore.dev>
+References: <477278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477356#pullrequestreview-3635726100
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477278#issuecomment-3719724367
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should target the `master` branch, not a release one.
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Also, your commit message should be `prometheus-opnsense-exporter: ...`
