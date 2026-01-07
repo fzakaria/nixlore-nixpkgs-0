@@ -1,27 +1,29 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: 0.12.5 -> 0.13.0
-Date: Wed, 07 Jan 2026 17:49:55 +0000
-Message-ID: <474524.rc2669496857@nixpkgs.nixlore.dev>
-In-Reply-To: <474524.rc2659707359@nixpkgs.nixlore.dev>
-References: <474524@nixpkgs.nixlore.dev> <474524.rc2659707359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/uwsm: set default for waylandCompositors
+Date: Wed, 07 Jan 2026 18:58:40 +0000
+Message-ID: <474174.rc2669724384@nixpkgs.nixlore.dev>
+In-Reply-To: <474174.patch.d3613b164df4@nixpkgs.nixlore.dev>
+References: <474174@nixpkgs.nixlore.dev> <474174.patch.d3613b164df4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474524#discussion_r2669496857
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474174#discussion_r2669724384
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
-> @@ -42,39 +56,69 @@
+> diff --git a/nixos/modules/programs/wayland/uwsm.nix b/nixos/modules/programs/wayland/uwsm.nix
+> @@ -107,33 +107,39 @@ in
 > [...]
-> +    hash = "sha256-yRQMk9STf9/bykWauoZVh6CY95A0VfgC5xuHi8a87g4=";
->      fetchSubmodules = true;
+> -        }
+> -      ) cfg.waylandCompositors;
+> -    };
+> -  };
+> +        services.displayManager.enable = true;
+> +      }
 > +
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd "$out"
-> +      git rev-parse --abbrev-ref HEAD > $out/BRANCH
-> +      git rev-parse --short HEAD > $out/COMMIT
+> +      (lib.mkIf (cfg.waylandCompositors != {}) {
 
-Done
+```suggestion
+      (lib.mkIf (cfg.waylandCompositors != { }) {
+```
