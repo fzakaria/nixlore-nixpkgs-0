@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pantheon: screen recording does not work
-Date: Wed, 07 Jan 2026 14:35:55 +0000
-Message-ID: <476776.c3719166499@nixpkgs.nixlore.dev>
-In-Reply-To: <476776@nixpkgs.nixlore.dev>
-References: <476776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.67 -> 0.1.70
+Date: Wed, 07 Jan 2026 14:38:05 +0000
+Message-ID: <477012.merged.1767796685@nixpkgs.nixlore.dev>
+In-Reply-To: <477012@nixpkgs.nixlore.dev>
+References: <477012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476776#issuecomment-3719166499
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless there was another issue & recent fix for this in 25.11, then the removal of `xdg-desktop-portal-pantheon` also also caused my display refresh rate to get reset to 60hz on every launch. The confirmation dialogue for making changes to display settings also no longer appears, making it annoying to fix the above. Re-adding `xdg-desktop-portal-pantheon` fixed both of these issues.
+Merged into master as 4f3531b7e8db285d7d0fd154b0954eae47fde181.
