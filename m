@@ -1,19 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "grtlr" <grtlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 25.12.0 -> 26.01.0
-Date: Wed, 07 Jan 2026 08:49:03 +0000
-Message-ID: <475777.r3633887630@nixpkgs.nixlore.dev>
-In-Reply-To: <475777@nixpkgs.nixlore.dev>
-References: <475777@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-semver-checks (aarch64-linux)
+Date: Wed, 07 Jan 2026 09:01:01 +0000
+Message-ID: <475560.c3717910179@nixpkgs.nixlore.dev>
+In-Reply-To: <475560@nixpkgs.nixlore.dev>
+References: <475560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475777#pullrequestreview-3633887630
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475560#issuecomment-3717910179
+X-GitHub-Login: grtlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+FWIW, I'm on `aarch64-darwin` and running into the same problems.
