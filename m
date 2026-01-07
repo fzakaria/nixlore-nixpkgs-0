@@ -1,54 +1,60 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sssd: fix pac support
-Date: Wed, 07 Jan 2026 16:11:03 +0000
-Message-ID: <477790.patch.20cf8267faf5@nixpkgs.nixlore.dev>
-In-Reply-To: <477790@nixpkgs.nixlore.dev>
-References: <477790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mastodon_4.5.3_=E2=86=92_4.5.4?=
+Date: Wed, 07 Jan 2026 16:12:06 +0000
+Message-ID: <477791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477790/commits/20cf8267faf5e7c4ce568e203f99050338a873cc
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477791
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sssd/default.nix            |  3 +++
- .../linux/sssd/fix-kerberos-version.patch          | 14 ++++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/os-specific/linux/sssd/fix-kerberos-version.patch
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index 1d1f61f7f612..e90a485c6e79 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -74,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
-+    # Fix Kerberos Support version for PAC responder
-+    ./fix-kerberos-version.patch
-+
-     (replaceVars ./fix-ldb-modules-path.patch {
-       inherit ldb;
-       out = null; # will be replaced in postPatch https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384899857
-diff --git a/pkgs/os-specific/linux/sssd/fix-kerberos-version.patch b/pkgs/os-specific/linux/sssd/fix-kerberos-version.patch
-new file mode 100644
-index 000000000000..3634f96a0f4a
---- /dev/null
-+++ b/pkgs/os-specific/linux/sssd/fix-kerberos-version.patch
-@@ -0,0 +1,14 @@
-+diff --git a/src/external/pac_responder.m4 b/src/external/pac_responder.m4
-+index 9072718..3501b6b 100644
-+--- a/src/external/pac_responder.m4
-++++ b/src/external/pac_responder.m4
-+@@ -23,7 +23,8 @@ then
-+         Kerberos\ 5\ release\ 1.18* | \
-+         Kerberos\ 5\ release\ 1.19* | \
-+         Kerberos\ 5\ release\ 1.20* | \
-+-        Kerberos\ 5\ release\ 1.21*)
-++        Kerberos\ 5\ release\ 1.21* | \
-++        Kerberos\ 5\ release\ 1.22*)
-+             krb5_version_ok=yes
-+             AC_MSG_RESULT([yes])
-+             ;;
+- Unstable (26.05)
+
+### Package name
+
+mastodon
+
+### Upstream version
+
+4.5.4
+
+### Nixpkgs version
+
+4.5.3
+
+### Changelog
+
+https://github.com/mastodon/mastodon/releases/tag/v4.5.4
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@happy-river @erictapen @Izorkin @ghuntley
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477791
