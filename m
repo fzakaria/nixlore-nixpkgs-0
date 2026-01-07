@@ -1,70 +1,58 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: x2t.components.doctrenderer
-Date: Wed, 07 Jan 2026 17:10:52 +0000
-Message-ID: <477805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: enable strictDeps
+Date: Wed, 07 Jan 2026 17:12:23 +0000
+Message-ID: <477782.c3719881527@nixpkgs.nixlore.dev>
+In-Reply-To: <477782@nixpkgs.nixlore.dev>
+References: <477782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477805
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477782#issuecomment-3719881527
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[`neovim-unwrapped` fails on darwin](https://gist.github.com/PerchunPak/56b5edb82cb4cd71be1b07e7a3a2ce08), other platforms:
 
-Please select a version.
+## `nixpkgs-review` result
 
-### Steps to reproduce
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-nix-build '<nixpkgs>' -A x2t.components.doctrenderer
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/316845096
-
-### Relevant log output
-```console
-js_internal/v8/v8_base.cpp: In function 'void NSJSBase::_Call(const v8::FunctionCallbackInfo<v8::Value>&)':
-js_internal/v8/v8_base.cpp:613:77: error: 'const class v8::FunctionCallbackInfo<v8::Value>' has no member named 'Holder'
-  613 |                 CJSEmbedObject* _this = (CJSEmbedObject*)unwrap_native(args.Holder());
-      |                                                                             ^~~~~~
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.1, NixOS, 26.05 (Yarara), 26.05.20251215.1306659`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.33pre20251107_479b6b73`
- - channels(root): `"nixos-20.03pre194293.2436c27541b"`
- - nixpkgs: `/home/aengelen/nixpkgs`
-
-### Notify maintainers
+Command: `nixpkgs-review pr 477782`
+Commit: `eb118657bc73300bec2ea3122ec7554ea06ffd93`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 3 packages failed to build:
 
-### I assert that this issue is relevant for Nixpkgs
+- vimPlugins.coc-sumneko-lua fails on master
+- vimPlugins.vim-clap fails on master
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  :white_check_mark: 557 packages built:
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+    truncated
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/477805
+### `aarch64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- lua54Packages.neotest
+- lua54Packages.papis-nvim
+- lua54Packages.sqlite
+- vimPlugins.one-nvim
+- vimPlugins.vim-markdown-composer
+
+  :x: 6 packages failed to build:
+
+- vimPlugins.coc-sumneko-lua fails on master
+- vimPlugins.codewindow-nvim fails on master
+- vimPlugins.go-nvim https://github.com/NixOS/nixpkgs/pull/477519
+- vimPlugins.iswap-nvim fails on master
+- vimPlugins.leap-ast-nvim fails on master
+- vimPlugins.vim-clap fails on master
+
+  :white_check_mark: 2332 packages built:
+
+    truncated
