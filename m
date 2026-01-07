@@ -1,31 +1,30 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.14 -> 1.12.15
-Date: Wed, 07 Jan 2026 13:17:13 +0000
-Message-ID: <477739.c3718832980@nixpkgs.nixlore.dev>
-In-Reply-To: <477739@nixpkgs.nixlore.dev>
-References: <477739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.3.0 -> 1.4.0
+Date: Wed, 07 Jan 2026 13:18:06 +0000
+Message-ID: <477691.r3634844001@nixpkgs.nixlore.dev>
+In-Reply-To: <477691@nixpkgs.nixlore.dev>
+References: <477691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477739#issuecomment-3718832980
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477691#pullrequestreview-3634844001
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review --package nixosTests.sing-box --package sing-box`
-Commit: `536ca4e2896fa6071ac212b2754d90ca879227d9`
+Command: `nixpkgs-review pr 477691`
+Commit: `a596619da4f9dcd1a65f7e2d21e49236095b5671`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+  :white_check_mark: 2 packages built:
 
-- nixosTests.sing-box
+- harper
+- vscode-extensions.elijah-potter.harper
 
-  :white_check_mark: 1 package built:
-
-- sing-box
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
