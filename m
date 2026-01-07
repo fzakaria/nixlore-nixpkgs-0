@@ -1,16 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lua transitive dependencies not handled with vim plugins
-Date: Wed, 07 Jan 2026 00:20:44 +0000
-Message-ID: <477599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Wed, 07 Jan 2026 00:30:51 +0000
+Message-ID: <477589.rc2666691331@nixpkgs.nixlore.dev>
+In-Reply-To: <477589.patch.ee5b3e0592de@nixpkgs.nixlore.dev>
+References: <477589@nixpkgs.nixlore.dev> <477589.patch.ee5b3e0592de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477599
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#discussion_r2666691331
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you try to install vimPlugins.neorg, it doesn't see the lua-utils.nvim lua dependency. There was an attempt here https://github.com/NixOS/nixpkgs/pull/303927 . I will try to have a stab at it, possibly doing it the same as for python deps.
+> diff --git a/pkgs/by-name/de/dexed/package.nix b/pkgs/by-name/de/dexed/package.nix
+> @@ -68,6 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-ljack"
+>    ]);
+>  
+> +  env.NIX_CFLAGS_COMPILE = toString [
+> +    # Accommodate -flto:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/477599
+This comment is not ideal. Could you improve it? (In all files of course).
