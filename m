@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.3.2 -> 4.3.3
-Date: Wed, 07 Jan 2026 17:51:18 +0000
-Message-ID: <477720.c3720043981@nixpkgs.nixlore.dev>
-In-Reply-To: <477720@nixpkgs.nixlore.dev>
-References: <477720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ws-butler: avoid `fetchFromSavannah`
+Date: Wed, 07 Jan 2026 17:52:02 +0000
+Message-ID: <477666.rc2669505452@nixpkgs.nixlore.dev>
+In-Reply-To: <477666.rc2669410862@nixpkgs.nixlore.dev>
+References: <477666@nixpkgs.nixlore.dev> <477666.rc2669410862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477720#issuecomment-3720043981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477666#discussion_r2669505452
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -1764,14 +1764,6 @@ let
+> [...]
+>  
+> -          ws-butler = super.ws-butler.overrideAttrs (old: {
+> -            # work around https://github.com/NixOS/nixpkgs/issues/436534
+> -            src = pkgs.fetchFromSavannah {
+> -              repo = "emacs/nongnu";
+> -              inherit (old.src) rev outputHash outputHashAlgo;
+> -            };
+> -          });
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-477720-to-release-25.11 origin/release-25.11
-cd .worktree/backport-477720-to-release-25.11
-git switch --create backport-477720-to-release-25.11
-git cherry-pick -x f3910d1ac9cbc72fab194a22fd2a774c9e0f872f
+It turns out that removing this `overrideAttrs` **and** updating [its url][1] to the new one `https://https.git.savannah.gnu.org/git/elpa/nongnu.git` fixes it.  So we should update the url in upstream `melpa/melpa`and the change will reaches Nixpkgs after the next elisp bump.  Before that, we can optionally add the following override to update url locally in Nixpkgs.  Could you do those two PRs?
+
 ```
+          ws-butler = super.ws-butler.overrideAttrs (old: {
+            # TODO remove this when not needed
+            src = old.src.override {
+              url = "https://https.git.savannah.gnu.org/git/elpa/nongnu.git";
+            };
+          });
+```
+
+[1]: https://github.com/melpa/melpa/blob/42813923054563851b6cadd0f04ffe9fff58be92/recipes/ws-butler#L2
