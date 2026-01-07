@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtgreet: fix build
+Subject: Re: [PATCH 0/1] libmspub: fix build
 Date: Wed, 07 Jan 2026 14:23:48 +0000
-Message-ID: <477582.c3719118809@nixpkgs.nixlore.dev>
-In-Reply-To: <477582@nixpkgs.nixlore.dev>
-References: <477582@nixpkgs.nixlore.dev>
+Message-ID: <477701.c3719118761@nixpkgs.nixlore.dev>
+In-Reply-To: <477701@nixpkgs.nixlore.dev>
+References: <477701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477582#issuecomment-3719118809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477701#issuecomment-3719118761
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
