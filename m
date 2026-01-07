@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.returns: fix test and re-enable mypy tests
-Date: Wed, 07 Jan 2026 22:49:06 +0000
-Message-ID: <476911.rc2670310156@nixpkgs.nixlore.dev>
-In-Reply-To: <476911.patch.bbea02aa2cbd@nixpkgs.nixlore.dev>
-References: <476911@nixpkgs.nixlore.dev> <476911.patch.bbea02aa2cbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 20.0 -> 20.2
+Date: Wed, 07 Jan 2026 22:53:13 +0000
+Message-ID: <476891.merged.1767826393@nixpkgs.nixlore.dev>
+In-Reply-To: <476891@nixpkgs.nixlore.dev>
+References: <476891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476911#discussion_r2670310156
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476891
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/returns/default.nix b/pkgs/development/python-modules/returns/default.nix
-> @@ -42,18 +44,25 @@ buildPythonPackage rec {
->    nativeCheckInputs = [
->      anyio
->      httpx
-> -    hypothesis
-> +    # https://github.com/dry-python/returns/issues/2224
-> +    (hypothesis.overrideAttrs (old: {
-
-Please add a new attribute in `python-packages.nix`: https://github.com/NixOS/nixpkgs/pull/421201
+Merged into master as 65a1c38ab96e0af2eb437a175749d25f378c9896.
