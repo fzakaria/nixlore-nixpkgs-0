@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nesting: 0.4.0 -> 0.5.0
-Date: Wed, 07 Jan 2026 19:33:27 +0000
-Message-ID: <477816.c3720443211@nixpkgs.nixlore.dev>
-In-Reply-To: <477816@nixpkgs.nixlore.dev>
-References: <477816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: fix service not starting due to missing nameservers
+Date: Wed, 07 Jan 2026 19:34:39 +0000
+Message-ID: <477843.rc2669825013@nixpkgs.nixlore.dev>
+In-Reply-To: <477843.patch.aa65a5eaedf1@nixpkgs.nixlore.dev>
+References: <477843@nixpkgs.nixlore.dev> <477843.patch.aa65a5eaedf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477816#issuecomment-3720443211
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477843#discussion_r2669825013
+X-GitHub-Login: sysedwinistrator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@commiterate wants to merge this PR.
+> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: commiterate is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: commiterate is a maintainer of all touched packages.
+I initially planned to provide the list of default nameservers (CloudFlare DNS) from the [upstream config](https://github.com/juanfont/headscale/blob/f658a8eacd4d86edc65424b50635afed46ca4b2a/config-example.yaml#L287-L290), but I realized this would be annoying to work with in a NixOS module because user-provided nameservers would only be appended to the list.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Also, with the default setting of `dns.magic_dns = true;`, the user already has to set `dns.base_domain`. In other words, "having to think about the DNS setup" was already a requirement before.
