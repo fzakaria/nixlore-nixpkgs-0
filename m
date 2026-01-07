@@ -1,31 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "willfish" <willfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.systembridgeconnector: 5.2.4 -> 5.3.1
-Date: Wed, 07 Jan 2026 12:23:25 +0000
-Message-ID: <477718.c3718625157@nixpkgs.nixlore.dev>
-In-Reply-To: <477718@nixpkgs.nixlore.dev>
-References: <477718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] variety: 0.8.13 -> 0.9.0-b1
+Date: Wed, 07 Jan 2026 12:23:41 +0000
+Message-ID: <477721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477718#issuecomment-3718625157
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477721
+X-GitHub-Login: willfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates variety from 0.8.13 to 0.9.0-b1 (beta).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This beta release adds support for COSMIC desktop environment, which is needed for users running the new COSMIC DE. Additionally includes support for KDE Active Blur wallpaper plugin, WebP image format, and fixes Python 3.14 compatibility issues.
 
-Command: `nixpkgs-review pr 477718`
-Commit: `95d4d9641c960250c835c9d2c05b62dde409bea5`
+Release notes: https://github.com/varietywalls/variety/releases/tag/0.9.0-b1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`?
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - NixOS test(s) (look inside nixos/tests)
+  - and/or package tests
+  - or, for functions and "core" functionality, tests in lib/tests or pkgs/test
+  - made sure NixOS tests are linked to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- 25.05 Release Notes
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits CONTRIBUTING.md
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.system_bridge
-- python313Packages.systembridgeconnector
-- python313Packages.systembridgeconnector.dist
-- python314Packages.systembridgeconnector
-- python314Packages.systembridgeconnector.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/477721
+base-commit: 7d5ac2d0f8c739cfae8935e705914cf86e929c26
