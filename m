@@ -1,15 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxr-loader: 1.1.51 -> 1.1.54
-Date: Tue, 06 Jan 2026 22:30:02 +0000
-Message-ID: <447579.merged.1767738602@nixpkgs.nixlore.dev>
-In-Reply-To: <447579@nixpkgs.nixlore.dev>
-References: <447579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
+Date: Wed, 07 Jan 2026 11:33:07 +0000
+Message-ID: <447752.rc2668084132@nixpkgs.nixlore.dev>
+In-Reply-To: <447752.rc2553863615@nixpkgs.nixlore.dev>
+References: <447752@nixpkgs.nixlore.dev> <447752.rc2553863615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447579
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2668084132
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89e4d4433c1c44412336f4b16f51e81f5371bc7e.
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -42,6 +46,26 @@ rec {
+> [...]
+> +    linux-kernel = {
+> +      name = "powerpc64";
+> +
+> +      baseConfig = "ppc64_defconfig";
+> +      target = "vmlinux";
+> +      autoModules = true;
+> +      # avoid driver/FS trouble arising from unusual page size
+> +      extraConfig = ''
+
+Tested now, builds on POWER (after fixing GCC15 fallout in other places). Cross dies on #476822, so cannot be tested that way.
