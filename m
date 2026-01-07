@@ -1,49 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/57] python3Packages.deebot-client: 17.0.0 -> 17.0.1
-Date: Wed, 07 Jan 2026 18:10:08 +0000
-Message-ID: <477824.patch.f0d68bf0625f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/57] python3Packages.energyzero: 2.1.1 -> 4.0.1
+Date: Wed, 07 Jan 2026 18:10:09 +0000
+Message-ID: <477824.patch.a3e9813f2d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/f0d68bf0625f7cf69c95313d672f836ebaf678b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/a3e9813f2d1f2120a20b23d6d5ad6a371f20ed6b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeebotUniverse/client.py/compare/17.0.0...17.0.1
+Diff: https://github.com/klaasnicolaas/python-energyzero/compare/v2.1.1...v4.0.1
 
-Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/17.0.1
+Changelog: https://github.com/klaasnicolaas/python-energyzero/releases/tag/v4.0.1
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/energyzero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 53eeac1a9f1b..90dc97a34259 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/energyzero/default.nix b/pkgs/development/python-modules/energyzero/default.nix
+index e7641538a784..576281b92091 100644
+--- a/pkgs/development/python-modules/energyzero/default.nix
++++ b/pkgs/development/python-modules/energyzero/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "17.0.0";
-+  version = "17.0.1";
+   pname = "energyzero";
+-  version = "2.1.1";
++  version = "4.0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = version;
--    hash = "sha256-QreF2ivdPfu2KiYY4At3zpif8bx7d7AzbpXNgL3zXzE=";
-+    hash = "sha256-evd0wqID9kEBzhJgRSpcd95ALp9LPSb5RM3wEIKuY0Y=";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "klaasnicolaas";
+     repo = "python-energyzero";
+     tag = "v${version}";
+-    hash = "sha256-KOeYdTruD8AN/NkLEKKJDUB/JkOoQwfAMZkp/RvvUQE=";
++    hash = "sha256-Tisng08X/jyNtT27qy1hH6qM6Nqho/X8bg1tFg1oIx8=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-n3lvezBP7oT9jLqPCFZ7hwdBGuSJYos+hob9HBX2zIY=";
-+    hash = "sha256-cLNFUDT74NrBgUL6vGC6lbFy2A2W1jYF7A8H3BQ/s8A=";
-   };
- 
-   pythonRelaxDeps = [
+   postPatch = ''
