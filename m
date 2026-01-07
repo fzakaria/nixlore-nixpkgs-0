@@ -1,27 +1,20 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Imapsync: 2.290 -> 2.314
-Date: Tue, 06 Jan 2026 23:43:11 +0000
-Message-ID: <471264.rc2666613758@nixpkgs.nixlore.dev>
-In-Reply-To: <471264.patch.017b7574fcc0@nixpkgs.nixlore.dev>
-References: <471264@nixpkgs.nixlore.dev> <471264.patch.017b7574fcc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ark: init wrapper
+Date: Wed, 07 Jan 2026 02:02:47 +0000
+Message-ID: <471079.c3717035734@nixpkgs.nixlore.dev>
+In-Reply-To: <471079@nixpkgs.nixlore.dev>
+References: <471079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471264#discussion_r2666613758
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#issuecomment-3717035734
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imapsync/package.nix b/pkgs/by-name/im/imapsync/package.nix
-> @@ -9,11 +9,11 @@
-> [...]
->  
->    src = fetchurl {
->      url = "https://imapsync.lamiral.info/dist/old_releases/${finalAttrs.version}/imapsync-${finalAttrs.version}.tgz";
-> -    hash = "sha256-uFhTxnaUDP793isfpF/7T8d4AnXDL4uN6zU8igY+EFE=";
-> +    hash = "sha256-NOFxXGWEiJ/zvZwKzC+rJURGKCvtqQyOWnGoOzpZ28o=";
->    };
->  
->    postPatch = ''
+The `setup-hook` won't set a system-wide JUPYTER_PATH we'd have to use another approach for it to work in a NixOS configuration. A few things I can think of:
 
-Thanks for working on this! For the cleanup commit, you could maybe also use `--replace-fail` instead of `--replace`?
+1. Pass the IDE and wrap it like we were doing before. Use `jupyter` as the default and override with `zed-editor`. I'm not sure how much tinkering it would take to get this to work properly.
+2. Require users to set this themselves in something like `environment.sessionVariables`.
+
+I'll let you know if I come up with other ideas.
