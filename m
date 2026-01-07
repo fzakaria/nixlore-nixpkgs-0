@@ -1,39 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/57] home-assistant-custom-components.opensprinkler: 1.5.3 -> 1.5.4
-Date: Wed, 07 Jan 2026 18:10:33 +0000
-Message-ID: <477824.patch.87aa72e90a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/57] home-assistant-custom-lovelace-modules.button-card: 4.1.2 -> 7.0.1
+Date: Wed, 07 Jan 2026 18:10:34 +0000
+Message-ID: <477824.patch.0a81802909a6@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/87aa72e90a34363705305e31de8ac017880c7c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/0a81802909a6bba3e7c7aafe4e65d94b529ea66f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vinteo/hass-opensprinkler/releases/tag/v1.5.4
+https://github.com/custom-cards/button-card/blob/v7.0.1/CHANGELOG.md
 ---
- .../custom-components/opensprinkler/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/button-card/package.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/opensprinkler/package.nix b/pkgs/servers/home-assistant/custom-components/opensprinkler/package.nix
-index b8a8a61d4ef4..769077ec36e0 100644
---- a/pkgs/servers/home-assistant/custom-components/opensprinkler/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/opensprinkler/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "vinteo";
-   domain = "opensprinkler";
--  version = "1.5.3";
-+  version = "1.5.4";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.nix
+index adab8aafae02..04d8c935ec25 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.nix
+@@ -10,18 +10,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "button-card";
+-  version = "4.1.2";
++  version = "7.0.1";
  
    src = fetchFromGitHub {
-     owner = "vinteo";
-     repo = "hass-opensprinkler";
-     tag = "v${version}";
--    hash = "sha256-R8en3MFVUAhNT9KNxHk6wYkCNHrbm6BNKNA0Y2mIc/Q=";
-+    hash = "sha256-i7RQBkHxzxcOyBJ7dOALRqJjef0eb/rlYiSjZKluH+A=";
+     owner = "custom-cards";
+     repo = "button-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ntg1sNgAehcL2fT0rP0YHzV5q6rB5p1TyFXtbZyB3Vo=";
++    hash = "sha256-UJ9DzoT0XAWTxUXtnfOrpd0MQihBw9LY7QI0TXEbUNk=";
    };
  
-   dependencies = [
+   offlineCache = fetchYarnDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-OFnsRR9zA9D22xBdh4XfLueGVA2ERXmGEp54x0OFDFY=";
++    hash = "sha256-zbuurXlIz13zCAMKOl+/VvsVHrDscNkweZG1eiqrnUM=";
+   };
+ 
+   nativeBuildInputs = [
