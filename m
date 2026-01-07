@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 10.6.1 -> 10.6.2
-Date: Wed, 07 Jan 2026 17:15:02 +0000
-Message-ID: <477635.c3719891189@nixpkgs.nixlore.dev>
-In-Reply-To: <477635@nixpkgs.nixlore.dev>
-References: <477635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.92.4 -> 1.92.5
+Date: Wed, 07 Jan 2026 17:17:54 +0000
+Message-ID: <477557.c3719903746@nixpkgs.nixlore.dev>
+In-Reply-To: <477557@nixpkgs.nixlore.dev>
+References: <477557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477635#issuecomment-3719891189
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477557#issuecomment-3719903746
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+~I'll bundle.~
+
+I'll not bundle. I'll do another PR.
