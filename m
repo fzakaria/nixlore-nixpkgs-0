@@ -1,68 +1,17 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
-Date: Wed, 07 Jan 2026 15:48:00 +0000
-Message-ID: <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
-In-Reply-To: <477783@nixpkgs.nixlore.dev>
-References: <477783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chat-linux: 5.29.23-1 -> 5.39.24-1
+Date: Wed, 07 Jan 2026 15:48:53 +0000
+Message-ID: <477743.rc2668999977@nixpkgs.nixlore.dev>
+In-Reply-To: <477743.patch.d2e6067246fe@nixpkgs.nixlore.dev>
+References: <477743@nixpkgs.nixlore.dev> <477743.patch.d2e6067246fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477783/commits/9e2f7f60424075990a66d62087c6a40a29d7c540
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477743#discussion_r2668999977
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf-zsh-plugin/package.nix | 43 ++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+> diff --git a/pkgs/by-name/go/google-chat-linux/package.nix b/pkgs/by-name/go/google-chat-linux/package.nix
 
-diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-new file mode 100644
-index 000000000000..08c059bb8baa
---- /dev/null
-+++ b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  bash,
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  zsh,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "fzf-zsh-plugin";
-+  version = "1.0.0-unstable-2025-12-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "unixorn";
-+    repo = "fzf-zsh-plugin";
-+    rev = "cdd9d5cc3b41a3a390a0fb8605c40de652da6309";
-+    hash = "sha256-i6qoaMWVofhD3K6/RaaNatzA2aokiNQ5ilqmahprJFU=";
-+  };
-+
-+  strictDeps = true;
-+
-+  buildInputs = [
-+    bash
-+    zsh
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D fzf-settings.zsh $out/share/zsh/fzf-zsh-plugin/fzf-settings.zsh
-+    install -D fzf-zsh-plugin.plugin.zsh $out/share/zsh/fzf-zsh-plugin/fzf-zsh-plugin.plugin.zsh
-+    mkdir -p $out/bin
-+    cp -r bin/* $out/bin/
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/unixorn/fzf-zsh-plugin";
-+    description = "ZSH plugin to enable fzf searches of a lot more stuff - docker, tmux, homebrew and more";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.eymeric ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+This must be wrong? Hash didn't change
