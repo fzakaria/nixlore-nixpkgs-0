@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.5.3 -> 4.5.4
-Date: Wed, 07 Jan 2026 16:00:00 +0000
-Message-ID: <477770.r3635585237@nixpkgs.nixlore.dev>
-In-Reply-To: <477770@nixpkgs.nixlore.dev>
-References: <477770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.zha: 0.0.81 -> 0.0.83
+Date: Wed, 07 Jan 2026 16:01:09 +0000
+Message-ID: <477715.merged.1767801669@nixpkgs.nixlore.dev>
+In-Reply-To: <477715@nixpkgs.nixlore.dev>
+References: <477715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477770#pullrequestreview-3635585237
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Checked diff: https://github.com/mastodon/mastodon/compare/v4.5.3...v4.5.4
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as f9bdfe1f4ffa9b1ae2a4d67c8ed0d07569d1e4a0.
