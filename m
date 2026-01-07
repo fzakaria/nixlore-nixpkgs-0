@@ -1,31 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Revert "python3Packages.dataset: use sqlalchemy_1_4"
-Date: Wed, 07 Jan 2026 15:52:24 +0000
-Message-ID: <477562.c3719542535@nixpkgs.nixlore.dev>
-In-Reply-To: <477562@nixpkgs.nixlore.dev>
-References: <477562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenraw: set meta.platforms to lib.platforms.linux
+Date: Wed, 07 Jan 2026 15:52:41 +0000
+Message-ID: <477781.rc2669014333@nixpkgs.nixlore.dev>
+In-Reply-To: <477781.patch.87b520e63638@nixpkgs.nixlore.dev>
+References: <477781@nixpkgs.nixlore.dev> <477781.patch.87b520e63638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477562#issuecomment-3719542535
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477781#discussion_r2669014333
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libopenraw/package.nix b/pkgs/by-name/li/libopenraw/package.nix
+> @@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
+>      platforms = [
+>        "x86_64-linux"
+>        "aarch64-linux"
+> +      "loongarch64-linux"
+>      ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think we can move straight on to
 
-Command: `nixpkgs-review pr 477562`
-Commit: `57dae9946d39deca8a446f45ecfa29330fa92523`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- apkleaks
-- apkleaks.dist
-- jadx
-- quark-engine
-- quark-engine.dist
+```suggestion
+    platforms = lib.platforms.linux;
+```
