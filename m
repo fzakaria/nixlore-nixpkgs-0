@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.4.1_=E2=86=92_2.5.1?=
-Date: Wed, 07 Jan 2026 13:29:22 +0000
-Message-ID: <477510.merged.1767792562@nixpkgs.nixlore.dev>
-In-Reply-To: <477510@nixpkgs.nixlore.dev>
-References: <477510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.77.0 -> 0.79.0
+Date: Wed, 07 Jan 2026 14:02:44 +0000
+Message-ID: <477529.merged.1767794564@nixpkgs.nixlore.dev>
+In-Reply-To: <477529@nixpkgs.nixlore.dev>
+References: <477529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477510
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477529
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eade463a2e88a53203accdc8f704f40e0561bbd.
+Merged into master as d15e523399770ccf44e942c1be90e67c844dce8b.
