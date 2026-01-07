@@ -1,17 +1,28 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-user-dirs-gtk: 0.14 -> 0.16
-Date: Wed, 07 Jan 2026 21:00:42 +0000
-Message-ID: <476719.c3720781661@nixpkgs.nixlore.dev>
-In-Reply-To: <476719@nixpkgs.nixlore.dev>
-References: <476719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: 1.4.7 -> 1.4.10
+Date: Wed, 07 Jan 2026 21:10:27 +0000
+Message-ID: <477023.c3720830156@nixpkgs.nixlore.dev>
+In-Reply-To: <477023@nixpkgs.nixlore.dev>
+References: <477023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476719#issuecomment-3720781661
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477023#issuecomment-3720830156
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you are a maintainer of a package, you will get an invitation to the org and then you can.
+## `nixpkgs-review` result
 
-Yeah, that's why... I'm not the maintainer of any packages 😅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477023`
+Commit: `ec9ecb0f99e27683ca3c513cd83dc5626fd8b7c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- contact
+- contact.dist
