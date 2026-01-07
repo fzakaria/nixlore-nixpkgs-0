@@ -1,39 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/57] home-assistant-custom-components.rct_power: 0.14.1 -> 0.14.2
-Date: Wed, 07 Jan 2026 18:10:41 +0000
-Message-ID: <477824.patch.70538a857f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/57] home-assistant-custom-components.versatile_thermostat: 8.3.2 -> 8.5.0
+Date: Wed, 07 Jan 2026 18:10:42 +0000
+Message-ID: <477824.patch.0b22b8ce858f@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/70538a857f537b2634a832197c61fd96f54facd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/0b22b8ce858fd16a845cafee3fc5661698679b87
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/weltenwort/home-assistant-rct-power-integration/releases/tag/v0.14.2
+https://github.com/jmcollin78/versatile_thermostat/releases/tag/8.5.0
 ---
- .../home-assistant/custom-components/rct_power/package.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../versatile_thermostat/package.nix                  | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/rct_power/package.nix b/pkgs/servers/home-assistant/custom-components/rct_power/package.nix
-index 5e90be09b62c..e0045966172e 100644
---- a/pkgs/servers/home-assistant/custom-components/rct_power/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/rct_power/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
+index 0ce8c481003b..6b1aafa72ca6 100644
+--- a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
+@@ -2,21 +2,28 @@
+   buildHomeAssistantComponent,
+   fetchFromGitHub,
+   lib,
++  numpy,
++  scipy,
+   gitUpdater,
+ }:
+ 
  buildHomeAssistantComponent rec {
-   owner = "weltenwort";
-   domain = "rct_power";
--  version = "0.14.1";
-+  version = "0.14.2";
+   owner = "jmcollin78";
+   domain = "versatile_thermostat";
+-  version = "8.3.2";
++  version = "8.5.0";
  
    src = fetchFromGitHub {
-     owner = "weltenwort";
-     repo = "home-assistant-rct-power-integration";
-     tag = "v${version}";
--    hash = "sha256-wM66MyRhBsMfUr+KlqV4jSuXcnKfW0fkbDAyuU2crsc=";
-+    hash = "sha256-AsDMHPKCpbne2ZcRelcIgxm1i/RZcFU8fLOvkwEodOE=";
+     inherit owner;
+     repo = domain;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-kHDLFxhrGTCpqkTvvjbplYSqXbrmN9KPhQuszTtoGQc=";
++    hash = "sha256-YTil0wFniMbTUjM62oJS6wnGvhaHUlcUSJvsasmlrXw=";
    };
  
-   dependencies = [
++  dependencies = [
++    numpy
++    scipy
++  ];
++
+   passthru.updateScript = gitUpdater { ignoredVersions = "(Alpha|Beta|alpha|beta).*"; };
+ 
+   meta = {
