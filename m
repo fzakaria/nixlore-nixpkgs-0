@@ -1,64 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/57] python3Packages.titlecase: 2.4 -> 2.4.1
-Date: Wed, 07 Jan 2026 18:10:39 +0000
-Message-ID: <477824.patch.4fffdf2c5a81@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/57] home-assistant-custom-components.frigate: 5.13.0 -> 5.14.1
+Date: Wed, 07 Jan 2026 18:10:40 +0000
+Message-ID: <477824.patch.caf54b1b1c68@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/4fffdf2c5a81be2f8cada5dd2f4f3f804e5352fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/caf54b1b1c68f6351dfa562cc5dd853bc67eb9b1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.14.0
+https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.14.1
 ---
- .../python-modules/titlecase/default.nix      | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ .../custom-components/frigate/package.nix              | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/titlecase/default.nix b/pkgs/development/python-modules/titlecase/default.nix
-index 00d6a7fa6919..79c38ed2a51e 100644
---- a/pkgs/development/python-modules/titlecase/default.nix
-+++ b/pkgs/development/python-modules/titlecase/default.nix
-@@ -3,28 +3,25 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  pythonOlder,
-   regex,
-   setuptools-scm,
- }:
+diff --git a/pkgs/servers/home-assistant/custom-components/frigate/package.nix b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+index 8c1cbc8afd82..71249bf586e9 100644
+--- a/pkgs/servers/home-assistant/custom-components/frigate/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+@@ -5,6 +5,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "titlecase";
--  version = "2.4";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  version = "2.4.1";
-+  pyproject = true;
+   # dependencies
+   hass-web-proxy-lib,
++  titlecase,
+ 
+   # tests
+   homeassistant,
+@@ -18,16 +19,19 @@
+ buildHomeAssistantComponent rec {
+   owner = "blakeblackshear";
+   domain = "frigate";
+-  version = "5.13.0";
++  version = "5.14.1";
  
    src = fetchFromGitHub {
-     owner = "ppannuto";
-     repo = "python-titlecase";
--    tag = "v${version}";
--    hash = "sha256-aJbbfNnQvmmYPXVOO+xx7ADetsxE+jnVQOVDzV5jUp8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-s+C0UOKLEpMksfePIB6VzTv0dFLeamurdxjf5u1ek3g=";
+     owner = "blakeblackshear";
+     repo = "frigate-hass-integration";
+     tag = "v${version}";
+-    hash = "sha256-etYPrWa4xzfFm1QQuxh+rJqeoQ3P/nITM6GxJA/tPAA=";
++    hash = "sha256-fiy1G/gi2nr8uh6VaC48p/uXat+Q1uiThbg3kn6jRxs=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
+-  dependencies = [ hass-web-proxy-lib ];
++  dependencies = [
++    hass-web-proxy-lib
++    titlecase
++  ];
  
--  propagatedBuildInputs = [ regex ];
-+  dependencies = [ regex ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -39,4 +36,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   nativeCheckInputs = [
+     homeassistant
