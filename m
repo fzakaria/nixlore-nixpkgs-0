@@ -1,41 +1,27 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river-classic: 0.3.13 -> 0.3.14
-Date: Wed, 07 Jan 2026 13:59:13 +0000
-Message-ID: <477747.patch.6d459c7ecfab@nixpkgs.nixlore.dev>
-In-Reply-To: <477747@nixpkgs.nixlore.dev>
-References: <477747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.cut: init at 2.2.0-unstable-2023-11-21
+Date: Wed, 07 Jan 2026 14:00:52 +0000
+Message-ID: <477579.rc2668580063@nixpkgs.nixlore.dev>
+In-Reply-To: <477579.rc2668369169@nixpkgs.nixlore.dev>
+References: <477579@nixpkgs.nixlore.dev> <477579.rc2668369169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477747/commits/6d459c7ecfab160794a9dd93aa114cf0ed39e953
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477579#discussion_r2668580063
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/river/river-classic/releases/tag/v0.3.14
----
- pkgs/by-name/ri/river-classic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mp/mpv/scripts/cut.nix b/pkgs/by-name/mp/mpv/scripts/cut.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "mpv-cut";
+> +  version = "2.2.0-unstable-2023-11-21";
 
-diff --git a/pkgs/by-name/ri/river-classic/package.nix b/pkgs/by-name/ri/river-classic/package.nix
-index 36672107c75f..4fb8c9af942d 100644
---- a/pkgs/by-name/ri/river-classic/package.nix
-+++ b/pkgs/by-name/ri/river-classic/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "river-classic";
--  version = "0.3.13";
-+  version = "0.3.14";
- 
-   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
- 
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     domain = "codeberg.org";
-     owner = "river";
-     repo = "river-classic";
--    hash = "sha256-XLWvxSChYN5wyhr8R8/3Pfykw61k451XmvgoM45zkEk=";
-+    hash = "sha256-UhWA7jmBDhktHqHds06C0GY+xzlQZZezYopsLmIAGgI=";
-     tag = "v${finalAttrs.version}";
-   };
- 
+While the repo doesn't use git tags, some commit messages are tagged with a version, and the latest is 2.2.0 (https://github.com/familyfriendlymikey/mpv-cut/commit/5fdf2851ead158309b870e452013fe5ca04fb011).
