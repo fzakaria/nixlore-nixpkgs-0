@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: update on 2026-01-07
+Subject: Re: Build failure: plugdata
 Date: Wed, 07 Jan 2026 17:30:43 +0000
-Message-ID: <477806.c3719957198@nixpkgs.nixlore.dev>
-In-Reply-To: <477806@nixpkgs.nixlore.dev>
-References: <477806@nixpkgs.nixlore.dev>
+Message-ID: <477808.c3719957135@nixpkgs.nixlore.dev>
+In-Reply-To: <477808@nixpkgs.nixlore.dev>
+References: <477808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477806#issuecomment-3719957198
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477808#issuecomment-3719957135
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like @PerchunPak has https://github.com/NixOS/nixpkgs/pull/477519 for the `go-nvim` failure I saw
+oh ok nvm the patch is trivial
