@@ -1,29 +1,27 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gephgui-wry: init at 5.4.1
-Date: Wed, 07 Jan 2026 09:27:03 +0000
-Message-ID: <471304.rc2667677353@nixpkgs.nixlore.dev>
-In-Reply-To: <471304.rc2667467290@nixpkgs.nixlore.dev>
-References: <471304@nixpkgs.nixlore.dev> <471304.rc2667467290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sshd: add enableRecommendedAlgorithms option
+Date: Wed, 07 Jan 2026 09:28:51 +0000
+Message-ID: <471330.rc2667683040@nixpkgs.nixlore.dev>
+In-Reply-To: <471330.rc2659940346@nixpkgs.nixlore.dev>
+References: <471330@nixpkgs.nixlore.dev> <471330.rc2659940346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#discussion_r2667677353
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471330#discussion_r2667683040
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gephgui-wry/package.nix b/pkgs/by-name/ge/gephgui-wry/package.nix
-> @@ -0,0 +1,137 @@
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -562,37 +572,64 @@ in
 > [...]
-> +      comment = "Modular Internet censorship circumvention system designed specifically to deal with national filtering";
-> +      startupWMClass = "geph";
-> +    })
-> +  ];
-> +
-> +  passthru = {
-> +    inherit pac-cmd;
-> +    updateScript = nix-update-script { };
+> +                      "curve25519-sha256"
+> +                      "curve25519-sha256@libssh.org"
+> +                      "diffie-hellman-group-exchange-sha256"
+> +                    ]
+> +                  else
+> +                    null;
+> +                defaultText = ''
+> +                  if cfg.enableRecommendedAlgorithms then
 
-> Will this bump all dependencies?
-
-Not sure, but `pac-cmd` likely doesn't need update checks anymore. Everything else should be good to go.
+Good spot!
