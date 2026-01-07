@@ -1,17 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xone{,-dongle-firmware}: various fixes and updates
-Date: Wed, 07 Jan 2026 09:28:41 +0000
-Message-ID: <472163.r3634021636@nixpkgs.nixlore.dev>
-In-Reply-To: <472163@nixpkgs.nixlore.dev>
-References: <472163@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: aws-sam-cli
+Date: Wed, 07 Jan 2026 09:54:16 +0000
+Message-ID: <472333.closed.1767779656@nixpkgs.nixlore.dev>
+In-Reply-To: <472333@nixpkgs.nixlore.dev>
+References: <472333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472163#pullrequestreview-3634021636
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472333
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Closed.
