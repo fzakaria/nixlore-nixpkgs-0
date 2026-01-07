@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
-Date: Wed, 07 Jan 2026 12:46:25 +0000
-Message-ID: <447752.rc2668296247@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 12:46:42 +0000
+Message-ID: <447752.rc2668297021@nixpkgs.nixlore.dev>
 In-Reply-To: <447752.rc2668252835@nixpkgs.nixlore.dev>
 References: <447752@nixpkgs.nixlore.dev> <447752.rc2668252835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2668296247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2668297021
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        PPC_64K_PAGES = no;
 > +        PPC_4K_PAGES = yes;
 
-Ah okay, if it's already how ppce64le does it then makes sense to be consistent.
+We could then delete those extraConfig lines from ppc64le then, right?
