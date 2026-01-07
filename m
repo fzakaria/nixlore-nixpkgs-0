@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydub: ffmpeg-full -> ffmpeg
-Date: Wed, 07 Jan 2026 01:28:59 +0000
-Message-ID: <469076.rc2666774074@nixpkgs.nixlore.dev>
-In-Reply-To: <469076.rc2666763139@nixpkgs.nixlore.dev>
-References: <469076@nixpkgs.nixlore.dev> <469076.rc2666763139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: reconfigure build system
+Date: Wed, 07 Jan 2026 12:50:42 +0000
+Message-ID: <469356.r3634721445@nixpkgs.nixlore.dev>
+In-Reply-To: <469356@nixpkgs.nixlore.dev>
+References: <469356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469076#discussion_r2666774074
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469356#pullrequestreview-3634721445
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydub/default.nix b/pkgs/development/python-modules/pydub/default.nix
+Approved.
 
-It requires ffplay, so `ffmpeg` is the most minimal package we can use.
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
