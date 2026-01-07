@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.google-cloud-pubsub: 2.33.0 -> 2.34.0
-Date: Wed, 07 Jan 2026 01:27:21 +0000
-Message-ID: <475522.merged.1767749241@nixpkgs.nixlore.dev>
-In-Reply-To: <475522@nixpkgs.nixlore.dev>
-References: <475522@nixpkgs.nixlore.dev>
+Subject: Re: inkscape: fails to launch on aarch64-darwin
+Date: Wed, 07 Jan 2026 03:03:36 +0000
+Message-ID: <475236.c3717139554@nixpkgs.nixlore.dev>
+In-Reply-To: <475236@nixpkgs.nixlore.dev>
+References: <475236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475522
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475236#issuecomment-3717139554
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b732299379165f0a5655b20b4ad39c1d9ea309a.
+Thanks for your report. Please continue the discussion in #383860.
