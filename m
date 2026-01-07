@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.pydantic: build offline documentation
-Date: Mon, 05 Jan 2026 00:09:38 +0000
-Message-ID: <448269.rc2660028555@nixpkgs.nixlore.dev>
-In-Reply-To: <448269.rc2659961725@nixpkgs.nixlore.dev>
-References: <448269@nixpkgs.nixlore.dev> <448269.rc2659961725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: install udev rules
+Date: Wed, 07 Jan 2026 22:42:52 +0000
+Message-ID: <448261.c3721117644@nixpkgs.nixlore.dev>
+In-Reply-To: <448261@nixpkgs.nixlore.dev>
+References: <448261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448269#discussion_r2660028555
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448261#issuecomment-3721117644
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-> @@ -84,6 +103,71 @@ buildPythonPackage rec {
-> [...]
-> +        tomli
-> +      ];
-> +
-> +      #  * Patch-out LLM plugin for mkdocs which is not packaged in nixpkgs.
-> +      #  * Patch-out social plugin that tries to download fonts from goodle.
-> +      #  * Patch upstream build system to get "pydantic-settings" documentation
-> +      #    from the source of another package, and not from github.
-> +      patchPhase = ''
-
-Updated.
+Hi @wentasah , I just found your PR after writing my own... Would you consider closing this one in favor of #477438? I patched some extra impure paths and tried to match the udev install script they provide.
