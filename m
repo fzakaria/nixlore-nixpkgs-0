@@ -1,29 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/python: document fixed-point arguments (#271387)
-Date: Wed, 07 Jan 2026 12:42:40 +0000
-Message-ID: <477149.rc2668284583@nixpkgs.nixlore.dev>
-In-Reply-To: <477149.rc2665621884@nixpkgs.nixlore.dev>
-References: <477149@nixpkgs.nixlore.dev> <477149.rc2665621884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable on darwin
+Date: Wed, 07 Jan 2026 12:50:11 +0000
+Message-ID: <477359.r3634717566@nixpkgs.nixlore.dev>
+In-Reply-To: <477359@nixpkgs.nixlore.dev>
+References: <477359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#discussion_r2668284583
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477359#pullrequestreview-3634717566
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -207,6 +207,45 @@ following are specific to `buildPythonPackage`:
-> [...]
-> +```
-> +
-> +See the [general documentation on fixed-point arguments](#chap-build-helpers-finalAttrs) for more details on the benefits of this pattern.
-> +
-> +NOTE: The following attributes, are not available in `finalAttrs`, but are available in `finalAttrs.passthru`:
-> +
-> +- `format`
-> +- `optional-dependencies`
-
-> I think the main argument against doing so is the desire to deprecate `overridePythonAttrs` entirely, in favor of exclusively using `overrideAttrs`:
-
-OK I see, I wasn't aware of that since I haven't read thoroughly all of #258246. I have revised the TODO comment a bit to reflect that.
+I think it probably makes sense to just commit the diff, like before, rather than individual patches, given that they don't seem very well organized (later ones undo/change things done in earlier ones).  Would make it easier to review the diff.
