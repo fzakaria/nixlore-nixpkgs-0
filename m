@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Wed, 07 Jan 2026 19:01:19 +0000
-Message-ID: <476727.merged.1767812479@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 19:01:36 +0000
+Message-ID: <476727.c3720328078@nixpkgs.nixlore.dev>
 In-Reply-To: <476727@nixpkgs.nixlore.dev>
 References: <476727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476727
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476727#issuecomment-3720328078
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 64172b89932be10b48868d45b3fecd30f736a826.
+Thanks for merging! This PR should be backported to staging-25.11
