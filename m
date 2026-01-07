@@ -1,59 +1,81 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scriptty: init at 0.1.0
-Date: Wed, 07 Jan 2026 21:22:24 +0000
-Message-ID: <477871.patch.8bae2394f068@nixpkgs.nixlore.dev>
-In-Reply-To: <477871@nixpkgs.nixlore.dev>
-References: <477871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-07
+Date: Wed, 07 Jan 2026 21:22:32 +0000
+Message-ID: <477795.r3636851892@nixpkgs.nixlore.dev>
+In-Reply-To: <477795@nixpkgs.nixlore.dev>
+References: <477795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477871/commits/8bae2394f068e51a4e7bed9d312d7777bd31dc34
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477795#pullrequestreview-3636851892
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scriptty/package.nix | 34 ++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/sc/scriptty/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/sc/scriptty/package.nix b/pkgs/by-name/sc/scriptty/package.nix
-new file mode 100644
-index 000000000000..f5b0b19ce7c7
---- /dev/null
-+++ b/pkgs/by-name/sc/scriptty/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "scriptty";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "justpresident";
-+    repo = "scriptty";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7ZjQT0XUoyc1Q2ZOI8hxnNABgFH+W79EF6JHYZ5k6Ko=";
-+  };
-+
-+  cargoHash = "sha256-4ie8e9R4RcVOxEpPyhT/WYUnd0UUK9D5lWGIMuKslCA=";
-+
-+  # Tests require a TTY to run
-+  doCheck = false;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Terminal Proxy Demo Engine";
-+    homepage = "https://github.com/justpresident/scriptty";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "scriptty";
-+  };
-+})
+## `nixpkgs-review` result for [#477795](https://github.com/NixOS/nixpkgs/pull/477795)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477795`
+Commit: [`84351d672b7eaa9e80a8d29c3237c6b461fd4e16`](https://github.com/NixOS/nixpkgs/commit/84351d672b7eaa9e80a8d29c3237c6b461fd4e16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84351d672b7eaa9e80a8d29c3237c6b461fd4e16..pull/477795/head))
+Merge: [`aedac2b29a3cee7e1ccf34a5143edee3b8baad36`](https://github.com/NixOS/nixpkgs/commit/aedac2b29a3cee7e1ccf34a5143edee3b8baad36)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20795183881
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.piper
+- yaziPlugins.projects
+- yaziPlugins.recycle-bin
+- yaziPlugins.restore
+- yaziPlugins.rich-preview
+- yaziPlugins.smart-filter
+- yaziPlugins.vcs-files
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.piper
+- yaziPlugins.projects
+- yaziPlugins.recycle-bin
+- yaziPlugins.restore
+- yaziPlugins.rich-preview
+- yaziPlugins.smart-filter
+- yaziPlugins.vcs-files
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.piper
+- yaziPlugins.projects
+- yaziPlugins.restore
+- yaziPlugins.rich-preview
+- yaziPlugins.smart-filter
+- yaziPlugins.vcs-files
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.piper
+- yaziPlugins.projects
+- yaziPlugins.restore
+- yaziPlugins.rich-preview
+- yaziPlugins.smart-filter
+- yaziPlugins.vcs-files
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
