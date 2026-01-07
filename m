@@ -1,59 +1,54 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sssd: fix pac support
-Date: Wed, 07 Jan 2026 16:11:02 +0000
-Message-ID: <477790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sssd: fix pac support
+Date: Wed, 07 Jan 2026 16:11:03 +0000
+Message-ID: <477790.patch.20cf8267faf5@nixpkgs.nixlore.dev>
+In-Reply-To: <477790@nixpkgs.nixlore.dev>
+References: <477790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477790/commits/20cf8267faf5e7c4ce568e203f99050338a873cc
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix PAC Responder support
-
-Tested & Validated
-
-nixosTests.sssd-ldap OK
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/sssd/default.nix            |  3 +++
+ .../linux/sssd/fix-kerberos-version.patch          | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/sssd/fix-kerberos-version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477790
-base-commit: a8432151caaa7fa743ad131052070d0ac9feec29
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index 1d1f61f7f612..e90a485c6e79 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -74,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # Fix Kerberos Support version for PAC responder
++    ./fix-kerberos-version.patch
++
+     (replaceVars ./fix-ldb-modules-path.patch {
+       inherit ldb;
+       out = null; # will be replaced in postPatch https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384899857
+diff --git a/pkgs/os-specific/linux/sssd/fix-kerberos-version.patch b/pkgs/os-specific/linux/sssd/fix-kerberos-version.patch
+new file mode 100644
+index 000000000000..3634f96a0f4a
+--- /dev/null
++++ b/pkgs/os-specific/linux/sssd/fix-kerberos-version.patch
+@@ -0,0 +1,14 @@
++diff --git a/src/external/pac_responder.m4 b/src/external/pac_responder.m4
++index 9072718..3501b6b 100644
++--- a/src/external/pac_responder.m4
+++++ b/src/external/pac_responder.m4
++@@ -23,7 +23,8 @@ then
++         Kerberos\ 5\ release\ 1.18* | \
++         Kerberos\ 5\ release\ 1.19* | \
++         Kerberos\ 5\ release\ 1.20* | \
++-        Kerberos\ 5\ release\ 1.21*)
+++        Kerberos\ 5\ release\ 1.21* | \
+++        Kerberos\ 5\ release\ 1.22*)
++             krb5_version_ok=yes
++             AC_MSG_RESULT([yes])
++             ;;
