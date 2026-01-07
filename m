@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lancedb: 0.26.0 -> 0.26.1
-Date: Wed, 07 Jan 2026 15:22:13 +0000
-Message-ID: <477772.patch.ddabf0541d21@nixpkgs.nixlore.dev>
-In-Reply-To: <477772@nixpkgs.nixlore.dev>
-References: <477772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] komikku: 1.98.0 -> 1.99.0
+Date: Wed, 07 Jan 2026 15:23:51 +0000
+Message-ID: <477773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477772/commits/ddabf0541d215229266dae267a290d25dc81dd4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lancedb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477231.
 
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index 2e3687d20549..67e143c824a1 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -42,21 +42,21 @@
- 
- buildPythonPackage rec {
-   pname = "lancedb";
--  version = "0.26.0";
-+  version = "0.26.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lancedb";
-     tag = "python-v${version}";
--    hash = "sha256-urOHHuPFce7Ms1EqjM4n72zx0APVrIQ1bLIkmrp/Dec=";
-+    hash = "sha256-yx4cwO7qRH9/1rW0UFz17HkvJ8utJynYoAHnN+wPpKw=";
-   };
- 
-   buildAndTestSubdir = "python";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-03p1mDsE//YafUGImB9xMqqUzKlBD9LCiV1RGP2L5lw=";
-+    hash = "sha256-ymoA/KKL7oLgp5u/NcXxbYfOueiKH+bpLxLcO+mn0Eo=";
-   };
- 
-   build-system = [ rustPlatform.maturinBuildHook ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477773
+base-commit: 27b0526b09ea36fba82c0569a27ff3d6438b333f
