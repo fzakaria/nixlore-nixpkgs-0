@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.tt-kmd: 2.5.0 -> 2.6.0
-Date: Wed, 07 Jan 2026 12:52:44 +0000
-Message-ID: <477731.patch.18e7cdb55020@nixpkgs.nixlore.dev>
-In-Reply-To: <477731@nixpkgs.nixlore.dev>
-References: <477731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imgw-pib: 1.6.1 -> 2.0.0
+Date: Wed, 07 Jan 2026 12:52:51 +0000
+Message-ID: <477704.c3718730726@nixpkgs.nixlore.dev>
+In-Reply-To: <477704@nixpkgs.nixlore.dev>
+References: <477704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477731/commits/18e7cdb55020642ef218eb8d9659bc074738bb8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477704#issuecomment-3718730726
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tt-kmd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/tt-kmd/default.nix b/pkgs/os-specific/linux/tt-kmd/default.nix
-index 68381cf302d7..fd84815df64e 100644
---- a/pkgs/os-specific/linux/tt-kmd/default.nix
-+++ b/pkgs/os-specific/linux/tt-kmd/default.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tt-kmd";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "tt-kmd";
-     tag = "ttkmd-${finalAttrs.version}";
--    hash = "sha256-edpBUXhWAtcmHAgNPMAomexXfuIIqRvGipnr30VvsPE=";
-+    hash = "sha256-MCfz5c42Jtm/SoTjyD+P5DgSzJy0T/VpwShuJNyPyTM=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477704`
+Commit: `6214df5a391a5021311746477668d251256c9308`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.imgw_pib
+- python313Packages.imgw-pib
+- python313Packages.imgw-pib.dist
+- python314Packages.imgw-pib
+- python314Packages.imgw-pib.dist
