@@ -1,15 +1,20 @@
-From: "tuxy" <tuxy@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-12-30 -> 0-unstable-2026-01-06
-Date: Wed, 07 Jan 2026 08:15:19 +0000
-Message-ID: <477634.c3717771357@nixpkgs.nixlore.dev>
-In-Reply-To: <477634@nixpkgs.nixlore.dev>
-References: <477634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-check: 2.0.4 -> 2.0.5
+Date: Wed, 07 Jan 2026 08:15:50 +0000
+Message-ID: <477656.r3633790052@nixpkgs.nixlore.dev>
+In-Reply-To: <477656@nixpkgs.nixlore.dev>
+References: <477656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477634#issuecomment-3717771357
-X-GitHub-Login: tuxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477656#pullrequestreview-3633790052
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested build on `{x86_,aarch}64-darwin` & `x86_64-linux`, looking good.
+Tested binary on `aarch64-darwin`, LGTM.
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>
