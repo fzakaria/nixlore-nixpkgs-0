@@ -1,43 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.eheimdigital: 1.4.0 -> 1.5.0
-Date: Wed, 07 Jan 2026 12:05:35 +0000
-Message-ID: <477719.patch.f80f7fe0363d@nixpkgs.nixlore.dev>
-In-Reply-To: <477719@nixpkgs.nixlore.dev>
-References: <477719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Wed, 07 Jan 2026 12:09:19 +0000
+Message-ID: <477589.rc2668187626@nixpkgs.nixlore.dev>
+In-Reply-To: <477589.patch.ee5b3e0592de@nixpkgs.nixlore.dev>
+References: <477589@nixpkgs.nixlore.dev> <477589.patch.ee5b3e0592de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477719/commits/f80f7fe0363d3244171fd4955726212067baa8dd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#discussion_r2668187626
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/autinerd/eheimdigital/compare/1.4.0...1.5.0
+> diff --git a/pkgs/by-name/pr/proteus/package.nix b/pkgs/by-name/pr/proteus/package.nix
+> @@ -50,7 +50,13 @@ stdenv.mkDerivation rec {
+>    env.NIX_CFLAGS_COMPILE = toString [
+>      # Support JACK output in the standalone application:
+>      "-DJUCE_JACK"
+> -    # Accommodate -flto:
 
-Changelog: https://codeberg.org/autinerd/eheimdigital/releases/tag/1.5.0
----
- pkgs/development/python-modules/eheimdigital/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/eheimdigital/default.nix b/pkgs/development/python-modules/eheimdigital/default.nix
-index da38c94c2b32..87e7eae541b0 100644
---- a/pkgs/development/python-modules/eheimdigital/default.nix
-+++ b/pkgs/development/python-modules/eheimdigital/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "eheimdigital";
--  version = "1.4.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitea {
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "autinerd";
-     repo = "eheimdigital";
-     tag = version;
--    hash = "sha256-skr5KEUQp3fSfTgTHPIxVdT8v9WnPp2NrzA+zhtudlg=";
-+    hash = "sha256-+11TtI9+hEGghKs9UeJRUTUpwA40OUmCp0vnuIH+Wn4=";
-   };
- 
-   build-system = [ hatchling ];
+@doronbehar @orivej  I originally got the flag idea and the comment from this package, so I changed the comment here as well.
