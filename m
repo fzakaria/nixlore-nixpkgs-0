@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
-Date: Wed, 07 Jan 2026 12:49:56 +0000
-Message-ID: <447752.rc2668309931@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 13:08:19 +0000
+Message-ID: <447752.rc2668378957@nixpkgs.nixlore.dev>
 In-Reply-To: <447752.rc2668252835@nixpkgs.nixlore.dev>
 References: <447752@nixpkgs.nixlore.dev> <447752.rc2668252835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2668309931
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#discussion_r2668378957
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        PPC_64K_PAGES = no;
 > +        PPC_4K_PAGES = yes;
 
-I didn't want to interfere with #419895 more than necessary, but yeah, we could drop those now if you want.
+Given that PR already has merge conflicts I say go for it :)
