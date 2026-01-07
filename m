@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Wed, 07 Jan 2026 17:50:26 +0000
-Message-ID: <476727.closed.1767808226@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 17:50:27 +0000
+Message-ID: <476727.reopened.1767808227@nixpkgs.nixlore.dev>
 In-Reply-To: <476727@nixpkgs.nixlore.dev>
 References: <476727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
