@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.3 -> 3.6.4
-Date: Wed, 07 Jan 2026 12:56:41 +0000
-Message-ID: <477727.c3718747699@nixpkgs.nixlore.dev>
-In-Reply-To: <477727@nixpkgs.nixlore.dev>
-References: <477727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Wed, 07 Jan 2026 12:57:06 +0000
+Message-ID: <477589.c3718749385@nixpkgs.nixlore.dev>
+In-Reply-To: <477589@nixpkgs.nixlore.dev>
+References: <477589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477727#issuecomment-3718747699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#issuecomment-3718749385
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JacoMalan1 wants to merge this PR.
+> > Will this hurt reproducibility?
+> 
+> Why would it?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+AFAIK, some optimizations could do this. For example, [CPython's LTO](https://wiki.nixos.org/wiki/Python#Performance) is only enabled on x86_64-linux. Not sure if we should do the same here as well.
