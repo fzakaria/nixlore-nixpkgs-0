@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher-unwrapped: 10.0.0 -> 10.0.1
-Date: Wed, 07 Jan 2026 07:10:15 +0000
-Message-ID: <477653.patch.d3c1a38341a9@nixpkgs.nixlore.dev>
-In-Reply-To: <477653@nixpkgs.nixlore.dev>
-References: <477653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokuwiki: fix caddy route rewrite for /_detail
+Date: Wed, 07 Jan 2026 07:10:46 +0000
+Message-ID: <477650.c3717607171@nixpkgs.nixlore.dev>
+In-Reply-To: <477650@nixpkgs.nixlore.dev>
+References: <477650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477653/commits/d3c1a38341a9f5712c15b116a72fffeaf3c40c56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477650#issuecomment-3717607171
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-index d7868a75f36e..d9cfd11c730c 100644
---- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prismlauncher-unwrapped";
--  version = "10.0.0";
-+  version = "10.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "PrismLauncher";
-     repo = "PrismLauncher";
-     tag = finalAttrs.version;
--    hash = "sha256-s3gMalc98lo8T+RZDZRO6AtV0Wf54wHo0/vmAss3dQE=";
-+    hash = "sha256-wQ8+9mo4R88da/ZZcBSSvVmznl1GxIso3eynyZhkh7g=";
-   };
- 
-   postUnpack = ''
+welcome to nixpkgs :) - Tagging maintainers for dokuwiki @1000101 @e1mo
