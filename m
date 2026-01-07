@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tucho" <tucho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.dep-scan: reuse src for test
-Date: Wed, 07 Jan 2026 03:01:21 +0000
-Message-ID: <475974.merged.1767754881@nixpkgs.nixlore.dev>
-In-Reply-To: <475974@nixpkgs.nixlore.dev>
-References: <475974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normalize: fix build on gcc15
+Date: Wed, 07 Jan 2026 05:02:18 +0000
+Message-ID: <475899.c3717328384@nixpkgs.nixlore.dev>
+In-Reply-To: <475899@nixpkgs.nixlore.dev>
+References: <475899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475974
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475899#issuecomment-3717328384
+X-GitHub-Login: tucho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d93db1271e961c481d3283a0831f426822303322.
+Thank you very much, @erichelgeson.
