@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/69] treewide: move python packages I maintain to finalAttrs
-Date: Wed, 07 Jan 2026 00:32:44 +0000
-Message-ID: <476981.rc2666694464@nixpkgs.nixlore.dev>
-In-Reply-To: <476981.patch.5b8e08b66bf0@nixpkgs.nixlore.dev>
-References: <476981@nixpkgs.nixlore.dev> <476981.patch.5b8e08b66bf0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: Package for Darwin
+Date: Wed, 07 Jan 2026 00:44:41 +0000
+Message-ID: <476601.rc2666712119@nixpkgs.nixlore.dev>
+In-Reply-To: <476601.rc2664954336@nixpkgs.nixlore.dev>
+References: <476601@nixpkgs.nixlore.dev> <476601.rc2664954336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476981#discussion_r2666694464
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476601#discussion_r2666712119
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywinbox/default.nix b/pkgs/development/python-modules/pywinbox/default.nix
-> @@ -12,15 +12,15 @@
+> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+> @@ -1,74 +1,18 @@
 > [...]
->    version = "0.7";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "Kalmat";
->      repo = "PyWinBox";
-> -    rev = "refs/tags/v${version}";
-> +    rev = "refs/tags/v${finalAttrs.version}";
+> -      '';
+> -    });
+> -
+> -    # needed for nix-update
+> -    inherit src;
+> -  };
+> +callPackage (if isDarwin then ./darwin.nix else ./linux.nix) {
+> +  inherit src version;
 
-Same.
+that's a good point!
