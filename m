@@ -1,15 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "darkyzhou" <darkyzhou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zizmor: 1.19.0 -> 1.20.0
-Date: Wed, 07 Jan 2026 16:40:28 +0000
-Message-ID: <477765.merged.1767804028@nixpkgs.nixlore.dev>
-In-Reply-To: <477765@nixpkgs.nixlore.dev>
-References: <477765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenraw: set meta.platforms to lib.platforms.linux
+Date: Wed, 07 Jan 2026 16:41:04 +0000
+Message-ID: <477781.rc2669194821@nixpkgs.nixlore.dev>
+In-Reply-To: <477781.rc2669014333@nixpkgs.nixlore.dev>
+References: <477781@nixpkgs.nixlore.dev> <477781.rc2669014333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477765
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477781#discussion_r2669194821
+X-GitHub-Login: darkyzhou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac6ce0643f7d28781b8352785ab7ead126cb597f.
+> diff --git a/pkgs/by-name/li/libopenraw/package.nix b/pkgs/by-name/li/libopenraw/package.nix
+> @@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
+>      platforms = [
+>        "x86_64-linux"
+>        "aarch64-linux"
+> +      "loongarch64-linux"
+>      ];
+
+Done. Sorry I misunderstood it.
