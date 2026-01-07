@@ -1,19 +1,31 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rumdl: 0.0.203 -> 0.0.213
-Date: Wed, 07 Jan 2026 00:59:32 +0000
-Message-ID: <477357.r3633003788@nixpkgs.nixlore.dev>
-In-Reply-To: <477357@nixpkgs.nixlore.dev>
-References: <477357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treemd: 0.5.4 -> 0.5.5
+Date: Wed, 07 Jan 2026 01:14:03 +0000
+Message-ID: <477545.c3716935758@nixpkgs.nixlore.dev>
+In-Reply-To: <477545@nixpkgs.nixlore.dev>
+References: <477545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477357#pullrequestreview-3633003788
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477545#issuecomment-3716935758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@yzhou216 wants to merge this PR.
 
-Rebuilt with `0.0.211` and ran successfully on `aarch64-darwin` :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzhou216 is a maintainer of all touched packages.
 
-Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
