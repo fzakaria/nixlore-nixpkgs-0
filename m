@@ -1,12 +1,12 @@
 From: "Carsen Klock" <carsenk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Update pkgs/by-name/ma/mactop/package.nix
-Date: Wed, 07 Jan 2026 09:59:03 +0000
-Message-ID: <477686.patch.9c2f38be72dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Update pkgs/by-name/ma/mactop/package.nix
+Date: Wed, 07 Jan 2026 09:59:04 +0000
+Message-ID: <477686.patch.66c92b3a84fa@nixpkgs.nixlore.dev>
 In-Reply-To: <477686@nixpkgs.nixlore.dev>
 References: <477686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686/commits/9c2f38be72dc8fa4e87a3c77a4cead99a3bb0a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477686/commits/66c92b3a84fabac5608fd39dcfbd517309ee27d9
 X-GitHub-Login: metaspartan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: İlkecan Bozdoğan <ilkecan@protonmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ma/mactop/package.nix b/pkgs/by-name/ma/mactop/package.nix
-index 2c203c91f3cb..64d2e8d21a4a 100644
+index 64d2e8d21a4a..cba55e127055 100644
 --- a/pkgs/by-name/ma/mactop/package.nix
 +++ b/pkgs/by-name/ma/mactop/package.nix
-@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "metaspartan";
-     repo = "mactop";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-J+ebxVV5aNTz0qtBkd8G4NX0EB7wWkWIIzS0h/jvQWI=";
-   };
- 
+@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "Terminal-based monitoring tool 'top' designed to display real-time metrics for Apple Silicon chips";
+     homepage = "https://github.com/metaspartan/mactop";
+-    changelog = "https://github.com/metaspartan/mactop/releases/tag/${src.tag}";
++    changelog = "https://github.com/metaspartan/mactop/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       natsukium
