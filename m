@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/41] sqlitestudio: 3.4.19 -> 3.4.20
-Date: Wed, 07 Jan 2026 03:35:42 +0000
-Message-ID: <477620.patch.b2607815ac3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/41] azure-storage-azcopy: 10.31.0 -> 10.31.1
+Date: Wed, 07 Jan 2026 03:35:43 +0000
+Message-ID: <477620.patch.2488d2358a7a@nixpkgs.nixlore.dev>
 In-Reply-To: <477620@nixpkgs.nixlore.dev>
 References: <477620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477620/commits/b2607815ac3c8d266187ccc771094a8a853169a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477620/commits/2488d2358a7aea3317c7a0cba48b25e2cca259b0
 X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/sqlitestudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azure-storage-azcopy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sq/sqlitestudio/package.nix b/pkgs/by-name/sq/sqlitestudio/package.nix
-index 99f44eeea9a8..8a2c54465eb8 100644
---- a/pkgs/by-name/sq/sqlitestudio/package.nix
-+++ b/pkgs/by-name/sq/sqlitestudio/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "sqlitestudio";
--  version = "3.4.19";
-+  version = "3.4.20";
+diff --git a/pkgs/by-name/az/azure-storage-azcopy/package.nix b/pkgs/by-name/az/azure-storage-azcopy/package.nix
+index 2efd6aa75085..dc0aa2d461ed 100644
+--- a/pkgs/by-name/az/azure-storage-azcopy/package.nix
++++ b/pkgs/by-name/az/azure-storage-azcopy/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildGoModule rec {
+   pname = "azure-storage-azcopy";
+-  version = "10.31.0";
++  version = "10.31.1";
  
    src = fetchFromGitHub {
-     owner = "pawelsalawa";
-     repo = "sqlitestudio";
-     rev = version;
--    hash = "sha256-zANk4mlCmdoPmmP7Fr9bGvCqn5Do7mOfJPSuG6hofrs=";
-+    hash = "sha256-bylfbfYpXrXRolPmTRHEDyq6fjF1quVwwzg6q2XRmac=";
+     owner = "Azure";
+     repo = "azure-storage-azcopy";
+     tag = "v${version}";
+-    hash = "sha256-5ZnQhaQScTK+jeoshwhheVF6//Jiosu7vMfi8s7bQJw=";
++    hash = "sha256-VB7bMbMzBl5ulrTNZIHdNYKx0vHeEYIJi4L50M8BY4M=";
    };
  
-   nativeBuildInputs = [
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-KhlFWo0MuukOtn95T/2ppw21fiGHrcV7CA7RYqK7frs=";
++  vendorHash = "sha256-Z9RAPIdCM5u30mpe5ozafse7ebUYiR8b0X6tqenXNvA=";
+ 
+   doCheck = false;
+ 
