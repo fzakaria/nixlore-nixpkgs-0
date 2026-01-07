@@ -1,31 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
-Date: Wed, 07 Jan 2026 16:26:28 +0000
-Message-ID: <477783.rc2669136843@nixpkgs.nixlore.dev>
-In-Reply-To: <477783.rc2669068812@nixpkgs.nixlore.dev>
-References: <477783@nixpkgs.nixlore.dev> <477783.rc2669068812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
+Date: Wed, 07 Jan 2026 16:27:16 +0000
+Message-ID: <477756.c3719691158@nixpkgs.nixlore.dev>
+In-Reply-To: <477756@nixpkgs.nixlore.dev>
+References: <477756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477783#discussion_r2669136843
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3719691158
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fzf-zsh-plugin";
-> +  version = "1.0.0-unstable-2025-12-15";
+> but it doesn't seem a good idea to me to switch to a fork
 
-The release description is  : 
-> Create a release version so this plugin can be added to [brew](https://brew.sh/) per https://github.com/unixorn/fzf-zsh-plugin/issues/118
-
-And all the installation instructions say to use the latest commit.
-So I thought it would be better to stay as close as possible to the official installation instructions.
+Version 1.3.1 was released in 2014. The fork from OpenROAD is at least updated to compile.
