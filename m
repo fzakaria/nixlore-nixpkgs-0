@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget2: 2.2.0 -> 2.2.1
-Date: Wed, 07 Jan 2026 20:24:00 +0000
-Message-ID: <477654.r3636667284@nixpkgs.nixlore.dev>
-In-Reply-To: <477654@nixpkgs.nixlore.dev>
-References: <477654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-delete-merged-branches: 7.5.0 -> 7.5.1
+Date: Wed, 07 Jan 2026 20:24:07 +0000
+Message-ID: <477676.r3636667594@nixpkgs.nixlore.dev>
+In-Reply-To: <477676@nixpkgs.nixlore.dev>
+References: <477676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477654#pullrequestreview-3636667284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477676#pullrequestreview-3636667594
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
