@@ -1,27 +1,15 @@
-From: "Arian-D" <Arian-D@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discordo: 0-unstable-2025-12-06 -> 0-unstable-2026-01-23
-Date: Wed, 07 Jan 2026 00:23:12 +0000
-Message-ID: <476153.rc2666673596@nixpkgs.nixlore.dev>
-In-Reply-To: <476153.rc2666645137@nixpkgs.nixlore.dev>
-References: <476153@nixpkgs.nixlore.dev> <476153.rc2666645137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libthai: 0.1.29 -> 0.1.30
+Date: Wed, 07 Jan 2026 02:07:36 +0000
+Message-ID: <476436.c3717043611@nixpkgs.nixlore.dev>
+In-Reply-To: <476436@nixpkgs.nixlore.dev>
+References: <476436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476153#discussion_r2666673596
-X-GitHub-Login: Arian-D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476436#issuecomment-3717043611
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
-> @@ -4,45 +4,33 @@
-> [...]
->    ];
->  
->    # Clipboard support on X11 and Wayland
-> -  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> -    makeWrapper
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> +    libx11
->    ];
-
-`wrapProgram` should work. You can try some small WMs like sway, dwl, river, etc if want to see if the path is being picked up. I run Niri and can test it on my end as well.
+@NixOS/nixpkgs-merge-bot merge
