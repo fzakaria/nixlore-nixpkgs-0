@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.21 -> 0.9.22
-Date: Wed, 07 Jan 2026 04:47:13 +0000
-Message-ID: <477432.c3717303128@nixpkgs.nixlore.dev>
-In-Reply-To: <477432@nixpkgs.nixlore.dev>
-References: <477432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: update links to the nixpkgs' source
+Date: Wed, 07 Jan 2026 04:57:30 +0000
+Message-ID: <477394.r3633346416@nixpkgs.nixlore.dev>
+In-Reply-To: <477394@nixpkgs.nixlore.dev>
+References: <477394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477432#issuecomment-3717303128
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477394#pullrequestreview-3633346416
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #477627
+Approved.
+
+ty!
+
+Reviewed-by: euank <euank@users.noreply.github.com>
