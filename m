@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-sdk-for-cpp.curl: 8.17.0 -> 8.18.0
-Date: Wed, 07 Jan 2026 19:15:39 +0000
-Message-ID: <477735.c3720382571@nixpkgs.nixlore.dev>
-In-Reply-To: <477735@nixpkgs.nixlore.dev>
-References: <477735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] prismlauncher: 9.4 -> 10.0.0
+Date: Wed, 07 Jan 2026 19:16:54 +0000
+Message-ID: <477841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477735#issuecomment-3720382571
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477841
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an absurd attribute to update curl with. I'll create a PR
+Bot-based backport to `release-25.11`, triggered by a label in #477362.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477841
+base-commit: dafafa4dbb149466c43f1a4ac1a5dcdee924d442
