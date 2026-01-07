@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plattenalbum: 2.4.0 -> 2.4.1
-Date: Wed, 07 Jan 2026 09:00:39 +0000
-Message-ID: <477673.patch.fda7ce7437d1@nixpkgs.nixlore.dev>
-In-Reply-To: <477673@nixpkgs.nixlore.dev>
-References: <477673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayscriber: 0.9.7 -> 0.9.8
+Date: Wed, 07 Jan 2026 09:03:47 +0000
+Message-ID: <477668.c3717920020@nixpkgs.nixlore.dev>
+In-Reply-To: <477668@nixpkgs.nixlore.dev>
+References: <477668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477673/commits/fda7ce7437d1c30e079f0fa00043da8ed4986f96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477668#issuecomment-3717920020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plattenalbum/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@leiserfg wants to merge this PR.
 
-diff --git a/pkgs/by-name/pl/plattenalbum/package.nix b/pkgs/by-name/pl/plattenalbum/package.nix
-index a445aa443445..65dfd33ce688 100644
---- a/pkgs/by-name/pl/plattenalbum/package.nix
-+++ b/pkgs/by-name/pl/plattenalbum/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "plattenalbum";
--  version = "2.4.0";
-+  version = "2.4.1";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "SoongNoonien";
-     repo = "plattenalbum";
-     tag = "v${version}";
--    hash = "sha256-zk0Cs+ZR5JEiuVgjcj2ykVbRBzp0p5VioZmHgcAHq/s=";
-+    hash = "sha256-k2rrXTYYrk8I8Rsy/vCiAkkcwP5LHcxzRLJrp2QAOpk=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: leiserfg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: leiserfg is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
