@@ -1,17 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.1.3 -> 1.1.6
-Date: Wed, 07 Jan 2026 23:10:13 +0000
-Message-ID: <477879.r3637145607@nixpkgs.nixlore.dev>
-In-Reply-To: <477879@nixpkgs.nixlore.dev>
-References: <477879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.29.0 -> 4.30.0
+Date: Wed, 07 Jan 2026 23:13:57 +0000
+Message-ID: <477897.merged.1767827637@nixpkgs.nixlore.dev>
+In-Reply-To: <477897@nixpkgs.nixlore.dev>
+References: <477897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477879#pullrequestreview-3637145607
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477897
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>
+Merged into master as d5e80917b777f3a58a5d87c58cb641a1f60c050a.
