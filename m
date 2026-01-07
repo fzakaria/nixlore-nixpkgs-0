@@ -1,45 +1,52 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 4.29.0 -> 4.30.0
-Date: Wed, 07 Jan 2026 22:55:58 +0000
-Message-ID: <477897.patch.1786b9b81d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <477897@nixpkgs.nixlore.dev>
-References: <477897@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_tetrio-desktop_9_=E2=86=92_10?=
+Date: Wed, 07 Jan 2026 22:57:14 +0000
+Message-ID: <477898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477897/commits/1786b9b81d3de8b47142444d5656da5ef71d87e7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477898
+X-GitHub-Login: ToRRent1812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StackExchange/dnscontrol/compare/v4.29.0...v4.30.0
+### Package name
 
-Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.30.0
+tetrio-desktop
+
+### Version in unstable
+
+10
+
+### Version in stable
+
+9
+
+### Reasoning for backport
+
+You can play tetr.io **only** on latest desktop version. Installing stable version forces player to download latest version from their website, so Unstable should be synced with stable.
+
+### Notify maintainers
+
+@huantianad 
+
 ---
- pkgs/by-name/dn/dnscontrol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/dn/dnscontrol/package.nix b/pkgs/by-name/dn/dnscontrol/package.nix
-index 4e30e94286e4..dc059e0fdcd7 100644
---- a/pkgs/by-name/dn/dnscontrol/package.nix
-+++ b/pkgs/by-name/dn/dnscontrol/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnscontrol";
--  version = "4.29.0";
-+  version = "4.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = "dnscontrol";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0MwDp2wu/K402It8nqMV+ihVg2eLAyb33Ceo9XLz4EQ=";
-+    hash = "sha256-SLcOG42Pd0RgDT98qNgceovDYbBvF0N7/ItkjBlEtLY=";
-   };
- 
--  vendorHash = "sha256-zeai1PySgsAK1zkV0Z4JIDTGU/mfqfOwmVdu34wd9w0=";
-+  vendorHash = "sha256-OsBVyWCPoVKBXmE/NH3r7KUH4TFCNkKu3LGJlW7dNqI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/477898
