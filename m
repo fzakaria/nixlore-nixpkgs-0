@@ -1,43 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/57] python3Packages.pykaleidescape: 2022.2.3 -> 1.1.1
-Date: Wed, 07 Jan 2026 18:10:16 +0000
-Message-ID: <477824.patch.7386e25c8152@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/57] python3Packages.pyportainer: 1.0.16 -> 1.0.22
+Date: Wed, 07 Jan 2026 18:10:17 +0000
+Message-ID: <477824.patch.ea9ede07204f@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/7386e25c815269dac3c444c6a1ab71124c2d7ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/ea9ede07204fc1ce413c0b7ac3d1b11f6853e69c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SteveEasley/pykaleidescape/compare/v2022.2.3...v1.1.1
+Diff: https://github.com/erwindouna/pyportainer/compare/v1.0.16...v1.0.22
 
-Changelog: https://github.com/SteveEasley/pykaleidescape/releases/tag/v1.1.1
+Changelog: https://github.com/erwindouna/pyportainer/releases/tag/v1.0.22
 ---
- pkgs/development/python-modules/pykaleidescape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyportainer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pykaleidescape/default.nix b/pkgs/development/python-modules/pykaleidescape/default.nix
-index b8d26ee2a909..92bff22c4e79 100644
---- a/pkgs/development/python-modules/pykaleidescape/default.nix
-+++ b/pkgs/development/python-modules/pykaleidescape/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pyportainer/default.nix b/pkgs/development/python-modules/pyportainer/default.nix
+index 40862ff174d8..b56e7674c12c 100644
+--- a/pkgs/development/python-modules/pyportainer/default.nix
++++ b/pkgs/development/python-modules/pyportainer/default.nix
+@@ -3,10 +3,10 @@
+   aresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   lib,
+   mashumaro,
+   orjson,
+-  poetry-core,
+   pytest-cov-stub,
+   pytestCheckHook,
+   syrupy,
+@@ -15,17 +15,17 @@
  
  buildPythonPackage rec {
-   pname = "pykaleidescape";
--  version = "2022.2.3";
-+  version = "1.1.1";
+   pname = "pyportainer";
+-  version = "1.0.16";
++  version = "1.0.22";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "SteveEasley";
-     repo = "pykaleidescape";
+   src = fetchFromGitHub {
+     owner = "erwindouna";
+     repo = "pyportainer";
      tag = "v${version}";
--    hash = "sha256-h5G7wV4Z+sf8Qq4GNFsp8DVDSgQgS0dLGf+DzK/egYM=";
-+    hash = "sha256-HhHlgQ94aPac6zRgXBSsHxXuAj2OnGdWkJHMOqTwKcI=";
+-    hash = "sha256-sLjNCSPzEtws6mzvVYRPUq/TsJ6q4Oui5li6L0uU/Qg=";
++    hash = "sha256-rbRXrfORFxU0ar4scmAA1Rgaaci5zHSceItTwOOTogQ=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     aiohttp
