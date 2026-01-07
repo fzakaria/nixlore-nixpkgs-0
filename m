@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: enable strictDeps
-Date: Wed, 07 Jan 2026 23:25:52 +0000
-Message-ID: <477782.merged.1767828352@nixpkgs.nixlore.dev>
-In-Reply-To: <477782@nixpkgs.nixlore.dev>
-References: <477782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: update on 2026-01-07
+Date: Wed, 07 Jan 2026 23:26:14 +0000
+Message-ID: <477806.merged.1767828374@nixpkgs.nixlore.dev>
+In-Reply-To: <477806@nixpkgs.nixlore.dev>
+References: <477806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477782
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477806
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 547c4327910c7296e95ec5da783ddcd6eb23b20a.
+Merged into master as ccd0383157db244e34f75cd1a1c78bb1da1ddfc5.
