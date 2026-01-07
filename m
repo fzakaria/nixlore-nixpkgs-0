@@ -1,43 +1,68 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/57] python3Packages.energyzero: 2.1.1 -> 4.0.1
-Date: Wed, 07 Jan 2026 18:10:09 +0000
-Message-ID: <477824.patch.a3e9813f2d1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/57] python313Packages.eternalegypt: 0.0.16 -> 0.0.18
+Date: Wed, 07 Jan 2026 18:10:10 +0000
+Message-ID: <477824.patch.4706a7749d18@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/a3e9813f2d1f2120a20b23d6d5ad6a371f20ed6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/4706a7749d1871f4437c9fb4cb3d8245a0277546
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/klaasnicolaas/python-energyzero/compare/v2.1.1...v4.0.1
-
-Changelog: https://github.com/klaasnicolaas/python-energyzero/releases/tag/v4.0.1
+Changelog: https://github.com/amelchio/eternalegypt/releases/tag/v0.0.18
 ---
- pkgs/development/python-modules/energyzero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/eternalegypt/default.nix    | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/energyzero/default.nix b/pkgs/development/python-modules/energyzero/default.nix
-index e7641538a784..576281b92091 100644
---- a/pkgs/development/python-modules/energyzero/default.nix
-+++ b/pkgs/development/python-modules/energyzero/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/eternalegypt/default.nix b/pkgs/development/python-modules/eternalegypt/default.nix
+index 914d51bb2bc5..94a0e404f3ab 100644
+--- a/pkgs/development/python-modules/eternalegypt/default.nix
++++ b/pkgs/development/python-modules/eternalegypt/default.nix
+@@ -4,31 +4,21 @@
+   attrs,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "energyzero";
--  version = "2.1.1";
-+  version = "4.0.1";
+   pname = "eternalegypt";
+-  version = "0.0.16";
++  version = "0.0.18";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "klaasnicolaas";
-     repo = "python-energyzero";
+   src = fetchFromGitHub {
+     owner = "amelchio";
+     repo = "eternalegypt";
      tag = "v${version}";
--    hash = "sha256-KOeYdTruD8AN/NkLEKKJDUB/JkOoQwfAMZkp/RvvUQE=";
-+    hash = "sha256-Tisng08X/jyNtT27qy1hH6qM6Nqho/X8bg1tFg1oIx8=";
+-    hash = "sha256-ubKepd3yBaoYrIUe5WCt1zd4CjvU7SeftOR+2cBaEf0=";
++    hash = "sha256-dS4APZWOI8im1Ls1A5750FedTWBy3UpXvJmYpd1po94=";
    };
  
-   postPatch = ''
+-  patches = [
+-    # https://github.com/amelchio/eternalegypt/pull/38
+-    (fetchpatch {
+-      name = "move-from-async_timeout.timeout-to-asyncio.timeout.patch";
+-      url = "https://github.com/amelchio/eternalegypt/commit/f496ae2d38b5d4a3f676310b5bb45c7c34b5262f.patch";
+-      hash = "sha256-8AHFEP/2yMeyoSWCxNyG+ARS7T40hkEwJ/rp9S8ouSE=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -44,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python API for Netgear LTE modems";
+     homepage = "https://github.com/amelchio/eternalegypt";
+-    changelog = "https://github.com/amelchio/eternalegypt/releases/tag/v${version}";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/amelchio/eternalegypt/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
