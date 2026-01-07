@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 7.0.6 -> 7.0.7
-Date: Wed, 07 Jan 2026 17:04:27 +0000
-Message-ID: <477796.c3719851383@nixpkgs.nixlore.dev>
-In-Reply-To: <477796@nixpkgs.nixlore.dev>
-References: <477796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-07
+Date: Wed, 07 Jan 2026 17:06:08 +0000
+Message-ID: <477795.c3719858018@nixpkgs.nixlore.dev>
+In-Reply-To: <477795@nixpkgs.nixlore.dev>
+References: <477795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477796#issuecomment-3719851383
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477795#issuecomment-3719858018
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 477795`
+Commit: `84351d672b7eaa9e80a8d29c3237c6b461fd4e16`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.piper
+- yaziPlugins.projects
+- yaziPlugins.recycle-bin
+- yaziPlugins.restore
+- yaziPlugins.rich-preview
+- yaziPlugins.smart-filter
+- yaziPlugins.vcs-files
