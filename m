@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openorienteering-mapper:_0.9.5_=E2=86=92_0.9.6?=
-Date: Wed, 07 Jan 2026 07:49:48 +0000
-Message-ID: <461708.merged.1767772188@nixpkgs.nixlore.dev>
-In-Reply-To: <461708@nixpkgs.nixlore.dev>
-References: <461708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: Ensure that backend dir is set
+Date: Wed, 07 Jan 2026 13:42:44 +0000
+Message-ID: <461562.r3634964204@nixpkgs.nixlore.dev>
+In-Reply-To: <461562@nixpkgs.nixlore.dev>
+References: <461562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461708
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461562#pullrequestreview-3634964204
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a81e6512a399e3be27aa5b8b31a2b954832037.
+Approved.
+
+I confirm this change fixes the runtime error when trying to use the whisper-cpp option in ffmpeg
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
