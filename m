@@ -1,36 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
-Date: Wed, 07 Jan 2026 16:07:15 +0000
-Message-ID: <477783.rc2669069807@nixpkgs.nixlore.dev>
-In-Reply-To: <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
-References: <477783@nixpkgs.nixlore.dev> <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus: patch lxc/rootfs directory to fix tmpfs-overlay
+Date: Wed, 07 Jan 2026 16:07:38 +0000
+Message-ID: <477631.c3719605629@nixpkgs.nixlore.dev>
+In-Reply-To: <477631@nixpkgs.nixlore.dev>
+References: <477631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477783#discussion_r2669069807
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477631#issuecomment-3719605629
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    install -D fzf-settings.zsh $out/share/zsh/${pname}/fzf-settings.zsh
-> +    install -D fzf-zsh-plugin.plugin.zsh $out/share/zsh/${pname}/fzf-zsh-plugin.plugin.zsh
-> +    mkdir -p $out/bin
-> +    cp -r bin/* $out/bin/
-> +  '';
+## `nixpkgs-review` result
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    install -D fzf-settings.zsh $out/share/zsh/${pname}/fzf-settings.zsh
-    install -D fzf-zsh-plugin.plugin.zsh $out/share/zsh/${pname}/fzf-zsh-plugin.plugin.zsh
-    mkdir -p $out/bin
-    cp -r bin/* $out/bin/
-    runHook postInstall
-  '';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477631 --additional-package incus.tests --additional-package incus-lts.tests`
+Commit: `1af136f785fb5e5da7a772cc8a3e4fd744994f6b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- incus
+- incus-lts.tests
+- incus.agent_loader
+- incus.doc
+- incus.tests
