@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peturh" <peturh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] cups: 2.4.15 -> 2.4.16
-Date: Sat, 03 Jan 2026 12:11:36 +0000
-Message-ID: <468820.c3707013702@nixpkgs.nixlore.dev>
-In-Reply-To: <468820@nixpkgs.nixlore.dev>
-References: <468820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.1.42 -> 2.2.44
+Date: Wed, 07 Jan 2026 12:17:47 +0000
+Message-ID: <468900.c3718607105@nixpkgs.nixlore.dev>
+In-Reply-To: <468900@nixpkgs.nixlore.dev>
+References: <468900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468820#issuecomment-3707013702
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468900#issuecomment-3718607105
+X-GitHub-Login: peturh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you'll already have better luck trying `staging-next-25.11` early than just applying the cups update.  One webengine done, for example: https://hydra.nixos.org/build/318285425
+I would love to get the 2.3 version, really cool stuff in it! 
+
+Thanks everyone for maintaining this. :heart:
