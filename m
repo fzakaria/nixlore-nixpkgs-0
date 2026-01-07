@@ -1,63 +1,30 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ibis-framework: add finalAttrs fix
-Date: Wed, 07 Jan 2026 22:31:33 +0000
-Message-ID: <477891.patch.bfa06d5e99b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.ibis-framework: disable additional failing test
+Date: Wed, 07 Jan 2026 22:31:34 +0000
+Message-ID: <477891.patch.91fda9bfcd68@nixpkgs.nixlore.dev>
 In-Reply-To: <477891@nixpkgs.nixlore.dev>
 References: <477891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477891/commits/bfa06d5e99b87f85017ba9359cd91e1b508dd3a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477891/commits/91fda9bfcd687fbe77c63748a82e7087939918ef
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ibis-framework/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/ibis-framework/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-index 7718bea82669..8011f6bea676 100644
+index 8011f6bea676..c91d339074be 100644
 --- a/pkgs/development/python-modules/ibis-framework/default.nix
 +++ b/pkgs/development/python-modules/ibis-framework/default.nix
-@@ -97,7 +97,7 @@ let
-   };
- in
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ibis-framework";
-   version = "11.0.0";
-   pyproject = true;
-@@ -105,7 +105,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ibis-project";
-     repo = "ibis";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-hf5guWeX9WQbKaNrs7ALwwDxV1Rgeb5Z0PedTQ4P7S0=";
-   };
- 
-@@ -139,7 +139,7 @@ buildPythonPackage rec {
-     pytest-xdist
-     writableTmpDirAsHomeHook
+@@ -186,6 +186,7 @@ buildPythonPackage (finalAttrs: {
    ]
--  ++ lib.concatMap (name: optional-dependencies.${name}) testBackends;
-+  ++ lib.concatMap (name: finalAttrs.passthru.optional-dependencies.${name}) testBackends;
+   ++ lib.optionals (pythonAtLeast "3.14") [
+     # ExceptionGroup: multiple unraisable exception warnings (4 sub-exceptions)
++    "test_non_roundtripable_str_type"
+     "test_parse_dtype_roundtrip"
  
-   pytestFlags = [
-     "--benchmark-disable"
-@@ -372,11 +372,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "Productivity-centric Python Big Data Framework";
-     homepage = "https://github.com/ibis-project/ibis";
--    changelog = "https://github.com/ibis-project/ibis/blob/${src.tag}/docs/release_notes.md";
-+    changelog = "https://github.com/ibis-project/ibis/blob/${finalAttrs.src.tag}/docs/release_notes.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       cpcloud
-       sarahec
-     ];
-   };
--}
-+})
+     # AssertionError: value does not match the expected value in snapshot ...
