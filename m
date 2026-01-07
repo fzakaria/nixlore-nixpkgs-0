@@ -1,29 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent: 0.16.5 -> 0.16.6
-Date: Wed, 07 Jan 2026 22:34:23 +0000
-Message-ID: <477889.c3721097799@nixpkgs.nixlore.dev>
-In-Reply-To: <477889@nixpkgs.nixlore.dev>
-References: <477889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
+Date: Wed, 07 Jan 2026 22:35:15 +0000
+Message-ID: <477589.r3637058611@nixpkgs.nixlore.dev>
+In-Reply-To: <477589@nixpkgs.nixlore.dev>
+References: <477589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477889#issuecomment-3721097799
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#pullrequestreview-3637058611
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 477889`
-Commit: `ad561ffcad44b16dcbed7f0bf4535bdc9bff6381`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- rtorrent
-- rtorrent.man
+Reviewed-by: PowerUser64 <PowerUser64@users.noreply.github.com>
