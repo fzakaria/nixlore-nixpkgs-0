@@ -1,39 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/57] home-assistant-custom-lovelace-modules.lg-webos-remote-control: 2.0.3 -> 2.0.4
-Date: Wed, 07 Jan 2026 18:10:46 +0000
-Message-ID: <477824.patch.2e54995c87b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/57] home-assistant-custom-lovelace-modules.navbar-card: 0.18.1 -> 1.3.0
+Date: Wed, 07 Jan 2026 18:10:47 +0000
+Message-ID: <477824.patch.5cb91bc39206@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/2e54995c87b7181f90651841b5de1d64142d6293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/5cb91bc39206d2f2dad118a98281f40b0f5b84e3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/madmicio/LG-WebOS-Remote-Control/compare/2.0.3...2.0.4
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.0.0
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.1.0
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.1.1
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.2.0
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.2.1
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.3.0
 ---
- .../lg-webos-remote-control/package.nix                       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/navbar-card/package.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/package.nix
-index 21a5e5fb99e6..680d00ea6ab2 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/lg-webos-remote-control/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
+index 1e79b62731be..1341511ebfa4 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
+@@ -9,13 +9,13 @@
  
- buildNpmPackage rec {
-   pname = "lg-webos-remote-control";
--  version = "2.0.3";
-+  version = "2.0.4";
+ let
+   pname = "navbar-card";
+-  version = "0.18.1";
++  version = "1.3.0";
  
    src = fetchFromGitHub {
-     owner = "madmicio";
-     repo = "LG-WebOS-Remote-Control";
-     rev = version;
--    hash = "sha256-ICOAi8q8dWrBFCv18JYSWc6MIwqxfDXOcc6kCKLGehs=";
-+    hash = "sha256-Da/43D2PPL7ElwukJ6VR+O/c3z1UPnxrDW4oMWbWwr0=";
+     owner = "joseluis9595";
+     repo = "lovelace-navbar-card";
+     tag = "v${version}";
+-    hash = "sha256-uw90tm8KI7tqZwMNaRuxuIKVXhCLe0wVNisk91jLwwk=";
++    hash = "sha256-lFsQPyIMhyVHCNwRiGXVu8bMvmlfCI7KTu2Hk90agIE=";
    };
  
-   npmDepsHash = "sha256-kN+i0ic1JWs6kqnAliiO4yVMDXwfZaQsRGKeV9A0MxE=";
+   # Create node_modules as a separate derivation
+@@ -57,7 +57,7 @@ let
+     # Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
+ 
+-    outputHash = "sha256-enQSr+HAnoIk2NiuKDx4fmFnIrG0tg23QImicQqDgpk=";
++    outputHash = "sha256-3IGzPEUPVnlD/K8a3Mp53vBEkTdlvrEYNpWCA/rIBwc=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
