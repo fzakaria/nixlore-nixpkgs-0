@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 10.7.5 -> 10.9.1
-Date: Wed, 07 Jan 2026 21:31:04 +0000
-Message-ID: <477429.merged.1767821464@nixpkgs.nixlore.dev>
-In-Reply-To: <477429@nixpkgs.nixlore.dev>
-References: <477429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shaderc: move to by-name, unvendor glslang, 2025.3 -> 2025.5
+Date: Wed, 07 Jan 2026 21:33:15 +0000
+Message-ID: <477464.r3636882260@nixpkgs.nixlore.dev>
+In-Reply-To: <477464@nixpkgs.nixlore.dev>
+References: <477464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477429
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477464#pullrequestreview-3636882260
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c950c3a9645f83beb3ca15f033671c4a8625dfa3.
+Approved.
+
+Changes look good to me, doing a build (of Ghostty)
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
