@@ -1,37 +1,23 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] neovim-unwrapped: add gettext for non glibc
-Date: Wed, 07 Jan 2026 15:45:49 +0000
-Message-ID: <477782.patch.b836497f2e93@nixpkgs.nixlore.dev>
-In-Reply-To: <477782@nixpkgs.nixlore.dev>
-References: <477782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtgreet: fix build
+Date: Wed, 07 Jan 2026 15:47:54 +0000
+Message-ID: <477582.rc2668996411@nixpkgs.nixlore.dev>
+In-Reply-To: <477582.patch.3ac850c25a51@nixpkgs.nixlore.dev>
+References: <477582@nixpkgs.nixlore.dev> <477582.patch.3ac850c25a51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477782/commits/b836497f2e93dfd6bcb646ad295fcc9b560ccf26
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477582#discussion_r2668996411
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libintl dependency not provided with strictDeps enabled, providing
-libintl for non glibc platforms
+> diff --git a/pkgs/by-name/qt/qtgreet/package.nix b/pkgs/by-name/qt/qtgreet/package.nix
+> @@ -34,7 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    buildInputs = [
+> -    kdePackages.wayqt
+> +    (kdePackages.wayqt.overrideAttrs (_: {
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index b794713dc0d3..5f64508fae60 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -145,6 +145,10 @@ stdenv.mkDerivation (
-     ++ lib.optionals finalAttrs.finalPackage.doCheck [
-       glibcLocales
-       procps
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.libc != "glibc") [
-+      # Provide libintl for non-glibc platforms
-+      gettext
-     ];
- 
-     doCheck = false;
+wayqt failed so instead of fixing wayqt, you override it here?
