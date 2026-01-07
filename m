@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heynote: 2.6.2 -> 2.7.0
-Date: Wed, 07 Jan 2026 23:14:15 +0000
-Message-ID: <477374.merged.1767827655@nixpkgs.nixlore.dev>
-In-Reply-To: <477374@nixpkgs.nixlore.dev>
-References: <477374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.go-nvim: add guihua-lua to dependencies
+Date: Wed, 07 Jan 2026 23:26:14 +0000
+Message-ID: <477519.merged.1767828374@nixpkgs.nixlore.dev>
+In-Reply-To: <477519@nixpkgs.nixlore.dev>
+References: <477519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477519
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd28266194243455f684a07987efc83c1ab312f0.
+Merged into master as 3743d1041b6df43762828f079f508cad7361d8d3.
