@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Modules.meson-python: prepare for structuredAttrs
-Date: Wed, 07 Jan 2026 20:26:30 +0000
-Message-ID: <474130.c3720647306@nixpkgs.nixlore.dev>
-In-Reply-To: <474130@nixpkgs.nixlore.dev>
-References: <474130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxengine-evo: 2.6.4 -> 2.6.5-1
+Date: Wed, 07 Jan 2026 20:26:58 +0000
+Message-ID: <474169.r3636676112@nixpkgs.nixlore.dev>
+In-Reply-To: <474169@nixpkgs.nixlore.dev>
+References: <474169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474130#issuecomment-3720647306
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474169#pullrequestreview-3636676112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I was actually using the implementation I just force-pushed for my latest rebuild (last week) and it worked. Is this the correct one?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
