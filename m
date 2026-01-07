@@ -1,132 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/57] python3Packages.bumble: init at 0.0.221
-Date: Wed, 07 Jan 2026 18:10:04 +0000
-Message-ID: <477824.patch.3c325972ac35@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/57] python3Packages.bleak: 1.1.1 -> 2.0.0
+Date: Wed, 07 Jan 2026 18:10:05 +0000
+Message-ID: <477824.patch.3e5d967a2c26@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/3c325972ac35007af95e53f9181ca40b39f4f0a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/3e5d967a2c26bfbf0d58b37c82475b5e99cf6431
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bumble/default.nix         | 93 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 95 insertions(+)
- create mode 100644 pkgs/development/python-modules/bumble/default.nix
+Diff: https://github.com/hbldh/bleak/compare/v1.1.1...v2.0.0
 
-diff --git a/pkgs/development/python-modules/bumble/default.nix b/pkgs/development/python-modules/bumble/default.nix
-new file mode 100644
-index 000000000000..005f6317713f
---- /dev/null
-+++ b/pkgs/development/python-modules/bumble/default.nix
-@@ -0,0 +1,93 @@
-+{
-+  aiohttp,
-+  appdirs,
-+  buildPythonPackage,
-+  click,
-+  cryptography,
-+  fetchFromGitHub,
-+  grpcio,
-+  humanize,
-+  lib,
-+  libusb-package,
-+  libusb1,
-+  platformdirs,
-+  prettytable,
-+  prompt-toolkit,
-+  protobuf,
-+  pyee,
-+  pyserial,
-+  pyserial-asyncio,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pyusb,
-+  setuptools,
-+  setuptools-scm,
-+  tomli,
-+  websockets,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "bumble";
-+  version = "0.0.221";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "bumble";
-+    tag = "v${version}";
-+    hash = "sha256-GCcvbYLHChvrsQuhFjeYnncjrzFqOlmL+LlG7t2iAkE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "libusb-package"
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+    appdirs
-+    click
-+    cryptography
-+    grpcio
-+    humanize
-+    libusb-package
-+    libusb1
-+    platformdirs
-+    prettytable
-+    prompt-toolkit
-+    protobuf
-+    pyee
-+    pyserial
-+    pyserial-asyncio
-+    pyusb
-+    tomli
-+    websockets
-+  ];
-+
-+  pythonImportsCheck = [ "bumble" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [ "--asyncio-mode=auto" ];
-+
-+  disabledTests = [
-+    # tests require networking
-+    "test_android_netsim_connection"
-+    "test_open_transport_with_metadata"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/google/bumble/releases/tag/${src.tag}";
-+    description = "Bluetooth Stack for Apps, Emulation, Test and Experimentation";
-+    homepage = "https://github.com/google/bumble";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad35132d2799..14db6d1d9a1b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2317,6 +2317,8 @@ self: super: with self; {
+Changelog: https://github.com/hbldh/bleak/blob/v2.0.0/CHANGELOG.rst
+---
+ pkgs/development/python-modules/bleak/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+index 3351fe872a8b..cf73031fa5a3 100644
+--- a/pkgs/development/python-modules/bleak/default.nix
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -4,10 +4,12 @@
+   async-timeout,
+   bluez,
+   buildPythonPackage,
++  bumble,
+   dbus-fast,
+   fetchFromGitHub,
+   poetry-core,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   typing-extensions,
+@@ -18,16 +20,14 @@
  
-   buildstream-plugins = callPackage ../development/python-modules/buildstream-plugins { };
+ buildPythonPackage rec {
+   pname = "bleak";
+-  version = "1.1.1";
++  version = "2.0.0";
+   pyproject = true;
  
-+  bumble = callPackage ../development/python-modules/bumble { };
-+
-   bump-my-version = callPackage ../development/python-modules/bump-my-version { };
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "hbldh";
+     repo = "bleak";
+     tag = "v${version}";
+-    hash = "sha256-z0Mxr1pUQWNEK01PKMV/CzpW+GeCRcv/+9BADts1FuU=";
++    hash = "sha256-UrKJoEyLa75HMCOgxmOqJi1z+32buMra+dwVe5qbBds=";
+   };
  
-   bump2version = callPackage ../development/python-modules/bump2version { };
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+@@ -56,7 +56,9 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    bumble
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 
