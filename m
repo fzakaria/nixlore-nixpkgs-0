@@ -1,19 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shaderc: move to by-name, unvendor glslang, 2025.3 -> 2025.5
-Date: Wed, 07 Jan 2026 21:33:15 +0000
-Message-ID: <477464.r3636882260@nixpkgs.nixlore.dev>
-In-Reply-To: <477464@nixpkgs.nixlore.dev>
-References: <477464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.7 -> 26.5.0
+Date: Wed, 07 Jan 2026 21:40:14 +0000
+Message-ID: <477407.r3636900329@nixpkgs.nixlore.dev>
+In-Reply-To: <477407@nixpkgs.nixlore.dev>
+References: <477407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477464#pullrequestreview-3636882260
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477407#pullrequestreview-3636900329
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes look good to me, doing a build (of Ghostty)
+Works for me.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
