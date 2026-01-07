@@ -1,37 +1,51 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-sdk: add license to be in complaince
-Date: Wed, 07 Jan 2026 13:37:57 +0000
-Message-ID: <477742.c3718942454@nixpkgs.nixlore.dev>
-In-Reply-To: <477742@nixpkgs.nixlore.dev>
-References: <477742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercure: 0.20.2 -> 0.21.6
+Date: Wed, 07 Jan 2026 13:40:53 +0000
+Message-ID: <477741.c3718954640@nixpkgs.nixlore.dev>
+In-Reply-To: <477741@nixpkgs.nixlore.dev>
+References: <477741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477742#issuecomment-3718942454
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477741#issuecomment-3718954640
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**To note: I am not a lawyer, please take my advice with a grain of salt. If you need advice please go look for a professionally trained lawyer.**
+## `nixpkgs-review` result
 
-Under the agreement the apple-sdk is defined as apple software.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-###  Under 2.4 Copies:
-```
-You agree to retain and reproduce in full the Apple copyright, 
-disclaimers and other proprietary notices (as they appear in the Apple Software and Documentation provided)
-in all copies of the Apple Software and Documentation that
-You are permitted to make under this Agreement.
-```
+Command: `nixpkgs-review pr 477741`
+Commit: [`d807cf2ebf2bd9f9a1fd87822a7433631899f00f`](https://github.com/NixOS/nixpkgs/commit/d807cf2ebf2bd9f9a1fd87822a7433631899f00f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d807cf2ebf2bd9f9a1fd87822a7433631899f00f..pull/477741/head))
+Merge: [`06b93448864ddae78bc255d92f277f6571e6d56a`](https://github.com/NixOS/nixpkgs/commit/06b93448864ddae78bc255d92f277f6571e6d56a)
 
-Which this clearly broke.
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20783042043
 
-### But also at 2.6 No Other Permitted Uses:
-```
-Except as otherwise set forth in this Agreement, You agree not to rent, lease,
-lend, upload to or host on any website or server, sell, redistribute, 
-or sublicense the Apple Software, Apple Certificates, 
-or any Services, in whole or in part, or to enable others to do so.
-```
+---
+### `x86_64-linux`
 
-We might need to look into about the redistribution terms of this.
+  :white_check_mark: 1 package built:
+
+- mercure
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mercure
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mercure
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mercure
