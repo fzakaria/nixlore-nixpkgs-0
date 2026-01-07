@@ -1,105 +1,15 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ossim: init at 2.12.0
-Date: Wed, 07 Jan 2026 15:23:57 +0000
-Message-ID: <477774.patch.e6d4e167569f@nixpkgs.nixlore.dev>
-In-Reply-To: <477774@nixpkgs.nixlore.dev>
-References: <477774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: init at 0.10.1
+Date: Wed, 07 Jan 2026 15:25:07 +0000
+Message-ID: <477753.merged.1767799507@nixpkgs.nixlore.dev>
+In-Reply-To: <477753@nixpkgs.nixlore.dev>
+References: <477753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477774/commits/e6d4e167569fb2350809bc04a18b3bd20df216bf
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477753
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/ossim/package.nix | 80 +++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/os/ossim/package.nix
-
-diff --git a/pkgs/by-name/os/ossim/package.nix b/pkgs/by-name/os/ossim/package.nix
-new file mode 100644
-index 000000000000..961515c2bff7
---- /dev/null
-+++ b/pkgs/by-name/os/ossim/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  makeWrapper,
-+  curl,
-+  freetype,
-+  geos,
-+  jsoncpp,
-+  libgeotiff,
-+  libjpeg,
-+  libtiff,
-+  proj,
-+  sqlite,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ossim";
-+  version = "2.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ossimlabs";
-+    repo = "ossim";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nVQN+XnCYpVQSkgKsolqbR3KtPGTkvpym4cDl7IqjUc=";
-+  };
-+
-+  patches = [
-+    # Fixed build error gcc version 15.0.1
-+    (fetchpatch {
-+      url = "https://github.com/ossimlabs/ossim/commit/13b9fa9ae54f79a7e7728408de6246e00d38f399.patch";
-+      hash = "sha256-AKzOT+JurB/54gvzn2a5amw+uIupaNxssnEhc8CSfPM=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'GET_GIT_REVISION()' "" \
-+      --replace-fail 'OSSIM_GIT_REVISION_NUMBER "UNKNOWN"' 'OSSIM_GIT_REVISION_NUMBER "${finalAttrs.version}"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    freetype
-+    geos
-+    jsoncpp
-+    libgeotiff
-+    libjpeg
-+    libtiff
-+    proj
-+    sqlite
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_OSSIM_TESTS" false)
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
-+  ];
-+
-+  postInstall = ''
-+    for binary in $out/bin/ossim-*; do
-+      wrapProgram $binary \
-+        --prefix LD_LIBRARY_PATH ":" $out/lib
-+    done
-+  '';
-+
-+  meta = {
-+    description = "Open Source Software Image Map library";
-+    homepage = "https://github.com/ossimlabs/ossim";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.geospatial ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Merged into master as ebbf7e30a85c8453e4e4ea138052f5f66534d5ca.
