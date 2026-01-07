@@ -1,27 +1,15 @@
-From: "yuri-becker" <yuri-becker@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: Package for Darwin
-Date: Wed, 07 Jan 2026 13:34:16 +0000
-Message-ID: <476601.rc2668485224@nixpkgs.nixlore.dev>
-In-Reply-To: <476601.rc2664954336@nixpkgs.nixlore.dev>
-References: <476601@nixpkgs.nixlore.dev> <476601.rc2664954336@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5Fgit:_22.0.0-unstable-2025-12-28_?= =?utf-8?q?->_22.0.0-unstable-2026-=E2=80=A6?=
+Date: Wed, 07 Jan 2026 13:38:35 +0000
+Message-ID: <477055.c3718945860@nixpkgs.nixlore.dev>
+In-Reply-To: <477055@nixpkgs.nixlore.dev>
+References: <477055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476601#discussion_r2668485224
-X-GitHub-Login: yuri-becker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477055#issuecomment-3718945860
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-> @@ -1,74 +1,18 @@
-> [...]
-> -      '';
-> -    });
-> -
-> -    # needed for nix-update
-> -    inherit src;
-> -  };
-> +callPackage (if isDarwin then ./darwin.nix else ./linux.nix) {
-> +  inherit src version;
-
-Argh, ignore my last comment (have a flu and my brain only works at 50% 😅 ).
+Small mistake in the commit message. "4" should be "04".
