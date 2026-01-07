@@ -1,31 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: 1.4.7 -> 1.4.10
-Date: Wed, 07 Jan 2026 21:19:07 +0000
-Message-ID: <477023.c3720856896@nixpkgs.nixlore.dev>
-In-Reply-To: <477023@nixpkgs.nixlore.dev>
-References: <477023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-anywhere: init at v1.0.0
+Date: Wed, 07 Jan 2026 21:19:32 +0000
+Message-ID: <476876.c3720858015@nixpkgs.nixlore.dev>
+In-Reply-To: <476876@nixpkgs.nixlore.dev>
+References: <476876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477023#issuecomment-3720856896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476876#issuecomment-3720858015
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarcasticadmin wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 476876`
+Commit: `57bc601e839b717a6c44fa5780d687a43577de62`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- emacs-anywhere
+- nixpkgs-manual
