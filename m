@@ -1,19 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20250905 -> 20260105
-Date: Wed, 07 Jan 2026 20:14:47 +0000
-Message-ID: <477122.r3636641517@nixpkgs.nixlore.dev>
-In-Reply-To: <477122@nixpkgs.nixlore.dev>
-References: <477122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.go-nvim: add guihua-lua to dependencies
+Date: Wed, 07 Jan 2026 20:21:36 +0000
+Message-ID: <477519.rc2669959515@nixpkgs.nixlore.dev>
+In-Reply-To: <477519.patch.b07fb014ea5b@nixpkgs.nixlore.dev>
+References: <477519@nixpkgs.nixlore.dev> <477519.patch.b07fb014ea5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477122#pullrequestreview-3636641517
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477519#discussion_r2669959515
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1399,6 +1402,25 @@ assertNoAdditions {
+> [...]
+> +    dependencies = [ self.nvim-treesitter ];
+> +
+> +    buildPhase = ''
+> +      runHook preBuild
+> +
+> +      pushd lua/fzy
+> +      make
+> +      popd
 
-LGTM
+I liked it more how @khaneliman did it. Much better than separating it into its own derivation and having a lot of boilerplate
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/477806#discussion_r2669448978
