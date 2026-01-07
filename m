@@ -1,17 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
-Date: Wed, 07 Jan 2026 15:38:44 +0000
-Message-ID: <477756.c3719481659@nixpkgs.nixlore.dev>
-In-Reply-To: <477756@nixpkgs.nixlore.dev>
-References: <477756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lla: 0.5.0 -> 0.5.3, fix build
+Date: Wed, 07 Jan 2026 15:39:07 +0000
+Message-ID: <477630.rc2668965752@nixpkgs.nixlore.dev>
+In-Reply-To: <477630.rc2668959834@nixpkgs.nixlore.dev>
+References: <477630@nixpkgs.nixlore.dev> <477630.rc2668959834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3719481659
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477630#discussion_r2668965752
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure why you added me as a reviewer since I'm not a maintainer, but it doesn't seem a good idea to me to switch to a fork
+> diff --git a/pkgs/by-name/ll/lla/package.nix b/pkgs/by-name/ll/lla/package.nix
 
-There were two reviewers suggested in the corner top right. Sorry about that. I converted this PR to a draft since it is WIP.
+Also a lot of other stuff: https://github.com/search?q=repo%3Achaqchase%2Flla%20Command%3A%3Anew&type=code
