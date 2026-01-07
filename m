@@ -1,27 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 2025.09.2+418 -> 2026.01.0+392
-Date: Wed, 07 Jan 2026 18:52:54 +0000
-Message-ID: <477606.c3720296014@nixpkgs.nixlore.dev>
-In-Reply-To: <477606@nixpkgs.nixlore.dev>
-References: <477606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 22.34.1 -> 22.34.2
+Date: Wed, 07 Jan 2026 18:54:06 +0000
+Message-ID: <477771.merged.1767812046@nixpkgs.nixlore.dev>
+In-Reply-To: <477771@nixpkgs.nixlore.dev>
+References: <477771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477606#issuecomment-3720296014
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477771
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting this now, no idea what it comes from 
-
-```
-[ 42%] Linking CXX executable rpostback
-Undefined symbols for architecture arm64:
-  "_OBJC_CLASS_$_NSNumber", referenced from:
-      objc-class-ref in librstudio-core.a(Keychain.mm.o)
-ld: symbol(s) not found for architecture arm64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [src/cpp/session/postback/CMakeFiles/rpostback.dir/build.make:140: src/cpp/session/postback/rpostback] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1634: src/cpp/session/postback/CMakeFiles/rpostback.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-```
+Merged into master as f944b9cd27ef2ec1eb4a60dcee793f574de1f049.
