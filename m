@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prow: 0-unstable-2025-12-23 -> 0-unstable-2026-01-26
-Date: Wed, 07 Jan 2026 19:09:11 +0000
-Message-ID: <477838.patch.ab0be2311718@nixpkgs.nixlore.dev>
-In-Reply-To: <477838@nixpkgs.nixlore.dev>
-References: <477838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openjfx17: build with gradle_8
+Date: Wed, 07 Jan 2026 19:09:59 +0000
+Message-ID: <477839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477838/commits/ab0be2311718bef320c22b5bf67b29dd2611fc47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477839
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prow/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477305.
 
-diff --git a/pkgs/by-name/pr/prow/package.nix b/pkgs/by-name/pr/prow/package.nix
-index 5f4a86ebebf4..0d8756e802de 100644
---- a/pkgs/by-name/pr/prow/package.nix
-+++ b/pkgs/by-name/pr/prow/package.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule rec {
-   pname = "prow";
--  version = "0-unstable-2025-12-23";
--  rev = "f0341d7b566080979b11661dc61a98f64db0d028";
-+  version = "0-unstable-2026-01-26";
-+  rev = "a0e74f2f7661a5ce8ecae738314ec0b4d4a182b0";
- 
-   src = fetchFromGitHub {
-     inherit rev;
- 
-     owner = "kubernetes-sigs";
-     repo = "prow";
--    hash = "sha256-V0tdABcZ/ob3duUkKbdcLn4AyOA8um7WkcohoH5J/pQ=";
-+    hash = "sha256-EKWd0G6ONOWNYZCyp4UlY4lalfhB27sV5HwkKmyRscs=";
-   };
- 
--  vendorHash = "sha256-/ZAnYxUHHq+tqk0hcJrt6ZrpDDRqyLITWGL/hgW4A6A=";
-+  vendorHash = "sha256-Pv9LznRh7Nzm74gMKT2Q/VLIMIIc93en0qX6YA6TwK4=";
- 
-   # doCheck = false;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477839
+base-commit: dafafa4dbb149466c43f1a4ac1a5dcdee924d442
