@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.zha: 0.0.81 -> 0.0.83
-Date: Wed, 07 Jan 2026 12:30:29 +0000
-Message-ID: <477715.c3718648969@nixpkgs.nixlore.dev>
-In-Reply-To: <477715@nixpkgs.nixlore.dev>
-References: <477715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfuse3: 3.4.1 -> 3.4.2
+Date: Wed, 07 Jan 2026 12:30:50 +0000
+Message-ID: <477708.c3718650631@nixpkgs.nixlore.dev>
+In-Reply-To: <477708@nixpkgs.nixlore.dev>
+References: <477708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477715#issuecomment-3718648969
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477708#issuecomment-3718650631
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,73 +16,38 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 477715`
-Commit: `83fec9d2483db3e702d68148d37a51c031dc26e9`
+Command: `nixpkgs-review pr 477708`
+Commit: `048f51357e20206fa0c485587075f56874d763c6`
 
 ---
 ### `x86_64-linux`
 
-  :x: 22 packages failed to build:
+  :white_check_mark: 27 packages built:
 
-- python314Packages.bellows
-- python314Packages.bellows.dist
-- python314Packages.universal-silabs-flasher
-- python314Packages.universal-silabs-flasher.dist
-- python314Packages.zha
-- python314Packages.zha-quirks
-- python314Packages.zha-quirks.dist
-- python314Packages.zha.dist
-- python314Packages.zigpy
-- python314Packages.zigpy-cc
-- python314Packages.zigpy-cc.dist
-- python314Packages.zigpy-deconz
-- python314Packages.zigpy-deconz.dist
-- python314Packages.zigpy-xbee
-- python314Packages.zigpy-xbee.dist
-- python314Packages.zigpy-zboss
-- python314Packages.zigpy-zboss.dist
-- python314Packages.zigpy-zigate
-- python314Packages.zigpy-zigate.dist
-- python314Packages.zigpy-znp
-- python314Packages.zigpy-znp.dist
-- python314Packages.zigpy.dist
-
-  :white_check_mark: 37 packages built:
-
-- home-assistant-component-tests.hassio
-- home-assistant-component-tests.homeassistant_connect_zbt2
-- home-assistant-component-tests.homeassistant_green
-- home-assistant-component-tests.homeassistant_hardware
-- home-assistant-component-tests.homeassistant_sky_connect
-- home-assistant-component-tests.homeassistant_yellow
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.zha
-- home-assistant-custom-components.xiaomi_gateway3
-- python313Packages.bellows
-- python313Packages.bellows.dist
-- python313Packages.looptime
-- python313Packages.looptime.dist
-- python313Packages.universal-silabs-flasher
-- python313Packages.universal-silabs-flasher.dist
-- python313Packages.zha
-- python313Packages.zha-quirks
-- python313Packages.zha-quirks.dist
-- python313Packages.zha.dist
-- python313Packages.zigpy
-- python313Packages.zigpy-cc
-- python313Packages.zigpy-cc.dist
-- python313Packages.zigpy-deconz
-- python313Packages.zigpy-deconz.dist
-- python313Packages.zigpy-xbee
-- python313Packages.zigpy-xbee.dist
-- python313Packages.zigpy-zboss
-- python313Packages.zigpy-zboss.dist
-- python313Packages.zigpy-zigate
-- python313Packages.zigpy-zigate.dist
-- python313Packages.zigpy-znp
-- python313Packages.zigpy-znp.dist
-- python313Packages.zigpy.dist
-- python314Packages.looptime
-- python314Packages.looptime.dist
-- zigpy-cli
-- zigpy-cli.dist
+- borgbackup
+- borgbackup.dist
+- borgbackup.doc
+- borgbackup.man
+- borgmatic
+- borgmatic.dist
+- deja-dup
+- emborg (python313Packages.emborg)
+- emborg.dist (python313Packages.emborg.dist)
+- pika-backup
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python313Packages.pyfuse3
+- python313Packages.pyfuse3.dist
+- python314Packages.emborg
+- python314Packages.emborg.dist
+- python314Packages.pyfuse3
+- python314Packages.pyfuse3.dist
+- rmfuse
+- rmfuse.dist
+- s3ql
+- s3ql.dist
+- vorta
+- vorta.dist
+- weblate
+- weblate.dist
+- weblate.static
