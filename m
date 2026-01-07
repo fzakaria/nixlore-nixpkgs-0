@@ -1,19 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: juce_recommended_lto_flags -> ffat-lto-objects
-Date: Wed, 07 Jan 2026 12:57:06 +0000
-Message-ID: <477589.c3718749385@nixpkgs.nixlore.dev>
-In-Reply-To: <477589@nixpkgs.nixlore.dev>
-References: <477589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytibber: 0.34.0 -> 0.34.1
+Date: Wed, 07 Jan 2026 12:57:54 +0000
+Message-ID: <477710.r3634762046@nixpkgs.nixlore.dev>
+In-Reply-To: <477710@nixpkgs.nixlore.dev>
+References: <477710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477589#issuecomment-3718749385
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477710#pullrequestreview-3634762046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Will this hurt reproducibility?
-> 
-> Why would it?
+Approved.
 
-AFAIK, some optimizations could do this. For example, [CPython's LTO](https://wiki.nixos.org/wiki/Python#Performance) is only enabled on x86_64-linux. Not sure if we should do the same here as well.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
