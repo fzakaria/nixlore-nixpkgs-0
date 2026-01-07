@@ -1,15 +1,27 @@
-From: "mattkang" <mattkang@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: 0.6.4 -> 0.8.0
-Date: Wed, 07 Jan 2026 03:21:24 +0000
-Message-ID: <474301.c3717168285@nixpkgs.nixlore.dev>
-In-Reply-To: <474301@nixpkgs.nixlore.dev>
-References: <474301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.12.5 -> 0.13.0
+Date: Wed, 07 Jan 2026 03:31:48 +0000
+Message-ID: <474524.rc2666943137@nixpkgs.nixlore.dev>
+In-Reply-To: <474524.rc2659707359@nixpkgs.nixlore.dev>
+References: <474524@nixpkgs.nixlore.dev> <474524.rc2659707359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474301#issuecomment-3717168285
-X-GitHub-Login: mattkang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474524#discussion_r2666943137
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 Done! Thanks
+> diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+> @@ -42,39 +56,69 @@
+> [...]
+> +    hash = "sha256-yRQMk9STf9/bykWauoZVh6CY95A0VfgC5xuHi8a87g4=";
+>      fetchSubmodules = true;
+> +
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse --abbrev-ref HEAD > $out/BRANCH
+> +      git rev-parse --short HEAD > $out/COMMIT
+
+I changed to use --short=8
