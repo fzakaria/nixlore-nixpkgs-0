@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.158.0 -> 0.159.0
-Date: Wed, 07 Jan 2026 21:15:30 +0000
-Message-ID: <477788.r3636832854@nixpkgs.nixlore.dev>
-In-Reply-To: <477788@nixpkgs.nixlore.dev>
-References: <477788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twilio-cli: 6.2.2 -> 6.2.3
+Date: Wed, 07 Jan 2026 21:16:12 +0000
+Message-ID: <477734.r3636834591@nixpkgs.nixlore.dev>
+In-Reply-To: <477734@nixpkgs.nixlore.dev>
+References: <477734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477788#pullrequestreview-3636832854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477734#pullrequestreview-3636834591
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
