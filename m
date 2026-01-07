@@ -1,25 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gophernicus: init at 3.1.1 with nixos module
-Date: Sun, 04 Jan 2026 16:55:33 +0000
-Message-ID: <443747.rc2659793645@nixpkgs.nixlore.dev>
-In-Reply-To: <443747.rc2443587101@nixpkgs.nixlore.dev>
-References: <443747@nixpkgs.nixlore.dev> <443747.rc2443587101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: 9 -> 10
+Date: Wed, 07 Jan 2026 23:02:13 +0000
+Message-ID: <443655.c3721189438@nixpkgs.nixlore.dev>
+In-Reply-To: <443655@nixpkgs.nixlore.dev>
+References: <443655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443747#discussion_r2659793645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443655#issuecomment-3721189438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gophernicus/package.nix b/pkgs/by-name/go/gophernicus/package.nix
-> @@ -0,0 +1,80 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  gnused,
-> +  systemdMinimal,
-> +  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
-
-But systemdMinimal is not being used, only the file is being installed.
+Successfully created backport PR for `release-25.11`:
+- #477901
