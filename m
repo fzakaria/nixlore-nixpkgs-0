@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] corsix-th: 0.69.1 -> 0.69.2
-Date: Wed, 07 Jan 2026 08:34:15 +0000
-Message-ID: <477661.merged.1767774855@nixpkgs.nixlore.dev>
-In-Reply-To: <477661@nixpkgs.nixlore.dev>
-References: <477661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-12-30 -> 0-unstable-2026-01-06
+Date: Wed, 07 Jan 2026 08:36:20 +0000
+Message-ID: <477634.merged.1767774980@nixpkgs.nixlore.dev>
+In-Reply-To: <477634@nixpkgs.nixlore.dev>
+References: <477634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477661
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as fa3788f513f6edff026bc7ab98d3fb439d2d9f78.
+Merged into master as 440225b1cddbe5be661f46ac9765a18d93300e92.
