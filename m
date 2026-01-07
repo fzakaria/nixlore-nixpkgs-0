@@ -1,19 +1,23 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: use parsers from main branch
-Date: Wed, 07 Jan 2026 09:12:06 +0000
-Message-ID: <477675.rc2667630462@nixpkgs.nixlore.dev>
-In-Reply-To: <477675.patch.5401813d6a23@nixpkgs.nixlore.dev>
-References: <477675@nixpkgs.nixlore.dev> <477675.patch.5401813d6a23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.scenedetect: 0.6.6 -> 0.6.7.1
+Date: Wed, 07 Jan 2026 09:19:42 +0000
+Message-ID: <477598.r3633989693@nixpkgs.nixlore.dev>
+In-Reply-To: <477598@nixpkgs.nixlore.dev>
+References: <477598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477675#discussion_r2667630462
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477598#pullrequestreview-3633989693
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-legacy-parsers/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-legacy-parsers/default.nix
+Changes requested.
 
-I don't think there is a need for `nvim-treesitter-legacy-parsers` if it is an alias for `nvim-treesitter-parsers`
+Hey! `buildPythonPackage` has a simpler way of relaxing a dependency error check. You can use [this option](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonrelaxdepshook-using-pythonrelaxdepshook) with `click` in the array.
+It would result in a much clearer and easier way to relax this dep check.
 
-Also, #472119 has not yet landed in nixos-unstable, so no one should rely on it yet
+Example:
+```nix
+pythonRelaxDeps = [ "click" ];
+```
