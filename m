@@ -1,107 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/57] python3Packages.serialx: init at 0.6.0
-Date: Wed, 07 Jan 2026 18:10:27 +0000
-Message-ID: <477824.patch.20a709667fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/57] home-assistant.frontend: 20251203.3 -> 20260107.0
+Date: Wed, 07 Jan 2026 18:10:28 +0000
+Message-ID: <477824.patch.cff01cc31adb@nixpkgs.nixlore.dev>
 In-Reply-To: <477824@nixpkgs.nixlore.dev>
 References: <477824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/20a709667fba9f1888014c89cf0d108998d9073b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477824/commits/cff01cc31adb839b9e99116d7ed9250d1db20438
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.serialx: init at 0.6.11
+Changelog: https://github.com/home-assistant/frontend/releases/tag/20260107.0
 ---
- .../python-modules/serialx/default.nix        | 67 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/serialx/default.nix
+ pkgs/servers/home-assistant/frontend.nix | 4 ++--
+ pkgs/servers/home-assistant/intents.nix  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
-new file mode 100644
-index 000000000000..a338ecf3ae0e
---- /dev/null
-+++ b/pkgs/development/python-modules/serialx/default.nix
-@@ -0,0 +1,67 @@
-+{
-+  buildPythonPackage,
-+  cargo,
-+  fetchFromGitHub,
-+  lib,
-+  pytest-asyncio,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  rustPlatform,
-+  rustc,
-+  setuptools,
-+  setuptools-rust,
-+  setuptools-scm,
-+  socat,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "serialx";
-+  version = "0.6.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "puddly";
-+    repo = "serialx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hko0xVpqcmu7NhsS3MZRjfCY21E0g7qUDqAf5bqfw2I=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-mI/6Buuk0VMofcD2LmE3+FpZhISAMzSYxe2IDC2iyAE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-rust
-+    setuptools-scm
-+  ];
-+
-+  nativeBuildInputs = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustc
-+  ];
-+
-+  dependencies = [
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [ "serialx" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-xdist
-+    pytestCheckHook
-+    socat
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/puddly/serialx/releases/tag/${finalAttrs.src.tag}";
-+    description = "Serial library with native async support for Windows and POSIX";
-+    homepage = "https://github.com/puddly/serialx";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 14db6d1d9a1b..fc35832f36f3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17098,6 +17098,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index ccc058636994..d8b539acdcf4 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -8,7 +8,7 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20251203.3";
++  version = "20260107.0";
+   format = "wheel";
  
-   serializable = callPackage ../development/python-modules/serializable { };
+   src = fetchPypi {
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-jccOeuv1QdU8nRrtAnRNrZu8s5Mw5KpXE+O/XLYhZ+A=";
++    hash = "sha256-bRkcIoy12gaHNZdRypFdaArsZiM/5Sm4YNMUD1AMYUI=";
+   };
  
-+  serialx = callPackage ../development/python-modules/serialx { };
-+
-   serpent = callPackage ../development/python-modules/serpent { };
+   # there is nothing to strip in this package
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index ad059c8c2f1a..d7f3603ab5d7 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -22,7 +22,7 @@
  
-   serpy = callPackage ../development/python-modules/serpy { };
+ buildPythonPackage rec {
+   pname = "home-assistant-intents";
+-  version = "2025.12.2";
++  version = "2026.1.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
