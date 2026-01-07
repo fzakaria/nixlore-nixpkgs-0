@@ -1,60 +1,77 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_mastodon_4.5.3_=E2=86=92_4.5.4?=
-Date: Wed, 07 Jan 2026 16:12:06 +0000
-Message-ID: <477791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gradio: clean up dependencies
+Date: Wed, 07 Jan 2026 16:12:54 +0000
+Message-ID: <477777.c3719626654@nixpkgs.nixlore.dev>
+In-Reply-To: <477777@nixpkgs.nixlore.dev>
+References: <477777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477791
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477777#issuecomment-3719626654
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
+Command: `nixpkgs-review pr 477777`
+Commit: `3f28381ed832489028255a31118f72f0966a6475`
 
-mastodon
+---
+### `x86_64-linux`
 
-### Upstream version
+  :x: 14 packages failed to build:
 
-4.5.4
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- rembg
+- rembg.dist
 
-### Nixpkgs version
+  :white_check_mark: 8 packages built:
 
-4.5.3
-
-### Changelog
-
-https://github.com/mastodon/mastodon/releases/tag/v4.5.4
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@happy-river @erictapen @Izorkin @ghuntley
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python314Packages.gradio-client
+- python314Packages.gradio-client.dist
+- python314Packages.gradio-pdf
+- python314Packages.gradio-pdf.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
+python313Packages.gradio
+<pre>    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/components/test_dataframe.py:5: in &lt;module&gt;
+    import polars as pl
+E   ModuleNotFoundError: No module named &#x27;polars&#x27;
+=============================== warnings summary ===============================
+../../nix/store/b8qii7jl15264p3j9wjvp6rp8cqhjl6y-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1474
+  /nix/store/b8qii7jl15264p3j9wjvp6rp8cqhjl6y-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: GRADIO_ANALYTICS_ENABLED
 
-### I assert that this issue is relevant for Nixpkgs
+    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+client/python/test/test_utils.py:26
+  /build/source/client/python/test/test_utils.py:26: PytestCollectionWarning: cannot collect test class &#x27;TestEnum&#x27; because it has a __init__ constructor (from: client/python/test/test_utils.py)
+    class TestEnum(Enum):
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/477791
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR test/components/test_dataframe.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 2 warnings, 1 error in 3.06s =========================</pre>
