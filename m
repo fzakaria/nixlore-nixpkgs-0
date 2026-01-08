@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-12-27 -> 0-unstable-2026-01-03
-Date: Thu, 08 Jan 2026 13:30:37 +0000
-Message-ID: <477513.c3723891227@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 13:34:14 +0000
+Message-ID: <477513.c3723904538@nixpkgs.nixlore.dev>
 In-Reply-To: <477513@nixpkgs.nixlore.dev>
 References: <477513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477513#issuecomment-3723891227
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477513#issuecomment-3723904538
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when nvim-treesitter-legacy was added, the dependency of nvim-treesitter-textobjects was accidentally changed back to the legacy version (not the main version) which likely pulled in both the main and the legacy version of nvim treesitter (which causes breakage)
+> Can we also change nvim-treesitter-textobjects back to depending on the "main" version of nvim-treesitter instead of the new nvim-treesitter-legacy plugin?
 
-i don’t think this PR is needed but it also doesn’t hurt to merge
+I'm confused, the provided pr #477651 seems to do what you are asking @teatwig, I'm missing something? I'm still learning how vim plugin are built on nixpkgs.
