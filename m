@@ -1,27 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbluray: move comment to meta.longDescription
-Date: Thu, 08 Jan 2026 06:30:20 +0000
-Message-ID: <477950.rc2671048674@nixpkgs.nixlore.dev>
-In-Reply-To: <477950.patch.10a9d1b8ed40@nixpkgs.nixlore.dev>
-References: <477950@nixpkgs.nixlore.dev> <477950.patch.10a9d1b8ed40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.20.0 -> 0.20.5
+Date: Thu, 08 Jan 2026 06:30:37 +0000
+Message-ID: <477975.rc2671049376@nixpkgs.nixlore.dev>
+In-Reply-To: <477975.patch.793f08b0a44e@nixpkgs.nixlore.dev>
+References: <477975@nixpkgs.nixlore.dev> <477975.patch.793f08b0a44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477950#discussion_r2671048674
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477975#discussion_r2671049376
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libbluray/package.nix b/pkgs/by-name/li/libbluray/package.nix
-> @@ -63,18 +59,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +      inherit libbluray-full;
-> +    };
-> +  };
-> +
->    meta = {
->      homepage = "http://www.videolan.org/developers/libbluray.html";
->      description = "Library to access Blu-Ray disks for video playback";
-> +    longDescription = "See <https://wiki.archlinux.org/title/Blu-ray> hot to use";
+> diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
+> @@ -11,21 +11,21 @@
+>  
+>  buildGoModule rec {
+>    pname = "usql";
+> -  version = "0.20.0";
+> +  version = "0.20.5";
 
-hot -> how?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477975`
+Commit: `793f08b0a44ecc11e42b7579fd8c2528cc64023f`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- usql
