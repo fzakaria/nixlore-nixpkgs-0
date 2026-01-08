@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth-httplib2: 0.2.0 -> 0.3.0
-Date: Thu, 08 Jan 2026 21:59:40 +0000
-Message-ID: <478133.r3641490669@nixpkgs.nixlore.dev>
-In-Reply-To: <478133@nixpkgs.nixlore.dev>
-References: <478133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.celery: 5.6.1 -> 5.6.2
+Date: Thu, 08 Jan 2026 21:59:55 +0000
+Message-ID: <478147.merged.1767909595@nixpkgs.nixlore.dev>
+In-Reply-To: <478147@nixpkgs.nixlore.dev>
+References: <478147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478133#pullrequestreview-3641490669
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478147
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Broken dependents are fixed in their respective PRs.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as 93d77dcdc61b9b26954891d482e2ad2d200f181c.
