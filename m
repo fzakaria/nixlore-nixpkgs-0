@@ -1,20 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] treewide: prepare Rust packages for structuredAttrs by putting variables in env
-Date: Thu, 08 Jan 2026 12:12:52 +0000
-Message-ID: <478053.c3723595416@nixpkgs.nixlore.dev>
-In-Reply-To: <478053@nixpkgs.nixlore.dev>
-References: <478053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ansiterminal: fix licenses
+Date: Thu, 08 Jan 2026 12:18:14 +0000
+Message-ID: <478001.rc2672130433@nixpkgs.nixlore.dev>
+In-Reply-To: <478001.rc2672046624@nixpkgs.nixlore.dev>
+References: <478001@nixpkgs.nixlore.dev> <478001.rc2672046624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053#issuecomment-3723595416
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478001#discussion_r2672130433
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/ansiterminal/default.nix b/pkgs/development/ocaml-modules/ansiterminal/default.nix
+> @@ -27,7 +27,10 @@ buildDunePackage rec {
+>        this part is currently work in progress).
+>      '';
+>      homepage = "https://github.com/Chris00/ANSITerminal";
+> -    license = lib.licenses.lgpl3;
+> +    license = with lib.licenses; [
+> +      lgpl3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478053`
-Commit: `c5d0d6fc6e4f505b97e62eb1955ffbe080d2d7b6`
+Thank you for pointing out it !
