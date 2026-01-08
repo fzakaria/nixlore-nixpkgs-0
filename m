@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.22.0 -> 1.22.1
-Date: Thu, 08 Jan 2026 02:57:48 +0000
-Message-ID: <477940.c3721673485@nixpkgs.nixlore.dev>
-In-Reply-To: <477940@nixpkgs.nixlore.dev>
-References: <477940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: clean up invalid checkFlags
+Date: Thu, 08 Jan 2026 02:58:38 +0000
+Message-ID: <477936.merged.1767841118@nixpkgs.nixlore.dev>
+In-Reply-To: <477936@nixpkgs.nixlore.dev>
+References: <477936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477940#issuecomment-3721673485
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477936
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vinnymeller wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vinnymeller is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 1613e535d73b91f947218ae53ffecf6a4a45962d.
