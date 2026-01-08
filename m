@@ -1,51 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programmer-calculator: 3.0 -> 3.0-unstable-2025-11-06
-Date: Thu, 08 Jan 2026 15:05:21 +0000
-Message-ID: <477421.c3724286277@nixpkgs.nixlore.dev>
-In-Reply-To: <477421@nixpkgs.nixlore.dev>
-References: <477421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sipsimple: fix build with gcc15; refactor and modernize
+Date: Thu, 08 Jan 2026 15:09:40 +0000
+Message-ID: <477157.rc2672736454@nixpkgs.nixlore.dev>
+In-Reply-To: <477157.rc2672682206@nixpkgs.nixlore.dev>
+References: <477157@nixpkgs.nixlore.dev> <477157.rc2672682206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477421#issuecomment-3724286277
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477157#discussion_r2672736454
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -15654,6 +15654,8 @@ self: super: with self; {
+>  
+>    python3-saml = callPackage ../development/python-modules/python3-saml { };
+>  
+> +  python3-sipsimple = callPackage ../development/python-modules/python3-sipsimple { };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 477421`
-Commit: [`f816e5bdedc6a8b1a080420603a52c6f1c024df1`](https://github.com/NixOS/nixpkgs/commit/f816e5bdedc6a8b1a080420603a52c6f1c024df1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f816e5bdedc6a8b1a080420603a52c6f1c024df1..pull/477421/head))
-Merge: [`2f2b218164d5664bd233e2d5577b00e896927f04`](https://github.com/NixOS/nixpkgs/commit/2f2b218164d5664bd233e2d5577b00e896927f04)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20821107119
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- programmer-calculator
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- programmer-calculator
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- programmer-calculator
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- programmer-calculator
+It is called `python:sipsimple` in repology, but not in the distros' repos? for example in [the AUR](https://aur.archlinux.org/packages/python-sipsimple) it's `python-sipsimple`.
