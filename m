@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: 1.9.0 -> 1.9.1
-Date: Thu, 08 Jan 2026 04:55:38 +0000
-Message-ID: <477861.c3721876902@nixpkgs.nixlore.dev>
-In-Reply-To: <477861@nixpkgs.nixlore.dev>
-References: <477861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.altair: 5.5.0 -> 6.0.0
+Date: Thu, 08 Jan 2026 04:59:15 +0000
+Message-ID: <477968.rc2670866976@nixpkgs.nixlore.dev>
+In-Reply-To: <477968.rc2670855345@nixpkgs.nixlore.dev>
+References: <477968@nixpkgs.nixlore.dev> <477968.rc2670855345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477861#issuecomment-3721876902
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477968#discussion_r2670866976
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This vulnerability only affects 1.9.0 which isn't on 25.11
+> diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
+> @@ -72,13 +70,15 @@ buildPythonPackage rec {
+> [...]
+> +    "tests/vegalite/v6/test_api.py"
+>      # avoid updating files and dependency on black
+>      "tests/test_toplevel.py"
+>      # require vl-convert package
+>      "tests/utils/test_compiler.py"
+>    ];
+>  
+> +  __darwinAllowLocalNetworking = true;
+
+While building on Darwin, a couple of tests requested local network access.
