@@ -1,19 +1,15 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jack-passthrough: cleanup, change version to be 0-unstable format, add nix-update-script, add maintainer l1npengtul
-Date: Thu, 08 Jan 2026 10:26:10 +0000
-Message-ID: <454885.r3638769608@nixpkgs.nixlore.dev>
-In-Reply-To: <454885@nixpkgs.nixlore.dev>
-References: <454885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/grocy: update to PHP 8.3
+Date: Thu, 08 Jan 2026 21:34:04 +0000
+Message-ID: <455013.merged.1767908044@nixpkgs.nixlore.dev>
+In-Reply-To: <455013@nixpkgs.nixlore.dev>
+References: <455013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454885#pullrequestreview-3638769608
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455013
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PowerUser64 <PowerUser64@users.noreply.github.com>
+Merged into master as 4fdedfc8f8f22dc636e6713e2749a9512558129f.
