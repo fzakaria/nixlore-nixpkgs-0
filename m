@@ -1,19 +1,15 @@
-From: "MonaMayrhofer" <MonaMayrhofer@users.noreply.github.com>
+From: "davidkern" <davidkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
-Date: Thu, 08 Jan 2026 18:43:03 +0000
-Message-ID: <428369.c3725178170@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 19:13:00 +0000
+Message-ID: <428369.c3725287685@nixpkgs.nixlore.dev>
 In-Reply-To: <428369@nixpkgs.nixlore.dev>
 References: <428369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3725178170
-X-GitHub-Login: MonaMayrhofer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3725287685
+X-GitHub-Login: davidkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or I could make a new PR for the overall 0.11.1 -> 0.12.2 upgrade if you don't have time for it.
-
-I would appreciate that **very** much! I squashed your commit into mine locally and then supercell-wx couldn't build again, so it would need some more debugging, which I probably can't find time for in the next few weeks.
-
-And given that you know more about the way you are handling the CPM stuff, I think its easier for both of us if you manage a new PR, in case there's additional nitpicks etc that need to be changed.
+Will do! I'll use how you are downloading the dependencies rather than the derivation srcs method from my branch which should fix the supercell-wx issue. I'll be able to get back to this in a few days and see if I can devendor more of the dependencies.
