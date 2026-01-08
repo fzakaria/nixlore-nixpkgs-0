@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.50 -> 1.82.51
-Date: Thu, 08 Jan 2026 22:10:48 +0000
-Message-ID: <478212.merged.1767910248@nixpkgs.nixlore.dev>
-In-Reply-To: <478212@nixpkgs.nixlore.dev>
-References: <478212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] switch-to-configuration-ng: fix systemd reexec/reload
+Date: Thu, 08 Jan 2026 22:11:04 +0000
+Message-ID: <478188.c3726046653@nixpkgs.nixlore.dev>
+In-Reply-To: <478188@nixpkgs.nixlore.dev>
+References: <478188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478212
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478188#issuecomment-3726046653
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 482e96c3c04ecc568df2479b08901d3119d1473d.
+@NixOS/nixpkgs-merge-bot merge
