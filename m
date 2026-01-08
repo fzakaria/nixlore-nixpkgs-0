@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiocomelit: 1.1.2 -> 2.0.0
-Date: Thu, 08 Jan 2026 08:25:41 +0000
-Message-ID: <477998.patch.6aff26e9bae2@nixpkgs.nixlore.dev>
-In-Reply-To: <477998@nixpkgs.nixlore.dev>
-References: <477998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.36.0 -> 0.37.0
+Date: Thu, 08 Jan 2026 08:25:59 +0000
+Message-ID: <477942.c3722761329@nixpkgs.nixlore.dev>
+In-Reply-To: <477942@nixpkgs.nixlore.dev>
+References: <477942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477998/commits/6aff26e9bae22a90c22a4b61e137cb095d4216ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477942#issuecomment-3722761329
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index bdd7eed0d445..bb7202500c83 100644
---- a/pkgs/development/python-modules/aiocomelit/default.nix
-+++ b/pkgs/development/python-modules/aiocomelit/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiocomelit";
--  version = "1.1.2";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiocomelit";
-     tag = "v${version}";
--    hash = "sha256-MPX9WXK2Z+QLGfQSJUlPrUhpjI2oNh7T6u6IfaVglO0=";
-+    hash = "sha256-gk/WYeSl+962Nd0V3VQOy1aYDaSH82qjW1VU2siqU98=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477942`
+Commit: `1d2fc125aba63f979c207e1b34ac1898cfa20140`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- jj-fzf
+
+  :white_check_mark: 3 packages built:
+
+- ctags-lsp
+- jujutsu
+- lazyjj
+
+---
+
+Error logs: `x86_64-linux`
+
+jj-fzf
+<pre>patching script interpreter paths in jj-fzf preflight.sh sfx.sh version.sh contrib/jj-am.sh contrib/jj-foreach.sh
+jj-fzf: interpreter directive changed from &quot;#!/usr/bin/env bash&quot; to &quot;/nix/store/hkbylipx1iiawqdcjv858p501wv81bpm-bash-interactive-5.3p3/bin/bash&quot;
+preflight.sh: interpreter directive changed from &quot;#!/usr/bin/env bash&quot; to &quot;/nix/store/hkbylipx1iiawqdcjv858p501wv81bpm-bash-interactive-5.3p3/bin/bash&quot;
+sfx.sh: interpreter directive changed from &quot;#!/usr/bin/env bash&quot; to &quot;/nix/store/hkbylipx1iiawqdcjv858p501wv81bpm-bash-interactive-5.3p3/bin/bash&quot;
+version.sh: interpreter directive changed from &quot;#!/usr/bin/env bash&quot; to &quot;/nix/store/hkbylipx1iiawqdcjv858p501wv81bpm-bash-interactive-5.3p3/bin/bash&quot;
+contrib/jj-am.sh: interpreter directive changed from &quot;#!/usr/bin/env bash&quot; to &quot;/nix/store/hkbylipx1iiawqdcjv858p501wv81bpm-bash-interactive-5.3p3/bin/bash&quot;
+contrib/jj-foreach.sh: interpreter directive changed from &quot;#!/usr/bin/env bash&quot; to &quot;/nix/store/hkbylipx1iiawqdcjv858p501wv81bpm-bash-interactive-5.3p3/bin/bash&quot;
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+install flags: SHELL=/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash PREFIX=/nix/store/d0zsnkccimbz0g5f2dgqp9xbwbv9v2l9-jj-fzf-0.34.0 install
+  GEN      check-deps
+  OK         All preflight.sh checks passed
+  GEN      doc/jj-fzf.1
+doc/jj-fzf+cmds.1.md-301-  |
+doc/jj-fzf+cmds.1.md-302-  = Function `format_short_change_id_with_hidden_and_divergent_info` doesn&#x27;t exist
+doc/jj-fzf+cmds.1.md-303-Hint: Did you mean `format_short_change_id`, `format_short_change_id_with_change_offset`, `format_short_commit_header`, `format_short_commit_header_redacted`, `format_short_commit_id`, `format_short_id`, `format_short_signature`, `format_short_signature_oneline`?
+doc/jj-fzf+cmds.1.md:304:__CMDRR_ERROR__=1
+make: *** [Makefile.mk:45: doc/jj-fzf.1] Error 1</pre>
