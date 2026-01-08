@@ -1,28 +1,28 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.76 -> 2.1.1
-Date: Thu, 08 Jan 2026 11:49:29 +0000
-Message-ID: <477986.c3723514677@nixpkgs.nixlore.dev>
-In-Reply-To: <477986@nixpkgs.nixlore.dev>
-References: <477986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ansiterminal: fix licenses
+Date: Thu, 08 Jan 2026 11:49:36 +0000
+Message-ID: <478001.rc2672046624@nixpkgs.nixlore.dev>
+In-Reply-To: <478001.patch.ace5e37d5d6a@nixpkgs.nixlore.dev>
+References: <478001@nixpkgs.nixlore.dev> <478001.patch.ace5e37d5d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986#issuecomment-3723514677
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478001#discussion_r2672046624
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/ansiterminal/default.nix b/pkgs/development/ocaml-modules/ansiterminal/default.nix
+> @@ -27,7 +27,10 @@ buildDunePackage rec {
+>        this part is currently work in progress).
+>      '';
+>      homepage = "https://github.com/Chris00/ANSITerminal";
+> -    license = lib.licenses.lgpl3;
+> +    license = with lib.licenses; [
+> +      lgpl3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nit: as it 's or later, `lgpl3Plus` would be more correct.
 
-Command: `nixpkgs-review pr 477986`
-Commit: `7b21bee86daeb036cd55674891a121270fa8003a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+```suggestion
+      lgpl3Plus
+```
