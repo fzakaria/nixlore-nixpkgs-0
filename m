@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.altair: 5.5.0 -> 6.0.0
-Date: Thu, 08 Jan 2026 04:59:15 +0000
-Message-ID: <477968.rc2670866976@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 05:00:57 +0000
+Message-ID: <477968.rc2670869739@nixpkgs.nixlore.dev>
 In-Reply-To: <477968.rc2670855345@nixpkgs.nixlore.dev>
 References: <477968@nixpkgs.nixlore.dev> <477968.rc2670855345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477968#discussion_r2670866976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477968#discussion_r2670869739
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  __darwinAllowLocalNetworking = true;
 
-While building on Darwin, a couple of tests requested local network access.
+(I stacked it atop multiple other PRs to test build on Darwin.)
