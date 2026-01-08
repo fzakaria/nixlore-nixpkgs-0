@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ws-butler: avoid `fetchFromSavannah`
-Date: Thu, 08 Jan 2026 18:58:51 +0000
-Message-ID: <477666.merged.1767898731@nixpkgs.nixlore.dev>
-In-Reply-To: <477666@nixpkgs.nixlore.dev>
-References: <477666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
+Date: Thu, 08 Jan 2026 18:59:14 +0000
+Message-ID: <477800.rc2673515580@nixpkgs.nixlore.dev>
+In-Reply-To: <477800.rc2673485612@nixpkgs.nixlore.dev>
+References: <477800@nixpkgs.nixlore.dev> <477800.rc2673485612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477666
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#discussion_r2673515580
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eda8faa183a4be363849fe0ab566f35dd70d0d42.
+> diff --git a/nixos/modules/system/activation/switchable-system.nix b/nixos/modules/system/activation/switchable-system.nix
+> @@ -67,80 +67,86 @@
+> [...]
+> +              map(
+> +                select(.key | in ($new)) |
+> +                select(.value != $new.[.key]) |
+> +                [ .key, ":", .value, "->", $new.[.key] ] | join(" ")
+> +              ) |
+> +              join("\n")
+> +            ' \
+> +          )"
+
+No, that's why we use `--rawfile` and then have try-catch around the `fromjson` filter.
