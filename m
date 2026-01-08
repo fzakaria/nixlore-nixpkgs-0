@@ -1,27 +1,48 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
-Date: Thu, 08 Jan 2026 06:42:47 +0000
-Message-ID: <477800.rc2671077371@nixpkgs.nixlore.dev>
-In-Reply-To: <477800.patch.3408d1a4a96e@nixpkgs.nixlore.dev>
-References: <477800@nixpkgs.nixlore.dev> <477800.patch.3408d1a4a96e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lichess-bot: add updateScript, 2025.12.23.1 -> 2026.1.11.1
+Date: Thu, 08 Jan 2026 06:43:02 +0000
+Message-ID: <477980.c3722306714@nixpkgs.nixlore.dev>
+In-Reply-To: <477980@nixpkgs.nixlore.dev>
+References: <477980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#discussion_r2671077371
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980#issuecomment-3722306714
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-> @@ -656,12 +656,35 @@ in
-> [...]
-> +          quz = "boz";
-> +        };
-> +
-> +        inhibitor3.configuration.system.switch.inhibitors = lib.mkForce {
-> +          foo = "bar";
-> +          qux = "baz";
-> +        };
-> +      };
+## `nixpkgs-review` result
 
-Can you move this into a single specialisation under the `machine` node? It's not clear to me why this `other` node exists, it seems like a misc dumping ground. As for moving the inhibitor testing under single specialisation, this test is _extremely_ expensive to evaluate given the large number of specialisations, I would personally like to keep that number lower, even if just to make iterating on it less painful. Also, if possible, can you choose different names for the test's inhibitors themselves? It's not  clear to me reading the assertions in `testScript` what this is supposed to be doing just by the "foo"/"bar"/"baz"/etc.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477980`
+Commit: `e9299595a929a5bf130b0fae271d3d3a24a28303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
