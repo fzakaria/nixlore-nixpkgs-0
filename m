@@ -1,51 +1,39 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ankiAddons.recolor: 3.1 -> 3.3
-Date: Thu, 08 Jan 2026 06:52:53 +0000
-Message-ID: <469101.c3722341263@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 07:02:10 +0000
+Message-ID: <469101.r3638017015@nixpkgs.nixlore.dev>
 In-Reply-To: <469101@nixpkgs.nixlore.dev>
 References: <469101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469101#issuecomment-3722341263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469101#pullrequestreview-3638017015
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#469101](https://github.com/NixOS/nixpkgs/pull/469101)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Looks good. Tested with the [catppuccin mocha](https://github.com/AnKing-VIP/AnkiRecolor/blob/12e42fced11a12ad882930a0526ea10e5d6383fc/src/addon/themes/(dark)%20Catppuccin%20Mocha.json) theme:
+```nix
+# test.nix
+{
+  pkgs ? import ./. { },
+  lib ? pkgs.lib,
+}:
+pkgs.anki.withAddons (
+  with pkgs.ankiAddons;
+  [
+    (recolor.withConfig {
+      config = lib.importJSON ./config.json;
+    })
+  ]
+)
+```
+```shellSession
+$ nix-build test.nix
+$ ./result/bin/anki -b /tmp/anki
+```
+https://github.com/user-attachments/assets/bb738c99-39e9-47b2-af16-44dce6e5a0c4
 
-Command: `nixpkgs-review pr 469101`
-Commit: [`7076d67d7f0ff7b03d4eb5cfc2d4ea316c8e8bf3`](https://github.com/NixOS/nixpkgs/commit/7076d67d7f0ff7b03d4eb5cfc2d4ea316c8e8bf3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7076d67d7f0ff7b03d4eb5cfc2d4ea316c8e8bf3..pull/469101/head))
-Merge: [`da1b60f06ae12e3786aed671e3d5ccec198930cf`](https://github.com/NixOS/nixpkgs/commit/da1b60f06ae12e3786aed671e3d5ccec198930cf)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20807940634
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.recolor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.recolor
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.recolor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.recolor
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
