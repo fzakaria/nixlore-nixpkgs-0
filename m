@@ -1,26 +1,15 @@
-From: "dubyatp" <dubyatp@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: 10-second delay for wifi after wake
-Date: Thu, 08 Jan 2026 14:54:39 +0000
-Message-ID: <476906.c3724239005@nixpkgs.nixlore.dev>
-In-Reply-To: <476906@nixpkgs.nixlore.dev>
-References: <476906@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix on aarch64-darwin (all nix versions probably)
+Date: Thu, 08 Jan 2026 15:02:01 +0000
+Message-ID: <476794.c3724271583@nixpkgs.nixlore.dev>
+In-Reply-To: <476794@nixpkgs.nixlore.dev>
+References: <476794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3724239005
-X-GitHub-Login: dubyatp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476794#issuecomment-3724271583
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I did some more digging on this issue, starting to wonder if it's related to the hardening done to `wpa_supplicant` via https://github.com/NixOS/nixpkgs/pull/427528 by @rnhmjoj 
-
-FWIW my NM configuration is pretty minimal:
-
-```
-  networking = {
-    hostName = config.my.hostname;
-    networkmanager = {
-      enable = true;
-    };
-  };
-```
+Your memory is better than mine. We didn't resolve that issue, did we?
