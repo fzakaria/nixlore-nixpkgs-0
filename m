@@ -1,61 +1,64 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usage: 2.8.0 -> 2.11.0
-Date: Thu, 08 Jan 2026 08:30:55 +0000
-Message-ID: <477999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usage: 2.8.0 -> 2.11.0
+Date: Thu, 08 Jan 2026 08:30:56 +0000
+Message-ID: <477999.patch.51ca1cb10f9b@nixpkgs.nixlore.dev>
+In-Reply-To: <477999@nixpkgs.nixlore.dev>
+References: <477999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477999/commits/51ca1cb10f9bfca24c1b4b9a9a83f3df8d17a0a7
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes tests of mise after https://github.com/NixOS/nixpkgs/pull/477799
-
-Some Usage tests needed fixing as well.
-
-Also auto-PR for this update was not created; I'm not sure why nordvpn was detected as a branch for it.
-
-https://nixpkgs-update-logs.nix-community.org/usage/2026-01-06.log
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/us/usage/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477999
-base-commit: 6b51cbf735e07b2851dc3fc78dd6ff41198dd393
+diff --git a/pkgs/by-name/us/usage/package.nix b/pkgs/by-name/us/usage/package.nix
+index ba22f86b1c85..16ec3b452c15 100644
+--- a/pkgs/by-name/us/usage/package.nix
++++ b/pkgs/by-name/us/usage/package.nix
+@@ -5,22 +5,23 @@
+   fetchFromGitHub,
+   installShellFiles,
+   nix-update-script,
++  nodejs,
+   usage,
+   testers,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "usage";
+-  version = "2.8.0";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jdx";
+     repo = "usage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/yDypNQdw6YS1M8YtwjdFyG8Lfh3wKkvVWyH2b/G65o=";
++    hash = "sha256-AFfI843y1fKdw2f4alz7WoeMQR2IPWDJ3SofCCMJVpQ=";
+   };
+ 
+-  cargoHash = "sha256-3tSMgTVmoiME/wWE8uHZEjnfeS8Hqbm0DeUaWNgN944=";
++  cargoHash = "sha256-WC/q9yd1XJT/EtC9ES5fw6j45gyRo3k2eNEDwGmvDWo=";
+ 
+   postPatch = ''
+     substituteInPlace ./examples/*.sh \
+@@ -29,8 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  nativeCheckInputs = [
++    # for some tests
++    nodejs
++  ];
++
+   checkFlags = [
+-    # tries to build usage-cli itself
++    # has --include-bash-completion-lib so requires external lib downloaded on runtime
+     "--skip=test_bash_completion_integration"
+   ];
+ 
