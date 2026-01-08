@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.botocore-stubs: 1.42.23 -> 1.42.24, python313Packages.boto3-stubs: 1.42.23 -> 1.42.24
-Date: Thu, 08 Jan 2026 23:53:26 +0000
-Message-ID: <478121.merged.1767916406@nixpkgs.nixlore.dev>
-In-Reply-To: <478121@nixpkgs.nixlore.dev>
-References: <478121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.incomfort-client: 0.6.10 -> 0.6.11
+Date: Thu, 08 Jan 2026 23:55:34 +0000
+Message-ID: <478200.r3641768290@nixpkgs.nixlore.dev>
+In-Reply-To: <478200@nixpkgs.nixlore.dev>
+References: <478200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478200#pullrequestreview-3641768290
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a9d785b9dc837c54c2eedd6ca64fb0681105983.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
