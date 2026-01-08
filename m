@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MonaMayrhofer" <MonaMayrhofer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: init at 0-unstable-2025-01-06
-Date: Wed, 07 Jan 2026 20:28:24 +0000
-Message-ID: <428206.rc2669976717@nixpkgs.nixlore.dev>
-In-Reply-To: <428206.rc2658465165@nixpkgs.nixlore.dev>
-References: <428206@nixpkgs.nixlore.dev> <428206.rc2658465165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
+Date: Thu, 08 Jan 2026 18:43:03 +0000
+Message-ID: <428369.c3725178170@nixpkgs.nixlore.dev>
+In-Reply-To: <428369@nixpkgs.nixlore.dev>
+References: <428369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#discussion_r2669976717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#issuecomment-3725178170
+X-GitHub-Login: MonaMayrhofer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphite/package.nix b/pkgs/by-name/gr/graphite/package.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +
-> +      mkdir -p $out/share/icons/hicolor/scalable/apps
-> +      cp ${branding}/app-icons/graphite.svg $out/share/icons/hicolor/scalable/apps/
-> +    '';
-> +
-> +    postFixup = ''
-> +      wrapProgram "$out/bin/graphite" \
-> +        --prefix LD_LIBRARY_PATH : "${libraryPath}" \
+> Or I could make a new PR for the overall 0.11.1 -> 0.12.2 upgrade if you don't have time for it.
 
-Can we use patchelf with IIRC --add-needed or similar (cannot remember the exact flag)? That would be cleaner and would not pollute programs execed by this one.
+I would appreciate that **very** much! I squashed your commit into mine locally and then supercell-wx couldn't build again, so it would need some more debugging, which I probably can't find time for in the next few weeks.
+
+And given that you know more about the way you are handling the CPM stuff, I think its easier for both of us if you manage a new PR, in case there's additional nitpicks etc that need to be changed.
