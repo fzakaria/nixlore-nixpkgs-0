@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ty: 0.0.9 -> 0.0.10
-Date: Thu, 08 Jan 2026 08:25:12 +0000
-Message-ID: <477997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ty: 0.0.9 -> 0.0.10
+Date: Thu, 08 Jan 2026 08:25:13 +0000
+Message-ID: <477997.patch.98c87209be8a@nixpkgs.nixlore.dev>
+In-Reply-To: <477997@nixpkgs.nixlore.dev>
+References: <477997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477997/commits/98c87209be8a92f6eaf0d3efc3c7489e162d0f02
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.10
 Diff: https://github.com/astral-sh/ty/compare/0.0.9...0.0.10
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ty/ty/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477997
-base-commit: 1360ebd128d3aa159004eefad709906a4968691a
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 2a6ed9950e2b..bd19dbd99a6d 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -14,14 +14,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.9";
++  version = "0.0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-6f1qm0n8kPPFGCVi+McsqlnMsV1qG1Um2BA/i+YT8Wg=";
++    hash = "sha256-nloCLGxW1T4INzBSx5BJR8sCUWK3c7lGE9D5SgCW7PQ=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-AWYxIPp+/pzTBjv1VjHumKuNfjU/ByspfONezEFE+FY=";
++  cargoHash = "sha256-Tg4MYpbRjW9qvIzRCceX0lEMLThe4bo1/+xyNOzb+T0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -60,9 +60,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Flaky:
+     # called `Result::unwrap()` on an `Err` value: Os { code: 26, kind: ExecutableFileBusy, message: "Text file busy" }
+     "--skip=python_environment::ty_environment_and_active_environment"
++    "--skip=python_environment::ty_environment_and_discovered_venv"
+     "--skip=python_environment::ty_environment_is_only_environment"
+     "--skip=python_environment::ty_environment_is_system_not_virtual"
+-    "--skip=python_environment::ty_environment_and_discovered_venv"
+   ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
