@@ -1,35 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod_latest: 6.18.2 -> 6.18.3
-Date: Thu, 08 Jan 2026 15:19:18 +0000
-Message-ID: <476831.r3639908954@nixpkgs.nixlore.dev>
-In-Reply-To: <476831@nixpkgs.nixlore.dev>
-References: <476831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bencoding: init at 0.2.6, python3Packages.kapowarr: init at 1.2.0-unstable-2026-01-04, nixos/kapowarr: init service
+Date: Thu, 08 Jan 2026 15:29:01 +0000
+Message-ID: <476994.rc2672811693@nixpkgs.nixlore.dev>
+In-Reply-To: <476994.rc2669640827@nixpkgs.nixlore.dev>
+References: <476994@nixpkgs.nixlore.dev> <476994.rc2669640827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476831#pullrequestreview-3639908954
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476994#discussion_r2672811693
+X-GitHub-Login: JollyDevelopment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/bencoding/default.nix b/pkgs/development/python-modules/bencoding/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +  nix-update-script,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "bencoding";
+> +  version = "0.2.6";
+> +  format = "wheel";
 
-I can't build this exact PR because it's targeting staging, but it's successful [against master](https://github.com/eljamm/nixpkgs/commit/55b6de223c7e59aeb6cd79dfe4e4b2e7df1e3532):
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package linux_xanmod_latest`
-Commit: `55b6de223c7e59aeb6cd79dfe4e4b2e7df1e3532`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+muscle memory? lol. updated to pull from github instead.
