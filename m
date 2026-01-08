@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linode-metadata: 0.3.2 -> 0.3.3
-Date: Thu, 08 Jan 2026 04:18:53 +0000
-Message-ID: <477971.patch.4322d0d75aad@nixpkgs.nixlore.dev>
-In-Reply-To: <477971@nixpkgs.nixlore.dev>
-References: <477971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.15.0 -> 0.15.1
+Date: Thu, 08 Jan 2026 04:18:58 +0000
+Message-ID: <477965.c3721810816@nixpkgs.nixlore.dev>
+In-Reply-To: <477965@nixpkgs.nixlore.dev>
+References: <477965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477971/commits/4322d0d75aada65f88ceee619e361d0553b70269
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477965#issuecomment-3721810816
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/linode-metadata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/linode-metadata/default.nix b/pkgs/development/python-modules/linode-metadata/default.nix
-index 77e67873e4ef..1eeccb8c576b 100644
---- a/pkgs/development/python-modules/linode-metadata/default.nix
-+++ b/pkgs/development/python-modules/linode-metadata/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "linode-metadata";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchPypi {
-     pname = "linode_metadata";
-     inherit version;
--    hash = "sha256-5/tHYwP/acIdyCW1vu+zKSPywatHWwxcUNbC59TIcBc=";
-+    hash = "sha256-E4qOA7xNuexf/nvTY8qGodLtlD1oGz81eSsA3oIHmGs=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477965`
+Commit: [`b8fba40b80631ed877b524ddc96a936d98c9409b`](https://github.com/NixOS/nixpkgs/commit/b8fba40b80631ed877b524ddc96a936d98c9409b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8fba40b80631ed877b524ddc96a936d98c9409b..pull/477965/head))
+Merge: [`5d78f7dac63e3bfd79f0eea9412d593eba34afd2`](https://github.com/NixOS/nixpkgs/commit/5d78f7dac63e3bfd79f0eea9412d593eba34afd2)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/20805043340
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
