@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.fish: default useBabelfish to true
-Date: Thu, 08 Jan 2026 20:07:56 +0000
-Message-ID: <477302.c3725560384@nixpkgs.nixlore.dev>
-In-Reply-To: <477302@nixpkgs.nixlore.dev>
-References: <477302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pcsclite: 2.3.0 -> 2.4.1
+Date: Thu, 08 Jan 2026 20:08:58 +0000
+Message-ID: <477133.c3725564632@nixpkgs.nixlore.dev>
+In-Reply-To: <477133@nixpkgs.nixlore.dev>
+References: <477133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477302#issuecomment-3725560384
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477133#issuecomment-3725564632
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled `useBabelFish` on my system configuration back in 24.11 because it failed to build when `programs.git.prompt.enable` was set to true. I haven't turned it back on since then, but it wouldn't be ideal if similar modules that implement shell hooks broke because of this.
+> The updated package installs systemd service files that refer to a 'pcscd' user. So this PR must update the NixOS module too, or else we'll break pcscd.service. Marking as draft for now.
+
+PR updated/fixed. Ready for review :smiley:
