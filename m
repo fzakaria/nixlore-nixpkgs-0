@@ -1,23 +1,24 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-sdk: add license to be in complaince
-Date: Thu, 08 Jan 2026 13:23:27 +0000
-Message-ID: <477742.rc2672346130@nixpkgs.nixlore.dev>
-In-Reply-To: <477742.rc2671588083@nixpkgs.nixlore.dev>
-References: <477742@nixpkgs.nixlore.dev> <477742.rc2671588083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: fix default brightness commands
+Date: Thu, 08 Jan 2026 13:25:17 +0000
+Message-ID: <477749.rc2672352598@nixpkgs.nixlore.dev>
+In-Reply-To: <477749.patch.2bf9652389b7@nixpkgs.nixlore.dev>
+References: <477749@nixpkgs.nixlore.dev> <477749.patch.2bf9652389b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477742#discussion_r2672346130
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477749#discussion_r2672352598
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
-> @@ -107,6 +107,9 @@ stdenvNoCC.mkDerivation (
->      meta = {
->        description = "Frameworks and libraries required for building packages on Darwin";
->        homepage = "https://developer.apple.com";
-> +      # NOTE: We only strip the SDK to only symbol lists & header files for interoperability all encumbered binary code is removed.
-> +      # Please see ....
+> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+> @@ -45,6 +45,8 @@ let
+>      xauth_cmd = lib.optionalString xcfg.enable "${pkgs.xorg.xauth}/bin/xauth";
+>      x_cmd = lib.optionalString xcfg.enable xserverWrapper;
+>      setup_cmd = dmcfg.sessionData.wrapper;
+> +    brightness_up_cmd = "${pkgs.brightnessctl}/bin/brightnessctl -q -n s +10%";
 
-It's a TODO.
+```suggestion
+    brightness_up_cmd = "${lib.getExe pkgs.brightnessctl} -q -n s +10%";
+```
