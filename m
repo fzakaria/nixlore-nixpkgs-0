@@ -1,27 +1,34 @@
-From: "donn" <donn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: support aarch64-linux, aarch64-darwin
-Date: Thu, 08 Jan 2026 12:58:38 +0000
-Message-ID: <478061.rc2672265696@nixpkgs.nixlore.dev>
-In-Reply-To: <478061.patch.75c2ecf78057@nixpkgs.nixlore.dev>
-References: <478061@nixpkgs.nixlore.dev> <478061.patch.75c2ecf78057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dm-control: 1.0.34 -> 1.0.36
+Date: Thu, 08 Jan 2026 13:04:53 +0000
+Message-ID: <478059.c3723794082@nixpkgs.nixlore.dev>
+In-Reply-To: <478059@nixpkgs.nixlore.dev>
+References: <478059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478061#discussion_r2672265696
-X-GitHub-Login: donn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478059#issuecomment-3723794082
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xy/xyce/package.nix b/pkgs/by-name/xy/xyce/package.nix
-> @@ -50,16 +50,19 @@ let
-> [...]
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "xyce";
->    inherit version;
->  
-> +  inherit xyce_src;
-> +  inherit regression_src;
+## `nixpkgs-review` result
 
-This is a bit unorthodox and the only potential issue I can think of with this PR. Is this fine?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478059`
+Commit: `f432765ea72ebdadb376d6c6f7c91b58d11ef142`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python314Packages.dm-control
+- python314Packages.dm-control.dist
