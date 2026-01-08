@@ -1,15 +1,22 @@
-From: "gnull" <gnull@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-image: mark the firmware partition as bootable, not root
-Date: Thu, 08 Jan 2026 18:06:55 +0000
-Message-ID: <477779.c3725048452@nixpkgs.nixlore.dev>
-In-Reply-To: <477779@nixpkgs.nixlore.dev>
-References: <477779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: fix handles
+Date: Thu, 08 Jan 2026 18:12:12 +0000
+Message-ID: <478003.rc2673372368@nixpkgs.nixlore.dev>
+In-Reply-To: <478003.patch.9adccb434b20@nixpkgs.nixlore.dev>
+References: <478003@nixpkgs.nixlore.dev> <478003.patch.9adccb434b20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477779#issuecomment-3725048452
-X-GitHub-Login: gnull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478003#discussion_r2673372368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that @samueldr and @alyssais have made changes around this part of code. Would you spare a minute to review the PR? I'm not sure where else to find reviewers ☺
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -25089,6 +24965,12 @@
+>      github = "stasjok";
+>      githubId = 1353637;
+>    };
+> +  staticdev = {
+
+That's new and unused
