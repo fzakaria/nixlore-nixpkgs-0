@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gnull" <gnull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_prosody:_13.0.2_?= =?utf-8?q?=E2=86=92_13.0.3?=
-Date: Thu, 08 Jan 2026 18:06:22 +0000
-Message-ID: <477908.merged.1767895582@nixpkgs.nixlore.dev>
-In-Reply-To: <477908@nixpkgs.nixlore.dev>
-References: <477908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image: mark the firmware partition as bootable, not root
+Date: Thu, 08 Jan 2026 18:06:55 +0000
+Message-ID: <477779.c3725048452@nixpkgs.nixlore.dev>
+In-Reply-To: <477779@nixpkgs.nixlore.dev>
+References: <477779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477779#issuecomment-3725048452
+X-GitHub-Login: gnull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 01ac17deac13102470d1077fb79cb4536498b898.
+I see that @samueldr and @alyssais have made changes around this part of code. Would you spare a minute to review the PR? I'm not sure where else to find reviewers ☺
