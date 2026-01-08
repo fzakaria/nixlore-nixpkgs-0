@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Masrepus" <Masrepus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.120.4 -> 1.121.3
-Date: Thu, 08 Jan 2026 07:49:54 +0000
-Message-ID: <466606.c3722538961@nixpkgs.nixlore.dev>
-In-Reply-To: <466606@nixpkgs.nixlore.dev>
-References: <466606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llef: Fix version parsing on Darwin
+Date: Thu, 08 Jan 2026 10:43:25 +0000
+Message-ID: <466761.c3723271847@nixpkgs.nixlore.dev>
+In-Reply-To: <466761@nixpkgs.nixlore.dev>
+References: <466761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466606#issuecomment-3722538961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466761#issuecomment-3723271847
+X-GitHub-Login: Masrepus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #477990
+The upstream PR has been merged and released as version 2.2.2. As far as I understand, this will trigger an automatic pull request by @r-ryantm sometime soon, so I'll just close this one here and not create a manual version bump
