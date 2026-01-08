@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sipsimple: fix build with gcc15; refactor and modernize
-Date: Thu, 08 Jan 2026 07:27:35 +0000
-Message-ID: <477157.c3722471613@nixpkgs.nixlore.dev>
-In-Reply-To: <477157@nixpkgs.nixlore.dev>
-References: <477157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix cmake files generation
+Date: Thu, 08 Jan 2026 08:24:57 +0000
+Message-ID: <477258.c3722757632@nixpkgs.nixlore.dev>
+In-Reply-To: <477258@nixpkgs.nixlore.dev>
+References: <477258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477157#issuecomment-3722471613
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477258#issuecomment-3722757632
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything else that should be done? the fix is more important to me than the refactors, so I can split the latter into a followup if it needs more work/discussion.
+Did you actually test this? I looked at the generated cmake files, and they still do not differentiate between multiple outputs for headers and binary libraries.
