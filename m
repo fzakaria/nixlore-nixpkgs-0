@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-12-28 -> 0-unstable-2026-01-06
-Date: Thu, 08 Jan 2026 20:56:26 +0000
-Message-ID: <477945.merged.1767905786@nixpkgs.nixlore.dev>
-In-Reply-To: <477945@nixpkgs.nixlore.dev>
-References: <477945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.rime: 1.5.1 -> 1.6.0
+Date: Thu, 08 Jan 2026 20:56:46 +0000
+Message-ID: <477916.r3641281484@nixpkgs.nixlore.dev>
+In-Reply-To: <477916@nixpkgs.nixlore.dev>
+References: <477916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477916#pullrequestreview-3641281484
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69c4c0e1bd900482c6c369d13787cde74caca678.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
