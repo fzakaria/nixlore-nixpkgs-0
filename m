@@ -1,15 +1,34 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-themes: 2.3.6 -> 2.3.7
-Date: Thu, 08 Jan 2026 14:23:51 +0000
-Message-ID: <478066.closed.1767882231@nixpkgs.nixlore.dev>
-In-Reply-To: <478066@nixpkgs.nixlore.dev>
-References: <478066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.2.1 -> 0.2.2
+Date: Thu, 08 Jan 2026 14:26:40 +0000
+Message-ID: <478065.c3724121195@nixpkgs.nixlore.dev>
+In-Reply-To: <478065@nixpkgs.nixlore.dev>
+References: <478065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478066
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478065#issuecomment-3724121195
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478065`
+Commit: `cac269fc3a40622ff1409fc5b542cac99c279260`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oboete
