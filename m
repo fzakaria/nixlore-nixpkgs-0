@@ -1,22 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ansiterminal: fix licenses
-Date: Thu, 08 Jan 2026 09:02:08 +0000
-Message-ID: <478001.rc2671500540@nixpkgs.nixlore.dev>
-In-Reply-To: <478001.patch.ace5e37d5d6a@nixpkgs.nixlore.dev>
-References: <478001@nixpkgs.nixlore.dev> <478001.patch.ace5e37d5d6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coloquinte: 0.3.1 -> 0.4.3
+Date: Thu, 08 Jan 2026 09:04:44 +0000
+Message-ID: <477801.c3722897271@nixpkgs.nixlore.dev>
+In-Reply-To: <477801@nixpkgs.nixlore.dev>
+References: <477801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478001#discussion_r2671500540
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477801#issuecomment-3722897271
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ansiterminal/default.nix b/pkgs/development/ocaml-modules/ansiterminal/default.nix
-> @@ -3,7 +3,6 @@
->    buildDunePackage,
->    fetchurl,
->  }:
-> -
-
-Although not a substantial issue, I like this blank line as it looks more stretched and orderly. As a sign of respect to those who came before you, please do not submit irrelevant and unnecessary changes.
+I updated because it fails as a dependency of my lemon-graph PR at
+https://github.com/NixOS/nixpkgs/pull/477756:
+```
+      > /build/source/src/place_detailed/tetris_legalizer.cpp: In member function 'std::pair<bool, int> coloquinte::TetrisLegalizer::attemptPlacement(int, int) const':
+       > /build/source/src/place_detailed/tetris_legalizer.cpp:48:20: error: 'clamp' is not a member of 'std'
+       >    48 |     int pos = std::clamp(x, b, e);
+       >       |                    ^~~~~
+```
+lemon-graph is needed for openroad, which is needed for Librelane which I am trying to package for Nix.
+@NixOS/nixpkgs-committers This is one of seven PRs for Librelane.
