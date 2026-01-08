@@ -1,19 +1,15 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] witr: 0.1.8 -> 0.2.0
-Date: Thu, 08 Jan 2026 22:58:22 +0000
-Message-ID: <478030.r3641643772@nixpkgs.nixlore.dev>
-In-Reply-To: <478030@nixpkgs.nixlore.dev>
-References: <478030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 2025.09.2+418 -> 2026.01.0+392
+Date: Thu, 08 Jan 2026 23:04:48 +0000
+Message-ID: <477606.merged.1767913488@nixpkgs.nixlore.dev>
+In-Reply-To: <477606@nixpkgs.nixlore.dev>
+References: <477606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478030#pullrequestreview-3641643772
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477606
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looking good
-
-Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
+Merged into master as b511a4d80f11570dbcf7b9679e6ae7a0ce66aac7.
