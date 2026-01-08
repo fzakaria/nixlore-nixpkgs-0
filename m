@@ -1,55 +1,42 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/roundcube: fix missing pspell dictionaries during setup
-Date: Thu, 08 Jan 2026 21:05:38 +0000
-Message-ID: <478198.patch.2696c545741a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: fix missing pspell dictionaries during setup
+Date: Thu, 08 Jan 2026 21:07:39 +0000
+Message-ID: <478198.c3725807230@nixpkgs.nixlore.dev>
 In-Reply-To: <478198@nixpkgs.nixlore.dev>
 References: <478198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478198/commits/2696c545741ae5f6d09fe69f93f1ef6c9144ab2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478198#issuecomment-3725807230
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the ASPELL_CONF is set for phpfpm-roundcube, it is missing from
-the roundcube-setup service, making setup throw a warning.
-This commit ensures the environment variables are aligned between the
-two.
----
- nixos/modules/services/mail/roundcube.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Before changes:
 
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index b979cdd657ba..fe1eacafebbd 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -10,6 +10,10 @@ let
-   localDB = cfg.database.host == "localhost";
-   user = cfg.database.username;
-   phpWithPspell = pkgs.php83.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
-+
-+  env = {
-+    ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
-+  };
- in
- {
-   options.services.roundcube = {
-@@ -263,7 +267,7 @@ in
-         "catch_workers_output" = true;
-       };
-       phpPackage = phpWithPspell;
--      phpEnv.ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
-+      phpEnv = env;
-     };
-     systemd.services.phpfpm-roundcube.after = [ "roundcube-setup.service" ];
- 
-@@ -282,6 +286,8 @@ in
-         after = [ "network-online.target" ];
-         wantedBy = [ "multi-user.target" ];
- 
-+        environment = env;
-+
-         path = [
-           (if localDB then config.services.postgresql.package else pkgs.postgresql)
-         ];
+```
+Jan 08 04:22:08 zeus roundcube-setup-start[230250]:  2022081200
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: What version are you upgrading from? Type '?' if you don't know.
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: WARNING: Dependency check failed!
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: (Some of your configuration settings require other options to be configured or additional PHP modules to be installed)
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: - spellcheck_languages: You are missing pspell support for language en (English)
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: - spellcheck_languages: You are missing pspell support for language pt_PT (Portuguese)
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: - spellcheck_languages: You are missing pspell support for language sv (Swedish)
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: Please fix your config files and run this script again!
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: See ya.
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: Executing database schema update.
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: This instance of Roundcube is up-to-date.
+Jan 08 04:22:09 zeus roundcube-setup-start[230255]: Have fun!
+Jan 08 04:22:09 zeus systemd[1]: roundcube-setup.service: Deactivated successfully.
+```
+
+After changes:
+
+```
+Jan 08 20:34:32 zeus roundcube-setup-start[247539]:  2022081200
+Jan 08 20:34:32 zeus roundcube-setup-start[247540]: What version are you upgrading from? Type '?' if you don't know.
+Jan 08 20:34:32 zeus roundcube-setup-start[247540]: Executing database schema update.
+Jan 08 20:34:32 zeus roundcube-setup-start[247540]: This instance of Roundcube is up-to-date.
+Jan 08 20:34:32 zeus roundcube-setup-start[247540]: Have fun!
+Jan 08 20:34:32 zeus systemd[1]: roundcube-setup.service: Deactivated successfully.
+```
