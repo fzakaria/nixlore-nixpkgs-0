@@ -1,19 +1,21 @@
-From: "moy" <moy@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] auto-multiple-choice: fix dependencies and $TEXINPUTS
-Date: Thu, 08 Jan 2026 21:06:54 +0000
-Message-ID: <476948.c3725804913@nixpkgs.nixlore.dev>
-In-Reply-To: <476948@nixpkgs.nixlore.dev>
-References: <476948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mstpd: 0.0.8 -> 0.1.0 (fixes nixosTests.containers-restart_networking)
+Date: Thu, 08 Jan 2026 22:16:39 +0000
+Message-ID: <476636.c3726064811@nixpkgs.nixlore.dev>
+In-Reply-To: <476636@nixpkgs.nixlore.dev>
+References: <476636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476948#issuecomment-3725804913
-X-GitHub-Login: moy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476636#issuecomment-3726064811
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I integrated the suggestion to use `perl.withPackages`, and added
-- a $TEXINPUT fix
-- missing dependencies for email-sending
+> The bridge-stp and mstp_restart scripts will not work at all [...]
 
-I believe the PR is ready for merging, now.
+I've just looked at the version we've got currently packaged, 0.0.8, and those scripts are present there as well, similarly broken:
+
+https://github.com/mstpd/mstpd/blob/03b5ebaa53fc5d2d47617de1e40d8180d18dd506/bridge-stp.in
+
+... so it seems that either they are never getting invoked or the whole functionality has been broken for a long time; interesting.
