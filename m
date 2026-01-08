@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gelly: 0.14.0 -> 0.14.1
-Date: Thu, 08 Jan 2026 07:22:07 +0000
-Message-ID: <477987.patch.5aa68186ea4a@nixpkgs.nixlore.dev>
-In-Reply-To: <477987@nixpkgs.nixlore.dev>
-References: <477987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.76 -> 2.1.1
+Date: Thu, 08 Jan 2026 07:22:59 +0000
+Message-ID: <477986.c3722453766@nixpkgs.nixlore.dev>
+In-Reply-To: <477986@nixpkgs.nixlore.dev>
+References: <477986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477987/commits/5aa68186ea4ac4aa3de44022eb825ca6bc4375ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986#issuecomment-3722453766
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gelly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gelly/package.nix b/pkgs/by-name/ge/gelly/package.nix
-index f745cb78d999..69a1b061e415 100644
---- a/pkgs/by-name/ge/gelly/package.nix
-+++ b/pkgs/by-name/ge/gelly/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gelly";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "Fingel";
-     repo = "gelly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7EmRC8qFN0q9O8FsQiSqYqEfvCg7yKKOxLca098867A=";
-+    hash = "sha256-tjJIIKv4+ElmhLIaZAC/MIqhsZI6RzZBAkXZoN4nLeM=";
-   };
- 
--  cargoHash = "sha256-INxtgEg1a8PK0BofySwB2OsLFlVZaiz9nbXGNKB+icE=";
-+  cargoHash = "sha256-sQJrhkyRYTfk2qQ7FXG6IQ4js9Jq4BSWAh9z0V0jdm8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477986`
+Commit: [`2b5c8e0862945d355065e1ee97c1d4e5d927a4de`](https://github.com/NixOS/nixpkgs/commit/2b5c8e0862945d355065e1ee97c1d4e5d927a4de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b5c8e0862945d355065e1ee97c1d4e5d927a4de..pull/477986/head))
+Merge: [`35da02ebb45a43a5bd08ed91a9789c201632b48f`](https://github.com/NixOS/nixpkgs/commit/35da02ebb45a43a5bd08ed91a9789c201632b48f)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/20808774576
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
