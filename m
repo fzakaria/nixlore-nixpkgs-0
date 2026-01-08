@@ -1,38 +1,44 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "ltpie123" <ltpie123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] materialgram: 6.2.3.1 -> 6.4.0.1
-Date: Thu, 08 Jan 2026 19:00:17 +0000
-Message-ID: <478162.patch.e911562d9cae@nixpkgs.nixlore.dev>
-In-Reply-To: <478162@nixpkgs.nixlore.dev>
-References: <478162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crush: 0.22.1 -> 0.31.0
+Date: Thu, 08 Jan 2026 19:00:49 +0000
+Message-ID: <478163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478162/commits/e911562d9cae7062bd7a64166af5553b59991afa
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478163
+X-GitHub-Login: ltpie123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v6.4.0.1
----
- pkgs/by-name/ma/materialgram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package update for crush.
 
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index 23250c7b9066..c84e123cb96d 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -11,12 +11,12 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "6.2.3.1";
-+      version = "6.4.0.1";
- 
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
--        hash = "sha256-wWg45n6Da/f2j3rT8PNNEN5uuX8rMzZNbHAA2wL8NLA=";
-+        hash = "sha256-aNgvuuowyhEYUm5ie2vxCsdpaDuuZ/3xZJqWA0bN5Lc=";
-         tag = "v${finalAttrs.version}";
-         fetchSubmodules = true;
-       };
+Changelog: https://github.com/charmbracelet/crush/releases/tag/v0.31.0
+
+Notable changes in 0.31.0:
+- Skills can now be loaded from a general "agents" directory
+- Claude Code support removed (to align with Anthropic ToS)
+- Various UX improvements and bug fixes
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478163
+base-commit: 5912c1772a44e31bf1c63c0390b90501e5026886
