@@ -1,60 +1,32 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "bearoffwork" <bearoffwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_openrgb:_0.9_=E2=86=92_1.0rc2?=
-Date: Thu, 08 Jan 2026 12:26:16 +0000
-Message-ID: <477198.rc2672155383@nixpkgs.nixlore.dev>
-In-Reply-To: <477198.rc2670056892@nixpkgs.nixlore.dev>
-References: <477198@nixpkgs.nixlore.dev> <477198.rc2670056892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hammerspoon: init at 1.1.0
+Date: Thu, 08 Jan 2026 12:32:01 +0000
+Message-ID: <477520.rc2672174411@nixpkgs.nixlore.dev>
+In-Reply-To: <477520.rc2670836925@nixpkgs.nixlore.dev>
+References: <477520@nixpkgs.nixlore.dev> <477520.rc2670836925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477198#discussion_r2672155383
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#discussion_r2672174411
+X-GitHub-Login: bearoffwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-> @@ -57,11 +67,16 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ha/hammerspoon/package.nix b/pkgs/by-name/ha/hammerspoon/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
->    '';
->  
->    qmakeFlags = [
-> -    "QT_TOOL.lrelease.binary=${lib.getDev kdePackages.qttools}/bin/lrelease"
-> +    "QT_TOOL.lrelease.binary=${lib.getDev qt6Packages.qttools}/bin/lrelease"
->    ];
->  
->    passthru.withPlugins =
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "hammerspoon";
+> +  version = "1.1.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Hammerspoon/hammerspoon/releases/download/${finalAttrs.version}/Hammerspoon-${finalAttrs.version}.zip";
+> +    hash = "sha256-Oe+Qe3mE9s04d41b7jdyq6yL5rSKpGof9detzNQec7U=";
+> +  };
 
-I found that 1.0 has refactored how it loads plugins a little.
+Sorry i'm very new to packaging macos apps,
+is there a recommended toolchain or pattern in nixpkgs for building obj-c app from source?
 
-E.g. `OPENRGB_EXTRA_PLUGIN_DIRECTORY` is effectively replaced by `OPENRGB_SYSTEM_PLUGIN_DIRECTORY` which defaults to `$PREFIX/lib/openrgb/plugins`.
+hammerspoon is macos GUI app that requires accessibility permission to funciton, AFAIK ad-hoc signing is less ideal with TCC.
 
-I decided to patch in a check for an environment variable, so that we can avoid recompiling in the `withPlugins` wrapper.
-
-I also found in my testing that we no longer seem to need the "dedupe lib version" `for` loop, so I dropped that in the refactor.
-
-With the latest push I can verify that `openrgb-with-all-plugins` runs and all plugins show in the GUI. The logs also show scanning the relevant directories:
-
-Logs
-```
-8429  |Trace:   [PluginManager] Scanning user plugin directory: /home/matt/.config/OpenRGB/plugins/
-8429  |Trace:   [PluginManager] Scanning system plugin directory: /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins
-8429  |Trace:   [PluginManager] Found plugin file libOpenRGBEffectsPlugin.so
-8472  |Trace:   [PluginManager] Plugin /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins/libOpenRGBEffectsPlugin.so has a compatible API version
-8476  |Verbose: [PluginManager] Loaded plugin OpenRGB Effects Plugin
-8481  |Trace:   [ResourceManager] Registered device list change callback.  Total callbacks registered: 2
-8481  |Trace:   [ResourceManager] Registered detection progress callback.  Total callbacks registered: 2
-8481  |Trace:   [PluginManager] Found plugin file libOpenRGBHardwareSyncPlugin.so
-8485  |Trace:   [PluginManager] Plugin /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins/libOpenRGBHardwareSyncPlugin.so has a compatible API version
-8486  |Verbose: [PluginManager] Loaded plugin Hardware Sync
-8498  |Trace:   [ResourceManager] Registered device list change callback.  Total callbacks registered: 3
-8498  |Trace:   [ResourceManager] Registered device list change callback.  Total callbacks registered: 4
-8498  |Trace:   [PluginManager] Scanning system plugin directory: /nix/store/k6hw9c4qsnb8bb4c1yy0ln4k2yky09zc-openrgb-1.0rc2/lib/openrgb/plugins
-311164|Trace:   [ResourceManager] Unregistered device list change callback.  Total callbacks registered: 3
-311164|Trace:   [ResourceManager] Unregistered detection progress callback.  Total callbacks registered: 1
-311167|Trace:   [PluginManager] Plugin /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins/libOpenRGBEffectsPlugin.so successfully unloaded
-311167|Trace:   [ResourceManager] Unregistered device list change callback.  Total callbacks registered: 2
-311167|Trace:   [ResourceManager] Unregistered device list change callback.  Total callbacks registered: 1
-311167|Trace:   [PluginManager] Plugin /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins/libOpenRGBHardwareSyncPlugin.so successfully unloaded
-311167|Trace:   [PluginManager] Plugin /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins/libOpenRGBEffectsPlugin.so was already unloaded
-311167|Trace:   [PluginManager] Plugin /nix/store/g9x41ndc6ywqlcn3nv74i8a8dbx4p8rk-openrgb-with-plugins-1.0rc2/lib/openrgb/plugins/libOpenRGBHardwareSyncPlugin.so was already unloaded
-```
+I noticed that similar apps like [maccy](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ma/maccy/package.nix) and [rectangle](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/re/rectangle/package.nix) use the upstream binaries, so I followed that pattern. I'm happy to try a source build if there's a preferred way to do it that won't break the app's core functionality!
