@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
-Date: Thu, 08 Jan 2026 11:20:38 +0000
-Message-ID: <475169.r3638959439@nixpkgs.nixlore.dev>
-In-Reply-To: <475169@nixpkgs.nixlore.dev>
-References: <475169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.PortMidi: fix compilation with gcc15
+Date: Thu, 08 Jan 2026 12:04:12 +0000
+Message-ID: <475370.merged.1767873852@nixpkgs.nixlore.dev>
+In-Reply-To: <475370@nixpkgs.nixlore.dev>
+References: <475370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475169#pullrequestreview-3638959439
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475370
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
+Merged into master as f244e841501d61e8fda288c2a9f56ca46e4429de.
