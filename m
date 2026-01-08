@@ -1,48 +1,22 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lichess-bot: add updateScript, 2025.12.23.1 -> 2026.1.11.1
-Date: Thu, 08 Jan 2026 06:43:02 +0000
-Message-ID: <477980.c3722306714@nixpkgs.nixlore.dev>
-In-Reply-To: <477980@nixpkgs.nixlore.dev>
-References: <477980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbutils: 018 -> 019
+Date: Thu, 08 Jan 2026 06:43:29 +0000
+Message-ID: <477979.c3722308318@nixpkgs.nixlore.dev>
+In-Reply-To: <477979@nixpkgs.nixlore.dev>
+References: <477979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980#issuecomment-3722306714
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477979#issuecomment-3722308318
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+--------- Report for 'aarch64-darwin' ---------
+2 packages failed to build:
+darwin.linux-builder darwin.linux-builder-x86_64
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477980`
-Commit: `e9299595a929a5bf130b0fae271d3d3a24a28303`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lichess-bot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lichess-bot
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lichess-bot
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lichess-bot
+2 packages built:
+usbutils usbutils.man
+```
