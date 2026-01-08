@@ -1,119 +1,77 @@
 From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] python3Packages.django-dbbackup: init at 4.3.0
-Date: Thu, 08 Jan 2026 09:39:37 +0000
-Message-ID: <478011.patch.33a6b73ae138@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] python3Packages.py-moneyed: init at 3.0
+Date: Thu, 08 Jan 2026 09:39:38 +0000
+Message-ID: <478011.patch.0a0fb4a2b189@nixpkgs.nixlore.dev>
 In-Reply-To: <478011@nixpkgs.nixlore.dev>
 References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/33a6b73ae13869376df64ecaeb3afcbd03cf2be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/0a0fb4a2b189ba2b044f546004a87dbbd1c47b31
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-dbbackup/default.nix               | 80 +++++++++++++++++++
+ .../python-modules/py-moneyed/default.nix     | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-dbbackup/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-moneyed/default.nix
 
-diff --git a/pkgs/development/python-modules/django-dbbackup/default.nix b/pkgs/development/python-modules/django-dbbackup/default.nix
+diff --git a/pkgs/development/python-modules/py-moneyed/default.nix b/pkgs/development/python-modules/py-moneyed/default.nix
 new file mode 100644
-index 000000000000..3e9fe5a9a379
+index 000000000000..e839d6ec1958
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-dbbackup/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/py-moneyed/default.nix
+@@ -0,0 +1,38 @@
 +{
-+  buildPythonPackage,
-+  coverage,
-+  django,
-+  django-storages,
-+  fetchFromGitHub,
-+  flake8,
-+  gnupg,
 +  lib,
-+  pep8,
-+  psycopg2,
-+  pylint,
-+  pytest-django,
-+  pytestCheckHook,
-+  python-dotenv,
-+  python-gnupg,
-+  pytz,
++  buildPythonPackage,
++  fetchPypi,
 +  setuptools,
-+  testfixtures,
-+  tox,
++  babel,
 +  pythonOlder,
++  typing-extensions,
 +}:
-+buildPythonPackage rec {
-+  pname = "django-dbbackup";
-+  version = "4.3.0";
-+  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "django-dbbackup";
-+    repo = "django-dbbackup";
-+    tag = version;
-+    hash = "sha256-w+LfU5I7swnCJpwqBqoCTRUCZjKoIxK3OC+8CrihLEI=";
++buildPythonPackage rec {
++  pname = "py-moneyed";
++  version = "3.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-SQbw8CzyuR7bouFW8tTpp48iQFmrjI+i/yYjDHXYlOg=";
 +  };
 +
-+  disabled = pythonOlder "3.9";
-+
 +  dependencies = [
-+    django
-+    python-gnupg
-+    pytz
++    babel
++    typing-extensions
 +  ];
++
++  pythonImportsCheck = [ "moneyed" ];
 +
 +  build-system = [ setuptools ];
-+  doCheck = true;
-+  preCheck = ''
-+    tempDir=$(mktemp -d)
-+    export HOME=$tempDir
-+    export DJANGO_SETTINGS_MODULE=dbbackup.tests.settings
-+  '';
-+  pythonImportsCheck = [ "dbbackup" ];
-+  disabledTestPaths = [
-+    # Specific gnupg version required, which aren't provided in upstream
-+    "dbbackup/tests/commands/test_dbrestore.py::DbrestoreCommandRestoreBackupTest::test_decrypt"
-+    "dbbackup/tests/test_connectors/test_base.py::BaseCommandDBConnectorTest::test_run_command_with_parent_env"
-+    "dbbackup/tests/test_utils.py::Encrypt_FileTest::test_func"
-+    "dbbackup/tests/test_utils.py::Compress_FileTest::test_func"
-+  ];
-+  nativeCheckInputs = [
-+    coverage
-+    django-storages
-+    flake8
-+    gnupg
-+    pep8
-+    psycopg2
-+    pylint
-+    pytest-django
-+    pytestCheckHook
-+    python-dotenv
-+    testfixtures
-+    tox
-+  ];
 +
-+  meta = with lib; {
-+    description = "Management commands to help backup and restore your project database and media files";
-+    homepage = "https://github.com/Archmonger/django-dbbackup";
-+    changelog = "https://github.com/Archmonger/django-dbbackup/releases/tag/${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ kurogeek ];
++  meta = {
++    description = "Provides Currency and Money classes for use in your Python code.";
++    homepage = "https://github.com/py-moneyed/py-moneyed";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ kurogeek ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 58e77ee3429b..589f1e598087 100644
+index 589f1e598087..c15bcc78e73f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4148,6 +4148,8 @@ self: super: with self; {
+@@ -13046,6 +13046,8 @@ self: super: with self; {
  
-   django-currentuser = callPackage ../development/python-modules/django-currentuser { };
+   py-melissa-climate = callPackage ../development/python-modules/py-melissa-climate { };
  
-+  django-dbbackup = callPackage ../development/python-modules/django-dbbackup { };
++  py-moneyed = callPackage ../development/python-modules/py-moneyed { };
 +
-   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
+   py-multiaddr = callPackage ../development/python-modules/py-multiaddr { };
  
-   django-dynamic-preferences =
+   py-multibase = callPackage ../development/python-modules/py-multibase { };
