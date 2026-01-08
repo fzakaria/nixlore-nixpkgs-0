@@ -1,15 +1,17 @@
-From: "phillipgziprecruiter" <phillipgziprecruiter@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotenvx-1.51.4
-Date: Thu, 08 Jan 2026 19:41:03 +0000
-Message-ID: <478005.c3725425875@nixpkgs.nixlore.dev>
-In-Reply-To: <478005@nixpkgs.nixlore.dev>
-References: <478005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witr: 0.1.8 -> 0.2.0
+Date: Thu, 08 Jan 2026 19:54:18 +0000
+Message-ID: <478030.r3641018816@nixpkgs.nixlore.dev>
+In-Reply-To: <478030@nixpkgs.nixlore.dev>
+References: <478030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478005#issuecomment-3725425875
-X-GitHub-Login: phillipgziprecruiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478030#pullrequestreview-3641018816
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this when using `dotenvx` with devbox.  We pinned the version to 1.51.2 for now.
+Changes requested.
+
+Nixpkgs has a specific commit name format - for this pr, it'd be `witr: 0.1.8 -> 0.2.0` like the pr title (instead of feat(witr) etc)
