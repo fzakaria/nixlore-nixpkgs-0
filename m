@@ -1,54 +1,39 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openbao.ui: Cleanup package
-Date: Thu, 08 Jan 2026 08:49:05 +0000
-Message-ID: <478004.patch.3b50b8538b07@nixpkgs.nixlore.dev>
-In-Reply-To: <478004@nixpkgs.nixlore.dev>
-References: <478004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: fix handles
+Date: Thu, 08 Jan 2026 08:49:45 +0000
+Message-ID: <478003.c3722845973@nixpkgs.nixlore.dev>
+In-Reply-To: <478003@nixpkgs.nixlore.dev>
+References: <478003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478004/commits/3b50b8538b07d3d046813347a10159f8d7124d1a
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478003#issuecomment-3722845973
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Print yarn error logs
-- Run build hooks
-- Add meta
----
- pkgs/by-name/op/openbao/ui.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+Relevant logs:
 
-diff --git a/pkgs/by-name/op/openbao/ui.nix b/pkgs/by-name/op/openbao/ui.nix
-index b3f45503edef..cfb8e311e1cd 100644
---- a/pkgs/by-name/op/openbao/ui.nix
-+++ b/pkgs/by-name/op/openbao/ui.nix
-@@ -27,12 +27,27 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   env.YARN_ENABLE_SCRIPTS = 0;
- 
-+  preConfigure = ''
-+    printYarnErrors() {
-+      cat /build/*.log
-+    }
-+    failureHooks+=(printYarnErrors)
-+  '';
-+
-   postConfigure = ''
-     substituteInPlace .ember-cli \
-       --replace-fail "../http/web_ui" "$out"
-   '';
- 
--  buildPhase = "yarn run ember build --environment=production";
-+  buildPhase = ''
-+    runHook preBuild
-+    yarn run ember build --environment=production
-+    runHook postBuild
-+  '';
- 
-   dontInstall = true;
-+
-+  meta = (builtins.removeAttrs openbao.meta [ "mainProgram" ]) // {
-+    description = openbao.meta.description + " - web UI";
-+  };
- })
+```
+perl fix-maintainers.pl
+robwalt is now known on github as JasmineLowen. Editing maintainer-list.nix…
+jayesh-bhoot is now known on github as bhootd. Editing maintainer-list.nix…
+srp is now known on github as RdrSeraphim. Editing maintainer-list.nix…
+shreerammodi is now known on github as shreerammodi. Editing maintainer-list.nix…
+adamperkowski is now known on github as koibtw. Editing maintainer-list.nix…
+yusuf-duran is now known on github as postgnostic. Editing maintainer-list.nix…
+pedohorse is now known on github as permahorse. Editing maintainer-list.nix…
+dawnofmidnight is now known on github as whispersofthedawn. Editing maintainer-list.nix…
+aaravrav is now known on github as Aarav. Editing maintainer-list.nix…
+asauzeau is now known on github as asauzeau. Editing maintainer-list.nix…
+dmvianna is now known on github as pasunboneleve. Editing maintainer-list.nix…
+connerohnesorge is now known on github as connerohnesorge. Editing maintainer-list.nix…
+baileylu is now known on github as baileylu121. Editing maintainer-list.nix…
+aprl is now known on github as aprilthepink. Editing maintainer-list.nix…
+marsupialgutz is now known on github as skulldogged. Editing maintainer-list.nix…
+nikitavoloboev is now known on github as nikivdev. Editing maintainer-list.nix…
+davidarmstronglewis is now known on github as hazel-ocean. Editing maintainer-list.nix…
+_0x5a4 is now known on github as einetuer. Editing maintainer-list.nix…
+ziguana is now known on github as Jingles52. Editing maintainer-list.nix…
+argrat is now known on github as brtz-cs. Editing maintainer-list.nix…
+```
