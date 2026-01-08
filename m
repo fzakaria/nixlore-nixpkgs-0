@@ -1,48 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Liam-DeVoe" <Liam-DeVoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.36.2 -> 2.36.3
-Date: Thu, 08 Jan 2026 16:51:58 +0000
-Message-ID: <478085.c3724759519@nixpkgs.nixlore.dev>
-In-Reply-To: <478085@nixpkgs.nixlore.dev>
-References: <478085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hypothesis-jsonschema: init at 0.23.1
+Date: Thu, 08 Jan 2026 16:55:01 +0000
+Message-ID: <478136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478085#issuecomment-3724759519
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478136
+X-GitHub-Login: Liam-DeVoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adding hypothesis-jsonschema: https://github.com/python-jsonschema/hypothesis-jsonschema
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+First-time nix contributor, guide me if I did something wrong :slightly_smiling_face:
 
-Command: `nixpkgs-review pr 478085`
-Commit: `60f5fd5355a6c11c8c874de69fcfbc877e609146`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-- python313Packages.pytensor
-- python313Packages.pytensor.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-- python313Packages.pytensor
-- python313Packages.pytensor.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/478136
+base-commit: d91c30ac37eeb32adcc3047c74623dfe2153b198
