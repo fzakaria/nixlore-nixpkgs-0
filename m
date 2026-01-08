@@ -1,31 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jqfmt: 0-unstable-2025-07-28 -> 0.1.0-unstable-2025-07-28
-Date: Thu, 08 Jan 2026 09:39:41 +0000
-Message-ID: <478012.patch.5da994f3fa32@nixpkgs.nixlore.dev>
-In-Reply-To: <478012@nixpkgs.nixlore.dev>
-References: <478012@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] python3Packages.django-money: init at 3.5.4
+Date: Thu, 08 Jan 2026 09:39:42 +0000
+Message-ID: <478011.patch.fb334bd4638c@nixpkgs.nixlore.dev>
+In-Reply-To: <478011@nixpkgs.nixlore.dev>
+References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478012/commits/5da994f3fa3259cfee049662a32e5fc355baeb13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/fb334bd4638c830998cf2d641846b2157a0b7fd9
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jq/jqfmt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/django-money/default.nix   | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-money/default.nix
 
-diff --git a/pkgs/by-name/jq/jqfmt/package.nix b/pkgs/by-name/jq/jqfmt/package.nix
-index 2b061f39d9d1..9ecd695049a3 100644
---- a/pkgs/by-name/jq/jqfmt/package.nix
-+++ b/pkgs/by-name/jq/jqfmt/package.nix
-@@ -6,7 +6,7 @@
- }:
- buildGoModule {
-   pname = "jqfmt";
--  version = "0-unstable-2025-07-28";
-+  version = "0.1.0-unstable-2025-07-28";
+diff --git a/pkgs/development/python-modules/django-money/default.nix b/pkgs/development/python-modules/django-money/default.nix
+new file mode 100644
+index 000000000000..0d7492045142
+--- /dev/null
++++ b/pkgs/development/python-modules/django-money/default.nix
+@@ -0,0 +1,55 @@
++{
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  lib,
++  django,
++  py-moneyed,
++  certifi,
++  pytestCheckHook,
++  pytest-django,
++  pytest-cov,
++  pythonOlder,
++}:
++buildPythonPackage rec {
++  pname = "django-money";
++  version = "3.5.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "django-money";
++    repo = "django-money";
++    tag = version;
++    hash = "sha256-JqAZaiJ2zCb7Jwvumqi16IrQ6clmcw71WpPzbhE2Fms=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  dependencies = [
++    django
++    certifi
++    py-moneyed
++  ];
++
++  build-system = [ setuptools ];
++  doCheck = true;
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-django
++    pytest-cov
++  ];
++  pythonImportsCheck = [ "djmoney" ];
++
++  # avoid tests which import mixer, an abandoned library
++  disabledTests = [
++    "test_mixer_blend"
++  ];
++
++  meta = with lib; {
++    description = "Money fields for Django forms and models.";
++    homepage = "https://github.com/django-money/django-money";
++    changelog = "https://github.com/django-money/django-money/releases/tag/${version}";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ kurogeek ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86e420bf73d7..5e3349df144c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4256,6 +4256,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "noperator";
+   django-modeltranslation = callPackage ../development/python-modules/django-modeltranslation { };
+ 
++  django-money = callPackage ../development/python-modules/django-money { };
++
+   django-mptt = callPackage ../development/python-modules/django-mptt { };
+ 
+   django-multiselectfield = callPackage ../development/python-modules/django-multiselectfield { };
