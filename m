@@ -1,53 +1,34 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo: 13.0.3 -> 13.0.4
-Date: Thu, 08 Jan 2026 15:22:31 +0000
-Message-ID: <478103.patch.260cac5ba6bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo-lts: 11.0.8 -> 11.0.9
+Date: Thu, 08 Jan 2026 15:22:32 +0000
+Message-ID: <478103.patch.c4f15d770298@nixpkgs.nixlore.dev>
 In-Reply-To: <478103@nixpkgs.nixlore.dev>
 References: <478103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478103/commits/260cac5ba6bbbbb45b86f11a838ff9b52eb110d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478103/commits/c4f15d77029884659e9160ba0647637fa3ba3755
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v13.0.4
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/13.0.4.md
+https://codeberg.org/forgejo/forgejo/releases/tag/v11.0.9
+https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/11.0.9.md
 https://codeberg.org/forgejo/security-announcements/issues/49
 ---
- pkgs/by-name/fo/forgejo/generic.nix | 3 +++
- pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/fo/forgejo/lts.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-index a2978255d517..f3eff48d9700 100644
---- a/pkgs/by-name/fo/forgejo/generic.nix
-+++ b/pkgs/by-name/fo/forgejo/generic.nix
-@@ -114,6 +114,9 @@ buildGoModule rec {
-     getGoDirs() {
-       make show-backend-tests
-     }
-+
-+    # TestRunHookPrePostReceive (cmd/hook_test.go) needs .git to pass
-+    git init
-   '';
- 
-   checkFlags =
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 1caa89c2d2e7..0a57dd155d85 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,8 +1,8 @@
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index fed399a9e8f6..7b6b3636237e 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
+@@ -1,6 +1,6 @@
  import ./generic.nix {
--  version = "13.0.3";
--  hash = "sha256-ViqwTEVZkccNx5Pt+lrWvAqzD5RRTzwfBhUTfWyDhtE=";
--  npmDepsHash = "sha256-7WjcMsKPtKUWJfDrJc65ZXq2tjK8+8DnqwINj+0XyiQ=";
--  vendorHash = "sha256-gHdggzCJlYvs8JXs4CJ/AyqYMPCC2o4uRwDiem3rNFM=";
-+  version = "13.0.4";
-+  hash = "sha256-AZQ4ppJES4CsvlkzBX82KfEp3PlFa2Ypd1KmTj/SXJk=";
-+  npmDepsHash = "sha256-v+vl0fxcnqH8Jp4BILDYe5ioFQTQkB2XnFVEtkgadPc=";
-+  vendorHash = "sha256-tq/72teHKowp6jwOKIJxS0OkcFI7UV19uTAv/OB/rm8";
-   lts = false;
-   nixUpdateExtraArgs = [
-     "--override-filename"
+-  version = "11.0.8";
+-  hash = "sha256-KwVk4kRvrPQWsDWxX5L9pKjC+VwywLKKd2oYH+vlg74=";
++  version = "11.0.9";
++  hash = "sha256-1jp0FT/T+j1CAPc99lTRSUd4R4YhgLMjZr4k3jW6ho8=";
+   npmDepsHash = "sha256-Qs1aZxgjlsjdxfBpa4pOrwEfDfb/96L49uJd29Ysn/I=";
+   vendorHash = "sha256-TVp4WxrGBlKVaPIbsj4EP/3pt5iseXLY7xIVum71ZXU=";
+   lts = true;
