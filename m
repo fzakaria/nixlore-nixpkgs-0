@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] gwenhywfar: 5.12.1 -> 5.14.1; aqbanking: 6.6.1 -> 6.8.2
-Date: Thu, 08 Jan 2026 14:53:59 +0000
-Message-ID: <478093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gwenhywfar: 5.12.1 -> 5.14.1
+Date: Thu, 08 Jan 2026 14:54:00 +0000
+Message-ID: <478093.patch.9152303bcea7@nixpkgs.nixlore.dev>
+In-Reply-To: <478093@nixpkgs.nixlore.dev>
+References: <478093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478093/commits/9152303bcea7ccc848d75d5c4f7ab606333f9985
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470262.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5a1815354421757dbbeca0fb380280a7273d0d59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478093
-base-commit: 91e371a660a6d062d7849865f136c910f0dddd87
+ pkgs/development/libraries/aqbanking/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
+index 05d37faa4994..52123d11584f 100644
+--- a/pkgs/development/libraries/aqbanking/sources.nix
++++ b/pkgs/development/libraries/aqbanking/sources.nix
+@@ -1,9 +1,9 @@
+ {
+   # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
+   gwenhywfar = {
+-    version = "5.12.1";
+-    hash = "sha256-0YhEi5w6lwlyFCLuATS50Ld5CrdRQFjZngQ5njlGXdo=";
+-    releaseId = "533";
++    version = "5.14.1";
++    hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
++    releaseId = "630";
+   };
+ 
+   # https://www.aquamaniac.de/rdm/projects/libchipcard/files
