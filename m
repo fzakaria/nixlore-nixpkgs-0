@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] element-{web,desktop}: 1.12.6 -> 1.12.7
-Date: Thu, 08 Jan 2026 15:45:35 +0000
-Message-ID: <478110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] element-web-unwrapped: 1.12.6 -> 1.12.7
+Date: Thu, 08 Jan 2026 15:45:36 +0000
+Message-ID: <478110.patch.d02bdf80e2c8@nixpkgs.nixlore.dev>
+In-Reply-To: <478110@nixpkgs.nixlore.dev>
+References: <478110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478110/commits/d02bdf80e2c8cb6f996220acbaec46a3ab0aeef6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472977.
+Release notes: https://github.com/element-hq/element-web/releases/tag/v1.12.7
+Changelog: https://github.com/element-hq/element-web/compare/v1.12.6...v1.12.7
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a65cc1b017f748b261c9f3e65755d6901fabaf26)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478110
-base-commit: 3e7760adaf06730113cc2e12a4b9f14f50574e51
+ pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+index adaebeb66580..e4973d165cbe 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+@@ -1,8 +1,8 @@
+ {
+-  "version" = "1.12.6";
++  "version" = "1.12.7";
+   "hashes" = {
+-    "webSrcHash" = "sha256-MZohRkaPNoevaLmOb60OcebYJDd0sI3UaPEFMXh7y38=";
+-    "webYarnHash" = "sha256-3iV2XXphubxDG+FzbNC9cHY+gjSTssv6iQK9U7BLMp0=";
+-    "webSharedComponentsYarnHash" = "sha256-fwRasJ3iI+4DjqfNNpZ5CceEydJITUTeB7brhcmqOKk=";
++    "webSrcHash" = "sha256-D24x3T1m0qRmlpmkZ7zTAxhtMUddlMaip0JKT8H3Ci0=";
++    "webYarnHash" = "sha256-72M6XyI9zfxcym7e/CvLmQHe21eyzQXO3YfQipFh06s=";
++    "webSharedComponentsYarnHash" = "sha256-NrDB0itZ0xSFg4lZhAs6EGFap8GE1CZ1/EFa7fa4P2Q=";
+   };
+ }
