@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.anyio: 4.12.0 -> 4.12.1
-Date: Thu, 08 Jan 2026 01:32:40 +0000
-Message-ID: <477928.patch.6c35e1bdfd1a@nixpkgs.nixlore.dev>
-In-Reply-To: <477928@nixpkgs.nixlore.dev>
-References: <477928@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cnijfilter2
+Date: Thu, 08 Jan 2026 01:33:41 +0000
+Message-ID: <477845.c3721526439@nixpkgs.nixlore.dev>
+In-Reply-To: <477845@nixpkgs.nixlore.dev>
+References: <477845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477928/commits/6c35e1bdfd1ac45a38c9e5e6476d6b9ec701cac7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477845#issuecomment-3721526439
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/anyio/blob/4.12.1/docs/versionhistory.rst
----
- pkgs/development/python-modules/anyio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 7ab4bb888177..c56097e4324e 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "anyio";
--  version = "4.12.0";
-+  version = "4.12.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "anyio";
-     tag = version;
--    hash = "sha256-zFVvAK06HG40numRihLHBMKCI3d1wQvmEKk+EaBFVVU=";
-+    hash = "sha256-7rfQ6mwB2sNKc28ZPMZNgVs7TFgBUBzH6xGXmtfzX9k=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Duplicate of #476330.
