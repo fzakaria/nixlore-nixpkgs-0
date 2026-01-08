@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nccl-tests: 2.17.7 -> 2.17.8
-Date: Thu, 08 Jan 2026 14:37:52 +0000
-Message-ID: <478086.patch.f7fa8b45e757@nixpkgs.nixlore.dev>
-In-Reply-To: <478086@nixpkgs.nixlore.dev>
-References: <478086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] keycloak: 26.4.7 -> 26.5.0
+Date: Thu, 08 Jan 2026 14:42:52 +0000
+Message-ID: <478087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478086/commits/f7fa8b45e7576a21a6935773b552a16237e1e0f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/nccl-tests.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477407.
 
-diff --git a/pkgs/development/cuda-modules/packages/nccl-tests.nix b/pkgs/development/cuda-modules/packages/nccl-tests.nix
-index 1c3c77abff6d..519f6e3e0f5f 100644
---- a/pkgs/development/cuda-modules/packages/nccl-tests.nix
-+++ b/pkgs/development/cuda-modules/packages/nccl-tests.nix
-@@ -30,13 +30,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "nccl-tests";
--  version = "2.17.7";
-+  version = "2.17.8";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nccl-tests";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MSzvfuZuyXj1qzThJ/6JrQkTIlYkw1cO1hQNJ/DIYdc=";
-+    hash = "sha256-vZ3PP1NbNBv3bvJaiKq5rkIzaT7bcZpHawu3nbSqK60=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478087
+base-commit: 91e371a660a6d062d7849865f136c910f0dddd87
