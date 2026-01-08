@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: drop more reiserfs
-Date: Tue, 06 Jan 2026 14:35:57 +0000
-Message-ID: <461260.c3714942008@nixpkgs.nixlore.dev>
-In-Reply-To: <461260@nixpkgs.nixlore.dev>
-References: <461260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc15: fix build on aarch64-darwin
+Date: Thu, 08 Jan 2026 06:33:45 +0000
+Message-ID: <461497.c3722274368@nixpkgs.nixlore.dev>
+In-Reply-To: <461497@nixpkgs.nixlore.dev>
+References: <461497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461260#issuecomment-3714942008
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461497#issuecomment-3722274368
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right you are. The [release notes](https://github.com/NixOS/nixpkgs/pull/477452) are going to beat the implementation to users, since this PR targeted staging. That's all fine though.
+@siraben: on 25.11 it seems quite a big deal, as nix-review-tools-reports says it's blocking over 13k builds.
