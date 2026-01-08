@@ -1,28 +1,20 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
-Date: Thu, 08 Jan 2026 13:49:37 +0000
-Message-ID: <477800.rc2672435973@nixpkgs.nixlore.dev>
-In-Reply-To: <477800.rc2671077371@nixpkgs.nixlore.dev>
-References: <477800@nixpkgs.nixlore.dev> <477800.rc2671077371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sieve-editor-gui: Pin nodejs to nodejs22
+Date: Thu, 08 Jan 2026 13:50:21 +0000
+Message-ID: <477694.r3639518149@nixpkgs.nixlore.dev>
+In-Reply-To: <477694@nixpkgs.nixlore.dev>
+References: <477694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#discussion_r2672435973
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477694#pullrequestreview-3639518149
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-> @@ -656,12 +656,35 @@ in
-> [...]
-> +          quz = "boz";
-> +        };
-> +
-> +        inhibitor3.configuration.system.switch.inhibitors = lib.mkForce {
-> +          foo = "bar";
-> +          qux = "baz";
-> +        };
-> +      };
+Approved.
 
-Also, the test takes exactly one minute to evaluate on my zen4 laptop, so I don't think it's that bad.
-Eval times improved a lot when we switched the test over to use `runTest`.
+Thank ye so much for doing this, I have an open PR upstream (https://github.com/thsmi/sieve/pull/1128) which should fix it.  
+Had been meaning to patch it here but got too busy.
+
+Reviewed-by: Silver-Golden <Silver-Golden@users.noreply.github.com>
