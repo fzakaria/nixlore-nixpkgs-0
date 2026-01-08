@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] nix-ld: fix for structuredAttrs
-Date: Thu, 08 Jan 2026 12:05:48 +0000
-Message-ID: <478053.patch.0398574a5d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] shadow-tls: fix for structuredAttrs
+Date: Thu, 08 Jan 2026 12:05:49 +0000
+Message-ID: <478053.patch.70f76a3f5186@nixpkgs.nixlore.dev>
 In-Reply-To: <478053@nixpkgs.nixlore.dev>
 References: <478053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/0398574a5d28075a325aaf9e464b389804d43963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/70f76a3f5186fdb1e6388c36a62bab9a7e3032dc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-ld/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/sh/shadow-tls/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
-index 3c69baf06241..8290aaa03212 100644
---- a/pkgs/by-name/ni/nix-ld/package.nix
-+++ b/pkgs/by-name/ni/nix-ld/package.nix
-@@ -21,8 +21,10 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/sh/shadow-tls/package.nix b/pkgs/by-name/sh/shadow-tls/package.nix
+index 960372fdf6b5..f985456e6329 100644
+--- a/pkgs/by-name/sh/shadow-tls/package.nix
++++ b/pkgs/by-name/sh/shadow-tls/package.nix
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
  
-   hardeningDisable = [ "stackprotector" ];
+   cargoHash = "sha256-1oJCdqBa1pWpQ7QvZ0vZaOd73R+SzR9OPf+yoI+RwCY=";
  
--  NIX_SYSTEM = stdenv.system;
--  RUSTC_BOOTSTRAP = "1";
-+  env = {
-+    NIX_SYSTEM = stdenv.system;
-+    RUSTC_BOOTSTRAP = "1";
-+  };
+-  RUSTC_BOOTSTRAP = 1;
++  env.RUSTC_BOOTSTRAP = 1;
  
-   preCheck = ''
-     export NIX_LD=${stdenv.cc.bintools.dynamicLinker}
+   # network required
+   doCheck = false;
