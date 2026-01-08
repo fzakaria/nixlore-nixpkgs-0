@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.217.4 -> 0.218.5
-Date: Thu, 08 Jan 2026 09:27:03 +0000
-Message-ID: <477823.c3722980431@nixpkgs.nixlore.dev>
-In-Reply-To: <477823@nixpkgs.nixlore.dev>
-References: <477823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: Make system tray icons work
+Date: Thu, 08 Jan 2026 09:27:20 +0000
+Message-ID: <477784.merged.1767864440@nixpkgs.nixlore.dev>
+In-Reply-To: <477784@nixpkgs.nixlore.dev>
+References: <477784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477823#issuecomment-3722980431
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477784
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478008
+Merged into master as ee97808ba7d75c6b76bfcffdacab6ad73332ddab.
