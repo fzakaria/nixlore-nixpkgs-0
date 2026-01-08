@@ -1,27 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sit: init at 0-unstable-2026-01-05
-Date: Thu, 08 Jan 2026 19:31:59 +0000
-Message-ID: <477964.rc2673623230@nixpkgs.nixlore.dev>
-In-Reply-To: <477964.rc2670894473@nixpkgs.nixlore.dev>
-References: <477964@nixpkgs.nixlore.dev> <477964.rc2670894473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] mautrix-meta: 0.5.3 -> 25.12
+Date: Thu, 08 Jan 2026 19:35:26 +0000
+Message-ID: <477857.merged.1767900926@nixpkgs.nixlore.dev>
+In-Reply-To: <477857@nixpkgs.nixlore.dev>
+References: <477857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477964#discussion_r2673623230
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sit/package.nix b/pkgs/by-name/si/sit/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = "8e3d6416c2b61db99c74e8f1224431dc33a50a34";
-> +    hash = "sha256-uaeHntgvuyeRKJR7BmHtXdM+70xfdrd4WPQagXkWV/Q=";
-> +  };
-> +
-> +  installPhase = ''
-> +    install -Dm755 sit $out/bin/sit
-> +    install -Dm755 macbinfilt $out/bin/macbinfilt
-> +  '';
-
-ah damn, forgot about that again
+Merged into release-25.11 as 74309c8e30c4bf79ff6f1034e5afa75833dc74cf.
