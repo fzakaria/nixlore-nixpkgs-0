@@ -1,51 +1,44 @@
 From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] qtmultimedia: fix D3D11 header case for MinGW
-Date: Thu, 08 Jan 2026 16:07:02 +0000
-Message-ID: <478115.patch.61b4c141faf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/30] qtdeclarative: add host Qt tools for MinGW cross
+Date: Thu, 08 Jan 2026 16:07:03 +0000
+Message-ID: <478115.patch.a0f5da4f6510@nixpkgs.nixlore.dev>
 In-Reply-To: <478115@nixpkgs.nixlore.dev>
 References: <478115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/61b4c141faf21d58f3d12cafcbc8d16e261dae14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/a0f5da4f651097ab182aeb42218f6cd46dc33770
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use d3d11.h casing (case-sensitive hosts)
+- Add buildPackages.qtdeclarative to nativeBuildInputs when cross-compiling
+- Provides QML tools (qmllint, qmlimportscanner, ...)
 ---
- .../libraries/qt-6/modules/qtmultimedia/default.nix  |  1 +
- .../windows-lowercase-d3d11-headers.patch            | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/modules/qtmultimedia/windows-lowercase-d3d11-headers.patch
+ .../libraries/qt-6/modules/qtdeclarative/default.nix       | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-index 16c9f4d501a6..f5ce36a252c2 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-@@ -65,6 +65,7 @@ qtModule {
-   patches = lib.optionals stdenv.hostPlatform.isMinGW [
-     ./windows-no-uppercase-libs.patch
-     ./windows-resolve-function-name.patch
-+    ./windows-lowercase-d3d11-headers.patch
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+index 07f95c229028..a54dbd828869 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+@@ -58,13 +58,18 @@ qtModule {
    ];
  
    cmakeFlags = [
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/windows-lowercase-d3d11-headers.patch b/pkgs/development/libraries/qt-6/modules/qtmultimedia/windows-lowercase-d3d11-headers.patch
-new file mode 100644
-index 000000000000..9b5cb06ad7ba
---- /dev/null
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia/windows-lowercase-d3d11-headers.patch
-@@ -0,0 +1,12 @@
-+--- a/src/plugins/multimedia/ffmpeg/ffmpeg_pch.h
-++++ b/src/plugins/multimedia/ffmpeg/ffmpeg_pch.h
-+@@ -21,7 +21,7 @@
-+ 
-+ #ifdef Q_OS_WINDOWS
-+ #  include <qt_windows.h>
-+-#  include <D3d11.h>
-++#  include <d3d11.h>
-+ #  include <dxgi1_2.h>
-+ #  include <mfapi.h>
-+ #  include <mfidl.h>
-+
+-    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
++    # QtQuick (and related modules) are only built if the build-machine `qsb` tool is found
++    # (see qtdeclarative's `src/CMakeLists.txt` gating on `TARGET Qt::qsb`).
++    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
+     # for some reason doesn't get found automatically on Darwin
+     "-DPython_EXECUTABLE=${lib.getExe pkgsBuildBuild.python3}"
+   ]
+   # Conditional is required to prevent infinite recursion during a cross build
+   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
++    # Required for cross builds: qtdeclarative builds host tools (e.g. `svgtoqml`) via
++    # `qt_internal_find_tool()` which locates them in the host-side Qt6QuickTools package.
++    "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
+   ];
+ 
+   meta.maintainers = with lib.maintainers; [
