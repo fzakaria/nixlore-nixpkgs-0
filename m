@@ -1,8 +1,8 @@
 From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keychron-udev-rules: 23-10-2025 -> 0-unstable-2026-01-07
-Date: Thu, 08 Jan 2026 01:03:27 +0000
-Message-ID: <477917.closed.1767834207@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 01:04:33 +0000
+Message-ID: <477917.reopened.1767834273@nixpkgs.nixlore.dev>
 In-Reply-To: <477917@nixpkgs.nixlore.dev>
 References: <477917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
