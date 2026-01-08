@@ -1,29 +1,27 @@
-From: "chinlung" <chinlung@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hammerspoon: init at 1.1.0
-Date: Thu, 08 Jan 2026 04:30:57 +0000
-Message-ID: <477520.c3721831243@nixpkgs.nixlore.dev>
-In-Reply-To: <477520@nixpkgs.nixlore.dev>
-References: <477520@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 04:44:55 +0000
+Message-ID: <477520.rc2670836925@nixpkgs.nixlore.dev>
+In-Reply-To: <477520.patch.e793a8ea69d5@nixpkgs.nixlore.dev>
+References: <477520@nixpkgs.nixlore.dev> <477520.patch.e793a8ea69d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#issuecomment-3721831243
-X-GitHub-Login: chinlung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#discussion_r2670836925
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened ./results/hammerspoon-aarch64-darwin/Applications/Hammerspoon.app and it ran without issues. Accessibility permissions were granted properly.
+> diff --git a/pkgs/by-name/ha/hammerspoon/package.nix b/pkgs/by-name/ha/hammerspoon/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "hammerspoon";
+> +  version = "1.1.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Hammerspoon/hammerspoon/releases/download/${finalAttrs.version}/Hammerspoon-${finalAttrs.version}.zip";
+> +    hash = "sha256-Oe+Qe3mE9s04d41b7jdyq6yL5rSKpGof9detzNQec7U=";
+> +  };
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477520`
-Commit: `e793a8ea69d5e9923d35651d69087d37204121d0`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hammerspoon
+Please look into building for source.
