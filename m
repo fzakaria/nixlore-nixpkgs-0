@@ -1,57 +1,177 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] socalabs-organ: init at 1.0.1
-Date: Thu, 08 Jan 2026 16:35:49 +0000
-Message-ID: <478131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] socalabs-organ: init at 1.0.1
+Date: Thu, 08 Jan 2026 16:35:50 +0000
+Message-ID: <478131.patch.cdc5363754f5@nixpkgs.nixlore.dev>
+In-Reply-To: <478131@nixpkgs.nixlore.dev>
+References: <478131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478131/commits/cdc5363754f5b89d16eb2496f32873a46943bd83
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds Socalabs Organ Plugin to Nixpkgs.
-
-https://socalabs.com/synths/organ/
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/so/socalabs-organ/package.nix | 152 +++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+ create mode 100644 pkgs/by-name/so/socalabs-organ/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478131
-base-commit: 08da3504fed3abc519b8f3fbacc9978f0bf31d70
+diff --git a/pkgs/by-name/so/socalabs-organ/package.nix b/pkgs/by-name/so/socalabs-organ/package.nix
+new file mode 100644
+index 000000000000..5dd78a77bd3a
+--- /dev/null
++++ b/pkgs/by-name/so/socalabs-organ/package.nix
+@@ -0,0 +1,152 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  copyDesktopItems,
++  makeDesktopItem,
++  libX11,
++  libXcomposite,
++  libXcursor,
++  libXinerama,
++  libXrandr,
++  libXtst,
++  libXdmcp,
++  libXext,
++  xvfb,
++  freetype,
++  fontconfig,
++  expat,
++  libGL,
++  libjack2,
++  curl,
++  ninja,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++  # Disable VST building by default, its unfree
++  enableVST2 ? false,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "socalabs-organ";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "FigBug";
++    repo = "Organ";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-wo7ZWgTpeGLOrj15sx0PQbBWF5QCO6Y52kSYyJU1vHI=";
++    fetchSubmodules = true;
++    preFetch = ''
++      # can't clone using ssh
++      export GIT_CONFIG_COUNT=1
++      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
++      export GIT_CONFIG_VALUE_0=git@github.com:
++    '';
++  };
++
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "socalabs-organ";
++      desktopName = "Socalabs Organ";
++      comment = "Socalabs Organ Plugin based on setBFree (Standalone)";
++      exec = "Organ";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    copyDesktopItems
++    ninja
++    writableTmpDirAsHomeHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libX11
++    libXcomposite
++    libXcursor
++    libXinerama
++    libXrandr
++    libXtst
++    libXdmcp
++    libXext
++    xvfb
++    libGL
++    libjack2
++    freetype
++    fontconfig
++    expat
++    curl
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "JUCE_COPY_PLUGIN_AFTER_BUILD" false)
++    (lib.cmakeBool "BUILD_EXTRAS" true)
++    "--preset ninja-gcc"
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++    --replace-fail 'FORMATS Standalone VST VST3 AU LV2' 'FORMATS Standalone ${lib.optionalString enableVST2 "VST"} VST3 LV2'
++
++    # fix compile error
++    sed -i '32i #include <strings.h>' plugin/setBfree/src/tonegen.c
++
++  '';
++
++  strictDeps = true;
++
++  preBuild = ''
++    cd ../Builds/ninja-gcc
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/vst3 $out/lib/lv2 $out/bin
++
++    ${lib.optionalString enableVST2 ''
++      mkdir -p $out/lib/vst
++      cp -r Organ_artefacts/Release/VST/libOrgan.so $out/lib/vst
++    ''}
++
++    cp -r Organ_artefacts/Release/LV2/Organ.lv2 $out/lib/lv2
++    cp -r Organ_artefacts/Release/VST3/Organ.vst3 $out/lib/vst3
++
++    install -Dm555 Organ_artefacts/Release/Standalone/Organ $out/bin
++
++    runHook postInstall
++  '';
++
++  NIX_LDFLAGS = (
++    toString [
++      "-lX11"
++      "-lXext"
++      "-lXcomposite"
++      "-lXcursor"
++      "-lXinerama"
++      "-lXrandr"
++      "-lXtst"
++      "-lXdmcp"
++    ]
++  );
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Socalabs Organ Plugin based on setBFree";
++    homepage = "https://socalabs.com/synths/organ/";
++    mainProgram = "Organ";
++    platforms = lib.platforms.linux;
++    license = [ lib.licenses.gpl3Only ] ++ lib.optional enableVST2 lib.licenses.unfree;
++    maintainers = [ lib.maintainers.l1npengtul ];
++  };
++})
