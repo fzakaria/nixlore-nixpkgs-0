@@ -1,73 +1,81 @@
 From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] python3Packages.ppf-datamatrix: init at 0.2
-Date: Thu, 08 Jan 2026 09:39:39 +0000
-Message-ID: <478011.patch.d00213fc2e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] python3Packages.opentelemetry-instrumentation-system-metrics: init
+Date: Thu, 08 Jan 2026 09:39:40 +0000
+Message-ID: <478011.patch.1d2048f5a87e@nixpkgs.nixlore.dev>
 In-Reply-To: <478011@nixpkgs.nixlore.dev>
 References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/d00213fc2e1ed3bf8a3ae278e5fbb90c3bdebad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/1d2048f5a87e756b94b72d39c744b76e8cd3cf62
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ppf-datamatrix/default.nix | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/ppf-datamatrix/default.nix
+ .../default.nix                               | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-system-metrics/default.nix
 
-diff --git a/pkgs/development/python-modules/ppf-datamatrix/default.nix b/pkgs/development/python-modules/ppf-datamatrix/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-system-metrics/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-system-metrics/default.nix
 new file mode 100644
-index 000000000000..b4942912fbe4
+index 000000000000..3f2ec8350c26
 --- /dev/null
-+++ b/pkgs/development/python-modules/ppf-datamatrix/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-system-metrics/default.nix
+@@ -0,0 +1,40 @@
 +{
-+  lib,
 +  buildPythonPackage,
-+  setuptools-scm,
 +  pythonOlder,
-+  fetchPypi,
++  hatchling,
++  opentelemetry-instrumentation,
++  opentelemetry-api,
++  opentelemetry-test-utils,
++  psutil,
 +  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ppf-datamatrix";
-+  version = "0.2";
-+  format = "pyproject";
++buildPythonPackage {
++  inherit (opentelemetry-instrumentation) version src;
++  pname = "opentelemetry-instrumentation-system-metrics";
++  pyproject = true;
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-jwNNnJDkCPYPixCic7qrgQFMmoHJg9wevcMdTKWsVYI=";
-+  };
++  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-system-metrics";
 +
-+  doCheck = true;
-+  pythonImportsCheck = [ "ppf.datamatrix" ];
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ hatchling ];
 +
-+  build-system = [ setuptools-scm ];
++  dependencies = [
++    opentelemetry-instrumentation
++    opentelemetry-api
++    psutil
++  ];
 +
-+  meta = {
-+    description = "Pure-python package to generate data matrix codes.";
-+    homepage = "https://github.com/adrianschlatter/ppf.datamatrix";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kurogeek ];
++  nativeCheckInputs = [
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "opentelemetry.instrumentation.system_metrics" ];
++
++  meta = opentelemetry-instrumentation.meta // {
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-system-metrics";
++    description = "OpenTelemetry Instrumentation for Django";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c15bcc78e73f..ba437d648257 100644
+index ba437d648257..51acc9e22563 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12683,6 +12683,8 @@ self: super: with self; {
+@@ -11662,6 +11662,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy
+       { };
  
-   ppdeep = callPackage ../development/python-modules/ppdeep { };
- 
-+  ppf-datamatrix = callPackage ../development/python-modules/ppf-datamatrix { };
++  opentelemetry-instrumentation-system-metrics =
++    callPackage ../development/python-modules/opentelemetry-instrumentation-system-metrics
++      { };
 +
-   ppft = callPackage ../development/python-modules/ppft { };
- 
-   ppk2-api = callPackage ../development/python-modules/ppk2-api { };
+   opentelemetry-instrumentation-threading =
+     callPackage ../development/python-modules/opentelemetry-instrumentation-threading
+       { };
