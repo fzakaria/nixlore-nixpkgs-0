@@ -1,59 +1,100 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/flaresolverr: add systemd hardening
-Date: Thu, 08 Jan 2026 01:27:53 +0000
-Message-ID: <477925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/flaresolverr: add systemd hardening
+Date: Thu, 08 Jan 2026 01:27:54 +0000
+Message-ID: <477925.patch.5d67f1fa0e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <477925@nixpkgs.nixlore.dev>
+References: <477925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477925/commits/5d67f1fa0e7dfbfb0a6937138ccbf99c163f75a8
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add systemd hardening to the flaresolverr service.
+Capabilities and system call filtering have been obtained using SHH [1],
+while the remaining options were enabled until the service started
+breaking.
 
-I've tested this on my server and it appears to work: https://github.com/diogotcorreia/dotfiles/commit/b2ee2569b2251dfb63a8dd3696832b0f87d875da
-
-Also added myself as maintainer of the package, module, and test, since they currently do not have any (as of https://github.com/NixOS/nixpkgs/pull/424788).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1]: https://github.com/desbma/shh
 ---
+ nixos/modules/services/misc/flaresolverr.nix | 62 ++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477925
-base-commit: c2be2cf8bf8a1c9d4be19948de2129a54acc836c
+diff --git a/nixos/modules/services/misc/flaresolverr.nix b/nixos/modules/services/misc/flaresolverr.nix
+index 7967580307f9..16313d7de3c6 100644
+--- a/nixos/modules/services/misc/flaresolverr.nix
++++ b/nixos/modules/services/misc/flaresolverr.nix
+@@ -46,10 +46,72 @@ in
+         RestartSec = 5;
+         Type = "simple";
+         DynamicUser = true;
++        UMask = "0077";
+         RuntimeDirectory = "flaresolverr";
+         WorkingDirectory = "/run/flaresolverr";
+         ExecStart = lib.getExe cfg.package;
+         TimeoutStopSec = 30;
++
++        # Systemd hardening
++        LockPersonality = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateUsers = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        RestrictRealtime = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = [
++          "net"
++          "pid"
++          "user"
++        ];
++        CapabilityBoundingSet = [
++          "~CAP_BLOCK_SUSPEND"
++          "~CAP_BPF"
++          "~CAP_CHOWN"
++          "~CAP_IPC_LOCK"
++          "~CAP_MKNOD"
++          "~CAP_NET_ADMIN"
++          "~CAP_NET_RAW"
++          "~CAP_PERFMON"
++          "~CAP_SYSLOG"
++          "~CAP_SYS_ADMIN"
++          "~CAP_SYS_BOOT"
++          "~CAP_SYS_MODULE"
++          "~CAP_SYS_PACCT"
++          "~CAP_SYS_PTRACE"
++          "~CAP_SYS_TIME"
++          "~CAP_WAKE_ALARM"
++        ];
++        SystemCallFilter = [
++          "~@chown"
++          "~@clock"
++          "~@cpu-emulation"
++          "~@debug"
++          "~@keyring"
++          "~@memlock"
++          "~@module"
++          "~@obsolete"
++          "~@pkey"
++          "~@raw-io"
++          "~@reboot"
++          "~@setuid"
++          "~@swap"
++          "~@timer"
++        ];
++        SystemCallErrorNumber = "EPERM";
++        SystemCallArchitectures = "native";
+       };
+     };
+ 
