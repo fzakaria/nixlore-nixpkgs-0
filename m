@@ -1,30 +1,28 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
-Date: Thu, 08 Jan 2026 00:43:14 +0000
-Message-ID: <477756.c3721427766@nixpkgs.nixlore.dev>
-In-Reply-To: <477756@nixpkgs.nixlore.dev>
-References: <477756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.21.0 -> 0.22.0
+Date: Thu, 08 Jan 2026 00:43:38 +0000
+Message-ID: <477906.c3721429342@nixpkgs.nixlore.dev>
+In-Reply-To: <477906@nixpkgs.nixlore.dev>
+References: <477906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3721427766
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477906#issuecomment-3721429342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `lemon-graph` doesn't appear to be broken:
+@vinnymeller wants to merge this PR.
 
-Ah, yes, it's more complicated than that; while trying to get Librelane into Nix, I had to update OpenROAD:
-https://github.com/NixOS/nixpkgs/pull/477789/changes
-This fails among other things because of lemon-graph.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vinnymeller is a maintainer of all touched packages.
 
-> If these are just warnings, I think we can probably ignore them for now since they don't appear to be breaking the build.
-
-I fixed everything upstream in the OpenROAD fork:
-https://github.com/The-OpenROAD-Project/lemon-graph/pull/4
-
-I also contacted the author of Lemon at lemon.cs.elte.hu, you may have received the email.
-Hopefully he can incorporate the changes, or if development is abandoned we can switch to the OpenROAD fork.
-
-Thanks anyway,
-g
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
