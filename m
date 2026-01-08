@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 580.119.02 -> 590.48.01
-Date: Wed, 07 Jan 2026 20:27:00 +0000
-Message-ID: <472497.c3720648788@nixpkgs.nixlore.dev>
-In-Reply-To: <472497@nixpkgs.nixlore.dev>
-References: <472497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: prepare Rust packages for structuredAttrs by putting variables in env
+Date: Thu, 08 Jan 2026 06:26:01 +0000
+Message-ID: <472376.c3722246870@nixpkgs.nixlore.dev>
+In-Reply-To: <472376@nixpkgs.nixlore.dev>
+References: <472376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472497#issuecomment-3720648788
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472376#issuecomment-3722246870
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@decromo The 580 driver is an LTS driver so Nvidia will continue providing bugfixes and kernel compatibility for a while. We will probably add a `legacy580` package once production moves past 580.
+As discussed on chat, this is a mass rebuild (about 50k jobs [on Hydra](https://hydra.nixos.org/jobset/nixpkgs/unstable)).  No idea why it hasn't been detected, but except for x86_64-linux it rebuilds `cargo` via introducing empty `RUSTFLAGS`.
