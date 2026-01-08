@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.23 -> 1.0.24
-Date: Thu, 08 Jan 2026 20:44:42 +0000
-Message-ID: <478038.r3641238058@nixpkgs.nixlore.dev>
-In-Reply-To: <478038@nixpkgs.nixlore.dev>
-References: <478038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openroad: fix build with gcc15
+Date: Thu, 08 Jan 2026 20:46:18 +0000
+Message-ID: <478024.r3641244225@nixpkgs.nixlore.dev>
+In-Reply-To: <478024@nixpkgs.nixlore.dev>
+References: <478024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478038#pullrequestreview-3641238058
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478024#pullrequestreview-3641244225
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: hzeller <hzeller@users.noreply.github.com>
