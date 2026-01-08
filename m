@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.RBioFormats: fix build and revdeps properly
-Date: Wed, 07 Jan 2026 23:56:57 +0000
-Message-ID: <472944.merged.1767830217@nixpkgs.nixlore.dev>
-In-Reply-To: <472944@nixpkgs.nixlore.dev>
-References: <472944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linux-firmware: 20251125 -> unstable-2025-12-18
+Date: Thu, 08 Jan 2026 07:12:43 +0000
+Message-ID: <472939.c3722413914@nixpkgs.nixlore.dev>
+In-Reply-To: <472939@nixpkgs.nixlore.dev>
+References: <472939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472944
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472939#issuecomment-3722413914
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 284add3b9926d2f35ddf863030025ab617818871.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/system-locking-up-completely-in-hyprland/73727/6
