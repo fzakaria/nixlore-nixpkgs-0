@@ -1,89 +1,73 @@
 From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] python3Packages.django-recurrence: init at 1.11.1
-Date: Thu, 08 Jan 2026 09:39:48 +0000
-Message-ID: <478011.patch.d5192695eab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] python3Packages.django-sslserver: init at 0.22
+Date: Thu, 08 Jan 2026 09:39:49 +0000
+Message-ID: <478011.patch.ae83c5510bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <478011@nixpkgs.nixlore.dev>
 References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/d5192695eab37e3d6328e29d77f67086d3d4b796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/ae83c5510bb68c0736dbee16e33f322738db78e5
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-recurrence/default.nix             | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-recurrence/default.nix
+ .../django-sslserver/default.nix              | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-sslserver/default.nix
 
-diff --git a/pkgs/development/python-modules/django-recurrence/default.nix b/pkgs/development/python-modules/django-recurrence/default.nix
+diff --git a/pkgs/development/python-modules/django-sslserver/default.nix b/pkgs/development/python-modules/django-sslserver/default.nix
 new file mode 100644
-index 000000000000..507f70aa6ac9
+index 000000000000..0077fafee8ab
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-recurrence/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/django-sslserver/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  buildPythonPackage,
 +  django,
-+  fetchFromGitHub,
 +  lib,
-+  python-dateutil,
-+  pytest-django,
-+  pytestCheckHook,
-+  pytest-cov,
-+  pytest-sugar,
++  fetchurl,
 +  setuptools-scm,
 +  pythonOlder,
 +}:
-+buildPythonPackage rec {
-+  pname = "django-recurrence";
-+  version = "1.11.1";
-+  pyproject = true;
++buildPythonPackage {
++  pname = "django-sslserver";
++  version = "0.22";
++  format = "wheel";
 +
-+  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = "django-recurrence";
-+    tag = version;
-+    hash = "sha256-Ytf4fFTVFIQ+6IBhwRMtCkonP0POivv4TrYok37nghA=";
++  src = fetchurl {
++    url = "https://files.pythonhosted.org/packages/6f/97/e4011f3944f83a7d2aaaf893c3689ad70e8d2ae46fb6e14fd0e3b0c6ce0b/django_sslserver-0.22-py3-none-any.whl";
++    hash = "sha256-xZijY9LM3CQhwI3bPYsJc/gOjkejpbdOSiiW8hwpR8U=";
 +  };
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.4";
 +
 +  dependencies = [
 +    django
-+    python-dateutil
 +  ];
 +
 +  build-system = [ setuptools-scm ];
 +  doCheck = true;
-+  pythonImportsCheck = [ "recurrence" ];
-+  nativeCheckInputs = [
-+    pytest-django
-+    pytest-cov
-+    pytest-sugar
-+    pytestCheckHook
-+  ];
 +
 +  meta = with lib; {
-+    description = "Utility for working with recurring dates in Django.";
-+    homepage = "https://github.com/jazzband/django-recurrence";
-+    changelog = "https://github.com/jazzband/django-recurrence/releases/tag/${version}";
-+    license = licenses.bsd3;
++    description = "A SSL-enabled development server for Django";
++    homepage = "https://github.com/teddziuba/django-sslserver";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ kurogeek ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e845fd0e0fae..40d82ef21860 100644
+index 40d82ef21860..91c430760cf5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4336,6 +4336,8 @@ self: super: with self; {
+@@ -4380,6 +4380,8 @@ self: super: with self; {
  
-   django-ratelimit = callPackage ../development/python-modules/django-ratelimit { };
+   django-sql-utils = callPackage ../development/python-modules/django-sql-utils { };
  
-+  django-recurrence = callPackage ../development/python-modules/django-recurrence { };
++  django-sslserver = callPackage ../development/python-modules/django-sslserver { };
 +
-   django-redis = callPackage ../development/python-modules/django-redis { };
+   django-statici18n = callPackage ../development/python-modules/django-statici18n { };
  
-   django-registration = callPackage ../development/python-modules/django-registration { };
+   django-storages = callPackage ../development/python-modules/django-storages { };
