@@ -1,15 +1,16 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/cgit: handle unset `strict-export` option
-Date: Thu, 08 Jan 2026 14:34:56 +0000
-Message-ID: <477194.merged.1767882896@nixpkgs.nixlore.dev>
-In-Reply-To: <477194@nixpkgs.nixlore.dev>
-References: <477194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.7 -> 26.5.0
+Date: Thu, 08 Jan 2026 14:42:53 +0000
+Message-ID: <477407.c3724189550@nixpkgs.nixlore.dev>
+In-Reply-To: <477407@nixpkgs.nixlore.dev>
+References: <477407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477194
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477407#issuecomment-3724189550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 91e371a660a6d062d7849865f136c910f0dddd87.
+Successfully created backport PR for `release-25.11`:
+- #478087
