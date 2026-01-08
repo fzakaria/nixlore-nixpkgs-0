@@ -1,15 +1,15 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
-Date: Wed, 07 Jan 2026 21:30:36 +0000
-Message-ID: <467398.c3720890979@nixpkgs.nixlore.dev>
-In-Reply-To: <467398@nixpkgs.nixlore.dev>
-References: <467398@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/system/boot/systemd/initrd.nix: setting `boot.kernel.enable = false;` breaks evaluation of `boot.initrd.systemd`
+Date: Thu, 08 Jan 2026 23:18:14 +0000
+Message-ID: <467069.c3726335539@nixpkgs.nixlore.dev>
+In-Reply-To: <467069@nixpkgs.nixlore.dev>
+References: <467069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#issuecomment-3720890979
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467069#issuecomment-3726335539
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last push fixes conflicts with the master branch
+cc @kloenk
