@@ -1,17 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbao.ui: Fix and cleanup package
-Date: Thu, 08 Jan 2026 09:09:45 +0000
-Message-ID: <478004.r3638488995@nixpkgs.nixlore.dev>
-In-Reply-To: <478004@nixpkgs.nixlore.dev>
-References: <478004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.9 -> 0.0.10
+Date: Thu, 08 Jan 2026 09:11:37 +0000
+Message-ID: <477997.c3722922233@nixpkgs.nixlore.dev>
+In-Reply-To: <477997@nixpkgs.nixlore.dev>
+References: <477997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478004#pullrequestreview-3638488995
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477997#issuecomment-3722922233
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: brianmay <brianmay@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477997`
+Commit: `98c87209be8a92f6eaf0d3efc3c7489e162d0f02`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
