@@ -1,59 +1,92 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "Dennis Schridde" <heri@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
-Date: Thu, 08 Jan 2026 14:00:05 +0000
-Message-ID: <478074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.fints_4: init at 4.2.4
+Date: Thu, 08 Jan 2026 14:00:06 +0000
+Message-ID: <478074.patch.f05393261e2e@nixpkgs.nixlore.dev>
+In-Reply-To: <478074@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074/commits/f05393261e2e8d3b8f0734f877b8bc2afb52a91b
 X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I could tell there is no change log.  Breaking changes are listed in https://github.com/raphaelm/python-fints/blob/v5.0.0/docs/upgrading_4_5.rst
-
-Also: Pin pretix-banktool and saldo to fints v4.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/466577
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/fints/4.nix | 53 +++++++++++++++++++++
+ pkgs/top-level/python-packages.nix          |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fints/4.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478074
-base-commit: 1843ba9eab9006340b8a16f4d81d704b15b8380e
+diff --git a/pkgs/development/python-modules/fints/4.nix b/pkgs/development/python-modules/fints/4.nix
+new file mode 100644
+index 000000000000..089e022842eb
+--- /dev/null
++++ b/pkgs/development/python-modules/fints/4.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  setuptools,
++  fetchFromGitHub,
++  bleach,
++  mt-940,
++  pretix-banktool,
++  requests,
++  sepaxml,
++  pytestCheckHook,
++  pytest-mock,
++}:
++
++buildPythonPackage rec {
++  version = "4.2.4";
++  pname = "fints";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "raphaelm";
++    repo = "python-fints";
++    tag = "v${version}";
++    hash = "sha256-la5vpWBoZ7hZsAyjjCqHpFfOykDVosI/S9amox1dmzY=";
++  };
++
++  pythonRemoveDeps = [ "enum-tools" ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    bleach
++    mt-940
++    requests
++    sepaxml
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "fints" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
++
++  meta = {
++    homepage = "https://github.com/raphaelm/python-fints/";
++    description = "Pure-python FinTS (formerly known as HBCI) implementation";
++    license = lib.licenses.lgpl3Only;
++    inherit (pretix-banktool.meta) maintainers;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c92fd0b9d7f3..11a9812d25fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5466,6 +5466,8 @@ self: super: with self; {
+ 
+   fints = callPackage ../development/python-modules/fints { };
+ 
++  fints_4 = callPackage ../development/python-modules/fints/4.nix { };
++
+   finvizfinance = callPackage ../development/python-modules/finvizfinance { };
+ 
+   fiona = callPackage ../development/python-modules/fiona { };
