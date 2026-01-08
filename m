@@ -1,33 +1,15 @@
-From: "PadowYT2" <PadowYT2@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Wed, 07 Jan 2026 18:13:53 +0000
-Message-ID: <456521.c3720131132@nixpkgs.nixlore.dev>
-In-Reply-To: <456521@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_eigen_3.4.0-unstable-2022-05-19_=E2=86=92_3?= =?utf-8?q?.4.1?=
+Date: Thu, 08 Jan 2026 08:42:05 +0000
+Message-ID: <456524.c3722817873@nixpkgs.nixlore.dev>
+In-Reply-To: <456524@nixpkgs.nixlore.dev>
+References: <456524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-3720131132
-X-GitHub-Login: PadowYT2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456524#issuecomment-3722817873
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 456521`
-Commit: `c2e79d38c24ff9615aafc4c72a41d5b2edfb748f`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- pterodactyl-panel
-- pterodactyl-wings
+This package seems to have been updated in https://github.com/NixOS/nixpkgs/commit/00f587fdf2ff0a19df50490fd1c4a971df9843af. The package is now at version `3.4.1`. Closing as completed.
