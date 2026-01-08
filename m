@@ -1,27 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.83.0 -> 7.84.0
-Date: Thu, 08 Jan 2026 21:30:57 +0000
-Message-ID: <478187.rc2673973816@nixpkgs.nixlore.dev>
-In-Reply-To: <478187.rc2673971546@nixpkgs.nixlore.dev>
-References: <478187@nixpkgs.nixlore.dev> <478187.rc2673971546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doggo: 1.1.3 -> 1.1.4
+Date: Thu, 08 Jan 2026 21:31:05 +0000
+Message-ID: <478097.merged.1767907865@nixpkgs.nixlore.dev>
+In-Reply-To: <478097@nixpkgs.nixlore.dev>
+References: <478097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478187#discussion_r2673973816
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478097
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-> @@ -54,13 +54,13 @@ let
-> [...]
-> +  version = "7.84.0";
->  
->    src = fetchFromGitHub {
->      owner = "signalapp";
->      repo = "Signal-Desktop";
->      tag = "v${version}";
-> -    hash = "sha256-r1RB6vtG2mdRJifaKNrmQvxJxXOqkpHoWivvPPpesow=";
-> +    hash = "sha256-Ay4mMurnEDNoFkEhxPn4SWBhrkNg94+AGFMrNA0mTcE=";
-
-I messed up the hash when rebasing, thanks :+1:
+Merged into master as 6472b3519d1a8440cc027693f7bbb95637356ae3.
