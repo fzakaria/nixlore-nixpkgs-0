@@ -1,66 +1,86 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pocket-id: 1.16.0 -> 2.1.0
-Date: Thu, 08 Jan 2026 01:02:47 +0000
-Message-ID: <477919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/pocket-id: reword option descriptions and warnings, fix links
+Date: Thu, 08 Jan 2026 01:02:48 +0000
+Message-ID: <477919.patch.4583820c4de0@nixpkgs.nixlore.dev>
+In-Reply-To: <477919@nixpkgs.nixlore.dev>
+References: <477919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/4583820c4de01dac83887a245e8404de23c79727
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases:
-- https://github.com/pocket-id/pocket-id/releases/tag/v2.0.0: [breaking changes](https://pocket-id.org/docs/setup/major-releases/migrate-v2)
-- https://github.com/pocket-id/pocket-id/releases/tag/v2.0.1
-- https://github.com/pocket-id/pocket-id/releases/tag/v2.0.2
-- https://github.com/pocket-id/pocket-id/releases/tag/v2.1.0
-
-Closes https://github.com/NixOS/nixpkgs/pull/476394.
-
-~~I'll test it soon on our server.~~ Done
-
-My reason for adding a `credentials` option is it has a nicer interface than `environmentFile`. I think we should keep both options and let the user choose, for example `environmentFile` could be easier to use with agenix as everything is in one file, but `credentials` is slightly better with sops-nix.
-In the future we can also add warnings/assertions for deprecated credentials. If we didn't already have `environmentFile`, adding an assert for `credentials.ENCRYPTION_KEY` not being set would definitely save people some painful minutes when they realize pocket-id is failing (assuming they didn't set this already and weren't notified of the breaking changes).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/security/pocket-id.nix | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/477919
-base-commit: a604b9d62f7245f4568f8c12e95c7a5cc05139ec
+diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
+index 728756c0d77e..621f7634e144 100644
+--- a/nixos/modules/services/security/pocket-id.nix
++++ b/nixos/modules/services/security/pocket-id.nix
+@@ -44,10 +44,11 @@ in
+     environmentFile = mkOption {
+       type = path;
+       description = ''
+-        Path to an environment file loaded for the Pocket ID service.
+-
++        Path to an environment file to be loaded.
+         This can be used to securely store tokens and secrets outside of the world-readable Nix store.
+ 
++        See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
++
+         Example contents of the file:
+         MAXMIND_LICENSE_KEY=your-license-key
+       '';
+@@ -81,7 +82,7 @@ in
+             description = ''
+               Whether to disable analytics.
+ 
+-              See [docs page](https://pocket-id.org/docs/configuration/analytics/).
++              See the [analytics documentation](https://pocket-id.org/docs/configuration/analytics/).
+             '';
+             default = false;
+           };
+@@ -91,9 +92,9 @@ in
+       default = { };
+ 
+       description = ''
+-        Environment variables that will be passed to Pocket ID, see
+-        [configuration options](https://pocket-id.org/docs/configuration/environment-variables)
+-        for supported values.
++        Environment variables to be passed.
++
++        See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
+       '';
+     };
+ 
+@@ -101,7 +102,7 @@ in
+       type = path;
+       default = "/var/lib/pocket-id";
+       description = ''
+-        The directory where Pocket ID will store its data, such as the database.
++        The directory where Pocket ID will store its data, such as the database when using SQLite.
+       '';
+     };
+ 
+@@ -121,15 +122,15 @@ in
+   config = mkIf cfg.enable {
+     warnings =
+       optional (cfg.settings ? MAXMIND_LICENSE_KEY)
+-        "config.services.pocket-id.settings.MAXMIND_LICENSE_KEY will be stored as plaintext in the Nix store. Use config.services.pocket-id.environmentFile instead."
++        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.environmentFile` instead."
+       ++
+         concatMap
+           (
+             # Added 2025-05-27
+             setting:
+             optional (cfg.settings ? "${setting}") ''
+-              config.services.pocket-id.settings.${setting} is deprecated.
+-              See https://pocket-id.org/docs/setup/migrate-to-v1/ for migration instructions.
++              `services.pocket-id.settings.${setting}` is deprecated.
++              See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
+             ''
+           )
+           [
