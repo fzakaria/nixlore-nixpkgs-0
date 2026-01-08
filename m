@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.92 -> 0.93
-Date: Thu, 08 Jan 2026 12:54:16 +0000
-Message-ID: <477778.merged.1767876856@nixpkgs.nixlore.dev>
-In-Reply-To: <477778@nixpkgs.nixlore.dev>
-References: <477778@nixpkgs.nixlore.dev>
+Subject: Re: clash-verge: TUN is blocked by nftables by default
+Date: Thu, 08 Jan 2026 12:55:33 +0000
+Message-ID: <477636.c3723757296@nixpkgs.nixlore.dev>
+In-Reply-To: <477636@nixpkgs.nixlore.dev>
+References: <477636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477778
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477636#issuecomment-3723757296
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb60414c903985e5a4833f3403129da68cc6fc4b.
+I switched from iptables to nftables, the nftables ruleset is pretty much the same as yours, but even without the additional firewall settings you provided, TUN works fine.😵‍💫
+Here's my nftables: https://pastebin.com/Ffi5ffKM
