@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jaraco-test: 5.5.1 -> 5.6.0
-Date: Thu, 08 Jan 2026 16:16:22 +0000
-Message-ID: <477117.merged.1767888982@nixpkgs.nixlore.dev>
-In-Reply-To: <477117@nixpkgs.nixlore.dev>
-References: <477117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python314Packages.{sentence-transformers, llm, accelerate, llm-ollama, pydevd}: Python 3.14 fixes
+Date: Thu, 08 Jan 2026 16:44:26 +0000
+Message-ID: <477241.c3724729518@nixpkgs.nixlore.dev>
+In-Reply-To: <477241@nixpkgs.nixlore.dev>
+References: <477241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477117
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477241#issuecomment-3724729518
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88d34a0be4452ccc68dd661bdc1c5eca06509ca0.
+Done in https://github.com/NixOS/nixpkgs/pull/478120
