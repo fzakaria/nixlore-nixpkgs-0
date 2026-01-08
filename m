@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mathstlouis" <mathstlouis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] testkube: 2.2.6 -> 2.5.4
-Date: Thu, 08 Jan 2026 15:27:32 +0000
-Message-ID: <477877.c3724383416@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 15:29:57 +0000
+Message-ID: <477877.c3724395510@nixpkgs.nixlore.dev>
 In-Reply-To: <477877@nixpkgs.nixlore.dev>
 References: <477877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477877#issuecomment-3724383416
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477877#issuecomment-3724395510
+X-GitHub-Login: mathstlouis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mathstlouis wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: mathstlouis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mathstlouis is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 477877`
+Commit: `7deeb8fdd7fddc7275a8994d8b5edc97cf9c90f6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- testkube
