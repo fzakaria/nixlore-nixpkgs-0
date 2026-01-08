@@ -1,16 +1,38 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throne: 1.0.8-unstable-2025-10-29 -> 1.0.13
-Date: Thu, 08 Jan 2026 01:33:48 +0000
-Message-ID: <475843.c3721526645@nixpkgs.nixlore.dev>
-In-Reply-To: <475843@nixpkgs.nixlore.dev>
-References: <475843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgrc: init at 0.6.5
+Date: Thu, 08 Jan 2026 05:57:18 +0000
+Message-ID: <475839.rc2670973906@nixpkgs.nixlore.dev>
+In-Reply-To: <475839.patch.a458376fcc5d@nixpkgs.nixlore.dev>
+References: <475839@nixpkgs.nixlore.dev> <475839.patch.a458376fcc5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475843#issuecomment-3721526645
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475839#discussion_r2670973906
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a change so that the revision on the xhttp branch is used.
-If it gets re-tagged, we can change it back.
+> diff --git a/pkgs/by-name/rg/rgrc/package.nix b/pkgs/by-name/rg/rgrc/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    installManPage doc/rgrc.1
+> +    installShellCompletion --cmd rgrc \
+> +      --bash <($out/bin/rgrc --completions bash) \
+> +      --fish <($out/bin/rgrc --completions fish) \
+> +      --zsh <($out/bin/rgrc --completions zsh)
+> +
+> +    install -Dm644 share/conf.* -t $out/share/rgrc/
+> +  '';
+
+```suggestion
+  postInstall = ''
+    installManPage doc/rgrc.1
+    install -Dm644 share/conf.* -t $out/share/rgrc/
+  ''
+  + lib.optionalString stdenv.buildPlatform.canExecute stdenv.hostPlatform ''
+    installShellCompletion --cmd rgrc \
+      --bash <($out/bin/rgrc --completions bash) \
+      --fish <($out/bin/rgrc --completions fish) \
+      --zsh <($out/bin/rgrc --completions zsh)
+  '';
+```
