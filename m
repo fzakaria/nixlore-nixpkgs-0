@@ -1,27 +1,15 @@
-From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bencoding: init at 0.2.6, python3Packages.kapowarr: init at 1.2.0-unstable-2026-01-04, nixos/kapowarr: init service
-Date: Thu, 08 Jan 2026 15:29:11 +0000
-Message-ID: <476994.rc2672812320@nixpkgs.nixlore.dev>
-In-Reply-To: <476994.rc2669642150@nixpkgs.nixlore.dev>
-References: <476994@nixpkgs.nixlore.dev> <476994.rc2669642150@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix on aarch64-darwin (all nix versions probably)
+Date: Thu, 08 Jan 2026 15:34:01 +0000
+Message-ID: <476794.c3724414522@nixpkgs.nixlore.dev>
+In-Reply-To: <476794@nixpkgs.nixlore.dev>
+References: <476794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476994#discussion_r2672812320
-X-GitHub-Login: JollyDevelopment
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476794#issuecomment-3724414522
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bencoding/default.nix b/pkgs/development/python-modules/bencoding/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    python = "py3";
-> +    sha256 = "sha256-7Kt39jmkuxln1fLDAs8EjqjoTZzk8zAGcYb5zBUYj/E=";
-> +  };
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-
-updated
+Nope. I believe @niklaskorz and others built the PR and I didn't reattempt it afterwards, because who would think that `$PATH` is flaky? 😄
