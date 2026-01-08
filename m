@@ -1,60 +1,27 @@
-From: "Chekkie" <Chekkie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_sm64coopdx_1.4_=E2=86=92_1.4.1?=
-Date: Thu, 08 Jan 2026 17:12:04 +0000
-Message-ID: <478143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ulfius: fix dependencies propagation.
+Date: Thu, 08 Jan 2026 17:17:45 +0000
+Message-ID: <478129.rc2673208608@nixpkgs.nixlore.dev>
+In-Reply-To: <478129.patch.683c8abee8d7@nixpkgs.nixlore.dev>
+References: <478129@nixpkgs.nixlore.dev> <478129.patch.683c8abee8d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478143
-X-GitHub-Login: Chekkie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478129#discussion_r2673208608
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ul/ulfius/package.nix b/pkgs/by-name/ul/ulfius/package.nix
+> @@ -29,23 +40,43 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ++ lib.optional withWebsockets zlib;
+> +
+> +  cmakeFlags = [
+> +    ("-DWITH_CURL=" + (if withCurl then "ON" else "OFF"))
+> +    ("-DWITH_JANSSON=" + (if withJson then "ON" else "OFF"))
+> +    ("-DWITH_GNUTLS=" + (if withHttps || withWebsockets then "ON" else "OFF"))
+> +    ("-DWITH_YDER=" + (if withLogger then "ON" else "OFF"))
+> +    ("-DBUILD_UWSC=" + (if withUwsc && withWebsockets then "ON" else "OFF"))
 
-- Unstable (26.05)
-
-### Package name
-
-sm64coopdx
-
-### Upstream version
-
-1.4.1
-
-### Nixpkgs version
-
-1.4
-
-### Changelog
-
-https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.4.1
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@shelvacu 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/478143
+Can't we use `cmakeBool` here ?
