@@ -1,35 +1,57 @@
 From: "Juan Lago" <juan@leadsupply.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] maintainers: add juanparati
-Date: Thu, 08 Jan 2026 11:19:39 +0000
-Message-ID: <478044.patch.3fec45d59ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] humanshell: init at 1.0.3
+Date: Thu, 08 Jan 2026 11:19:40 +0000
+Message-ID: <478044.patch.4ab2581341ca@nixpkgs.nixlore.dev>
 In-Reply-To: <478044@nixpkgs.nixlore.dev>
 References: <478044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478044/commits/3fec45d59ca9afe906e8c46ed72e8173f482d8af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478044/commits/4ab2581341ca486978a1ec0eba948cb7ad1a01aa
 X-GitHub-Login: juanparati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hu/humanshell/package.nix | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/hu/humanshell/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 35856528656f..197a6ddf8458 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13138,6 +13138,12 @@
-     githubId = 810075;
-     name = "Juan Rodal";
-   };
-+  juanparati = {
-+    email = "juanparati@gmail.com";
-+    github = "juanparati";
-+    githubId = 835173;
-+    name = "Juan Lago";
+diff --git a/pkgs/by-name/hu/humanshell/package.nix b/pkgs/by-name/hu/humanshell/package.nix
+new file mode 100644
+index 000000000000..5859033cf87a
+--- /dev/null
++++ b/pkgs/by-name/hu/humanshell/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "humanshell";
++  version = "1.0.3";
++
++  src = fetchFromGitHub {
++    owner = "juanparati";
++    repo = "humanshell";
++    rev = version;
++    hash = "sha256-RoH9tXgefL4woXmKrXCX19O4iVWQvgi23r4UsG6ysFc=";
 +  };
-   juboba = {
-     email = "juboba@gmail.com";
-     github = "juboba";
++
++  cargoHash = "sha256-u2++3IgDg8xZHPDgfSODLwHvVRXsfiNKeL+E0fXpOI0=";
++
++  meta = {
++    description = "Translate human expressions into shell expressions";
++    homepage = "https://github.com/juanparati/humanshell";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ juanparati ];
++    platforms = lib.platforms.unix;
++    longDescription = ''
++      A command-line tool that translates human expressions into shell commands
++      using the Anthropic API and Open AI API.
++    '';
++    mainProgram = "hs";
++  };
++}
