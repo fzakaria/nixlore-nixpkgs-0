@@ -1,29 +1,29 @@
 From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] python3Packages.django-mailbox: init at 4.10.1
-Date: Thu, 08 Jan 2026 09:39:46 +0000
-Message-ID: <478011.patch.d3439a76b5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] python3Packages.django-markdownify: init at 0.9.5
+Date: Thu, 08 Jan 2026 09:39:47 +0000
+Message-ID: <478011.patch.349451b0b328@nixpkgs.nixlore.dev>
 In-Reply-To: <478011@nixpkgs.nixlore.dev>
 References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/d3439a76b5dacecead69888fec04ba850e2c4288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/349451b0b328bda907cb646855a4129c64980455
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-mailbox/default.nix | 50 +++++++++++++++++++
+ .../django-markdownify/default.nix            | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-mailbox/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-markdownify/default.nix
 
-diff --git a/pkgs/development/python-modules/django-mailbox/default.nix b/pkgs/development/python-modules/django-mailbox/default.nix
+diff --git a/pkgs/development/python-modules/django-markdownify/default.nix b/pkgs/development/python-modules/django-markdownify/default.nix
 new file mode 100644
-index 000000000000..a6f397145474
+index 000000000000..65846fc6a3a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-mailbox/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/django-markdownify/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  buildPythonPackage,
 +  django,
@@ -32,58 +32,61 @@ index 000000000000..a6f397145474
 +  pytest-django,
 +  pytestCheckHook,
 +  setuptools,
-+  six,
-+  pythonOlder,
++  markdown,
++  bleach,
++  tinycss2,
 +}:
 +buildPythonPackage rec {
-+  pname = "django-mailbox";
-+  version = "4.10.1";
++  pname = "django-markdownify";
++  version = "0.9.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "coddingtonbear";
-+    repo = "django-mailbox";
++    owner = "erwinmatijsen";
++    repo = "django-markdownify";
 +    tag = version;
-+    hash = "sha256-7CBUnqveTSfdc+8x8sZUqvwYW3vKjZKfOPVWFSo4es0=";
++    hash = "sha256-KYU8p8NRD4EIS/KhOk9nvmXCf0RWEc+IFZ57YtsDSWE=";
 +  };
-+
-+  disabled = pythonOlder "3.8";
 +
 +  dependencies = [
 +    django
-+    six
++    markdown
++    bleach
 +  ];
 +
 +  build-system = [ setuptools ];
 +  doCheck = true;
 +  preCheck = ''
-+    substituteInPlace setup.cfg --replace-fail "pytest" "tool:pytest"
-+    export DJANGO_SETTINGS_MODULE=django_mailbox.tests.settings
++    export DJANGO_SETTINGS_MODULE=markdownify.checks
 +  '';
-+  pythonImportsCheck = [ "django_mailbox" ];
 +  nativeCheckInputs = [
++    tinycss2
 +    pytest-django
 +    pytestCheckHook
 +  ];
++  pythonImportsCheck = [ "markdownify" ];
++  disabledTests = [
++    # Test settings didn't setup DjangoTemplates
++    "test_markdownify_nodelist"
++  ];
 +
 +  meta = with lib; {
-+    description = "Import mail from POP3, IMAP, local email mailboxes or directly from Postfix or Exim4 into your Django application automatically.";
-+    homepage = "https://github.com/coddingtonbear/django-mailbox";
-+    changelog = "https://github.com/coddingtonbear/django-mailbox/releases/tag/${version}";
++    description = "Markdown template filter for Django";
++    homepage = "https://github.com/erwinmatijsen/django-markdownify";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ kurogeek ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 921e5043e043..d3f74f9be04a 100644
+index d3f74f9be04a..e845fd0e0fae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4240,6 +4240,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/django-login-required-middleware
-       { };
- 
-+  django-mailbox = callPackage ../development/python-modules/django-mailbox { };
-+
-   django-mailman3 = callPackage ../development/python-modules/django-mailman3 { };
+@@ -4246,6 +4246,8 @@ self: super: with self; {
  
    django-maintenance-mode = callPackage ../development/python-modules/django-maintenance-mode { };
+ 
++  django-markdownify = callPackage ../development/python-modules/django-markdownify { };
++
+   django-markdownx = callPackage ../development/python-modules/django-markdownx { };
+ 
+   django-markup = callPackage ../development/python-modules/django-markup { };
