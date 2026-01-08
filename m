@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dash: 3.0.4 -> 3.3.0
-Date: Thu, 08 Jan 2026 09:56:07 +0000
-Message-ID: <478017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dash: 3.0.4 -> 3.3.0
+Date: Thu, 08 Jan 2026 09:56:08 +0000
+Message-ID: <478017.patch.48def9a51c21@nixpkgs.nixlore.dev>
+In-Reply-To: <478017@nixpkgs.nixlore.dev>
+References: <478017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478017/commits/48def9a51c21515793fce81b9d78f24af1140e4a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,48 +15,81 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/plotly/dash/compare/v3.0.4...v3.3.0
 
 Changelog: https://github.com/plotly/dash/blob/v3.3.0/CHANGELOG.md
-
-This fixes the build with Python 3.14.
-related: https://github.com/NixOS/nixpkgs/issues/475732
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/dash/default.nix           | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478017
-base-commit: 1ff492aff46b11d7f17ef82a2ae4639a5dc98814
+diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+index 3f185c962a25..44bc845ce39a 100644
+--- a/pkgs/development/python-modules/dash/default.nix
++++ b/pkgs/development/python-modules/dash/default.nix
+@@ -22,12 +22,15 @@
+   nest-asyncio,
+ 
+   celery,
++  kombu,
+   redis,
+   diskcache,
+   multiprocess,
+   psutil,
+   flask-compress,
+ 
++  flaky,
++  numpy,
+   pytestCheckHook,
+   pytest-mock,
+   mock,
+@@ -36,14 +39,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dash";
+-  version = "3.0.4";
++  version = "3.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "plotly";
+     repo = "dash";
+     tag = "v${version}";
+-    hash = "sha256-KCGVdD1L+U2KbktU2GU19BQ6wRcmEeYtC/v8UrFTyto=";
++    hash = "sha256-8Vt109x4T+DhBXfQf7MKoexmWFc23uuU0Nn3Ia/Xm5I=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -96,8 +99,10 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     celery = [
+       celery
++      kombu
+       redis
+-    ];
++    ]
++    ++ celery.optional-dependencies.redis;
+     diskcache = [
+       diskcache
+       multiprocess
+@@ -107,16 +112,23 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
++    flaky
++    numpy
++    psutil
+     pytestCheckHook
+     pytest-mock
+     mock
+     pyyaml
++    redis
++  ];
++
++  enabledTestPaths = [
++    "tests/unit"
+   ];
+ 
+   disabledTestPaths = [
+     "tests/unit/test_browser.py"
+     "tests/unit/test_app_runners.py" # Uses selenium
+-    "tests/integration"
+   ];
+ 
+   pythonImportsCheck = [ "dash" ];
