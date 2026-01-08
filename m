@@ -1,32 +1,25 @@
-From: "bearoffwork" <bearoffwork@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hammerspoon: init at 1.1.0
-Date: Thu, 08 Jan 2026 12:32:01 +0000
-Message-ID: <477520.rc2672174411@nixpkgs.nixlore.dev>
-In-Reply-To: <477520.rc2670836925@nixpkgs.nixlore.dev>
-References: <477520@nixpkgs.nixlore.dev> <477520.rc2670836925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.fish: default useBabelfish to true
+Date: Thu, 08 Jan 2026 12:43:55 +0000
+Message-ID: <477302.c3723711188@nixpkgs.nixlore.dev>
+In-Reply-To: <477302@nixpkgs.nixlore.dev>
+References: <477302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#discussion_r2672174411
-X-GitHub-Login: bearoffwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477302#issuecomment-3723711188
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hammerspoon/package.nix b/pkgs/by-name/ha/hammerspoon/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "hammerspoon";
-> +  version = "1.1.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/Hammerspoon/hammerspoon/releases/download/${finalAttrs.version}/Hammerspoon-${finalAttrs.version}.zip";
-> +    hash = "sha256-Oe+Qe3mE9s04d41b7jdyq6yL5rSKpGof9detzNQec7U=";
-> +  };
+Just a small note:
 
-Sorry i'm very new to packaging macos apps,
-is there a recommended toolchain or pattern in nixpkgs for building obj-c app from source?
+Commit titles should start with `nixos/<module name>` when changing nixos modules, see https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions.
 
-hammerspoon is macos GUI app that requires accessibility permission to funciton, AFAIK ad-hoc signing is less ideal with TCC.
+> running `not contains -- "$environment" $before` for every environment variable
 
-I noticed that similar apps like [maccy](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ma/maccy/package.nix) and [rectangle](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/re/rectangle/package.nix) use the upstream binaries, so I followed that pattern. I'm happy to try a source build if there's a preferred way to do it that won't break the app's core functionality!
+The latest release of foreign-env in nixos unstable doesn't do this, though it is still comparatively slow shelling out to bash and whatnot, and the commit message should probably reflect this.
+
+---
+
+Anyway, that being said, I've been using babelfish on most systems for a while now as paying the translation cost at build time makes a lot of sense, and it works pretty well IME.
