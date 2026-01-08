@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.12.12 -> 2026.1.0
-Date: Thu, 08 Jan 2026 08:27:55 +0000
-Message-ID: <477799.c3722768048@nixpkgs.nixlore.dev>
-In-Reply-To: <477799@nixpkgs.nixlore.dev>
-References: <477799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.23.0 -> 0.23.2
+Date: Thu, 08 Jan 2026 08:27:59 +0000
+Message-ID: <477900.c3722768246@nixpkgs.nixlore.dev>
+In-Reply-To: <477900@nixpkgs.nixlore.dev>
+References: <477900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477799#issuecomment-3722768048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477900#issuecomment-3722768246
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
