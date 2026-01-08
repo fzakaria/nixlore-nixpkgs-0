@@ -1,60 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 11.0.2 -> 11.1.1
-Date: Thu, 08 Jan 2026 15:34:00 +0000
-Message-ID: <477725.c3724414446@nixpkgs.nixlore.dev>
-In-Reply-To: <477725@nixpkgs.nixlore.dev>
-References: <477725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.218.5 -> 0.218.6
+Date: Thu, 08 Jan 2026 15:36:19 +0000
+Message-ID: <478027.merged.1767886579@nixpkgs.nixlore.dev>
+In-Reply-To: <478027@nixpkgs.nixlore.dev>
+References: <478027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477725#issuecomment-3724414446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478027
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477725`
-Commit: `1b551f9ae9686f05df13ed168574e0480835d517`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.alexa_devices
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.aioamazondevices
-- python313Packages.aioamazondevices.dist
-- python314Packages.aioamazondevices
-- python314Packages.aioamazondevices.dist
-
----
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.alexa_devices
-<pre>Running phase: configurePhase
-no configure script, doing nothing
-Running phase: fixupPhase
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-Running phase: pythonRemoveBinBytecodePhase
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-pytest flags: -m pytest tests/components/alexa_devices --dist=loadfile --showlocals
-ImportError while loading conftest &#x27;/build/source/tests/components/alexa_devices/conftest.py&#x27;.
-tests/components/alexa_devices/conftest.py:17: in &lt;module&gt;
-    from .const import TEST_DEVICE_1, TEST_DEVICE_1_SN, TEST_PASSWORD, TEST_USERNAME
-tests/components/alexa_devices/const.py:18: in &lt;module&gt;
-    TEST_DEVICE_1 = AmazonDevice(
-E   TypeError: AmazonDevice.__init__() missing 1 required positional argument: &#x27;notifications_supported&#x27;</pre>
+Merged into master as 7c3b34fbea6f082d83f600431d58900e3e97055d.
