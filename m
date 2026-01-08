@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netsniff-ng: fix build with GCC 15
-Date: Thu, 08 Jan 2026 09:40:51 +0000
-Message-ID: <477587.merged.1767865251@nixpkgs.nixlore.dev>
-In-Reply-To: <477587@nixpkgs.nixlore.dev>
-References: <477587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.21.8
+Date: Thu, 08 Jan 2026 09:41:25 +0000
+Message-ID: <477892.c3723037440@nixpkgs.nixlore.dev>
+In-Reply-To: <477892@nixpkgs.nixlore.dev>
+References: <477892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477587
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477892#issuecomment-3723037440
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b507317a64c948f8d617b46f72403e515a0db93.
+> * aarch64-darwin
+
+You claim to have tested this on aarch64-darwin, but cargo-pgrx is marked broken on that platform, IIRC. What did you actually do?
