@@ -1,17 +1,15 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qui: init service
-Date: Thu, 08 Jan 2026 10:23:42 +0000
-Message-ID: <472934.rc2671778840@nixpkgs.nixlore.dev>
-In-Reply-To: <472934.rc2668758048@nixpkgs.nixlore.dev>
-References: <472934@nixpkgs.nixlore.dev> <472934.rc2668758048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.12.6 -> 1.12.7
+Date: Thu, 08 Jan 2026 15:44:40 +0000
+Message-ID: <472977.c3724463948@nixpkgs.nixlore.dev>
+In-Reply-To: <472977@nixpkgs.nixlore.dev>
+References: <472977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#discussion_r2671778840
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472977#issuecomment-3724463948
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-
-Interesting PR. Not too much effort this. Just wanted to check if I missed some guideline somewhere.
+Skipping darwin CI build results because `nixpkgs-review-gha` results above look green and ofborg darwin CI runners queue seems to be more than 22 days behind.
