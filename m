@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdp-tools: 1.5.8 -> 1.6.0
-Date: Thu, 08 Jan 2026 14:26:41 +0000
-Message-ID: <477568.merged.1767882401@nixpkgs.nixlore.dev>
-In-Reply-To: <477568@nixpkgs.nixlore.dev>
-References: <477568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.0.0 -> 13.1.1
+Date: Thu, 08 Jan 2026 14:39:02 +0000
+Message-ID: <478046.c3724173317@nixpkgs.nixlore.dev>
+In-Reply-To: <478046@nixpkgs.nixlore.dev>
+References: <478046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477568
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478046#issuecomment-3724173317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66e4702809d69d9e71ad582c58ce98c7b6df4add.
+@tebriel wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
