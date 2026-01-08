@@ -1,15 +1,39 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soft-serve: 0.11.1 -> 0.11.2
-Date: Thu, 08 Jan 2026 22:02:16 +0000
-Message-ID: <478167.merged.1767909736@nixpkgs.nixlore.dev>
-In-Reply-To: <478167@nixpkgs.nixlore.dev>
-References: <478167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] switch-to-configuration-ng: fix systemd reexec/reload
+Date: Thu, 08 Jan 2026 22:06:43 +0000
+Message-ID: <478188.r3641517432@nixpkgs.nixlore.dev>
+In-Reply-To: <478188@nixpkgs.nixlore.dev>
+References: <478188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478167
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478188#pullrequestreview-3641517432
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47908fee35b2c5cfc989f8a3211c7046a4bb2f59.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478188 --additional-package nixosTests.switchTest`
+Commit: `3f6c377a401383d9cdba8610092170ac75bebd82`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.switchTest
+
+  :white_check_mark: 1 package built:
+
+- switch-to-configuration-ng
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
