@@ -1,107 +1,58 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-organ: init at 1.0.1
-Date: Thu, 08 Jan 2026 22:59:48 +0000
-Message-ID: <478131.c3726264302@nixpkgs.nixlore.dev>
-In-Reply-To: <478131@nixpkgs.nixlore.dev>
-References: <478131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kanidm: Automatically rename server domain
+Date: Thu, 08 Jan 2026 23:00:17 +0000
+Message-ID: <478222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478131#issuecomment-3726264302
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478222
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit confused:  your nixpkgs-review result says it built socalabs-piano but the pr is for the organ.
-Also, for me, this does not build:
+If the domain is renamed in the NixOS module config, starting the server will fail. Having this in the ExecStartPre will ensure that the domain is automatically renamed: https://kanidm.github.io/kanidm/stable/domain_rename.html
+If the domain didn't change the following log message will be printed and the server will continue to start as normal: `kanidm-pre-start[1594]: 00000000-0000-0000-0000-000000000000 INFO     ｉ [info]: Domain name not changing, stopping. | event_tag_id: 3`.
+This process could take a long on existing installations with lots of users and groups, however I don't think it's much of a problem since the renames should occur very rarely and there is no difference between doing the rename manually or with this change.
+It just ensures that the module config is actually declarative, as the domain value is special in this case.
 
-```
--> Fetching eval results from GitHub actions
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs 68e5f9f38eb3bf4a7286644620b40907add89871:refs/nixpkgs-review/0
-$ git worktree add /home/bart/.cache/nixpkgs-review/pr-478131-1/nixpkgs 68e5f9f38eb3bf4a7286644620b40907add89871
-Preparing worktree (detached HEAD 68e5f9f38eb3)
-Updating files: 100% (50590/50590), done.
-HEAD is now at 68e5f9f38eb3 Merge 46c7bcc74d44360569aac02fda99495a9456b050 into d4815de5f5c06c5673a03eb331f26ad75ad05d71
-$ nom build --file /nix/store/d61z39b7bh0mbqqfsd0nwd7hchfblka6-nixpkgs-review-3.6.0/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/bart/.cache/nixpkgs-review/pr-478131-1/nixpkgs nixpkgs-overlays=/tmp/tmpi2tl_7oi' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/bart/.cache/nixpkgs-review/pr-478131-1/nixpkgs --argstr nixpkgs-config-path /tmp/tmp1zw31fhw.nix --argstr attrs-path /home/bart/.cache/nixpkgs-review/pr-478131-1/attrs.nix
-these 3 derivations will be built:
-  /nix/store/d9wabn52k1b75isna7399jq73cql8yqh-source.drv
-  /nix/store/kkxki2nm82b42xs1mh4xlmq7niwvi9jb-socalabs-organ-1.0.1.drv
-  /nix/store/riszc3i872wdfm2lvhnww73fsnwg9vn5-review-shell.drv
-source> building '/nix/store/d9wabn52k1b75isna7399jq73cql8yqh-source.drv' on 'ssh://nixBuild@builder'
-copying 0 paths
-source> structuredAttrs is enabled
-source> exporting https://github.com/FigBug/Organ.git (rev v1.0.1) into /nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source
-source> Initialized empty Git repository in /nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/.git/
-source> remote: Enumerating objects: 85, done.
-source> remote: Counting objects: 100% (85/85), done.
-source> remote: Compressing objects: 100% (82/82), done.
-source> remote: Total 85 (delta 9), reused 41 (delta 1), pack-reused 0 (from 0)
-source> Unpacking objects: 100% (85/85), 607.84 KiB | 6.54 MiB/s, done.
-source> From https://github.com/FigBug/Organ
-source>  * tag               v1.0.1     -> FETCH_HEAD
-source> Switched to a new branch 'fetchgit'
-source> refer to FETCH_HEAD as its original name refs/tags/v1.0.1
-source> Submodule 'modules/gin' (git@github.com:FigBug/Gin.git) registered for path 'modules/gin'
-source> Submodule 'modules/juce' (git@github.com:juce-framework/JUCE.git) registered for path 'modules/juce'
-source> Submodule 'modules/plugin_sdk' (git@github.com:TurnipHat/plugin_sdk.git) registered for path 'modules/plugin_sdk'
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:FigBug/Gin.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin' failed
-source> Failed to clone 'modules/gin'. Retry scheduled
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:juce-framework/JUCE.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce' failed
-source> Failed to clone 'modules/juce'. Retry scheduled
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:TurnipHat/plugin_sdk.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk' failed
-source> Failed to clone 'modules/plugin_sdk'. Retry scheduled
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:FigBug/Gin.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin' failed
-source> Failed to clone 'modules/gin' a second time, aborting
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:juce-framework/JUCE.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce' failed
-source> Failed to clone 'modules/juce' a second time, aborting
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:TurnipHat/plugin_sdk.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk' failed
-source> Failed to clone 'modules/plugin_sdk' a second time, aborting
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:FigBug/Gin.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin' failed
-source> Failed to clone 'modules/gin'. Retry scheduled
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:juce-framework/JUCE.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce' failed
-source> Failed to clone 'modules/juce'. Retry scheduled
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:TurnipHat/plugin_sdk.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk' failed
-source> Failed to clone 'modules/plugin_sdk'. Retry scheduled
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:FigBug/Gin.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/gin' failed
-source> Failed to clone 'modules/gin' a second time, aborting
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:juce-framework/JUCE.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/juce' failed
-source> Failed to clone 'modules/juce' a second time, aborting
-source> Cloning into '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk'...
-source> error: cannot run ssh: No such file or directory
-source> fatal: unable to fork
-source> fatal: clone of 'git@github.com:TurnipHat/plugin_sdk.git' into submodule path '/nix/store/w9ha4gmcl8fgq7a8ggb0cr37pff7frn9-source/modules/plugin_sdk' failed
-source> Failed to clone 'modules/plugin_sdk' a second time, aborting
-```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478222
+base-commit: d4815de5f5c06c5673a03eb331f26ad75ad05d71
