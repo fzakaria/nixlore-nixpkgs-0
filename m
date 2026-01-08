@@ -1,26 +1,24 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix cmake files generation
-Date: Thu, 08 Jan 2026 20:40:16 +0000
-Message-ID: <477258.c3725698059@nixpkgs.nixlore.dev>
-In-Reply-To: <477258@nixpkgs.nixlore.dev>
-References: <477258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programmer-calculator: 3.0 -> 3.0-unstable-2025-11-06
+Date: Thu, 08 Jan 2026 20:46:22 +0000
+Message-ID: <477421.rc2673844483@nixpkgs.nixlore.dev>
+In-Reply-To: <477421.patch.e2de0ecbfff1@nixpkgs.nixlore.dev>
+References: <477421@nixpkgs.nixlore.dev> <477421.patch.e2de0ecbfff1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477258#issuecomment-3725698059
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477421#discussion_r2673844483
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you actually test this? I looked at the generated cmake files, and they still do not differentiate between multiple outputs for headers and binary libraries.
+> diff --git a/pkgs/by-name/pr/programmer-calculator/package.nix b/pkgs/by-name/pr/programmer-calculator/package.nix
+> @@ -12,15 +12,15 @@ gccStdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "alt-romes";
+>      repo = "programmer-calculator";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-9mv8Jac6j3fKWLLCu1Bd/T5dbegUB8rRgsj9MaQhFDw=";
+> +    rev = "153272c50b2491ddf25dfbfcf228a08a3b3ace69";
 
-What do you mean? When I build it I see:
-```cmake
-set(OPENSSL_LIBRARY_DIR "${_ossl_prefix}/lib")
-set(OPENSSL_INCLUDE_DIR "${_ossl_prefix}/../gz0bnj84p0vv8njnb624yhdwqq0ay2bd-openssl-3.6.0-dev/include")
-```
-so they seem to be differentiated.
-
-> Do you have a publicly available package, where you want to use cmake, that I can test against?
-
-`remmina` uses `find_package(OpenSSL)` in its main `CMakeLists.txt`: https://gitlab.com/Remmina/Remmina/-/blob/9b586bfd343dbd6cad848d87bef8ee2dcb2975dc/CMakeLists.txt#L484
+version must be adjusted, too.
