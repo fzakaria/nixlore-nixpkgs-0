@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Kernel updates for 2026-01-08
-Date: Thu, 08 Jan 2026 10:14:04 +0000
-Message-ID: <478022.closed.1767867244@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 10:14:05 +0000
+Message-ID: <478022.reopened.1767867245@nixpkgs.nixlore.dev>
 In-Reply-To: <478022@nixpkgs.nixlore.dev>
 References: <478022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
