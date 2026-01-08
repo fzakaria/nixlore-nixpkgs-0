@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-12-28 -> 0-unstable-2026-01-08
-Date: Thu, 08 Jan 2026 12:21:00 +0000
-Message-ID: <478050.c3723624919@nixpkgs.nixlore.dev>
-In-Reply-To: <478050@nixpkgs.nixlore.dev>
-References: <478050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 3.1.0 -> 3.1.1
+Date: Thu, 08 Jan 2026 12:23:13 +0000
+Message-ID: <478035.r3639159422@nixpkgs.nixlore.dev>
+In-Reply-To: <478035@nixpkgs.nixlore.dev>
+References: <478035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478050#issuecomment-3723624919
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478035#pullrequestreview-3639159422
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
+@NixOS/nixpkgs-merge-bot merge
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: wilhelmines <wilhelmines@users.noreply.github.com>
