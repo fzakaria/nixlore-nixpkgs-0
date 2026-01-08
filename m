@@ -1,86 +1,98 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/pocket-id: reword option descriptions and warnings, fix links
-Date: Thu, 08 Jan 2026 01:02:48 +0000
-Message-ID: <477919.patch.4583820c4de0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/pocket-id: add credentials option
+Date: Thu, 08 Jan 2026 01:02:49 +0000
+Message-ID: <477919.patch.e2effbddbdd3@nixpkgs.nixlore.dev>
 In-Reply-To: <477919@nixpkgs.nixlore.dev>
 References: <477919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/4583820c4de01dac83887a245e8404de23c79727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/e2effbddbdd3e335808807d5f1a2e0eb1108e3b8
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/pocket-id.nix | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ nixos/modules/services/security/pocket-id.nix | 31 +++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index 728756c0d77e..621f7634e144 100644
+index 621f7634e144..2b986e9d521b 100644
 --- a/nixos/modules/services/security/pocket-id.nix
 +++ b/nixos/modules/services/security/pocket-id.nix
-@@ -44,10 +44,11 @@ in
-     environmentFile = mkOption {
-       type = path;
-       description = ''
--        Path to an environment file loaded for the Pocket ID service.
--
-+        Path to an environment file to be loaded.
-         This can be used to securely store tokens and secrets outside of the world-readable Nix store.
+@@ -19,6 +19,7 @@ let
+     optionalAttrs
+     ;
+   inherit (lib.types)
++    attrsOf
+     bool
+     path
+     str
+@@ -29,6 +30,10 @@ let
  
-+        See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
+   format = pkgs.formats.keyValue { };
+   settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
 +
++  exportCredentials = n: _: ''export ${n}="$(${pkgs.systemd}/bin/systemd-creds cat ${n}_FILE)"'';
++  exportAllCredentials = vars: lib.concatStringsSep "\n" (lib.mapAttrsToList exportCredentials vars);
++  getLoadCredentialList = lib.mapAttrsToList (n: v: "${n}_FILE:${v}") cfg.credentials;
+ in
+ {
+   meta.maintainers = with maintainers; [
+@@ -51,11 +56,29 @@ in
+ 
          Example contents of the file:
          MAXMIND_LICENSE_KEY=your-license-key
++
++        Alternatively you can use `services.pocket-id.credentials` to define each variable in separate files.
        '';
-@@ -81,7 +82,7 @@ in
-             description = ''
-               Whether to disable analytics.
+       default = "/dev/null";
+       example = "/var/lib/secrets/pocket-id";
+     };
  
--              See [docs page](https://pocket-id.org/docs/configuration/analytics/).
-+              See the [analytics documentation](https://pocket-id.org/docs/configuration/analytics/).
-             '';
-             default = false;
-           };
-@@ -91,9 +92,9 @@ in
-       default = { };
- 
-       description = ''
--        Environment variables that will be passed to Pocket ID, see
--        [configuration options](https://pocket-id.org/docs/configuration/environment-variables)
--        for supported values.
-+        Environment variables to be passed.
++    credentials = mkOption {
++      type = attrsOf path;
++      default = { };
++      example = {
++        ENCRYPTION_KEY = "/run/secrets/pocket-id/encryption-key";
++      };
++      description = ''
++        Environment variables which are loaded from the contents of the specified file paths.
++        This can be used to securely store tokens and secrets outside of the world-readable Nix store.
 +
 +        See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
-       '';
-     };
- 
-@@ -101,7 +102,7 @@ in
-       type = path;
-       default = "/var/lib/pocket-id";
-       description = ''
--        The directory where Pocket ID will store its data, such as the database.
-+        The directory where Pocket ID will store its data, such as the database when using SQLite.
-       '';
-     };
- 
-@@ -121,15 +122,15 @@ in
++
++        Alternatively you can use `services.pocket-id.environmentFile` to define all the variables in a single file.
++      '';
++    };
++
+     settings = mkOption {
+       type = submodule {
+         freeformType = format.type;
+@@ -122,7 +145,7 @@ in
    config = mkIf cfg.enable {
      warnings =
        optional (cfg.settings ? MAXMIND_LICENSE_KEY)
--        "config.services.pocket-id.settings.MAXMIND_LICENSE_KEY will be stored as plaintext in the Nix store. Use config.services.pocket-id.environmentFile instead."
-+        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.environmentFile` instead."
+-        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.environmentFile` instead."
++        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.credentials.MAXMIND_LICENSE_KEY` or `services.pocket-id.environmentFile` instead."
        ++
          concatMap
            (
-             # Added 2025-05-27
-             setting:
-             optional (cfg.settings ? "${setting}") ''
--              config.services.pocket-id.settings.${setting} is deprecated.
--              See https://pocket-id.org/docs/setup/migrate-to-v1/ for migration instructions.
-+              `services.pocket-id.settings.${setting}` is deprecated.
-+              See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
-             ''
-           )
-           [
+@@ -164,12 +187,16 @@ in
+           User = cfg.user;
+           Group = cfg.group;
+           WorkingDirectory = cfg.dataDir;
+-          ExecStart = getExe cfg.package;
++          ExecStart = pkgs.writeShellScript "pocket-id-start" ''
++            ${exportAllCredentials cfg.credentials}
++            ${getExe cfg.package}
++          '';
+           Restart = "always";
+           EnvironmentFile = [
+             cfg.environmentFile
+             settingsFile
+           ];
++          LoadCredential = getLoadCredentialList;
+ 
+           # Hardening
+           AmbientCapabilities = "";
