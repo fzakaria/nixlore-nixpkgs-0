@@ -1,19 +1,17 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: Update regal package source to OPA org
-Date: Thu, 08 Jan 2026 15:20:20 +0000
-Message-ID: <477700.c3724353587@nixpkgs.nixlore.dev>
-In-Reply-To: <477700@nixpkgs.nixlore.dev>
-References: <477700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshell: 4.8.3 -> 4.9.2
+Date: Thu, 08 Jan 2026 15:23:48 +0000
+Message-ID: <477585.r3639927400@nixpkgs.nixlore.dev>
+In-Reply-To: <477585@nixpkgs.nixlore.dev>
+References: <477585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477700#issuecomment-3724353587
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477585#pullrequestreview-3639927400
+X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the prompt review @rinx!
+Approved.
 
-I am not sure why it's not merged here yet, sometimes I have to run this too:
-
-@NixOS/nixpkgs-merge-bot merge
+Reviewed-by: arminius-smh <arminius-smh@users.noreply.github.com>
