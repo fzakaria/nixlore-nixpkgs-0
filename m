@@ -1,57 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensorflow-metadata: 1.17.2 -> 1.17.3
-Date: Thu, 08 Jan 2026 23:46:59 +0000
-Message-ID: <478232.patch.769a8c9c880a@nixpkgs.nixlore.dev>
-In-Reply-To: <478232@nixpkgs.nixlore.dev>
-References: <478232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.botocore-stubs: 1.42.23 -> 1.42.24, python313Packages.boto3-stubs: 1.42.23 -> 1.42.24
+Date: Thu, 08 Jan 2026 23:47:25 +0000
+Message-ID: <478121.c3726405661@nixpkgs.nixlore.dev>
+In-Reply-To: <478121@nixpkgs.nixlore.dev>
+References: <478121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478232/commits/769a8c9c880a03e3e45deca017322ebf07e9269e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478121#issuecomment-3726405661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tensorflow/metadata/compare/v1.17.2...v1.17.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/tensorflow/metadata/releases/tag/v1.17.3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478121`
+Commit: `349363a9f33930e2c7176c9da2dc4abf28e81f4b`
+
 ---
- .../python-modules/tensorflow-metadata/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
-index 8a1352b704d8..c9cd7fae87f3 100644
---- a/pkgs/development/python-modules/tensorflow-metadata/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-metadata/default.nix
-@@ -12,16 +12,16 @@
-   protobuf,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tensorflow-metadata";
--  version = "1.17.2";
-+  version = "1.17.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tensorflow";
-     repo = "metadata";
--    tag = "v${version}";
--    hash = "sha256-YqFQOm8K4WFUlpWqkZm8pZpfupf7ZtJTODJodjLnzK4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4xj2JfQryGy7a9ho9/JJtyg+0H5VLQzq9JevOmOWJZk=";
-   };
- 
-   patches = [ ./build.patch ];
-@@ -54,8 +54,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Standard representations for metadata that are useful when training machine learning models with TensorFlow";
-     homepage = "https://github.com/tensorflow/metadata";
--    changelog = "https://github.com/tensorflow/metadata/releases/tag/v${version}";
-+    changelog = "https://github.com/tensorflow/metadata/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ndl ];
-   };
--}
-+})
+  :white_check_mark: 18 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-workspaces
+- python313Packages.mypy-boto3-workspaces.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.botocore-stubs
+- python314Packages.botocore-stubs.dist
+- python314Packages.mypy-boto3-workspaces
+- python314Packages.mypy-boto3-workspaces.dist
+- python314Packages.types-aiobotocore
+- python314Packages.types-aiobotocore.dist
