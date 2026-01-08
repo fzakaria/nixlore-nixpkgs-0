@@ -1,15 +1,15 @@
-From: "hhei48" <hhei48@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] instagram-cli: init at 1.4.0
-Date: Thu, 08 Jan 2026 13:48:04 +0000
-Message-ID: <475508.c3723960964@nixpkgs.nixlore.dev>
-In-Reply-To: <475508@nixpkgs.nixlore.dev>
-References: <475508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datalad: fix src hash
+Date: Thu, 08 Jan 2026 14:33:11 +0000
+Message-ID: <475428.c3724148978@nixpkgs.nixlore.dev>
+In-Reply-To: <475428@nixpkgs.nixlore.dev>
+References: <475428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475508#issuecomment-3723960964
-X-GitHub-Login: hhei48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475428#issuecomment-3724148978
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed the latest 5 commits. Is there anything I need to do?
+This is the second time this happened. What are they doing upstream that causes the hash of one and the same version to change?
