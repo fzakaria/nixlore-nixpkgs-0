@@ -1,15 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: fix lvresize with filesystem
-Date: Thu, 08 Jan 2026 21:55:03 +0000
-Message-ID: <475280.r3641472268@nixpkgs.nixlore.dev>
-In-Reply-To: <475280@nixpkgs.nixlore.dev>
-References: <475280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Thu, 08 Jan 2026 22:15:47 +0000
+Message-ID: <475201.rc2674090733@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.patch.ab729870ff8c@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.patch.ab729870ff8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475280#pullrequestreview-3641472268
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2674090733
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
+> @@ -57,13 +57,31 @@ composerInstallBuildHook() {
+> [...]
+> +      find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
+> +      chmod -R +w "${installer_path}"
+> +    fi
+> +  done
+> +
+> +  # Run this only if composer.lock is available.
+> +  # e.g., php-codesniffer doesn't need a composer.lock file.
+> +  if [[ -f "composer.lock" ]]; then
+
+This should mention the why as well: phpcs doesn't have any dependencies that need locking.
