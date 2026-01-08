@@ -1,40 +1,55 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbluray: move comment to meta.longDescription
-Date: Thu, 08 Jan 2026 02:46:21 +0000
-Message-ID: <477950.patch.10a9d1b8ed40@nixpkgs.nixlore.dev>
-In-Reply-To: <477950@nixpkgs.nixlore.dev>
-References: <477950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alienwave: init at 0.4.0
+Date: Thu, 08 Jan 2026 02:46:46 +0000
+Message-ID: <477951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477950/commits/10a9d1b8ed40c5b5afd1366043d067c4bb38a9f8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477951
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libbluray/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/issues/380688
 
-diff --git a/pkgs/by-name/li/libbluray/package.nix b/pkgs/by-name/li/libbluray/package.nix
-index c81c0f3eb739..fac5602aa0e6 100644
---- a/pkgs/by-name/li/libbluray/package.nix
-+++ b/pkgs/by-name/li/libbluray/package.nix
-@@ -22,9 +22,6 @@
-   libbluray-full, # Used for tests
- }:
- 
--# Info on how to use:
--# https://wiki.archlinux.org/index.php/BluRay
--
- let
-   jre = jre21_minimal.override {
-     modules = [
-@@ -93,6 +90,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "http://www.videolan.org/developers/libbluray.html";
-     description = "Library to access Blu-Ray disks for video playback";
-+    longDescription = "See <https://wiki.archlinux.org/title/Blu-ray> how to use";
-     license = lib.licenses.lgpl21;
-     maintainers = [ lib.maintainers.amarshall ];
-     platforms = lib.platforms.unix;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477951
+base-commit: 6874dd6940745e3044f145045f2dcc6b6c135ba5
