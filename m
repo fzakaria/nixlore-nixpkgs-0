@@ -1,59 +1,44 @@
-From: "dolphinau" <dolphinau@users.noreply.github.com>
+From: "dolphinau" <alexandre.tullot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zammad: add gpg option
-Date: Thu, 08 Jan 2026 10:43:19 +0000
-Message-ID: <478033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zammad: add gpg option
+Date: Thu, 08 Jan 2026 10:43:20 +0000
+Message-ID: <478033.patch.5168b4fe7617@nixpkgs.nixlore.dev>
+In-Reply-To: <478033@nixpkgs.nixlore.dev>
+References: <478033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478033/commits/5168b4fe7617607e23c15b5ec14dcf34b8f671f2
 X-GitHub-Login: dolphinau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #478032
 gnupg package is needed by zammad-web.service to make the gpg integration work
-
-## Things done
-
-- Add a new *gpg* option for the zammad module to make gpg integration functional
-- Add `gnupg` package to the zammad-web.service path to allow the service to have access to the gpg binary
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/development/zammad.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478033
-base-commit: fc170dcb852682ec1cf8f368675721a960f6d92a
+diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+index 6b91626c07da..0292d0c376a2 100644
+--- a/nixos/modules/services/development/zammad.nix
++++ b/nixos/modules/services/development/zammad.nix
+@@ -183,6 +183,12 @@ in
+         };
+       };
+ 
++      gpg = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether the zammad web service needs to use the gpg integration.";
++      };
++
+       secretKeyBaseFile = lib.mkOption {
+         type = lib.types.nullOr lib.types.path;
+         default = null;
+@@ -330,6 +336,7 @@ in
+         # loading all the gems takes time
+         TimeoutStartSec = 1200;
+       };
++      path = lib.optionals cfg.gpg [ pkgs.gnupg ];
+       after = [
+         "network.target"
+         "systemd-tmpfiles-setup.service"
