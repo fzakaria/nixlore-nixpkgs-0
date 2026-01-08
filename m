@@ -1,30 +1,22 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] x{pr,load,kb{print,evd}}: refactor & move to pkgs/by-name from xorg namespace
-Date: Thu, 08 Jan 2026 16:44:55 +0000
-Message-ID: <470264.c3724731618@nixpkgs.nixlore.dev>
-In-Reply-To: <470264@nixpkgs.nixlore.dev>
-References: <470264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xf86-input-{mouse,synaptics,vmmouse,void}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Thu, 08 Jan 2026 17:04:31 +0000
+Message-ID: <470343.r3640377244@nixpkgs.nixlore.dev>
+In-Reply-To: <470343@nixpkgs.nixlore.dev>
+References: <470343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470264#issuecomment-3724731618
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470343#pullrequestreview-3640377244
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470264`
-Commit: `07d3a8f771ba9192d80fa223b90fc4602e136e43`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- xkbevd (xorg.xkbevd)
-- xkbprint (xorg.xkbprint)
-- xload (xorg.xload)
-- xpr (xorg.xpr)
+The PR's base branch is set to `staging`, but 112 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 719f19e8e447a52152aee8061c7a2951f9254f14 2b271e9cf041e7f3d55a2284dec7a71fbff09bc1
+  git push --force-with-lease
+  ```
