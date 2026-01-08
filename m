@@ -2,26 +2,30 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
 Date: Thu, 08 Jan 2026 15:52:01 +0000
-Message-ID: <478109.rc2672906316@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.patch.d90e24b2385d@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.patch.d90e24b2385d@nixpkgs.nixlore.dev>
+Message-ID: <478109.rc2672906335@nixpkgs.nixlore.dev>
+In-Reply-To: <478109.patch.6d466ecb8ede@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev> <478109.patch.6d466ecb8ede@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2672906316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2672906335
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
-> @@ -4,7 +4,7 @@
->  from test_driver.debug import DebugAbstract
->  from test_driver.driver import Driver
->  from test_driver.vlan import VLan
-> -from test_driver.machine import Machine
-> +from test_driver.machine import BaseMachine, NspawnMachine, QemuMachine
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -554,118 +875,49 @@ def execute(
+> [...]
+> +        try:
+> +            subprocess.run(
+> +                ["socat", address, f"FD:{self.shell.fileno()}"],
+> +                pass_fds=[self.shell.fileno()],
+> +            )
+> +            # allow users to cancel this command without breaking the test
+> +        except KeyboardInterrupt:
+> +            pass
 
-Import of 'NspawnMachine' is not used.
-Import of 'QemuMachine' is not used.
+'except' clause does nothing but pass and there is no explanatory comment.
 ```suggestion
-from test_driver.machine import BaseMachine
+            # User interrupted interactive shell session; do not treat as test failure.
+            self.log("Interactive shell session interrupted by user (KeyboardInterrupt).")
 ```
