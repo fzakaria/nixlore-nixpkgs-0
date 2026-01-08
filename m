@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chekkie" <Chekkie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pdfplumber: 0.11.8 -> 0.11.9
-Date: Thu, 08 Jan 2026 17:11:19 +0000
-Message-ID: <478142.patch.b3e8e159747f@nixpkgs.nixlore.dev>
-In-Reply-To: <478142@nixpkgs.nixlore.dev>
-References: <478142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sm64coopdx_1.4_=E2=86=92_1.4.1?=
+Date: Thu, 08 Jan 2026 17:12:04 +0000
+Message-ID: <478143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478142/commits/b3e8e159747fdd6e2d086245f22d6157384c0e95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478143
+X-GitHub-Login: Chekkie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pdfplumber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pdfplumber/default.nix b/pkgs/development/python-modules/pdfplumber/default.nix
-index 8570eb147bac..483015cd4021 100644
---- a/pkgs/development/python-modules/pdfplumber/default.nix
-+++ b/pkgs/development/python-modules/pdfplumber/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pdfplumber";
--  version = "0.11.8";
-+  version = "0.11.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jsvine";
-     repo = "pdfplumber";
-     tag = "v${version}";
--    hash = "sha256-BTAeZymk6attFVu+2FMYyg8jS911Lyu+H/WuuKGK5KI=";
-+    hash = "sha256-vOtr+9qRpd+VXUpVL2whflbA7Gchd4yuA47FBl5BYfE=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (26.05)
+
+### Package name
+
+sm64coopdx
+
+### Upstream version
+
+1.4.1
+
+### Nixpkgs version
+
+1.4
+
+### Changelog
+
+https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.4.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@shelvacu 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/478143
