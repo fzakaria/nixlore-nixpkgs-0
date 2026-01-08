@@ -1,74 +1,103 @@
 From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/30] duktape: enable MinGW
-Date: Thu, 08 Jan 2026 16:06:49 +0000
-Message-ID: <478115.patch.6cd3b594c88f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/30] libproxy: enable MinGW
+Date: Thu, 08 Jan 2026 16:06:50 +0000
+Message-ID: <478115.patch.ba4d4bbc71cf@nixpkgs.nixlore.dev>
 In-Reply-To: <478115@nixpkgs.nixlore.dev>
 References: <478115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/6cd3b594c88f1fc359f3aecff4d010235784ef71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/ba4d4bbc71cf655fcd460a6eeeab5054279c9d98
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Build shared library (DLL)
-- Fix install layout for Windows
-- Install import library for downstream linking
-Refs: MSYS2 mingw-w64-duktape.
+- Allow Windows in meta.platforms
+- Install backend module in bindir (runtime DLL loading on Windows)
+- Disable duktape backend on MinGW (not needed for Qt)
+Refs: MSYS2 mingw-w64-libproxy.
 ---
- pkgs/by-name/du/duktape/package.nix | 31 ++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+ .../li/libproxy/install-backend-bindir.patch  | 13 +++++++
+ pkgs/by-name/li/libproxy/package.nix          | 34 +++++++++++--------
+ 2 files changed, 33 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/by-name/li/libproxy/install-backend-bindir.patch
 
-diff --git a/pkgs/by-name/du/duktape/package.nix b/pkgs/by-name/du/duktape/package.nix
-index 31a733872abb..94befcab6a06 100644
---- a/pkgs/by-name/du/duktape/package.nix
-+++ b/pkgs/by-name/du/duktape/package.nix
-@@ -25,19 +25,44 @@ stdenv.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     make -f Makefile.cmdline
-   ''
--  + lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-+  + lib.optionalString (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMinGW) ''
-     make INSTALL_PREFIX="$out" -f Makefile.sharedlibrary
-+  ''
-+  + lib.optionalString (!stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isMinGW) ''
-+    # The upstream shared library Makefile produces a Unix-named .so even on MinGW,
-+    # which doesn't provide an import/static library for consumers (e.g. libproxy).
-+    # Build and install a conventional static library instead.
-+    $CC -c $NIX_CFLAGS_COMPILE -Isrc -o duktape.o src/duktape.c
-+    $AR rcs libduktape.a duktape.o
-   '';
- 
-   installPhase = ''
-     install -d $out/bin
--    install -m755 duk $out/bin/
-+    install -m755 "duk${stdenv.hostPlatform.extensions.executable}" $out/bin/
-   ''
--  + lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-+  + lib.optionalString (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isMinGW) ''
-     install -d $out/lib/pkgconfig
-     install -d $out/include
- 
-     make INSTALL_PREFIX="$out" -f Makefile.sharedlibrary install
-+  ''
-+  + lib.optionalString (!stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isMinGW) ''
-+    install -d $out/lib $out/lib/pkgconfig $out/include
-+    install -m644 libduktape.a $out/lib/
-+    install -m644 src/duktape.h src/duk_config.h $out/include/
+diff --git a/pkgs/by-name/li/libproxy/install-backend-bindir.patch b/pkgs/by-name/li/libproxy/install-backend-bindir.patch
+new file mode 100644
+index 000000000000..fa296539c46c
+--- /dev/null
++++ b/pkgs/by-name/li/libproxy/install-backend-bindir.patch
+@@ -0,0 +1,13 @@
++--- a/src/backend/meson.build
+++++ b/src/backend/meson.build
++@@ -38,8 +38,7 @@
++   dependencies: px_backend_deps,
++   c_args: px_backend_c_args,
++   install: true,
++-  install_dir: pkglibdir,
++-  install_rpath: pkglibdir
+++  install_dir: get_option('bindir')
++ )
++ 
++ px_backend_dep = declare_dependency(
 +
-+    cat > $out/lib/pkgconfig/duktape.pc <<EOF
-+    prefix=$out
-+    exec_prefix=$out
-+    libdir=$out/lib
-+    includedir=$out/include
-+
-+    Name: duktape
-+    Description: Embeddable Javascript engine, with a focus on portability and compact footprint
-+    Version: ${finalAttrs.version}
-+    Libs: -L$out/lib -lduktape -lm
-+    Cflags: -I$out/include
-+    EOF
-   '';
+diff --git a/pkgs/by-name/li/libproxy/package.nix b/pkgs/by-name/li/libproxy/package.nix
+index 8c641d3770b9..6b3f44765fc8 100644
+--- a/pkgs/by-name/li/libproxy/package.nix
++++ b/pkgs/by-name/li/libproxy/package.nix
+@@ -41,19 +41,23 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-CSI6GrTDBoYR6RFAQvgNjwzkMk8oXatEMpsv5FYB5eE=";
+   };
  
-   enableParallelBuilding = true;
+-  patches = [
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    # Disable schema presence detection, it would fail because it cannot be autopatched,
+-    # and it will be hardcoded by the next patch anyway.
+-    ./skip-gsettings-detection.patch
++  patches =
++    # On Windows/MinGW, libproxy loads backend modules via the DLL search path.
++    # Installing the backend into bindir makes it discoverable at runtime (MSYS2 does this).
++    lib.optionals stdenv.hostPlatform.isMinGW [
++      ./install-backend-bindir.patch
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      # Disable schema presence detection, it would fail because it cannot be autopatched,
++      # and it will be hardcoded by the next patch anyway.
++      ./skip-gsettings-detection.patch
+ 
+-    # Hardcode path to Settings schemas for GNOME & related desktops.
+-    # Otherwise every app using libproxy would need to be wrapped individually.
+-    (replaceVars ./hardcode-gsettings.patch {
+-      gds = glib.getSchemaPath gsettings-desktop-schemas;
+-    })
+-  ];
++      # Hardcode path to Settings schemas for GNOME & related desktops.
++      # Otherwise every app using libproxy would need to be wrapped individually.
++      (replaceVars ./hardcode-gsettings.patch {
++        gds = glib.getSchemaPath gsettings-desktop-schemas;
++      })
++    ];
+ 
+   postPatch = ''
+     # Fix running script that will try to install git hooks.
+@@ -98,7 +102,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dconfig-gnome=false"
+   ];
+ 
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  # Don't try to run tests when the build machine can't execute host binaries
++  # (e.g. MinGW cross builds).
++  doCheck = !stdenv.hostPlatform.isDarwin && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+   postFixup = ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+@@ -132,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Library that provides automatic proxy configuration management";
+     homepage = "https://libproxy.github.io/libproxy/";
+     license = lib.licenses.lgpl21Plus;
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.windows;
+     badPlatforms = [
+       # Mandatory libpxbackend-1.0 shared library.
+       lib.systems.inspect.platformPatterns.isStatic
