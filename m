@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hextazy: 0.8.1 -> 0.8.3
-Date: Thu, 08 Jan 2026 20:20:02 +0000
-Message-ID: <478019.c3725611106@nixpkgs.nixlore.dev>
-In-Reply-To: <478019@nixpkgs.nixlore.dev>
-References: <478019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readability-cli: 2.4.5 -> 2.4.5-unstable-2026-01-07
+Date: Thu, 08 Jan 2026 20:29:16 +0000
+Message-ID: <477763.rc2673791571@nixpkgs.nixlore.dev>
+In-Reply-To: <477763.patch.1514978f3d3d@nixpkgs.nixlore.dev>
+References: <477763@nixpkgs.nixlore.dev> <477763.patch.1514978f3d3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478019#issuecomment-3725611106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477763#discussion_r2673791571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478185
+> diff --git a/pkgs/by-name/re/readability-cli/package.nix b/pkgs/by-name/re/readability-cli/package.nix
+> @@ -9,26 +9,24 @@
+> [...]
+>    src = fetchFromGitLab {
+>      owner = "gardenappl";
+>      repo = "readability-cli";
+> -    rev = "v${finalAttrs.version}";
+> -    hash = "sha256-fkXhAXbvCj5eRkPcv0Q7ryZeGdERI/lHHg64EDyK2F4=";
+> +    # Use a hash revision until the upstream repository is bumped
+> +    rev = "72c232e3cd33e91ab04b7dacfa649082b8037436";
+> +    # rev = "v${finalAttrs.version}";
+
+```suggestion
+```
