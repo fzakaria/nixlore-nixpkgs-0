@@ -1,85 +1,57 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] grafana-alloy: expose npmDeps separately
-Date: Thu, 08 Jan 2026 00:08:48 +0000
-Message-ID: <477910.patch.173f38f6a640@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] grafana-alloy: 1.12.1 -> 1.12.2
+Date: Thu, 08 Jan 2026 00:08:49 +0000
+Message-ID: <477910.patch.980aed7965e8@nixpkgs.nixlore.dev>
 In-Reply-To: <477910@nixpkgs.nixlore.dev>
 References: <477910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477910/commits/173f38f6a640f941edde2a17bcf5adccfe709edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477910/commits/980aed7965e83d002a2e2e1ed067d219cbaea2df
 X-GitHub-Login: simonswine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this, nix-update is able to correctly update the frontend npm deps
-hash.
+Produced by invoking
+
+```
+nix-shell maintainers/scripts/update.nix --argstr package grafana-alloy
+```
 ---
- pkgs/by-name/gr/grafana-alloy/package.nix | 36 +++++++++++++----------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ pkgs/by-name/gr/grafana-alloy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index 0cdea5b59dd9..7e214ba56ee8 100644
+index 7e214ba56ee8..b2b3f4a553a5 100644
 --- a/pkgs/by-name/gr/grafana-alloy/package.nix
 +++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchNpmDeps,
-   buildGoModule,
-   buildNpmPackage,
-   systemd,
-@@ -24,24 +25,27 @@ buildGoModule (finalAttrs: rec {
-     hash = "sha256-DfezWaLbCty8FiFA+oEqiDoZ1QKIdYGtywQ6t2vm/N0=";
+@@ -17,17 +17,17 @@
+ 
+ buildGoModule (finalAttrs: rec {
+   pname = "grafana-alloy";
+-  version = "1.12.1";
++  version = "1.12.2";
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "alloy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DfezWaLbCty8FiFA+oEqiDoZ1QKIdYGtywQ6t2vm/N0=";
++    hash = "sha256-C/yqsUjEwKnGRkxMOQkKfGdeERbvO/e7D7c3CyJ+cVY=";
    };
  
--  frontend =
--    let
--      fsrc = "${src}/internal/web/ui";
--    in
--    buildNpmPackage {
--      pname = "alloy-frontend";
--      inherit version;
-+  npmDeps = fetchNpmDeps {
-+    src = "${finalAttrs.src}/internal/web/ui";
-+    hash = "sha256-mEcPH+kuj+o60sK+JsRAwHauT7vHnZQZ+KBhKcDSeok=";
-+  };
+   npmDeps = fetchNpmDeps {
+     src = "${finalAttrs.src}/internal/web/ui";
+-    hash = "sha256-mEcPH+kuj+o60sK+JsRAwHauT7vHnZQZ+KBhKcDSeok=";
++    hash = "sha256-3J1Slka5bi+72NUaHBmDTtG1faJWRkOlkClKnUyiUsk=";
+   };
  
--      src = fsrc;
-+  frontend = buildNpmPackage {
-+    pname = "alloy-frontend";
-+    inherit version src;
- 
--      npmDepsHash = "sha256-mEcPH+kuj+o60sK+JsRAwHauT7vHnZQZ+KBhKcDSeok=";
-+    inherit npmDeps;
-+    sourceRoot = "${src.name}/internal/web/ui";
- 
--      installPhase = ''
--        mkdir $out
--        cp -av dist $out/share
--      '';
-+    installPhase = ''
-+      runHook preInstall
- 
--    };
-+      mkdir $out
-+      cp -av dist $out/share
-+
-+      runHook postInstall
-+    '';
-+  };
+   frontend = buildNpmPackage {
+@@ -48,7 +48,7 @@ buildGoModule (finalAttrs: rec {
+   };
  
    proxyVendor = true;
-   vendorHash = "sha256-pZNPJ4rSsvOHubCYKx+CblOUwI6eb6ckHwzRRtyRNu4=";
-@@ -126,8 +130,8 @@ buildGoModule (finalAttrs: rec {
-         "v(.+)"
-       ];
-     };
--    # alias for nix-update to be able to find and update this attribute
--    inherit frontend;
-+    # for nix-update to be able to find and update the hash
-+    inherit npmDeps;
-   };
+-  vendorHash = "sha256-pZNPJ4rSsvOHubCYKx+CblOUwI6eb6ckHwzRRtyRNu4=";
++  vendorHash = "sha256-Bq/6ld2LldSDhksNqGMHXZAeNHh74D07o2ETpQqMcP4=";
  
-   meta = {
+   nativeBuildInputs = [
+     installShellFiles
