@@ -1,25 +1,20 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.fish: default useBabelfish to true
-Date: Thu, 08 Jan 2026 12:43:55 +0000
-Message-ID: <477302.c3723711188@nixpkgs.nixlore.dev>
-In-Reply-To: <477302@nixpkgs.nixlore.dev>
-References: <477302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-12-27 -> 0-unstable-2026-01-03
+Date: Thu, 08 Jan 2026 13:06:50 +0000
+Message-ID: <477513.c3723801852@nixpkgs.nixlore.dev>
+In-Reply-To: <477513@nixpkgs.nixlore.dev>
+References: <477513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477302#issuecomment-3723711188
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477513#issuecomment-3723801852
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a small note:
+Can we also change `nvim-treesitter-textobjects` back to depending on the "main" version of `nvim-treesitter` instead of the new `nvim-treesitter-legacy` plugin?
 
-Commit titles should start with `nixos/<module name>` when changing nixos modules, see https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions.
+I was a bit confused by #477651 because the current revision points to the main branch of `nvim-treesitter-textobjects` which already describes how to use it as a treesitter plugin instead of the "legacy" configuration, and was working without issues for me after migrating my lua config.
+Same for the new revision in this PR. 
 
-> running `not contains -- "$environment" $before` for every environment variable
-
-The latest release of foreign-env in nixos unstable doesn't do this, though it is still comparatively slow shelling out to bash and whatnot, and the commit message should probably reflect this.
-
----
-
-Anyway, that being said, I've been using babelfish on most systems for a while now as paying the translation cost at build time makes a lot of sense, and it works pretty well IME.
+@DarkKirb
