@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.sipsimple: fix build with gcc15; refactor and modernize
-Date: Thu, 08 Jan 2026 15:41:36 +0000
-Message-ID: <477157.rc2672866632@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 16:03:06 +0000
+Message-ID: <477157.rc2672948977@nixpkgs.nixlore.dev>
 In-Reply-To: <477157.rc2672682206@nixpkgs.nixlore.dev>
 References: <477157@nixpkgs.nixlore.dev> <477157.rc2672682206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477157#discussion_r2672866632
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477157#discussion_r2672948977
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,9 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  python3-sipsimple = callPackage ../development/python-modules/python3-sipsimple { };
 
-Ah, thanks for the info, that's good to know. Would you suggest renaming it again or would it be fine to keep it as `python3-sipsimple` since it's [already like this in repology](https://repology.org/project/python%3Apython3-sipsimple/versions)? If it's the former, perhaps we could do it for all similar packages?
+Actually, `python3-sipsimple` is correct in this case:
+
+* https://github.com/AGProjects/python3-sipsimple/blob/5.3.3.2-mac/sipsimple/__info__.py#L4
+* https://github.com/AGProjects/python3-sipsimple/blob/5.3.3.2-mac/setup.py#L29
+
+It's what ends up in the METADATA file in the output.
