@@ -1,20 +1,17 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve-editor-gui: Pin nodejs to nodejs22
-Date: Thu, 08 Jan 2026 13:50:21 +0000
-Message-ID: <477694.r3639518149@nixpkgs.nixlore.dev>
-In-Reply-To: <477694@nixpkgs.nixlore.dev>
-References: <477694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] awww: init at 0.11.2, add alias from swww (upstream rename)
+Date: Thu, 08 Jan 2026 13:51:22 +0000
+Message-ID: <478051.c3723975735@nixpkgs.nixlore.dev>
+In-Reply-To: <478051@nixpkgs.nixlore.dev>
+References: <478051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477694#pullrequestreview-3639518149
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478051#issuecomment-3723975735
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Welcome to nixpkgs and thanks for contributing! Your PR seems to be the same as https://github.com/NixOS/nixpkgs/pull/459649 with only `description` and `warnAlias` being different. I think we should prefer the older PR for conversation history and since it follows our commit conventions.
 
-Thank ye so much for doing this, I have an open PR upstream (https://github.com/thsmi/sieve/pull/1128) which should fix it.  
-Had been meaning to patch it here but got too busy.
-
-Reviewed-by: Silver-Golden <Silver-Golden@users.noreply.github.com>
+Also see https://github.com/NixOS/nixpkgs/issues/459434
