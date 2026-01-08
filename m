@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gatling: fix build on gcc 15
-Date: Thu, 08 Jan 2026 09:45:06 +0000
-Message-ID: <477260.merged.1767865506@nixpkgs.nixlore.dev>
-In-Reply-To: <477260@nixpkgs.nixlore.dev>
-References: <477260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: add missing support to udev rules
+Date: Thu, 08 Jan 2026 09:49:23 +0000
+Message-ID: <477438.rc2671663187@nixpkgs.nixlore.dev>
+In-Reply-To: <477438.patch.24d59497bbc1@nixpkgs.nixlore.dev>
+References: <477438@nixpkgs.nixlore.dev> <477438.patch.24d59497bbc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477260
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477438#discussion_r2671663187
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b20d638cdb16e6d62e42e4036787b9b152913b4.
+> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+> @@ -104,8 +110,60 @@ stdenv'.mkDerivation rec {
+> [...]
+> +    install -m755 ../scripts/rs-enum.sh $libexec
+> +    install -m755 ../scripts/rs_ipu6_d457_bind.sh $libexec
+> +
+> +    # Patch all shebangs.
+> +    patchShebangs $libexec
+> +
+> +    substituteInPlace $libexec/usb-R200-in_udev \
+> +      --replace '/usr/local/bin/usb-R200-in' $libexec/usb-R200-i
+
+```suggestion
+      --replace-fail '/usr/local/bin/usb-R200-in' $libexec/usb-R200-i
+```
