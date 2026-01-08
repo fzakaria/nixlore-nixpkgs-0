@@ -1,28 +1,48 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
-Date: Thu, 08 Jan 2026 08:21:25 +0000
-Message-ID: <477756.c3722742815@nixpkgs.nixlore.dev>
-In-Reply-To: <477756@nixpkgs.nixlore.dev>
-References: <477756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lichess-bot: add updateScript, 2025.12.23.1 -> 2026.1.11.1
+Date: Thu, 08 Jan 2026 08:21:34 +0000
+Message-ID: <477980.c3722743451@nixpkgs.nixlore.dev>
+In-Reply-To: <477980@nixpkgs.nixlore.dev>
+References: <477980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3722742815
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980#issuecomment-3722743451
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error from an updated openroad is:
-```
-error: Cannot build '/nix/store/bg07lclj48imcsc95b2k8dq9nrqsyxqj-openroad-2.0-unstable-2026-01-07.drv'.
-       Reason: builder failed with exit code 2.
-       Output paths:
-         /nix/store/p31xf1kl9rl0j8pyx1ahvmx07jmbp850-openroad-2.0-unstable-2026-01-07
-       Last 25 log lines:
-       >   289 |     virtual void erase(const std::vector<Key>& keys) {
-       >       |                  ^~~~~
-       > /nix/store/kdlh4zmf3ycdnx4pmi0fmgkn0mry04l6-lemon-graph-1.3.1/include/lemon/bits/array_map.h:292:19: error: 'lemon::ArrayMap<lemon::GraphExtender<lemon::ListGraphBase>, lemon::ListGraphBase::Node, odb::Point>::Allocator' {aka 'class std::allocator<odb::Point>'} has no member named 'destroy'
-       >   292 |         allocator.destroy(&(values[id]));
-       >       |         ~~~~~~~~~~^~~~~~~
-```
-This is not triggered in lemon-graph since it is header only and not in test.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477980`
+Commit: `e9eb347f3469a60ab5d1fa72678468cfc09d5579`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lichess-bot
