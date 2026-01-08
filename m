@@ -1,41 +1,56 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coloquinte: 0.3.1 -> 0.4.3
-Date: Thu, 08 Jan 2026 10:52:27 +0000
-Message-ID: <477801.r3638860969@nixpkgs.nixlore.dev>
-In-Reply-To: <477801@nixpkgs.nixlore.dev>
-References: <477801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.timm: 1.0.23 -> 1.0.24
+Date: Thu, 08 Jan 2026 10:56:05 +0000
+Message-ID: <478038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477801#pullrequestreview-3638860969
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478038
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-## `nixpkgs-review` result for [#477801](https://github.com/NixOS/nixpkgs/pull/477801)
+Diff: https://github.com/huggingface/pytorch-image-models/compare/v1.0.23...v1.0.24
+Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.24/README.md#whats-new
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 477801`
-Commit: [`7fed1f3ae63e2ed1e5e1377ae74d1159387f02a1`](https://github.com/NixOS/nixpkgs/commit/7fed1f3ae63e2ed1e5e1377ae74d1159387f02a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fed1f3ae63e2ed1e5e1377ae74d1159387f02a1..pull/477801/head))
-Merge: [`29def4060bacaae5b1e034586e834d41f7e12d15`](https://github.com/NixOS/nixpkgs/commit/29def4060bacaae5b1e034586e834d41f7e12d15)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20813967052
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- coloquinte
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- coloquinte
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/478038
+base-commit: 832f7223d8396b8e22d7779bfa475a5f4870bace
