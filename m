@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ulfius: fix dependencies propagation.
-Date: Thu, 08 Jan 2026 17:18:39 +0000
-Message-ID: <478129.r3640431874@nixpkgs.nixlore.dev>
-In-Reply-To: <478129@nixpkgs.nixlore.dev>
-References: <478129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: unify public attribute set and ast
+Date: Thu, 08 Jan 2026 17:20:47 +0000
+Message-ID: <478113.rc2673217928@nixpkgs.nixlore.dev>
+In-Reply-To: <478113.rc2673062582@nixpkgs.nixlore.dev>
+References: <478113@nixpkgs.nixlore.dev> <478113.rc2673062582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478129#pullrequestreview-3640431874
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478113#discussion_r2673217928
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we also remove the duplicated dependencies from `meshtasticd` ?
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -87,7 +87,7 @@ let
+>      {
+>        inherit name payload;
+>        wrappedDeprecationMessage = makeWrappedDeprecationMessage payload;
+> -      type = outer_types.types.${name};
+> +      type = lib.types.${name};
+
+Yes sure. I'll move it into the let binding.
