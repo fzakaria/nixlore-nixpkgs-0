@@ -1,94 +1,78 @@
 From: "kurogeek" <kurogeek@lmvhaus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] python3Packages.django-money: init at 3.5.4
-Date: Thu, 08 Jan 2026 09:39:42 +0000
-Message-ID: <478011.patch.fb334bd4638c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] python3Packages.django-error-report-2: init at 0.4.2
+Date: Thu, 08 Jan 2026 09:39:43 +0000
+Message-ID: <478011.patch.a7cb14f4caf0@nixpkgs.nixlore.dev>
 In-Reply-To: <478011@nixpkgs.nixlore.dev>
 References: <478011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/fb334bd4638c830998cf2d641846b2157a0b7fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011/commits/a7cb14f4caf0d77147c4a294fd77de6b9c1a5532
 X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-money/default.nix   | 55 +++++++++++++++++++
+ .../django-error-report-2/default.nix         | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-money/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-error-report-2/default.nix
 
-diff --git a/pkgs/development/python-modules/django-money/default.nix b/pkgs/development/python-modules/django-money/default.nix
+diff --git a/pkgs/development/python-modules/django-error-report-2/default.nix b/pkgs/development/python-modules/django-error-report-2/default.nix
 new file mode 100644
-index 000000000000..0d7492045142
+index 000000000000..be1803e3a798
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-money/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/django-error-report-2/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  setuptools,
-+  lib,
 +  django,
-+  py-moneyed,
-+  certifi,
-+  pytestCheckHook,
-+  pytest-django,
-+  pytest-cov,
++  fetchFromGitHub,
++  lib,
++  setuptools,
 +  pythonOlder,
 +}:
 +buildPythonPackage rec {
-+  pname = "django-money";
-+  version = "3.5.4";
++  pname = "django-error-report-2";
++  version = "0.4.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "django-money";
-+    repo = "django-money";
++    owner = "matmair";
++    repo = "django-error-report-2";
 +    tag = version;
-+    hash = "sha256-JqAZaiJ2zCb7Jwvumqi16IrQ6clmcw71WpPzbhE2Fms=";
++    hash = "sha256-ZCaslqgruJxM8345/jSlZGruM+27H9hvwL0wtPkUzc0=";
 +  };
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
 +  dependencies = [
 +    django
-+    certifi
-+    py-moneyed
 +  ];
 +
 +  build-system = [ setuptools ];
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-django
-+    pytest-cov
-+  ];
-+  pythonImportsCheck = [ "djmoney" ];
-+
-+  # avoid tests which import mixer, an abandoned library
-+  disabledTests = [
-+    "test_mixer_blend"
-+  ];
++  # There is no tests on upstream
++  doCheck = false;
++  pythonImportsCheck = [ "error_report" ];
 +
 +  meta = with lib; {
-+    description = "Money fields for Django forms and models.";
-+    homepage = "https://github.com/django-money/django-money";
-+    changelog = "https://github.com/django-money/django-money/releases/tag/${version}";
-+    license = licenses.bsd3;
++    description = "Log/View Django server errors.";
++    homepage = "https://github.com/matmair/django-error-report-2";
++    changelog = "https://github.com/matmair/django-error-report-2/releases/tag/${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ kurogeek ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86e420bf73d7..5e3349df144c 100644
+index 5e3349df144c..6dd6fd87045b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4256,6 +4256,8 @@ self: super: with self; {
+@@ -4164,6 +4164,8 @@ self: super: with self; {
  
-   django-modeltranslation = callPackage ../development/python-modules/django-modeltranslation { };
+   django-environ = callPackage ../development/python-modules/django-environ { };
  
-+  django-money = callPackage ../development/python-modules/django-money { };
++  django-error-report-2 = callPackage ../development/python-modules/django-error-report-2 { };
 +
-   django-mptt = callPackage ../development/python-modules/django-mptt { };
+   django-extensions = callPackage ../development/python-modules/django-extensions { };
  
-   django-multiselectfield = callPackage ../development/python-modules/django-multiselectfield { };
+   django-filer = callPackage ../development/python-modules/django-filer { };
