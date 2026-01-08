@@ -1,33 +1,27 @@
-From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tribler: init module
-Date: Thu, 08 Jan 2026 14:59:27 +0000
-Message-ID: <472113.rc2672697110@nixpkgs.nixlore.dev>
-In-Reply-To: <472113.rc2669803490@nixpkgs.nixlore.dev>
-References: <472113@nixpkgs.nixlore.dev> <472113.rc2669803490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.kaiju: 250828 -> 251218
+Date: Thu, 08 Jan 2026 19:23:10 +0000
+Message-ID: <472106.c3725331655@nixpkgs.nixlore.dev>
+In-Reply-To: <472106@nixpkgs.nixlore.dev>
+References: <472106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472113#discussion_r2672697110
-X-GitHub-Login: JollyDevelopment
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472106#issuecomment-3725331655
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tribler.nix b/nixos/modules/services/web-apps/tribler.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +
-> +      apiKey = mkOption {
-> +        description = ''
-> +          API Key for API. If set, add '?key=<yourkeyhere>' to end of web-gui url.
-> +          ex: http://localhost:10099/ui/#/downloads/all?key=<yourkeyhere>.'';
-> +        default = "";
-> +        type = types.str;
-> +      };
+## `nixpkgs-review` result
 
-i guess so. Do you have an example of another service that does that I can look at?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I found that the upstream server generates a random string, and then when going to the web-gui I got errors about not being able to reach the service. I had to track down the issue in their github that explained why - hence the `?key=` example.
+Command: `nixpkgs-review pr 472106`
+Commit: `2912693ac9ff47c95f52605042ba9f9158b86b8e`
 
-So I figured having it be blank to begin with to prevent that odd confusion for the user would be a better default.
+---
+### `x86_64-linux`
 
-The user could still set an APi key in the web-gui after launch though, so I could just have the service set the CORE_API_KEY as blank on startup and just not have the option listed here if that makes more sense?
+  :white_check_mark: 1 package built:
+
+- ghidra-extensions.kaiju
