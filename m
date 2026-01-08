@@ -1,97 +1,53 @@
-From: "Kamil Monicz" <kamil@monicz.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alienblaster: init at 1.1.0
-Date: Thu, 08 Jan 2026 02:43:18 +0000
-Message-ID: <477949.patch.1ffb84bfbc72@nixpkgs.nixlore.dev>
-In-Reply-To: <477949@nixpkgs.nixlore.dev>
-References: <477949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbluray: move comment to meta.longDescription
+Date: Thu, 08 Jan 2026 02:46:20 +0000
+Message-ID: <477950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477949/commits/1ffb84bfbc72ce7e3939500f79f592fe2ea068d3
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alienblaster/package.nix | 72 ++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/al/alienblaster/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/al/alienblaster/package.nix b/pkgs/by-name/al/alienblaster/package.nix
-new file mode 100644
-index 000000000000..80725d92ae05
---- /dev/null
-+++ b/pkgs/by-name/al/alienblaster/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  SDL,
-+  SDL_mixer,
-+  makeWrapper,
-+  xorg,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "alienblaster";
-+  version = "1.1.0";
-+
-+  src = fetchurl {
-+    url = "http://www.schwardtnet.de/alienblaster/archives/alienblaster-${finalAttrs.version}.tgz";
-+    hash = "sha256-xAgVSMBazdkt9NchxVb28sGKYOK/XFE8sYaQrZ12mYA=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+    xorg.makedepend
-+  ];
-+
-+  buildInputs = [
-+    SDL
-+    SDL_mixer
-+  ];
-+
-+  makeFlags = [
-+    "-C"
-+    "src"
-+    "COMPILER=${stdenv.cc.targetPrefix}c++"
-+    "OPTIMIZATION="
-+  ];
-+
-+  preBuild = ''
-+    makeFlagsArray+=(
-+      "SDL_FLAGS=$($PKG_CONFIG --cflags sdl) -I${SDL_mixer.dev}/include/SDL"
-+      "SDL_LIBS=$($PKG_CONFIG --libs sdl) -lSDL_mixer"
-+    )
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 alienBlaster "$out/libexec/alienblaster/alienblaster"
-+    install -d "$out/share/alienblaster"
-+    cp -a cfg images sound "$out/share/alienblaster/"
-+
-+    makeWrapper "$out/libexec/alienblaster/alienblaster" "$out/bin/alienblaster" \
-+      --chdir "$out/share/alienblaster"
-+
-+    install -Dm644 AUTHORS CHANGELOG README VERSION -t "$out/share/doc/alienblaster"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "2D space shooter game using SDL";
-+    homepage = "http://www.schwardtnet.de/alienblaster/";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ Zaczero ];
-+    mainProgram = "alienblaster";
-+    platforms = lib.platforms.unix;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477950
+base-commit: 66d9241e3dc2296726dc522e62dbfe89c7b449f3
