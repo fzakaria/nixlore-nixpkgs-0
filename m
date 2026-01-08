@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: nftables
-Date: Thu, 08 Jan 2026 11:56:55 +0000
-Message-ID: <478048.c3723542105@nixpkgs.nixlore.dev>
-In-Reply-To: <478048@nixpkgs.nixlore.dev>
-References: <478048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: fix build
+Date: Thu, 08 Jan 2026 12:03:07 +0000
+Message-ID: <477828.merged.1767873787@nixpkgs.nixlore.dev>
+In-Reply-To: <477828@nixpkgs.nixlore.dev>
+References: <477828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478048#issuecomment-3723542105
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477828
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like this was caused by the upstream `MAKE_STAMP` introduced in https://git.netfilter.org/nftables/commit/?id=64c07e38f0494093a399a68a31056f5866c4d705
+Merged into master as 927c4fb9e478e4b47c92169b547f59a4e30b8be0.
