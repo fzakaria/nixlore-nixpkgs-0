@@ -1,56 +1,253 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] socalabs-slplugins: init at 1.1.0
-Date: Thu, 08 Jan 2026 19:57:19 +0000
-Message-ID: <478181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] socalabs-slplugins: init at 1.1.0
+Date: Thu, 08 Jan 2026 19:57:20 +0000
+Message-ID: <478181.patch.47288ade450f@nixpkgs.nixlore.dev>
+In-Reply-To: <478181@nixpkgs.nixlore.dev>
+References: <478181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478181/commits/47288ade450faec2f872f959d5e962670c2a4a57
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds a variety of Socalabs Effects to nixpkgs.
-https://github.com/FigBug/slPlugins
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/so/socalabs-slplugins/package.nix | 206 ++++++++++++++++++
+ .../plugins-cmakelists-fix.patch              |  14 ++
+ 2 files changed, 220 insertions(+)
+ create mode 100644 pkgs/by-name/so/socalabs-slplugins/package.nix
+ create mode 100644 pkgs/by-name/so/socalabs-slplugins/plugins-cmakelists-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478181
-base-commit: 9458ee165339b31877548cf0e0ccf2b869bcf174
+diff --git a/pkgs/by-name/so/socalabs-slplugins/package.nix b/pkgs/by-name/so/socalabs-slplugins/package.nix
+new file mode 100644
+index 000000000000..2d9ed03debea
+--- /dev/null
++++ b/pkgs/by-name/so/socalabs-slplugins/package.nix
+@@ -0,0 +1,206 @@
++{
++  clangStdenv,
++  fetchFromGitHub,
++  lib,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  copyDesktopItems,
++  makeDesktopItem,
++  libX11,
++  libXcomposite,
++  libXcursor,
++  libXinerama,
++  libXrandr,
++  libXtst,
++  libXdmcp,
++  libXext,
++  xvfb,
++  freetype,
++  fontconfig,
++  expat,
++  libGL,
++  libjack2,
++  curl,
++  ninja,
++  writableTmpDirAsHomeHook,
++  # Disable VST building by default, since it is unfree
++  enableVST2 ? false,
++}:
++let
++  plugins = [
++    "ABTester"
++    "AddInvert"
++    "ChannelMute"
++    "CompensatedDelay"
++    "Compressor"
++    "Crossfeed"
++    "Delay"
++    "Expander"
++    "Gate"
++    "HugeGain"
++    "Limiter"
++    "Maths"
++    "MidiLooper"
++    "Oscilloscope"
++    "PitchTrack"
++    "SFX8"
++    "SampleDelay"
++    "SimpleVerb"
++    "SpectrumAnalyzer"
++    "StereoEnhancer"
++    "StereoProcessor"
++    "ToneGenerator"
++    "WaveLooper"
++    "XYScope"
++  ];
++  desktopItems = map (
++    pl:
++    (makeDesktopItem {
++      type = "Application";
++      name = "socalabs-${lib.toLower pl}";
++      desktopName = "Socalabs ${pl}";
++      comment = "Socalabs ${pl} Plugin (Standalone)";
++      # only SFX8 has an icon
++      exec = "${pl}";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ) plugins;
++in
++clangStdenv.mkDerivation {
++  pname = "socalabs-slplugins";
++  version = "1.1.0";
++  inherit desktopItems;
++
++  src = fetchFromGitHub {
++    owner = "FigBug";
++    repo = "slPlugins";
++    rev = "dc51ca3cc468e2fcead6ac0c2ba460f3f9c04176";
++    hash = "sha256-/84FHtO3HC//VCTs68AN4H0xngI0BkYm1K4G//DQkyU=";
++    fetchSubmodules = true;
++    preFetch = ''
++      # can't clone using ssh
++      export GIT_CONFIG_COUNT=1
++      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
++      export GIT_CONFIG_VALUE_0=git@github.com:
++    '';
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    copyDesktopItems
++    ninja
++    writableTmpDirAsHomeHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libX11
++    libXcomposite
++    libXcursor
++    libXinerama
++    libXrandr
++    libXtst
++    libXdmcp
++    libXext
++    xvfb
++    libGL
++    libjack2
++    freetype
++    fontconfig
++    expat
++    curl
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "JUCE_COPY_PLUGIN_AFTER_BUILD" false)
++    "-B build"
++  ];
++
++  patches = [
++    ./plugins-cmakelists-fix.patch
++  ];
++
++  postPatch =
++    let
++      patches = map (
++        pl:
++        "substituteInPlace plugins/${pl}/CMakeLists.txt --replace-fail 'FORMATS Standalone VST VST3 AU LV2' 'FORMATS Standalone ${lib.optionalString enableVST2 "VST"} LV2 VST3'"
++      ) plugins;
++      lto-yeeter = map (
++        pl:
++        "substituteInPlace plugins/${pl}/CMakeLists.txt --replace-fail 'juce::juce_recommended_lto_flags' ''"
++      ) plugins;
++    in
++    ''
++      ${lib.strings.concatStringsSep "\n" patches}
++      ${lib.strings.concatStringsSep "\n" lto-yeeter}
++    '';
++
++  strictDeps = true;
++
++  preBuild = ''
++    cd /build/source/build/build
++  '';
++
++  installPhase =
++    let
++      install-vst = map (
++        vst2:
++        "install -Dm555 /build/source/build/build/plugins/${vst2}/${vst2}_artefacts/Release/VST/lib${vst2}.so $out/lib/vst/lib${vst2}.so"
++      ) plugins;
++      install-vst-str = lib.concatStringsSep "\n" install-vst;
++      install-vst3 = map (
++        plugin:
++        "cp -r /build/source/build/build/plugins/${plugin}/${plugin}_artefacts/Release/VST3/${plugin}.vst3 $out/lib/vst3"
++      ) plugins;
++      install-lv2 = map (
++        plugin:
++        "cp -r /build/source/build/build/plugins/${plugin}/${plugin}_artefacts/Release/LV2/${plugin}.lv2 $out/lib/lv2"
++      ) plugins;
++      install-standalone = map (
++        plugin:
++        "install -Dm555 /build/source/build/build/plugins/${plugin}/${plugin}_artefacts/Release/Standalone/${plugin} $out/bin/${plugin}"
++      ) plugins;
++      inherit enableVST2;
++    in
++    ''
++      runHook preInstall
++      mkdir -p $out/lib/vst3 $out/bin $out/lib/lv2
++      ${lib.optionalString enableVST2 ''
++        mkdir -p $out/lib/vst
++        ${install-vst-str}
++      ''}
++
++      ${lib.concatStringsSep "\n" install-vst3}
++      ${lib.concatStringsSep "\n" install-lv2}
++      ${lib.concatStringsSep "\n" install-standalone}
++
++      runHook postInstall
++    '';
++
++  NIX_LDFLAGS = (
++    toString [
++      "-lX11"
++      "-lXext"
++      "-lXcomposite"
++      "-lXcursor"
++      "-lXinerama"
++      "-lXrandr"
++      "-lXtst"
++      "-lXdmcp"
++    ]
++  );
++
++  meta = {
++    description = "Various VST/AU Plugins from SocaLabs.com";
++    homepage = "https://socalabs.com/";
++    platforms = lib.platforms.linux;
++    license = [ lib.licenses.gpl3 ] ++ lib.optional enableVST2 lib.licenses.unfree;
++    maintainers = [ lib.maintainers.l1npengtul ];
++  };
++}
+diff --git a/pkgs/by-name/so/socalabs-slplugins/plugins-cmakelists-fix.patch b/pkgs/by-name/so/socalabs-slplugins/plugins-cmakelists-fix.patch
+new file mode 100644
+index 000000000000..bbf075d78d58
+--- /dev/null
++++ b/pkgs/by-name/so/socalabs-slplugins/plugins-cmakelists-fix.patch
+@@ -0,0 +1,14 @@
++--- a/plugins/CMakeLists.txt
+++++ b/plugins/CMakeLists.txt
++@@ -5,11 +5,9 @@ add_subdirectory(CompensatedDelay)
++ add_subdirectory(Compressor)
++ add_subdirectory(Crossfeed)
++ add_subdirectory(Delay)
++-add_subdirectory(EQ3)
++ add_subdirectory(Expander)
++ add_subdirectory(Gate)
++ add_subdirectory(HugeGain)
++-add_subdirectory(Keyboard)
++ add_subdirectory(Limiter)
++ add_subdirectory(Maths)
++ add_subdirectory(MidiLooper)
