@@ -1,29 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_openrgb:_0.9_=E2=86=92_1.0rc2?=
-Date: Thu, 08 Jan 2026 20:50:55 +0000
-Message-ID: <477198.rc2673857502@nixpkgs.nixlore.dev>
-In-Reply-To: <477198.patch.e8bb6bb879d6@nixpkgs.nixlore.dev>
-References: <477198@nixpkgs.nixlore.dev> <477198.patch.e8bb6bb879d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.fish: default useBabelfish to true
+Date: Thu, 08 Jan 2026 20:54:13 +0000
+Message-ID: <477302.c3725749244@nixpkgs.nixlore.dev>
+In-Reply-To: <477302@nixpkgs.nixlore.dev>
+References: <477302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477198#discussion_r2673857502
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477302#issuecomment-3725749244
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrgb/system-plugins-env.patch b/pkgs/by-name/op/openrgb/system-plugins-env.patch
-> @@ -0,0 +1,23 @@
-> [...]
-> ++    | Allow setting a system plugin directory during runtime,   |
-> ++    | e.g. by Nixpkgs' `withPlugins` wrapper.                   |
-> ++    \*---------------------------------------------------------*/
-> ++    const char* system_plugins_dir = std::getenv("OPENRGB_SYSTEM_PLUGIN_DIRECTORY");
-> ++    if(system_plugins_dir && *system_plugins_dir)
-> ++    {
-> ++        ScanAndLoadPluginsFrom(system_plugins_dir, true);
-> ++    }
+Never thought to try enabling non-native shell hooks, but that's still a problem, and in more ways than one.
 
-Reading a plugin directory from an environment variable allows us to do `wrapProgram --set` in the `withPlugins` wrapper. Without this, adding plugins means we need to recompile with extra preprocessor `DEFINES`.
-
-I've kept this patch minimal and simple for nixpkgs. If upstreamed, we'd probably want to restructure things slightly so that the env-var being defined causes the defined constant to be ignored, or maybe introduce a CLI flag instead.
+Not only does `programs.git.prompt.enable` use unsupported syntax, but `useBabelfish` is also broken for any hook that uses `source` as babelfish translates it to `babelfish < /path/to/file.sh | source` without an absolute path.
+```
+fish: Unknown command: babelfish
+/etc/fish/interactiveShellInit.fish (line 3): 
+babelfish < /nix/store/fryiyyhhilpqhx2wc4b6l5gnxc8w18rg-git-2.52.0/share/bash-completion/completions/git-prompt.sh | source
+^~~~~~~~^
+from sourcing file /etc/fish/interactiveShellInit.fish
+        called on line 26 of file /etc/fish/config.fish
+from sourcing file /etc/fish/config.fish
+        called on line 43 of file /nix/store/pg5d5iv0p1db2ln7jq06pxs32l0hbzba-fish-4.3.3/etc/fish/config.fish
+from sourcing file /nix/store/pg5d5iv0p1db2ln7jq06pxs32l0hbzba-fish-4.3.3/etc/fish/config.fish
+        called during startup
