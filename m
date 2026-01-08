@@ -1,15 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 9.1.0 -> 9.2.1
-Date: Thu, 08 Jan 2026 10:16:22 +0000
-Message-ID: <477970.c3723172412@nixpkgs.nixlore.dev>
-In-Reply-To: <477970@nixpkgs.nixlore.dev>
-References: <477970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apksigner: use jre_minimal
+Date: Thu, 08 Jan 2026 10:18:28 +0000
+Message-ID: <477814.r3638742675@nixpkgs.nixlore.dev>
+In-Reply-To: <477814@nixpkgs.nixlore.dev>
+References: <477814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477970#issuecomment-3723172412
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477814#pullrequestreview-3638742675
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Wouldn't this build a whole separate JRE for apksigner? And how did you determine which modules are required?
