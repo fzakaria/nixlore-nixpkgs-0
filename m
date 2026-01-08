@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: 13.0.0 -> 13.1.1
-Date: Thu, 08 Jan 2026 14:43:55 +0000
-Message-ID: <478046.merged.1767883435@nixpkgs.nixlore.dev>
-In-Reply-To: <478046@nixpkgs.nixlore.dev>
-References: <478046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.2.0 -> 4.2.1
+Date: Thu, 08 Jan 2026 14:45:58 +0000
+Message-ID: <477899.r3639755856@nixpkgs.nixlore.dev>
+In-Reply-To: <477899@nixpkgs.nixlore.dev>
+References: <477899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478046
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477899#pullrequestreview-3639755856
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f392acea35c3caa0670d10d56c12de561202e73.
+Approved.
+
+Changes work. LGTM :)
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
