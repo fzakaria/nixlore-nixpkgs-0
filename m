@@ -1,15 +1,28 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve-editor-gui: Pin nodejs to nodejs22
-Date: Thu, 08 Jan 2026 14:00:19 +0000
-Message-ID: <477694.c3724009792@nixpkgs.nixlore.dev>
-In-Reply-To: <477694@nixpkgs.nixlore.dev>
-References: <477694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] humanshell: init at 1.0.3
+Date: Thu, 08 Jan 2026 14:00:52 +0000
+Message-ID: <478044.rc2672477148@nixpkgs.nixlore.dev>
+In-Reply-To: <478044.patch.9d737ebba781@nixpkgs.nixlore.dev>
+References: <478044@nixpkgs.nixlore.dev> <478044.patch.9d737ebba781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477694#issuecomment-3724009792
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478044#discussion_r2672477148
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/hu/humanshell/package.nix b/pkgs/by-name/hu/humanshell/package.nix
+> @@ -0,0 +1,32 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+See https://github.com/NixOS/nixpkgs/issues/315337
