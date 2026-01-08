@@ -1,19 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hmcl: 3.8.2 -> 3.9.1
-Date: Thu, 08 Jan 2026 08:15:30 +0000
-Message-ID: <477976.r3638296983@nixpkgs.nixlore.dev>
-In-Reply-To: <477976@nixpkgs.nixlore.dev>
-References: <477976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ws-butler: avoid `fetchFromSavannah`
+Date: Thu, 08 Jan 2026 08:16:19 +0000
+Message-ID: <477666.c3722724594@nixpkgs.nixlore.dev>
+In-Reply-To: <477666@nixpkgs.nixlore.dev>
+References: <477666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477976#pullrequestreview-3638296983
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477666#issuecomment-3722724594
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thank you!
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+In that case @dschrempf can you force push removing [fetchFromSavannah: remove](https://github.com/NixOS/nixpkgs/pull/477666/changes/0d3c476a0e1cee6b2d0a9b37d5d8dcd4962ed961)? I have your patch saved.
