@@ -1,8 +1,8 @@
 From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] verifast: add Darwin support
-Date: Thu, 08 Jan 2026 16:44:49 +0000
-Message-ID: <429378.closed.1767890689@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 16:46:24 +0000
+Message-ID: <429378.reopened.1767890784@nixpkgs.nixlore.dev>
 In-Reply-To: <429378@nixpkgs.nixlore.dev>
 References: <429378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
