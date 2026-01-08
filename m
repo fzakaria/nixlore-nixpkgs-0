@@ -1,85 +1,54 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/pocket-id: add warnings for all currently known secrets
-Date: Thu, 08 Jan 2026 01:02:50 +0000
-Message-ID: <477919.patch.eff07668add9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/pocket-id: set ENCRYPTION_KEY in test
+Date: Thu, 08 Jan 2026 01:02:51 +0000
+Message-ID: <477919.patch.c3c16e4b0fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <477919@nixpkgs.nixlore.dev>
 References: <477919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/eff07668add9ef2cad569d04231000f2c57b34a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/c3c16e4b0fc4e72e96cae2cb29c10697514ade24
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This variable will be required in version 2.
 ---
- nixos/modules/services/security/pocket-id.nix | 56 +++++++++++--------
- 1 file changed, 34 insertions(+), 22 deletions(-)
+ nixos/tests/pocket-id.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index 2b986e9d521b..3f1ca7453407 100644
---- a/nixos/modules/services/security/pocket-id.nix
-+++ b/nixos/modules/services/security/pocket-id.nix
-@@ -144,28 +144,40 @@ in
+diff --git a/nixos/tests/pocket-id.nix b/nixos/tests/pocket-id.nix
+index 7f2a4a8255f8..bbef7e3c6dcf 100644
+--- a/nixos/tests/pocket-id.nix
++++ b/nixos/tests/pocket-id.nix
+@@ -1,5 +1,9 @@
+-{ lib, ... }:
++{ pkgs, lib, ... }:
  
-   config = mkIf cfg.enable {
-     warnings =
--      optional (cfg.settings ? MAXMIND_LICENSE_KEY)
--        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.credentials.MAXMIND_LICENSE_KEY` or `services.pocket-id.environmentFile` instead."
--      ++
--        concatMap
--          (
--            # Added 2025-05-27
--            setting:
--            optional (cfg.settings ? "${setting}") ''
--              `services.pocket-id.settings.${setting}` is deprecated.
--              See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
--            ''
--          )
--          [
--            "PUBLIC_APP_URL"
--            "PUBLIC_UI_CONFIG_DISABLED"
--            "CADDY_DISABLED"
--            "CADDY_PORT"
--            "BACKEND_PORT"
--            "POSTGRES_CONNECTION_STRING"
--            "SQLITE_DB_PATH"
--            "INTERNAL_BACKEND_URL"
--          ];
-+      (concatMap
-+        (
-+          setting:
-+          optional (cfg.settings ? "${setting}") ''
-+            `services.pocket-id.settings.${setting}` will be stored as plaintext in the Nix store. Use `services.pocket-id.credentials.${setting}` or `services.pocket-id.environmentFile` instead.
-+          ''
-+        )
-+        [
-+          "ENCRYPTION_KEY"
-+          "MAXMIND_LICENSE_KEY"
-+          "SMTP_PASSWORD"
-+          "LDAP_BIND_PASSWORD"
-+        ]
-+      )
-+      ++ (concatMap
-+        (
-+          # Added 2025-05-27
-+          setting:
-+          optional (cfg.settings ? "${setting}") ''
-+            `services.pocket-id.settings.${setting}` is deprecated.
-+            See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
-+          ''
-+        )
-+        [
-+          "PUBLIC_APP_URL"
-+          "PUBLIC_UI_CONFIG_DISABLED"
-+          "CADDY_DISABLED"
-+          "CADDY_PORT"
-+          "BACKEND_PORT"
-+          "POSTGRES_CONNECTION_STRING"
-+          "SQLITE_DB_PATH"
-+          "INTERNAL_BACKEND_URL"
-+        ]
-+      );
++let
++  # !!! Don't do this with real keys. The /nix store is world-readable!
++  ENCRYPTION_KEY = pkgs.writeText "pocket-id-encryption-key" "SUeAyRRFZ1uf03ClOE+o++BVENSE/Ptb9YFRF2Sk+zM=";
++in
+ {
+   name = "pocket-id";
+   meta.maintainers = with lib.maintainers; [
+@@ -16,6 +20,9 @@
+           settings = {
+             PORT = 10001;
+           };
++          credentials = {
++            inherit ENCRYPTION_KEY;
++          };
+         };
+       };
  
-     systemd.tmpfiles.rules = [
-       "d ${cfg.dataDir} 0755 ${cfg.user} ${cfg.group}"
+@@ -32,6 +39,9 @@
+             DB_PROVIDER = "postgres";
+             DB_CONNECTION_STRING = "host=/run/postgresql user=${username} database=${username}";
+           };
++          credentials = {
++            inherit ENCRYPTION_KEY;
++          };
+         };
+ 
+         services.postgresql = {
