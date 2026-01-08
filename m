@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.incomfort-client: 0.6.10 -> 0.6.11
-Date: Thu, 08 Jan 2026 23:55:34 +0000
-Message-ID: <478200.r3641768290@nixpkgs.nixlore.dev>
-In-Reply-To: <478200@nixpkgs.nixlore.dev>
-References: <478200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.7 -> 0.3.8
+Date: Thu, 08 Jan 2026 23:56:05 +0000
+Message-ID: <478190.r3641769108@nixpkgs.nixlore.dev>
+In-Reply-To: <478190@nixpkgs.nixlore.dev>
+References: <478190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478200#pullrequestreview-3641768290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478190#pullrequestreview-3641769108
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
