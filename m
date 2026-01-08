@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Evolution crashes when opening a PDF attachment on nixos-unstable
-Date: Thu, 08 Jan 2026 12:00:27 +0000
-Message-ID: <447162.c3723553979@nixpkgs.nixlore.dev>
-In-Reply-To: <447162@nixpkgs.nixlore.dev>
-References: <447162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucola: 0.5.0 -> 0.6.0
+Date: Thu, 08 Jan 2026 16:55:36 +0000
+Message-ID: <447206.c3724773690@nixpkgs.nixlore.dev>
+In-Reply-To: <447206@nixpkgs.nixlore.dev>
+References: <447206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447162#issuecomment-3723553979
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447206#issuecomment-3724773690
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank for clarifying and yes, me neither. All well.
+Sorry for missing this! I no longer use rucola but happy to merge a new PR if you want to take on maintainership.
