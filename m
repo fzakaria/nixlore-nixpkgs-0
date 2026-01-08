@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Kernel updates for 2026-01-08
-Date: Thu, 08 Jan 2026 10:14:48 +0000
-Message-ID: <478022.closed.1767867288@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 10:14:52 +0000
+Message-ID: <478022.c3723166894@nixpkgs.nixlore.dev>
 In-Reply-To: <478022@nixpkgs.nixlore.dev>
 References: <478022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478022#issuecomment-3723166894
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oops, sniped.
