@@ -1,15 +1,15 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pytr_0.4.4_=E2=86=920.4.5?=
-Date: Thu, 08 Jan 2026 08:56:15 +0000
-Message-ID: <474121.closed.1767862575@nixpkgs.nixlore.dev>
-In-Reply-To: <474121@nixpkgs.nixlore.dev>
-References: <474121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Modules.meson-python: prepare for structuredAttrs
+Date: Thu, 08 Jan 2026 09:54:48 +0000
+Message-ID: <474130.merged.1767866088@nixpkgs.nixlore.dev>
+In-Reply-To: <474130@nixpkgs.nixlore.dev>
+References: <474130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474121
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474130
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 5c1a3b88a00e199ec4cb8d3320ead01d0d187281.
