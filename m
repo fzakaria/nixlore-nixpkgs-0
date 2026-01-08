@@ -1,27 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lichess-bot: add updateScript, 2025.12.23.1 -> 2026.1.11.1
-Date: Thu, 08 Jan 2026 08:04:39 +0000
-Message-ID: <477980.rc2671325993@nixpkgs.nixlore.dev>
-In-Reply-To: <477980.patch.1c7e94b2450d@nixpkgs.nixlore.dev>
-References: <477980@nixpkgs.nixlore.dev> <477980.patch.1c7e94b2450d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.0.76 -> 2.1.1
+Date: Thu, 08 Jan 2026 08:05:32 +0000
+Message-ID: <477986.rc2671328881@nixpkgs.nixlore.dev>
+In-Reply-To: <477986.rc2671312154@nixpkgs.nixlore.dev>
+References: <477986@nixpkgs.nixlore.dev> <477986.rc2671312154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980#discussion_r2671325993
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986#discussion_r2671328881
+X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lichess-bot/package.nix b/pkgs/by-name/li/lichess-bot/package.nix
-> @@ -2,18 +2,19 @@
-> [...]
->    fetchFromGitHub,
-> +  nix-update-script,
->  }:
->  
->  python3Packages.buildPythonApplication {
->    pname = "lichess-bot";
-> -  version = "2025.12.23.1";
-> +  version = "1.1.3-unstable-2026-01-07";
+> diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+> @@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+>    mktplcRef = {
+>      name = "claude-code";
+>      publisher = "anthropic";
+> -    version = "2.0.75";
+> -    hash = "sha256-PA7eL4TZTFYVlImXnZCw6aWjrLXl7/KndnkU3D2t1jw=";
+> +    version = "2.1.1";
+> +    hash = "sha256-28vuJwUDHcJAVqnHsIVw1t6DXAhzMqmgh0MHC+mcmJQ=";
 
-To consider https://github.com/NixOS/nixpkgs/pull/476085#issuecomment-3705838751 and enabling `versionCheckHook`, I'll try using upstream version format rather than `unstable`.
+> it should not be allowed to change uploads after release like this IMHO, but we already had this multiple times...
+
+Agreed!
