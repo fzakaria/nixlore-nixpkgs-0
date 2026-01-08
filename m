@@ -1,22 +1,51 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.61.0 -> 0.62.0
-Date: Thu, 08 Jan 2026 12:20:07 +0000
-Message-ID: <477874.c3723621543@nixpkgs.nixlore.dev>
-In-Reply-To: <477874@nixpkgs.nixlore.dev>
-References: <477874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 2025.09.2+418 -> 2026.01.0+392
+Date: Thu, 08 Jan 2026 12:20:12 +0000
+Message-ID: <477606.c3723621879@nixpkgs.nixlore.dev>
+In-Reply-To: <477606@nixpkgs.nixlore.dev>
+References: <477606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477874#issuecomment-3723621543
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477606#issuecomment-3723621879
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release 0.62.0 adds support for an embedded IdP (Identity Provider) for the server component. Previously you always had to provide an external IdP like Zitadel, which adds a lot of complexity. See https://lukadeka.com/blog/setting-up-netbird-with-zitadel-on-nixos/ for an example configuration.
+A dependency, `python313Packages.uvloop` fails to build:
 
-So the module documentation here should be adjusted: https://github.com/NixOS/nixpkgs/blob/f244e841501d61e8fda288c2a9f56ca46e4429de/nixos/modules/services/networking/netbird/server.md
+```
+error: Cannot build '/nix/store/d57kas464ywngqd47fqjgm16ri8r2nad-python3.13-uvloop-0.22.0.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/b5vwqpgplv9c49j13srw40snqx86xzdp-python3.13-uvloop-0.22.0
+         /nix/store/biyc2dfc3f4yf83chmncjlypdbd3acv7-python3.13-uvloop-0.22.0-dist
+       Last 25 log lines:
+       > tests/test_unix.py ..............s.s.................
+       >
+       > =================================== FAILURES ===================================
+       > ________________ TestAsyncio_AIO_Process.test_cancel_post_init _________________
+       > Traceback (most recent call last):
+       >   File "/nix/store/48ak878425b9wyrkwd826d2043m3ii36-python3-3.13.11/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+       >     yield
+       >   File "/nix/store/48ak878425b9wyrkwd826d2043m3ii36-python3-3.13.11/lib/python3.13/unittest/case.py", line 654, in run
+       >     self._callTearDown()
+       >     ~~~~~~~~~~~~~~~~~~^^
+       >   File "/nix/store/48ak878425b9wyrkwd826d2043m3ii36-python3-3.13.11/lib/python3.13/unittest/case.py", line 611, in _callTearDown
+       >     self.tearDown()
+       >     ~~~~~~~~~~~~~^^
+       >   File "/nix/store/b5vwqpgplv9c49j13srw40snqx86xzdp-python3.13-uvloop-0.22.0/lib/python3.13/site-packages/uvloop/_testbase.py", line 327, in tearDown
+       >     super().tearDown()
+       >     ~~~~~~~~~~~~~~~~^^
+       >   File "/nix/store/b5vwqpgplv9c49j13srw40snqx86xzdp-python3.13-uvloop-0.22.0/lib/python3.13/site-packages/uvloop/_testbase.py", line 106, in tearDown
+       >     self.fail('unexpected calls to loop.call_exception_handler()')
+       >     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       >   File "/nix/store/48ak878425b9wyrkwd826d2043m3ii36-python3-3.13.11/lib/python3.13/unittest/case.py", line 732, in fail
+       >     raise self.failureException(msg)
+       > AssertionError: unexpected calls to loop.call_exception_handler()
+       > =========================== short test summary info ============================
+       > FAILED tests/test_process.py::TestAsyncio_AIO_Process::test_cancel_post_init - AssertionError: unexpected calls to loop.call_exception_handler()
+       > ====== 1 failed, 405 passed, 39 skipped, 8 deselected in 98.98s (0:01:38) ======
+```
 
-I didn't use netbird before, I'm just planning to do so. So I'm not an expert who could update the documentation.
-Maybe even the module configuration needs an adjustment to support the embedded IdP now.
-
-CC @PatrickDaG (listed as maintainer) @nazarewk (you did the latest bigger adjustments to the module)
+but it builds successfully from master. Maybe you need to rebase?
