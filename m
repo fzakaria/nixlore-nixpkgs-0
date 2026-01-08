@@ -1,67 +1,19 @@
-From: "adeci" <adeci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.76 -> 2.1.1
-Date: Thu, 08 Jan 2026 08:15:13 +0000
-Message-ID: <477986.c3722716734@nixpkgs.nixlore.dev>
-In-Reply-To: <477986@nixpkgs.nixlore.dev>
-References: <477986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hmcl: 3.8.2 -> 3.9.1
+Date: Thu, 08 Jan 2026 08:15:30 +0000
+Message-ID: <477976.r3638296983@nixpkgs.nixlore.dev>
+In-Reply-To: <477976@nixpkgs.nixlore.dev>
+References: <477976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986#issuecomment-3722716734
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477976#pullrequestreview-3638296983
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+LGTM, thank you!
 
-Command: `nixpkgs-review pr 477986`
-Commit: [`4a044ed3cbec1f651b0f00d3104069e9dbfd7b2f`](https://github.com/NixOS/nixpkgs/commit/4a044ed3cbec1f651b0f00d3104069e9dbfd7b2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a044ed3cbec1f651b0f00d3104069e9dbfd7b2f..pull/477986/head))
-Merge: [`997e0e3112dc32849b393c0e56c421d12f4f5485`](https://github.com/NixOS/nixpkgs/commit/997e0e3112dc32849b393c0e56c421d12f4f5485)
-
-Logs: https://github.com/adeci/nixpkgs-review-gha/actions/runs/20809962850
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
