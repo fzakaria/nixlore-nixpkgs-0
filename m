@@ -1,27 +1,19 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgrc: init at 0.6.5
-Date: Thu, 08 Jan 2026 06:25:50 +0000
-Message-ID: <475839.rc2671037095@nixpkgs.nixlore.dev>
-In-Reply-To: <475839.rc2670973906@nixpkgs.nixlore.dev>
-References: <475839@nixpkgs.nixlore.dev> <475839.rc2670973906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-10-31 -> 0-unstable-2025-12-27
+Date: Thu, 08 Jan 2026 13:52:45 +0000
+Message-ID: <475611.c3723980774@nixpkgs.nixlore.dev>
+In-Reply-To: <475611@nixpkgs.nixlore.dev>
+References: <475611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475839#discussion_r2671037095
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475611#issuecomment-3723980774
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rg/rgrc/package.nix b/pkgs/by-name/rg/rgrc/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    installManPage doc/rgrc.1
-> +    installShellCompletion --cmd rgrc \
-> +      --bash <($out/bin/rgrc --completions bash) \
-> +      --fish <($out/bin/rgrc --completions fish) \
-> +      --zsh <($out/bin/rgrc --completions zsh)
-> +
-> +    install -Dm644 share/conf.* -t $out/share/rgrc/
-> +  '';
+I just updated and it seems that something has broken after these modifications:
 
-updated and built/tested.  🤲
+```
+error: You cannot include two different versions of nvim-treesitter, perhaps you included a legacy plugin together with a new one?
+```
