@@ -1,57 +1,45 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sane-backends: fix multipages scan
-Date: Thu, 08 Jan 2026 14:45:36 +0000
-Message-ID: <478089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sane-backends: fix multipages scan
+Date: Thu, 08 Jan 2026 14:45:37 +0000
+Message-ID: <478089.patch.25307e756c39@nixpkgs.nixlore.dev>
+In-Reply-To: <478089@nixpkgs.nixlore.dev>
+References: <478089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478089/commits/25307e756c3956e7181acdf0efcb769ad733e8ad
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #473574
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Notify maintainer @symphorien
-
 ---
+ pkgs/applications/graphics/sane/backends/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478089
-base-commit: e4aa2d26d76c34b2b878e7b2804f36071f6f8ae1
+diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
+index 361ba67a2678..02dd36e23d7e 100644
+--- a/pkgs/applications/graphics/sane/backends/default.nix
++++ b/pkgs/applications/graphics/sane/backends/default.nix
+@@ -52,13 +52,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-e7Wjda+CobYatblvVCGkMAO2aWrdSCp7q+qIEGnGDCY=";
+   };
+ 
+-  # Fix hangs in tests, hopefully
+-  # FIXME: remove in next release
+   patches = [
++    # Fix hangs in tests, hopefully
++    # FIXME: remove in next release
+     (fetchpatch {
+       url = "https://gitlab.com/sane-project/backends/-/commit/8acc267d5f4049d8438456821137ae56e91baea9.patch";
+       hash = "sha256-IyupDeH1MPvEBnGaUzBbCu106Gp7zXxlPGFAaiiINQI=";
+     })
++    # Fix multipages scanning
++    # https://gitlab.com/sane-project/backends/-/merge_requests/883
++    (fetchpatch {
++      url = "https://gitlab.com/sane-project/backends/-/commit/fbf80b0fc1d262ed40d4b49dd53c14707083ef60.patch";
++      hash = "sha256-9KKTr7p1vCgvGr6hFY83K5gbL7Ilm4Uzc86JIxv+ahI=";
++      revert = true;
++    })
+   ];
+ 
+   postPatch = ''
