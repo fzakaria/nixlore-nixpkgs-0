@@ -1,47 +1,18 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "tbertels" <tbertels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: add rdf-12 feature
-Date: Thu, 08 Jan 2026 17:26:43 +0000
-Message-ID: <478130.r3640463784@nixpkgs.nixlore.dev>
-In-Reply-To: <478130@nixpkgs.nixlore.dev>
-References: <478130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc-qt: 25.07 -> 26.01-master
+Date: Thu, 08 Jan 2026 17:26:46 +0000
+Message-ID: <478094.c3724908425@nixpkgs.nixlore.dev>
+In-Reply-To: <478094@nixpkgs.nixlore.dev>
+References: <478094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478130#pullrequestreview-3640463784
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478094#issuecomment-3724908425
+X-GitHub-Login: tbertels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The correct tag is https://github.com/mpc-qt/mpc-qt/releases/tag/v26.01
 
-The `rdf-12` feature was introduced in v0.5.0.
-
-Diff looks good.
-
-The tool still works. (I successfully imported a dataset and ran some basic queries.)
-
-I haven't tried to do any RDF 1.2 specific things, just did what I've done before and observed that it still behaves the same.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478130`
-Commit: `52e49ca59d20e571b1d97762a7b2f3c6f423d06b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- oxigraph
-
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- oxigraph
-
-Reviewed-by: tnias <tnias@users.noreply.github.com>
+v26.01-master was incorrectly tagged on a commit common to both the 26.01 branch and master.
+Though I don't think that's the reason for this incorrect PR since 25.07-master was tagged (months ago) on a commit unique to master and the bot still opened https://github.com/NixOS/nixpkgs/pull/474564.
