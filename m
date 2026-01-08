@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fdroidserver: 2.4.3 -> 2.4.3-unstable-2026-01-05
+Subject: Re: [PATCH 0/2] vimPlugins.go-nvim: add guihua-lua to dependencies
 Date: Thu, 08 Jan 2026 08:41:03 +0000
-Message-ID: <477514.rc2671433622@nixpkgs.nixlore.dev>
-In-Reply-To: <477514.rc2670203689@nixpkgs.nixlore.dev>
-References: <477514@nixpkgs.nixlore.dev> <477514.rc2670203689@nixpkgs.nixlore.dev>
+Message-ID: <477519.c3722814409@nixpkgs.nixlore.dev>
+In-Reply-To: <477519@nixpkgs.nixlore.dev>
+References: <477519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477514#discussion_r2671433622
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477519#issuecomment-3722814409
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-> @@ -54,48 +47,49 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> -  dependencies = with python3Packages; [
-> -    androguard
-> -    biplist
-> -    clint
-> -    defusedxml
-> -    gitpython
-> -    libcloud
-> -    libvirt
-
-Let's make it optional.
+Thanks!
