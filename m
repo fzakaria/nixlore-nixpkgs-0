@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.incomfort-client: 0.6.10 -> 0.6.11
-Date: Thu, 08 Jan 2026 21:09:42 +0000
-Message-ID: <478200.patch.8c4e627abdbb@nixpkgs.nixlore.dev>
-In-Reply-To: <478200@nixpkgs.nixlore.dev>
-References: <478200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20251229 -> 1.0.2.20260108
+Date: Thu, 08 Jan 2026 21:12:08 +0000
+Message-ID: <478122.r3641337543@nixpkgs.nixlore.dev>
+In-Reply-To: <478122@nixpkgs.nixlore.dev>
+References: <478122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478200/commits/8c4e627abdbb25fa9e301bd00adc8a55defad09f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478122#pullrequestreview-3641337543
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/incomfort-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/incomfort-client/default.nix b/pkgs/development/python-modules/incomfort-client/default.nix
-index a1ac630b6e40..138cf9286f28 100644
---- a/pkgs/development/python-modules/incomfort-client/default.nix
-+++ b/pkgs/development/python-modules/incomfort-client/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "incomfort-client";
--  version = "0.6.10";
-+  version = "0.6.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zxdavb";
-     repo = "incomfort-client";
-     tag = "v${version}";
--    hash = "sha256-+RSKmWVNLiI/NzfbM/xu+/sCNYvkZ2l/AE5TwnF4RCc=";
-+    hash = "sha256-HCawa+eFpC0t/dC8fQ+teMaPpuxrYBprEV8SxnhZ1ls=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
