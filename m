@@ -1,18 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: assimp (on zen5)
-Date: Wed, 07 Jan 2026 04:21:34 +0000
-Message-ID: <440270.c3717262949@nixpkgs.nixlore.dev>
-In-Reply-To: <440270@nixpkgs.nixlore.dev>
-References: <440270@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_qpdf_11.10.1_=E2=86=92_12.2.0?=
+Date: Thu, 08 Jan 2026 08:35:52 +0000
+Message-ID: <440149.c3722797126@nixpkgs.nixlore.dev>
+In-Reply-To: <440149@nixpkgs.nixlore.dev>
+References: <440149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440270#issuecomment-3717262949
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440149#issuecomment-3722797126
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not dig deeper on the exact failure, but I am subscribed to quite some of those march issues.
-
-In one this was posted: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=122304
-Possibly a thing here?
+This package seems to have been updated in https://github.com/NixOS/nixpkgs/commit/5021ffab07a7d9491f2c366cfc65efe097dd3347. The package is now at version `12.2.0`. Closing as completed.
