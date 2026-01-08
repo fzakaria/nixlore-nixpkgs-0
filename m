@@ -1,25 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
-Date: Thu, 08 Jan 2026 07:33:09 +0000
-Message-ID: <473403.rc2671214861@nixpkgs.nixlore.dev>
-In-Reply-To: <473403.rc2670127252@nixpkgs.nixlore.dev>
-References: <473403@nixpkgs.nixlore.dev> <473403.rc2670127252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
+Date: Thu, 08 Jan 2026 20:48:22 +0000
+Message-ID: <473491.c3725729017@nixpkgs.nixlore.dev>
+In-Reply-To: <473491@nixpkgs.nixlore.dev>
+References: <473491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#discussion_r2671214861
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491#issuecomment-3725729017
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
-> @@ -37,9 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
->    # TODO: stdenv’s setup.sh should be aware of patch directories. It’s very
->    # convenient to keep them in a separate directory but we can defer listing the
->    # directory until derivation realization to avoid unnecessary Nix evaluations.
-> -  patches =
-> -    lib.filesystem.listFilesRecursive ./patches
-> -    ++ lib.optionals stdenv.hostPlatform.isMusl (lib.filesystem.listFilesRecursive ./musl-patches);
-> +  patches = lib.filesystem.listFilesRecursive ./patches;
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'd also hope not to have such risks in nixpkgs `lib.*` unless very distinctly marked.
+https://discourse.nixos.org/t/gtk-based-software-freezes-when-trying-to-print-a-fix-is-coming/73892/4
