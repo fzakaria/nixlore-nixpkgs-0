@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.76 -> 2.1.1
-Date: Thu, 08 Jan 2026 11:55:13 +0000
-Message-ID: <477986.merged.1767873313@nixpkgs.nixlore.dev>
-In-Reply-To: <477986@nixpkgs.nixlore.dev>
-References: <477986@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: nftables
+Date: Thu, 08 Jan 2026 11:56:55 +0000
+Message-ID: <478048.c3723542105@nixpkgs.nixlore.dev>
+In-Reply-To: <478048@nixpkgs.nixlore.dev>
+References: <478048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478048#issuecomment-3723542105
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 928cd9db7eaa9577bb574c71e0fe9d49a35093cb.
+looks like this was caused by the upstream `MAKE_STAMP` introduced in https://git.netfilter.org/nftables/commit/?id=64c07e38f0494093a399a68a31056f5866c4d705
