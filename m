@@ -1,17 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-sdk: add license to be in complaince
-Date: Thu, 08 Jan 2026 13:34:57 +0000
-Message-ID: <477742.c3723907825@nixpkgs.nixlore.dev>
-In-Reply-To: <477742@nixpkgs.nixlore.dev>
-References: <477742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 1.0.1 -> 1.0.2
+Date: Thu, 08 Jan 2026 13:40:05 +0000
+Message-ID: <477962.r3639476159@nixpkgs.nixlore.dev>
+In-Reply-To: <477962@nixpkgs.nixlore.dev>
+References: <477962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477742#issuecomment-3723907825
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477962#pullrequestreview-3639476159
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **WARNING: I am not a lawyer, and this is not legal advice!**
+Approved.
 
-Then don’t go ahead and play at it anyway.
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
