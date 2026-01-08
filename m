@@ -1,21 +1,19 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hyprland: Use `start-hyprland` for starting hyprland
-Date: Thu, 08 Jan 2026 14:31:50 +0000
-Message-ID: <471800.c3724142942@nixpkgs.nixlore.dev>
-In-Reply-To: <471800@nixpkgs.nixlore.dev>
-References: <471800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yamlcore: init at 0.0.4
+Date: Thu, 08 Jan 2026 15:38:20 +0000
+Message-ID: <471711.c3724435732@nixpkgs.nixlore.dev>
+In-Reply-To: <471711@nixpkgs.nixlore.dev>
+References: <471711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471800#issuecomment-3724142942
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471711#issuecomment-3724435732
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > hyprland-start is not in my path...
-> 
-> It's `start-hyprland`.
-> 
-> https://wiki.hypr.land/Getting-Started/Master-Tutorial/#launching-hyprland
+> LGTM. Please avoid mentioning all committers, as it would notify hundreds of people unnecessarily.
 
-yea this causes an error for me
+Sorry for that; I am still learning.
+
+And thanks for reviewing and merging.
