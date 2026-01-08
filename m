@@ -1,28 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20260105-2 -> 20260108-2
-Date: Thu, 08 Jan 2026 18:27:55 +0000
-Message-ID: <477922.c3725118902@nixpkgs.nixlore.dev>
-In-Reply-To: <477922@nixpkgs.nixlore.dev>
-References: <477922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: remove myself as maintainer from reflex-frp and obsidian packages
+Date: Thu, 08 Jan 2026 18:30:47 +0000
+Message-ID: <477850.c3725131077@nixpkgs.nixlore.dev>
+In-Reply-To: <477850@nixpkgs.nixlore.dev>
+References: <477850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477922#issuecomment-3725118902
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477850#issuecomment-3725131077
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob wants to merge this PR.
+>  The script probably errored, when trying to call treefmt instead of succeeding.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: malob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: malob is a maintainer of all touched packages.
+Confirmed, running it again and looking more carefully I see
+```./maintainers/scripts/haskell/regenerate-hackage-packages.sh: line 105: nixfmt: command not found```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+
+> You probably didn't run the script from within a nix-shell, where treefmt was available. 
+
+Hmm then should it be present in the shebang?
+
+https://github.com/NixOS/nixpkgs/blob/a17613f0c35a2dcb8942a36b8f0710d712d62662/maintainers/scripts/haskell/regenerate-hackage-packages.sh#L1-L2
