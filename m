@@ -1,26 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydrus: no module named "pillow_jxl"
-Date: Thu, 08 Jan 2026 19:34:08 +0000
-Message-ID: <477403.c3725369032@nixpkgs.nixlore.dev>
-In-Reply-To: <477403@nixpkgs.nixlore.dev>
-References: <477403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.fish: default useBabelfish to true
+Date: Thu, 08 Jan 2026 20:07:56 +0000
+Message-ID: <477302.c3725560384@nixpkgs.nixlore.dev>
+In-Reply-To: <477302@nixpkgs.nixlore.dev>
+References: <477302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477403#issuecomment-3725369032
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477302#issuecomment-3725560384
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This maintainer line should also be fixed:
-> 
-> [nixpkgs/pkgs/by-name/hy/hydrus/package.nix](https://github.com/NixOS/nixpkgs/blob/1432953962933c95182812923d3e8a4a19c442d5/pkgs/by-name/hy/hydrus/package.nix#L166)
-> 
-> Line 166 in [1432953](/NixOS/nixpkgs/commit/1432953962933c95182812923d3e8a4a19c442d5)
->  dandellion 
-> 
-> The actual GitHub username is D4ndellion, see the original commit that added it: [2a8936a](https://github.com/NixOS/nixpkgs/commit/2a8936a081666a032f35717cb273b41d84f43ed1)
-
-The line in the maintainers field is not actually the github name, its just a key into the `lib.maintainers` attrset which then points to right github handles, sometimes it even points to grous/teams! You can get an easily copiable line on [NixOS Search](https://search.nixos.org/packages?channel=25.11&show=hydrus&query=hydrus)
-
-I'll take another look at the PR mentioned above soon!
+I disabled `useBabelFish` on my system configuration back in 24.11 because it failed to build when `programs.git.prompt.enable` was set to true. I haven't turned it back on since then, but it wouldn't be ideal if similar modules that implement shell hooks broke because of this.
