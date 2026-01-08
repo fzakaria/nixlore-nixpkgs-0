@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cyrus_sasl: add support for MySQL with `auxprop_plugin: sql`
-Date: Thu, 08 Jan 2026 07:47:28 +0000
-Message-ID: <462806.closed.1767858448@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 07:47:30 +0000
+Message-ID: <462806.reopened.1767858450@nixpkgs.nixlore.dev>
 In-Reply-To: <462806@nixpkgs.nixlore.dev>
 References: <462806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
