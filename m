@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snell: init at 5.0.1
-Date: Thu, 08 Jan 2026 04:56:02 +0000
-Message-ID: <476546.merged.1767848162@nixpkgs.nixlore.dev>
-In-Reply-To: <476546@nixpkgs.nixlore.dev>
-References: <476546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uutils-{acl,procps,sed,util-linux}: init
+Date: Thu, 08 Jan 2026 05:42:41 +0000
+Message-ID: <476177.rc2670945961@nixpkgs.nixlore.dev>
+In-Reply-To: <476177@nixpkgs.nixlore.dev>
+References: <476177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476177#discussion_r2670945961
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130aeb9edf901b8a11cc17acba375aa1a19f8d2d.
+> diff --git a/pkgs/by-name/uu/uutils-sed/uutils-util-linux/package.nix b/pkgs/by-name/uu/uutils-sed/uutils-util-linux/package.nix
+
+There is an extra directory here which should not be here
