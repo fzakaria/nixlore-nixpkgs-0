@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.detachhead.basedpyright: 1.36.2 -> 1.37.0
-Date: Thu, 08 Jan 2026 07:11:12 +0000
-Message-ID: <477985.patch.842a60b71491@nixpkgs.nixlore.dev>
-In-Reply-To: <477985@nixpkgs.nixlore.dev>
-References: <477985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.2.0 -> 4.2.1
+Date: Thu, 08 Jan 2026 07:11:36 +0000
+Message-ID: <477899.c3722410195@nixpkgs.nixlore.dev>
+In-Reply-To: <477899@nixpkgs.nixlore.dev>
+References: <477899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477985/commits/842a60b714910928d5ea77ad0c8d17f0d1d70bff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477899#issuecomment-3722410195
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-index aec6ca22b052..8803648654c7 100644
---- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "basedpyright";
-     publisher = "detachhead";
--    version = "1.36.2";
--    hash = "sha256-FOu5ZpjNhtWxV+7Jt9V1RZ4YrK5BZ5t8Ut06raZURFI=";
-+    version = "1.37.0";
-+    hash = "sha256-tp72kIpG1NcvHLIDKcKo7OmQ/sQdxz/yb7QhGSWsFzc=";
-   };
-   meta = {
-     changelog = "https://github.com/detachhead/basedpyright/releases";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477899`
+Commit: [`1d02b011dd70bf759bffde40e81789da4af3b818`](https://github.com/NixOS/nixpkgs/commit/1d02b011dd70bf759bffde40e81789da4af3b818) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d02b011dd70bf759bffde40e81789da4af3b818..pull/477899/head))
+Merge: [`e1f154af8f8f23f12562ccee7e52892626856b20`](https://github.com/NixOS/nixpkgs/commit/e1f154af8f8f23f12562ccee7e52892626856b20)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20807461528
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
