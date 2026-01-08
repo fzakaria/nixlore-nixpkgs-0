@@ -1,23 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: unify public attribute set and ast
-Date: Thu, 08 Jan 2026 17:20:47 +0000
-Message-ID: <478113.rc2673217928@nixpkgs.nixlore.dev>
-In-Reply-To: <478113.rc2673062582@nixpkgs.nixlore.dev>
-References: <478113@nixpkgs.nixlore.dev> <478113.rc2673062582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtasn1: 4.20.0 -> 4.21.0
+Date: Thu, 08 Jan 2026 17:21:14 +0000
+Message-ID: <478141.closed.1767892874@nixpkgs.nixlore.dev>
+In-Reply-To: <478141@nixpkgs.nixlore.dev>
+References: <478141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478113#discussion_r2673217928
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -87,7 +87,7 @@ let
->      {
->        inherit name payload;
->        wrappedDeprecationMessage = makeWrappedDeprecationMessage payload;
-> -      type = outer_types.types.${name};
-> +      type = lib.types.${name};
-
-Yes sure. I'll move it into the let binding.
+Closed without merging.
