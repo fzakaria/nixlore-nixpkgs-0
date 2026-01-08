@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
-Date: Thu, 08 Jan 2026 07:32:14 +0000
-Message-ID: <473403.rc2671211924@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 07:33:09 +0000
+Message-ID: <473403.rc2671214861@nixpkgs.nixlore.dev>
 In-Reply-To: <473403.rc2670127252@nixpkgs.nixlore.dev>
 References: <473403@nixpkgs.nixlore.dev> <473403.rc2670127252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#discussion_r2671211924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#discussion_r2671214861
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    ++ lib.optionals stdenv.hostPlatform.isMusl (lib.filesystem.listFilesRecursive ./musl-patches);
 > +  patches = lib.filesystem.listFilesRecursive ./patches;
 
-It looks safe at a glance.  `builtins.readdir` itself returns an attribute set, and the order is given by `builtins.attrValues` which [seems deterministic](https://nix.dev/manual/nix/2.28/language/builtins.html#builtins-attrValues).
+I'd also hope not to have such risks in nixpkgs `lib.*` unless very distinctly marked.
