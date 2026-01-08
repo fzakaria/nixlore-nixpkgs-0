@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gops: 0.3.28 -> 0.3.29
-Date: Thu, 08 Jan 2026 14:10:24 +0000
-Message-ID: <478079.patch.2e223867b03d@nixpkgs.nixlore.dev>
-In-Reply-To: <478079@nixpkgs.nixlore.dev>
-References: <478079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyworktree: 1.17.0 -> 1.20.0
+Date: Thu, 08 Jan 2026 14:15:57 +0000
+Message-ID: <478072.c3724076654@nixpkgs.nixlore.dev>
+In-Reply-To: <478072@nixpkgs.nixlore.dev>
+References: <478072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478079/commits/2e223867b03dfbce43057f87cca39a0855a0d977
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478072#issuecomment-3724076654
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gops/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gops/package.nix b/pkgs/by-name/go/gops/package.nix
-index 6c6187b7640c..f31ffcb11fec 100644
---- a/pkgs/by-name/go/gops/package.nix
-+++ b/pkgs/by-name/go/gops/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gops";
--  version = "0.3.28";
-+  version = "0.3.29";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "gops";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-HNM487WSfNWNF31ccDIdotsEG8Mj2C7V85UI47a9drU=";
-+    sha256 = "sha256-2xY/e+lqE1XtMMOJ+WmbMWibQMCIoEouOXNIJKEikvs=";
-   };
- 
--  vendorHash = "sha256-ptC2G7cXcAjthJcAXvuBqI2ZpPuSMBqzO+gJiyaAUP0=";
-+  vendorHash = "sha256-mumni9LEUhnJz6RYp1MjjFQd9iXe7V0RjXR+S266WaE=";
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478072`
+Commit: `7b6836a8ce0c8236c05e4f790beb5026529e41ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyworktree
