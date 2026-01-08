@@ -1,42 +1,63 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lichess-bot: add versionCheckHook
-Date: Thu, 08 Jan 2026 06:34:56 +0000
-Message-ID: <477980.patch.fe08782fcac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lichess-bot: add updateScript
+Date: Thu, 08 Jan 2026 06:34:57 +0000
+Message-ID: <477980.patch.8d3051e0e48b@nixpkgs.nixlore.dev>
 In-Reply-To: <477980@nixpkgs.nixlore.dev>
 References: <477980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980/commits/fe08782fcac26e7db7283c2442d60f07a04a32cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980/commits/8d3051e0e48bc24bd4062afbb03ea068787d6f1a
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lichess-bot/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/li/lichess-bot/package.nix | 28 +++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/pkgs/by-name/li/lichess-bot/package.nix b/pkgs/by-name/li/lichess-bot/package.nix
-index 4f0326d14a03..d62441204bec 100644
+index d62441204bec..447202dca3e3 100644
 --- a/pkgs/by-name/li/lichess-bot/package.nix
 +++ b/pkgs/by-name/li/lichess-bot/package.nix
-@@ -2,6 +2,7 @@
-   lib,
+@@ -3,6 +3,10 @@
    python3Packages,
    fetchFromGitHub,
-+  versionCheckHook,
+   versionCheckHook,
++  writeShellApplication,
++  curl,
++  jq,
++  common-updater-scripts,
  }:
  
  python3Packages.buildPythonApplication {
-@@ -43,6 +44,12 @@ python3Packages.buildPythonApplication {
-     runHook postInstall
-   '';
+@@ -50,6 +54,30 @@ python3Packages.buildPythonApplication {
+   versionCheckProgramArg = "--disable_auto_logging";
+   doInstallCheck = true;
  
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--disable_auto_logging";
-+  doInstallCheck = true;
++  passthru = {
++    updateScript = lib.getExe (writeShellApplication {
++      name = "lichess-bot-update-script";
++
++      runtimeInputs = [
++        curl
++        jq
++        common-updater-scripts
++      ];
++
++      text = ''
++        commit_msg='^Auto update version to (?<ver>[0-9.]+)$'
++        commit="$(
++          curl -s 'https://api.github.com/repos/lichess-bot-devs/lichess-bot/commits?path=lib/versioning.yml' | \
++          jq -c "map(select(.commit.message | test(\"$commit_msg\"))) | first"
++        )"
++        rev="$(jq -r '.sha' <<< "$commit")"
++        version="$(jq -r ".commit.message | capture(\"$commit_msg\") | .ver" <<< "$commit")"
++
++        update-source-version lichess-bot "$version" --rev="$rev"
++      '';
++    });
++  };
 +
    meta = {
      description = "Bridge between lichess.org and bots";
