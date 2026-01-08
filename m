@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
-Date: Thu, 08 Jan 2026 11:04:02 +0000
-Message-ID: <475183.merged.1767870242@nixpkgs.nixlore.dev>
-In-Reply-To: <475183@nixpkgs.nixlore.dev>
-References: <475183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
+Date: Thu, 08 Jan 2026 11:20:38 +0000
+Message-ID: <475169.r3638959439@nixpkgs.nixlore.dev>
+In-Reply-To: <475169@nixpkgs.nixlore.dev>
+References: <475169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475169#pullrequestreview-3638959439
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fcdaa6167872c75068966261d9a84598796de10.
+Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
