@@ -1,60 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.brotlicffi: 1.1.0.0 -> 1.2.0.0
-Date: Thu, 08 Jan 2026 10:50:55 +0000
-Message-ID: <478037.patch.b2e35ab78256@nixpkgs.nixlore.dev>
-In-Reply-To: <478037@nixpkgs.nixlore.dev>
-References: <478037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coloquinte: 0.3.1 -> 0.4.3
+Date: Thu, 08 Jan 2026 10:52:27 +0000
+Message-ID: <477801.r3638860969@nixpkgs.nixlore.dev>
+In-Reply-To: <477801@nixpkgs.nixlore.dev>
+References: <477801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478037/commits/b2e35ab78256222e9473013882d0791118794b11
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477801#pullrequestreview-3638860969
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-hyper/brotlicffi/compare/v1.1.0.0...v1.2.0.0
+Approved.
 
-Changelog: https://github.com/python-hyper/brotlicffi/blob/v1.2.0.0/HISTORY.rst
+## `nixpkgs-review` result for [#477801](https://github.com/NixOS/nixpkgs/pull/477801)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477801`
+Commit: [`7fed1f3ae63e2ed1e5e1377ae74d1159387f02a1`](https://github.com/NixOS/nixpkgs/commit/7fed1f3ae63e2ed1e5e1377ae74d1159387f02a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fed1f3ae63e2ed1e5e1377ae74d1159387f02a1..pull/477801/head))
+Merge: [`29def4060bacaae5b1e034586e834d41f7e12d15`](https://github.com/NixOS/nixpkgs/commit/29def4060bacaae5b1e034586e834d41f7e12d15)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20813967052
+
 ---
- pkgs/development/python-modules/brotlicffi/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/brotlicffi/default.nix b/pkgs/development/python-modules/brotlicffi/default.nix
-index 7f7171a6ebb9..618bffa99933 100644
---- a/pkgs/development/python-modules/brotlicffi/default.nix
-+++ b/pkgs/development/python-modules/brotlicffi/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
--  pythonOlder,
-   cffi,
-   # overridden as pkgs.brotli
-   brotli,
-@@ -13,15 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "brotlicffi";
--  version = "1.1.0.0";
-+  version = "1.2.0.0";
-   pyproject = true;
--  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "python-hyper";
-     repo = "brotlicffi";
--    rev = "v${version}";
--    sha256 = "sha256-oW4y1WBJ7+4XwNwwSSR0qUqN03cZYXUYQ6EAwce9dzI=";
-+    tag = "v${version}";
-+    hash = "sha256-3/68qBfsFtH+7h3gPxUdkyHwG6qLbh+bVLrxzsb3bc4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -49,6 +47,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "brotlicffi" ];
- 
-   meta = {
-+    changelog = "https://github.com/python-hyper/brotlicffi/blob/${src.tag}/HISTORY.rst";
-     description = "Python CFFI bindings to the Brotli library";
-     homepage = "https://github.com/python-hyper/brotlicffi";
-     license = lib.licenses.mit;
+  :white_check_mark: 1 package built:
+
+- coloquinte
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coloquinte
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
