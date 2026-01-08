@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "httpdev" <httpdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Julia.withPackages improvements
-Date: Tue, 06 Jan 2026 12:02:53 +0000
-Message-ID: <433332.c3714453333@nixpkgs.nixlore.dev>
-In-Reply-To: <433332@nixpkgs.nixlore.dev>
-References: <433332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyphen: Add more languages
+Date: Thu, 08 Jan 2026 23:32:16 +0000
+Message-ID: <433492.c3726371548@nixpkgs.nixlore.dev>
+In-Reply-To: <433492@nixpkgs.nixlore.dev>
+References: <433492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433332#issuecomment-3714453333
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433492#issuecomment-3726371548
+X-GitHub-Login: httpdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Would anyone else be so kind to have a look? There is already one positive review.
 
-https://discourse.nixos.org/t/manifest2nix-jl-a-build-tool-for-julia/73584/2
+@Br1ght0ne
+@wolfgangwalther
