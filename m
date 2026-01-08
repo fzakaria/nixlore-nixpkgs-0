@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subxt: 0.44.0 -> 0.44.1
-Date: Thu, 08 Jan 2026 22:01:21 +0000
-Message-ID: <478165.merged.1767909681@nixpkgs.nixlore.dev>
-In-Reply-To: <478165@nixpkgs.nixlore.dev>
-References: <478165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soft-serve: 0.11.1 -> 0.11.2
+Date: Thu, 08 Jan 2026 22:02:16 +0000
+Message-ID: <478167.merged.1767909736@nixpkgs.nixlore.dev>
+In-Reply-To: <478167@nixpkgs.nixlore.dev>
+References: <478167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478167
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff1ba3dd8bd824b38d1e2c3172149db40421340b.
+Merged into master as 47908fee35b2c5cfc989f8a3211c7046a4bb2f59.
