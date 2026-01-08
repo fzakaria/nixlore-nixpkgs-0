@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] airshipper: fix for structuredAttrs
-Date: Thu, 08 Jan 2026 12:05:36 +0000
-Message-ID: <478053.patch.91d0457bc184@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] celeste: fix for structuredAttrs
+Date: Thu, 08 Jan 2026 12:05:37 +0000
+Message-ID: <478053.patch.6d635aa6b4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <478053@nixpkgs.nixlore.dev>
 References: <478053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/91d0457bc18483e3be01635a1d14d3485baba138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/6d635aa6b4fe12c374faee2458ea6cabbb9dec50
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ai/airshipper/package.nix | 2 +-
+ pkgs/by-name/ce/celeste/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ai/airshipper/package.nix b/pkgs/by-name/ai/airshipper/package.nix
-index aba284758545..4731be7ce016 100644
---- a/pkgs/by-name/ai/airshipper/package.nix
-+++ b/pkgs/by-name/ai/airshipper/package.nix
-@@ -87,7 +87,7 @@ rustPlatform.buildRustPackage {
-     makeWrapper
-   ];
+diff --git a/pkgs/by-name/ce/celeste/package.nix b/pkgs/by-name/ce/celeste/package.nix
+index 911d3f54429a..e3535bf41e09 100644
+--- a/pkgs/by-name/ce/celeste/package.nix
++++ b/pkgs/by-name/ce/celeste/package.nix
+@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage rec {
+       --replace-warn 'edition = "2021"' 'edition = "2024"'
+   '';
  
--  RUSTC_BOOTSTRAP = 1; # We need rust unstable features
-+  env.RUSTC_BOOTSTRAP = 1; # We need rust unstable features
+-  RUSTC_BOOTSTRAP = 1;
++  env.RUSTC_BOOTSTRAP = 1;
  
-   postInstall = ''
-     install -Dm444 -t "$out/share/applications" "client/assets/net.veloren.airshipper.desktop"
+   nativeBuildInputs = [
+     just
