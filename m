@@ -1,31 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 72.5 -> 72.6
-Date: Thu, 08 Jan 2026 06:41:26 +0000
-Message-ID: <477911.c3722301632@nixpkgs.nixlore.dev>
-In-Reply-To: <477911@nixpkgs.nixlore.dev>
-References: <477911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
+Date: Thu, 08 Jan 2026 06:42:47 +0000
+Message-ID: <477800.rc2671077371@nixpkgs.nixlore.dev>
+In-Reply-To: <477800.patch.3408d1a4a96e@nixpkgs.nixlore.dev>
+References: <477800@nixpkgs.nixlore.dev> <477800.patch.3408d1a4a96e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477911#issuecomment-3722301632
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#discussion_r2671077371
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nishimara wants to merge this PR.
+> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+> @@ -656,12 +656,35 @@ in
+> [...]
+> +          quz = "boz";
+> +        };
+> +
+> +        inhibitor3.configuration.system.switch.inhibitors = lib.mkForce {
+> +          foo = "bar";
+> +          qux = "baz";
+> +        };
+> +      };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Nishimara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Nishimara is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Can you move this into a single specialisation under the `machine` node? It's not clear to me why this `other` node exists, it seems like a misc dumping ground. As for moving the inhibitor testing under single specialisation, this test is _extremely_ expensive to evaluate given the large number of specialisations, I would personally like to keep that number lower, even if just to make iterating on it less painful. Also, if possible, can you choose different names for the test's inhibitors themselves? It's not  clear to me reading the assertions in `testScript` what this is supposed to be doing just by the "foo"/"bar"/"baz"/etc.
