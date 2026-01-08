@@ -1,35 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniflux: clean up invalid checkFlags
-Date: Thu, 08 Jan 2026 02:01:20 +0000
-Message-ID: <477936.patch.28c62e09b5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <477936@nixpkgs.nixlore.dev>
-References: <477936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ascii-dash: init at 1.3
+Date: Thu, 08 Jan 2026 02:01:36 +0000
+Message-ID: <477933.c3721575839@nixpkgs.nixlore.dev>
+In-Reply-To: <477933@nixpkgs.nixlore.dev>
+References: <477933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477936/commits/28c62e09b5f02811d3b24f63a3360688b8459ba6
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477933#issuecomment-3721575839
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't break the build, but should be cleaned up anyway.
----
- pkgs/by-name/mi/miniflux/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 7b81e7baeebc..c4170aab833c 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
-   nativeBuildInputs = [ installShellFiles ];
- 
-   # skip tests that require network access
--  checkFlags = [
--    "-skip=TestClient"
--    "-skip=TestResolvesToPrivateIP"
--  ];
-+  checkFlags = [ "-skip=TestResolvesToPrivateIP" ];
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477933`
+Commit: [`e8634429c1f58a7043cca020aaf22d552e16878d`](https://github.com/NixOS/nixpkgs/commit/e8634429c1f58a7043cca020aaf22d552e16878d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8634429c1f58a7043cca020aaf22d552e16878d..pull/477933/head))
+Merge: [`48aa0a3fee6be73a950b3aecfaaef4f77e394911`](https://github.com/NixOS/nixpkgs/commit/48aa0a3fee6be73a950b3aecfaaef4f77e394911)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/20802755820
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ascii-dash
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- ascii-dash
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ascii-dash
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ascii-dash
