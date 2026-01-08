@@ -1,15 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/31] kernel updates for 2026-01-08 (#478018)
-Date: Thu, 08 Jan 2026 11:13:41 +0000
-Message-ID: <478043.patch.1ce47c859ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <478043@nixpkgs.nixlore.dev>
-References: <478043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
+Date: Thu, 08 Jan 2026 11:15:29 +0000
+Message-ID: <477756.r3638943010@nixpkgs.nixlore.dev>
+In-Reply-To: <477756@nixpkgs.nixlore.dev>
+References: <477756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478043/commits/1ce47c859ab773863a790f5e1ac8c88b46b326c6
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#pullrequestreview-3638943010
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1ce47c859ab773863a790f5e1ac8c88b46b326c6 is a merge and has no patch of its own.]
+Approved.
+
+> I took a different path now; just vendor the necessary patch from the OpenROAD fork.
+> I hope this is acceptible.
+
+Yes, I think that's a much better solution.
+
+> ### `x86_64-linux`
+> ❌ 2 packages failed to build:
+> 
+>     * coloquinte
+> 
+>     * openroad
+
+Openroad is already broken with an open PR to fix it and Coloquinte will potentially work after it's been updated:
+
+- https://github.com/NixOS/nixpkgs/pull/478024
+- https://github.com/NixOS/nixpkgs/pull/477801
+
+This PR looks good to me now, but let's wait until these 2 are fixed before we merge.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
