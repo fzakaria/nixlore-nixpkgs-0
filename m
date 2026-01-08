@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] celeste: fix for structuredAttrs
-Date: Thu, 08 Jan 2026 12:05:37 +0000
-Message-ID: <478053.patch.6d635aa6b4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] cnsprcy: fix for structuredAttrs
+Date: Thu, 08 Jan 2026 12:05:38 +0000
+Message-ID: <478053.patch.894d2393ecff@nixpkgs.nixlore.dev>
 In-Reply-To: <478053@nixpkgs.nixlore.dev>
 References: <478053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/6d635aa6b4fe12c374faee2458ea6cabbb9dec50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/894d2393ecff98bfca81ac4cefa01d386839f53c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ce/celeste/package.nix | 2 +-
+ pkgs/by-name/cn/cnsprcy/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ce/celeste/package.nix b/pkgs/by-name/ce/celeste/package.nix
-index 911d3f54429a..e3535bf41e09 100644
---- a/pkgs/by-name/ce/celeste/package.nix
-+++ b/pkgs/by-name/ce/celeste/package.nix
-@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage rec {
-       --replace-warn 'edition = "2021"' 'edition = "2024"'
-   '';
+diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
+index 662df4a1f5ca..4e4f8778bef4 100644
+--- a/pkgs/by-name/cn/cnsprcy/package.nix
++++ b/pkgs/by-name/cn/cnsprcy/package.nix
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  RUSTC_BOOTSTRAP = 1;
-+  env.RUSTC_BOOTSTRAP = 1;
+   passthru.updateScript = ./update.sh;
  
-   nativeBuildInputs = [
-     just
+-  RUSTC_BOOTSTRAP = true;
++  env.RUSTC_BOOTSTRAP = true;
+   buildInputs = [ sqlite ];
+ 
+   meta = {
