@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: 10-second delay for wifi after wake
-Date: Thu, 08 Jan 2026 15:11:09 +0000
-Message-ID: <476906.c3724313161@nixpkgs.nixlore.dev>
-In-Reply-To: <476906@nixpkgs.nixlore.dev>
-References: <476906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo: 18.0 -> 19.0
+Date: Thu, 08 Jan 2026 15:12:55 +0000
+Message-ID: <476927.r3639881095@nixpkgs.nixlore.dev>
+In-Reply-To: <476927@nixpkgs.nixlore.dev>
+References: <476927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3724313161
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476927#pullrequestreview-3639881095
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it could be related, but I don't know what the issue is. As I don't use NetworkManager and the package is unmaintained I could only test the basic functionality in a VM; resume from sleep is certainly not something I tested.
+Changes requested.
+
+Please keep odoo 18 as odoo_18 arround
