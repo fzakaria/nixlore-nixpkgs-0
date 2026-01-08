@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support/node/build-npm-package: enable structuredAttrs
-Date: Wed, 07 Jan 2026 19:33:57 +0000
-Message-ID: <471597.rc2669823229@nixpkgs.nixlore.dev>
-In-Reply-To: <471597.patch.1483e84ee0dd@nixpkgs.nixlore.dev>
-References: <471597@nixpkgs.nixlore.dev> <471597.patch.1483e84ee0dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yamlcore: init at 0.0.4
+Date: Thu, 08 Jan 2026 08:51:34 +0000
+Message-ID: <471711.c3722852260@nixpkgs.nixlore.dev>
+In-Reply-To: <471711@nixpkgs.nixlore.dev>
+References: <471711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471597#discussion_r2669823229
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471711#issuecomment-3722852260
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-> @@ -6,6 +6,9 @@ npmConfigHook() {
->      # Use npm patches in the nodejs package
->      export NIX_NODEJS_BUILDNPMPACKAGE=1
->      export prefetchNpmDeps="@prefetchNpmDeps@"
-> +    # Make npmDeps available as an environment variable to @prefetchNpmDeps@
-> +    # when __structuredAttrs is enabled
-> +    export npmDeps
-
-I believe we should do any number of the following:
-1. This should be moved right before the `@prefetchNpmDeps@ --map-cache` call below, because it essentially passing an argument there.
-2. We should probably not depend on the environment variable `npmDeps` to begin with - and instead use something similar to the `CACHE_MAP_PATH` variable that is already used to provide "arguments" to the `--map-cache` case.
-3. Probably better than using an environment variable would be to extend `fetch-npm-deps` to expect a positional argument after `--map-cache <content_path>` - and then never export `npmDeps`.
+@NixOS/nixpkgs-committers: This is a new package (yamlcore) required for a forthcoming PR (Librelane). It has been reviewed and approved by @eljamm. Since it's a Python module outside of by-name, the bot is unable to merge. Could someone please assist with a manual merge? Thank you!
