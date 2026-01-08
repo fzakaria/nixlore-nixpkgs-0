@@ -1,18 +1,28 @@
-From: "rudesome" <rudesome@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] azure-pipelines-agent: init at v4.272.0
-Date: Thu, 08 Jan 2026 19:45:56 +0000
-Message-ID: <426308.c3725475758@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 20:27:07 +0000
+Message-ID: <426308.c3725641355@nixpkgs.nixlore.dev>
 In-Reply-To: <426308@nixpkgs.nixlore.dev>
 References: <426308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426308#issuecomment-3725475758
-X-GitHub-Login: rudesome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426308#issuecomment-3725641355
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i need to refresh this PR, probably could use a shell script to auto update the versioning.
-also need to check to automate/fix the bullets i mentioned in the PR; like the dotnet sourcing and restore hell.
+## `nixpkgs-review` result
 
-let me see if i can find some time to try getting this PR merged.. but if you want @AiyionPrime, it is open source so, you may take it further ;)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 426308`
+Commit: `d153683682666b3e09bb0e4bc2542bb399a9fff7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- azure-pipelines-agent
+- nixpkgs-manual
