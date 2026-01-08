@@ -1,19 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.defaultTypeMerge: Fix for functors with no `wrapped` attr
-Date: Thu, 08 Jan 2026 14:44:41 +0000
-Message-ID: <476219.r3639684313@nixpkgs.nixlore.dev>
-In-Reply-To: <476219@nixpkgs.nixlore.dev>
-References: <476219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: 11.12.0 -> 11.13.0
+Date: Thu, 08 Jan 2026 15:46:26 +0000
+Message-ID: <476369.r3640043667@nixpkgs.nixlore.dev>
+In-Reply-To: <476369@nixpkgs.nixlore.dev>
+References: <476369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476219#pullrequestreview-3639684313
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476369#pullrequestreview-3640043667
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The change seems lgtm overall.
-
-The test may need an update. And if there is no need i'd like to keep the semantics of `payload` as is.
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
