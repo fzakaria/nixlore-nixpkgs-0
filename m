@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kernel updates for 2026-01-08
-Date: Thu, 08 Jan 2026 10:14:52 +0000
-Message-ID: <478022.c3723166894@nixpkgs.nixlore.dev>
-In-Reply-To: <478022@nixpkgs.nixlore.dev>
-References: <478022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 9.1.0 -> 9.2.1
+Date: Thu, 08 Jan 2026 10:16:22 +0000
+Message-ID: <477970.c3723172412@nixpkgs.nixlore.dev>
+In-Reply-To: <477970@nixpkgs.nixlore.dev>
+References: <477970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478022#issuecomment-3723166894
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477970#issuecomment-3723172412
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sniped.
+@NixOS/nixpkgs-merge-bot merge
