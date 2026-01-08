@@ -1,52 +1,48 @@
 From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/30] re2: make gbenchmark test-only
-Date: Thu, 08 Jan 2026 16:06:54 +0000
-Message-ID: <478115.patch.b56665b555d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/30] abseil-cpp: add winpthreads on MinGW
+Date: Thu, 08 Jan 2026 16:06:55 +0000
+Message-ID: <478115.patch.0b232b1107a5@nixpkgs.nixlore.dev>
 In-Reply-To: <478115@nixpkgs.nixlore.dev>
 References: <478115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/b56665b555d8196d0f9c7789f46494545aeae8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/0b232b1107a508b45169301c7decdcd3baff8497
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Only depend on gbenchmark when doCheck
-- Set RE2_BUILD_TESTING accordingly
-- Helps MinGW eval where gbenchmark is unavailable
+- Add windows.pthreads to provide pthread.h
+Refs: MSYS2 mingw-w64-abseil-cpp.
 ---
- pkgs/by-name/re/re2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ab/abseil-cpp/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
-index cdbc130d70f1..14b7b51a085e 100644
---- a/pkgs/by-name/re/re2/package.nix
-+++ b/pkgs/by-name/re/re2/package.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ];
+diff --git a/pkgs/by-name/ab/abseil-cpp/package.nix b/pkgs/by-name/ab/abseil-cpp/package.nix
+index a264041af441..b9860faf4113 100644
+--- a/pkgs/by-name/ab/abseil-cpp/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   gtest,
++  windows,
+   static ? stdenv.hostPlatform.isStatic,
+   cxxStandard ? null,
+ }:
+@@ -32,7 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
  
--  buildInputs = [
-+  checkInputs = [
-     gbenchmark
-     gtest
-   ];
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-   propagatedBuildInputs = [ abseil-cpp ] ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ icu ];
+   nativeBuildInputs = [ cmake ];
  
-   cmakeFlags = [
--    (lib.cmakeBool "RE2_BUILD_TESTING" true)
-+    (lib.cmakeBool "RE2_BUILD_TESTING" finalAttrs.doCheck)
-     (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--timeout;999999")
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-   ];
+-  buildInputs = [ gtest ];
++  buildInputs = [
++    gtest
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    # Abseil uses pthread APIs on MinGW (see thread_identity.cc), so provide
++    # winpthreads headers/libs.
++    windows.pthreads
++  ];
  
--  doCheck = true;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   passthru.tests = {
-     inherit chromium grpc mercurial;
+   meta = {
+     description = "Open-source collection of C++ code designed to augment the C++ standard library";
