@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libbluray: enable all features by default
-Date: Thu, 08 Jan 2026 23:56:14 +0000
-Message-ID: <469552.closed.1767916574@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 23:56:15 +0000
+Message-ID: <469552.reopened.1767916575@nixpkgs.nixlore.dev>
 In-Reply-To: <469552@nixpkgs.nixlore.dev>
 References: <469552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
