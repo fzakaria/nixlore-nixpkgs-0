@@ -1,45 +1,24 @@
-From: "Federico Beffa" <beffa@fbengineering.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: fix multipages scan
-Date: Thu, 08 Jan 2026 14:45:37 +0000
-Message-ID: <478089.patch.25307e756c39@nixpkgs.nixlore.dev>
-In-Reply-To: <478089@nixpkgs.nixlore.dev>
-References: <478089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.sipsimple: fix build with gcc15; refactor and modernize
+Date: Thu, 08 Jan 2026 14:47:46 +0000
+Message-ID: <478090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478089/commits/25307e756c3956e7181acdf0efcb769ad733e8ad
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477157.
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 361ba67a2678..02dd36e23d7e 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -52,13 +52,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-e7Wjda+CobYatblvVCGkMAO2aWrdSCp7q+qIEGnGDCY=";
-   };
- 
--  # Fix hangs in tests, hopefully
--  # FIXME: remove in next release
-   patches = [
-+    # Fix hangs in tests, hopefully
-+    # FIXME: remove in next release
-     (fetchpatch {
-       url = "https://gitlab.com/sane-project/backends/-/commit/8acc267d5f4049d8438456821137ae56e91baea9.patch";
-       hash = "sha256-IyupDeH1MPvEBnGaUzBbCu106Gp7zXxlPGFAaiiINQI=";
-     })
-+    # Fix multipages scanning
-+    # https://gitlab.com/sane-project/backends/-/merge_requests/883
-+    (fetchpatch {
-+      url = "https://gitlab.com/sane-project/backends/-/commit/fbf80b0fc1d262ed40d4b49dd53c14707083ef60.patch";
-+      hash = "sha256-9KKTr7p1vCgvGr6hFY83K5gbL7Ilm4Uzc86JIxv+ahI=";
-+      revert = true;
-+    })
-   ];
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478090
+base-commit: 91e371a660a6d062d7849865f136c910f0dddd87
