@@ -1,51 +1,28 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alienblaster: init at 1.1.0
-Date: Thu, 08 Jan 2026 02:55:05 +0000
-Message-ID: <477949.c3721669199@nixpkgs.nixlore.dev>
-In-Reply-To: <477949@nixpkgs.nixlore.dev>
-References: <477949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootdev-cli: 1.22.0 -> 1.22.1
+Date: Thu, 08 Jan 2026 02:57:48 +0000
+Message-ID: <477940.c3721673485@nixpkgs.nixlore.dev>
+In-Reply-To: <477940@nixpkgs.nixlore.dev>
+References: <477940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477949#issuecomment-3721669199
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477940#issuecomment-3721673485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@vinnymeller wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vinnymeller is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 477949`
-Commit: [`1ffb84bfbc72ce7e3939500f79f592fe2ea068d3`](https://github.com/NixOS/nixpkgs/commit/1ffb84bfbc72ce7e3939500f79f592fe2ea068d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ffb84bfbc72ce7e3939500f79f592fe2ea068d3..pull/477949/head))
-Merge: [`7639493b5bd7d49f4ba8f6072502ef5483bb874b`](https://github.com/NixOS/nixpkgs/commit/7639493b5bd7d49f4ba8f6072502ef5483bb874b)
-
-Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/20803681816
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alienblaster
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alienblaster
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- alienblaster
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- alienblaster
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
