@@ -1,27 +1,19 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "philippemnoel" <philippemnoel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: package with frontend
-Date: Thu, 08 Jan 2026 12:57:07 +0000
-Message-ID: <478055.c3723764183@nixpkgs.nixlore.dev>
-In-Reply-To: <478055@nixpkgs.nixlore.dev>
-References: <478055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.21.8
+Date: Thu, 08 Jan 2026 13:00:23 +0000
+Message-ID: <477892.c3723778595@nixpkgs.nixlore.dev>
+In-Reply-To: <477892@nixpkgs.nixlore.dev>
+References: <477892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478055#issuecomment-3723764183
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477892#issuecomment-3723778595
+X-GitHub-Login: philippemnoel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > * aarch64-darwin
+> 
+> You claim to have tested this on aarch64-darwin, but cargo-pgrx is marked broken on that platform, IIRC. What did you actually do?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478055`
-Commit: `8f3022975441afebcba65de6aa9a40b92b716412`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fleet
+pgrx should work on aarch Darwin, we develop on it daily (pg_search maintainer)
