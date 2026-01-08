@@ -1,32 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.frictionless: disable failing tests
-Date: Thu, 08 Jan 2026 22:01:14 +0000
-Message-ID: <478209.c3726015545@nixpkgs.nixlore.dev>
-In-Reply-To: <478209@nixpkgs.nixlore.dev>
-References: <478209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subxt: 0.44.0 -> 0.44.1
+Date: Thu, 08 Jan 2026 22:01:21 +0000
+Message-ID: <478165.merged.1767909681@nixpkgs.nixlore.dev>
+In-Reply-To: <478165@nixpkgs.nixlore.dev>
+References: <478165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478209#issuecomment-3726015545
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478165
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478209`
-Commit: `bbf6be2f5683cbfef4532df0c05e5ee51541768f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- py-wacz (python313Packages.wacz)
-- py-wacz.dist (python313Packages.wacz.dist)
-- python313Packages.frictionless
-- python313Packages.frictionless.dist
-- python313Packages.svgdigitizer
-- python313Packages.svgdigitizer.dist
+Merged into master as ff1ba3dd8bd824b38d1e2c3172149db40421340b.
