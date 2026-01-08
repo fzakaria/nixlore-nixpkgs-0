@@ -1,27 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver_6: 6.0.17 -> 6.1.0
+Subject: [PATCH 1/1] gops: 0.3.28 -> 0.3.29
 Date: Thu, 08 Jan 2026 14:10:24 +0000
-Message-ID: <478078.rc2672512811@nixpkgs.nixlore.dev>
-In-Reply-To: <478078.patch.6a0b4e9a2791@nixpkgs.nixlore.dev>
-References: <478078@nixpkgs.nixlore.dev> <478078.patch.6a0b4e9a2791@nixpkgs.nixlore.dev>
+Message-ID: <478079.patch.2e223867b03d@nixpkgs.nixlore.dev>
+In-Reply-To: <478079@nixpkgs.nixlore.dev>
+References: <478079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478078#discussion_r2672512811
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478079/commits/2e223867b03dfbce43057f87cca39a0855a0d977
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-> @@ -34,11 +34,11 @@ let
-> [...]
->      pname = "knot-resolver_6";
-> -    version = "6.0.17";
-> +    version = "6.1.0";
->  
->      src = fetchurl {
->        url = "https://secure.nic.cz/files/knot-resolver/knot-resolver-${finalAttrs.version}.tar.xz";
-> -      hash = "sha256-E9RJbvh66y+9OwBX4iEdRYUgUkHlCaDNQ0Hb5ejLXBw=";
-> +      hash = "sha256-eSHfdQcobZBXS79a5mSopTeAXOQLX6ixX10NM+LEONA=";
+---
+ pkgs/by-name/go/gops/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-`+LEONA=`  what a coincidence @leona-ya  😉
+diff --git a/pkgs/by-name/go/gops/package.nix b/pkgs/by-name/go/gops/package.nix
+index 6c6187b7640c..f31ffcb11fec 100644
+--- a/pkgs/by-name/go/gops/package.nix
++++ b/pkgs/by-name/go/gops/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gops";
+-  version = "0.3.28";
++  version = "0.3.29";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "gops";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-HNM487WSfNWNF31ccDIdotsEG8Mj2C7V85UI47a9drU=";
++    sha256 = "sha256-2xY/e+lqE1XtMMOJ+WmbMWibQMCIoEouOXNIJKEikvs=";
+   };
+ 
+-  vendorHash = "sha256-ptC2G7cXcAjthJcAXvuBqI2ZpPuSMBqzO+gJiyaAUP0=";
++  vendorHash = "sha256-mumni9LEUhnJz6RYp1MjjFQd9iXe7V0RjXR+S266WaE=";
+ 
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
