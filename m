@@ -1,27 +1,23 @@
-From: "ThwyIgo" <ThwyIgo@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ulfius: fix dependencies propagation.
-Date: Thu, 08 Jan 2026 17:55:57 +0000
-Message-ID: <478129.rc2673326053@nixpkgs.nixlore.dev>
-In-Reply-To: <478129.rc2673208608@nixpkgs.nixlore.dev>
-References: <478129@nixpkgs.nixlore.dev> <478129.rc2673208608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karere: 1.1.0 -> 2.0.9
+Date: Thu, 08 Jan 2026 17:58:37 +0000
+Message-ID: <478088.r3640585883@nixpkgs.nixlore.dev>
+In-Reply-To: <478088@nixpkgs.nixlore.dev>
+References: <478088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478129#discussion_r2673326053
-X-GitHub-Login: ThwyIgo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478088#pullrequestreview-3640585883
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ul/ulfius/package.nix b/pkgs/by-name/ul/ulfius/package.nix
-> @@ -29,23 +40,43 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ++ lib.optional withWebsockets zlib;
-> +
-> +  cmakeFlags = [
-> +    ("-DWITH_CURL=" + (if withCurl then "ON" else "OFF"))
-> +    ("-DWITH_JANSSON=" + (if withJson then "ON" else "OFF"))
-> +    ("-DWITH_GNUTLS=" + (if withHttps || withWebsockets then "ON" else "OFF"))
-> +    ("-DWITH_YDER=" + (if withLogger then "ON" else "OFF"))
-> +    ("-DBUILD_UWSC=" + (if withUwsc && withWebsockets then "ON" else "OFF"))
+Approved.
 
-Yeah, I didn't know it existed
+Upstream only creates tags... and GitHub only notifies me about releases.
+
+Thx for the update, tested it on 25.11
+
+This probably won't be a backport because of the major version?
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
