@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] eww: fix for structuredAttrs
-Date: Thu, 08 Jan 2026 12:05:39 +0000
-Message-ID: <478053.patch.a6e4f43b9c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] freshfetch: fix for structuredAttrs
+Date: Thu, 08 Jan 2026 12:05:40 +0000
+Message-ID: <478053.patch.a33c99f3f570@nixpkgs.nixlore.dev>
 In-Reply-To: <478053@nixpkgs.nixlore.dev>
 References: <478053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/a6e4f43b9c88209d6d25760c80c3a6b4357b9562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053/commits/a33c99f3f570a59202f69dec4977f8872c91da18
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ew/eww/package.nix | 2 +-
+ pkgs/by-name/fr/freshfetch/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index 9f8739ea741f..8656401e6a45 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage rec {
-   cargoTestFlags = cargoBuildFlags;
+diff --git a/pkgs/by-name/fr/freshfetch/package.nix b/pkgs/by-name/fr/freshfetch/package.nix
+index dd6b7510d7b9..d61bbb398d22 100644
+--- a/pkgs/by-name/fr/freshfetch/package.nix
++++ b/pkgs/by-name/fr/freshfetch/package.nix
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-LKltHVig33zUSWoRgCb1BgeKiJsDnlYEuPfQfrnhafI=";
  
-   # requires unstable rust features
+   # freshfetch depends on rust nightly features
 -  RUSTC_BOOTSTRAP = 1;
 +  env.RUSTC_BOOTSTRAP = 1;
  
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd eww \
+   meta = {
+     description = "Fresh take on neofetch";
