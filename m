@@ -1,55 +1,66 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wezterm: 0-unstable-2025-10-23 -> 0-unstable-2026-01-08
-Date: Thu, 08 Jan 2026 22:29:04 +0000
-Message-ID: <478218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wezterm: 0-unstable-2025-10-23 -> 0-unstable-2026-01-08
+Date: Thu, 08 Jan 2026 22:29:05 +0000
+Message-ID: <478218.patch.6f3fd002b161@nixpkgs.nixlore.dev>
+In-Reply-To: <478218@nixpkgs.nixlore.dev>
+References: <478218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478218/commits/6f3fd002b161aa85fa50b571ffb436f356ed8b6f
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fixes the update script to properly update cargoHash.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/we/wezterm/package.nix | 8 ++++----
+ pkgs/by-name/we/wezterm/update.sh   | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478218
-base-commit: 3738754fd7fa8fe5612d1ac1f5e7ba320b9057df
+diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+index b9f1ca5575f6..14beafaf0070 100644
+--- a/pkgs/by-name/we/wezterm/package.nix
++++ b/pkgs/by-name/we/wezterm/package.nix
+@@ -28,14 +28,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wezterm";
+-  version = "0-unstable-2025-10-23";
++  version = "0-unstable-2026-01-08";
+ 
+   src = fetchFromGitHub {
+     owner = "wezterm";
+     repo = "wezterm";
+-    rev = "b6e75fd7c8f9c9ad5af4efbba1d28df0969f6b17";
++    rev = "3715c8744def1e9bedb038e5ace1d5dfb76e8d3b";
+     fetchSubmodules = true;
+-    hash = "sha256-t99sVnRzfJUa6b6h55nFy/Xpkeeeph5ugZBl98N0jEg=";
++    hash = "sha256-RMUoYt6i4rIS0S2qOSv+7nlt8jzbIA5y10P01QjKi0I=";
+   };
+ 
+   postPatch = ''
+@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage rec {
+   # https://github.com/wezterm/wezterm/blob/main/nix/flake.nix#L134
+   auditable = false;
+ 
+-  cargoHash = "sha256-QjYxDcWTbLTmtQEK6/ujwaDwdY+4C6EIOZ8I0hYIx00=";
++  cargoHash = "sha256-am5i7Bsoiu1a4RWDy+dpuHgyZpQvKOlEMzCP8QxbeaQ=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+diff --git a/pkgs/by-name/we/wezterm/update.sh b/pkgs/by-name/we/wezterm/update.sh
+index d04296c9bab3..25ee6b6050d2 100755
+--- a/pkgs/by-name/we/wezterm/update.sh
++++ b/pkgs/by-name/we/wezterm/update.sh
+@@ -22,8 +22,8 @@ NEW_VERSION="0-unstable-$COMMIT_DATE"
+ FETCH_JSON=$(nix-prefetch-git --url "https://github.com/$OWNER/$REPO" --rev "$LATEST_REV" --fetch-submodules)
+ FETCH_HASH=$(echo "$FETCH_JSON" | jq --raw-output .hash)
+ 
+-(cd "$NIXPKGS_ROOT" && nix-update wezterm)
+-(cd "$NIXPKGS_ROOT" && update-source-version "$PACKAGE_NIX_ATTR_PATH" "$NEW_VERSION" "$FETCH_HASH" --rev="$LATEST_REV")
++(cd "$NIXPKGS_ROOT" && update-source-version "$PACKAGE_NIX_ATTR_PATH" "$NEW_VERSION" "$FETCH_HASH" --rev="$LATEST_REV" --ignore-same-version --print-changes)
++(cd "$NIXPKGS_ROOT" && nix-update --version=skip "$PACKAGE_NIX_ATTR_PATH")
+ 
+ sed -i -e "s#version = \".*\"#version = \"$NEW_VERSION\"#" "$NIXPKGS_ROOT/pkgs/by-name/we/wezterm/package.nix"
+ 
