@@ -1,35 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 2.0.6 -> 2.1.0
-Date: Thu, 08 Jan 2026 16:20:22 +0000
-Message-ID: <478116.c3724631982@nixpkgs.nixlore.dev>
-In-Reply-To: <478116@nixpkgs.nixlore.dev>
-References: <478116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Qt6: enable MinGW cross-compilation
+Date: Thu, 08 Jan 2026 16:21:40 +0000
+Message-ID: <478115.r3640202893@nixpkgs.nixlore.dev>
+In-Reply-To: <478115@nixpkgs.nixlore.dev>
+References: <478115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478116#issuecomment-3724631982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115#pullrequestreview-3640202893
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This depends on https://github.com/NixOS/nixpkgs/pull/476638 and shares the same problems I raised on that PR. Some of the changes here make sense, but many of them seem like things that should be fixed on the level of build support code or sent upstream, and some of them are adding or changing things just because MSYS2 packaging does. This PR is going to be very difficult to review in this state.
 
-Command: `nixpkgs-review pr 478116`
-Commit: `bf79c30ffcb47b5e893d405fdf4fb51f61a5657d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- home-assistant-custom-components.homematicip_local
-- python313Packages.aiohomematic
-- python313Packages.aiohomematic-test-support
-- python313Packages.aiohomematic-test-support.dist
-- python313Packages.aiohomematic.dist
-- python314Packages.aiohomematic
-- python314Packages.aiohomematic-test-support
-- python314Packages.aiohomematic-test-support.dist
-- python314Packages.aiohomematic.dist
+The blocking reviews https://github.com/NixOS/nixpkgs/pull/476281#pullrequestreview-3623524773 and https://github.com/NixOS/nixpkgs/pull/476638#pullrequestreview-3624862073 haven’t been addressed despite PRs depending on them continuing to be opened afterwards. Do you intend to engage with the reviews being left on your PRs? I must admit this is beginning to feel a bit like write‐only LLM spam.
