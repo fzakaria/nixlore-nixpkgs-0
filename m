@@ -1,27 +1,37 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytag: fix linux / GCC 15 build
-Date: Thu, 08 Jan 2026 09:34:19 +0000
-Message-ID: <478006.rc2671612318@nixpkgs.nixlore.dev>
-In-Reply-To: <478006.rc2671521083@nixpkgs.nixlore.dev>
-References: <478006@nixpkgs.nixlore.dev> <478006.rc2671521083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tic-80: 1.1-unstable-2025-10-21 -> 1.1-unstable-2025-12-30
+Date: Thu, 08 Jan 2026 09:35:48 +0000
+Message-ID: <477834.c3723014527@nixpkgs.nixlore.dev>
+In-Reply-To: <477834@nixpkgs.nixlore.dev>
+References: <477834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478006#discussion_r2671612318
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477834#issuecomment-3723014527
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/easytag/package.nix b/pkgs/by-name/ea/easytag/package.nix
-> @@ -40,7 +40,12 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
->  
-> -  NIX_LDFLAGS = "-lid3tag -lz";
-> +  env = {
-> +    NIX_LDFLAGS = "-lid3tag -lz";
-> +    # Note: this allows id3lib to be found at configure time, and also prevents
-> +    # compilation errors on Linux (GCC 15). Clang / Darwin seems to be unaffected.
-> +    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux "-std=c17 -Wno-implicit-function-declaration";
+## `nixpkgs-review` result
 
-@Aleksanaa Darwin does not compile with those CFLAGS (C++ preprocessor fails apparently) - I will use `lib.optionalString stdenv.cc.isGNU`, cleaner and more to the point, thanks!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477834`
+Commit: [`2778a876c47463f3f345eebc6b502bd5db7d297c`](https://github.com/NixOS/nixpkgs/commit/2778a876c47463f3f345eebc6b502bd5db7d297c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2778a876c47463f3f345eebc6b502bd5db7d297c..pull/477834/head))
+Merge: [`fd8da0f3f1b3ae440fc3348606f35a93c14ded5d`](https://github.com/NixOS/nixpkgs/commit/fd8da0f3f1b3ae440fc3348606f35a93c14ded5d)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20811807487
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tic-80
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tic-80
