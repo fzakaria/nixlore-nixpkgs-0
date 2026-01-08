@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyradio: 0.9.3.11.21 -> 0.9.3.11.22
-Date: Thu, 08 Jan 2026 08:36:31 +0000
-Message-ID: <478000.patch.f9277aa1f2f6@nixpkgs.nixlore.dev>
-In-Reply-To: <478000@nixpkgs.nixlore.dev>
-References: <478000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: remove myself as maintainer from reflex-frp and obsidian packages
+Date: Thu, 08 Jan 2026 08:37:26 +0000
+Message-ID: <477850.c3722802034@nixpkgs.nixlore.dev>
+In-Reply-To: <477850@nixpkgs.nixlore.dev>
+References: <477850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478000/commits/f9277aa1f2f695cdf64d5f6663e307d664ee880f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477850#issuecomment-3722802034
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyradio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
-index cc2895a956a7..25565d952022 100644
---- a/pkgs/by-name/py/pyradio/package.nix
-+++ b/pkgs/by-name/py/pyradio/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pyradio";
--  version = "0.9.3.11.21";
-+  version = "0.9.3.11.22";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "coderholic";
-     repo = "pyradio";
-     tag = version;
--    hash = "sha256-elNApj+zslOd2BvXKxLPaCrUhLYBN38yqi6xgFAponI=";
-+    hash = "sha256-JUVlaKKprgnGiZzZ0J6VSePrSdCWuWQzhuTTiCeB12U=";
-   };
- 
-   nativeBuildInputs = [
+You probably didn't run the script from within a `nix-shell`, where `treefmt` was available. Thus, you ended up with an unformatted result - also see the *huge* diff you have in the PR now. The script probably errored, when trying to call treefmt instead of succeeding.
