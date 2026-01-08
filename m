@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: Apply patch to fix uninitialised memory & t8020 test on big-endian
-Date: Thu, 08 Jan 2026 07:50:13 +0000
-Message-ID: <477818.closed.1767858613@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 07:50:14 +0000
+Message-ID: <477818.reopened.1767858614@nixpkgs.nixlore.dev>
 In-Reply-To: <477818@nixpkgs.nixlore.dev>
 References: <477818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
