@@ -1,17 +1,15 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghidra-extensions.kaiju: 250828 -> 251218
-Date: Thu, 08 Jan 2026 19:23:39 +0000
-Message-ID: <472106.r3640914857@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 19:41:54 +0000
+Message-ID: <472106.merged.1767901314@nixpkgs.nixlore.dev>
 In-Reply-To: <472106@nixpkgs.nixlore.dev>
 References: <472106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472106#pullrequestreview-3640914857
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472106
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
+Merged into master as 0953fdba8af00798dafbeae5626523320fd170ac.
