@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.23.0 -> 0.23.2
-Date: Thu, 08 Jan 2026 08:27:59 +0000
-Message-ID: <477900.c3722768246@nixpkgs.nixlore.dev>
-In-Reply-To: <477900@nixpkgs.nixlore.dev>
-References: <477900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkanoid-bash: init at 0-unstable-2025-02-10
+Date: Thu, 08 Jan 2026 08:29:52 +0000
+Message-ID: <477923.c3722775691@nixpkgs.nixlore.dev>
+In-Reply-To: <477923@nixpkgs.nixlore.dev>
+References: <477923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477900#issuecomment-3722768246
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477923#issuecomment-3722775691
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 477923`
+Commit: [`600b585d99f9ca04a54fe221dfdb3befc8c13a57`](https://github.com/NixOS/nixpkgs/commit/600b585d99f9ca04a54fe221dfdb3befc8c13a57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/600b585d99f9ca04a54fe221dfdb3befc8c13a57..pull/477923/head))
+Merge: [`529198df96e42e7307948cb62d84414df8221484`](https://github.com/NixOS/nixpkgs/commit/529198df96e42e7307948cb62d84414df8221484)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/20810276820
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arkanoid-bash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arkanoid-bash
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- arkanoid-bash
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- arkanoid-bash
