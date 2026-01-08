@@ -1,34 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_12: 6.12.63 -> 6.12.64
-Date: Thu, 08 Jan 2026 11:09:10 +0000
-Message-ID: <478042.patch.de1e098be9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <478042@nixpkgs.nixlore.dev>
-References: <478042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
+Date: Thu, 08 Jan 2026 11:10:29 +0000
+Message-ID: <477800.rc2671931533@nixpkgs.nixlore.dev>
+In-Reply-To: <477800.rc2671077371@nixpkgs.nixlore.dev>
+References: <477800@nixpkgs.nixlore.dev> <477800.rc2671077371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478042/commits/de1e098be9adaf2ccc4407f650a98f96f02b1275
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#discussion_r2671931533
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 570cd71db4dc5afdfa5e21a360559a8eff17c7b5)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+> @@ -656,12 +656,35 @@ in
+> [...]
+> +          quz = "boz";
+> +        };
+> +
+> +        inhibitor3.configuration.system.switch.inhibitors = lib.mkForce {
+> +          foo = "bar";
+> +          qux = "baz";
+> +        };
+> +      };
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 8674fcc22031..3ea3be0917cf 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.63",
--        "hash": "sha256:1cvxvwlmnqw71nf6nizf0hpp710a8dsczz5bjwy3i55qwkzwa0lm",
-+        "version": "6.12.64",
-+        "hash": "sha256:18j9ivimvlm1afzfiw03n3r35qv91nbjhh2gi3z8w5416sir9bfi",
-         "lts": true
-     },
-     "6.18": {
+I moved the specialisations to the `machine` node. I think we need multiple ones though since we want to test the behaviour when we switch between them. If you have another way of doing this in mind that can reduce the amount of specialisations, please let me know.
