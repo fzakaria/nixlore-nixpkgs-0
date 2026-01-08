@@ -1,12 +1,12 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] claude-code: 2.0.76 -> 2.1.1
-Date: Thu, 08 Jan 2026 11:49:04 +0000
-Message-ID: <477986.c3723513352@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 11:49:29 +0000
+Message-ID: <477986.c3723514677@nixpkgs.nixlore.dev>
 In-Reply-To: <477986@nixpkgs.nixlore.dev>
 References: <477986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986#issuecomment-3723513352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477986#issuecomment-3723514677
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
