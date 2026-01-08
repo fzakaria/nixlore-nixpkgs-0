@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.makeVimPackageInfo: follow up fixes
-Date: Thu, 08 Jan 2026 18:37:22 +0000
-Message-ID: <478084.r3640732436@nixpkgs.nixlore.dev>
-In-Reply-To: <478084@nixpkgs.nixlore.dev>
-References: <478084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwin: 0.6.7 -> 0.7.0
+Date: Thu, 08 Jan 2026 18:37:41 +0000
+Message-ID: <478157.c3725159052@nixpkgs.nixlore.dev>
+In-Reply-To: <478157@nixpkgs.nixlore.dev>
+References: <478157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478084#pullrequestreview-3640732436
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478157#issuecomment-3725159052
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+May need to update windows.sdk after this.
