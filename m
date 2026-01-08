@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.9 -> 0.0.10
-Date: Thu, 08 Jan 2026 11:07:41 +0000
-Message-ID: <477997.r3638916933@nixpkgs.nixlore.dev>
-In-Reply-To: <477997@nixpkgs.nixlore.dev>
-References: <477997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kernel updates for 2026-01-08
+Date: Thu, 08 Jan 2026 11:08:36 +0000
+Message-ID: <478018.merged.1767870516@nixpkgs.nixlore.dev>
+In-Reply-To: <478018@nixpkgs.nixlore.dev>
+References: <478018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477997#pullrequestreview-3638916933
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478018
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into staging-nixos as 1ce47c859ab773863a790f5e1ac8c88b46b326c6.
