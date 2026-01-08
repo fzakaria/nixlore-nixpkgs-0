@@ -1,12 +1,12 @@
 From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/30] qtremoteobjects: add host Qt tools for MinGW cross
-Date: Thu, 08 Jan 2026 16:07:12 +0000
-Message-ID: <478115.patch.96886b948429@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/30] qtscxml: add host Qt tools for MinGW cross
+Date: Thu, 08 Jan 2026 16:07:13 +0000
+Message-ID: <478115.patch.8546dfab4a84@nixpkgs.nixlore.dev>
 In-Reply-To: <478115@nixpkgs.nixlore.dev>
 References: <478115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/96886b9484290550ec33bce91036d533ed9e37c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478115/commits/8546dfab4a847ac788893bf7f7f990491e2e8d2a
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 - Add host qtdeclarative for QML tooling during cross builds
 ---
- .../libraries/qt-6/modules/qtremoteobjects.nix        | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/libraries/qt-6/modules/qtscxml.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtremoteobjects.nix b/pkgs/development/libraries/qt-6/modules/qtremoteobjects.nix
-index 42ad13e3a8fe..f554090a41bb 100644
---- a/pkgs/development/libraries/qt-6/modules/qtremoteobjects.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtremoteobjects.nix
-@@ -2,6 +2,11 @@
+diff --git a/pkgs/development/libraries/qt-6/modules/qtscxml.nix b/pkgs/development/libraries/qt-6/modules/qtscxml.nix
+index a0a821a302e0..86237a04349e 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtscxml.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtscxml.nix
+@@ -2,6 +2,9 @@
    qtModule,
    qtbase,
    qtdeclarative,
-+  qtconnectivity,
-+  qtwebsockets,
 +  lib,
 +  pkgsBuildBuild,
 +  stdenv,
  }:
  
  qtModule {
-@@ -9,5 +14,11 @@ qtModule {
-   propagatedBuildInputs = [
+@@ -10,4 +13,9 @@ qtModule {
      qtbase
      qtdeclarative
-+    qtconnectivity
-+    qtwebsockets
-+  ];
+   ];
 +
 +  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    "-DQt6RemoteObjectsTools_DIR=${pkgsBuildBuild.qt6.qtremoteobjects}/lib/cmake/Qt6RemoteObjectsTools"
-   ];
++    "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
++    "-DQt6ScxmlTools_DIR=${pkgsBuildBuild.qt6.qtscxml}/lib/cmake/Qt6ScxmlTools"
++  ];
  }
