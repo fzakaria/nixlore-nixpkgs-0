@@ -1,22 +1,20 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coloquinte: 0.3.1 -> 0.4.3
-Date: Thu, 08 Jan 2026 15:50:33 +0000
-Message-ID: <477801.c3724490432@nixpkgs.nixlore.dev>
-In-Reply-To: <477801@nixpkgs.nixlore.dev>
-References: <477801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] treewide: prepare Rust packages for structuredAttrs by putting variables in env
+Date: Thu, 08 Jan 2026 15:51:38 +0000
+Message-ID: <478053.c3724494775@nixpkgs.nixlore.dev>
+In-Reply-To: <478053@nixpkgs.nixlore.dev>
+References: <478053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477801#issuecomment-3724490432
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053#issuecomment-3724494775
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've opened a [fix for openroad](https://github.com/NixOS/nixpkgs/pull/478024) to unbreak the build until it's updated.
+## `nixpkgs-review` result
 
-Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> You probably know this by know, but I just want to add my voice to [this comment](https://github.com/NixOS/nixpkgs/pull/471711#issuecomment-3722880762) and kindly ask you to refrain from pinging all committers in the future.
-
-I just read my email and already responded to that. And of course I will refain from doing that.
-Thanks for your patience!
+Command: `nixpkgs-review pr 478053`
+Commit: `c5d0d6fc6e4f505b97e62eb1955ffbe080d2d7b6`
