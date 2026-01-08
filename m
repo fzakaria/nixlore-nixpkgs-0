@@ -1,15 +1,15 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] adguardhome: 0.107.69 -> 0.107.71
-Date: Thu, 08 Jan 2026 11:17:49 +0000
-Message-ID: <477247.c3723407738@nixpkgs.nixlore.dev>
-In-Reply-To: <477247@nixpkgs.nixlore.dev>
-References: <477247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voicevox{,-engine}: 0.25.0 -> 0.25.1; voicevox-core: update modelVersion 0.16.1 -> 0.16.3
+Date: Thu, 08 Jan 2026 11:19:36 +0000
+Message-ID: <477191.merged.1767871176@nixpkgs.nixlore.dev>
+In-Reply-To: <477191@nixpkgs.nixlore.dev>
+References: <477191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477247#issuecomment-3723407738
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 719f19e8e447a52152aee8061c7a2951f9254f14.
