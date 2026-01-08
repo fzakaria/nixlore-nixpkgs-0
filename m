@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] treewide: prepare Rust packages for structuredAttrs by putting RUSTFLAGS in env
-Date: Thu, 08 Jan 2026 08:53:06 +0000
-Message-ID: <475545.merged.1767862386@nixpkgs.nixlore.dev>
-In-Reply-To: <475545@nixpkgs.nixlore.dev>
-References: <475545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
+Date: Thu, 08 Jan 2026 10:58:44 +0000
+Message-ID: <475183.c3723331010@nixpkgs.nixlore.dev>
+In-Reply-To: <475183@nixpkgs.nixlore.dev>
+References: <475183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#issuecomment-3723331010
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b51cbf735e07b2851dc3fc78dd6ff41198dd393.
+> I'd ideally like to have ACK from some jetbrains maintainers, but if no one has any immediate feedback I plan to merge _soon_ to unblock any planned followup work.
+
+Merging
