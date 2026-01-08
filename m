@@ -1,98 +1,85 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/pocket-id: add credentials option
-Date: Thu, 08 Jan 2026 01:02:49 +0000
-Message-ID: <477919.patch.e2effbddbdd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/pocket-id: add warnings for all currently known secrets
+Date: Thu, 08 Jan 2026 01:02:50 +0000
+Message-ID: <477919.patch.eff07668add9@nixpkgs.nixlore.dev>
 In-Reply-To: <477919@nixpkgs.nixlore.dev>
 References: <477919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/e2effbddbdd3e335808807d5f1a2e0eb1108e3b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919/commits/eff07668add9ef2cad569d04231000f2c57b34a1
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/pocket-id.nix | 31 +++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
+ nixos/modules/services/security/pocket-id.nix | 56 +++++++++++--------
+ 1 file changed, 34 insertions(+), 22 deletions(-)
 
 diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index 621f7634e144..2b986e9d521b 100644
+index 2b986e9d521b..3f1ca7453407 100644
 --- a/nixos/modules/services/security/pocket-id.nix
 +++ b/nixos/modules/services/security/pocket-id.nix
-@@ -19,6 +19,7 @@ let
-     optionalAttrs
-     ;
-   inherit (lib.types)
-+    attrsOf
-     bool
-     path
-     str
-@@ -29,6 +30,10 @@ let
+@@ -144,28 +144,40 @@ in
  
-   format = pkgs.formats.keyValue { };
-   settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
-+
-+  exportCredentials = n: _: ''export ${n}="$(${pkgs.systemd}/bin/systemd-creds cat ${n}_FILE)"'';
-+  exportAllCredentials = vars: lib.concatStringsSep "\n" (lib.mapAttrsToList exportCredentials vars);
-+  getLoadCredentialList = lib.mapAttrsToList (n: v: "${n}_FILE:${v}") cfg.credentials;
- in
- {
-   meta.maintainers = with maintainers; [
-@@ -51,11 +56,29 @@ in
- 
-         Example contents of the file:
-         MAXMIND_LICENSE_KEY=your-license-key
-+
-+        Alternatively you can use `services.pocket-id.credentials` to define each variable in separate files.
-       '';
-       default = "/dev/null";
-       example = "/var/lib/secrets/pocket-id";
-     };
- 
-+    credentials = mkOption {
-+      type = attrsOf path;
-+      default = { };
-+      example = {
-+        ENCRYPTION_KEY = "/run/secrets/pocket-id/encryption-key";
-+      };
-+      description = ''
-+        Environment variables which are loaded from the contents of the specified file paths.
-+        This can be used to securely store tokens and secrets outside of the world-readable Nix store.
-+
-+        See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
-+
-+        Alternatively you can use `services.pocket-id.environmentFile` to define all the variables in a single file.
-+      '';
-+    };
-+
-     settings = mkOption {
-       type = submodule {
-         freeformType = format.type;
-@@ -122,7 +145,7 @@ in
    config = mkIf cfg.enable {
      warnings =
-       optional (cfg.settings ? MAXMIND_LICENSE_KEY)
--        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.environmentFile` instead."
-+        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.credentials.MAXMIND_LICENSE_KEY` or `services.pocket-id.environmentFile` instead."
-       ++
-         concatMap
-           (
-@@ -164,12 +187,16 @@ in
-           User = cfg.user;
-           Group = cfg.group;
-           WorkingDirectory = cfg.dataDir;
--          ExecStart = getExe cfg.package;
-+          ExecStart = pkgs.writeShellScript "pocket-id-start" ''
-+            ${exportAllCredentials cfg.credentials}
-+            ${getExe cfg.package}
-+          '';
-           Restart = "always";
-           EnvironmentFile = [
-             cfg.environmentFile
-             settingsFile
-           ];
-+          LoadCredential = getLoadCredentialList;
+-      optional (cfg.settings ? MAXMIND_LICENSE_KEY)
+-        "`services.pocket-id.settings.MAXMIND_LICENSE_KEY` will be stored as plaintext in the Nix store. Use `services.pocket-id.credentials.MAXMIND_LICENSE_KEY` or `services.pocket-id.environmentFile` instead."
+-      ++
+-        concatMap
+-          (
+-            # Added 2025-05-27
+-            setting:
+-            optional (cfg.settings ? "${setting}") ''
+-              `services.pocket-id.settings.${setting}` is deprecated.
+-              See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
+-            ''
+-          )
+-          [
+-            "PUBLIC_APP_URL"
+-            "PUBLIC_UI_CONFIG_DISABLED"
+-            "CADDY_DISABLED"
+-            "CADDY_PORT"
+-            "BACKEND_PORT"
+-            "POSTGRES_CONNECTION_STRING"
+-            "SQLITE_DB_PATH"
+-            "INTERNAL_BACKEND_URL"
+-          ];
++      (concatMap
++        (
++          setting:
++          optional (cfg.settings ? "${setting}") ''
++            `services.pocket-id.settings.${setting}` will be stored as plaintext in the Nix store. Use `services.pocket-id.credentials.${setting}` or `services.pocket-id.environmentFile` instead.
++          ''
++        )
++        [
++          "ENCRYPTION_KEY"
++          "MAXMIND_LICENSE_KEY"
++          "SMTP_PASSWORD"
++          "LDAP_BIND_PASSWORD"
++        ]
++      )
++      ++ (concatMap
++        (
++          # Added 2025-05-27
++          setting:
++          optional (cfg.settings ? "${setting}") ''
++            `services.pocket-id.settings.${setting}` is deprecated.
++            See [v1 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v1).
++          ''
++        )
++        [
++          "PUBLIC_APP_URL"
++          "PUBLIC_UI_CONFIG_DISABLED"
++          "CADDY_DISABLED"
++          "CADDY_PORT"
++          "BACKEND_PORT"
++          "POSTGRES_CONNECTION_STRING"
++          "SQLITE_DB_PATH"
++          "INTERNAL_BACKEND_URL"
++        ]
++      );
  
-           # Hardening
-           AmbientCapabilities = "";
+     systemd.tmpfiles.rules = [
+       "d ${cfg.dataDir} 0755 ${cfg.user} ${cfg.group}"
