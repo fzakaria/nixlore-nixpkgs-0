@@ -1,17 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pybind11: fix cross-compilation when CPU bit depth differs
-Date: Thu, 08 Jan 2026 07:53:38 +0000
-Message-ID: <477981.r3638213334@nixpkgs.nixlore.dev>
-In-Reply-To: <477981@nixpkgs.nixlore.dev>
-References: <477981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ws-butler: avoid `fetchFromSavannah`
+Date: Thu, 08 Jan 2026 07:54:50 +0000
+Message-ID: <477666.rc2671292662@nixpkgs.nixlore.dev>
+In-Reply-To: <477666.r3638218758@nixpkgs.nixlore.dev>
+References: <477666@nixpkgs.nixlore.dev> <477666.r3638218758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477981#pullrequestreview-3638213334
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477666#discussion_r2671292662
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -651,8 +651,6 @@ with pkgs;
+>  
+>    fetchFromBitbucket = callPackage ../build-support/fetchbitbucket { };
+>  
+> -  fetchFromSavannah = callPackage ../build-support/fetchsavannah { };
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Should add an alias, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#steps-to-remove-a-package-from-nixpkgs
