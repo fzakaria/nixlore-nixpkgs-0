@@ -1,53 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtasn1: 4.20.0 -> 4.21.0
-Date: Thu, 08 Jan 2026 17:08:39 +0000
-Message-ID: <478141.patch.8b91f725c2e2@nixpkgs.nixlore.dev>
-In-Reply-To: <478141@nixpkgs.nixlore.dev>
-References: <478141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doggo: 1.1.3 -> 1.1.4
+Date: Thu, 08 Jan 2026 17:09:05 +0000
+Message-ID: <478097.r3640395168@nixpkgs.nixlore.dev>
+In-Reply-To: <478097@nixpkgs.nixlore.dev>
+References: <478097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478141/commits/8b91f725c2e219f1631a775a415eaeb7bbdea771
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478097#pullrequestreview-3640395168
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gnutls/libtasn1/-/blob/v4.21.0/NEWS.md
-https://www.openwall.com/lists/oss-security/2026/01/08/5
+Approved.
 
-Fixes: CVE-2025-13151
----
- pkgs/by-name/li/libtasn1/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/li/libtasn1/package.nix b/pkgs/by-name/li/libtasn1/package.nix
-index c8e506d2bd53..7de5f9bc2b74 100644
---- a/pkgs/by-name/li/libtasn1/package.nix
-+++ b/pkgs/by-name/li/libtasn1/package.nix
-@@ -11,13 +11,13 @@
-   qemu,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libtasn1";
--  version = "4.20.0";
-+  version = "4.21.0";
- 
-   src = fetchurl {
--    url = "mirror://gnu/libtasn1/libtasn1-${version}.tar.gz";
--    sha256 = "sha256-kuDjvUwC1K7udgNrLd2D8McyukzaXLcdWDJysjWHp2w=";
-+    url = "mirror://gnu/libtasn1/libtasn1-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-HYpESiI8xUZCQHdzRuEl3lHY5qvwuLrHQqyEYJFn3Ic=";
-   };
- 
-   outputs = [
-@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = lib.licenses.lgpl2Plus;
-     platforms = lib.platforms.all;
--    changelog = "https://gitlab.com/gnutls/libtasn1/-/blob/v${version}/NEWS";
-+    changelog = "https://gitlab.com/gnutls/libtasn1/-/blob/v${finalAttrs.version}/NEWS.md";
-   };
--}
-+})
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
