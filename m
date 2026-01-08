@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zed-editor: 0.217.4 -> 0.218.5
-Date: Thu, 08 Jan 2026 09:32:26 +0000
-Message-ID: <478008.r3638572293@nixpkgs.nixlore.dev>
-In-Reply-To: <478008@nixpkgs.nixlore.dev>
-References: <478008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nas: fix build with gcc15
+Date: Thu, 08 Jan 2026 09:32:33 +0000
+Message-ID: <477733.merged.1767864753@nixpkgs.nixlore.dev>
+In-Reply-To: <477733@nixpkgs.nixlore.dev>
+References: <477733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478008#pullrequestreview-3638572293
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477733
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as df04705f30b02217293ac4770ca313550f743763.
