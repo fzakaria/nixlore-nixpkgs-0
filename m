@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 9.14.5 -> 9.14.6
-Date: Thu, 08 Jan 2026 19:16:53 +0000
-Message-ID: <478172.patch.0b69db9da095@nixpkgs.nixlore.dev>
-In-Reply-To: <478172@nixpkgs.nixlore.dev>
-References: <478172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2026-01-08
+Date: Thu, 08 Jan 2026 19:17:31 +0000
+Message-ID: <478150.c3725307344@nixpkgs.nixlore.dev>
+In-Reply-To: <478150@nixpkgs.nixlore.dev>
+References: <478150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478172/commits/0b69db9da095515abbb2351f944237db14d1764b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478150#issuecomment-3725307344
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snakemake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
-index b531989299cf..236118c73f33 100644
---- a/pkgs/by-name/sn/snakemake/package.nix
-+++ b/pkgs/by-name/sn/snakemake/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "9.14.5";
-+  version = "9.14.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = "snakemake";
-     tag = "v${version}";
--    hash = "sha256-/OUlUT/5Exe24ZqBq8hKN6w5Tf9GV0JUpS6Gam4znm0=";
-+    hash = "sha256-eGHhyMkPnC0QTxwWIWjNqX9fhzhQ3QPRAdboQVWwrRA=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package linux_xanmod_latest --package linux_xanmod`
+Commit: `69d554dbbaf2a8380b10bb65f3d2a9549d7b0e17`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
