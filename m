@@ -1,31 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 4.2.0 -> 4.2.1
-Date: Thu, 08 Jan 2026 14:55:16 +0000
-Message-ID: <477899.c3724241806@nixpkgs.nixlore.dev>
-In-Reply-To: <477899@nixpkgs.nixlore.dev>
-References: <477899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chat-linux: 5.29.23-1 -> 5.39.24-1
+Date: Thu, 08 Jan 2026 14:56:14 +0000
+Message-ID: <477743.c3724246425@nixpkgs.nixlore.dev>
+In-Reply-To: <477743@nixpkgs.nixlore.dev>
+References: <477743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477899#issuecomment-3724241806
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477743#issuecomment-3724246425
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 477743`
+Commit: [`d2e6067246fe492459eb38579a8f789113169cc1`](https://github.com/NixOS/nixpkgs/commit/d2e6067246fe492459eb38579a8f789113169cc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2e6067246fe492459eb38579a8f789113169cc1..pull/477743/head))
+Merge: [`04d4b0a101cd32efc686821aeb8b9247c0ec2f0b`](https://github.com/NixOS/nixpkgs/commit/04d4b0a101cd32efc686821aeb8b9247c0ec2f0b)
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Logs: https://github.com/cterence/nixpkgs-review-gha/actions/runs/20820793453
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-chat-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-chat-linux
