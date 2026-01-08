@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ltpie123" <ltpie123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soft-serve: 0.11.1 -> 0.11.2
+Subject: [PATCH 0/1] crush: 0.22.1 -> 0.31.0
 Date: Thu, 08 Jan 2026 19:04:00 +0000
-Message-ID: <478167.patch.81866f7fa34d@nixpkgs.nixlore.dev>
-In-Reply-To: <478167@nixpkgs.nixlore.dev>
-References: <478167@nixpkgs.nixlore.dev>
+Message-ID: <478168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478167/commits/81866f7fa34dca2ff78594659302f3105f83b607
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478168
+X-GitHub-Login: ltpie123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soft-serve/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Package update for crush.
 
-diff --git a/pkgs/by-name/so/soft-serve/package.nix b/pkgs/by-name/so/soft-serve/package.nix
-index f2fc8c95b723..672ab0487b7c 100644
---- a/pkgs/by-name/so/soft-serve/package.nix
-+++ b/pkgs/by-name/so/soft-serve/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "0.11.1";
-+  version = "0.11.2";
- in
- buildGoModule {
-   pname = "soft-serve";
-@@ -19,10 +19,10 @@ buildGoModule {
-     owner = "charmbracelet";
-     repo = "soft-serve";
-     rev = "v${version}";
--    hash = "sha256-rWLjir4BqeLgwTGpumIoZ+No3bJyqeyrrNJ8da1Ivhg=";
-+    hash = "sha256-FItQus4dAf1/wG+7B3oC5Z/7rv3HG/b7lcbrsW4IUyM=";
-   };
- 
--  vendorHash = "sha256-DBgVcbt2kejtEJSajJh6vS4feT3Lwm+KqUOks55iWIc=";
-+  vendorHash = "sha256-bGtIqdbjkQZD0lOfAOS022gPBGWWzXsjfLbbLwup1/Q=";
- 
-   doCheck = false;
- 
+Changelog: https://github.com/charmbracelet/crush/releases/tag/v0.31.0
+
+Notable changes in 0.31.0:
+- Skills can now be loaded from a general "agents" directory
+- Claude Code support removed (to align with Anthropic ToS)
+- Various UX improvements and bug fixes
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478168
+base-commit: 86a6e0f91932e72fe2e45bbfdb0735e07ba79fed
