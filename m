@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.sipsimple: fix build with gcc15; refactor and modernize
-Date: Thu, 08 Jan 2026 14:47:46 +0000
-Message-ID: <478090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.sipsimple: fix build with gcc15
+Date: Thu, 08 Jan 2026 14:47:47 +0000
+Message-ID: <478090.patch.44b8370794a3@nixpkgs.nixlore.dev>
+In-Reply-To: <478090@nixpkgs.nixlore.dev>
+References: <478090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478090/commits/44b8370794a32501a75d4b3388ffa6000e1e531c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477157.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9ead68152a1782f34fde25bd310b0920fd249ccd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478090
-base-commit: 91e371a660a6d062d7849865f136c910f0dddd87
+ pkgs/development/python-modules/sipsimple/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/sipsimple/default.nix b/pkgs/development/python-modules/sipsimple/default.nix
+index abd560d70175..2b879db6eeed 100644
+--- a/pkgs/development/python-modules/sipsimple/default.nix
++++ b/pkgs/development/python-modules/sipsimple/default.nix
+@@ -49,7 +49,11 @@ let
+         owner = "wernerd";
+         repo = "ZRTPCPP";
+         inherit rev;
+-        hash = "sha256-kJlGPVA+yfn7fuRjXU0p234VcZBAf1MU4gRKuPotfog=";
++        hash = "sha256-pGng1Y9N51nGBpiZbn2NTx4t2NGg4qkmbghTscJVhIA=";
++        postFetch = ''
++          # fix build with gcc15
++          sed -e '9i #include <cstdint>' -i $out/zrtp/EmojiBase32.cpp
++        '';
+       };
+     };
+   };
