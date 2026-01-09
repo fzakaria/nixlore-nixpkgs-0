@@ -1,46 +1,40 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] _64gram: 1.1.88 -> 1.1.93
-Date: Fri, 09 Jan 2026 20:03:01 +0000
-Message-ID: <478508.patch.102393193210@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ayugram-desktop: 6.2.4 -> 6.3.10
+Date: Fri, 09 Jan 2026 20:03:02 +0000
+Message-ID: <478508.patch.d92b51b9c6f2@nixpkgs.nixlore.dev>
 In-Reply-To: <478508@nixpkgs.nixlore.dev>
 References: <478508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478508/commits/102393193210107f776d729532b95b62e3f7d376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478508/commits/d92b51b9c6f2f149dc7edfed53c85592dbb4ea45
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.1.89
-- https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.1.90
-- https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.1.91
-- https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.1.92
-- https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.1.93
-
-(cherry picked from commit 52e66a876db83ab5ea6e8213e0ba5461040fee02)
+Changelog: https://github.com/AyuGram/AyuGramDesktop/releases/tag/v6.3.10
+(cherry picked from commit ec9ac151edc595afd8866b1a3984a9ab945dea97)
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
+ pkgs/by-name/ay/ayugram-desktop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index b96402195205..d0e5002c6115 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -10,13 +10,13 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.1.88";
-+    version = "1.1.93";
+diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+index 1a10f8224352..38a5f7b4f486 100644
+--- a/pkgs/by-name/ay/ayugram-desktop/package.nix
++++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+@@ -12,13 +12,13 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "ayugram-desktop-unwrapped";
+-      version = "6.2.4";
++      version = "6.3.10";
  
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-zC51hlfi4EwqaDBTQev7KAYvQmUMJl1RBWh5/By2GUU=";
-+      hash = "sha256-AwzTmEaN6MsJNq1W+cyAbg+QkYrPaV2LXmt3NzKc/vQ=";
-       fetchSubmodules = true;
-     };
+       src = fetchFromGitHub {
+         owner = "AyuGram";
+         repo = "AyuGramDesktop";
+         tag = "v${finalAttrs.version}";
+-        hash = "sha256-bFGk8lqPlNlaxbrulYe0+8ayj33frctruce3/TZ+W2c=";
++        hash = "sha256-kyxnr246bhxHpDUhhEnraDtHZDnF2uU2tdmfIvPnKHo=";
+         fetchSubmodules = true;
+       };
  
