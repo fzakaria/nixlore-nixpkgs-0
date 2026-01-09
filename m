@@ -1,36 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "rpmcruz" <rpmcruz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: 2.5.8 -> 2.6.0
-Date: Fri, 09 Jan 2026 18:42:16 +0000
-Message-ID: <478062.c3730139818@nixpkgs.nixlore.dev>
-In-Reply-To: <478062@nixpkgs.nixlore.dev>
-References: <478062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exodus: 25.28.4 -> 26.1.5
+Date: Fri, 09 Jan 2026 18:44:50 +0000
+Message-ID: <478488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478062#issuecomment-3730139818
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478488
+X-GitHub-Login: rpmcruz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478062`
-Commit: `ddab0c08f19b06975bff6dab745e61dcfc6311fd`
+This pull request superseeds: https://github.com/NixOS/nixpkgs/pull/478411
+Just a bump on the upstream version to make the package work.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- udiskie
-- udiskie.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- udiskie
-- udiskie.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/478488
+base-commit: 829dbc8e854ea6efe24300b0d9673e21d243f83e
