@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.msgraph-sdk: 1.51.0 -> 1.52.0
-Date: Fri, 09 Jan 2026 09:24:19 +0000
-Message-ID: <478330.c3728037355@nixpkgs.nixlore.dev>
-In-Reply-To: <478330@nixpkgs.nixlore.dev>
-References: <478330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yalexs-ble: 3.2.4 -> 3.2.6
+Date: Fri, 09 Jan 2026 09:24:55 +0000
+Message-ID: <478325.c3728039921@nixpkgs.nixlore.dev>
+In-Reply-To: <478325@nixpkgs.nixlore.dev>
+References: <478325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478330#issuecomment-3728037355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478325#issuecomment-3728039921
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 478330`
-Commit: `3631a9b381c805031989982f6ebaf73a9131016e`
+Command: `nixpkgs-review pr 478325`
+Commit: `038ea563dd7080bf4d49f93b0268839775516b6c`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 7 packages built:
 
-- authentik
-- prowler
-- prowler.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
-- python314Packages.msgraph-sdk
-- python314Packages.msgraph-sdk.dist
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yale
+- home-assistant-component-tests.yalexs_ble
+- python313Packages.yalexs-ble
+- python313Packages.yalexs-ble.dist
+- python314Packages.yalexs-ble
+- python314Packages.yalexs-ble.dist
