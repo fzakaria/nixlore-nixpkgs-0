@@ -1,27 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cowburrs" <cowburrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.24.739 -> 0.24.766
-Date: Fri, 09 Jan 2026 10:53:14 +0000
-Message-ID: <478300.c3728409270@nixpkgs.nixlore.dev>
-In-Reply-To: <478300@nixpkgs.nixlore.dev>
-References: <478300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exo-2: init at 1.1
+Date: Fri, 09 Jan 2026 10:54:58 +0000
+Message-ID: <478309.rc2675738497@nixpkgs.nixlore.dev>
+In-Reply-To: <478309.rc2675397533@nixpkgs.nixlore.dev>
+References: <478309@nixpkgs.nixlore.dev> <478309.rc2675397533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478300#issuecomment-3728409270
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478309#discussion_r2675738497
+X-GitHub-Login: cowburrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purcell wants to merge this PR.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5407,6 +5407,12 @@
+>      githubId = 1573344;
+>      name = "Andrey Pavlov";
+>    };
+> +  cowburrs = {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: purcell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+yes ok will do! uhh i just have to figure out how to amend my original commit and what commit convention to use
