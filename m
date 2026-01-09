@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yalexs-ble: 3.2.4 -> 3.2.6
-Date: Fri, 09 Jan 2026 08:39:54 +0000
-Message-ID: <478325.patch.4598e91e7bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.yalexs-ble: migrate to finalAttrs
+Date: Fri, 09 Jan 2026 08:39:55 +0000
+Message-ID: <478325.patch.038ea563dd70@nixpkgs.nixlore.dev>
 In-Reply-To: <478325@nixpkgs.nixlore.dev>
 References: <478325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478325/commits/4598e91e7bd2ff68d579e6b24a719d52261bc338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478325/commits/038ea563dd7080bf4d49f93b0268839775516b6c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yalexs-ble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index 037df76d0670..2e0f9110601f 100644
+index 2e0f9110601f..b190154ac3eb 100644
 --- a/pkgs/development/python-modules/yalexs-ble/default.nix
 +++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -16,14 +16,14 @@
+@@ -14,7 +14,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "yalexs-ble";
--  version = "3.2.4";
-+  version = "3.2.6";
+   version = "3.2.6";
    pyproject = true;
- 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "bdraco";
      repo = "yalexs-ble";
-     tag = "v${version}";
--    hash = "sha256-BijvtiMAAP2lA43HFrGCt9qd7W2QBlzjfOCC8hhcu0k=";
-+    hash = "sha256-kk9D6433xh4MRbpdJpep7XdEEO0rsEUS3I94iBjQ6kM=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-kk9D6433xh4MRbpdJpep7XdEEO0rsEUS3I94iBjQ6kM=";
    };
  
-   build-system = [ poetry-core ];
+@@ -48,8 +48,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for Yale BLE devices";
+     homepage = "https://github.com/bdraco/yalexs-ble";
+-    changelog = "https://github.com/bdraco/yalexs-ble/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/bdraco/yalexs-ble/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
