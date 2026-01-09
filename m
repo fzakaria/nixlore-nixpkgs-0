@@ -1,32 +1,55 @@
-From: "Ananth Bhaskararaman" <antsub@gmail.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/prometheus-libvirt-exporter: add libvirtd group
-Date: Fri, 09 Jan 2026 14:32:53 +0000
-Message-ID: <478425.patch.42b7af82a5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <478425@nixpkgs.nixlore.dev>
-References: <478425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich-kiosk: 0.28.1 -> 0.30.1
+Date: Fri, 09 Jan 2026 14:33:35 +0000
+Message-ID: <478426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478425/commits/42b7af82a5c9676a7937e6ce41ca284f6640e122
-X-GitHub-Login: ananthb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478426
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the libvirtd group to the exporter's user so it can access the
-libvirt socket.
----
- nixos/modules/services/monitoring/prometheus/exporters.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://github.com/damongolding/immich-kiosk/compare/v0.28.1...v0.30.1
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 2d11e03d07de..d3298742772c 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -324,6 +324,7 @@ let
-           description = "Prometheus ${name} exporter service user";
-           isSystemUser = true;
-           inherit (conf) group;
-+          extraGroups = mkIf (name == "libvirt") [ "libvirtd" ];
-         }
-       );
-       users.groups = mkMerge [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478426
+base-commit: 19bc9bbfa19b77e002d39d7992e5d2650a4333e4
