@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependabot-cli: 1.80.0 -> 1.81.0
-Date: Fri, 09 Jan 2026 22:33:10 +0000
-Message-ID: <478450.r3645770811@nixpkgs.nixlore.dev>
-In-Reply-To: <478450@nixpkgs.nixlore.dev>
-References: <478450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "signal-desktop: determine SOURCE_DATE_EPOCH via git"
+Date: Fri, 09 Jan 2026 22:35:23 +0000
+Message-ID: <478522.r3645775646@nixpkgs.nixlore.dev>
+In-Reply-To: <478522@nixpkgs.nixlore.dev>
+References: <478522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478450#pullrequestreview-3645770811
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478522#pullrequestreview-3645775646
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
