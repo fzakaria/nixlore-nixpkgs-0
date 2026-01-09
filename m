@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slade-unstable: 3.2.9-unstable-2026-01-03 -> 3.2.10-unstable-2026-01-06
-Date: Fri, 09 Jan 2026 10:10:49 +0000
-Message-ID: <478350.patch.3086237f0d28@nixpkgs.nixlore.dev>
-In-Reply-To: <478350@nixpkgs.nixlore.dev>
-References: <478350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pixieditor: 2.0.1.18 -> 2.0.1.19
+Date: Fri, 09 Jan 2026 10:10:56 +0000
+Message-ID: <478351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478350/commits/3086237f0d28d9a3d4cd740272bf083af8ac9770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slade-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478346.
 
-diff --git a/pkgs/by-name/sl/slade-unstable/package.nix b/pkgs/by-name/sl/slade-unstable/package.nix
-index 2106f404ffdb..6c7a972093aa 100644
---- a/pkgs/by-name/sl/slade-unstable/package.nix
-+++ b/pkgs/by-name/sl/slade-unstable/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation {
-   pname = "slade";
--  version = "3.2.9-unstable-2026-01-03";
-+  version = "3.2.10-unstable-2026-01-06";
- 
-   src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
--    rev = "2f67a4aed53fdd97aabfafa103ff120df5f73b3c";
--    hash = "sha256-eb9UBHws9VFcYIc5ONcbjoM56zHKwETUyaSIZBAgRHo=";
-+    rev = "41967633f73a507181b44a1b52694547dcd534d5";
-+    hash = "sha256-6HnhsO9EuZia2ox7edVIade1RZ4ES6zWZkLNwA0PqZ0=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478351
+base-commit: da9707715442afc9d5c139b8ce0c74bb2568ddd0
