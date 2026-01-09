@@ -1,37 +1,28 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armitage: fix build with jdk17 + gradle_8
-Date: Fri, 09 Jan 2026 12:10:20 +0000
-Message-ID: <478322.c3728656103@nixpkgs.nixlore.dev>
-In-Reply-To: <478322@nixpkgs.nixlore.dev>
-References: <478322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.42.0 -> 5.43.0
+Date: Fri, 09 Jan 2026 12:11:50 +0000
+Message-ID: <478348.c3728660815@nixpkgs.nixlore.dev>
+In-Reply-To: <478348@nixpkgs.nixlore.dev>
+References: <478348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478322#issuecomment-3728656103
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478348#issuecomment-3728660815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@vringar wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vringar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vringar is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 478322`
-Commit: [`a9a81d9147efc7e9a92a850df1971bb7a913ba1b`](https://github.com/NixOS/nixpkgs/commit/a9a81d9147efc7e9a92a850df1971bb7a913ba1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9a81d9147efc7e9a92a850df1971bb7a913ba1b..pull/478322/head))
-Merge: [`1b407e3b5ad26fc4f3fa01b8debcf99e6e8b64ee`](https://github.com/NixOS/nixpkgs/commit/1b407e3b5ad26fc4f3fa01b8debcf99e6e8b64ee)
-
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/20846065315
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- armitage
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- armitage
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
