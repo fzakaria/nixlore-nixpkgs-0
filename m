@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.104.3 -> 0.104.4
-Date: Thu, 08 Jan 2026 23:57:51 +0000
-Message-ID: <478184.r3641772367@nixpkgs.nixlore.dev>
-In-Reply-To: <478184@nixpkgs.nixlore.dev>
-References: <478184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.incomfort-client: 0.6.10 -> 0.6.11
+Date: Fri, 09 Jan 2026 00:00:38 +0000
+Message-ID: <478200.merged.1767916838@nixpkgs.nixlore.dev>
+In-Reply-To: <478200@nixpkgs.nixlore.dev>
+References: <478200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478184#pullrequestreview-3641772367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478200
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 5faf22ad0485251b8a11a73590d4a5068ffac548.
