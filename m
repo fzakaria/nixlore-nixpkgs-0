@@ -1,31 +1,27 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: support aarch64-linux, aarch64-darwin
-Date: Fri, 09 Jan 2026 17:46:35 +0000
-Message-ID: <478061.c3729954340@nixpkgs.nixlore.dev>
-In-Reply-To: <478061@nixpkgs.nixlore.dev>
-References: <478061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: fix Japanese text selection with patched luajit
+Date: Fri, 09 Jan 2026 17:46:58 +0000
+Message-ID: <478448.rc2677077666@nixpkgs.nixlore.dev>
+In-Reply-To: <478448.patch.c705c325bd9a@nixpkgs.nixlore.dev>
+References: <478448@nixpkgs.nixlore.dev> <478448.patch.c705c325bd9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478061#issuecomment-3729954340
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#discussion_r2677077666
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ko/koreader/package.nix b/pkgs/by-name/ko/koreader/package.nix
+> @@ -70,9 +69,14 @@ stdenv.mkDerivation {
+> [...]
+>    ''
+> +  # Fix shebang
+> +  + ''
+> +    substituteInPlace $out/lib/koreader/reader.lua \
+> +      --replace-fail '#!/usr/lib/koreader/luajit' '#!'"$out"'/lib/koreader/luajit'
+> +  ''
+>    # Link required binaries
+> +  # Use embedded LuaJIT
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478061`
-Commit: `7288285b089d9b576fca2dd37c048f0f6bfc6c4d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- xyce
-- xyce-parallel
-- xyce-parallel.doc
-- xyce.doc
+why use embedded luajit ?
