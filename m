@@ -1,48 +1,39 @@
-From: "stdclair" <stdclair@users.noreply.github.com>
+From: "Sinclair Mosley" <sinclairjmosley@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli: fix ripgrep path
-Date: Fri, 09 Jan 2026 05:39:41 +0000
-Message-ID: <478302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli: fix ripgrep path
+Date: Fri, 09 Jan 2026 05:39:42 +0000
+Message-ID: <478302.patch.6c1a7d4d0a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <478302@nixpkgs.nixlore.dev>
+References: <478302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478302/commits/6c1a7d4d0a2a5ff8f3a9061b4c3fae8d76a1eab9
 X-GitHub-Login: stdclair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes the `gemini-cli` package to use `ripgrep` from `nixpkgs` rather than that returned by `ensureRgPath()`, which would always download `ripgrep` from the internet.
+Previously, this package relied on `ensureRgPath()` to locate a bundled
+`ripgrep` binary. This caused runtime failures in the `SearchText` tool
+on NixOS (specifically observed on aarch64-linux), as the bundled binary is
+dynamically linked and lacks required libraries.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This change substitutes `gemini-cli`'s internal binary resolution (`ensureRgPath()`) with the absolute path to `ripgrep`'s binary in the Nix store .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478302
-base-commit: 9abe8054c905c81156e978f7e1f34aa14792b47e
+ pkgs/by-name/ge/gemini-cli/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+index f59751df35a5..514822ec203d 100644
+--- a/pkgs/by-name/ge/gemini-cli/package.nix
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -50,6 +50,10 @@ buildNpmPackage (finalAttrs: {
+     # Remove node-pty dependency from packages/core/package.json
+     ${jq}/bin/jq 'del(.optionalDependencies."node-pty")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
+ 
++    # Fix ripgrep path for SearchText; ensureRgPath() on its own may return the path to a dynamically-linked ripgrep binary without required libraries
++    substituteInPlace packages/core/src/tools/ripGrep.ts \
++      --replace-fail "await ensureRgPath();" "'${lib.getExe ripgrep}';"
++
+     # Ideal method to disable auto-update
+     sed -i '/disableAutoUpdate: {/,/}/ s/default: false/default: true/' packages/cli/src/config/settingsSchema.ts
+ 
