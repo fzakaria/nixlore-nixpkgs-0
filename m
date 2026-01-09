@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.21.4 -> 0.21.5
-Date: Fri, 09 Jan 2026 18:46:34 +0000
-Message-ID: <478469.merged.1767984394@nixpkgs.nixlore.dev>
-In-Reply-To: <478469@nixpkgs.nixlore.dev>
-References: <478469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: 2.5.8 -> 2.6.0
+Date: Fri, 09 Jan 2026 18:47:01 +0000
+Message-ID: <478062.r3645164981@nixpkgs.nixlore.dev>
+In-Reply-To: <478062@nixpkgs.nixlore.dev>
+References: <478062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478062#pullrequestreview-3645164981
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e70c0539d6ce357677f872052a0ac412aa1cfec1.
+Approved.
+
+LGTM still functions but see a bug that should probably be fixed upstream 
+
+```bash
+Traceback (most recent call last):
+  File "/nix/store/nrsqvn85w7n5f6hjzgsp09k6ixmwjai6-udiskie-2.6.0/lib/python3.13/site-packages/udiskie/appindicator.py", line 60, in _on_show
+    self._update_menu()
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'AppIndicatorIcon' object has no attribute '_update_menu'. Did you mean: 'update_menu'?
+```
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
