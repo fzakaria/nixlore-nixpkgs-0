@@ -1,78 +1,36 @@
 From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] deckboard: init at 3.1.4
-Date: Fri, 09 Jan 2026 13:31:00 +0000
-Message-ID: <478413.patch.6b53e8e30a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add guildedthorn
+Date: Fri, 09 Jan 2026 13:31:01 +0000
+Message-ID: <478413.patch.f8a082b6af73@nixpkgs.nixlore.dev>
 In-Reply-To: <478413@nixpkgs.nixlore.dev>
 References: <478413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478413/commits/6b53e8e30a6d4226714f41935d6b90b22e895d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478413/commits/f8a082b6af736e2691db31e98514c1e18181d784
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/deckboard/package.nix | 53 +++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/de/deckboard/package.nix
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/de/deckboard/package.nix b/pkgs/by-name/de/deckboard/package.nix
-new file mode 100644
-index 000000000000..0f4e4d824451
---- /dev/null
-+++ b/pkgs/by-name/de/deckboard/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+  makeWrapper,
-+  nix-update-script,
-+  ...
-+}:
-+appimageTools.wrapType2 rec {
-+  pname = "deckboard";
-+  version = "3.1.4";
-+  src = fetchurl {
-+    url = "https://github.com/rivafarabi/deckboard/releases/download/v${version}/Deckboard-${version}.AppImage";
-+    hash = "sha256-BNrpxI7c7o5Tx6RhbwNUnqs9Yax64dj3flMQnOw5BK8=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 700be9716f53..ef660ea0906a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9994,6 +9994,13 @@
+     githubId = 9705357;
+     name = "Guillaume Bouchard";
+   };
++  guildedthorn = {
++    name = "Jamie Duddleston";
++    email = "admin@guildedthorn.com";
++    github = "GuildedThorn";
++    githubId = 34840091;
++    keys = [ { fingerprint = "3E2A D2D2 A175 671C 2924  D74E CDDB 953C D893 FC5C"; } ];
 +  };
-+
-+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+  '';
-+
-+  extraBwrapArgs = [
-+    "--bind-try /etc/nixos/ /etc/nixos/"
-+  ];
-+
-+  extraPkgs =
-+    pkgs: with pkgs; [
-+      unzip
-+      autoPatchelfHook
-+      asar
-+      (buildPackages.wrapGAppsHook3.override { inherit makeWrapper; })
-+    ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A Stream-deck alternative that turns tablet devices into a stream deck";
-+    homepage = "https://deckboard.app/";
-+    changelog = "https://github.com/rivafarabi/deckboard/releases/tag/v${version}";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [
-+      eveeifyeve
-+      guildedthorn
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "deckboard";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+   guilhermenl = {
+     email = "acc.guilhermenl@gmail.com";
+     github = "guilherme-n-l";
