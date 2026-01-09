@@ -1,60 +1,24 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 1.4.0 -> 1.4.1
+Subject: [PATCH 0/1] [Backport release-25.11] workflows/lint: require to contain a colon with a whitespace
 Date: Fri, 09 Jan 2026 10:57:12 +0000
-Message-ID: <478366.patch.c1dcc5a40dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <478366@nixpkgs.nixlore.dev>
-References: <478366@nixpkgs.nixlore.dev>
+Message-ID: <478367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478366/commits/c1dcc5a40dd08c5a04107b6436a770acb452db7e
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v1.4.1
-Diff: https://github.com/Automattic/harper/compare/v1.4.0...v1.4.1
----
- .../vscode/extensions/elijah-potter.harper/default.nix      | 2 +-
- pkgs/by-name/ha/harper/package.nix                          | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478326.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-index 66aa1d259dd0..5ed345e04dac 100644
---- a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
-@@ -13,7 +13,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     name = "harper";
-     publisher = "elijah-potter";
-     version = harper.version;
--    hash = "sha256-6aR9A2hZMtIIiaJinWUSyJBGAt4Dd9C+r70K6W4K3DA";
-+    hash = "sha256-9deNEjrt8+PGqdF8WH+nh/K7ypG35GRHSW1nYD8LMdU=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index 3fa21cf23e15..e67ea3f24b74 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "harper";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JHefzppRB8OmnSH0zAUZTFyBt8sgam4QBfAoZRurYYg=";
-+    hash = "sha256-dJd/+9cFT7SVxTg3igJSC3lbOZcVIwjgGtiB+zPVUFU=";
-   };
- 
-   buildAndTestSubdir = "harper-ls";
- 
--  cargoHash = "sha256-XjE+CXJ25/VfDhkElv+fNDgjBJ2rLeFpnUC/DG8hXAk=";
-+  cargoHash = "sha256-cc8TR+AJbnmzIBNykw1gh6nkuPZWZ7GsGdq06THlh1s=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478367
+base-commit: f5c624ebaa9b408e3e164d024a6aaa4611642b7b
