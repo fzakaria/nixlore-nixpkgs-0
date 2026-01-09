@@ -1,56 +1,59 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechatScripts.wee-slack: 2.11.0 -> 2.11.0-unstable-2026-01-07
-Date: Fri, 09 Jan 2026 12:00:07 +0000
-Message-ID: <478384.patch.12b5e103fe76@nixpkgs.nixlore.dev>
-In-Reply-To: <478384@nixpkgs.nixlore.dev>
-References: <478384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc966DebianBinary: Fix download
+Date: Fri, 09 Jan 2026 12:01:01 +0000
+Message-ID: <478385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478384/commits/12b5e103fe76e0dc4f19cb2b956b906756969470
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478385
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wee-slack/wee-slack/compare/v2.11.0...08a9cd05d482772e79d879e0b99ddd66a94d979d
+Add `snapshot.debian.org` as fallback url.
 
-Fixes compat with Slack APIs after yesterdays breaking changes, patches
-would not apply cleanly.
+https://github.com/NixOS/nixpkgs/pull/478128#issuecomment-3728553952
 
-(cherry picked from commit 6a93f59a5f0d218a0f8de494e1bb6ab4487520d1)
+Tested via: `pkgsCross.ppc64-elfv1.haskell.compiler.ghc966DebianBinary.src`
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../networking/irc/weechat/scripts/wee-slack/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-index 8fa2e35de506..907be0dd6962 100644
---- a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-@@ -7,15 +7,15 @@
-   python3Packages,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "wee-slack";
--  version = "2.11.0";
-+  version = "2.11.0-unstable-2026-01-07";
- 
-   src = fetchFromGitHub {
-     repo = "wee-slack";
-     owner = "wee-slack";
--    rev = "v${version}";
--    sha256 = "sha256-xQO/yi4pJSnO/ldzVQkC7UhAfpy57xzO58NV7KZm4E8=";
-+    rev = "08a9cd05d482772e79d879e0b99ddd66a94d979d";
-+    hash = "sha256-9S8XI+ZSzXcWOQbH6hxZ3N8VEczRE0+xxh5w9dqTL00=";
-   };
- 
-   patches = [
-@@ -25,7 +25,6 @@ stdenv.mkDerivation rec {
-           name = "wee-slack-env";
-           paths = with python3Packages; [
-             websocket-client
--            six
-           ];
-         }
-       }/${python3Packages.python.sitePackages}";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478385
+base-commit: fe3f1d03ab3884ff0187d6c11027d0842ba6319f
