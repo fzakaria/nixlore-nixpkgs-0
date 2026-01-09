@@ -1,15 +1,16 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_6.4.3_=E2=86=92_7.1.1?=
-Date: Thu, 08 Jan 2026 19:17:53 +0000
-Message-ID: <462424.c3725308566@nixpkgs.nixlore.dev>
-In-Reply-To: <462424@nixpkgs.nixlore.dev>
-References: <462424@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox: VBoxManage list subcommands "hostonlyifs" and "bridgeifs" do not work
+Date: Fri, 09 Jan 2026 12:07:09 +0000
+Message-ID: <462312.c3728646305@nixpkgs.nixlore.dev>
+In-Reply-To: <462312@nixpkgs.nixlore.dev>
+References: <462312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462424#issuecomment-3725308566
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462312#issuecomment-3728646305
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-890M works in 6.4.3
+related https://github.com/RIPE-NCC/bgp-security-lab/issues/9
+I think kvm support might be the cause of this error, I'll try after vbox without kvm support recompiled...
