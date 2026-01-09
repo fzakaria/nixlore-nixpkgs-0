@@ -1,62 +1,56 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update vsrocq
-Date: Fri, 09 Jan 2026 15:06:17 +0000
-Message-ID: <478436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rocqPackages.vsrocq-language-server: 2.3.3 -> 2.3.4
+Date: Fri, 09 Jan 2026 15:06:18 +0000
+Message-ID: <478436.patch.e6b89d18493b@nixpkgs.nixlore.dev>
+In-Reply-To: <478436@nixpkgs.nixlore.dev>
+References: <478436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478436/commits/e6b89d18493ba565706b1d501951e82f4fbdd16f
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit messages for details of changes:
-
-- First commit is a simple update of vsrocq-language-server (catching up with the update of the VsRocq extension already made in #467514).
-- The second commit reverts the update to vscoq-language-server from #460186 which broke the package (`vscoq-language-server` should actually be kept frozen at the last version before the renaming, this will also match the version of the frozen / deprecated `maximedenes.vscoq` VS Code extension).
-- The third commit is cosmetic: it updates the references to the VsCoq/VsRocq GitHub repository.
-- The last commit adds `vsrocq-language-server` to the `coqPackages` collection. There is no reason for the package not to be listed there. And in fact, despite its name, it actually still depends on `coq`.
-
-cc @CohenCyril for review
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Catch up with update of VS Code extension already done in #467514.
 ---
+ pkgs/applications/editors/vscode/extensions/default.nix     | 1 +
+ .../rocq-modules/vsrocq-language-server/default.nix         | 6 ++++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478436
-base-commit: 6a758e1182472360ea18946eb064fef36041d744
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index dff3b671517b..f44580b09b73 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3939,6 +3939,7 @@ let
+         mktplcRef = {
+           publisher = "rocq-prover";
+           name = "vsrocq";
++          # When updating the version here, also update the language server vsrocq-language-server
+           version = "2.3.4";
+           hash = "sha256-2zYoCUtyhboQt68UJEmWOvrTrIOV2QmpaXU5mUhJfsA=";
+         };
+diff --git a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
+index aad1e3efecf7..cca7484e7d46 100644
+--- a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
++++ b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
+@@ -16,8 +16,8 @@ let
+       case = case: out: { inherit case out; };
+     in
+     lib.switch rocq-core.rocq-version [
+-      (case (lib.versions.range "8.18" "9.1") "2.3.3")
+-      (case (lib.versions.range "8.18" "9.1") "2.3.0")
++      # When updating the default version here, also update the VsRocq VS Code extension
++      (case (lib.versions.range "8.18" "9.1") "2.3.4")
+     ] null;
+   location = {
+     domain = "github.com";
+@@ -29,6 +29,8 @@ let
+     release."2.3.0".sha256 = "sha256-BZLxcCmSGFf04eUmlJXnyxmg4hTwpFaPaIik4VD444M=";
+     release."2.3.3".rev = "v2.3.3";
+     release."2.3.3".sha256 = "sha256-wgn28wqWhZS4UOLUblkgXQISgLV+XdSIIEMx9uMT/ig=";
++    release."2.3.4".rev = "v2.3.4";
++    release."2.3.4".sha256 = "sha256-v1hQjE8U1o2VYOlUjH0seIsNG+NrMNZ8ixt4bQNyGvI=";
+     inherit location;
+   };
+   fetched = fetch (if version != null then version else defaultVersion);
