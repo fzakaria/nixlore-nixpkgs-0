@@ -1,19 +1,28 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpris: 1.1 -> 1.2
-Date: Fri, 09 Jan 2026 23:53:00 +0000
-Message-ID: <478494.r3645968643@nixpkgs.nixlore.dev>
-In-Reply-To: <478494@nixpkgs.nixlore.dev>
-References: <478494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-{office,nx}: 1228 -> 1230
+Date: Fri, 09 Jan 2026 23:54:30 +0000
+Message-ID: <478451.c3731038252@nixpkgs.nixlore.dev>
+In-Reply-To: <478451@nixpkgs.nixlore.dev>
+References: <478451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478494#pullrequestreview-3645968643
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478451#issuecomment-3731038252
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Built fine on x86_64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+Command: `nixpkgs-review pr 478451`
+Commit: `99e1a1602345e120bfbd4a101d06b9968a70d393`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- softmaker-office
+- softmaker-office-nx
