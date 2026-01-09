@@ -1,29 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] relibc: init
-Date: Fri, 09 Jan 2026 15:01:21 +0000
-Message-ID: <475237.rc2676516942@nixpkgs.nixlore.dev>
-In-Reply-To: <475237@nixpkgs.nixlore.dev>
-References: <475237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 2 - 2025-12-27
+Date: Fri, 09 Jan 2026 15:01:59 +0000
+Message-ID: <475079.c3729273796@nixpkgs.nixlore.dev>
+In-Reply-To: <475079@nixpkgs.nixlore.dev>
+References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#discussion_r2676516942
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079#issuecomment-3729273796
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/redox-os/relibc/default.nix b/pkgs/os-specific/redox-os/relibc/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  rust-cbindgen,
-> +  expect,
-> +  stdenv,
-> +  fetchFromGitLab,
-> +}:
-> +rustPlatform.buildRustPackage {
-> +  pname = "relibc";
-> +  version = "0.2.5";
-
-```suggestion
-  version = "0.2.5-unstable-2025-12-29";
-```
+Still thousands of darwin-specific regressions.  (some of them probably impure, likely triggered by OS update and not by changes here)
