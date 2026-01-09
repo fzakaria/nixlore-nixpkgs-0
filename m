@@ -1,46 +1,42 @@
-From: "Federico Beffa" <beffa@fbengineering.ch>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: fix multipages scan
-Date: Fri, 09 Jan 2026 15:46:39 +0000
-Message-ID: <478447.patch.6275544d08c7@nixpkgs.nixlore.dev>
-In-Reply-To: <478447@nixpkgs.nixlore.dev>
-References: <478447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deckboard: init at 3.1.4
+Date: Fri, 09 Jan 2026 15:47:15 +0000
+Message-ID: <478413.c3729461009@nixpkgs.nixlore.dev>
+In-Reply-To: <478413@nixpkgs.nixlore.dev>
+References: <478413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478447/commits/6275544d08c73d8e20f9f39086c22be406d3761f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478413#issuecomment-3729461009
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25307e756c3956e7181acdf0efcb769ad733e8ad)
----
- pkgs/applications/graphics/sane/backends/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 361ba67a2678..02dd36e23d7e 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -52,13 +52,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-e7Wjda+CobYatblvVCGkMAO2aWrdSCp7q+qIEGnGDCY=";
-   };
- 
--  # Fix hangs in tests, hopefully
--  # FIXME: remove in next release
-   patches = [
-+    # Fix hangs in tests, hopefully
-+    # FIXME: remove in next release
-     (fetchpatch {
-       url = "https://gitlab.com/sane-project/backends/-/commit/8acc267d5f4049d8438456821137ae56e91baea9.patch";
-       hash = "sha256-IyupDeH1MPvEBnGaUzBbCu106Gp7zXxlPGFAaiiINQI=";
-     })
-+    # Fix multipages scanning
-+    # https://gitlab.com/sane-project/backends/-/merge_requests/883
-+    (fetchpatch {
-+      url = "https://gitlab.com/sane-project/backends/-/commit/fbf80b0fc1d262ed40d4b49dd53c14707083ef60.patch";
-+      hash = "sha256-9KKTr7p1vCgvGr6hFY83K5gbL7Ilm4Uzc86JIxv+ahI=";
-+      revert = true;
-+    })
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478413`
+Commit: [`f8a082b6af736e2691db31e98514c1e18181d784`](https://github.com/NixOS/nixpkgs/commit/f8a082b6af736e2691db31e98514c1e18181d784) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8a082b6af736e2691db31e98514c1e18181d784..pull/478413/head))
+Merge: [`c64965cdd5b3e825e36ad8fe68442a65a2fc8875`](https://github.com/NixOS/nixpkgs/commit/c64965cdd5b3e825e36ad8fe68442a65a2fc8875)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/20856923684
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deckboard
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
