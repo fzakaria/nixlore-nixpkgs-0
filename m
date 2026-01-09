@@ -1,19 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: 1.66.0 -> 1.66.2
-Date: Fri, 09 Jan 2026 07:13:06 +0000
-Message-ID: <478308.r3642676047@nixpkgs.nixlore.dev>
-In-Reply-To: <478308@nixpkgs.nixlore.dev>
-References: <478308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.739 -> 0.24.766
+Date: Fri, 09 Jan 2026 07:13:19 +0000
+Message-ID: <478300.r3642676600@nixpkgs.nixlore.dev>
+In-Reply-To: <478300@nixpkgs.nixlore.dev>
+References: <478300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478308#pullrequestreview-3642676047
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478300#pullrequestreview-3642676600
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
