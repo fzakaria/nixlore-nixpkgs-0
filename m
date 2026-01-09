@@ -1,17 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "JochenMan" <JochenMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] radicle-httpd: 0.20.0 -> 0.22.0, modernize, adopt
-Date: Fri, 09 Jan 2026 08:01:14 +0000
-Message-ID: <476850.r3642800882@nixpkgs.nixlore.dev>
-In-Reply-To: <476850@nixpkgs.nixlore.dev>
-References: <476850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo: 18.0 -> 19.0
+Date: Fri, 09 Jan 2026 08:19:32 +0000
+Message-ID: <476927.c3727703550@nixpkgs.nixlore.dev>
+In-Reply-To: <476927@nixpkgs.nixlore.dev>
+References: <476927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476850#pullrequestreview-3642800882
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476927#issuecomment-3727703550
+X-GitHub-Login: JochenMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please keep odoo 18 as odoo_18 arround
 
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+I kept it as odoo18, dropping the underscore, for consistency with `pkgs/by-name/od/odoo17`, which already exists.
