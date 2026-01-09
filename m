@@ -1,48 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Cinnamon updates 2026-01-09
-Date: Fri, 09 Jan 2026 14:02:42 +0000
-Message-ID: <478420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] folder-color-switcher: 1.7.0 -> 1.7.1
+Date: Fri, 09 Jan 2026 14:02:43 +0000
+Message-ID: <478420.patch.62a01a9ca20b@nixpkgs.nixlore.dev>
+In-Reply-To: <478420@nixpkgs.nixlore.dev>
+References: <478420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478420/commits/62a01a9ca20b7288cf0b14f27b48fa65ceebfd1e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only translation updates.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/linuxmint/folder-color-switcher/compare/c528788f05697d1e176df4f869d64bcebbab1528...856f6f27dfa48ee1ac8d7ec40333e3f892458067
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478420
-base-commit: 566d32c388a236e8ffdda6c438f56ccf57c3bbab
+ pkgs/by-name/fo/folder-color-switcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
+index d8615d606c93..3e5be59d577e 100644
+--- a/pkgs/by-name/fo/folder-color-switcher/package.nix
++++ b/pkgs/by-name/fo/folder-color-switcher/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "folder-color-switcher";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "folder-color-switcher";
+     # They don't really do tags, this is just a named commit.
+-    rev = "c528788f05697d1e176df4f869d64bcebbab1528";
+-    hash = "sha256-RSIiNjoU2Qk+0ACirUeo+VSfpjQ8NNJqmKKASD7RZXs=";
++    rev = "856f6f27dfa48ee1ac8d7ec40333e3f892458067";
++    hash = "sha256-nNH8/MIgVk7Y9YyGfN1jjdGJ4DruXu2Lg8+GjQnIggM=";
+   };
+ 
+   nativeBuildInputs = [
