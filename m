@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-fortran: 9.1.0 -> 9.2.0
-Date: Fri, 09 Jan 2026 10:35:02 +0000
-Message-ID: <478356.patch.a67b50812c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <478356@nixpkgs.nixlore.dev>
-References: <478356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: 0.696.2 -> 0.731.1
+Date: Fri, 09 Jan 2026 10:35:05 +0000
+Message-ID: <478214.c3728340328@nixpkgs.nixlore.dev>
+In-Reply-To: <478214@nixpkgs.nixlore.dev>
+References: <478214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478356/commits/a67b50812c2d284bfb3ea4963cf530b6d52df790
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478214#issuecomment-3728340328
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/json-fortran/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/js/json-fortran/package.nix b/pkgs/by-name/js/json-fortran/package.nix
-index 039f864779c9..c92f24d2ce4e 100644
---- a/pkgs/by-name/js/json-fortran/package.nix
-+++ b/pkgs/by-name/js/json-fortran/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "json-fortran";
--  version = "9.1.0";
-+  version = "9.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "jacobwilliams";
-     repo = "json-fortran";
-     rev = version;
--    hash = "sha256-MumYG9kfbtIMT0BQzHF2jZRT1yAUkfbQ/I0/LqRKnKk=";
-+    hash = "sha256-DjNBB1qYXZcUSvjcWqunFeI275F3YojRDCRf61pIkYs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478214`
+Commit: [`7f3298bfdf1ae709ba38ef58e6ccdab98b31631b`](https://github.com/NixOS/nixpkgs/commit/7f3298bfdf1ae709ba38ef58e6ccdab98b31631b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f3298bfdf1ae709ba38ef58e6ccdab98b31631b..pull/478214/head))
+Merge: [`eb5915f57bb7d6913fad9788505c808c1fcd269d`](https://github.com/NixOS/nixpkgs/commit/eb5915f57bb7d6913fad9788505c808c1fcd269d)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/20848717146
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.augment.vscode-augment
