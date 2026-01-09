@@ -1,33 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-slplugins: init at 1.1.0
-Date: Fri, 09 Jan 2026 00:22:51 +0000
-Message-ID: <478181.r3641831396@nixpkgs.nixlore.dev>
-In-Reply-To: <478181@nixpkgs.nixlore.dev>
-References: <478181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.119.1 -> 3.120
+Date: Fri, 09 Jan 2026 00:23:12 +0000
+Message-ID: <478237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478181#pullrequestreview-3641831396
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #478199.
 
-Runs!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478181`
-Commit: `47288ade450faec2f872f959d5e962670c2a4a57`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- socalabs-slplugins
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/478237
+base-commit: cc404baae36fe1c24e481c4b7831cedc41ef5e08
