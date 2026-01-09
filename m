@@ -1,17 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genact: 1.4.2 -> 1.5.0
-Date: Fri, 09 Jan 2026 19:58:53 +0000
-Message-ID: <478183.r3645403229@nixpkgs.nixlore.dev>
-In-Reply-To: <478183@nixpkgs.nixlore.dev>
-References: <478183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.m2crypto : 0.45.1 -> 0.46.2 (python 3.14 support)
+Date: Fri, 09 Jan 2026 19:59:37 +0000
+Message-ID: <478186.rc2677467537@nixpkgs.nixlore.dev>
+In-Reply-To: <478186.patch.7a56d3e42b1e@nixpkgs.nixlore.dev>
+References: <478186@nixpkgs.nixlore.dev> <478186.patch.7a56d3e42b1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478183#pullrequestreview-3645403229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478186#discussion_r2677467537
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
+> @@ -11,16 +11,17 @@
+> [...]
+>  
+> -  disabled = pythonOlder "3.7";
+> -
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-0PyBqIKO2/QwhDKzBAvwa7JrrZWruefUaQthGFUeduw=";
+> +  src = fetchFromGitLab {
+> +    inherit (finalAttrs) pname version;
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I this even used?
