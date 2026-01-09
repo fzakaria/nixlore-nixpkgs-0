@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tw-360vier" <tw-360vier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: skip failing test on aarch64-darwin
-Date: Fri, 09 Jan 2026 09:37:40 +0000
-Message-ID: <478337.merged.1767951460@nixpkgs.nixlore.dev>
-In-Reply-To: <478337@nixpkgs.nixlore.dev>
-References: <478337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 2.2.44 -> 2.3.29, auto-update vscodeVersion and save to sources.json
+Date: Fri, 09 Jan 2026 09:38:56 +0000
+Message-ID: <478227.c3728098694@nixpkgs.nixlore.dev>
+In-Reply-To: <478227@nixpkgs.nixlore.dev>
+References: <478227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478337
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478227#issuecomment-3728098694
+X-GitHub-Login: tw-360vier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c5604c916e764e85bac089274b27a6f1b619073.
+I can confirm that it builds and runs on x86_64-linux :+1:
