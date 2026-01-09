@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: support aarch64-linux, aarch64-darwin
-Date: Fri, 09 Jan 2026 18:09:57 +0000
-Message-ID: <478061.c3730030353@nixpkgs.nixlore.dev>
-In-Reply-To: <478061@nixpkgs.nixlore.dev>
-References: <478061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxysql: Drop maintenance
+Date: Fri, 09 Jan 2026 18:10:09 +0000
+Message-ID: <478477.merged.1767982209@nixpkgs.nixlore.dev>
+In-Reply-To: <478477@nixpkgs.nixlore.dev>
+References: <478477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478061#issuecomment-3730030353
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478477
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you actually check that it builds on aarch64-linux? I have no access to such a machine.
+Merged into master as 0d1e61f7ba377563e1428ccc88aada1b82694f92.
