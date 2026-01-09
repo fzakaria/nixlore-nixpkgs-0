@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ruuvitag-ble: 0.3.0 -> 0.4.0
-Date: Fri, 09 Jan 2026 20:32:02 +0000
-Message-ID: <478500.c3730480039@nixpkgs.nixlore.dev>
-In-Reply-To: <478500@nixpkgs.nixlore.dev>
-References: <478500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-fortran: 9.1.0 -> 9.2.0
+Date: Fri, 09 Jan 2026 20:32:15 +0000
+Message-ID: <478356.merged.1767990735@nixpkgs.nixlore.dev>
+In-Reply-To: <478356@nixpkgs.nixlore.dev>
+References: <478356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478500#issuecomment-3730480039
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478356
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478500`
-Commit: `22f6ab5de632cbfab6a7c243b3fee6f6a0f45e5c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.ruuvitag_ble
-- python313Packages.ruuvitag-ble
-- python313Packages.ruuvitag-ble.dist
-- python314Packages.ruuvitag-ble
-- python314Packages.ruuvitag-ble.dist
+Merged into master as 45b6eed48d6448ba2b504752ba38342a2f169e70.
