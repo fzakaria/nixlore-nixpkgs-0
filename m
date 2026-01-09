@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indilib: 2.1.6 -> 2.1.9; indi-3rdparty: 2.1.6.2 -> 2.1.9
-Date: Thu, 08 Jan 2026 21:34:58 +0000
-Message-ID: <472825.c3725939083@nixpkgs.nixlore.dev>
-In-Reply-To: <472825@nixpkgs.nixlore.dev>
-References: <472825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x2t: 9.1.0 -> 9.2.1
+Date: Fri, 09 Jan 2026 02:23:46 +0000
+Message-ID: <472732.merged.1767925426@nixpkgs.nixlore.dev>
+In-Reply-To: <472732@nixpkgs.nixlore.dev>
+References: <472732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472825#issuecomment-3725939083
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472732
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need to disable some more things for darwin:
-
-> indilib> no installcheck target in Makefile, doing nothing
+Merged into master as 5e354f184f9008c259e684842bec271f26443b6e.
