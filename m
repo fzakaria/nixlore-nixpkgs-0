@@ -1,15 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.119.1 -> 3.120
-Date: Fri, 09 Jan 2026 00:06:23 +0000
-Message-ID: <478199.merged.1767917183@nixpkgs.nixlore.dev>
-In-Reply-To: <478199@nixpkgs.nixlore.dev>
-References: <478199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caio: 0.9.22 -> 0.9.25 (python 3.14 support)
+Date: Fri, 09 Jan 2026 00:06:53 +0000
+Message-ID: <478233.c3726447051@nixpkgs.nixlore.dev>
+In-Reply-To: <478233@nixpkgs.nixlore.dev>
+References: <478233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478199
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478233#issuecomment-3726447051
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ad216037dc8cae5584e4459c6c88403a5a0528b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478233`
+Commit: `44a309fd9e94f6aa2502c010d82a04dd0801186b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- python313Packages.aiofile
+- python313Packages.aiofile.dist
+- python313Packages.caio
+- python313Packages.caio.dist
+- python313Packages.nonbloat-db
+- python313Packages.nonbloat-db.dist
+- python313Packages.velbus-aio
+- python313Packages.velbus-aio.dist
+- python314Packages.aiofile
+- python314Packages.aiofile.dist
+- python314Packages.caio
+- python314Packages.caio.dist
+- python314Packages.nonbloat-db
+- python314Packages.nonbloat-db.dist
