@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: 9.0.0 -> 9.0.0-unstable-2022-11-20
-Date: Fri, 09 Jan 2026 03:16:34 +0000
-Message-ID: <478273.closed.1767928594@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 03:16:35 +0000
+Message-ID: <478273.reopened.1767928595@nixpkgs.nixlore.dev>
 In-Reply-To: <478273@nixpkgs.nixlore.dev>
 References: <478273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
