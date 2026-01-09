@@ -1,15 +1,41 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellycon: 0.8.3 -> 0.9.1
-Date: Fri, 09 Jan 2026 23:10:36 +0000
-Message-ID: <476472.c3730908178@nixpkgs.nixlore.dev>
-In-Reply-To: <476472@nixpkgs.nixlore.dev>
-References: <476472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caprine: 2.60.3 -> 2.61.0
+Date: Fri, 09 Jan 2026 23:11:50 +0000
+Message-ID: <476158.c3730913339@nixpkgs.nixlore.dev>
+In-Reply-To: <476158@nixpkgs.nixlore.dev>
+References: <476158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476472#issuecomment-3730908178
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476158#issuecomment-3730913339
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester did you test this?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476158`
+Commit: `985c870231a926578cd6d77fe812444f4ab2ef8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- caprine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- caprine
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- caprine
