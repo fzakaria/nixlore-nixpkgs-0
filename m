@@ -1,17 +1,31 @@
-From: "cowburrs" <cowburrs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] exo 2: init at 1.1
-Date: Fri, 09 Jan 2026 05:18:52 +0000
-Message-ID: <478295.c3727232274@nixpkgs.nixlore.dev>
-In-Reply-To: <478295@nixpkgs.nixlore.dev>
-References: <478295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.8.1 -> 3.8.2
+Date: Fri, 09 Jan 2026 05:18:57 +0000
+Message-ID: <478293.c3727232385@nixpkgs.nixlore.dev>
+In-Reply-To: <478293@nixpkgs.nixlore.dev>
+References: <478293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478295#issuecomment-3727232274
-X-GitHub-Login: cowburrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478293#issuecomment-3727232385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! this is my first pull request, I've added my name to the maintainers-list.nix, and i created an exo_2/package.nix. What I've looked at other packages, specifically karla, and almost drag and dropped everything. heres to hoping exo 2 is added to the package list. 
+@Moraxyc wants to merge this PR.
 
-I've read through most of the pkgs/README and the maintainers/README (I might've missed some), if theres any problems please let me know. thanks in advance and nixos is such a blessing on this earth another thanks for doing it guys :3
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
