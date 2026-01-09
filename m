@@ -1,35 +1,29 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] various: migrate callPackage to by-name
-Date: Fri, 09 Jan 2026 20:23:53 +0000
-Message-ID: <446807.c3730458383@nixpkgs.nixlore.dev>
-In-Reply-To: <446807@nixpkgs.nixlore.dev>
-References: <446807@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 20:28:40 +0000
+Message-ID: <446807.rc2677535481@nixpkgs.nixlore.dev>
+In-Reply-To: <446807.patch.e9bd3931c33f@nixpkgs.nixlore.dev>
+References: <446807@nixpkgs.nixlore.dev> <446807.patch.e9bd3931c33f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446807#issuecomment-3730458383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446807#discussion_r2677535481
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/steamback/package.nix b/pkgs/by-name/st/steamback/package.nix
+> @@ -23,28 +14,29 @@ buildPythonApplication rec {
+> [...]
+>      wheel
+>    ];
+>  
+> -  buildInputs = [
+> -    setuptools
+> +  buildInputs = with python3Packages; [
+>      pillow
+>    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446807`
-Commit: `a993ceb881e243ebd1c5aaf8973a7d4045de1bb0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- fortran-language-server
-- fortran-language-server.dist
-- lutris
-- lutris-free
-- lutris-unwrapped
-- nxdomain
-- nxdomain.dist
-- steamback
-- steamback.dist
+This is already in `dependencies`.
+```suggestion
+```
