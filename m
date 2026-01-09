@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river-classic: 0.3.13 -> 0.3.14
-Date: Fri, 09 Jan 2026 20:02:49 +0000
-Message-ID: <477747.c3730399976@nixpkgs.nixlore.dev>
-In-Reply-To: <477747@nixpkgs.nixlore.dev>
-References: <477747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.huey: 2.5.5 -> 2.6.0
+Date: Fri, 09 Jan 2026 20:11:14 +0000
+Message-ID: <478039.r3645433093@nixpkgs.nixlore.dev>
+In-Reply-To: <478039@nixpkgs.nixlore.dev>
+References: <478039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477747#issuecomment-3730399976
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478039#pullrequestreview-3645433093
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478506
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
