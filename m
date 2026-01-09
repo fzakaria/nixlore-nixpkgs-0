@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shellhub-agent: 0.21.4 -> 0.21.5
-Date: Fri, 09 Jan 2026 18:41:34 +0000
-Message-ID: <478469.c3730137316@nixpkgs.nixlore.dev>
-In-Reply-To: <478469@nixpkgs.nixlore.dev>
-References: <478469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: 2.5.8 -> 2.6.0
+Date: Fri, 09 Jan 2026 18:42:16 +0000
+Message-ID: <478062.c3730139818@nixpkgs.nixlore.dev>
+In-Reply-To: <478062@nixpkgs.nixlore.dev>
+References: <478062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478469#issuecomment-3730137316
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478062#issuecomment-3730139818
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: otavio is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 478062`
+Commit: `ddab0c08f19b06975bff6dab745e61dcfc6311fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- udiskie
+- udiskie.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- udiskie
+- udiskie.dist
