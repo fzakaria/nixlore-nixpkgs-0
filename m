@@ -1,25 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/audit{,d}: add `package` option
-Date: Fri, 09 Jan 2026 10:41:25 +0000
-Message-ID: <476568.rc2675696337@nixpkgs.nixlore.dev>
-In-Reply-To: <476568.patch.9eefef046efd@nixpkgs.nixlore.dev>
-References: <476568@nixpkgs.nixlore.dev> <476568.patch.9eefef046efd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgs/{shoko,shoko-webui}: fix to only use stable versions; nixos/shoko: fix linkFarm
+Date: Fri, 09 Jan 2026 10:52:11 +0000
+Message-ID: <476922.rc2675730244@nixpkgs.nixlore.dev>
+In-Reply-To: <476922.rc2675405080@nixpkgs.nixlore.dev>
+References: <476922@nixpkgs.nixlore.dev> <476922.rc2675405080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476568#discussion_r2675696337
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476922#discussion_r2675730244
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -155,23 +157,23 @@ in
->              format = "binary";
->            };
->            remote = {
-> -            path = lib.getExe' pkgs.audit "audisp-remote";
-> +            path = lib.getExe' config.security.auditd.package "audisp-remote";
+> diff --git a/pkgs/by-name/sh/shoko/package.nix b/pkgs/by-name/sh/shoko/package.nix
+> @@ -38,7 +40,17 @@ buildDotnetModule (finalAttrs: {
+> [...]
+> +        extraArgs = [
+> +          "--version-regex"
+> +          ''v([0-9]+\.[0-9]+\.[0-9]+).*''
+> +          "--src-only"
+> +        ];
+> +      })
+> +      finalAttrs.passthru.fetch-deps
+> +    ];
 
-```suggestion
-            path = lib.getExe' cfg.package "audisp-remote";
-```
+#476773 #474969
