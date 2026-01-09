@@ -1,27 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programmer-calculator: 3.0 -> 3.0-unstable-2025-11-06
-Date: Fri, 09 Jan 2026 11:46:10 +0000
-Message-ID: <477421.rc2675885591@nixpkgs.nixlore.dev>
-In-Reply-To: <477421.rc2673844483@nixpkgs.nixlore.dev>
-References: <477421@nixpkgs.nixlore.dev> <477421.rc2673844483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3.pkgs.{numpy: 2.3.5 -> 2.4.1, scipy: 1.16.3 -> 1.17.0}
+Date: Fri, 09 Jan 2026 12:27:55 +0000
+Message-ID: <477443.c3728712076@nixpkgs.nixlore.dev>
+In-Reply-To: <477443@nixpkgs.nixlore.dev>
+References: <477443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477421#discussion_r2675885591
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477443#issuecomment-3728712076
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/programmer-calculator/package.nix b/pkgs/by-name/pr/programmer-calculator/package.nix
-> @@ -12,15 +12,15 @@ gccStdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "alt-romes";
->      repo = "programmer-calculator";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-9mv8Jac6j3fKWLLCu1Bd/T5dbegUB8rRgsj9MaQhFDw=";
-> +    rev = "153272c50b2491ddf25dfbfcf228a08a3b3ace69";
+> I'm more interested in getting a 3rd eye on the fixed-point arguments related changes.
 
-This breaks `meta.changelog`, a fix could be hard coding the prior 3.0 version there or parsing the stable part from `version`:
-```nix
-    changelog = "https://github.com/alt-romes/programmer-calculator/releases/tag/v${lib.head (lib.split "-" version)}";
-```
+The first commit LGTM. The 2nd and last commit look strange to me - it seems like you want to make `cfg` in the 2nd commit configurable - and are inventing some strange interface where you need to change `passthru` via `.overrideAttrs` or something. If `cfg` should be configurable - shouldn't this just be promoted to a proper function argument to be changed with `.override`, having a default value of the current thing?
+
+(I did not look at the fourth commit in-depth, but I have a feeling it suffers from the same problem)
