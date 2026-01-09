@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.12.2 -> 0.12.3
-Date: Fri, 09 Jan 2026 11:33:28 +0000
-Message-ID: <478170.c3728538730@nixpkgs.nixlore.dev>
-In-Reply-To: <478170@nixpkgs.nixlore.dev>
-References: <478170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.739 -> 0.24.766
+Date: Fri, 09 Jan 2026 11:34:22 +0000
+Message-ID: <478300.r3643545231@nixpkgs.nixlore.dev>
+In-Reply-To: <478300@nixpkgs.nixlore.dev>
+References: <478300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478170#issuecomment-3728538730
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478300#pullrequestreview-3643545231
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daniel-fahey wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: daniel-fahey is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: daniel-fahey is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Reviewed-by: purcell <purcell@users.noreply.github.com>
