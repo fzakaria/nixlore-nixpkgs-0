@@ -1,45 +1,28 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klaro: init at 1.0.1
-Date: Fri, 09 Jan 2026 12:55:02 +0000
-Message-ID: <478391.c3728805437@nixpkgs.nixlore.dev>
-In-Reply-To: <478391@nixpkgs.nixlore.dev>
-References: <478391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-25.11]_nixfmt:_1.1.0_?= =?utf-8?q?=E2=86=92_1.2.0?=
+Date: Fri, 09 Jan 2026 12:56:34 +0000
+Message-ID: <478392.c3728810848@nixpkgs.nixlore.dev>
+In-Reply-To: <478392@nixpkgs.nixlore.dev>
+References: <478392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478391#issuecomment-3728805437
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478392#issuecomment-3728810848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@dyegoaurelio wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dyegoaurelio is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 478391`
-Commit: [`c8efe5a5f39acef30679fc338b1a158bf0d10fea`](https://github.com/NixOS/nixpkgs/commit/c8efe5a5f39acef30679fc338b1a158bf0d10fea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8efe5a5f39acef30679fc338b1a158bf0d10fea..pull/478391/head))
-Merge: [`b37f6abd7000106f06ecf7e335990191b590039f`](https://github.com/NixOS/nixpkgs/commit/b37f6abd7000106f06ecf7e335990191b590039f)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/20852172945
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- klaro
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- klaro
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
