@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dnscollector: 1.14.0 -> 2.0.0
-Date: Fri, 09 Jan 2026 10:48:03 +0000
-Message-ID: <478362.patch.505e1a91c600@nixpkgs.nixlore.dev>
-In-Reply-To: <478362@nixpkgs.nixlore.dev>
-References: <478362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pixieditor: fix homepage
+Date: Fri, 09 Jan 2026 10:48:08 +0000
+Message-ID: <478363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478362/commits/505e1a91c600b1cca562ee071b0cfe74a67f1a5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-dnscollector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478353.
 
-diff --git a/pkgs/by-name/go/go-dnscollector/package.nix b/pkgs/by-name/go/go-dnscollector/package.nix
-index ac46e99a04e4..9b5f6847025f 100644
---- a/pkgs/by-name/go/go-dnscollector/package.nix
-+++ b/pkgs/by-name/go/go-dnscollector/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "go-dnscollector";
--  version = "1.14.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "dmachard";
-     repo = "go-dnscollector";
-     tag = "v${version}";
--    hash = "sha256-J6h/td5vCZwVruamZziIxRhAOdLdlv3Aupz9m0bExU4=";
-+    hash = "sha256-d6FFxVGolXfZF4Ulklxg8u26DdV9yHeDUf2IEEryELw=";
-   };
- 
--  vendorHash = "sha256-BQLlEY9CJDwJRbzB5kflBwwxcWMLbaqgWUtz2p3CJsE=";
-+  vendorHash = "sha256-4gk7LwRDrTiMCrR6JJpdSvCmNa7wQ5Hk06OGd6/SACc=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478363
+base-commit: 5ec703d9e1cd7e6ffcfa8f7a26a3bde5672658a2
