@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vfox: 0.9.2 -> 0.10.0
-Date: Fri, 09 Jan 2026 11:06:46 +0000
-Message-ID: <476502.merged.1767956806@nixpkgs.nixlore.dev>
-In-Reply-To: <476502@nixpkgs.nixlore.dev>
-References: <476502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg-turbo: fix mingw-boolean.patch preprocessor balance
+Date: Fri, 09 Jan 2026 11:13:11 +0000
+Message-ID: <476269.c3728475488@nixpkgs.nixlore.dev>
+In-Reply-To: <476269@nixpkgs.nixlore.dev>
+References: <476269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476502
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476269#issuecomment-3728475488
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d03c29b8006b113a732999a1f76641f8c07e4e1c.
+It's weird that this even happened.  A patch which apparently hasn't been tried?
