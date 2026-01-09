@@ -1,31 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartmontools: update drivedb; move to github; support auto updates
-Date: Fri, 09 Jan 2026 17:46:14 +0000
-Message-ID: <478194.rc2677075628@nixpkgs.nixlore.dev>
-In-Reply-To: <478194.rc2676200665@nixpkgs.nixlore.dev>
-References: <478194@nixpkgs.nixlore.dev> <478194.rc2676200665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xyce: support aarch64-linux, aarch64-darwin
+Date: Fri, 09 Jan 2026 17:46:35 +0000
+Message-ID: <478061.c3729954340@nixpkgs.nixlore.dev>
+In-Reply-To: <478061@nixpkgs.nixlore.dev>
+References: <478061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478194#discussion_r2677075628
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478061#issuecomment-3729954340
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smartmontools/package.nix b/pkgs/by-name/sm/smartmontools/package.nix
-> @@ -54,6 +54,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +        rm $out/smartmontools/drivedb.h.raw.asc
-> +      '';
-> +    };
-> +
-> +    installPhase = ''
-> +      cp $src/smartmontools/drivedb.h $out
-> +    '';
-> +  };
+## `nixpkgs-review` result
 
-Ah, I see. I have similar issues with `nexusmods-app.gameHashes`'s update script, which I resolved by adding a recursive passthru:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/90a97b48503f33326d4905c17ef447b183e376e6/pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix#L14
+Command: `nixpkgs-review pr 478061`
+Commit: `7288285b089d9b576fca2dd37c048f0f6bfc6c4d`
 
-In that update script I'm manually using `update-source-version` (from `common-update-scripts`), but `nix-update` probably works similarly.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixpkgs-manual
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
