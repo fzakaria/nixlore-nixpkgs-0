@@ -1,57 +1,107 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kontainer: init at 1.3.0
-Date: Fri, 09 Jan 2026 11:57:26 +0000
-Message-ID: <478383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kontainer: init at 1.3.0
+Date: Fri, 09 Jan 2026 11:57:27 +0000
+Message-ID: <478383.patch.9211fc85e2a2@nixpkgs.nixlore.dev>
+In-Reply-To: <478383@nixpkgs.nixlore.dev>
+References: <478383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478383/commits/9211fc85e2a2fa487ad5d333fa524b68a74f1829
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DenysMb/Kontainer
-
-A Kirigami Distrobox GUI
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ko/kontainer/package.nix | 82 +++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/ko/kontainer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478383
-base-commit: 53563b072171bc5c25c4cf39743c4557aa621a89
+diff --git a/pkgs/by-name/ko/kontainer/package.nix b/pkgs/by-name/ko/kontainer/package.nix
+new file mode 100644
+index 000000000000..55730d3baa42
+--- /dev/null
++++ b/pkgs/by-name/ko/kontainer/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  qt6,
++  kdePackages,
++  nix-update-script,
++  git,
++  distrobox,
++  ...
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kontainer";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "DenysMb";
++    repo = "Kontainer";
++    tag = finalAttrs.version;
++    hash = "sha256-fHXpbQyNEX7jO+v81dVhGodlJ4OrbPn53mgAJbCiyWw=";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "ecm_find_qmlmodule(org.kde.kirigami REQUIRED)" "ecm_find_qmlmodule(org.kde.kirigami)"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    kdePackages.extra-cmake-modules
++    qt6.wrapQtAppsHook
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${
++      lib.makeBinPath [
++        distrobox
++      ]
++    }"
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtdeclarative
++    kdePackages.kirigami
++    kdePackages.kirigami-addons
++    kdePackages.ki18n
++    kdePackages.kcoreaddons
++    kdePackages.qqc2-desktop-style
++    kdePackages.kiconthemes
++    kdePackages.kio
++    git
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Manage Distrobox containers";
++    longDescription = ''
++      Kontainer is a graphical user interface (GUI) application built with KDE Kirigami that provides a user-friendly way to manage Distrobox containers.
++
++      *Container Management*: Create new containers from various Linux distributions, delete existing containers, upgrade containers and list and view all containers.
++
++      *Terminal Integration*: Open terminal sessions inside containers using the system default terminal emulator and execute commands within containers.
++
++      *Package Management*: Install package files inside containers and automatic detection of appropriate package managers based on container distribution.
++
++      *Desktop Integration*: Generate desktop shortcuts for containers, full integration with the host system through Distrobox and color-coded container listing based on distribution.
++    '';
++    homepage = "https://github.com/DenysMb/Kontainer";
++    changelog = "https://github.com/DenysMb/Kontainer/releases/tag/${finalAttrs.version}";
++    mainProgram = "kontainer";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      griffi-gh
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
