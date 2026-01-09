@@ -1,59 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dash: 3.0.4 -> 3.3.0
-Date: Fri, 09 Jan 2026 18:02:46 +0000
-Message-ID: <478017.c3730006941@nixpkgs.nixlore.dev>
-In-Reply-To: <478017@nixpkgs.nixlore.dev>
-References: <478017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-sumneko-lua: fix package-lock.json patch
+Date: Fri, 09 Jan 2026 18:05:13 +0000
+Message-ID: <477904.c3730016048@nixpkgs.nixlore.dev>
+In-Reply-To: <477904@nixpkgs.nixlore.dev>
+References: <477904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478017#issuecomment-3730006941
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477904#issuecomment-3730016048
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> it seems a bit rough to bring in a ~1000 lines lockfile. Can this be fixed upstream and we update to an unstable release ? this package build failure came up in one of my nixpkgs-review
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478017`
-Commit: `48def9a51c21515793fce81b9d78f24af1140e4a`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- picosnitch
-- picosnitch.dist
-
-  :white_check_mark: 28 packages built:
-
-- contact
-- contact.dist
-- das
-- das.dist
-- meshtastic
-- meshtastic.dist
-- prowler
-- prowler.dist
-- python313Packages.dash
-- python313Packages.dash-bootstrap-components
-- python313Packages.dash-bootstrap-components.dist
-- python313Packages.dash-bootstrap-templates
-- python313Packages.dash-bootstrap-templates.dist
-- python313Packages.dash.dist
-- python313Packages.itables
-- python313Packages.itables.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
-- python314Packages.dash
-- python314Packages.dash-bootstrap-components
-- python314Packages.dash-bootstrap-components.dist
-- python314Packages.dash-bootstrap-templates
-- python314Packages.dash-bootstrap-templates.dist
-- python314Packages.dash.dist
-- python314Packages.itables
-- python314Packages.itables.dist
-- python314Packages.meshtastic
-- python314Packages.meshtastic.dist
+This release is the last commit made to the project. Also, there hasn't been a commit made in 2 years, so I'm skeptical of upstream fixing this. I also don't like bringing in a giant patch like this, but its the only way to make it work well to my knowledge.
