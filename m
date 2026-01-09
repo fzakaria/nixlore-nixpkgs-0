@@ -1,58 +1,143 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pagmo2: modernize; drop use of gold
-Date: Fri, 09 Jan 2026 10:43:04 +0000
-Message-ID: <478360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pagmo2: modernize; drop use of gold
+Date: Fri, 09 Jan 2026 10:43:05 +0000
+Message-ID: <478360.patch.3f2edde8a177@nixpkgs.nixlore.dev>
+In-Reply-To: <478360@nixpkgs.nixlore.dev>
+References: <478360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478360/commits/3f2edde8a177932734218a370c7d674a1f00cfe4
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-drop use of gold since it is disused by upstream official ci now:
-
-- ubuntu: https://github.com/esa/pagmo2/blob/39b8965fa2cad6de9f609a3796b16efaf64fb2e8/tools/travis_ubuntu_ppc64.sh
-- osx: https://github.com/esa/pagmo2/blob/39b8965fa2cad6de9f609a3796b16efaf64fb2e8/tools/gha_osx.sh
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pa/pagmo2/package.nix            | 59 +++++++++++--------
+ .../python-modules/pygmo/default.nix          |  6 --
+ 2 files changed, 36 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478360
-base-commit: 6c1a443d51521649d2600b907f5d5d6918b22a64
+diff --git a/pkgs/by-name/pa/pagmo2/package.nix b/pkgs/by-name/pa/pagmo2/package.nix
+index bd390f7445af..04dd5b35123c 100644
+--- a/pkgs/by-name/pa/pagmo2/package.nix
++++ b/pkgs/by-name/pa/pagmo2/package.nix
+@@ -1,54 +1,67 @@
+ {
+-  fetchFromGitHub,
+   lib,
+   stdenv,
++  fetchFromGitHub,
+   cmake,
+   eigen,
+   nlopt,
+   ipopt,
+   boost,
+   onetbb,
+-  # tests pass but take 30+ minutes
+-  runTests ? false,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pagmo2";
+   version = "2.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "esa";
+     repo = "pagmo2";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-ido3e0hQLDEPT0AmsfAVTPlGbWe5QBkxgRO6Fg1wp/c=";
+   };
+ 
++  outputs = [
++    "out"
++    "dev"
++  ];
++
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
++    onetbb
++  ];
++
++  propagatedBuildInputs = [
+     eigen
+     nlopt
++    ipopt
+     boost
+-    onetbb
+-  ]
+-  ++ lib.optional (!stdenv.hostPlatform.isDarwin) ipopt;
++  ];
+ 
+   cmakeFlags = [
+-    "-DPAGMO_BUILD_TESTS=${if runTests then "ON" else "OFF"}"
+-    "-DPAGMO_WITH_EIGEN3=yes"
+-    "-DPAGMO_WITH_NLOPT=yes"
+-    "-DNLOPT_LIBRARY=${nlopt}/lib/libnlopt${stdenv.hostPlatform.extensions.sharedLibrary}"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    "-DPAGMO_WITH_IPOPT=yes"
+-    "-DCMAKE_CXX_FLAGS='-fuse-ld=gold'"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # FIXME: fails ipopt test with Invalid_Option on darwin, so disable.
+-    "-DPAGMO_WITH_IPOPT=no"
+-    "-DLLVM_USE_LINKER=gold"
++    (lib.cmakeBool "PAGMO_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "PAGMO_WITH_EIGEN3" true)
++    (lib.cmakeBool "PAGMO_WITH_NLOPT" true)
++    (lib.cmakeBool "PAGMO_WITH_IPOPT" true)
+   ];
+ 
+-  doCheck = runTests;
++  env = {
++    # Workaround clang17+ / lto bug
++    # See https://github.com/esa/pagmo2/pull/585
++    # Should be removed in new release
++    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-fno-assume-unique-vtables";
++  };
++
++  doCheck = true;
++
++  passthru = {
++    tests.cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "pagmo" ];
++      package = finalAttrs.finalPackage;
++    };
++  };
+ 
+   meta = {
+     homepage = "https://esa.github.io/pagmo2/";
+@@ -57,4 +70,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.costrouc ];
+   };
+-}
++})
+diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
+index 3f42f2e7e7b3..af1195baf61b 100644
+--- a/pkgs/development/python-modules/pygmo/default.nix
++++ b/pkgs/development/python-modules/pygmo/default.nix
+@@ -5,9 +5,6 @@
+   fetchFromGitHub,
+   cmake,
+   boost,
+-  eigen,
+-  ipopt,
+-  nlopt,
+   pagmo2,
+   python,
+   cloudpickle,
+@@ -43,9 +40,6 @@ toPythonModule (
+ 
+     buildInputs = [
+       boost
+-      eigen
+-      ipopt
+-      nlopt
+       pagmo2
+       pybind11
+     ];
