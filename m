@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 13.0.3 -> 13.0.4, forgejo-lts: 11.0.8 -> 11.0.9
-Date: Fri, 09 Jan 2026 18:17:49 +0000
-Message-ID: <478103.r3645068924@nixpkgs.nixlore.dev>
-In-Reply-To: <478103@nixpkgs.nixlore.dev>
-References: <478103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: reformat longDescriptions, adjust some wording
+Date: Fri, 09 Jan 2026 18:18:08 +0000
+Message-ID: <478464.merged.1767982688@nixpkgs.nixlore.dev>
+In-Reply-To: <478464@nixpkgs.nixlore.dev>
+References: <478464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478103#pullrequestreview-3645068924
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478464
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as a68a2cb5ad56448c9fbaa6483f2200ec839871f1.
