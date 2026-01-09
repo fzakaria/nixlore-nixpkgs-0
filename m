@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Package.dateparser: fix time bomb in test
-Date: Fri, 09 Jan 2026 21:04:02 +0000
-Message-ID: <478537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.dateparser: fix time bomb in test
+Date: Fri, 09 Jan 2026 21:04:03 +0000
+Message-ID: <478375.c3730562326@nixpkgs.nixlore.dev>
+In-Reply-To: <478375@nixpkgs.nixlore.dev>
+References: <478375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478375#issuecomment-3730562326
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478375.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478537
-base-commit: 1afc784420e2b76fa68b5a557ccfcdfafb0a0492
+Successfully created backport PR for `release-25.11`:
+- #478537
