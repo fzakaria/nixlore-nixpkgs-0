@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] warpinator: 2.0.2 -> 2.0.3
-Date: Fri, 09 Jan 2026 14:02:45 +0000
-Message-ID: <478420.patch.22c45e6b1926@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] xapp: 3.2.1 -> 3.2.2
+Date: Fri, 09 Jan 2026 14:02:46 +0000
+Message-ID: <478420.patch.0bbbc3c75b45@nixpkgs.nixlore.dev>
 In-Reply-To: <478420@nixpkgs.nixlore.dev>
 References: <478420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478420/commits/22c45e6b1926cc99f95882de7d9a3bcbc0d64fef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478420/commits/0bbbc3c75b45ca69f24e30b34dc507a163350132
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/warpinator/compare/2.0.2...2.0.3
+https://github.com/linuxmint/xapp/compare/3.2.1...3.2.2
 ---
- pkgs/by-name/wa/warpinator/package.nix | 4 ++--
+ pkgs/by-name/xa/xapp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
-index 6a17ab535df4..f1c6c1ad31af 100644
---- a/pkgs/by-name/wa/warpinator/package.nix
-+++ b/pkgs/by-name/wa/warpinator/package.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "warpinator";
--  version = "2.0.2";
-+  version = "2.0.3";
+diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
+index 519068b0d9af..e941332d231a 100644
+--- a/pkgs/by-name/xa/xapp/package.nix
++++ b/pkgs/by-name/xa/xapp/package.nix
+@@ -24,7 +24,7 @@
  
-   src = fetchFromGitHub {
+ stdenv.mkDerivation rec {
+   pname = "xapp";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
-     repo = "warpinator";
+     repo = "xapp";
      rev = version;
--    hash = "sha256-bVK60fSIWp02qrKCJ68awyPcZhMTW5bjRPI7YHmmScc=";
-+    hash = "sha256-3ZkufMZFTn8BQO9DHr3s9ELRuDrTflE4Ym73dO7rrKs=";
+-    hash = "sha256-Uc3vMcWVzT0N9FCDxxI2e4yk1fg6FJiC7XXpY80mV0c=";
++    hash = "sha256-xVGIrK7koqX6xKoanVHWQMBUusUjtvHzQg2OV0E0b78=";
    };
  
-   nativeBuildInputs = [
+   # Recommended by upstream, which enables the build of xapp-debug.
