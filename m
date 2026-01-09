@@ -1,17 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coloquinte: 0.3.1 -> 0.4.3
-Date: Fri, 09 Jan 2026 09:22:01 +0000
-Message-ID: <477801.c3728027365@nixpkgs.nixlore.dev>
-In-Reply-To: <477801@nixpkgs.nixlore.dev>
-References: <477801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.replaceElemAt: init
+Date: Fri, 09 Jan 2026 09:24:13 +0000
+Message-ID: <477775.rc2675449669@nixpkgs.nixlore.dev>
+In-Reply-To: <477775.rc2675335251@nixpkgs.nixlore.dev>
+References: <477775@nixpkgs.nixlore.dev> <477775.rc2675335251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477801#issuecomment-3728027365
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477775#discussion_r2675449669
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we close this PR as #475612 already covers the update or is this needed for the other issue?
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -2019,4 +2019,42 @@ rec {
+> [...]
+> +    ```nix
+> +    lib.replaceElemAt` [1 2 3] 0 "a"
+> +    => ["a" 2 3]
+> +    ```
+> +
+> +    :::
+> +  */
+> +  replaceElemAt =
 
-I wasn't sure which PR would get merged first so I let it open. But if you think the other one gets merged, yes.
+Updated. I used `lib.assertMsg` just as `lists.last` does.
