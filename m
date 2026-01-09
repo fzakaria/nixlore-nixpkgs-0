@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili-tui: init at 1.0.6
-Date: Fri, 09 Jan 2026 06:06:08 +0000
-Message-ID: <478306.r3642523146@nixpkgs.nixlore.dev>
-In-Reply-To: <478306@nixpkgs.nixlore.dev>
-References: <478306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.18.2 -> 0.18.3
+Date: Fri, 09 Jan 2026 06:07:57 +0000
+Message-ID: <478283.merged.1767938877@nixpkgs.nixlore.dev>
+In-Reply-To: <478283@nixpkgs.nixlore.dev>
+References: <478283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478306#pullrequestreview-3642523146
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478283
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e6061425a03f407fa17cecabb028247422ac23aa.
