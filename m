@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
-Date: Fri, 09 Jan 2026 18:01:35 +0000
-Message-ID: <473491.c3730001769@nixpkgs.nixlore.dev>
-In-Reply-To: <473491@nixpkgs.nixlore.dev>
-References: <473491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.11 -> 1.14.12
+Date: Fri, 09 Jan 2026 20:59:52 +0000
+Message-ID: <473290.c3730551740@nixpkgs.nixlore.dev>
+In-Reply-To: <473290@nixpkgs.nixlore.dev>
+References: <473290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491#issuecomment-3730001769
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473290#issuecomment-3730551740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gtk-based-software-freezes-when-trying-to-print-a-fix-is-coming/73892/7
+Successfully created backport PR for `release-25.11`:
+- #478534
