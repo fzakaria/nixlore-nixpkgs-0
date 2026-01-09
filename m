@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.1.6 -> 1.1.8
-Date: Fri, 09 Jan 2026 08:02:18 +0000
-Message-ID: <478303.c3727630844@nixpkgs.nixlore.dev>
-In-Reply-To: <478303@nixpkgs.nixlore.dev>
-References: <478303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocmakelsp: 0.9.0 -> 0.9.1
+Date: Fri, 09 Jan 2026 08:03:05 +0000
+Message-ID: <478176.merged.1767945785@nixpkgs.nixlore.dev>
+In-Reply-To: <478176@nixpkgs.nixlore.dev>
+References: <478176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478303#issuecomment-3727630844
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478176
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3d89f6cfd7a4d33123b2f9ceba689842a61fff73.
