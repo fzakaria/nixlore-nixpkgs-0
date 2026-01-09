@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.threadpool: drop
-Date: Fri, 09 Jan 2026 09:05:21 +0000
-Message-ID: <473484.merged.1767949521@nixpkgs.nixlore.dev>
-In-Reply-To: <473484@nixpkgs.nixlore.dev>
-References: <473484@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
+Date: Fri, 09 Jan 2026 18:01:35 +0000
+Message-ID: <473491.c3730001769@nixpkgs.nixlore.dev>
+In-Reply-To: <473491@nixpkgs.nixlore.dev>
+References: <473491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473484
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491#issuecomment-3730001769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56650d64484238e3032cd013b293e8e9d2d8bee4.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gtk-based-software-freezes-when-trying-to-print-a-fix-is-coming/73892/7
