@@ -1,35 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_31: don't apply the test-skipping patch
-Date: Fri, 09 Jan 2026 13:37:11 +0000
-Message-ID: <478415.patch.744eaff8f17a@nixpkgs.nixlore.dev>
-In-Reply-To: <478415@nixpkgs.nixlore.dev>
-References: <478415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.metarocq: 1.4 -> 1.4.1
+Date: Fri, 09 Jan 2026 13:37:53 +0000
+Message-ID: <478205.merged.1767965873@nixpkgs.nixlore.dev>
+In-Reply-To: <478205@nixpkgs.nixlore.dev>
+References: <478205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478415/commits/744eaff8f17a381c24e9aae755243a0902c9a72e
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478205
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, lots of tests fail now or are flaky.
-So not dropping this test will get us back to build
-which somehow passed on Hydra instead of retrying many times.
----
- pkgs/tools/package-management/nix/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 6ddd459776bc..18fd13dc550b 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -185,8 +185,7 @@ lib.makeExtensible (
-           };
-         }).appendPatches
-           (
--            patches_common
--            ++ [
-+            [
-               (fetchpatch2 {
-                 name = "nix-2.31-14692-mdbook-0.5-support.patch";
-                 url = "https://github.com/NixOS/nix/commit/a4f5f365090980a6eeb2ef483e49c04bdefd71a8.patch";
+Merged into master as c651f84d051a41ccd7b01f94511bbdd4733386ac.
