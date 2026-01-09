@@ -1,19 +1,15 @@
-From: "Yoshiaki Kawazu" <kawazzz@gmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authsock-filter: init at 0.1.39
-Date: Fri, 09 Jan 2026 08:49:59 +0000
-Message-ID: <478334.patch.3c878b345214@nixpkgs.nixlore.dev>
-In-Reply-To: <478334@nixpkgs.nixlore.dev>
-References: <478334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver_6: 6.0.17 -> 6.1.0
+Date: Fri, 09 Jan 2026 08:50:35 +0000
+Message-ID: <478078.merged.1767948635@nixpkgs.nixlore.dev>
+In-Reply-To: <478078@nixpkgs.nixlore.dev>
+References: <478078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478334/commits/3c878b34521484655d41c58a0b54c563d22a640b
-X-GitHub-Login: kawaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478078
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 50590 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3c878b34521484655d41c58a0b54c563d22a640b.patch
+Merged into master as eaf6255ac7a0b8c2cf8380be1a13fe6b5f4eae60.
