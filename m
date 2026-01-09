@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.opower: 0.16.0 -> 0.16.1
-Date: Fri, 09 Jan 2026 20:00:38 +0000
-Message-ID: <478502.patch.16d4a771d953@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.opower: migrate to finalAttrs
+Date: Fri, 09 Jan 2026 20:00:39 +0000
+Message-ID: <478502.patch.74b384e03ea8@nixpkgs.nixlore.dev>
 In-Reply-To: <478502@nixpkgs.nixlore.dev>
 References: <478502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478502/commits/16d4a771d95371f1e8dac34b1bbb57889ae39b63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478502/commits/74b384e03ea8ae9bb0b1e28905fc08eaf325f49b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/v0.16.0...v0.16.1
-
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.16.1
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/opower/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index fc3a5542c1f6..3db927745be7 100644
+index 3db927745be7..dbdb3cf9df5a 100644
 --- a/pkgs/development/python-modules/opower/default.nix
 +++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,14 +15,14 @@
+@@ -13,7 +13,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "opower";
--  version = "0.16.0";
-+  version = "0.16.1";
+   version = "0.16.1";
    pyproject = true;
- 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "tronikos";
      repo = "opower";
-     tag = "v${version}";
--    hash = "sha256-UtIb0gSv3hyRDU2ZixSnfxU0eU80tkxsQJgOhnNk65Y=";
-+    hash = "sha256-+Jpse32N1D697jQnutEPvdcL/AmE0ntO1IGyG3qHN1w=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-+Jpse32N1D697jQnutEPvdcL/AmE0ntO1IGyG3qHN1w=";
    };
  
-   build-system = [ setuptools ];
+@@ -56,8 +56,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module for getting historical and forecasted usage/cost from utilities that use opower.com";
+     homepage = "https://github.com/tronikos/opower";
+-    changelog = "https://github.com/tronikos/opower/releases/tag/${src.tag}";
++    changelog = "https://github.com/tronikos/opower/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
