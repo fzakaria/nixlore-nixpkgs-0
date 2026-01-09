@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.11] auto-multiple-choice: fix dependencies and $TEXINPUTS
-Date: Fri, 09 Jan 2026 11:37:16 +0000
-Message-ID: <478379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] auto-multiple-choice: add missing runtime dependencies
+Date: Fri, 09 Jan 2026 11:37:17 +0000
+Message-ID: <478379.patch.2131b0d6cb09@nixpkgs.nixlore.dev>
+In-Reply-To: <478379@nixpkgs.nixlore.dev>
+References: <478379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478379/commits/2131b0d6cb098f80dd2e921c4f04f698e2e3500e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #476948.
+NetCUPS and ghostscript are needed for the printing support.
+netpbm (more specifically ppmtoxpm) is needed for layout visualization.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a12cf62086a6f3072e175af347f4390c248c852b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478379
-base-commit: d302cb7bb87632899a37a76b405787baec7dcd89
+ pkgs/by-name/au/auto-multiple-choice/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/au/auto-multiple-choice/package.nix b/pkgs/by-name/au/auto-multiple-choice/package.nix
+index 66255e11feb1..615148dfcabc 100644
+--- a/pkgs/by-name/au/auto-multiple-choice/package.nix
++++ b/pkgs/by-name/au/auto-multiple-choice/package.nix
+@@ -7,6 +7,7 @@
+   wrapGAppsHook3,
+   cairo,
+   dblatex,
++  ghostscript,
+   gnumake,
+   gobject-introspection,
+   graphicsmagick,
+@@ -85,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+         Gtk3
+         HashMerge
+         LocaleGettext
++        NetCUPS
+         OpenOfficeOODoc
+         PerlMagick
+         TextCSV
+@@ -94,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ]
+     }:"$out/share/perl5 \
+     --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
+-    --prefix PATH : "$out/bin" \
++    --prefix PATH : "$out/bin:${ghostscript}/bin:${netpbm}/bin" \
+     --set TEXINPUTS ":.:$out/tex/latex"
+   '';
+ 
