@@ -1,30 +1,55 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hmcl: fail to launch old minecraft versions with openjdk8
-Date: Fri, 09 Jan 2026 03:18:18 +0000
-Message-ID: <478262.c3726869208@nixpkgs.nixlore.dev>
-In-Reply-To: <478262@nixpkgs.nixlore.dev>
-References: <478262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nss_latest: 3.119.1 -> 3.120
+Date: Fri, 09 Jan 2026 03:19:06 +0000
+Message-ID: <478237.c3726874213@nixpkgs.nixlore.dev>
+In-Reply-To: <478237@nixpkgs.nixlore.dev>
+References: <478237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478262#issuecomment-3726869208
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478237#issuecomment-3726874213
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-successfully reproduced with
+## `nixpkgs-review` result
 
-```
-nix-shell \
-  -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-25.11.tar.gz \
-  -p hmcl openjdk8 \
-  --pure \
-  --keep DISPLAY \
-  --keep WAYLAND_DISPLAY \
-  --keep XAUTHORITY \
-  --keep XDG_RUNTIME_DIR \
-  --keep DBUS_SESSION_BUS_ADDRESS \
-  --run "hmcl"
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-fixing...
+Command: `nixpkgs-review pr 478237`
+Commit: `845e6560eaa54ec6c2ec17481591b41783724f53`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- adoptopenjdk-icedtea-web
+- android-studio (androidStudioPackages.stable)
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- lens
+- librewolf-unwrapped
+- librewolf-unwrapped.debug
+- nordpass
+- nss_latest
+- nss_latest.dev
+- nss_latest.man
+- nss_latest.tools
+- sitespeed-io
+- spotify
+- spotifywm
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- thunderbird-unwrapped.debug (thunderbird-latest-unwrapped.debug, thunderbirdPackages.thunderbird-latest.debug, thunderbirdPackages.thunderbird.debug)
+- thunderbird-unwrapped.symbols (thunderbird-latest-unwrapped.symbols, thunderbirdPackages.thunderbird-latest.symbols, thunderbirdPackages.thunderbird.symbols)
