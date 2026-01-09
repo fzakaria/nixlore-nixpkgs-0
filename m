@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.406.0 -> 1.408.0
-Date: Fri, 09 Jan 2026 15:15:31 +0000
-Message-ID: <478438.patch.8a5f2fb456dd@nixpkgs.nixlore.dev>
-In-Reply-To: <478438@nixpkgs.nixlore.dev>
-References: <478438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk-no-jcef-17: drop
+Date: Fri, 09 Jan 2026 15:16:55 +0000
+Message-ID: <478430.c3729342832@nixpkgs.nixlore.dev>
+In-Reply-To: <478430@nixpkgs.nixlore.dev>
+References: <478430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478438/commits/8a5f2fb456dd35841748d5d18a7b7bed3aff7439
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478430#issuecomment-3729342832
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index b9fcc520ddc5..37d6a1241ae7 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.406.0";
-+  version = "1.408.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-GGTERNSfg/XgM+5URVin05ocNe3JuH6+8JB7hBOqPrE=";
-+    hash = "sha256-sO6ea8SV3/7V0wgotEp7eLs5BUjQlFxBgOdWF1aoHuY=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478430`
+Commit: [`57157fa4d128fd85ab1d200a413e3eee9d33c143`](https://github.com/NixOS/nixpkgs/commit/57157fa4d128fd85ab1d200a413e3eee9d33c143) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57157fa4d128fd85ab1d200a413e3eee9d33c143..pull/478430/head))
+Merge: [`3a6385776ec1fd19f95ca6f4f1ee238f0f00eac3`](https://github.com/NixOS/nixpkgs/commit/3a6385776ec1fd19f95ca6f4f1ee238f0f00eac3)
+
+Logs: https://github.com/aoli-al/nixpkgs-review-gha/actions/runs/20856031556
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
