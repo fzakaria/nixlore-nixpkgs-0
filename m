@@ -1,34 +1,48 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: fix hardcoded /bin/bash shebangs
-Date: Fri, 09 Jan 2026 23:45:13 +0000
-Message-ID: <478569.patch.5528c42f5d70@nixpkgs.nixlore.dev>
-In-Reply-To: <478569@nixpkgs.nixlore.dev>
-References: <478569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.49 -> 2.0.51
+Date: Fri, 09 Jan 2026 23:46:30 +0000
+Message-ID: <478563.c3731016825@nixpkgs.nixlore.dev>
+In-Reply-To: <478563@nixpkgs.nixlore.dev>
+References: <478563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478569/commits/5528c42f5d703dd25838c801c6a8f2e6229bd63b
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478563#issuecomment-3731016825
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 79bf6ba1cac6..f932cd7f1816 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -22,6 +22,11 @@ buildNpmPackage (finalAttrs: {
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
-+
-+    # Replace hardcoded `/bin/bash` with `/usr/bin/env bash` for Nix compatibility
-+    # https://github.com/anthropics/claude-code/issues/15195
-+    substituteInPlace cli.js \
-+      --replace-warn '#!/bin/bash' '#!/usr/bin/env bash'
-   '';
- 
-   dontNpmBuild = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478563`
+Commit: `b32cca7f21f667ff9cd242f267ea31679c3d697a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
