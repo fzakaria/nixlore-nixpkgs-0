@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: Update regal package source to OPA org
-Date: Fri, 09 Jan 2026 21:10:09 +0000
-Message-ID: <477700.merged.1767993009@nixpkgs.nixlore.dev>
-In-Reply-To: <477700@nixpkgs.nixlore.dev>
-References: <477700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] treewide: prepare Rust packages for structuredAttrs by putting variables in env
+Date: Fri, 09 Jan 2026 21:20:46 +0000
+Message-ID: <478053.merged.1767993646@nixpkgs.nixlore.dev>
+In-Reply-To: <478053@nixpkgs.nixlore.dev>
+References: <478053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477700
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478053
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d168b55ec6d9ed14aec2d24ed6e984a6a98d99eb.
+Merged into master as 6e044dd9851e06b46596683e38311df2c2536dae.
