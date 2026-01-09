@@ -1,19 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.anyconfig: disable broken tests on python 3.14
-Date: Fri, 09 Jan 2026 21:51:04 +0000
-Message-ID: <478244.c3730684695@nixpkgs.nixlore.dev>
-In-Reply-To: <478244@nixpkgs.nixlore.dev>
-References: <478244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wine-staging: 10.19 -> 10.20
+Date: Fri, 09 Jan 2026 21:51:55 +0000
+Message-ID: <478544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478244#issuecomment-3730684695
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why the change to build from GitHub? Is that unrelated to the build error?
+Bot-based backport to `release-25.11`, triggered by a label in #476095.
 
-@tboerger yes, it's unrelated to the build error. We prefer building from a repo over a package manager (pypi, npm, etc.) for 1) source code security (much harder to have a bad package dropped into us) and, 2) visibility into issues and PRs. 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Also, the `finalAttrs` change has been in the works for years but just landed this week. It makes it easier to override a package to, for example, pin its version.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478544
+base-commit: 5eb5ee003fbdda3217180af2f9bcc0c03d72008f
