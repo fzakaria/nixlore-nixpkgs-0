@@ -1,19 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: 0.696.2 -> 0.731.1
-Date: Fri, 09 Jan 2026 10:35:06 +0000
-Message-ID: <478214.r3643357342@nixpkgs.nixlore.dev>
-In-Reply-To: <478214@nixpkgs.nixlore.dev>
-References: <478214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.739 -> 0.24.766
+Date: Fri, 09 Jan 2026 10:35:11 +0000
+Message-ID: <478300.c3728340705@nixpkgs.nixlore.dev>
+In-Reply-To: <478300@nixpkgs.nixlore.dev>
+References: <478300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478214#pullrequestreview-3643357342
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478300#issuecomment-3728340705
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Command: `nixpkgs-review pr 478300`
+Commit: `b2ae519feaea4b56211746d5a1bbed07ef9f1293`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- jackett
