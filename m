@@ -1,55 +1,62 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "William Phetsinorath" <william.phetsinorath@shikanime.studio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prettier-plugin-tailwindcss: init at 0.7.2
-Date: Fri, 09 Jan 2026 14:53:28 +0000
-Message-ID: <478435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettier-plugin-tailwindcss: init at 0.7.2
+Date: Fri, 09 Jan 2026 14:53:29 +0000
+Message-ID: <478435.patch.4df4ce11f7e5@nixpkgs.nixlore.dev>
+In-Reply-To: <478435@nixpkgs.nixlore.dev>
+References: <478435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478435/commits/4df4ce11f7e55aedf3f9f25b78261543bbb7ce38
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: William Phetsinorath <william.phetsinorath@shikanime.studio>
 Change-Id: Ib88035aaba36de489e8007d001eb6d676a6a6964
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: İlkecan Bozdoğan <ilkecan@venesis.com.tr>
 ---
+ .../prettier-plugin-tailwindcss/package.nix   | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prettier-plugin-tailwindcss/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478435
-base-commit: 8ffb339bd5ea3d48002dc91cce23aebf6738e013
+diff --git a/pkgs/by-name/pr/prettier-plugin-tailwindcss/package.nix b/pkgs/by-name/pr/prettier-plugin-tailwindcss/package.nix
+new file mode 100644
+index 000000000000..5b2b0f1c8b2c
+--- /dev/null
++++ b/pkgs/by-name/pr/prettier-plugin-tailwindcss/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  prettier,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "prettier-plugin-tailwindcss";
++  version = "0.7.2";
++
++  src = fetchFromGitHub {
++    owner = "tailwindlabs";
++    repo = "prettier-plugin-tailwindcss";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-/zRz0mP2P8xX8n0UQmzWt0eYNYA5S4RrD0lRzQYt03M=";
++  };
++
++  npmDepsHash = "sha256-J2TTD4rsEG2CYtGWfksbGdTD/yFOX/WeVwaUdlyjuPQ=";
++
++  # Prettier plugin for Tailwind CSS fail to resolve prettier dependency
++  postInstall = ''
++    mkdir -p $out/lib/node_modules/prettier-plugin-tailwindcss/node_modules
++    ln -s ${prettier}/lib/node_modules/prettier $out/lib/node_modules/prettier-plugin-tailwindcss/node_modules/prettier
++  '';
++
++  meta = with lib; {
++    description = "Prettier plugin for Tailwind CSS";
++    homepage = "https://github.com/tailwindlabs/prettier-plugin-tailwindcss";
++    changelog = "https://github.com/tailwindlabs/prettier-plugin-tailwindcss/releases/tag/v${finalAttrs.version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ shikanime ];
++  };
++})
