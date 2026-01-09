@@ -1,59 +1,84 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onnx: 1.20.0 -> 1.20.1
-Date: Fri, 09 Jan 2026 23:39:47 +0000
-Message-ID: <478567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onnx: 1.20.0 -> 1.20.1
+Date: Fri, 09 Jan 2026 23:39:48 +0000
+Message-ID: <478567.patch.ecaed02ea862@nixpkgs.nixlore.dev>
+In-Reply-To: <478567@nixpkgs.nixlore.dev>
+References: <478567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478567/commits/ecaed02ea8626c5ee85d305648297f4bf1a1ab10
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/onnx/onnx/compare/v1.20.0...v1.20.1
+
 Changelog: https://github.com/onnx/onnx/releases/tag/v1.20.1
-
-cc @acairncross @ConnorBaker
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/on/onnx/package.nix | 32 +++++++++++++-------------------
+ 1 file changed, 13 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478567
-base-commit: 5e48b6f963005c7e9673d2a1237b00a14a301242
+diff --git a/pkgs/by-name/on/onnx/package.nix b/pkgs/by-name/on/onnx/package.nix
+index 4cc7471d7d67..106537c47162 100644
+--- a/pkgs/by-name/on/onnx/package.nix
++++ b/pkgs/by-name/on/onnx/package.nix
+@@ -1,12 +1,18 @@
+ {
+-  cmake,
+-  fetchFromGitHub,
+-  gtest,
+   lib,
++  stdenv,
++  python3Packages,
++  fetchFromGitHub,
++
++  # nativeBuildInputs
++  cmake,
+   ninja,
++
++  # buildInputs
+   protobuf,
+-  python3Packages,
+-  stdenv,
++
++  # checkInputs
++  gtest,
+ }:
+ let
+   inherit (lib)
+@@ -27,13 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   pname = "onnx";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "onnx";
+     repo = "onnx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oWbrBx1jWznzeT2N+VrFH8LIqdzY/aXH5N0kb/vbg2M=";
++    hash = "sha256-XZJXD6sBvVJ6cLPyDkKOW8oSkjqcw9whUqDWd7dxY3c=";
+   };
+ 
+   outputs = [
+@@ -50,18 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
+     setuptools
+   ];
+ 
+-  # NOTE: Darwin requires a static build, so this patch is unnecessary on that platform.
+-  prePatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    nixLog "patching $PWD/CMakeLists.txt to fix symbol visibility"
+-    substituteInPlace "$PWD/CMakeLists.txt" \
+-      --replace-fail \
+-        'set_target_properties(onnx_object PROPERTIES CXX_VISIBILITY_PRESET hidden)' \
+-        '# set_target_properties(onnx_object PROPERTIES CXX_VISIBILITY_PRESET hidden)' \
+-      --replace-fail \
+-        'set_target_properties(onnx_object PROPERTIES VISIBILITY_INLINES_HIDDEN ON)' \
+-        '# set_target_properties(onnx_object PROPERTIES VISIBILITY_INLINES_HIDDEN ON)'
+-  '';
+-
+   # NOTE: python3Packages.protobuf does not propagate a dependency on protobuf's dev output, so we must bring it in
+   # for the CMake files.
+   buildInputs = [
