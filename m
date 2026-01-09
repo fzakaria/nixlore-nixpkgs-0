@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ws-butler: avoid `fetchFromSavannah`
-Date: Fri, 09 Jan 2026 04:41:25 +0000
-Message-ID: <477666.c3727166826@nixpkgs.nixlore.dev>
-In-Reply-To: <477666@nixpkgs.nixlore.dev>
-References: <477666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-zsh-plugin: init at 1.0.0-unstable-2025-12-15
+Date: Fri, 09 Jan 2026 04:49:32 +0000
+Message-ID: <477783.rc2674810885@nixpkgs.nixlore.dev>
+In-Reply-To: <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
+References: <477783@nixpkgs.nixlore.dev> <477783.patch.9e2f7f604240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477666#issuecomment-3727166826
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477783#discussion_r2674810885
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    bash
+> +    zsh
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D fzf-settings.zsh $out/share/zsh/fzf-zsh-plugin/fzf-settings.zsh
+> +    install -D fzf-zsh-plugin.plugin.zsh $out/share/zsh/fzf-zsh-plugin/fzf-zsh-plugin.plugin.zsh
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-477666-to-release-25.11 origin/release-25.11
-cd .worktree/backport-477666-to-release-25.11
-git switch --create backport-477666-to-release-25.11
-git cherry-pick -x efb7f2ae14222a57f3615c44444e222134287655
-```
+Do we require a canonical path for zsh plugins? For example, https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/jq/jq-zsh-plugin/package.nix#L26 (I'm not sure if it's correct or not)
