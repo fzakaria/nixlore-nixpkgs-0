@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.http-message-signatures: 1.0.1 -> 2.0.0
-Date: Fri, 09 Jan 2026 03:37:58 +0000
-Message-ID: <478281.patch.81b45ebd309d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.http-message-signatures: modernize
+Date: Fri, 09 Jan 2026 03:37:59 +0000
+Message-ID: <478281.patch.8c03ad530720@nixpkgs.nixlore.dev>
 In-Reply-To: <478281@nixpkgs.nixlore.dev>
 References: <478281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478281/commits/81b45ebd309de5ac53f51678dff200e1506569ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478281/commits/8c03ad530720bc7ec80c3c89e7b31d54e670d570
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/http-message-signatures/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../http-message-signatures/default.nix           | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/http-message-signatures/default.nix b/pkgs/development/python-modules/http-message-signatures/default.nix
-index 71f7ba88ef6c..3df833046169 100644
+index 3df833046169..13b18a5a0e25 100644
 --- a/pkgs/development/python-modules/http-message-signatures/default.nix
 +++ b/pkgs/development/python-modules/http-message-signatures/default.nix
-@@ -11,14 +11,14 @@
+@@ -3,13 +3,13 @@
+   buildPythonPackage,
+   cryptography,
+   fetchFromGitHub,
+-  pytestCheckHook,
+-  hatchling,
+   hatch-vcs,
++  hatchling,
++  pytestCheckHook,
+   requests,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "http-message-signatures";
--  version = "1.0.1";
-+  version = "2.0.0";
+   version = "2.0.0";
    pyproject = true;
- 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "pyauth";
      repo = "http-message-signatures";
-     tag = "v${version}";
--    hash = "sha256-c5zwH28FFbEmLfL4nBBE2S1YEbwicoJo3UAYn/0zXEM=";
-+    hash = "sha256-uHsH/kYph50cpLcy4lnu466odexUVvQAYk0ydgtcsM8=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-uHsH/kYph50cpLcy4lnu466odexUVvQAYk0ydgtcsM8=";
    };
  
-   build-system = [
+@@ -26,9 +26,7 @@ buildPythonPackage rec {
+     hatch-vcs
+   ];
+ 
+-  dependencies = [
+-    cryptography
+-  ];
++  dependencies = [ cryptography ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -42,7 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Requests authentication module for HTTP Signature";
+     homepage = "https://github.com/pyauth/http-message-signatures";
++    changelog = "https://github.com/pyauth/http-message-signatures/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
