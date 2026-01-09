@@ -1,15 +1,20 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: modrinth-app
-Date: Wed, 07 Jan 2026 20:10:52 +0000
-Message-ID: <460140.c3720599883@nixpkgs.nixlore.dev>
-In-Reply-To: <460140@nixpkgs.nixlore.dev>
-References: <460140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: 9.8 -> 9.9
+Date: Fri, 09 Jan 2026 21:04:06 +0000
+Message-ID: <460517.c3730562500@nixpkgs.nixlore.dev>
+In-Reply-To: <460517@nixpkgs.nixlore.dev>
+References: <460517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460140#issuecomment-3720599883
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460517#issuecomment-3730562500
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#474404 Should resolve this. I'm using `0.10.23` on `unstable`, and it built fine.
+Bisect says it broke `coreutils.binlore` build on `staging` as:
+
+```
+$ nix build --no-link -f. -L coreutils.binlore
+coreutils> error: Tried to synthesize execer lore for missing file: /nix/store/qd21i799w7gkmh92r2d04hbwd8cjd2zg-coreutils-9.9/bin/runcon
+```
