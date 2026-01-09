@@ -1,49 +1,55 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vtk: use gdalMinimal
-Date: Fri, 09 Jan 2026 03:06:03 +0000
-Message-ID: <478275.patch.66c0becebcc5@nixpkgs.nixlore.dev>
-In-Reply-To: <478275@nixpkgs.nixlore.dev>
-References: <478275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitnapped: init at 0.1.4
+Date: Fri, 09 Jan 2026 03:06:41 +0000
+Message-ID: <478276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478275/commits/66c0becebcc5fe29f59eca1aacb082b7b2160fc6
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478276
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vtk/generic.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Adds [gitnapped](https://site.gitnapped.dev), a git commit analyzer.
 
-diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-index 587984f4768b..3593e438f794 100644
---- a/pkgs/development/libraries/vtk/generic.nix
-+++ b/pkgs/development/libraries/vtk/generic.nix
-@@ -111,6 +111,8 @@ let
-     adios2 = self.callPackage adios2.override { };
-     cgns = self.callPackage cgns.override { };
-     viskores = self.callPackage viskores.override { };
-+    gdal = self.callPackage gdal.override { useMinimalFeatures = true; };
-+    pdal = self.callPackage pdal.override { };
-   });
-   vtkBool = feature: bool: lib.cmakeFeature feature "${if bool then "YES" else "NO"}";
- in
-@@ -137,8 +139,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libLAS
--    gdal
--    pdal
-     alembic
-     imath
-     c-blosc
-@@ -152,6 +152,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libarchive
-     libGL
-     openvdb
-+    vtkPackages.gdal
-+    vtkPackages.pdal
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     libXfixes
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478276
+base-commit: 8696e031777c2afd8f4e653bd3113fa76b5e7354
