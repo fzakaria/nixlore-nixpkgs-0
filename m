@@ -1,15 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: Make system tray icons work
-Date: Fri, 09 Jan 2026 16:13:37 +0000
-Message-ID: <477784.c3729606695@nixpkgs.nixlore.dev>
-In-Reply-To: <477784@nixpkgs.nixlore.dev>
-References: <477784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openroad: fix build with gcc15
+Date: Fri, 09 Jan 2026 16:17:03 +0000
+Message-ID: <478024.merged.1767975423@nixpkgs.nixlore.dev>
+In-Reply-To: <478024@nixpkgs.nixlore.dev>
+References: <478024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477784#issuecomment-3729606695
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478024
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wonderful, thanks!
+Merged into master as 03d91cf6dbbca5578761c0c217196b3aa2c7f2b8.
