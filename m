@@ -1,105 +1,17 @@
-From: "randoneering" <justin@randoneering.tech>
+From: "GuildedThorn" <GuildedThorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fresh-editor: init at 0.1.67
-Date: Fri, 09 Jan 2026 15:41:37 +0000
-Message-ID: <478446.patch.69e05e5d7f99@nixpkgs.nixlore.dev>
-In-Reply-To: <478446@nixpkgs.nixlore.dev>
-References: <478446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deckboard: init at 3.1.4
+Date: Fri, 09 Jan 2026 15:42:42 +0000
+Message-ID: <478413.r3644476458@nixpkgs.nixlore.dev>
+In-Reply-To: <478413@nixpkgs.nixlore.dev>
+References: <478413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478446/commits/69e05e5d7f99cc084dd06e4cce182a8db0970ff3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478413#pullrequestreview-3644476458
+X-GitHub-Login: GuildedThorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fec30a85eb16132895c26f07ce89f6700405119)
----
- pkgs/by-name/fr/fresh-editor/package.nix | 79 ++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/fr/fresh-editor/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-new file mode 100644
-index 000000000000..b6c24047fc06
---- /dev/null
-+++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  gzip,
-+  gitMinimal,
-+  deno,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "fresh";
-+  version = "0.1.67";
-+
-+  src = fetchFromGitHub {
-+    owner = "sinelaw";
-+    repo = "fresh";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OA5foQEAs01bAi78c6tEaLKaQHcRhRVtNkwpOjbPgEQ=";
-+  };
-+
-+  cargoHash = "sha256-/sJ956ZqtI1xV0JW3RwRd0b5pYW2W/vQhb9ApF61eF0=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    gzip
-+  ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  # Tests create a local http server to check update functionality
-+  __darwinAllowLocalNetworking = true;
-+
-+  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
-+  checkFlags = [
-+    "--skip=e2e::"
-+  ];
-+  cargoTestFlags = [
-+    "--lib"
-+    "--bins"
-+  ];
-+
-+  # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
-+  # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
-+  env.RUSTY_V8_ARCHIVE = deno.librusty_v8;
-+  preBuild = ''
-+    mkdir -p $out/share/fresh-editor/plugins/
-+  '';
-+
-+  postInstall = ''
-+    rm -rf $out/bin/fresh.dSYM
-+  '';
-+
-+  meta = {
-+    description = "Terminal-based text editor with LSP support and TypeScript plugins";
-+    homepage = "https://github.com/sinelaw/fresh";
-+    changelog = "https://github.com/sinelaw/fresh/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [
-+      chillcicada
-+      dwt
-+    ];
-+    mainProgram = "fresh";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode # librusty_v8.a
-+    ];
-+  };
-+})
+Reviewed-by: GuildedThorn <GuildedThorn@users.noreply.github.com>
