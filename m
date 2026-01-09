@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-the-package-names: 2.0.2315 -> 2.0.2321
-Date: Fri, 09 Jan 2026 20:53:31 +0000
-Message-ID: <478530.patch.33f713ccc16e@nixpkgs.nixlore.dev>
-In-Reply-To: <478530@nixpkgs.nixlore.dev>
-References: <478530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] canon-cups-ufr2: Link with libxml2_13
+Date: Fri, 09 Jan 2026 20:53:52 +0000
+Message-ID: <478155.r3645542833@nixpkgs.nixlore.dev>
+In-Reply-To: <478155@nixpkgs.nixlore.dev>
+References: <478155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478530/commits/33f713ccc16e473ddf89cf2d50fef8dfe1938d07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478155#pullrequestreview-3645542833
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/all-the-package-names/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
-index bb24fc97bcbf..7724e840b9c5 100644
---- a/pkgs/by-name/al/all-the-package-names/package.nix
-+++ b/pkgs/by-name/al/all-the-package-names/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "all-the-package-names";
--  version = "2.0.2315";
-+  version = "2.0.2321";
- 
-   src = fetchFromGitHub {
-     owner = "nice-registry";
-     repo = "all-the-package-names";
-     tag = "v${version}";
--    hash = "sha256-kVTwrxvNBRVuovgnfjBktgBXgP9tYfl+ivYyS10bPdM=";
-+    hash = "sha256-wkgVhmzfI15GFZ1YDI0MYGdfFIzyfd3ob949kyWA8N4=";
-   };
- 
--  npmDepsHash = "sha256-iizozowyq1mVJWLKIC8EPoRX4c1YdyVVWuhLtadNDYI=";
-+  npmDepsHash = "sha256-mikgLEfjusRvmOMjdeENRtC+Vi+yV9zwBIqu3IbLY8A=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Reviewed-by: lluchs <lluchs@users.noreply.github.com>
