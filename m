@@ -1,57 +1,31 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/test-driver: Adjust `__call__` timeout parameter to match new name
-Date: Fri, 09 Jan 2026 23:48:49 +0000
-Message-ID: <478571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test-driver: Adjust `__call__` timeout parameter to match new name
+Date: Fri, 09 Jan 2026 23:48:50 +0000
+Message-ID: <478571.patch.aa14673b7a8e@nixpkgs.nixlore.dev>
+In-Reply-To: <478571@nixpkgs.nixlore.dev>
+References: <478571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478571/commits/aa14673b7a8e74ea381086796b74578d9528a22f
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issue reported at https://github.com/NixOS/nixpkgs/pull/474139#issuecomment-3730495779
-
-Double-checked `nixosTests.lomiri` passes.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/lib/test-script-prepend.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478571
-base-commit: 838338e88f5da23019dbdd59adf07b50810529f6
+diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
+index 067fd20fe7c5..6be20270c6cc 100644
+--- a/nixos/lib/test-script-prepend.py
++++ b/nixos/lib/test-script-prepend.py
+@@ -13,7 +13,7 @@ from unittest import TestCase
+ 
+ 
+ class RetryProtocol(Protocol):
+-    def __call__(self, fn: Callable, timeout: int = 900) -> None:
++    def __call__(self, fn: Callable, timeout_seconds: int = 900) -> None:
+         raise Exception("This is just type information for the Nix test driver")
+ 
+ 
