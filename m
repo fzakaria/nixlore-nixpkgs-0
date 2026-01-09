@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver-bin: 25.3.1 -> 25.3.2
-Date: Fri, 09 Jan 2026 12:02:12 +0000
-Message-ID: <478387.patch.fd8d362dff60@nixpkgs.nixlore.dev>
-In-Reply-To: <478387@nixpkgs.nixlore.dev>
-References: <478387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.42.0 -> 5.43.0
+Date: Fri, 09 Jan 2026 12:02:15 +0000
+Message-ID: <478348.r3643644128@nixpkgs.nixlore.dev>
+In-Reply-To: <478348@nixpkgs.nixlore.dev>
+References: <478348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478387/commits/fd8d362dff6029932770996463cb63c3b24e7fc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478348#pullrequestreview-3643644128
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index db70f7bb9b9e..52ec029bcc38 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbeaver-bin";
--  version = "25.3.1";
-+  version = "25.3.2";
- 
-   src =
-     let
-@@ -32,10 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-aarch64.dmg";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-+9bKKfLFR+9iBv/Sgwbd/gVpUa2c4uvkZGzx61x5bJ8=";
--        aarch64-linux = "sha256-sfrytO39RnqODECo0CPj2tusvZBIo5I9KuRqzoLbE0M=";
--        x86_64-darwin = "sha256-74EMwaG2xmH2gEyhcwqZKgVzNOup81DG8T8DmELN53g=";
--        aarch64-darwin = "sha256-cJ9hS/jQySoGbXd0yLmBNlVak8OOnMW2ToXojnx9Th4=";
-+        x86_64-linux = "sha256-kOlQLHrE5QmrmtzyX9fDJ0tCZ21YPAO+jnR0B+kXSrA=";
-+        aarch64-linux = "sha256-+GegQSZIUMqWsQJBVoC1xqEN9rQAXPh0ApKl2lDPpUA=";
-+        x86_64-darwin = "sha256-eimRS96Mpej3BUU5O1XPS/oze0mGw3+4QV2DrRQy68U=";
-+        aarch64-darwin = "sha256-S7sdXGfL16Q5hIXmkM22dbmfZeSHKEv3MthoQOYO6n0=";
-       };
-     in
-     fetchurl {
+Reviewed-by: vringar <vringar@users.noreply.github.com>
