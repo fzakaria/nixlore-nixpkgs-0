@@ -1,13 +1,13 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: add comments for patches
-Date: Fri, 09 Jan 2026 14:45:55 +0000
-Message-ID: <469913.rc2676454919@nixpkgs.nixlore.dev>
-In-Reply-To: <469913.patch.6b36e4ea9002@nixpkgs.nixlore.dev>
-References: <469913@nixpkgs.nixlore.dev> <469913.patch.6b36e4ea9002@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 15:37:06 +0000
+Message-ID: <469913.rc2676649623@nixpkgs.nixlore.dev>
+In-Reply-To: <469913.rc2676454919@nixpkgs.nixlore.dev>
+References: <469913@nixpkgs.nixlore.dev> <469913.rc2676454919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469913#discussion_r2676454919
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469913#discussion_r2676649623
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >    ]
 > -  ++ lib.optional stdenv.hostPlatform.isSunOS ./ld-shared.patch
 
-Did you intend to drop the sunos patch here? 🤔
+Don't know how that happened, will fix :sweat_smile:
