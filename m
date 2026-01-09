@@ -1,12 +1,12 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.154.2 -> 0.154.3
-Date: Fri, 09 Jan 2026 13:58:50 +0000
-Message-ID: <478202.r3644040857@nixpkgs.nixlore.dev>
-In-Reply-To: <478202@nixpkgs.nixlore.dev>
-References: <478202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-helpers: 0.9.4 -> 0.9.5
+Date: Fri, 09 Jan 2026 13:59:27 +0000
+Message-ID: <478192.r3644042978@nixpkgs.nixlore.dev>
+In-Reply-To: <478192@nixpkgs.nixlore.dev>
+References: <478192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478202#pullrequestreview-3644040857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478192#pullrequestreview-3644042978
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
