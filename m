@@ -1,20 +1,34 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perfect_dark: 0-unstable-2025-12-20 -> 0-unstable-2026-01-07
-Date: Fri, 09 Jan 2026 09:02:34 +0000
-Message-ID: <478329.c3727923747@nixpkgs.nixlore.dev>
-In-Reply-To: <478329@nixpkgs.nixlore.dev>
-References: <478329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.http-message-signatures: 1.0.1 -> 2.0.0
+Date: Fri, 09 Jan 2026 09:02:52 +0000
+Message-ID: <478281.c3727925431@nixpkgs.nixlore.dev>
+In-Reply-To: <478281@nixpkgs.nixlore.dev>
+References: <478281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478329#issuecomment-3727923747
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478281#issuecomment-3727925431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
-This contains 2 PR (https://github.com/fgsfdsfgs/perfect_dark/issues/673 https://github.com/fgsfdsfgs/perfect_dark/pull/687) and a bugfix https://github.com/fgsfdsfgs/perfect_dark/commit/425b51e51c9e00bec79839ffcc4b5be305f771a3 .
+## `nixpkgs-review` result
 
-This changes the settings and default keyboard bindings and adds a build fix for SDL<2.0.16.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Game works fine, tested one level.
+Command: `nixpkgs-review pr 478281`
+Commit: `8c03ad530720bc7ec80c3c89e7b31d54e670d570`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.http-message-signatures
+- python313Packages.http-message-signatures.dist
+- python313Packages.requests-http-signature
+- python313Packages.requests-http-signature.dist
+- python314Packages.http-message-signatures
+- python314Packages.http-message-signatures.dist
+- python314Packages.requests-http-signature
+- python314Packages.requests-http-signature.dist
