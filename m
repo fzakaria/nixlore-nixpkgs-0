@@ -1,15 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "milomc123" <milomc123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
-Date: Fri, 09 Jan 2026 17:52:49 +0000
-Message-ID: <471062.c3729972973@nixpkgs.nixlore.dev>
-In-Reply-To: <471062@nixpkgs.nixlore.dev>
-References: <471062@nixpkgs.nixlore.dev>
+Subject: Re: xone: 0.5.0 Fail to load firmware xone_dongle_02e6.bin
+Date: Fri, 09 Jan 2026 17:52:59 +0000
+Message-ID: <471331.closed.1767981179@nixpkgs.nixlore.dev>
+In-Reply-To: <471331@nixpkgs.nixlore.dev>
+References: <471331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#issuecomment-3729972973
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471331
+X-GitHub-Login: milomc123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe @Luflosi or @thoughtpolice can merge?
+Closed.
