@@ -1,17 +1,40 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.m2crypto : 0.45.1 -> 0.46.2 (python 3.14 support)
-Date: Fri, 09 Jan 2026 06:01:23 +0000
-Message-ID: <478186.c3727333495@nixpkgs.nixlore.dev>
-In-Reply-To: <478186@nixpkgs.nixlore.dev>
-References: <478186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: fix ripgrep path
+Date: Fri, 09 Jan 2026 06:01:31 +0000
+Message-ID: <478302.r3642522726@nixpkgs.nixlore.dev>
+In-Reply-To: <478302@nixpkgs.nixlore.dev>
+References: <478302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478186#issuecomment-3727333495
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478302#pullrequestreview-3642522726
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm assuming the "finalAttrs fix" doesn't actually fix anything, it's just an updated best practice, right? I know that was under discussion for a while but was it ever officially established? Looking at [the pkgs contributing guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), I see that both finalAttrs and rec are used...
+Approved.
 
-Is it standard practice to update to unstable sources in order to support the latest python rather than disabling the latest python version? I don't quite get how this got pulled in to an issue about google-auth-httplib2 unless that package *only* supports python-3.14 which is hard to believe.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478302`
+Commit: `6c1a7d4d0a2a5ff8f3a9061b4c3fae8d76a1eab9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
