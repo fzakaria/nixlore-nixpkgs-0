@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "LongDarkTunnel" <LongDarkTunnel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili-tui: init at 1.0.6
-Date: Fri, 09 Jan 2026 06:25:43 +0000
-Message-ID: <478306.r3642574903@nixpkgs.nixlore.dev>
-In-Reply-To: <478306@nixpkgs.nixlore.dev>
-References: <478306@nixpkgs.nixlore.dev>
+Subject: Re: distrobox: `distrobox create` behaves differently from `distrobox-create`
+Date: Fri, 09 Jan 2026 06:26:15 +0000
+Message-ID: <478154.c3727401966@nixpkgs.nixlore.dev>
+In-Reply-To: <478154@nixpkgs.nixlore.dev>
+References: <478154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478306#pullrequestreview-3642574903
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478154#issuecomment-3727401966
+X-GitHub-Login: LongDarkTunnel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
+Digging a bit further, I found a relevent [issue](https://github.com/89luca89/distrobox/issues/315) from upstream project.
+
+Note that it doesn't detract from the fact that this issue here needs fixing. Upstream proposal is about finding a generic solution for potentially unstable installation path, while this issue tries to work around the broken `$0` manipulation in `wrapProgram`, so that previous [effort](https://github.com/NixOS/nixpkgs/pull/268800) would continue to work.
