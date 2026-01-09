@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pysma: 1.0.3 -> 1.1.0
-Date: Fri, 09 Jan 2026 13:27:00 +0000
-Message-ID: <478412.patch.0e57b6329572@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pysma: migrate to finalAttrs
+Date: Fri, 09 Jan 2026 13:27:01 +0000
+Message-ID: <478412.patch.d7876f1dc261@nixpkgs.nixlore.dev>
 In-Reply-To: <478412@nixpkgs.nixlore.dev>
 References: <478412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478412/commits/0e57b63295729eabd5d3b530ea7c9254f03db09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478412/commits/d7876f1dc2611dc97df48b53d011587fd46a7499
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pysma/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
-index 45265af0fc3b..93237ccb574b 100644
+index 93237ccb574b..71e9f563b301 100644
 --- a/pkgs/development/python-modules/pysma/default.nix
 +++ b/pkgs/development/python-modules/pysma/default.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   uv-build,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pysma";
--  version = "1.0.3";
-+  version = "1.1.0";
+   version = "1.1.0";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "kellerza";
      repo = "pysma";
-     tag = "v${version}";
--    hash = "sha256-T9QBIuKgbKmMUN2G+sZRW4DtgIk3H9rYMTxLtkXfEBI=";
-+    hash = "sha256-fRYpWr3eny9Ore2uQhPgVDSb+M1KYy1cy9bE2+Em3xU=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-fRYpWr3eny9Ore2uQhPgVDSb+M1KYy1cy9bE2+Em3xU=";
    };
  
-   postPatch = ''
+@@ -47,10 +47,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pysma" ];
+ 
+   meta = {
+-    changelog = "https://github.com/kellerza/pysma/blob/${src.tag}/CHANGELOG.md";
+     description = "Python library for interacting with SMA Solar's WebConnect";
+     homepage = "https://github.com/kellerza/pysma";
++    changelog = "https://github.com/kellerza/pysma/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
