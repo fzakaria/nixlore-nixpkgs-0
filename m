@@ -1,27 +1,15 @@
-From: "kurogeek" <kurogeek@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
-Date: Fri, 09 Jan 2026 02:18:21 +0000
-Message-ID: <478011.rc2674570861@nixpkgs.nixlore.dev>
-In-Reply-To: <478011.rc2672406475@nixpkgs.nixlore.dev>
-References: <478011@nixpkgs.nixlore.dev> <478011.rc2672406475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] limine: 10.6.1 -> 10.6.2
+Date: Fri, 09 Jan 2026 02:30:30 +0000
+Message-ID: <477809.c3726777369@nixpkgs.nixlore.dev>
+In-Reply-To: <477809@nixpkgs.nixlore.dev>
+References: <477809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2674570861
-X-GitHub-Login: kurogeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477809#issuecomment-3726777369
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inventree/skip-checks.patch b/pkgs/by-name/in/inventree/skip-checks.patch
-> @@ -0,0 +1,399 @@
-> [...]
-> + from zoneinfo import ZoneInfo
-> + 
-> + import django.core.exceptions as django_exceptions
-> +@@ -716,6 +717,7 @@ class TestHelpers(TestCase):
-> +         logo = helpers.getLogoImage(as_file=True)
-> +         self.assertEqual(logo, f'file://{settings.STATIC_ROOT}/img/inventree.png')
-> + 
-> ++    @unittest.skip("skip")
-
-That's a good idea, thank you
+@NixOS/nixpkgs-merge-bot merge
