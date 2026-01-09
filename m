@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] metasploit: 6.4.53 -> 6.4.106
-Date: Fri, 09 Jan 2026 08:14:08 +0000
-Message-ID: <478152.r3642838642@nixpkgs.nixlore.dev>
-In-Reply-To: <478152@nixpkgs.nixlore.dev>
-References: <478152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: use gdalMinimal instead of gdal
+Date: Fri, 09 Jan 2026 08:14:52 +0000
+Message-ID: <478275.rc2675256254@nixpkgs.nixlore.dev>
+In-Reply-To: <478275.patch.66c0becebcc5@nixpkgs.nixlore.dev>
+References: <478275@nixpkgs.nixlore.dev> <478275.patch.66c0becebcc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478152#pullrequestreview-3642838642
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478275#discussion_r2675256254
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+> @@ -111,6 +111,8 @@ let
+>      adios2 = self.callPackage adios2.override { };
+>      cgns = self.callPackage cgns.override { };
+>      viskores = self.callPackage viskores.override { };
+> +    gdal = self.callPackage gdal.override { useMinimalFeatures = true; };
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Why not
+```suggestion
+    gdal = self.callPackage gdalMinimal { }
+```
