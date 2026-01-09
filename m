@@ -1,45 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.21.4 -> 0.21.5
-Date: Fri, 09 Jan 2026 16:54:56 +0000
-Message-ID: <478469.patch.44620f006a90@nixpkgs.nixlore.dev>
-In-Reply-To: <478469@nixpkgs.nixlore.dev>
-References: <478469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengamepadui: 0.42.3 -> 0.44.0
+Date: Fri, 09 Jan 2026 16:55:39 +0000
+Message-ID: <478126.c3729793938@nixpkgs.nixlore.dev>
+In-Reply-To: <478126@nixpkgs.nixlore.dev>
+References: <478126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478469/commits/44620f006a90978157c9c737545caca6ad13586c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478126#issuecomment-3729793938
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6205a47e3997fe5779cd35c873880c6d1174f568)
----
- pkgs/by-name/sh/shellhub-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
-index 3d7be4a627f7..d1f6c8a4b716 100644
---- a/pkgs/by-name/sh/shellhub-agent/package.nix
-+++ b/pkgs/by-name/sh/shellhub-agent/package.nix
-@@ -12,18 +12,18 @@
- 
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.21.4";
-+  version = "0.21.5";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    hash = "sha256-Q53xxBclPH8oF+MS3gm99bOBhby7HQ+AqI6QeFTcmFc=";
-+    hash = "sha256-0adBDz9oHb+Wo1/BucMPavX/4xZidjQYNVA3O475JEo=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-PiDciFxMevdWBww49+xTvZkYdyml5VmxoGG+E0PL658=";
-+  vendorHash = "sha256-zBT3kQhn6RhgcP/5FBEhKo1oPl9GgFQqWGsBUgrDwW4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478126`
+Commit: [`36484791b559241875a08584ced0324d7a8aeec3`](https://github.com/NixOS/nixpkgs/commit/36484791b559241875a08584ced0324d7a8aeec3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36484791b559241875a08584ced0324d7a8aeec3..pull/478126/head))
+Merge: [`fb6d679f1601a6178832292f300cd250413829bf`](https://github.com/NixOS/nixpkgs/commit/fb6d679f1601a6178832292f300cd250413829bf)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/20858762630
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengamepadui
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
