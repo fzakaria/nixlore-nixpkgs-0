@@ -1,24 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (Many) Haskell packages relying on c2hs for bindings break with gcc15/C23 default
-Date: Fri, 09 Jan 2026 11:01:32 +0000
-Message-ID: <478368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixfmt:_1.1.0_=E2=86=92_1.2.0?=
+Date: Fri, 09 Jan 2026 11:02:16 +0000
+Message-ID: <478361.rc2675759991@nixpkgs.nixlore.dev>
+In-Reply-To: <478361.rc2675757701@nixpkgs.nixlore.dev>
+References: <478361@nixpkgs.nixlore.dev> <478361.rc2675757701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478368
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478361#discussion_r2675759991
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc15 (because it defaults to C23 now) expands headers a little different now. For example `bool` remains in the output since how booleans are defined changed in C23. Unfortunately, `language-c`/`c2hs` don't seem to able to parse such headers. There seem to also be other issues, this is just the only one I've "diagnosed" so far.
+> diff --git a/pkgs/by-name/ni/nixfmt/update.sh b/pkgs/by-name/ni/nixfmt/update.sh
+> @@ -22,6 +22,7 @@ EOF
+>  
+>  cabal2nix --jailbreak \
+>    "https://github.com/nixos/nixfmt/archive/${release_tag}.tar.gz" \
+> +  | nixfmt \
 
-Below are current failures (on haskell-updates) that are caused by a parse error in c2hs:
- 
-- [avif](https://hydra.nixos.org/build/318371946/nixlog/1)
-- [hdf5-lite](https://hydra.nixos.org/build/318374103/nixlog/1)
-- [heystone](https://hydra.nixos.org/build/318374182/nixlog/1)
-- [nfc](https://hydra.nixos.org/build/318375532/nixlog/1)
-- [regex-rure](https://hydra.nixos.org/build/318376389)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/478368
+(That said, the fact this update script emits an unformatted file was frustrating me, so thanks for working on it!)
