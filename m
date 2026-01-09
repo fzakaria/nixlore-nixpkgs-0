@@ -1,17 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: 0.17.0 -> 0.17.1
-Date: Fri, 09 Jan 2026 14:04:38 +0000
-Message-ID: <478286.r3644063268@nixpkgs.nixlore.dev>
-In-Reply-To: <478286@nixpkgs.nixlore.dev>
-References: <478286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 16.7.0 -> 16.8.0
+Date: Fri, 09 Jan 2026 14:05:50 +0000
+Message-ID: <478417.r3644067519@nixpkgs.nixlore.dev>
+In-Reply-To: <478417@nixpkgs.nixlore.dev>
+References: <478417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478286#pullrequestreview-3644063268
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478417#pullrequestreview-3644067519
+X-GitHub-Login: lylythechosenone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Reviewed-by: lylythechosenone <lylythechosenone@users.noreply.github.com>
