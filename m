@@ -1,19 +1,27 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/{shoko,shoko-webui}: fix to only use stable versions; nixos/shoko: fix linkFarm
-Date: Fri, 09 Jan 2026 06:27:42 +0000
-Message-ID: <476922.r3642581159@nixpkgs.nixlore.dev>
-In-Reply-To: <476922@nixpkgs.nixlore.dev>
-References: <476922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: 29.4.0 -> 29.6.1
+Date: Fri, 09 Jan 2026 07:44:20 +0000
+Message-ID: <476780.c3727581702@nixpkgs.nixlore.dev>
+In-Reply-To: <476780@nixpkgs.nixlore.dev>
+References: <476780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476922#pullrequestreview-3642581159
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476780#issuecomment-3727581702
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Should be fine I suppose, but I didn't check the version regexes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: diniamo <diniamo@users.noreply.github.com>
+Command: `nixpkgs-review pr 476780`
+Commit: `996a3120504657701d9d140d6624a8dd751553e1`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- auto-editor
