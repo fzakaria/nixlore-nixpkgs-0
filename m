@@ -1,53 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.nix_2_31: don't apply the test-skipping patch
-Date: Fri, 09 Jan 2026 13:37:10 +0000
-Message-ID: <478415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.nix_2_31: don't apply the test-skipping patch
+Date: Fri, 09 Jan 2026 13:37:11 +0000
+Message-ID: <478415.patch.744eaff8f17a@nixpkgs.nixlore.dev>
+In-Reply-To: <478415@nixpkgs.nixlore.dev>
+References: <478415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478415/commits/744eaff8f17a381c24e9aae755243a0902c9a72e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Apparently, lots of tests fail now or are flaky.
-So not dropping this test will get us back to build which somehow passed on Hydra instead of retrying many times.
-
-## Things done
-
-- Built on platform:
-  - not relevant; the only changed derivation is on cache.nixos.org already after this commit (again)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+So not dropping this test will get us back to build
+which somehow passed on Hydra instead of retrying many times.
 ---
+ pkgs/tools/package-management/nix/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478415
-base-commit: ecbf28438d5d9edc2d4ce4213e08009b20cc4395
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 6ddd459776bc..18fd13dc550b 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -185,8 +185,7 @@ lib.makeExtensible (
+           };
+         }).appendPatches
+           (
+-            patches_common
+-            ++ [
++            [
+               (fetchpatch2 {
+                 name = "nix-2.31-14692-mdbook-0.5-support.patch";
+                 url = "https://github.com/NixOS/nix/commit/a4f5f365090980a6eeb2ef483e49c04bdefd71a8.patch";
