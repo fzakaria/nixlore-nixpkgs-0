@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-12-27 -> 0-unstable-2026-01-03
-Date: Fri, 09 Jan 2026 16:14:24 +0000
-Message-ID: <477513.closed.1767975264@nixpkgs.nixlore.dev>
-In-Reply-To: <477513@nixpkgs.nixlore.dev>
-References: <477513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programmer-calculator: 3.0 -> 3.0-unstable-2025-11-06
+Date: Fri, 09 Jan 2026 16:18:29 +0000
+Message-ID: <477421.r3644645325@nixpkgs.nixlore.dev>
+In-Reply-To: <477421@nixpkgs.nixlore.dev>
+References: <477421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477513
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477421#pullrequestreview-3644645325
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
