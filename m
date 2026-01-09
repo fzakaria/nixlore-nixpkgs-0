@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: 2.44.0 -> 2.48.0
-Date: Fri, 09 Jan 2026 13:09:31 +0000
-Message-ID: <477712.merged.1767964171@nixpkgs.nixlore.dev>
-In-Reply-To: <477712@nixpkgs.nixlore.dev>
-References: <477712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
+Date: Fri, 09 Jan 2026 13:35:33 +0000
+Message-ID: <478011.rc2676221564@nixpkgs.nixlore.dev>
+In-Reply-To: <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
+References: <478011@nixpkgs.nixlore.dev> <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477712
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2676221564
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b2ee20f80c6ae1b8ee2cf60fb0cae222c938525.
+> diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
+> @@ -0,0 +1,235 @@
+> +{
+> +  fetchFromGitHub,
+> +  python312,
+
+Is python312 a strict requirement? If not, maybe relax it to `python3`, so it updates automatically.
