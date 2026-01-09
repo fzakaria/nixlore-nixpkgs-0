@@ -1,43 +1,31 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] radicle-httpd: link nixos test
-Date: Fri, 09 Jan 2026 10:05:51 +0000
-Message-ID: <478349.patch.136d839b0356@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] radicle-httpd: add defelo as maintainer
+Date: Fri, 09 Jan 2026 10:05:52 +0000
+Message-ID: <478349.patch.6ad02484888d@nixpkgs.nixlore.dev>
 In-Reply-To: <478349@nixpkgs.nixlore.dev>
 References: <478349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478349/commits/136d839b03568b1585798db629fbd9d598b76fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478349/commits/6ad02484888daf7e5eeb519411ed6f88406f2216
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae05fb90b11becb380cd614af9183bef33c40283)
+(cherry picked from commit b5e15007cf3bbfa48c27fde517301a8e66ec00b6)
 ---
- pkgs/by-name/ra/radicle-httpd/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ra/radicle-httpd/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-index a3b1670ac501..490120aa2580 100644
+index 490120aa2580..1db4bcd36534 100644
 --- a/pkgs/by-name/ra/radicle-httpd/package.nix
 +++ b/pkgs/by-name/ra/radicle-httpd/package.nix
-@@ -10,6 +10,7 @@
-   stdenv,
-   xdg-utils,
-   versionCheckHook,
-+  nixosTests,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -66,7 +67,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    tests = { inherit (nixosTests) radicle; };
-+    updateScript = ./update.sh;
-+  };
- 
-   meta = {
-     description = "Radicle JSON HTTP API Daemon";
+@@ -89,6 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       gador
+       lorenzleutgeb
++      defelo
+     ];
+     mainProgram = "radicle-httpd";
+   };
