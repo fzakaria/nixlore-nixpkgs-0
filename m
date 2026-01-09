@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-ollama: 0.8.5 -> 0.8.6
-Date: Fri, 09 Jan 2026 00:14:51 +0000
-Message-ID: <477966.merged.1767917691@nixpkgs.nixlore.dev>
-In-Reply-To: <477966@nixpkgs.nixlore.dev>
-References: <477966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keychron-udev-rules: 23-10-2025 -> 0-unstable-2026-01-07
+Date: Fri, 09 Jan 2026 00:47:18 +0000
+Message-ID: <477917.r3641898511@nixpkgs.nixlore.dev>
+In-Reply-To: <477917@nixpkgs.nixlore.dev>
+References: <477917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477966
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477917#pullrequestreview-3641898511
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3aeddb6b491ffc5d326f30abbb618bd361468ac.
+Approved.
+
+Reviewed-by: Kruziikrel13 <Kruziikrel13@users.noreply.github.com>
