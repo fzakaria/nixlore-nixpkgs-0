@@ -1,73 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Package.dateparser: fix time bomb in test
-Date: Fri, 09 Jan 2026 11:22:23 +0000
-Message-ID: <478375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Package.dateparser: fix time bomb in test
+Date: Fri, 09 Jan 2026 11:22:24 +0000
+Message-ID: <478375.patch.32742a36e0a3@nixpkgs.nixlore.dev>
+In-Reply-To: <478375@nixpkgs.nixlore.dev>
+References: <478375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478375/commits/32742a36e0a3db95ce32ff51c7e4a95c4def7b2f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```python
-___________ TestTranslateSearch.test_search_dates_with_prepositions ____________
-
-self = <tests.test_search.TestTranslateSearch testMethod=test_search_dates_with_prepositions>
-
-    def test_search_dates_with_prepositions(self):
-        """Test `search_dates` for parsing Russian date ranges with prepositions and language detection."""
-        result = search_dates(
-            "Сервис будет недоступен с 12 января по 30 апреля.",
-            add_detected_language=True,
-            languages=["ru"],
-        )
-        expected = [
-            ("12 января", datetime.datetime(2025, 1, 12, 0, 0), "ru"),
-            ("30 апреля", datetime.datetime(2025, 4, 30, 0, 0), "ru"),
-        ]
->       assert result == expected
-               ^^^^^^^^^^^^^^^^^^
-E       AssertionError
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/dateparser/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478375
-base-commit: 0e342b3ad03a9fed08a375f46b408ec75678673e
+diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+index 2e5112558b6d..d521681f4b8f 100644
+--- a/pkgs/development/python-modules/dateparser/default.nix
++++ b/pkgs/development/python-modules/dateparser/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
++  fetchpatch,
+   setuptools,
+   python-dateutil,
+   pytz,
+@@ -35,6 +36,14 @@ buildPythonPackage rec {
+     hash = "sha256-cUbY6c0JFzs1oZJOTnMXz3uCah2f50g8/3uWQXtwiGY=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # https://github.com/scrapinghub/dateparser/pull/1294
++      url = "https://github.com/scrapinghub/dateparser/commit/6b23348b9367d43bebc9a40b00dda3363eb2acd5.patch";
++      hash = "sha256-LriRbGdYxF51Nwrm7Dp4kivyMikzmhytNQo0txMGsVI=";
++    })
++  ];
++
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
