@@ -1,17 +1,27 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxysql: Drop maintenance
-Date: Fri, 09 Jan 2026 18:03:53 +0000
-Message-ID: <478477.r3645030933@nixpkgs.nixlore.dev>
-In-Reply-To: <478477@nixpkgs.nixlore.dev>
-References: <478477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartmontools: update drivedb; move to github; support auto updates
+Date: Fri, 09 Jan 2026 18:04:12 +0000
+Message-ID: <478194.rc2677127743@nixpkgs.nixlore.dev>
+In-Reply-To: <478194.rc2676200665@nixpkgs.nixlore.dev>
+References: <478194@nixpkgs.nixlore.dev> <478194.rc2676200665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478477#pullrequestreview-3645030933
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478194#discussion_r2677127743
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sm/smartmontools/package.nix b/pkgs/by-name/sm/smartmontools/package.nix
+> @@ -54,6 +54,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +        rm $out/smartmontools/drivedb.h.raw.asc
+> +      '';
+> +    };
+> +
+> +    installPhase = ''
+> +      cp $src/smartmontools/drivedb.h $out
+> +    '';
+> +  };
 
-Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>
+ah hold on, might be a different issue
