@@ -1,10 +1,12 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fresh-editor: add randoneering as maintainer
-Date: Fri, 09 Jan 2026 15:31:21 +0000
-Message-ID: <478441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fresh-editor: add randoneering as maintainer
+Date: Fri, 09 Jan 2026 15:31:22 +0000
+Message-ID: <478441.patch.70e3a4506e10@nixpkgs.nixlore.dev>
+In-Reply-To: <478441@nixpkgs.nixlore.dev>
+References: <478441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478441/commits/70e3a4506e10dbc5ef8449991fd29626c86d11b8
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 As discussed in
 https://github.com/NixOS/nixpkgs/pull/472278#issuecomment-3724255798
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fr/fresh-editor/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478441
-base-commit: e4aa2d26d76c34b2b878e7b2804f36071f6f8ae1
+diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+index c5b994182160..542dfecb91b5 100644
+--- a/pkgs/by-name/fr/fresh-editor/package.nix
++++ b/pkgs/by-name/fr/fresh-editor/package.nix
+@@ -68,6 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       chillcicada
+       dwt
++      randoneering
+     ];
+     mainProgram = "fresh";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
