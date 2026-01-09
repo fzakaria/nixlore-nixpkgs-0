@@ -1,37 +1,21 @@
-From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixfmt: format cabal2nix output on update script
-Date: Fri, 09 Jan 2026 10:44:09 +0000
-Message-ID: <478361.patch.9739a232e562@nixpkgs.nixlore.dev>
-In-Reply-To: <478361@nixpkgs.nixlore.dev>
-References: <478361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/lint: require to contain a colon with a whitespace
+Date: Fri, 09 Jan 2026 10:44:25 +0000
+Message-ID: <478326.r3643391231@nixpkgs.nixlore.dev>
+In-Reply-To: <478326@nixpkgs.nixlore.dev>
+References: <478326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478361/commits/9739a232e562a241aba28642e4750203391e7a32
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478326#pullrequestreview-3643391231
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixfmt/update.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixfmt/update.sh b/pkgs/by-name/ni/nixfmt/update.sh
-index 3a44a0c6279a..f6890b115ef2 100755
---- a/pkgs/by-name/ni/nixfmt/update.sh
-+++ b/pkgs/by-name/ni/nixfmt/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p cabal2nix curl jq
-+#!nix-shell --pure -i bash -p cabal2nix curl cacert jq nix
- #
- # This script will update the nixfmt derivation to the latest version using
- # cabal2nix.
-@@ -24,4 +24,7 @@ cabal2nix --jailbreak \
-   "https://github.com/nixos/nixfmt/archive/${release_tag}.tar.gz" \
-   >> "$derivation_file"
- 
-+nix-shell "$script_dir/../../../../" \
-+  --run "treefmt --no-cache $derivation_file"
-+
- echo "Finished."
+> This restricts github automatically merging master with commit message "Merge branch 'NixOS:master' into ...".
+
+Out of curiosity, what _are_ our commit conventions for merging branches into each other (e.g. merging master into staging)?
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
