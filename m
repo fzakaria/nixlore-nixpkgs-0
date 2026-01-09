@@ -1,49 +1,55 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] coqPackages.vsrocq-language-server: init at 2.3.4
-Date: Fri, 09 Jan 2026 15:06:21 +0000
-Message-ID: <478436.patch.3fafa51bffe5@nixpkgs.nixlore.dev>
-In-Reply-To: <478436@nixpkgs.nixlore.dev>
-References: <478436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir_1_19: 1.19.4 -> 1.19.5
+Date: Fri, 09 Jan 2026 15:09:30 +0000
+Message-ID: <478437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478436/commits/3fafa51bffe5f20f80705b926b512a2c22e07236
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478437
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no reason not to provide vsrocq-language-server through
-coqPackages.
+Changelog: https://github.com/elixir-lang/elixir/releases/tag/v1.19.5
 
-In fact, following the logic that only packages that do not depend on
-Coq belong to rocqPackages, it should not even have been in
-rocqPackages in the first place.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/rocq-modules/vsrocq-language-server/default.nix | 1 -
- pkgs/top-level/coq-packages.nix                                  | 1 +
- 2 files changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
-index cca7484e7d46..d5965f8a4e7e 100644
---- a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
-+++ b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
-@@ -74,7 +74,6 @@ ocamlPackages.buildDunePackage {
-     license = lib.licenses.mit;
-   }
-   // lib.optionalAttrs (fetched.broken or false) {
--    rocqFilter = true;
-     broken = true;
-   };
- }
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 8a35e3a59feb..70fa9d0730b4 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -222,6 +222,7 @@ let
-       Vpl = callPackage ../development/coq-modules/Vpl { };
-       VplTactic = callPackage ../development/coq-modules/VplTactic { };
-       vscoq-language-server = callPackage ../development/coq-modules/vscoq-language-server { };
-+      vsrocq-language-server = callPackage ../development/rocq-modules/vsrocq-language-server { };
-       VST = callPackage ../development/coq-modules/VST (
-         (lib.optionalAttrs (lib.versionAtLeast self.coq.version "8.14") {
-           compcert = self.compcert.override {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478437
+base-commit: de42eabab0ecb0c1d63254051ac590a6fc2e4f5e
