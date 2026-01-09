@@ -1,55 +1,33 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams/darwin-core: add samasaur
-Date: Fri, 09 Jan 2026 16:53:26 +0000
-Message-ID: <478468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/darwin-core: add samasaur
+Date: Fri, 09 Jan 2026 16:53:27 +0000
+Message-ID: <478468.patch.c1d9027617e0@nixpkgs.nixlore.dev>
+In-Reply-To: <478468@nixpkgs.nixlore.dev>
+References: <478468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478468/commits/c1d9027617e00f45250b14833b2f0c89e79ce7de
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I understand it the syncing actually goes the other direction so this is mostly to serve as a chance for approval/disapproval and a paper trail
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As I understand it the syncing actually goes the other direction so this
+is mostly to serve as a chance for approval/disapproval and a paper
+trail
 ---
+ maintainers/github-teams.json | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478468
-base-commit: ddbc721bcfcbe444e88d5ea622075cbf0f7a4341
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 6f3bc9311b6f..d8c8606bbdbf 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -171,6 +171,7 @@
+     },
+     "members": {
+       "reckenrode": 7413633,
++      "Samasaur1": 30577766,
+       "toonn": 1486805
+     },
+     "name": "darwin-core"
