@@ -1,31 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.367 -> 4.2.455
-Date: Fri, 09 Jan 2026 22:36:21 +0000
-Message-ID: <478268.c3730809662@nixpkgs.nixlore.dev>
-In-Reply-To: <478268@nixpkgs.nixlore.dev>
-References: <478268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314.aiohttp-utils: disable broken tests
+Date: Fri, 09 Jan 2026 22:37:47 +0000
+Message-ID: <478551.c3730814338@nixpkgs.nixlore.dev>
+In-Reply-To: <478551@nixpkgs.nixlore.dev>
+References: <478551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478268#issuecomment-3730809662
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478551#issuecomment-3730814338
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zh4ngx wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zh4ngx is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 478551`
+Commit: `39b390df483f368108c70405a10207bf41d68aaf`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.aiohttp-utils
+- python313Packages.aiohttp-utils.dist
+- python314Packages.aiohttp-utils
+- python314Packages.aiohttp-utils.dist
