@@ -1,27 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] relibc: init
-Date: Fri, 09 Jan 2026 15:09:45 +0000
-Message-ID: <475237.rc2676550503@nixpkgs.nixlore.dev>
-In-Reply-To: <475237@nixpkgs.nixlore.dev>
-References: <475237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: init at 0.1.67
+Date: Fri, 09 Jan 2026 15:40:50 +0000
+Message-ID: <475139.c3729438447@nixpkgs.nixlore.dev>
+In-Reply-To: <475139@nixpkgs.nixlore.dev>
+References: <475139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#discussion_r2676550503
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475139#issuecomment-3729438447
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/redox-os/relibc/default.nix b/pkgs/os-specific/redox-os/relibc/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +
-> +    runHook postPatch
-> +  '';
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    make CC=gcc AR=ar LD=ld NM=nm CARGO_COMMON_FLAGS="" all
-
-Same question as for the install phase
+@Thatoo I think so. I did find [this about changes acceptable for releases](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases) which seems to suggest that a backport should be fine. Lets try!
