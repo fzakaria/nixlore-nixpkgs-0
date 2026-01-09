@@ -1,15 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pypugjs: fix pytest flags usage
-Date: Fri, 09 Jan 2026 22:59:32 +0000
-Message-ID: <477893.merged.1767999572@nixpkgs.nixlore.dev>
-In-Reply-To: <477893@nixpkgs.nixlore.dev>
-References: <477893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
+Date: Fri, 09 Jan 2026 23:15:44 +0000
+Message-ID: <477756.c3730933070@nixpkgs.nixlore.dev>
+In-Reply-To: <477756@nixpkgs.nixlore.dev>
+References: <477756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3730933070
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee157dbc154540c8c08531ec42b640eded5e042.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477756 --package lemon-graph`
+Commit: `9427e76a5a4b044e7dde61dfe79962b3b4b06afe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lemon-graph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lemon-graph
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lemon-graph
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lemon-graph
