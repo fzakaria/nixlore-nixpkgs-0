@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: 10-second delay for wifi after wake
-Date: Fri, 09 Jan 2026 09:23:00 +0000
-Message-ID: <476906.c3728031660@nixpkgs.nixlore.dev>
-In-Reply-To: <476906@nixpkgs.nixlore.dev>
-References: <476906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] auto-multiple-choice: fix dependencies and $TEXINPUTS
+Date: Fri, 09 Jan 2026 09:34:50 +0000
+Message-ID: <476948.c3728081649@nixpkgs.nixlore.dev>
+In-Reply-To: <476948@nixpkgs.nixlore.dev>
+References: <476948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3728031660
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476948#issuecomment-3728081649
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested that wpa_supplicant seems to handle resuming from sleep/hibernation just fine without that command. It was added a *loong* time ago (e9b2ef9fb7ba4), so it's likely no longer necessary.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/printing-with-cups-in-auto-multiple-choice/73919/4
