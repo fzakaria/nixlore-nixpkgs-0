@@ -1,57 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openapi-core: 0.19.5 -> 0.22.0
-Date: Fri, 09 Jan 2026 16:32:46 +0000
-Message-ID: <478462.patch.51c0f53033ee@nixpkgs.nixlore.dev>
-In-Reply-To: <478462@nixpkgs.nixlore.dev>
-References: <478462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.backports-zstd: 1.2.0 -> 1.3.0
+Date: Fri, 09 Jan 2026 16:33:13 +0000
+Message-ID: <478463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478462/commits/51c0f53033eed68fddb57b49fc47f13662e987e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478463
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-core/compare/0.19.5...0.22.0
+Diff: https://github.com/rogdham/backports.zstd/compare/v1.2.0...v1.3.0
 
-Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.22.0
+Changelog: https://github.com/rogdham/backports.zstd/blob/v1.3.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/openapi-core/default.nix       | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
-index 61517a7a5ab7..f50a8bbc1e64 100644
---- a/pkgs/development/python-modules/openapi-core/default.nix
-+++ b/pkgs/development/python-modules/openapi-core/default.nix
-@@ -30,29 +30,18 @@
- 
- buildPythonPackage rec {
-   pname = "openapi-core";
--  version = "0.19.5";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "p1c2u";
-     repo = "openapi-core";
-     tag = version;
--    hash = "sha256-Q7Z6bq8TztNm2QLL7g23rOGnXVfiTDjquHAhcSWYlC4=";
-+    hash = "sha256-fdONzFde9k2NAd5Rd8vTLt/lQX72JdNSFJhPVWryRQw=";
-   };
- 
--  postPatch = ''
--    # https://github.com/python-openapi/openapi-core/issues/1009
--    substituteInPlace tests/unit/extensions/test_factories.py \
--      --replace-fail 'assert test_model_class.__dataclass_fields__["name"].type == str(Any)' \
--                     'assert str(test_model_class.__dataclass_fields__["name"].type) == str(Any)'
--  '';
--
-   build-system = [ poetry-core ];
- 
--  pythonRelaxDeps = [
--    "werkzeug"
--  ];
--
-   dependencies = [
-     isodate
-     more-itertools
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478463
+base-commit: 4e5d604bcb6400b6b2c8eae7f6aabc7f51b7d5e1
