@@ -1,17 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codecov-cli: fix fetcher now using structured attrs
-Date: Fri, 09 Jan 2026 17:23:44 +0000
-Message-ID: <478474.rc2676999639@nixpkgs.nixlore.dev>
-In-Reply-To: <478474.patch.06274f0d063a@nixpkgs.nixlore.dev>
-References: <478474@nixpkgs.nixlore.dev> <478474.patch.06274f0d063a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno{,-cli}: 2.15.1 -> 3.0.2
+Date: Fri, 09 Jan 2026 17:27:43 +0000
+Message-ID: <478180.c3729896876@nixpkgs.nixlore.dev>
+In-Reply-To: <478180@nixpkgs.nixlore.dev>
+References: <478180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478474#discussion_r2676999639
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478180#issuecomment-3729896876
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codecov-cli/package.nix b/pkgs/by-name/co/codecov-cli/package.nix
+## `nixpkgs-review` result
 
-cc @veehaitch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478180`
+Commit: `fd03c66d88fa74293ab15c51d6f848536c8c950f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli
