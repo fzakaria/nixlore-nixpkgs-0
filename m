@@ -1,76 +1,29 @@
-From: "ging-dev" <ging-dev@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/pantheon: Custom keyboard shortcut not working
-Date: Fri, 09 Jan 2026 07:33:36 +0000
-Message-ID: <478319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.m2crypto : 0.45.1 -> 0.46.2 (python 3.14 support)
+Date: Fri, 09 Jan 2026 07:35:47 +0000
+Message-ID: <478186.c3727558659@nixpkgs.nixlore.dev>
+In-Reply-To: <478186@nixpkgs.nixlore.dev>
+References: <478186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478319
-X-GitHub-Login: ging-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478186#issuecomment-3727558659
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> I'm assuming the "finalAttrs fix" doesn't actually fix anything, it's just an updated best practice, right? I know that was under discussion for a while but was it ever officially established? Looking at [the pkgs contributing guide](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), I see that both finalAttrs and rec are used...
 
-- Stable (25.11)
+`finalAttrs` is preferred as it allows other packages to override attributes cleanly, but it wasn't available for python until a few days ago, see https://github.com/NixOS/nixpkgs/pull/271387/changes#diff-c263b18f23de7c1f00ed846783c3b977718aae8cdfdd89fc82adcf365d1d8bebR107-R120
 
-### Describe the bug
+> Is it standard practice to update to unstable sources in order to support the latest python rather than disabling the latest python version?
 
-Custom keyboard shortcuts on Pantheon don't seem to work
+There's no hard-and-fast rule. In both of these cases, the packages have recently added python 3.14 support, just not in a formal release, and are dependencies for other packages. Both of these packages are working toward releases and we'll update when that happens.
 
-### Steps to reproduce
+Are you concerned that bugwarrior, et. al., are insufficiently ready in their current state? If so, I'm perfectly happy to disable them on 3.14. 
 
-Settings > Keyboard > Shortcuts > Custom > Add shortcut
+> I don't quite get how this got pulled in to an issue about google-auth-httplib2 unless that package _only_ supports python-3.14 which is hard to believe.
 
-### Expected behaviour
+`google-auth-httplib2` came in via a r-ryantm update and several broken packages popped up in nixpkgs-review. Python packages are so interrelated that I regularly fix those that surface as broken.
 
-Shortcut should work
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.12.63, NixOS, 25.11 (Xantusia), 25.11.20251220.b3aad46`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.31.2`
-- channels(root): `"home-manager-25.11.tar.gz, nixos-25.11"`
-- nixpkgs: `/nix/store/sizirny50f893gx0gbivbqyys4fxghnq-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/478319
+P.S. Python 3.14 is now the default in nixpkgs and there's [a massive effort](https://github.com/NixOS/nixpkgs/issues/475732) to have 3.14 fully in place for the 26.05 release.
