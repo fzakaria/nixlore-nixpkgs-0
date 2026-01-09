@@ -1,54 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python313Packages.lxmf: migrate to finalAttrs
-Date: Fri, 09 Jan 2026 20:54:30 +0000
-Message-ID: <478531.patch.b135f8ebf66c@nixpkgs.nixlore.dev>
-In-Reply-To: <478531@nixpkgs.nixlore.dev>
-References: <478531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] canon-cups-ufr2: Link with libxml2_13
+Date: Fri, 09 Jan 2026 20:55:50 +0000
+Message-ID: <478155.c3730541530@nixpkgs.nixlore.dev>
+In-Reply-To: <478155@nixpkgs.nixlore.dev>
+References: <478155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478531/commits/b135f8ebf66c25cf91af107fff13373db244b850
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478155#issuecomment-3730541530
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lxmf/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@lluchs wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index 85a53100ab1c..d2576871e319 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -6,7 +6,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "lxmf";
-   version = "0.9.4";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "lxmf";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-WeEGwdbW2hmN7sdMl8tR5pmaXGqRb6y5Zb536ty3eiY=";
-   };
- 
-@@ -30,11 +30,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "Lightweight Extensible Message Format for Reticulum";
-     homepage = "https://github.com/markqvist/lxmf";
--    changelog = "https://github.com/markqvist/LXMF/releases/tag/${src.tag}";
-+    changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.src.tag}";
-     # Reticulum License
-     # https://github.com/markqvist/LXMF/blob/master/LICENSE
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "lxmd";
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: lluchs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lluchs is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
