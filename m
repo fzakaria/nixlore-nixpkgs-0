@@ -1,24 +1,35 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llvmlite: 0.45.0 -> 0.46.0; python3Packages.numba: 0.62.0 -> 0.63.1
-Date: Fri, 09 Jan 2026 06:30:03 +0000
-Message-ID: <478299.c3727411747@nixpkgs.nixlore.dev>
-In-Reply-To: <478299@nixpkgs.nixlore.dev>
-References: <478299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili-tui: init at 1.0.6
+Date: Fri, 09 Jan 2026 06:31:22 +0000
+Message-ID: <478306.rc2675018620@nixpkgs.nixlore.dev>
+In-Reply-To: <478306.patch.3cbdd1157865@nixpkgs.nixlore.dev>
+References: <478306@nixpkgs.nixlore.dev> <478306.patch.3cbdd1157865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478299#issuecomment-3727411747
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478306#discussion_r2675018620
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > you can now use `python3Packages` as attribute name in your commits, unless your change is for specific version of python
-> > 
-> > 
-> > I'm confuse when to use one, before I have lint error when using `python3Packages`.
-> 
-> you can see https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+python3Packages its pretty common these days
-> 
-> in the past bug in ofborg prevented builds for python3Packages, if you have linter you can disable that rule now
+> diff --git a/pkgs/by-name/bi/bilibili-tui/package.nix b/pkgs/by-name/bi/bilibili-tui/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl
+> +  ];
 
-Thanks. Updated.
+```suggestion
+  env.OPENSSL_NO_VENDOR = true;
+  
+  buildInputs = [
+    openssl
+  ];
+```
+
+We should set this to prevent openssl-sys from vendoring its own library.
