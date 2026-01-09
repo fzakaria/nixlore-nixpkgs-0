@@ -1,45 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Package.dateparser: fix time bomb in test
-Date: Fri, 09 Jan 2026 11:22:24 +0000
-Message-ID: <478375.patch.32742a36e0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <478375@nixpkgs.nixlore.dev>
-References: <478375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.goland: 2025.3 -> 2025.3.1
+Date: Fri, 09 Jan 2026 11:22:32 +0000
+Message-ID: <478257.merged.1767957752@nixpkgs.nixlore.dev>
+In-Reply-To: <478257@nixpkgs.nixlore.dev>
+References: <478257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478375/commits/32742a36e0a3db95ce32ff51c7e4a95c4def7b2f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478257
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dateparser/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index 2e5112558b6d..d521681f4b8f 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+  fetchpatch,
-   setuptools,
-   python-dateutil,
-   pytz,
-@@ -35,6 +36,14 @@ buildPythonPackage rec {
-     hash = "sha256-cUbY6c0JFzs1oZJOTnMXz3uCah2f50g8/3uWQXtwiGY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/scrapinghub/dateparser/pull/1294
-+      url = "https://github.com/scrapinghub/dateparser/commit/6b23348b9367d43bebc9a40b00dda3363eb2acd5.patch";
-+      hash = "sha256-LriRbGdYxF51Nwrm7Dp4kivyMikzmhytNQo0txMGsVI=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [
+Merged into master as b936c451936a2b0db1bd2537e111b33354f893df.
