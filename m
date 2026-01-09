@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nextcloud-client: 4.0.3 -> 4.0.4
-Date: Fri, 09 Jan 2026 05:21:37 +0000
-Message-ID: <478296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 4.0.3 -> 4.0.4
+Date: Fri, 09 Jan 2026 05:21:38 +0000
+Message-ID: <478296.patch.63eb178a15a7@nixpkgs.nixlore.dev>
+In-Reply-To: <478296@nixpkgs.nixlore.dev>
+References: <478296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478296/commits/63eb178a15a750bf52bb0e03adae8bccf193ab9e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471523.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 807a93e47c63bc8eac39edfdccb7eac4c0e3b86f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478296
-base-commit: 35bdbbce4d6e84baa7df6544d6127db8dd7fbaef
+ pkgs/by-name/ne/nextcloud-client/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
+index 4a2fe0825d46..90370188deb9 100644
+--- a/pkgs/by-name/ne/nextcloud-client/package.nix
++++ b/pkgs/by-name/ne/nextcloud-client/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "4.0.3";
++  version = "4.0.4";
+ 
+   outputs = [
+     "out"
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "nextcloud-releases";
+     repo = "desktop";
+     tag = "v${version}";
+-    hash = "sha256-PwL5USUP60ePxn0U7zyx6hHQlx4xKVquZ1QLTWTsSRU=";
++    hash = "sha256-BEjsIx0knmTj6kgM7fsJV5XN660cRe9DbYxeL7YHPRo=";
+   };
+ 
+   patches = [
