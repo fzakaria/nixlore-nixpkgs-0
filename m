@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coloquinte: 0.3.1 -> 0.4.3
-Date: Fri, 09 Jan 2026 09:12:37 +0000
-Message-ID: <477801.c3727977233@nixpkgs.nixlore.dev>
-In-Reply-To: <477801@nixpkgs.nixlore.dev>
-References: <477801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] win2xcur: 0.1.2 -> 0.2.0
+Date: Fri, 09 Jan 2026 09:14:16 +0000
+Message-ID: <478045.c3727986970@nixpkgs.nixlore.dev>
+In-Reply-To: <478045@nixpkgs.nixlore.dev>
+References: <478045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477801#issuecomment-3727977233
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478045#issuecomment-3727986970
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we close this PR as #475612 already covers the update or is this needed for the other issue?
+Thanks for testing!
