@@ -1,24 +1,45 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armitage: fix build with jdk17 + gradle_8
-Date: Fri, 09 Jan 2026 08:15:04 +0000
-Message-ID: <478322.r3642841750@nixpkgs.nixlore.dev>
-In-Reply-To: <478322@nixpkgs.nixlore.dev>
-References: <478322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-organ: init at 1.0.1
+Date: Fri, 09 Jan 2026 08:15:46 +0000
+Message-ID: <478131.c3727683850@nixpkgs.nixlore.dev>
+In-Reply-To: <478131@nixpkgs.nixlore.dev>
+References: <478131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478322#pullrequestreview-3642841750
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478131#issuecomment-3727683850
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-This PR fixes the Armitage build failure caused by the switch to Gradle 8 in Nixpkgs. Gradle 8.x requires Java 17 or newer for its build daemon, which was causing crashes with the previous `jdk11` configuration.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- Switched build-time Java environment from `jdk11` to `jdk17` in `nativeBuildInputs`
-- Maintained `jdk11` at runtime for application compatibility per upstream requirements
+Command: `nixpkgs-review pr 478131`
+Commit: [`cdc5363754f5b89d16eb2496f32873a46943bd83`](https://github.com/NixOS/nixpkgs/commit/cdc5363754f5b89d16eb2496f32873a46943bd83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdc5363754f5b89d16eb2496f32873a46943bd83..pull/478131/head))
+Merge: [`a3cdf5f7d042e89c245ec15e8b93c141dd766597`](https://github.com/NixOS/nixpkgs/commit/a3cdf5f7d042e89c245ec15e8b93c141dd766597)
+
+Logs: https://github.com/PowerUser64/nixpkgs-review-gha/actions/runs/20845180238
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 1 package built:
+
+- socalabs-organ
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- socalabs-organ
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
