@@ -1,17 +1,27 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: init at 8.57.1
-Date: Fri, 09 Jan 2026 14:00:12 +0000
-Message-ID: <468179.c3729025670@nixpkgs.nixlore.dev>
-In-Reply-To: <468179@nixpkgs.nixlore.dev>
-References: <468179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Fri, 09 Jan 2026 16:10:08 +0000
+Message-ID: <468378.rc2676765629@nixpkgs.nixlore.dev>
+In-Reply-To: <468378.rc2649650353@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev> <468378.rc2649650353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468179#issuecomment-3729025670
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#discussion_r2676765629
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! Any chances to get a merge here?
+> diff --git a/lib/licenses/operators.nix b/lib/licenses/operators.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    ```
+> +
+> +    # Arguments
+> +
+> +    - [base] Possible license to chose from
+> +    - [mod] Other possible license to chose from
+> +  */
+> +  OR = base: mod: {
 
-Thank you.
+Switched `AND` and `OR` over to using a list
