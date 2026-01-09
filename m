@@ -1,57 +1,51 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Jack Wilsdon" <jack@wilsdon.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libedgetpu: fix building with GCC 15
-Date: Fri, 09 Jan 2026 17:28:08 +0000
-Message-ID: <478476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libedgetpu: fix building with GCC 15
+Date: Fri, 09 Jan 2026 17:28:09 +0000
+Message-ID: <478476.patch.4df5e91bc6fc@nixpkgs.nixlore.dev>
+In-Reply-To: <478476@nixpkgs.nixlore.dev>
+References: <478476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478476/commits/4df5e91bc6fc0fcbd8e6f1e8b7c8769d7eebb41a
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes building with GCC 15 (broken due to a missing `cstdint` include).
-
-Arch also fixes the package this way: https://aur.archlinux.org/cgit/aur.git/tree/usb_device_interface.patch?h=libedgetpu-git&id=575a48cd8f688ce7ce1b2dea35a31f5ce3d92110
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libedgetpu/cstdint.patch | 13 +++++++++++++
+ pkgs/by-name/li/libedgetpu/package.nix   |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/by-name/li/libedgetpu/cstdint.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478476
-base-commit: 2b913df315456ae0f7f517b6c563797d04df63d1
+diff --git a/pkgs/by-name/li/libedgetpu/cstdint.patch b/pkgs/by-name/li/libedgetpu/cstdint.patch
+new file mode 100644
+index 000000000000..a27eb2ba1125
+--- /dev/null
++++ b/pkgs/by-name/li/libedgetpu/cstdint.patch
+@@ -0,0 +1,13 @@
++diff --git a/driver/usb/usb_device_interface.h b/driver/usb/usb_device_interface.h
++index 238bca9..54f2f6e 100644
++--- a/driver/usb/usb_device_interface.h
+++++ b/driver/usb/usb_device_interface.h
++@@ -15,6 +15,8 @@
++ #ifndef DARWINN_DRIVER_USB_USB_DEVICE_INTERFACE_H_
++ #define DARWINN_DRIVER_USB_USB_DEVICE_INTERFACE_H_
++ 
+++#include <cstdint>
+++
++ #include "port/array_slice.h"
++ #include "port/integral_types.h"
++ #include "port/status.h"
+diff --git a/pkgs/by-name/li/libedgetpu/package.nix b/pkgs/by-name/li/libedgetpu/package.nix
+index ef4e2368ea42..fc5911ffb120 100644
+--- a/pkgs/by-name/li/libedgetpu/package.nix
++++ b/pkgs/by-name/li/libedgetpu/package.nix
+@@ -42,6 +42,7 @@ stdenv.mkDerivation {
+       hash = "sha256-mMODpQmikfXtsQvtgh26cy97EiykYNLngSjidOBt/3I=";
+     })
+     ./fix-abseil-20250512.0.patch
++    ./cstdint.patch
+   ];
+ 
+   postPatch = ''
