@@ -1,57 +1,57 @@
-From: "JanKleine" <JanKleine@users.noreply.github.com>
+From: "Jan Kleine" <janpaulkleine@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] operator-sdk: 1.39.2 -> 1.42.0
-Date: Fri, 09 Jan 2026 11:14:30 +0000
-Message-ID: <478372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] operator-sdk: 1.39.2 -> 1.42.0
+Date: Fri, 09 Jan 2026 11:14:31 +0000
+Message-ID: <478372.patch.bb7f1f35bd32@nixpkgs.nixlore.dev>
+In-Reply-To: <478372@nixpkgs.nixlore.dev>
+References: <478372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478372/commits/bb7f1f35bd32403c2baa1b69f64cf05952053bcd
 X-GitHub-Login: JanKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update operator-sdk from 1.39.2 to [1.42.0](https://github.com/operator-framework/operator-sdk/releases) to fix [error in nixpkgs-update logs](https://nixpkgs-update-logs.nix-community.org/operator-sdk/2026-01-03.log).
-
-added missing dependencies `pkg-config` and `gpgme`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/operator-sdk/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478372
-base-commit: d231719f2d3e45f1d9c7e670983f6fc3efa090bf
+diff --git a/pkgs/by-name/op/operator-sdk/package.nix b/pkgs/by-name/op/operator-sdk/package.nix
+index 6650daf86c61..231420aee5c3 100644
+--- a/pkgs/by-name/op/operator-sdk/package.nix
++++ b/pkgs/by-name/op/operator-sdk/package.nix
+@@ -4,27 +4,31 @@
+   go,
+   fetchFromGitHub,
+   makeWrapper,
++  pkg-config,
++  gpgme,
+ }:
+ 
+ buildGoModule rec {
+   pname = "operator-sdk";
+-  version = "1.39.2";
++  version = "1.42.0";
+ 
+   src = fetchFromGitHub {
+     owner = "operator-framework";
+     repo = "operator-sdk";
+     tag = "v${version}";
+-    hash = "sha256-2Kv6mDC1MndUgttRYODnI8DZ84RVz8jn3+RpXmOemq0=";
++    hash = "sha256-iXLAFFO7PCxA8QuQ9pMmQ/GBbVM5wBy9cVzSQRHHPrg=";
+   };
+ 
+-  vendorHash = "sha256-W+q9K2003dJfcjyoN4YMoY98cwBy+nfZCi3tHNLbm1w=";
++  vendorHash = "sha256-F2ZYEEFG8hqCcy16DUmP9ilG6e20nXBiJnB6U+wezAo=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
++    pkg-config
+   ];
+ 
+   buildInputs = [
+     go
++    gpgme
+   ];
+ 
+   doCheck = false;
