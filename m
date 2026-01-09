@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] witr: 0.1.8 -> 0.2.0
-Date: Fri, 09 Jan 2026 18:39:06 +0000
-Message-ID: <478030.merged.1767983946@nixpkgs.nixlore.dev>
-In-Reply-To: <478030@nixpkgs.nixlore.dev>
-References: <478030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: 4.6.2 -> 4.6.3
+Date: Fri, 09 Jan 2026 18:53:44 +0000
+Message-ID: <477591.r3645200112@nixpkgs.nixlore.dev>
+In-Reply-To: <477591@nixpkgs.nixlore.dev>
+References: <477591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478030
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477591#pullrequestreview-3645200112
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a12b9e5b688cbe365d1e8400f08242772435c3.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
