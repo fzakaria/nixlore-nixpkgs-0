@@ -1,66 +1,15 @@
-From: "Atemu" <git@atemu.net>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcursor-viewer: init at 0-unstable-2026-01-05
-Date: Fri, 09 Jan 2026 07:23:08 +0000
-Message-ID: <478317.patch.71cddf59c06c@nixpkgs.nixlore.dev>
-In-Reply-To: <478317@nixpkgs.nixlore.dev>
-References: <478317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.19.2 -> 0.19.3
+Date: Fri, 09 Jan 2026 07:24:10 +0000
+Message-ID: <478223.c3727531879@nixpkgs.nixlore.dev>
+In-Reply-To: <478223@nixpkgs.nixlore.dev>
+References: <478223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478317/commits/71cddf59c06c3f2cdd2567c84a7ca2c03f3dba32
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478223#issuecomment-3727531879
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran this to preview a cursor theme on wayland and it worked as expected.
-
-The updater also works.
----
- pkgs/by-name/xc/xcursor-viewer/package.nix | 38 ++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/xc/xcursor-viewer/package.nix
-
-diff --git a/pkgs/by-name/xc/xcursor-viewer/package.nix b/pkgs/by-name/xc/xcursor-viewer/package.nix
-new file mode 100644
-index 000000000000..5f3c20580090
---- /dev/null
-+++ b/pkgs/by-name/xc/xcursor-viewer/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  qt5,
-+  unstableGitUpdater,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "xcursor-viewer";
-+  version = "0-unstable-2026-01-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "drizt";
-+    repo = "xcursor-viewer";
-+    rev = "216ed3b6b4694f75fc424862874dc5e2b66fb685";
-+    hash = "sha256-faQuxHrUAqqSODDKZrRlMnWRj0NeM8hSHSbec7KSo50=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [ qt5.qtbase ];
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "A preview application for cursors in xcurosr format built in QT5";
-+    homepage = "https://github.com/drizt/xcursor-viewer/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ atemu ];
-+    mainProgram = "xcursor-viewer";
-+    platforms = lib.platforms.all;
-+  };
-+}
+@NixOS/nixpkgs-merge-bot merge
