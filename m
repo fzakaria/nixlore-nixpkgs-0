@@ -1,19 +1,17 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "john-rodewald" <john-rodewald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] qui: 1.11.0 -> 1.12.0
-Date: Fri, 09 Jan 2026 08:16:37 +0000
-Message-ID: <477137.r3642846759@nixpkgs.nixlore.dev>
-In-Reply-To: <477137@nixpkgs.nixlore.dev>
-References: <477137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aztfexport: init at 0.18.0
+Date: Fri, 09 Jan 2026 08:30:08 +0000
+Message-ID: <477376.c3727764731@nixpkgs.nixlore.dev>
+In-Reply-To: <477376@nixpkgs.nixlore.dev>
+References: <477376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477137#pullrequestreview-3642846759
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477376#issuecomment-3727764731
+X-GitHub-Login: john-rodewald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @john-rodewald why was I review requested?
 
-Built okay locally and serves the registration page :+1
-
-Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
+I just put you here because you added `az` packages before. Looks like Gaetan is on it already. :)
