@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.serialx: 0.6.1 -> 0.6.2
-Date: Fri, 09 Jan 2026 12:39:12 +0000
-Message-ID: <478396.patch.ff67fb1e1239@nixpkgs.nixlore.dev>
-In-Reply-To: <478396@nixpkgs.nixlore.dev>
-References: <478396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.9.0 -> 9.9.1
+Date: Fri, 09 Jan 2026 12:39:22 +0000
+Message-ID: <478373.merged.1767962362@nixpkgs.nixlore.dev>
+In-Reply-To: <478373@nixpkgs.nixlore.dev>
+References: <478373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478396/commits/ff67fb1e123980a112187adcf3248f6fd8adf75a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478373
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/serialx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
-index a338ecf3ae0e..b423ad52d9d1 100644
---- a/pkgs/development/python-modules/serialx/default.nix
-+++ b/pkgs/development/python-modules/serialx/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "serialx";
--  version = "0.6.1";
-+  version = "0.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "puddly";
-     repo = "serialx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hko0xVpqcmu7NhsS3MZRjfCY21E0g7qUDqAf5bqfw2I=";
-+    hash = "sha256-AtRh6xrmuRf7+ZL8dSxq4cHFOtKNJox5iQF84eDOY80=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+Merged into master as 8696e031777c2afd8f4e653bd3113fa76b5e7354.
