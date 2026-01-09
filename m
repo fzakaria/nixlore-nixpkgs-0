@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: fix build with gcc15
-Date: Fri, 09 Jan 2026 16:17:03 +0000
-Message-ID: <478024.merged.1767975423@nixpkgs.nixlore.dev>
-In-Reply-To: <478024@nixpkgs.nixlore.dev>
-References: <478024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbao.ui: Fix and cleanup package
+Date: Fri, 09 Jan 2026 16:40:44 +0000
+Message-ID: <478004.r3644728899@nixpkgs.nixlore.dev>
+In-Reply-To: <478004@nixpkgs.nixlore.dev>
+References: <478004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478024
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478004#pullrequestreview-3644728899
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03d91cf6dbbca5578761c0c217196b3aa2c7f2b8.
+Approved.
+
+LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
