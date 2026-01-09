@@ -1,21 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/lint: require to contain a colon with a whitespace
-Date: Fri, 09 Jan 2026 10:44:25 +0000
-Message-ID: <478326.r3643391231@nixpkgs.nixlore.dev>
-In-Reply-To: <478326@nixpkgs.nixlore.dev>
-References: <478326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.1 -> 2.1.2
+Date: Fri, 09 Jan 2026 10:45:11 +0000
+Message-ID: <478314.c3728379833@nixpkgs.nixlore.dev>
+In-Reply-To: <478314@nixpkgs.nixlore.dev>
+References: <478314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478326#pullrequestreview-3643391231
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478314#issuecomment-3728379833
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-> This restricts github automatically merging master with commit message "Merge branch 'NixOS:master' into ...".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Out of curiosity, what _are_ our commit conventions for merging branches into each other (e.g. merging master into staging)?
+Command: `nixpkgs-review pr 478314`
+Commit: `85b9c9b8928a5d5cedad9b35cbbad6132f4c840b`
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
