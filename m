@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pulumi-aws: 7.16.0 -> 7.23.0
-Date: Fri, 09 Jan 2026 19:39:10 +0000
-Message-ID: <478496.patch.874dbe6f11c5@nixpkgs.nixlore.dev>
-In-Reply-To: <478496@nixpkgs.nixlore.dev>
-References: <478496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.739 -> 0.24.766
+Date: Fri, 09 Jan 2026 19:40:25 +0000
+Message-ID: <478300.merged.1767987625@nixpkgs.nixlore.dev>
+In-Reply-To: <478300@nixpkgs.nixlore.dev>
+References: <478300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478496/commits/874dbe6f11c542aefb322acc02d0c826ea0ee55b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478300
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulumi-aws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pulumi-aws/default.nix b/pkgs/development/python-modules/pulumi-aws/default.nix
-index 87f00db235ec..10ef7ee2f108 100644
---- a/pkgs/development/python-modules/pulumi-aws/default.nix
-+++ b/pkgs/development/python-modules/pulumi-aws/default.nix
-@@ -11,14 +11,14 @@
- buildPythonPackage rec {
-   pname = "pulumi-aws";
-   # Version is independent of pulumi's.
--  version = "7.16.0";
-+  version = "7.23.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi-aws";
-     tag = "v${version}";
--    hash = "sha256-Vy6Azt3rRQliskt26Jjeos/Tj4MEz26owtyfhRPzSP0=";
-+    hash = "sha256-yD6VJ51AWJk4jlHJUtoHXGPtQvAyS0EuItbS1Obq6lc=";
-   };
- 
-   sourceRoot = "${src.name}/sdk/python";
+Merged into master as 212e074d0b6f3165d78d25b5ffbbccd633bae536.
