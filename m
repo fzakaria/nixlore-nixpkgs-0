@@ -1,57 +1,181 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gearmulator: init at 2.1.1
-Date: Fri, 09 Jan 2026 06:55:03 +0000
-Message-ID: <478311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gearmulator: init at 2.1.1
+Date: Fri, 09 Jan 2026 06:55:04 +0000
+Message-ID: <478311.patch.fc68b03d7fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <478311@nixpkgs.nixlore.dev>
+References: <478311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478311/commits/fc68b03d7fd087db6d2d61feaa7d217d5c5e1495
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds DSP53600 Emulations of classic VA Synthesizers to Nixpkgs
-
-https://dsp56300.wordpress.com/
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ge/gearmulator/package.nix | 156 ++++++++++++++++++++++++
+ 1 file changed, 156 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gearmulator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478311
-base-commit: 5d96bcacd73bbfcb3240c2f409a5a12891cb4273
+diff --git a/pkgs/by-name/ge/gearmulator/package.nix b/pkgs/by-name/ge/gearmulator/package.nix
+new file mode 100644
+index 000000000000..22ce18b7d6ba
+--- /dev/null
++++ b/pkgs/by-name/ge/gearmulator/package.nix
+@@ -0,0 +1,156 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  libx11,
++  libxcomposite,
++  libxcursor,
++  libxinerama,
++  libxrandr,
++  libxtst,
++  libxdmcp,
++  libxext,
++  xvfb,
++  freetype,
++  fontconfig,
++  libGL,
++  libjack2,
++  curl,
++  expat,
++  vst2-sdk,
++  nix-update-script,
++  makeDesktopItem,
++  copyDesktopItems,
++  writableTmpDirAsHomeHook,
++  # disable since its unfree
++  enableVST2 ? false,
++}:
++let
++  plugins = [
++    "JE8086"
++    "NodalRed2x"
++    "Osirus"
++    "OsirusFX"
++    "OsTIrus"
++    "OsTIrusFX"
++    "Vavra"
++    "VavraFX"
++    "Xenia"
++    "XeniaFX"
++  ];
++  desktopItems = map (
++    pl:
++    (makeDesktopItem {
++      type = "Application";
++      name = "${lib.toLower pl}";
++      desktopName = "${pl} - DSP56300";
++      comment = "Low Level Emulation of ${pl} (DSP56300)";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++    })
++  ) plugins;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gearmulator";
++  version = "2.1.1";
++  inherit desktopItems;
++
++  src = fetchFromGitHub {
++    owner = "dsp56300";
++    repo = "gearmulator";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-Q9cjYdf4sQ3ciF1yh3JpfEaGWVZjQPdBzbZjsOcSP1k=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    copyDesktopItems
++    writableTmpDirAsHomeHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libx11
++    libxcomposite
++    libxcursor
++    libxinerama
++    libxrandr
++    libxtst
++    libxdmcp
++    libxext
++    xvfb
++    libGL
++    libjack2
++    freetype
++    fontconfig
++    curl
++    expat
++  ];
++
++  postPatch = ''
++    ${lib.optionalString enableVST2 ''
++      ln -s ${vst2-sdk}/pluginterfaces source/vstsdk2.4.2/
++      ln -s ${vst2-sdk}/public.sdk source/vstsdk2.4.2/
++    ''}
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN" true)
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN_VST2" enableVST2)
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN_VST3" true)
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN_Standalone" true)
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN_CLAP" true)
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN_LV2" true)
++    (lib.cmakeBool "gearmulator_BUILD_FX_PLUGIN" true)
++    (lib.cmakeBool "gearmulator_BUILD_JUCEPLUGIN_AU" false)
++  ];
++
++  strictDeps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/vst3 $out/lib/clap $out/lib/lv2 $out/bin
++
++    cp -r /build/source/bin/plugins/Release/CLAP/* $out/lib/clap
++    cp -r /build/source/bin/plugins/Release/LV2/* $out/lib/lv2
++    cp -r /build/source/bin/plugins/Release/Standalone/* $out/bin
++    cp -r /build/source/bin/plugins/Release/VST3/* $out/lib/vst3
++    ${lib.optionalString enableVST2 ''
++      mkdir -p $out/lib/vst
++      cp -r /build/source/bin/plugins/Release/VST/* $out/lib/vst
++    ''}
++
++     runHook postInstall
++  '';
++
++  NIX_LDFLAGS = (
++    toString [
++      "-lX11"
++      "-lXext"
++      "-lXcomposite"
++      "-lXcursor"
++      "-lXinerama"
++      "-lXrandr"
++      "-lXtst"
++      "-lXdmcp"
++    ]
++  );
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Low Level Emulation of classic VA synths & effects of the late 90s/2000s by emulating the used ICs";
++    homepage = "https://dsp56300.wordpress.com/";
++    platforms = lib.platforms.linux;
++    license = [ lib.licenses.gpl3 ] ++ lib.optional enableVST2 lib.licenses.unfree;
++    maintainers = [ lib.maintainers.l1npengtul ];
++  };
++})
