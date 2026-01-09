@@ -1,57 +1,66 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-cpuinfo: 9.0.0 -> 9.0.0-unstable-2022-11-20
-Date: Fri, 09 Jan 2026 02:59:31 +0000
-Message-ID: <478273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-cpuinfo: 9.0.0 -> 9.0.0-unstable-2022-11-20
+Date: Fri, 09 Jan 2026 02:59:32 +0000
+Message-ID: <478273.patch.9f65344b42c0@nixpkgs.nixlore.dev>
+In-Reply-To: <478273@nixpkgs.nixlore.dev>
+References: <478273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478273/commits/9f65344b42c076705feb0517ae1af958eb47ffd0
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unstable master support loongarch64, cannot apply single patch hence update to unstable master branch
-
-diff: https://github.com/workhorsy/py-cpuinfo/compare/v9.0.0..master
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/py-cpuinfo/default.nix         | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478273
-base-commit: 60e4f2c8abe64a89bd4a087f0b3042015ed6b729
+diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
+index 662ea8453ff1..e67b9c3486ea 100644
+--- a/pkgs/development/python-modules/py-cpuinfo/default.nix
++++ b/pkgs/development/python-modules/py-cpuinfo/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+   pytestCheckHook,
+   pythonOlder,
+   sysctl,
+@@ -10,20 +11,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "py-cpuinfo";
+-  version = "9.0.0";
+-  format = "setuptools";
++  version = "9.0.0-unstable-2022-11-20";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "workhorsy";
+     repo = "py-cpuinfo";
+-    rev = "v${version}";
+-    hash = "sha256-Q5u0guAqDVhf6bvJTzNvCpWbIzjxxAjE7s0OuXj9T4Q=";
++    rev = "f3f0fec58335b9699b9b294267c15f516045b1fe";
++    hash = "sha256-oORoJNnbKLNmdqoyVhW6WbI4p2G7oMDhtTqeDvaDiGQ=";
+   };
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+   # On Darwin sysctl is used to read CPU information.
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace cpuinfo/cpuinfo.py \
+@@ -31,6 +30,10 @@ buildPythonPackage rec {
+       --replace "_run_and_get_stdout(['sysctl'" "_run_and_get_stdout(['${sysctl}/bin/sysctl'"
+   '';
+ 
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
+   pythonImportsCheck = [ "cpuinfo" ];
+ 
+   meta = {
