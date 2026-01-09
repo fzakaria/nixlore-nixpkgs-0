@@ -1,34 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: 4.78.0 -> 4.78.1
-Date: Fri, 09 Jan 2026 08:56:39 +0000
-Message-ID: <477794.r3642981299@nixpkgs.nixlore.dev>
-In-Reply-To: <477794@nixpkgs.nixlore.dev>
-References: <477794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tyrolienne: 1.1.0 -> 1.2.0, add darwin support
+Date: Fri, 09 Jan 2026 09:00:40 +0000
+Message-ID: <477888.c3727913904@nixpkgs.nixlore.dev>
+In-Reply-To: <477888@nixpkgs.nixlore.dev>
+References: <477888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477794#pullrequestreview-3642981299
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477888#issuecomment-3727913904
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477794`
-Commit: `f13676d3e1859426565ad8578aa371c584c339f5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fleet
-- fleetctl
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6253
