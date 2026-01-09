@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: 2.4.0 -> 2.4.1
+Subject: [PATCH 0/5] [Backport release-25.11] telegram-desktop: 6.3.4 -> 6.4.1, ada: 3.3.0 -> 3.4.1, update forks
 Date: Fri, 09 Jan 2026 20:02:58 +0000
-Message-ID: <478171.merged.1767988978@nixpkgs.nixlore.dev>
-In-Reply-To: <478171@nixpkgs.nixlore.dev>
-References: <478171@nixpkgs.nixlore.dev>
+Message-ID: <478508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478171
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f1fe853886772dc1e6cfce030f8cf8e10d2a67.
+Bot-based backport to `release-25.11`, triggered by a label in #478162.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478508
+base-commit: 540f0c13536d7cbdb60d59bd7b33b678d67ac4b9
