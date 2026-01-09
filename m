@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tesseract: 5.5.1 -> 5.5.2
-Date: Fri, 09 Jan 2026 13:04:38 +0000
-Message-ID: <474729.c3728837324@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 13:18:20 +0000
+Message-ID: <474729.c3728883891@nixpkgs.nixlore.dev>
 In-Reply-To: <474729@nixpkgs.nixlore.dev>
 References: <474729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474729#issuecomment-3728837324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474729#issuecomment-3728883891
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +22,8 @@ Commit: `eafb253225522d772798b18704620ff366a93148`
 ---
 ### `x86_64-linux`
 
-  :x: 10 packages failed to build:
+  :x: 6 packages failed to build:
 
-- gscan2pdf
-- gscan2pdf.man
-- paperless-ngx
-- paperless-ngx.dist
 - python313Packages.svgdigitizer
 - python313Packages.svgdigitizer.dist
 - python314Packages.pdf2docx
@@ -35,7 +31,7 @@ Commit: `eafb253225522d772798b18704620ff366a93148`
 - termpdfpy
 - termpdfpy.dist
 
-  :white_check_mark: 119 packages built:
+  :white_check_mark: 123 packages built:
 
 - almanah
 - apvlv
@@ -65,6 +61,8 @@ Commit: `eafb253225522d772798b18704620ff366a93148`
 - gImageReader-qt
 - gnome-frog
 - gradia
+- gscan2pdf
+- gscan2pdf.man
 - invoice2data
 - invoice2data.dist
 - kcc
@@ -85,6 +83,8 @@ Commit: `eafb253225522d772798b18704620ff366a93148`
 - ocrmypdf.dist (python313Packages.ocrmypdf.dist)
 - ocrodjvu
 - ocrodjvu.dist
+- paperless-ngx
+- paperless-ngx.dist
 - pdfsandwich
 - perlPackages.ImageOCRTesseract (perl5Packages.ImageOCRTesseract)
 - perlPackages.ImageOCRTesseract.devdoc (perl5Packages.ImageOCRTesseract.devdoc)
@@ -156,29 +156,3 @@ Commit: `eafb253225522d772798b18704620ff366a93148`
 - xarcan
 - zathura (zathuraPkgs.zathuraWrapper)
 - zathuraPkgs.zathura_pdf_mupdf
-
----
-
-Error logs: `x86_64-linux`
-
-gscan2pdf
-<pre>t/7_Canvas.t .................................. 1/36 Gscan2pdf::Canvas::Bbox-Message: 12:34:54.969: deleted box brown at 214, 14
-t/7_Canvas.t .................................. 17/36 Gscan2pdf::Canvas::Bbox-Message: 12:34:55.090: deleted box quick at 92, 14
-Gscan2pdf::Canvas::Bbox-Message: 12:34:55.090: deleted box The at 1, 14
-Gscan2pdf::Canvas::Bbox-Message: 12:34:55.090: deleted box fox at 1, 80
-Gscan2pdf::Canvas::Bbox-Message: 12:34:55.091: deleted box brown at 1, 159
-t/7_Canvas.t .................................. ok
-t/8_Config.t .................................. ok
-t/90_MANIFEST.t ............................... skipped: Need the git repository to compare the MANIFEST.
-t/91_critic.t ................................. skipped: Author test.  Set $ENV{TEST_AUTHOR} to a true value to run.
-t/99_pod.t .................................... ok
-
-Test Summary Report
--------------------
-t/380_cancel_user_defined_with_pids.t       (Wstat: 65280 (exited 255) Tests: 2 Failed: 0)
-  Non-zero exit status: 255
-  Parse errors: Bad plan.  You planned 3 tests but ran 2.
-Files=245, Tests=1178, 793 wallclock secs ( 1.02 usr  0.38 sys + 292.97 cusr 107.05 csys = 401.42 CPU)
-Result: FAIL
-Failed 1/245 test programs. 0/1178 subtests failed.
-make: *** [Makefile:944: test_dynamic] Error 255</pre>
