@@ -1,18 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: init at 8.57.1
-Date: Fri, 09 Jan 2026 16:31:03 +0000
-Message-ID: <468179.c3729699177@nixpkgs.nixlore.dev>
-In-Reply-To: <468179@nixpkgs.nixlore.dev>
-References: <468179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.15 -> 2.4.16
+Date: Fri, 09 Jan 2026 18:01:36 +0000
+Message-ID: <468507.c3730001810@nixpkgs.nixlore.dev>
+In-Reply-To: <468507@nixpkgs.nixlore.dev>
+References: <468507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468179#issuecomment-3729699177
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468507#issuecomment-3730001810
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. I'm a bit uncertain about the package naming. The project name is "gitlab-lsp", the title is "GitLab Language Server", the executable name is "gitlab-lsp". So it seems like "GitLab Duo" is the service name and "gitlab-lsp" is the name of the tool itself.
-2. Please update to the latest version and squash into previous commit.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry for the delay.
+https://discourse.nixos.org/t/gtk-based-software-freezes-when-trying-to-print-a-fix-is-coming/73892/7
