@@ -1,15 +1,17 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_eigen_3.4.0-unstable-2022-05-19_=E2=86=92_3?= =?utf-8?q?.4.1?=
-Date: Thu, 08 Jan 2026 08:42:06 +0000
-Message-ID: <456524.closed.1767861726@nixpkgs.nixlore.dev>
-In-Reply-To: <456524@nixpkgs.nixlore.dev>
-References: <456524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] canaille: 0.0.74 -> 0.2.1
+Date: Fri, 09 Jan 2026 12:46:44 +0000
+Message-ID: <456442.c3728771867@nixpkgs.nixlore.dev>
+In-Reply-To: <456442@nixpkgs.nixlore.dev>
+References: <456442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/456524
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456442#issuecomment-3728771867
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This bitrotted a bit, I reworked it for 0.1.0
+
+Note that the canaille unit tests don't work for the `sql` backend right now. On the other hand, canaille isn't building anyways on current master.
