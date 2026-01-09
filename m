@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.11.60 -> 0.11.62
-Date: Fri, 09 Jan 2026 21:01:35 +0000
-Message-ID: <478536.patch.12d1c1be6c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <478536@nixpkgs.nixlore.dev>
-References: <478536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.4.0 -> 1.4.1
+Date: Fri, 09 Jan 2026 21:02:15 +0000
+Message-ID: <478366.c3730557726@nixpkgs.nixlore.dev>
+In-Reply-To: <478366@nixpkgs.nixlore.dev>
+References: <478366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478536/commits/12d1c1be6c8ed3b091dde5663187fa82a02861bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478366#issuecomment-3730557726
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arkade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index aa61568f2b1c..468a0f4f04af 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.11.60";
-+  version = "0.11.62";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     tag = version;
--    hash = "sha256-2VabFPcvTgkjoGXQDUdDh1BdUB+tS3QsfGDSGerd95Q=";
-+    hash = "sha256-Ost93sMmlbZI3l5duy0VDaWByREUIzWFtuVRGilZYFo=";
-   };
- 
-   env.CGO_ENABLED = 0;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478366`
+Commit: [`76ecb5e06fe05359ccf3a1bd861369b887899da7`](https://github.com/NixOS/nixpkgs/commit/76ecb5e06fe05359ccf3a1bd861369b887899da7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76ecb5e06fe05359ccf3a1bd861369b887899da7..pull/478366/head))
+Merge: [`70ecf56572aaa3b48ee11e84ee38b000f275ccb0`](https://github.com/NixOS/nixpkgs/commit/70ecf56572aaa3b48ee11e84ee38b000f275ccb0)
+
+Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/20864781987
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.elijah-potter.harper
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.elijah-potter.harper
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.elijah-potter.harper
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.elijah-potter.harper
+
+  :white_check_mark: 1 package built:
+
+- harper
