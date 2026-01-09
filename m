@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] hmcl: 3.8.1 -> 3.8.2
-Date: Fri, 09 Jan 2026 05:15:10 +0000
-Message-ID: <478293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hmcl: 3.8.1 -> 3.8.2
+Date: Fri, 09 Jan 2026 05:15:11 +0000
+Message-ID: <478293.patch.1d0cf0c088dc@nixpkgs.nixlore.dev>
+In-Reply-To: <478293@nixpkgs.nixlore.dev>
+References: <478293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478293/commits/1d0cf0c088dc18c5b7ee10d62026d3555d17bb9f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473900.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fdd4a223604969743c427e995be5d650722e5c04)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478293
-base-commit: 35bdbbce4d6e84baa7df6544d6127db8dd7fbaef
+ pkgs/by-name/hm/hmcl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
+index 8125460cb02f..2c705e4b9a0c 100644
+--- a/pkgs/by-name/hm/hmcl/package.nix
++++ b/pkgs/by-name/hm/hmcl/package.nix
+@@ -39,13 +39,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hmcl";
+-  version = "3.8.1";
++  version = "3.8.2";
+ 
+   src = fetchurl {
+     # HMCL has built-in keys, such as the Microsoft OAuth secret and the CurseForge API key.
+     # See https://github.com/HMCL-dev/HMCL/blob/refs/tags/release-3.6.12/.github/workflows/gradle.yml#L26-L28
+     url = "https://github.com/HMCL-dev/HMCL/releases/download/v${finalAttrs.version}/HMCL-${finalAttrs.version}.jar";
+-    hash = "sha256-mQ0iuIOVRETdueNbe5s9USbis6IB6n0eA2EzsMzyGng=";
++    hash = "sha256-0vAgyN8PC2AQbor9aVqr/K1oBLt4QGpEQ2vSL2ajQOg=";
+   };
+ 
+   # - HMCL prompts users to download prebuilt Terracotta binary for
