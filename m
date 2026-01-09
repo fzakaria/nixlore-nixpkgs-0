@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.11.2 -> 5.11.5
-Date: Fri, 09 Jan 2026 19:46:34 +0000
-Message-ID: <478195.c3730342812@nixpkgs.nixlore.dev>
-In-Reply-To: <478195@nixpkgs.nixlore.dev>
-References: <478195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.http-sf: 1.0.7 -> 1.1.1
+Date: Fri, 09 Jan 2026 19:46:35 +0000
+Message-ID: <478439.r3645350348@nixpkgs.nixlore.dev>
+In-Reply-To: <478439@nixpkgs.nixlore.dev>
+References: <478439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478195#issuecomment-3730342812
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478439#pullrequestreview-3645350348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested recording on niri.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
