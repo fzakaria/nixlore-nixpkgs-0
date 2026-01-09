@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steel: 0-unstable-2025-12-17 -> 0-unstable-2026-01-09
-Date: Fri, 09 Jan 2026 13:39:45 +0000
-Message-ID: <478416.patch.cd47876a42d5@nixpkgs.nixlore.dev>
-In-Reply-To: <478416@nixpkgs.nixlore.dev>
-References: <478416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartmontools: update drivedb; move to github; support auto updates
+Date: Fri, 09 Jan 2026 13:40:17 +0000
+Message-ID: <478194.rc2676235354@nixpkgs.nixlore.dev>
+In-Reply-To: <478194.patch.c85a3f220582@nixpkgs.nixlore.dev>
+References: <478194@nixpkgs.nixlore.dev> <478194.patch.c85a3f220582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478416/commits/cd47876a42d58fd78b2280f0ca8f44c14d7cf3d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478194#discussion_r2676235354
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steel/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/sm/smartmontools/package.nix b/pkgs/by-name/sm/smartmontools/package.nix
+> @@ -54,6 +54,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  passthru.updateScript = writeShellScript "update-smartmontools" ''
+> +    # Update smartmontools
+> +    ${lib.getExe nix-update} --version-regex 'RELEASE_(\d+)_(\d+)(?:_(\d+))?'
+> +
+> +    # Update drivedb.h
+> +    ${lib.getExe nix-update} "''${UPDATE_NIX_ATTR_PATH}.drivedb" --version=branch=origin/RELEASE_${
+> +      lib.replaceString "." "_" finalAttrs.version
 
-diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
-index f8a5eeedc06f..25645e0f421f 100644
---- a/pkgs/by-name/st/steel/package.nix
-+++ b/pkgs/by-name/st/steel/package.nix
-@@ -19,16 +19,16 @@
- }:
- rustPlatform.buildRustPackage {
-   pname = "steel";
--  version = "0-unstable-2025-12-17";
-+  version = "0-unstable-2026-01-09";
- 
-   src = fetchFromGitHub {
-     owner = "mattwparas";
-     repo = "steel";
--    rev = "b7c2306320ea05649ebcac3af7ecaa7aa0c77117";
--    hash = "sha256-TjOTfka+ieAVHMjXymVDHlu29z6VoyB/7wYUGSiV/G4=";
-+    rev = "b019511196ef987ee7e368590a852e385dfbae53";
-+    hash = "sha256-qG2W6gWSft5xWhna2RwZ847WtBstBEGTQroC598hjTM=";
-   };
- 
--  cargoHash = "sha256-bXAgp83U48GsTAuki3tsoOK7X+UepKJIlS0bL5qMc8I=";
-+  cargoHash = "sha256-mtRDasfCejM6o664+3XBZJ6sWw1BO+pYi/nrCaglsQ8=";
- 
-   nativeBuildInputs = [
-     curl
+This will use the current/old version while updating.
+
+Instead, you probably want to get the new version while running the update script.
+
+E.g. something like (untested):
+```sh
+nix-instantiate --eval --raw \
+  --attr "$UPDATE_NIX_ATTR_PATH.version" |
+  sed 's/[.]/_/g'
+```
