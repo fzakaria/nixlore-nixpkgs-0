@@ -1,12 +1,12 @@
 From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Inventree: init pkgs, modules
-Date: Fri, 09 Jan 2026 14:08:28 +0000
-Message-ID: <478011.rc2676323521@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 14:10:54 +0000
+Message-ID: <478011.rc2676332662@nixpkgs.nixlore.dev>
 In-Reply-To: <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
 References: <478011@nixpkgs.nixlore.dev> <478011.patch.9b846c356336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2676323521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478011#discussion_r2676332662
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/inventree.nix b/nixos/modules/services/misc/inventree.nix
 > @@ -0,0 +1,321 @@
 > [...]
-> +in
-> +{
-> +  meta.maintainers = with lib.maintainers; [
-> +    kurogeek
-> +  ];
+> +      default = false;
+> +      description = '''';
+> +    };
 > +
-> +  options.services.inventree = with lib; {
-> +    enable = mkOption {
+> +    dataDir = mkOption {
+> +      type = types.str;
+> +      default = "/var/lib/inventree";
+> +      description = "";
 
-use `mkEnableOption` here
+`description` missing here and in other places
