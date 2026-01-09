@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] koreader: fix Japanese text selection with patched luajit
-Date: Fri, 09 Jan 2026 17:46:58 +0000
-Message-ID: <478448.rc2677077666@nixpkgs.nixlore.dev>
-In-Reply-To: <478448.patch.c705c325bd9a@nixpkgs.nixlore.dev>
-References: <478448@nixpkgs.nixlore.dev> <478448.patch.c705c325bd9a@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 17:48:28 +0000
+Message-ID: <478448.rc2677081873@nixpkgs.nixlore.dev>
+In-Reply-To: <478448.rc2677077666@nixpkgs.nixlore.dev>
+References: <478448@nixpkgs.nixlore.dev> <478448.rc2677077666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#discussion_r2677077666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#discussion_r2677081873
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    # Link required binaries
 > +  # Use embedded LuaJIT
 
-why use embedded luajit ?
+commit message is empty, not explaining the problem nor solution. This doesn't help the reviewer :'(
