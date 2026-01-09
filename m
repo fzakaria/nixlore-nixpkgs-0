@@ -1,27 +1,15 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.28.1 -> 0.30.1
-Date: Fri, 09 Jan 2026 14:39:05 +0000
-Message-ID: <478426.c3729178754@nixpkgs.nixlore.dev>
-In-Reply-To: <478426@nixpkgs.nixlore.dev>
-References: <478426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: Add mkfs.btrfs to initrd
+Date: Fri, 09 Jan 2026 14:39:55 +0000
+Message-ID: <478318.c3729182073@nixpkgs.nixlore.dev>
+In-Reply-To: <478318@nixpkgs.nixlore.dev>
+References: <478318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478426#issuecomment-3729178754
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478318#issuecomment-3729182073
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478426`
-Commit: `e896953e7df3211402a98e70f3894c093303e82a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- immich-kiosk
+Maybe. I just submitted this because I thought it might be useful, but I can also close the PR if this change is not desirable (e.g. due to larger initrd size).
