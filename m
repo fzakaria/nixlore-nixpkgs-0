@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2025-12-31 -> 0.0.1-unstable-2026-01-08
-Date: Fri, 09 Jan 2026 12:41:18 +0000
-Message-ID: <478398.patch.25a152d890f8@nixpkgs.nixlore.dev>
-In-Reply-To: <478398@nixpkgs.nixlore.dev>
-References: <478398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2025.3.1 -> 2025.3.1.1
+Date: Fri, 09 Jan 2026 12:41:38 +0000
+Message-ID: <478253.merged.1767962498@nixpkgs.nixlore.dev>
+In-Reply-To: <478253@nixpkgs.nixlore.dev>
+References: <478253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478398/commits/25a152d890f81641960b3c4d8587db68a5b80a1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478253
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index 12c3a05b1a33..18527522dbe8 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2025-12-31";
-+  version = "0.0.1-unstable-2026-01-08";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "644666759ec3e8f038a0d376b594e67a8780dc29";
--    hash = "sha256-U/5thGk/1h4CkI63DllLUc3scrHbV4+djcxLiTC+3lM=";
-+    rev = "d0dd746491844b5de4724bcb7d0a28674a8b33f9";
-+    hash = "sha256-gRkXVc3+0dqlvt/hAsAXnDFsOeN83ozPjieU4yLlOms=";
-   };
- 
--  cargoHash = "sha256-kWT5PYE68TUcYnz82zxhiMIZFAn8Rf00Oj7oLsmzsG8=";
-+  cargoHash = "sha256-wh9GHj/F/v1kTyZim7nGuuuFm92OsX8Mxj01GL0H/CE=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into master as 6b3edc673da4dcc1e406d0a8886560678f0a8ee0.
