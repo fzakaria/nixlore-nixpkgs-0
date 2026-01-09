@@ -1,15 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsda-launcher: add wrapGAppsHook to fix portal issues
-Date: Fri, 09 Jan 2026 02:52:24 +0000
-Message-ID: <476769.c3726815741@nixpkgs.nixlore.dev>
-In-Reply-To: <476769@nixpkgs.nixlore.dev>
-References: <476769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
+Date: Fri, 09 Jan 2026 03:53:10 +0000
+Message-ID: <477049.c3726979381@nixpkgs.nixlore.dev>
+In-Reply-To: <477049@nixpkgs.nixlore.dev>
+References: <477049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476769#issuecomment-3726815741
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-3726979381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should work as excepted now. Could you test again @nemith?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6252
