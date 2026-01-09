@@ -1,15 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-sumneko-lua: fix package-lock.json patch
-Date: Fri, 09 Jan 2026 17:34:24 +0000
-Message-ID: <477904.c3729917997@nixpkgs.nixlore.dev>
-In-Reply-To: <477904@nixpkgs.nixlore.dev>
-References: <477904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
+Date: Fri, 09 Jan 2026 17:44:32 +0000
+Message-ID: <477756.c3729948256@nixpkgs.nixlore.dev>
+In-Reply-To: <477756@nixpkgs.nixlore.dev>
+References: <477756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477904#issuecomment-3729917997
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756#issuecomment-3729948256
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems a bit rough to bring in a ~1000 lines lockfile. Can this be fixed upstream and we update to an unstable release ? this package build failure came up in one of my nixpkgs-review
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477756`
+Commit: `9427e76a5a4b044e7dde61dfe79962b3b4b06afe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- coloquinte
+- lemon-graph
+- openmvg
+- openroad
