@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] hmcl: 3.8.2 -> 3.9.1
-Date: Fri, 09 Jan 2026 05:25:35 +0000
-Message-ID: <478297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hmcl: add Misaka13514 to maintainers
+Date: Fri, 09 Jan 2026 05:25:36 +0000
+Message-ID: <478297.patch.1571c19dcceb@nixpkgs.nixlore.dev>
+In-Reply-To: <478297@nixpkgs.nixlore.dev>
+References: <478297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478297/commits/1571c19dcceb5e850f104affc1b538b7a1ee21ab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477976.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e8cbb100e8aba8619b5b7b16c96c79a6e74ebc54)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478297
-base-commit: 618f935a02809906fa1df2be599d63e89a98d1f1
+ pkgs/by-name/hm/hmcl/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
+index 2c705e4b9a0c..4e29b086ad78 100644
+--- a/pkgs/by-name/hm/hmcl/package.nix
++++ b/pkgs/by-name/hm/hmcl/package.nix
+@@ -200,6 +200,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     maintainers = with lib.maintainers; [
+       daru-san
++      Misaka13514
+       moraxyc
+     ];
+     inherit (hmclJdk.meta) platforms;
