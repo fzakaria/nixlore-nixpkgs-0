@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot: 1.17.6 -> 1.17.7
-Date: Fri, 09 Jan 2026 20:01:24 +0000
-Message-ID: <478193.r3645409389@nixpkgs.nixlore.dev>
-In-Reply-To: <478193@nixpkgs.nixlore.dev>
-References: <478193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] telegram-desktop: 6.3.4 -> 6.4.1, ada: 3.3.0 -> 3.4.1, update forks
+Date: Fri, 09 Jan 2026 20:02:12 +0000
+Message-ID: <478162.merged.1767988932@nixpkgs.nixlore.dev>
+In-Reply-To: <478162@nixpkgs.nixlore.dev>
+References: <478162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478193#pullrequestreview-3645409389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478162
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 7a8a419347c91ffd4cfe79b27af32396a1ed79f2.
