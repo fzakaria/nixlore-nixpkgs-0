@@ -1,40 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caio: 0.9.22 -> 0.9.25 (python 3.14 support)
-Date: Fri, 09 Jan 2026 00:06:53 +0000
-Message-ID: <478233.c3726447051@nixpkgs.nixlore.dev>
-In-Reply-To: <478233@nixpkgs.nixlore.dev>
-References: <478233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] nss_latest: 3.119.1 -> 3.120
+Date: Fri, 09 Jan 2026 00:06:58 +0000
+Message-ID: <478234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478233#issuecomment-3726447051
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.11`, triggered by a label in #478199.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 478233`
-Commit: `44a309fd9e94f6aa2502c010d82a04dd0801186b`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- python313Packages.aiofile
-- python313Packages.aiofile.dist
-- python313Packages.caio
-- python313Packages.caio.dist
-- python313Packages.nonbloat-db
-- python313Packages.nonbloat-db.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
-- python314Packages.aiofile
-- python314Packages.aiofile.dist
-- python314Packages.caio
-- python314Packages.caio.dist
-- python314Packages.nonbloat-db
-- python314Packages.nonbloat-db.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/478234
+base-commit: 3de28d7dffb26bc0b2207ee9a8d36b293fb48c17
