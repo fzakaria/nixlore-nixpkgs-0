@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnumake: "No impure bin sh" patch breaks usage with scripts without a shebang
-Date: Fri, 09 Jan 2026 18:14:41 +0000
-Message-ID: <475670.closed.1767982481@nixpkgs.nixlore.dev>
-In-Reply-To: <475670@nixpkgs.nixlore.dev>
-References: <475670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-lib: 1.2.14 -> 1.2.15.1
+Date: Fri, 09 Jan 2026 19:56:55 +0000
+Message-ID: <475808.r3645397779@nixpkgs.nixlore.dev>
+In-Reply-To: <475808@nixpkgs.nixlore.dev>
+References: <475808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475670
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475808#pullrequestreview-3645397779
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
