@@ -1,46 +1,99 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 1.1.6 -> 1.1.8
-Date: Fri, 09 Jan 2026 05:47:38 +0000
-Message-ID: <478303.patch.f0c555a74dfa@nixpkgs.nixlore.dev>
-In-Reply-To: <478303@nixpkgs.nixlore.dev>
-References: <478303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-neutronclient: 11.6.0 -> 11.7.0
+Date: Fri, 09 Jan 2026 05:50:23 +0000
+Message-ID: <478245.c3727311114@nixpkgs.nixlore.dev>
+In-Reply-To: <478245@nixpkgs.nixlore.dev>
+References: <478245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478303/commits/f0c555a74dfa8e952f5e428da720d5528cd7abc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478245#issuecomment-3727311114
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 0a856eb9c0d8..1e929fe4fa42 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -14,12 +14,12 @@
- }:
- let
-   pname = "opencode";
--  version = "1.1.6";
-+  version = "1.1.8";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${version}";
--    hash = "sha256-CXABHBk+stVF57+5oGkuMRFJpwA6qb7AMpkFVWfs38c=";
-+    hash = "sha256-i0PYcI3qM52jcl72dqHxiBUQH5n4oBXTlxJqvWNS8CQ=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -71,7 +71,7 @@ let
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-tea/pSuUOELsSSMdwi0mmG5GsFZpqR5MlyQvVUno7dM=";
-+    outputHash = "sha256-NbKp1XXTirox/UnBSn/VfLtPXnjrDJxU94MaAh22wk4=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478245`
+Commit: [`564c084db7c6e83139c8242746ddf23e08be633f`](https://github.com/NixOS/nixpkgs/commit/564c084db7c6e83139c8242746ddf23e08be633f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/564c084db7c6e83139c8242746ddf23e08be633f..pull/478245/head))
+Merge: [`075ac057ca8e66fd111a25eacccf116d8c93ee8c`](https://github.com/NixOS/nixpkgs/commit/075ac057ca8e66fd111a25eacccf116d8c93ee8c)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20842137396
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python314Packages.python-neutronclient
+- python314Packages.python-neutronclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+  :white_check_mark: 6 packages built:
+
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python314Packages.python-neutronclient
+- python314Packages.python-neutronclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+  :white_check_mark: 6 packages built:
+
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- python314Packages.python-neutronclient
+- python314Packages.python-neutronclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+  :white_check_mark: 6 packages built:
+
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- python314Packages.python-neutronclient
+- python314Packages.python-neutronclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+
+  :white_check_mark: 6 packages built:
+
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
