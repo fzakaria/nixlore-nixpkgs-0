@@ -1,36 +1,24 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-piano: init at 1.0.2
-Date: Fri, 09 Jan 2026 11:35:52 +0000
-Message-ID: <478118.c3728546216@nixpkgs.nixlore.dev>
-In-Reply-To: <478118@nixpkgs.nixlore.dev>
-References: <478118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] auto-multiple-choice: fix dependencies and $TEXINPUTS
+Date: Fri, 09 Jan 2026 11:37:16 +0000
+Message-ID: <478379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478118#issuecomment-3728546216
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Very cool: this is the first open source physical modeled piano I've heard, that actually sounds like a piano!
->
-> ## `nixpkgs-review` result
->
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
->
-> Command: `nixpkgs-review pr 478118`
-> Commit: `4173f230b104f35d5b2661e15edb8e5122850d31`
->
-> ---
-> ### `x86_64-linux`
->
->   :white_check_mark: 1 package built:
->
->
-- socalabs-piano
->
->
->
->
+Bot-based backport to `release-25.11`, triggered by a label in #476948.
 
-you might also want to look at pianoteq, its paid but its even better than this one :p
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478379
+base-commit: d302cb7bb87632899a37a76b405787baec7dcd89
