@@ -1,46 +1,36 @@
 From: "Ananth Bhaskararaman" <antsub@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/prometheus-exporters: remove unused imports
-Date: Fri, 09 Jan 2026 14:32:51 +0000
-Message-ID: <478425.patch.a517010c3cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/prometheus-libvirt-exporter: fix systemd socket restrictions
+Date: Fri, 09 Jan 2026 14:32:52 +0000
+Message-ID: <478425.patch.e50595fdffe8@nixpkgs.nixlore.dev>
 In-Reply-To: <478425@nixpkgs.nixlore.dev>
 References: <478425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478425/commits/a517010c3cfb6e6ebfd652b5b3271954cfbd51f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478425/commits/e50595fdffe853074431d0540affe62c4392697a
 X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove foldl, maintainers, optional, and mkOptionDefault from the
-inherit list as they are not used.
+Allow AF_UNIX, AF_INET, and AF_INET6 address families so the exporter
+can connect to the libvirt socket and serve HTTP metrics.
 ---
- nixos/modules/services/monitoring/prometheus/exporters.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../services/monitoring/prometheus/exporters/libvirt.nix     | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 0e38fb27508f..2d11e03d07de 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -10,11 +10,9 @@
- let
-   inherit (lib)
-     concatStrings
--    foldl
-     foldl'
-     genAttrs
-     literalExpression
--    maintainers
-     mapAttrs
-     mapAttrsToList
-     mkDefault
-@@ -22,9 +20,7 @@ let
-     mkIf
-     mkMerge
-     mkOption
--    optional
-     types
--    mkOptionDefault
-     flip
-     attrNames
-     xor
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/libvirt.nix b/nixos/modules/services/monitoring/prometheus/exporters/libvirt.nix
+index 8a4b5f481022..37b16c331598 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/libvirt.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/libvirt.nix
+@@ -24,6 +24,11 @@ in
+         --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+         --libvirt.uri ${cfg.libvirtUri} ${lib.concatStringsSep " " cfg.extraFlags}
+       '';
++      RestrictAddressFamilies = [
++        "AF_UNIX"
++        "AF_INET"
++        "AF_INET6"
++      ];
+     };
+   };
+ }
