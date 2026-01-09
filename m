@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.kantoku: disable broken tests for python >= 3.14
-Date: Fri, 09 Jan 2026 08:16:09 +0000
-Message-ID: <478255.r3642845266@nixpkgs.nixlore.dev>
-In-Reply-To: <478255@nixpkgs.nixlore.dev>
-References: <478255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armitage: fix build with jdk17 + gradle_8
+Date: Fri, 09 Jan 2026 08:16:54 +0000
+Message-ID: <478322.c3727689357@nixpkgs.nixlore.dev>
+In-Reply-To: <478322@nixpkgs.nixlore.dev>
+References: <478322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478255#pullrequestreview-3642845266
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478322#issuecomment-3727689357
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+armitage on nixos-25.11 builds fine so no need to backport
