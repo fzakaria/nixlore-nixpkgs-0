@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: 3.8.1 -> 3.8.2
-Date: Fri, 09 Jan 2026 05:18:57 +0000
-Message-ID: <478293.c3727232385@nixpkgs.nixlore.dev>
-In-Reply-To: <478293@nixpkgs.nixlore.dev>
-References: <478293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-neutronclient: 11.6.0 -> 11.7.0
+Date: Fri, 09 Jan 2026 05:21:25 +0000
+Message-ID: <478245.r3642366644@nixpkgs.nixlore.dev>
+In-Reply-To: <478245@nixpkgs.nixlore.dev>
+References: <478245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478293#issuecomment-3727232385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478245#pullrequestreview-3642366644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
