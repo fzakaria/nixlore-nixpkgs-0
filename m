@@ -1,38 +1,31 @@
-From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
+From: "kawaz" <kawaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixfmt: format cabal2nix output on update script
-Date: Fri, 09 Jan 2026 12:28:56 +0000
-Message-ID: <478392.patch.2d80158688ce@nixpkgs.nixlore.dev>
-In-Reply-To: <478392@nixpkgs.nixlore.dev>
-References: <478392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] authsock-filter: init at 0.1.39
+Date: Fri, 09 Jan 2026 12:29:34 +0000
+Message-ID: <478393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478392/commits/2d80158688ce928a36df5977fe3b5c0fd019d4b9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478393
+X-GitHub-Login: kawaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9739a232e562a241aba28642e4750203391e7a32)
----
- pkgs/by-name/ni/nixfmt/update.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description
 
-diff --git a/pkgs/by-name/ni/nixfmt/update.sh b/pkgs/by-name/ni/nixfmt/update.sh
-index 3a44a0c6279a..f6890b115ef2 100755
---- a/pkgs/by-name/ni/nixfmt/update.sh
-+++ b/pkgs/by-name/ni/nixfmt/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p cabal2nix curl jq
-+#!nix-shell --pure -i bash -p cabal2nix curl cacert jq nix
- #
- # This script will update the nixfmt derivation to the latest version using
- # cabal2nix.
-@@ -24,4 +24,7 @@ cabal2nix --jailbreak \
-   "https://github.com/nixos/nixfmt/archive/${release_tag}.tar.gz" \
-   >> "$derivation_file"
- 
-+nix-shell "$script_dir/../../../../" \
-+  --run "treefmt --no-cache $derivation_file"
-+
- echo "Finished."
+Add authsock-filter, an SSH agent proxy with filtering and logging capabilities.
+
+**Homepage**: https://github.com/kawaz/authsock-filter
+
+## Features
+
+- Filter SSH keys by fingerprint, key type, or comment patterns
+- Logging of SSH agent operations
+- Support for launchd (macOS) and systemd (Linux) service management
+
+## Maintainer
+
+I am the author of this software and will maintain this package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478393
+base-commit: c8682ba22dc2e9bfaceca8e8395d069b4d793304
