@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.9.1 -> 2.0.2
-Date: Fri, 09 Jan 2026 17:58:01 +0000
-Message-ID: <478408.c3729990318@nixpkgs.nixlore.dev>
-In-Reply-To: <478408@nixpkgs.nixlore.dev>
-References: <478408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.gi-ostree: work around argv limit; add pkgConfigModules metadata to various packages (as a prerequisite)
+Date: Fri, 09 Jan 2026 17:58:30 +0000
+Message-ID: <478424.c3729991828@nixpkgs.nixlore.dev>
+In-Reply-To: <478424@nixpkgs.nixlore.dev>
+References: <478424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478408#issuecomment-3729990318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478424#issuecomment-3729991828
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478479
+Perfect, thanks! I'll revert/drop those commits then.
