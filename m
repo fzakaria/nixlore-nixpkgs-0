@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mcdreforged: 2.15.5 -> 2.15.6
-Date: Fri, 09 Jan 2026 04:30:07 +0000
-Message-ID: <478287.patch.652a42e23790@nixpkgs.nixlore.dev>
-In-Reply-To: <478287@nixpkgs.nixlore.dev>
-References: <478287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.18.2 -> 0.18.3
+Date: Fri, 09 Jan 2026 04:30:28 +0000
+Message-ID: <478283.r3642282822@nixpkgs.nixlore.dev>
+In-Reply-To: <478283@nixpkgs.nixlore.dev>
+References: <478283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478287/commits/652a42e237908a016794cb34af9dc1d9e23fcad9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478283#pullrequestreview-3642282822
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcdreforged/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
-index 7d3c239b1a27..9fe3395d6079 100644
---- a/pkgs/development/python-modules/mcdreforged/default.nix
-+++ b/pkgs/development/python-modules/mcdreforged/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "mcdreforged";
--  version = "2.15.5";
-+  version = "2.15.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MCDReforged";
-     repo = "MCDReforged";
-     tag = "v${version}";
--    hash = "sha256-4zThW18/6aO5gCsxx7TNM+q0Z7/c6G5zUxbCMpwEsEU=";
-+    hash = "sha256-k5Mn1GepLoCIiKV8Ys2SZI7hX0rqZKgI6r1l0sM2ty8=";
-   };
- 
-   build-system = [ setuptools ];
+I can't actually reproduce the segfault in either v0.18.0 (nixos-unstable) or v0.18.2 (master), but built ({x86_64,aarch64}-linux) and tested (x86_64-linux) and everything seems about right to me.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
