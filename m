@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Package.dateparser: fix time bomb in test
-Date: Fri, 09 Jan 2026 21:13:38 +0000
-Message-ID: <478537.merged.1767993218@nixpkgs.nixlore.dev>
-In-Reply-To: <478537@nixpkgs.nixlore.dev>
-References: <478537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfspeedtest: 2.0.2 -> 2.0.3
+Date: Fri, 09 Jan 2026 21:14:02 +0000
+Message-ID: <478529.c3730593197@nixpkgs.nixlore.dev>
+In-Reply-To: <478529@nixpkgs.nixlore.dev>
+References: <478529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478537
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478529#issuecomment-3730593197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ba12546f270179e5e08d3e49633f1a9a5e51a2a8.
+@colemickens wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: colemickens is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: colemickens is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
