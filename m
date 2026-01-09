@@ -1,27 +1,19 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.8.1 -> 0.9.1
-Date: Fri, 09 Jan 2026 09:29:28 +0000
-Message-ID: <478274.c3728059010@nixpkgs.nixlore.dev>
-In-Reply-To: <478274@nixpkgs.nixlore.dev>
-References: <478274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: 18.6.2 -> 18.6.3
+Date: Fri, 09 Jan 2026 09:29:41 +0000
+Message-ID: <478331.r3643106758@nixpkgs.nixlore.dev>
+In-Reply-To: <478331@nixpkgs.nixlore.dev>
+References: <478331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478274#issuecomment-3728059010
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478331#pullrequestreview-3643106758
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tests pass here too
 
-Command: `nixpkgs-review pr 478274`
-Commit: `baf929996fb91cb3bb8bc38c1b278c4a4191fda6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grafana-dash-n-grab
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
