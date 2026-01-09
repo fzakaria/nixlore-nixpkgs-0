@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] river-classic: 0.3.13 -> 0.3.14
-Date: Fri, 09 Jan 2026 20:02:48 +0000
-Message-ID: <478506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river-classic: 0.3.13 -> 0.3.14
+Date: Fri, 09 Jan 2026 20:02:49 +0000
+Message-ID: <478506.patch.b044ac3b064b@nixpkgs.nixlore.dev>
+In-Reply-To: <478506@nixpkgs.nixlore.dev>
+References: <478506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478506/commits/b044ac3b064b92a15f0b6014bc6d9142db7080b9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477747.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://codeberg.org/river/river-classic/releases/tag/v0.3.14
+(cherry picked from commit 6d459c7ecfab160794a9dd93aa114cf0ed39e953)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478506
-base-commit: 540f0c13536d7cbdb60d59bd7b33b678d67ac4b9
+ pkgs/by-name/ri/river-classic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ri/river-classic/package.nix b/pkgs/by-name/ri/river-classic/package.nix
+index 42d82834a8ec..98533e8dabde 100644
+--- a/pkgs/by-name/ri/river-classic/package.nix
++++ b/pkgs/by-name/ri/river-classic/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "river-classic";
+-  version = "0.3.13";
++  version = "0.3.14";
+ 
+   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "codeberg.org";
+     owner = "river";
+     repo = "river-classic";
+-    hash = "sha256-XLWvxSChYN5wyhr8R8/3Pfykw61k451XmvgoM45zkEk=";
++    hash = "sha256-UhWA7jmBDhktHqHds06C0GY+xzlQZZezYopsLmIAGgI=";
+     tag = "v${finalAttrs.version}";
+   };
+ 
