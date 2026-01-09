@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixfmt:_1.1.0_=E2=86=92_1.2.0?=
-Date: Fri, 09 Jan 2026 12:28:19 +0000
-Message-ID: <478361.merged.1767961699@nixpkgs.nixlore.dev>
-In-Reply-To: <478361@nixpkgs.nixlore.dev>
-References: <478361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.85.118 -> 1.85.120
+Date: Fri, 09 Jan 2026 12:28:20 +0000
+Message-ID: <478364.merged.1767961700@nixpkgs.nixlore.dev>
+In-Reply-To: <478364@nixpkgs.nixlore.dev>
+References: <478364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478361
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478364
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43c123c2ccc2f4e7d99ec47dda5d14c73d2ae8d1.
+Merged into release-25.11 as f40a1543693e6dc01a81ca42922ba26573fb57b0.
