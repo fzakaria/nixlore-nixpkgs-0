@@ -1,27 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dust: 1.2.3 -> 1.2.4
-Date: Fri, 09 Jan 2026 10:52:04 +0000
-Message-ID: <478291.c3728405396@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 10:52:18 +0000
+Message-ID: <478291.r3643415650@nixpkgs.nixlore.dev>
 In-Reply-To: <478291@nixpkgs.nixlore.dev>
 References: <478291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478291#issuecomment-3728405396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478291#pullrequestreview-3643415650
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478291`
-Commit: `da2daa6b3954e986414f1c56142808ba8e5d592d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dust
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
