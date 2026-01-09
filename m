@@ -1,51 +1,55 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dust: 1.2.3 -> 1.2.4
-Date: Fri, 09 Jan 2026 11:32:46 +0000
-Message-ID: <478377.patch.dc2caba5cd8d@nixpkgs.nixlore.dev>
-In-Reply-To: <478377@nixpkgs.nixlore.dev>
-References: <478377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/OWNERS: Add OPNA2608 for ppc64 Debian bin GHC
+Date: Fri, 09 Jan 2026 11:32:52 +0000
+Message-ID: <478378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478377/commits/dc2caba5cd8dc02f90ad052f33fa797cd4a362c6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478378
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bootandy/dust/compare/v1.2.3...v1.2.4
+To get pings on changes to this, like #478128
 
-Changelog: https://github.com/bootandy/dust/releases/tag/v1.2.4
-(cherry picked from commit da2daa6b3954e986414f1c56142808ba8e5d592d)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/du/dust/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 35d3afef4632..c11896f07ebf 100644
---- a/pkgs/by-name/du/dust/package.nix
-+++ b/pkgs/by-name/du/dust/package.nix
-@@ -12,13 +12,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Since then, `dust` has been freed up, allowing this package to take that attribute.
-   # However in order for tools like `nix-env` to detect package updates, keep `du-dust` for pname.
-   pname = "du-dust";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "bootandy";
-     repo = "dust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AB7NTiH9Q2SNIxFXsVTPHFs+DDVRn3egk7rZKgtYs0c=";
-+    hash = "sha256-80UcDIXnRvpmIcpDGwrMo9KGgPVafuUOIBIozDHctTo=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-TE+VkMDcfTMSyclyRf1HiNF7Q+qgIVI5x/f8Cou/4I4=";
-+  cargoHash = "sha256-dXlyoBYsgnyKvoNh60uR1itDB/fqzIQtZ1R/gv28CMY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478378
+base-commit: 1fee73532ab9652db58fea349b120927e96eebd3
