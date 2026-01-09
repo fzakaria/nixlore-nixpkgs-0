@@ -1,19 +1,27 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudsmith-api: 1.8.7 -> 1.11.1
-Date: Fri, 09 Jan 2026 07:40:05 +0000
-Message-ID: <477246.r3642718331@nixpkgs.nixlore.dev>
-In-Reply-To: <477246@nixpkgs.nixlore.dev>
-References: <477246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] qui: 1.11.0 -> 1.12.0
+Date: Fri, 09 Jan 2026 08:15:50 +0000
+Message-ID: <477137.c3727684297@nixpkgs.nixlore.dev>
+In-Reply-To: <477137@nixpkgs.nixlore.dev>
+References: <477137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477246#pullrequestreview-3642718331
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477137#issuecomment-3727684297
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks. This package moves really fast, it's already on `v1.10.3` today, do you mind respinning the PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also you are bumping the `cloudsmith-cli` package, not `cloudsmith-api` which is a separate wheel package at `pkgs/development/python-modules/cloudsmith-api`. Will need a change on the PR and commit title.
+Command: `nixpkgs-review pr 477137`
+Commit: `6d8894f94f8ada5353772539fc1f1b92e7bf22f6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
