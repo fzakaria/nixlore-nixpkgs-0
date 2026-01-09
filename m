@@ -1,33 +1,23 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Fri, 09 Jan 2026 09:11:20 +0000
-Message-ID: <475201.c3727969983@nixpkgs.nixlore.dev>
-In-Reply-To: <475201@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/ncps: Add support for S3, PostgreSQL and Redis
+Date: Fri, 09 Jan 2026 09:13:48 +0000
+Message-ID: <475423.rc2675418226@nixpkgs.nixlore.dev>
+In-Reply-To: <475423.rc2675272436@nixpkgs.nixlore.dev>
+References: <475423@nixpkgs.nixlore.dev> <475423.rc2675272436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#issuecomment-3727969983
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423#discussion_r2675418226
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peat-psuwit kimai is going to need the following patch (in addition to this PR) in order to build correctly again:
+> diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+> @@ -237,10 +474,19 @@ in
+>  
+>    config = lib.mkIf cfg.enable {
+>      assertions = [
+> +      {
+> +        assertion = (cfg.cache.databaseURL != null) != (cfg.cache.databaseURLFile != null);
 
-```patch
-diff --git i/pkgs/by-name/ki/kimai/package.nix w/pkgs/by-name/ki/kimai/package.nix
-index b7c2fc536a66..13acb35cc98c 100644
---- i/pkgs/by-name/ki/kimai/package.nix
-+++ w/pkgs/by-name/ki/kimai/package.nix
-@@ -40,6 +40,8 @@ php.buildComposerProject2 (finalAttrs: {
- 
-   vendorHash = "sha256-3/LT5HjCpnO3Sz+NshrSMTujtYka0FMyT56qmiEi2t4=";
- 
-+  composerNoPlugins = false;
-+
-   postInstall = ''
-     # Make available the console utility, as Kimai doesn't list this in
-     # composer.json.
-```
-
-(See https://github.com/NixOS/nixpkgs/issues/478020 for more information on the issue; tl;dr: `vendor/autoload_runtime.php` is missing in build output)
+Nice, thanks!
