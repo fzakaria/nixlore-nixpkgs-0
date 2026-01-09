@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] canon-cups-ufr2: Link with libxml2_13
-Date: Fri, 09 Jan 2026 20:55:50 +0000
-Message-ID: <478155.c3730541530@nixpkgs.nixlore.dev>
-In-Reply-To: <478155@nixpkgs.nixlore.dev>
-References: <478155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfspeedtest: 2.0.2 -> 2.0.3
+Date: Fri, 09 Jan 2026 20:58:32 +0000
+Message-ID: <478529.r3645554944@nixpkgs.nixlore.dev>
+In-Reply-To: <478529@nixpkgs.nixlore.dev>
+References: <478529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478155#issuecomment-3730541530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478529#pullrequestreview-3645554944
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lluchs wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: lluchs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lluchs is a maintainer of all touched packages.
+`nix-build -A cfspeedtest https://github.com/r-ryantm/nixpkgs/archive/1d18639be06794b835dcde81ee28abb0e61ee936.tar.gz`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+worked on macOS. Good to go.
+
+Reviewed-by: colemickens <colemickens@users.noreply.github.com>
