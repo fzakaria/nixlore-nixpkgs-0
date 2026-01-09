@@ -1,51 +1,37 @@
 From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_nixfmt:_1.1.0_=E2=86=92_1.2.0?=
-Date: Fri, 09 Jan 2026 10:44:08 +0000
-Message-ID: <478361.patch.ecf1395c0f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixfmt: format cabal2nix output on update script
+Date: Fri, 09 Jan 2026 10:44:09 +0000
+Message-ID: <478361.patch.9739a232e562@nixpkgs.nixlore.dev>
 In-Reply-To: <478361@nixpkgs.nixlore.dev>
 References: <478361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478361/commits/ecf1395c0f421811b834aa14bbd8c6f03b320425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478361/commits/9739a232e562a241aba28642e4750203391e7a32
 X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixfmt/releases/tag/v1.2.0
 ---
- pkgs/by-name/ni/nixfmt/generated-package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ni/nixfmt/update.sh | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixfmt/generated-package.nix b/pkgs/by-name/ni/nixfmt/generated-package.nix
-index fc2566739ac9..15d12a654017 100644
---- a/pkgs/by-name/ni/nixfmt/generated-package.nix
-+++ b/pkgs/by-name/ni/nixfmt/generated-package.nix
-@@ -5,6 +5,7 @@
-   base,
-   bytestring,
-   cmdargs,
-+  containers,
-   directory,
-   fetchzip,
-   file-embed,
-@@ -23,15 +24,16 @@
- }:
- mkDerivation {
-   pname = "nixfmt";
--  version = "1.1.0";
-+  version = "1.2.0";
-   src = fetchzip {
--    url = "https://github.com/nixos/nixfmt/archive/v1.1.0.tar.gz";
--    sha256 = "19sydkdw1579qmvzx0zq06s23bm6m6l9wp1kvsfhxawk8pkz2pc2";
-+    url = "https://github.com/nixos/nixfmt/archive/v1.2.0.tar.gz";
-+    sha256 = "1qvj1sddh7bgggqnj7cnhvfh4iz1pwzc9a9awc1g7y349yvpwad3";
-   };
-   isLibrary = true;
-   isExecutable = true;
-   libraryHaskellDepends = [
-     base
-+    containers
-     megaparsec
-     mtl
-     parser-combinators
+diff --git a/pkgs/by-name/ni/nixfmt/update.sh b/pkgs/by-name/ni/nixfmt/update.sh
+index 3a44a0c6279a..f6890b115ef2 100755
+--- a/pkgs/by-name/ni/nixfmt/update.sh
++++ b/pkgs/by-name/ni/nixfmt/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p cabal2nix curl jq
++#!nix-shell --pure -i bash -p cabal2nix curl cacert jq nix
+ #
+ # This script will update the nixfmt derivation to the latest version using
+ # cabal2nix.
+@@ -24,4 +24,7 @@ cabal2nix --jailbreak \
+   "https://github.com/nixos/nixfmt/archive/${release_tag}.tar.gz" \
+   >> "$derivation_file"
+ 
++nix-shell "$script_dir/../../../../" \
++  --run "treefmt --no-cache $derivation_file"
++
+ echo "Finished."
