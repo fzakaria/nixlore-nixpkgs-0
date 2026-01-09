@@ -1,19 +1,27 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.commoncode: 32.3.0 -> 32.4.0; fix build failure
-Date: Fri, 09 Jan 2026 10:56:26 +0000
-Message-ID: <476500.r3643428289@nixpkgs.nixlore.dev>
-In-Reply-To: <476500@nixpkgs.nixlore.dev>
-References: <476500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfox: 0.9.2 -> 0.10.0
+Date: Fri, 09 Jan 2026 11:00:50 +0000
+Message-ID: <476502.c3728434523@nixpkgs.nixlore.dev>
+In-Reply-To: <476502@nixpkgs.nixlore.dev>
+References: <476502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476500#pullrequestreview-3643428289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476502#issuecomment-3728434523
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks! Looks good.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Command: `nixpkgs-review pr 476502`
+Commit: `6e3107e22a742bac7bc78e121dd1a7df63bd9f2b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vfox
