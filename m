@@ -1,19 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome: make gnome-keyring optional
-Date: Fri, 09 Jan 2026 00:09:31 +0000
-Message-ID: <477849.r3641792269@nixpkgs.nixlore.dev>
-In-Reply-To: <477849@nixpkgs.nixlore.dev>
-References: <477849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.btest: 1.2 -> 1.3
+Date: Fri, 09 Jan 2026 00:10:53 +0000
+Message-ID: <477876.c3726454864@nixpkgs.nixlore.dev>
+In-Reply-To: <477876@nixpkgs.nixlore.dev>
+References: <477876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477849#pullrequestreview-3641792269
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477876#issuecomment-3726454864
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks. Looks reasonable. Can't find anything in NixOS this could cause an issue with.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Command: `nixpkgs-review pr 477876`
+Commit: `38220225863e4f1b7a8dab53782ee5fadafb933c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.btest
+- python313Packages.btest.dist
+- python314Packages.btest
+- python314Packages.btest.dist
