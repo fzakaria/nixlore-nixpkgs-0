@@ -2,14 +2,14 @@ From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.osmpythontools: disable under Python 3.14
 Date: Fri, 09 Jan 2026 02:02:56 +0000
-Message-ID: <478229.c3726727032@nixpkgs.nixlore.dev>
+Message-ID: <478229.closed.1767924176@nixpkgs.nixlore.dev>
 In-Reply-To: <478229@nixpkgs.nixlore.dev>
 References: <478229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478229#issuecomment-3726727032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478229
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent. Thank you.
+Closed without merging.
