@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.4.15 -> 2.4.16
-Date: Fri, 09 Jan 2026 18:01:36 +0000
-Message-ID: <468507.c3730001810@nixpkgs.nixlore.dev>
-In-Reply-To: <468507@nixpkgs.nixlore.dev>
-References: <468507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.vadimcn.vscode-lldb:_1.11.4_?= =?utf-8?q?=E2=86=92_1.12.0?=
+Date: Fri, 09 Jan 2026 19:01:43 +0000
+Message-ID: <468237.closed.1767985303@nixpkgs.nixlore.dev>
+In-Reply-To: <468237@nixpkgs.nixlore.dev>
+References: <468237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468507#issuecomment-3730001810
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468237
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gtk-based-software-freezes-when-trying-to-print-a-fix-is-coming/73892/7
+Closed without merging.
