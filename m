@@ -1,83 +1,37 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.morbig: use broken instead of throw on incompatible ocaml
-Date: Fri, 09 Jan 2026 20:58:58 +0000
-Message-ID: <478532.patch.90221290f149@nixpkgs.nixlore.dev>
-In-Reply-To: <478532@nixpkgs.nixlore.dev>
-References: <478532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: disable automatic updates
+Date: Fri, 09 Jan 2026 20:59:14 +0000
+Message-ID: <478524.c3730550275@nixpkgs.nixlore.dev>
+In-Reply-To: <478524@nixpkgs.nixlore.dev>
+References: <478524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478532/commits/90221290f149cd2ffeb7097c969e2fc10e360cab
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478524#issuecomment-3730550275
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/morbig/default.nix          | 53 +++++++++----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/morbig/default.nix b/pkgs/development/ocaml-modules/morbig/default.nix
-index 9197c9352e1e..163c3322cbf7 100644
---- a/pkgs/development/ocaml-modules/morbig/default.nix
-+++ b/pkgs/development/ocaml-modules/morbig/default.nix
-@@ -9,35 +9,32 @@
-   visitors,
- }:
- 
--lib.throwIf (lib.versionAtLeast ocaml.version "5.4")
--  "morbig is not available for OCaml ${ocaml.version}"
-+buildDunePackage rec {
-+  pname = "morbig";
-+  version = "0.11.0";
- 
--  buildDunePackage
--  rec {
--    pname = "morbig";
--    version = "0.11.0";
-+  src = fetchFromGitHub {
-+    owner = "colis-anr";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-fOBaJHHP/Imi9UDLflI52OdKDcmMxpl+NH3pfofmv/o=";
-+  };
- 
--    src = fetchFromGitHub {
--      owner = "colis-anr";
--      repo = pname;
--      rev = "v${version}";
--      hash = "sha256-fOBaJHHP/Imi9UDLflI52OdKDcmMxpl+NH3pfofmv/o=";
--    };
-+  nativeBuildInputs = [
-+    menhir
-+  ];
- 
--    nativeBuildInputs = [
--      menhir
--    ];
-+  propagatedBuildInputs = [
-+    menhirLib
-+    ppx_deriving_yojson
-+    visitors
-+  ];
- 
--    propagatedBuildInputs = [
--      menhirLib
--      ppx_deriving_yojson
--      visitors
--    ];
--
--    meta = {
--      homepage = "https://github.com/colis-anr/${pname}";
--      description = "Static parser for POSIX Shell";
--      license = lib.licenses.gpl3Plus;
--      maintainers = with lib.maintainers; [ niols ];
--    };
--  }
-+  meta = {
-+    homepage = "https://github.com/colis-anr/${pname}";
-+    description = "Static parser for POSIX Shell";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ niols ];
-+    broken = lib.versionAtLeast ocaml.version "5.4";
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478524`
+Commit: [`9fb5cbcd3a3fdc665147bc7219be9aed601215bd`](https://github.com/NixOS/nixpkgs/commit/9fb5cbcd3a3fdc665147bc7219be9aed601215bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9fb5cbcd3a3fdc665147bc7219be9aed601215bd..pull/478524/head))
+Merge: [`424168f9b693c6715b93164194f61a9e44131608`](https://github.com/NixOS/nixpkgs/commit/424168f9b693c6715b93164194f61a9e44131608)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/20865259551
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
