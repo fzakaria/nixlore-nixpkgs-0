@@ -1,27 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.m2crypto : 0.45.1 -> 0.46.2 (python 3.14 support)
-Date: Fri, 09 Jan 2026 21:43:06 +0000
-Message-ID: <478186.rc2677699939@nixpkgs.nixlore.dev>
-In-Reply-To: <478186.rc2677467537@nixpkgs.nixlore.dev>
-References: <478186@nixpkgs.nixlore.dev> <478186.rc2677467537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.llvmlite: 0.45.0 -> 0.46.0; python3Packages.numba: 0.62.0 -> 0.63.1
+Date: Fri, 09 Jan 2026 21:46:24 +0000
+Message-ID: <478340.merged.1767995184@nixpkgs.nixlore.dev>
+In-Reply-To: <478340@nixpkgs.nixlore.dev>
+References: <478340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478186#discussion_r2677699939
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478340
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
-> @@ -11,16 +11,17 @@
-> [...]
->  
-> -  disabled = pythonOlder "3.7";
-> -
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-0PyBqIKO2/QwhDKzBAvwa7JrrZWruefUaQthGFUeduw=";
-> +  src = fetchFromGitLab {
-> +    inherit (finalAttrs) pname version;
-
-@NickCao done. Apologies for the delay.
+Merged into release-25.11 as 5eb5ee003fbdda3217180af2f9bcc0c03d72008f.
