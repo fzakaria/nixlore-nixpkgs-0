@@ -1,27 +1,22 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zx: pin nodejs to nodejs_22
-Date: Fri, 09 Jan 2026 14:23:56 +0000
-Message-ID: <477321.c3729118612@nixpkgs.nixlore.dev>
-In-Reply-To: <477321@nixpkgs.nixlore.dev>
-References: <477321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] k3s: update all packages
+Date: Fri, 09 Jan 2026 14:57:23 +0000
+Message-ID: <477410.c3729251229@nixpkgs.nixlore.dev>
+In-Reply-To: <477410@nixpkgs.nixlore.dev>
+References: <477410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477321#issuecomment-3729118612
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477410#issuecomment-3729251229
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think we have two options:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. Break `k3s_1_31`
+2. Not backport updates for all other packages
 
-Command: `nixpkgs-review pr 477321`
-Commit: `19e0eaa43c917bc2cbc3557396c1a73b3328a04e`
+I prefer option 1 and don't even feel bad about breaking an EOL package. Users that really need an up-to-date stable nixpkgs revision and `k3s_1_31` (I doubt there are many) can use an overlay to make it work.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zx
+Now maybe there is a third option, like keeping a legacy builder around for 1.31, but IMHO it's not worth the effort and I'd argue to make as little changes as possible to `release-25.11`, thus keeping it stable.
