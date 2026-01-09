@@ -1,53 +1,63 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.solo-python: remove superfluous disabled
-Date: Fri, 09 Jan 2026 12:43:28 +0000
-Message-ID: <478400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.solo-python: remove superfluous disabled
+Date: Fri, 09 Jan 2026 12:43:29 +0000
+Message-ID: <478400.patch.8e7df30b93ca@nixpkgs.nixlore.dev>
+In-Reply-To: <478400@nixpkgs.nixlore.dev>
+References: <478400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478400/commits/8e7df30b93ca2450b34cb38435285984316167a4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/solo-python/default.nix | 10 ++++------
+ pkgs/top-level/python-packages.nix                     |  4 +---
+ 2 files changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478400
-base-commit: 6b3edc673da4dcc1e406d0a8886560678f0a8ee0
+diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
+index 30f7c9b90e78..6c43296561df 100644
+--- a/pkgs/development/python-modules/solo-python/default.nix
++++ b/pkgs/development/python-modules/solo-python/default.nix
+@@ -17,20 +17,18 @@
+ buildPythonPackage rec {
+   pname = "solo-python";
+   version = "0.1.1";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.6";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "solokeys";
+     repo = "solo-python";
+-    rev = version;
++    tag = version;
+     hash = "sha256-XVPYr7JwxeZfZ68+vQ7a7MNiAfJ2bvMbM3R1ryVJ+OU=";
+   };
+ 
+-  nativeBuildInputs = [ flit ];
++  build-system = [ flit ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     cryptography
+     ecdsa
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b60dcaf2b9a..7bf7e72fe977 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17614,9 +17614,7 @@ self: super: with self; {
+ 
+   solidpython2 = callPackage ../development/python-modules/solidpython2 { };
+ 
+-  solo-python = disabledIf (!pythonAtLeast "3.6") (
+-    callPackage ../development/python-modules/solo-python { }
+-  );
++  solo-python = callPackage ../development/python-modules/solo-python { };
+ 
+   somajo = callPackage ../development/python-modules/somajo { };
+ 
