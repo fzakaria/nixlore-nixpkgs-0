@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: 1.4.2 -> 1.5.3
-Date: Fri, 09 Jan 2026 22:49:55 +0000
-Message-ID: <474787.merged.1767998995@nixpkgs.nixlore.dev>
-In-Reply-To: <474787@nixpkgs.nixlore.dev>
-References: <474787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: 0.10.23 -> 0.10.25, adopt
+Date: Fri, 09 Jan 2026 22:53:48 +0000
+Message-ID: <474808.merged.1767999228@nixpkgs.nixlore.dev>
+In-Reply-To: <474808@nixpkgs.nixlore.dev>
+References: <474808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474808
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50e2f43b60945338c75f8b02f4fd0308b30339b4.
+Merged into master as c0da36beb7058bc1f2bf19a901e1f723a1928064.
