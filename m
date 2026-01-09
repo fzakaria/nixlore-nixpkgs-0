@@ -1,15 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdelay: 1.0.4 -> 1.0.5
-Date: Fri, 09 Jan 2026 06:55:39 +0000
-Message-ID: <478282.c3727466899@nixpkgs.nixlore.dev>
-In-Reply-To: <478282@nixpkgs.nixlore.dev>
-References: <478282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: add xrandr to PATH for LWJGL 2 support
+Date: Fri, 09 Jan 2026 06:55:56 +0000
+Message-ID: <478312.r3642638951@nixpkgs.nixlore.dev>
+In-Reply-To: <478312@nixpkgs.nixlore.dev>
+References: <478312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478282#issuecomment-3727466899
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478312#pullrequestreview-3642638951
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
