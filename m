@@ -1,31 +1,30 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages_latest: 5.3 -> 5.4
-Date: Fri, 09 Jan 2026 20:58:55 +0000
-Message-ID: <478532.patch.65416849b2a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages_latest: recurseIntoAttrs to build in hydra
+Date: Fri, 09 Jan 2026 20:58:56 +0000
+Message-ID: <478532.patch.bcfc4d6991a2@nixpkgs.nixlore.dev>
 In-Reply-To: <478532@nixpkgs.nixlore.dev>
 References: <478532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478532/commits/65416849b2a5e4c41c2032d9d5b21e77121ed3f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478532/commits/bcfc4d6991a207c9df3770313ba2b492cbc87ff8
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/ocaml-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index d45ed5935a2d..d253220fe94d 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2321,7 +2321,7 @@ rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 700ae2629131..f7852dcfbe54 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4968,6 +4968,7 @@ with pkgs;
+   ocaml = ocamlPackages.ocaml;
  
-   ocamlPackages_5_4 = mkOcamlPackages (callPackage ../development/compilers/ocaml/5.4.nix { });
+   ocamlPackages = recurseIntoAttrs ocaml-ng.ocamlPackages;
++  ocamlPackages_latest = recurseIntoAttrs ocaml-ng.ocamlPackages_latest;
  
--  ocamlPackages_latest = ocamlPackages_5_3;
-+  ocamlPackages_latest = ocamlPackages_5_4;
- 
-   ocamlPackages = ocamlPackages_5_3;
+   ocaml-crunch = ocamlPackages.crunch.bin;
  
