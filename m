@@ -1,24 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programmer-calculator: 3.0 -> 3.0-unstable-2025-11-06
-Date: Fri, 09 Jan 2026 16:13:05 +0000
-Message-ID: <477421.rc2676778205@nixpkgs.nixlore.dev>
-In-Reply-To: <477421.rc2673844483@nixpkgs.nixlore.dev>
-References: <477421@nixpkgs.nixlore.dev> <477421.rc2673844483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-12-27 -> 0-unstable-2026-01-03
+Date: Fri, 09 Jan 2026 16:14:24 +0000
+Message-ID: <477513.c3729612180@nixpkgs.nixlore.dev>
+In-Reply-To: <477513@nixpkgs.nixlore.dev>
+References: <477513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477421#discussion_r2676778205
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477513#issuecomment-3729612180
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/programmer-calculator/package.nix b/pkgs/by-name/pr/programmer-calculator/package.nix
-> @@ -12,15 +12,15 @@ gccStdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "alt-romes";
->      repo = "programmer-calculator";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-9mv8Jac6j3fKWLLCu1Bd/T5dbegUB8rRgsj9MaQhFDw=";
-> +    rev = "153272c50b2491ddf25dfbfcf228a08a3b3ace69";
-
-Right, should be fixed now, I went with `lib.versions.majorMinor`
+https://github.com/NixOS/nixpkgs/pull/477806
