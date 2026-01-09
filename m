@@ -1,15 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xviewer: 3.4.15 -> 3.4.16
-Date: Fri, 09 Jan 2026 12:59:59 +0000
-Message-ID: <478401.merged.1767963599@nixpkgs.nixlore.dev>
-In-Reply-To: <478401@nixpkgs.nixlore.dev>
-References: <478401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: 02.03.01.51 -> 02.04.00.70
+Date: Fri, 09 Jan 2026 13:00:04 +0000
+Message-ID: <478404.c3728822948@nixpkgs.nixlore.dev>
+In-Reply-To: <478404@nixpkgs.nixlore.dev>
+References: <478404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478401
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478404#issuecomment-3728822948
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 813713a8958c0b04a6ed23049e3662f62b9f16cc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478404`
+Commit: `008bb6de943f43967f377fa814c0a40ee197e4a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bambu-studio
+- bambu-studio.debug
