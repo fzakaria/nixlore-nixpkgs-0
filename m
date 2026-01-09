@@ -1,27 +1,52 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vinegar: 1.8.1 -> 1.9.3
-Date: Fri, 09 Jan 2026 18:53:51 +0000
-Message-ID: <478101.rc2677281439@nixpkgs.nixlore.dev>
-In-Reply-To: <478101.patch.2826676309a0@nixpkgs.nixlore.dev>
-References: <478101@nixpkgs.nixlore.dev> <478101.patch.2826676309a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo: 13.0.3 -> 13.0.4, forgejo-lts: 11.0.8 -> 11.0.9
+Date: Fri, 09 Jan 2026 18:56:07 +0000
+Message-ID: <478485.c3730191737@nixpkgs.nixlore.dev>
+In-Reply-To: <478485@nixpkgs.nixlore.dev>
+References: <478485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478101#discussion_r2677281439
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478485#issuecomment-3730191737
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
-> @@ -24,16 +23,26 @@
-> [...]
-> +    rev = "80f87fdbaae2a42bd66e41319054798fdf30fbe6";
-> +    hash = "sha256-ePBJj1YyHVdlDzyE6dLVl6FMImw3SJFw04vP2o1Tk6M=";
-> +    meta.license = lib.licenses.unfree; # No license
-> +  };
-> +
->    wine =
-> -    (wine64Packages.staging.override {
-> +    (wine64Packages.unstable.override {
+## `nixpkgs-review` result
 
-In the description you mention it being dependent on a `staging` bump but are changing it to `unstable`. Is this just to get around `unstable` being ahead of `staging` ? Do we need a `TODO` or just wait until it gets bumped in the other PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478485 --additional-package forgejo.tests --additional-package forgejo-lts.tests`
+Commit: `e17ce9fb33a36855a3be13801d4509c84ef86aa6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
