@@ -1,25 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.25 -> LTS 24.26
-Date: Fri, 09 Jan 2026 14:35:40 +0000
-Message-ID: <475278.c3729165755@nixpkgs.nixlore.dev>
-In-Reply-To: <475278@nixpkgs.nixlore.dev>
-References: <475278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: init
+Date: Fri, 09 Jan 2026 15:01:21 +0000
+Message-ID: <475237.rc2676516942@nixpkgs.nixlore.dev>
+In-Reply-To: <475237@nixpkgs.nixlore.dev>
+References: <475237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278#issuecomment-3729165755
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#discussion_r2676516942
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remaining failures that are not regressions:
+> diff --git a/pkgs/os-specific/redox-os/relibc/default.nix b/pkgs/os-specific/redox-os/relibc/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  rust-cbindgen,
+> +  expect,
+> +  stdenv,
+> +  fetchFromGitLab,
+> +}:
+> +rustPlatform.buildRustPackage {
+> +  pname = "relibc";
+> +  version = "0.2.5";
 
-- https://github.com/NixOS/nixpkgs/issues/478368
-- fudgets (I'm not sure if anyone is motivated to patch that?!)
-- duckdb-haskell (should probably unvendor)
-- minisat-solver (should probably unvendor)
-- bindings-gpgme
-- HsSyck
-- HsAsa
-- ViennaRNA-bindings
-- gi-ostree, unrelated to gcc15 (fix: https://github.com/NixOS/nixpkgs/pull/478424)
+```suggestion
+  version = "0.2.5-unstable-2025-12-29";
+```
