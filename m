@@ -1,15 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: Package for Darwin
-Date: Fri, 09 Jan 2026 22:30:47 +0000
-Message-ID: <476601.c3730797902@nixpkgs.nixlore.dev>
-In-Reply-To: <476601@nixpkgs.nixlore.dev>
-References: <476601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.67 -> 0.1.70
+Date: Fri, 09 Jan 2026 22:49:11 +0000
+Message-ID: <477012.c3730838972@nixpkgs.nixlore.dev>
+In-Reply-To: <477012@nixpkgs.nixlore.dev>
+References: <477012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476601#issuecomment-3730797902
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477012#issuecomment-3730838972
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/478268 - just updated to latest version
+So it would be more this one that would be backported to 25.11?
