@@ -1,15 +1,29 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop coloquinte
-Date: Fri, 09 Jan 2026 12:30:50 +0000
-Message-ID: <478394.c3728721729@nixpkgs.nixlore.dev>
-In-Reply-To: <478394@nixpkgs.nixlore.dev>
-References: <478394@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.18.0_=E2=86=92_0.19.1?=
+Date: Fri, 09 Jan 2026 12:32:43 +0000
+Message-ID: <478390.rc2676028105@nixpkgs.nixlore.dev>
+In-Reply-To: <478390.patch.8c965fc7a73c@nixpkgs.nixlore.dev>
+References: <478390@nixpkgs.nixlore.dev> <478390.patch.8c965fc7a73c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478394#issuecomment-3728721729
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478390#discussion_r2676028105
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @Coloquinte, as they don't seem to be in the `Nixpkgs Maintainers` team.
+> diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
+> @@ -1,59 +1,41 @@
+> [...]
+> -    # pyzst needs a copy of upstream zstd's license
+> -    ln -s ${zstd-c.src}/LICENSE zstd
+> -  '';
+> -
+> -  nativeBuildInputs = [
+> -    setuptools
+> -  ];
+> +  disabled = pythonOlder "3.10";
+
+```suggestion
+```
+We don't have such old versions of Python anyway.
