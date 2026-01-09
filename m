@@ -1,27 +1,26 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixos/ncps: Add support for S3, PostgreSQL and Redis
-Date: Fri, 09 Jan 2026 09:18:25 +0000
-Message-ID: <475423.rc2675432029@nixpkgs.nixlore.dev>
-In-Reply-To: <475423.rc2675144473@nixpkgs.nixlore.dev>
-References: <475423@nixpkgs.nixlore.dev> <475423.rc2675144473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: run the update-users-groups script in a systemd service
+Date: Fri, 09 Jan 2026 09:35:22 +0000
+Message-ID: <475306.c3728083764@nixpkgs.nixlore.dev>
+In-Reply-To: <475306@nixpkgs.nixlore.dev>
+References: <475306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423#discussion_r2675432029
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475306#issuecomment-3728083764
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-> @@ -249,34 +495,23 @@ in
-> [...]
-> -      wantedBy = [ "ncps.service" ];
-> -      before = [ "ncps.service" ];
-> -    };
-> +    systemd.tmpfiles.settings.ncps =
-> +      let
-> +        perms = {
-> +          group = "ncps";
-> +          mode = "0755";
+> Not a fan of this.
+> 
+> I think we should get rid of the perl script altogether alongside the activation scripts. IMO Userborn should become the default.
 
-I ended up changing it.
+I agree, but in order to do that we need:
+1. A script to import disabled users and groups from the current JSON file to the files used by userborn
+2. A solution for subuid and subgid mappings, which userborn doesn't manage
+3. A solution for nixos-enter
+
+I think we can change the default once we have those.
+
+This PR is a stop-gap solution to get this off of the critical path to deprecate activation scripts.
