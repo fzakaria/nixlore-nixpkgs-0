@@ -1,22 +1,24 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: use gdalMinimal instead of gdal
-Date: Fri, 09 Jan 2026 09:11:03 +0000
-Message-ID: <478275.rc2675410343@nixpkgs.nixlore.dev>
-In-Reply-To: <478275.rc2675256254@nixpkgs.nixlore.dev>
-References: <478275@nixpkgs.nixlore.dev> <478275.rc2675256254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.llvmlite: 0.45.0 -> 0.46.0; python3Packages.numba: 0.62.0 -> 0.63.1
+Date: Fri, 09 Jan 2026 09:11:19 +0000
+Message-ID: <478340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478275#discussion_r2675410343
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478340
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -111,6 +111,8 @@ let
->      adios2 = self.callPackage adios2.override { };
->      cgns = self.callPackage cgns.override { };
->      viskores = self.callPackage viskores.override { };
-> +    gdal = self.callPackage gdal.override { useMinimalFeatures = true; };
+Bot-based backport to `release-25.11`, triggered by a label in #478299.
 
-Personly, i will use gdalMinimal as input driectly only if i don't need to override it. I should admit the commit message "vtk: use gdalMinimal" might be confusing as i have not use gdalMinimal as the input. Maybe "vtk: use gdal with minimalFeatures" matches better.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478340
+base-commit: c84982f743e6f72148273a0698431d4232413279
