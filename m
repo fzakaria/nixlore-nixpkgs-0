@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: update openssl gem to >=3.3.1 and persist in update script
-Date: Fri, 09 Jan 2026 10:28:31 +0000
-Message-ID: <477161.c3728317352@nixpkgs.nixlore.dev>
-In-Reply-To: <477161@nixpkgs.nixlore.dev>
-References: <477161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildPython*: extend overrideStdenvCompat to fixed-point arguments
+Date: Fri, 09 Jan 2026 10:35:12 +0000
+Message-ID: <477208.r3643307480@nixpkgs.nixlore.dev>
+In-Reply-To: <477208@nixpkgs.nixlore.dev>
+References: <477208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477161#issuecomment-3728317352
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477208#pullrequestreview-3643307480
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478355
+I tested this locally against #477760, and `tests.eval` built successfully. Admittedly, the test coverage for stdenv overrides isn't _extensive_, but it does provide a sanity check 😁
