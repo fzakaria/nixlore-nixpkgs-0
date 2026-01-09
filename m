@@ -1,26 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: run the update-users-groups script in a systemd service
-Date: Fri, 09 Jan 2026 09:35:22 +0000
-Message-ID: <475306.c3728083764@nixpkgs.nixlore.dev>
-In-Reply-To: <475306@nixpkgs.nixlore.dev>
-References: <475306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Fri, 09 Jan 2026 09:50:51 +0000
+Message-ID: <475201.rc2675536342@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.rc2674094191@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.rc2674094191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475306#issuecomment-3728083764
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2675536342
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not a fan of this.
-> 
-> I think we should get rid of the perl script altogether alongside the activation scripts. IMO Userborn should become the default.
+> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
+> @@ -57,13 +57,31 @@ composerInstallBuildHook() {
+> [...]
+> +    if [[ -e "${composerVendor}/${installer_path}" ]]; then
+> +      echo -e "\e[32mRestoring custom installer path: ${installer_path}\e[0m"
+> +      mkdir -p "$(dirname "${installer_path}")"
+> +      cp -ar "${composerVendor}/${installer_path}" "${installer_path}"
+> +      # Strip out the git repositories
+> +      find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
+> +      chmod -R +w "${installer_path}"
+> +    fi
 
-I agree, but in order to do that we need:
-1. A script to import disabled users and groups from the current JSON file to the files used by userborn
-2. A solution for subuid and subgid mappings, which userborn doesn't manage
-3. A solution for nixos-enter
-
-I think we can change the default once we have those.
-
-This PR is a stop-gap solution to get this off of the critical path to deprecate activation scripts.
+https://github.com/NixOS/nixpkgs/pull/375311/files#r1942706600
