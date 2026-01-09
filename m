@@ -1,17 +1,24 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-piano: init at 1.0.2
-Date: Fri, 09 Jan 2026 05:25:01 +0000
-Message-ID: <478118.c3727245600@nixpkgs.nixlore.dev>
-In-Reply-To: <478118@nixpkgs.nixlore.dev>
-References: <478118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] hmcl: 3.8.2 -> 3.9.1
+Date: Fri, 09 Jan 2026 05:25:35 +0000
+Message-ID: <478297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478118#issuecomment-3727245600
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478297
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When I try to build this, I get basically the same errors as I reported in #478131
+Bot-based backport to `release-25.11`, triggered by a label in #477976.
 
-fixed :D
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478297
+base-commit: 618f935a02809906fa1df2be599d63e89a98d1f1
