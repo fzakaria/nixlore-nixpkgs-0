@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon-graph: fix build with GCC 15 and C++20
-Date: Fri, 09 Jan 2026 23:21:20 +0000
-Message-ID: <477756.merged.1768000880@nixpkgs.nixlore.dev>
-In-Reply-To: <477756@nixpkgs.nixlore.dev>
-References: <477756@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal-gtk: 100% cpu usage and no print-dialog shown
+Date: Fri, 09 Jan 2026 23:45:39 +0000
+Message-ID: <477826.c3731014436@nixpkgs.nixlore.dev>
+In-Reply-To: <477826@nixpkgs.nixlore.dev>
+References: <477826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477756
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477826#issuecomment-3731014436
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0e0b1933f2a5b68930ccadbb2b4d32049114fa.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gtk-based-software-freezes-when-trying-to-print-a-fix-is-coming/73892/8
