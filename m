@@ -1,28 +1,45 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixfmt:_1.1.0_=E2=86=92_1.2.0?=
-Date: Fri, 09 Jan 2026 11:30:31 +0000
-Message-ID: <478361.rc2675842106@nixpkgs.nixlore.dev>
-In-Reply-To: <478361.patch.9739a232e562@nixpkgs.nixlore.dev>
-References: <478361@nixpkgs.nixlore.dev> <478361.patch.9739a232e562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprise: add support for macOS desktop notifications
+Date: Fri, 09 Jan 2026 11:31:40 +0000
+Message-ID: <478344.c3728533070@nixpkgs.nixlore.dev>
+In-Reply-To: <478344@nixpkgs.nixlore.dev>
+References: <478344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478361#discussion_r2675842106
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478344#issuecomment-3728533070
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixfmt/update.sh b/pkgs/by-name/ni/nixfmt/update.sh
-> @@ -24,4 +24,7 @@ cabal2nix --jailbreak \
->    "https://github.com/nixos/nixfmt/archive/${release_tag}.tar.gz" \
->    >> "$derivation_file"
->  
-> +env --chdir=$script_dir/../../../../ \
-> +  nix-shell --run "treefmt $derivation_file"
+## `nixpkgs-review` result
 
-We can tell nix-shell which file to evaluate, no need to actually `cd` 🙂 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-nix-shell "$script_dir/../../../../" \
-  --run "treefmt $derivation_file"
-```
+Command: `nixpkgs-review pr 478344`
+Commit: `43ea6b7e2e42c7637098f72b77b4a8e983569dc0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 19 packages built:
+
+- apprise (python313Packages.apprise)
+- apprise.dist (python313Packages.apprise.dist)
+- borgmatic
+- borgmatic.dist
+- changedetection-io
+- changedetection-io.dist
+- healthchecks
+- mealie
+- mealie.dist
+- moonraker
+- pinchflat
+- prefect (python313Packages.prefect, python314Packages.prefect)
+- prefect.dist (python313Packages.prefect.dist, python314Packages.prefect.dist)
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- python314Packages.apprise
+- python314Packages.apprise.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
