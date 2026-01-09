@@ -1,32 +1,57 @@
-From: "Ben" <38633150+Ben9986@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onedrive: change onedrive-launcher target to network-online
-Date: Fri, 09 Jan 2026 22:47:17 +0000
-Message-ID: <478557.patch.412d445527cc@nixpkgs.nixlore.dev>
-In-Reply-To: <478557@nixpkgs.nixlore.dev>
-References: <478557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyopencl: 2026.1 -> 2026.1.1
+Date: Fri, 09 Jan 2026 22:47:59 +0000
+Message-ID: <478558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478557/commits/412d445527cc4cd890e68583180211b1a6243404
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478558
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-default target was causing the launched services to crash as there was no network. This fixes that.
----
- nixos/modules/services/networking/onedrive.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/onedrive.nix b/nixos/modules/services/networking/onedrive.nix
-index f7d1f0d0de5c..5186f7eeba51 100644
---- a/nixos/modules/services/networking/onedrive.nix
-+++ b/nixos/modules/services/networking/onedrive.nix
-@@ -53,7 +53,7 @@ in
-     };
- 
-     systemd.user.services.onedrive-launcher = {
--      wantedBy = [ "default.target" ];
-+      wantedBy = [ "network-online.target" ];
-       serviceConfig = {
-         Type = "oneshot";
-         ExecStart = "${onedriveLauncher}/bin/onedrive-launcher";
+## Things done
+
+Diff: https://github.com/inducer/pyopencl/compare/v2026.1...v2026.1.1
+Changelog: https://github.com/inducer/pyopencl/releases/tag/v2026.1.1
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478558
+base-commit: df03b2d73b9cb00781df8ac02c63feedb1d10253
