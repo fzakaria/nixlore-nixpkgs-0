@@ -1,16 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: 02.03.01.51 -> 02.04.00.70
+Subject: [PATCH 1/1] bambu-studio: 02.03.01.51 -> 02.04.00.70
 Date: Fri, 09 Jan 2026 14:42:16 +0000
-Message-ID: <478404.c3729192247@nixpkgs.nixlore.dev>
-In-Reply-To: <478404@nixpkgs.nixlore.dev>
-References: <478404@nixpkgs.nixlore.dev>
+Message-ID: <478428.patch.0c4e02ed76ae@nixpkgs.nixlore.dev>
+In-Reply-To: <478428@nixpkgs.nixlore.dev>
+References: <478428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478404#issuecomment-3729192247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478428/commits/0c4e02ed76aece6f29bdd96ef5d4eba3ab7018d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478428
+(cherry picked from commit 008bb6de943f43967f377fa814c0a40ee197e4a8)
+---
+ pkgs/by-name/ba/bambu-studio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
+index b3a178601789..ddc2b834183d 100644
+--- a/pkgs/by-name/ba/bambu-studio/package.nix
++++ b/pkgs/by-name/ba/bambu-studio/package.nix
+@@ -56,13 +56,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bambu-studio";
+-  version = "02.03.01.51";
++  version = "02.04.00.70";
+ 
+   src = fetchFromGitHub {
+     owner = "bambulab";
+     repo = "BambuStudio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SnWOTFymTVHzYqraMzohOrpM0UuLW+PRfZBqkFASEWs=";
++    hash = "sha256-BrH8gKbc0y76wbWrQxU+0xMJcYAm4Gi/xmECVf6pGkI=";
+   };
+ 
+   nativeBuildInputs = [
