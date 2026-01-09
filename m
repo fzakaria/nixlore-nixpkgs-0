@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyswitchbot: 0.74.0 -> 0.75.0
-Date: Wed, 07 Jan 2026 16:16:23 +0000
-Message-ID: <466423.merged.1767802583@nixpkgs.nixlore.dev>
-In-Reply-To: <466423@nixpkgs.nixlore.dev>
-References: <466423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waydroid: use waydroid-nftables by default also if kernel.version >= 6.17
+Date: Fri, 09 Jan 2026 03:53:09 +0000
+Message-ID: <466473.c3726979312@nixpkgs.nixlore.dev>
+In-Reply-To: <466473@nixpkgs.nixlore.dev>
+References: <466473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466423
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466473#issuecomment-3726979312
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb63ff97edc5add67206aa2227e2504653d5b576.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6252
