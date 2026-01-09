@@ -1,27 +1,31 @@
-From: "mattkang" <mattkang@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify-player: 0.21.2 -> 0.21.3
-Date: Fri, 09 Jan 2026 16:46:16 +0000
-Message-ID: <478453.c3729759476@nixpkgs.nixlore.dev>
-In-Reply-To: <478453@nixpkgs.nixlore.dev>
-References: <478453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.21.4 -> 0.21.5
+Date: Fri, 09 Jan 2026 16:49:10 +0000
+Message-ID: <478458.c3729770993@nixpkgs.nixlore.dev>
+In-Reply-To: <478458@nixpkgs.nixlore.dev>
+References: <478458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478453#issuecomment-3729759476
-X-GitHub-Login: mattkang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478458#issuecomment-3729770993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@otavio wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: otavio is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 478453`
-Commit: `c389b67329489d7668c40ff8dcb1cbd808ce9107`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotify-player
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
