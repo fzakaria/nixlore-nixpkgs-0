@@ -1,63 +1,153 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] makeBinaryWrapper: add --set-from-file option
-Date: Fri, 09 Jan 2026 02:07:03 +0000
-Message-ID: <478261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeBinaryWrapper: add --set-from-file option
+Date: Fri, 09 Jan 2026 02:07:04 +0000
+Message-ID: <478261.patch.9d0eca48a1ae@nixpkgs.nixlore.dev>
+In-Reply-To: <478261@nixpkgs.nixlore.dev>
+References: <478261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478261/commits/9d0eca48a1aedb9c6902f99d34b1d2cdc4ddd486
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been working on a collection of wrappers, and want each wrapper to support both:
-1. directly passing in a config value, with some `pkgs.formats` transformation (think home-manager `.settings` options
-2. an impure solution, where you pass the program a homedir path, and have it read from the state of that file at runtime
-
-Most programs support taking a config path, but some can only read from the state of an env var, or the flags they've been passed directly. To allow these programs to be handled impurely, the wrapper itself needs to read from the file and pass the contents to the program.
-
-This PR adds the ability to do the first part of that. Calling `wrapProgram $out/bin/foo --set-from-file FOO_ENV_VAR /home/user/example/file` creates the relevant C code to read from /home/user/example/file at runtime, and set FOO_ENV_VAR to the contents of this file.  I'm using this locally with one of my wrappers, and can confirm it functions.
-
-Feel free to critique my C code. In a future PR, I'd like to add the equivalent feature for --add-flags, and see if I can bring this API to the normal makeWrapper as well.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../makeBinaryWrapper/make-binary-wrapper.sh  | 82 +++++++++++++++----
+ 1 file changed, 65 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478261
-base-commit: ea51d46a979ec7ed41954a5e0f8112a71c669573
+diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+index 74e72dc859e5..e5cc923daf9e 100644
+--- a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
++++ b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+@@ -15,22 +15,24 @@ assertExecutable() {
+ # makeWrapper EXECUTABLE OUT_PATH ARGS
+ 
+ # ARGS:
+-# --argv0        NAME    : set the name of the executed process to NAME
+-#                          (if unset or empty, defaults to EXECUTABLE)
+-# --inherit-argv0        : the executable inherits argv0 from the wrapper.
+-#                          (use instead of --argv0 '$0')
+-# --resolve-argv0        : if argv0 doesn't include a / character, resolve it against PATH
+-# --set          VAR VAL : add VAR with value VAL to the executable's environment
+-# --set-default  VAR VAL : like --set, but only adds VAR if not already set in
+-#                          the environment
+-# --unset        VAR     : remove VAR from the environment
+-# --chdir        DIR     : change working directory (use instead of --run "cd DIR")
+-# --add-flag     ARG     : prepend the single argument ARG to the invocation of the executable
+-#                          (that is, *before* any arguments passed on the command line)
+-# --append-flag  ARG     : append the single argument ARG to the invocation of the executable
+-#                          (that is, *after* any arguments passed on the command line)
+-# --add-flags    ARGS    : prepend the whitespace-separated list of arguments ARGS to the invocation of the executable
+-# --append-flags ARGS    : append the whitespace-separated list of arguments ARGS to the invocation of the executable
++
++# --argv0           NAME    : set the name of the executed process to NAME
++#                             (if unset or empty, defaults to EXECUTABLE)
++# --inherit-argv0           : the executable inherits argv0 from the wrapper.
++#                             (use instead of --argv0 '$0')
++# --resolve-argv0           : if argv0 doesn't include a / character, resolve it against PATH
++# --set             VAR VAL : add VAR with value VAL to the executable's environment
++# --set-from-file  VAR FILE : like --set, but takes a filepath, and sets VAR to the file's contents at runtime
++# --set-default     VAR VAL : like --set, but only adds VAR if not already set in
++#                             the environment
++# --unset           VAR     : remove VAR from the environment
++# --chdir           DIR     : change working directory (use instead of --run "cd DIR")
++# --add-flag        ARG     : prepend the single argument ARG to the invocation of the executable
++#                             (that is, *before* any arguments passed on the command line)
++# --append-flag     ARG     : append the single argument ARG to the invocation of the executable
++#                             (that is, *after* any arguments passed on the command line)
++# --add-flags       ARGS    : prepend the whitespace-separated list of arguments ARGS to the invocation of the executable
++# --append-flags    ARGS    : append the whitespace-separated list of arguments ARGS to the invocation of the executable
+ 
+ # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+ # --suffix
+@@ -89,7 +91,7 @@ makeDocumentedCWrapper() {
+ # ARGS: same as makeWrapper
+ makeCWrapper() {
+     local argv0 inherit_argv0 n params cmd main flags executable length
+-    local uses_sep_surround_check uses_prefix uses_suffix uses_assert uses_assert_success uses_stdio uses_asprintf
++    local uses_sep_surround_check uses_prefix uses_suffix uses_assert uses_assert_success uses_stdio uses_asprintf uses_file_contents
+     local flagsBefore=() flagsAfter=()
+     executable=$(escapeStringLiteral "$1")
+     params=("$@")
+@@ -103,6 +105,15 @@ makeCWrapper() {
+                 n=$((n + 2))
+                 [ $n -ge "$length" ] && main="$main#error makeCWrapper: $p takes 2 arguments"$'\n'
+             ;;
++            --set-from-file)
++                cmd=$(setEnvFromFile "${params[n + 1]}" "${params[n + 2]}")
++                main="$main$cmd"$'\n'
++                uses_stdio=1
++                uses_string=1
++                uses_file_contents=1
++                n=$((n + 2))
++                [ $n -ge "$length" ] && main="$main#error makeCWrapper: $p takes 2 arguments"$'\n'
++            ;;
+             --set-default)
+                 cmd=$(setDefaultEnv "${params[n + 1]}" "${params[n + 2]}")
+                 main="$main$cmd"$'\n'
+@@ -213,6 +224,7 @@ makeCWrapper() {
+     [ -z "$uses_string" ]   || printf '%s\n' "#include <string.h>"
+     [ -z "$uses_assert_success" ] || printf '\n%s\n' "#define assert_success(e) do { if ((e) < 0) { perror(#e); abort(); } } while (0)"
+     [ -z "$uses_sep_surround_check" ] || printf '\n%s\n' "$(setSepSurroundCheck)"
++    [ -z "$uses_file_contents" ] || printf '\n%s\n' "$(setEnvFromFileFn)"
+     [ -z "$uses_prefix" ] || printf '\n%s\n' "$(setEnvPrefixFn)"
+     [ -z "$uses_suffix" ] || printf '\n%s\n' "$(setEnvSuffixFn)"
+     [ -z "$resolve_argv0" ] || printf '\n%s\n' "$(resolveArgv0Fn)"
+@@ -282,6 +294,14 @@ setEnv() {
+     assertValidEnvName "$1"
+ }
+ 
++setEnvFromFile() {
++    local key value
++    key=$(escapeStringLiteral "$1")
++    value=$(escapeStringLiteral "$2")
++    printf '%s' "read_from_file(\"$key\", \"$value\");"
++    assertValidEnvName "$1"
++}
++
+ # setDefaultEnv KEY VALUE
+ setDefaultEnv() {
+     local key value
+@@ -349,6 +369,30 @@ int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
+ "
+ }
+ 
++setEnvFromFileFn(){
++  printf "%s" "\
++void read_from_file(char *var, char *filename) {
++  FILE *f = fopen(filename, \"r\");
++  if (access(filename, F_OK) != 0) {
++    fprintf(stderr, \"%s %s %s\n\", \"File\", filename, \"not found\");
++    abort();
++  }
++
++  fseek(f, 0, SEEK_END);
++  long fsize = ftell(f);
++  fseek(f, 0, SEEK_SET);
++
++  char *string = malloc(fsize);
++  fread(string, fsize - 1, 1, f);
++  fclose(f);
++  string[fsize - 1] = 0;
++
++  setenv(var, string, 1);
++  free(string);
++}
++"
++}
++
+ setEnvPrefixFn() {
+     printf '%s' "\
+ void set_env_prefix(char *env, char *sep, char *prefix) {
+@@ -483,6 +527,10 @@ formatArgs() {
+                 formatArgsLine 2 "$@"
+                 shift 2
+             ;;
++            --set-from-file)
++                formatArgsLine 2 "$@"
++                shift 2
++            ;;
+             --unset)
+                 formatArgsLine 1 "$@"
+                 shift 1
