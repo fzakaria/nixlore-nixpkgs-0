@@ -1,36 +1,23 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xf86-video-{vbox,vesa}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 10:24:20 +0000
-Message-ID: <478638.c3732342587@nixpkgs.nixlore.dev>
-In-Reply-To: <478638@nixpkgs.nixlore.dev>
-References: <478638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linenoise: 1.0-34-g93b2db9 -> 2.0
+Date: Sat, 10 Jan 2026 10:25:58 +0000
+Message-ID: <478673.rc2678532205@nixpkgs.nixlore.dev>
+In-Reply-To: <478673.patch.78eb85149587@nixpkgs.nixlore.dev>
+References: <478673@nixpkgs.nixlore.dev> <478673.patch.78eb85149587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478638#issuecomment-3732342587
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478673#discussion_r2678532205
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/linenoise/package.nix b/pkgs/by-name/li/linenoise/package.nix
+> @@ -8,13 +8,13 @@
+>  
+>  stdenv.mkDerivation {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478638`
-Commit: `97d2415714f4ae44aebbf3409e25f88afcbac176`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 5 packages built:
-
-- extra-container
-- nixos-container
-- nixpkgs-manual
-- xf86-video-nouveau (xorg.xf86videonouveau)
-- xf86-video-v4l (xorg.xf86videov4l)
+You could introduce `finalAttrs` and then use it to deduplicate version in `src` 
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
