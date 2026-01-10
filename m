@@ -1,15 +1,15 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-09-22 -> 0.5.0-unstable-2025-12-19
-Date: Sat, 10 Jan 2026 13:49:40 +0000
-Message-ID: <478347.c3732814290@nixpkgs.nixlore.dev>
-In-Reply-To: <478347@nixpkgs.nixlore.dev>
-References: <478347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/lint: require to contain a colon with a whitespace
+Date: Sat, 10 Jan 2026 13:51:42 +0000
+Message-ID: <478326.c3732829090@nixpkgs.nixlore.dev>
+In-Reply-To: <478326@nixpkgs.nixlore.dev>
+References: <478326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478347#issuecomment-3732814290
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478326#issuecomment-3732829090
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like its `pcre2`. I only can confirm/work on it using this PR as I don't have a darwin machine to build/test on
+There's a rabbit hole though: github revert commit doesn't follow the convention, but as long as the original commit follows the convention, it still passes the check 😅
