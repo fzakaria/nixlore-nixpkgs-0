@@ -1,60 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
-Date: Sat, 10 Jan 2026 10:50:41 +0000
-Message-ID: <478695.patch.7a8c7944a666@nixpkgs.nixlore.dev>
-In-Reply-To: <478695@nixpkgs.nixlore.dev>
-References: <478695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xf86-video-{qxl,r128}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Sat, 10 Jan 2026 10:51:20 +0000
+Message-ID: <478625.r3646710060@nixpkgs.nixlore.dev>
+In-Reply-To: <478625@nixpkgs.nixlore.dev>
+References: <478625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478695/commits/7a8c7944a666148937082e901f895edc2de4b195
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478625#pullrequestreview-3646710060
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.zerodayinitiative.com/advisories/ZDI-CAN-27517/
-https://www.zerodayinitiative.com/advisories/ZDI-CAN-28543/
-https://www.zerodayinitiative.com/advisories/ZDI-CAN-28564/
----
- pkgs/by-name/fo/fontforge/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
-index d929d95d6ea4..7b60bd47b28e 100644
---- a/pkgs/by-name/fo/fontforge/package.nix
-+++ b/pkgs/by-name/fo/fontforge/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   lib,
-   replaceVars,
-   cmake,
-@@ -48,6 +49,26 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Provide a Nix-controlled location for the initial `sys.path` entry.
-     (replaceVars ./set-python-sys-path.patch { python = "${py}/${py.sitePackages}"; })
-+    (fetchpatch {
-+      name = "CVE-2025-15279_1.patch";
-+      url = "https://github.com/fontforge/fontforge/commit/7d67700cf8888e0bb37b453ad54ed932c8587073.patch";
-+      hash = "sha256-AqixWSgMc75qkgO30nWnI9NKLRtVwCDR+uSEiwMtFKg=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2025-15279_2.patch";
-+      url = "https://github.com/fontforge/fontforge/commit/720ea95020c964202928afd2e93b0f5fac11027e.patch";
-+      hash = "sha256-DsP2fDTZlTtg8MXcnsuGQ4PFPOVp56Jm95gq877PLlE=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2025-15275.patch";
-+      url = "https://github.com/fontforge/fontforge/commit/7195402701ace7783753ef9424153eff48c9af44.patch";
-+      hash = "sha256-NHgKUvHF389z7PRqaDj3IWLSLijlSw0F3UYcMjLxKvE=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2025-15269.patch";
-+      url = "https://github.com/fontforge/fontforge/commit/6aea6db5da332d8ac94e3501bb83c1b21f52074d.patch";
-+      hash = "sha256-3KsWSXVRpPJbytVmzjExCGw6IaCgcrKwqQGRKpQAOiY=";
-+    })
-   ];
- 
-   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
