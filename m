@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: Re-export qemuCommandLinux
-Date: Sat, 10 Jan 2026 03:41:31 +0000
-Message-ID: <478615.merged.1768016491@nixpkgs.nixlore.dev>
-In-Reply-To: <478615@nixpkgs.nixlore.dev>
-References: <478615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja-dup: fix fusermount permission error
+Date: Sat, 10 Jan 2026 03:47:54 +0000
+Message-ID: <478621.rc2678288087@nixpkgs.nixlore.dev>
+In-Reply-To: <478621.patch.05c7601a6afc@nixpkgs.nixlore.dev>
+References: <478621@nixpkgs.nixlore.dev> <478621.patch.05c7601a6afc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478615
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478621#discussion_r2678288087
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b77a1cad91ba02e9b421a55933597756876f10.
+> diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
+> @@ -60,13 +60,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+>    mesonFlags = [
+>      # Check https://gitlab.gnome.org/World/deja-dup/-/blob/main/meson.options
+>      (lib.mesonOption "borg_command" (lib.getExe borgbackup))
+>      (lib.mesonOption "duplicity_command" (lib.getExe duplicity))
+> -    (lib.mesonOption "fusermount_command" (lib.getExe' fuse "fusermount"))
+> +    (lib.mesonOption "fusermount_command" "/run/wrappers/bin/fusermount3")
+
+It would be better to pick up from PATH so it doesn't break on non-nixos
