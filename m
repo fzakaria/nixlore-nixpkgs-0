@@ -1,55 +1,60 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "Jakob Guldberg Aaes" <jakob1379@gmali.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
-Date: Sat, 10 Jan 2026 09:13:20 +0000
-Message-ID: <478676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claude-code: add socat and bubblewrap to enable sandboxing
+Date: Sat, 10 Jan 2026 09:13:21 +0000
+Message-ID: <478676.patch.972e6ce7adf3@nixpkgs.nixlore.dev>
+In-Reply-To: <478676@nixpkgs.nixlore.dev>
+References: <478676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676/commits/972e6ce7adf32ae793f39bccd779e1ccb1d0dcd7
 X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added `socat` and `bubblewrap` required by claude to enable sandboxing of bash commands
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/claude-code/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478676
-base-commit: 30c16be305778af6352988ab382fab2225738f10
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 63e1482f669e..074e7b75e78a 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -4,11 +4,14 @@
+ # ```
+ {
+   lib,
++  stdenv,
+   buildNpmPackage,
+   fetchzip,
+-  procps,
+-  writableTmpDirAsHomeHook,
+   versionCheckHook,
++  writableTmpDirAsHomeHook,
++  bubblewrap,
++  procps,
++  socat,
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+@@ -44,9 +47,17 @@ buildNpmPackage (finalAttrs: {
+       --set DISABLE_AUTOUPDATER 1 \
+       --unset DEV \
+       --prefix PATH : ${
+-        lib.makeBinPath [
+-          procps # claude-code uses [node-tree-kill](https://github.com/pkrumins/node-tree-kill) which requires procps's pgrep(darwin) or ps(linux)
+-        ]
++        lib.makeBinPath (
++          [
++            # claude-code uses [node-tree-kill](https://github.com/pkrumins/node-tree-kill) which requires procps's pgrep(darwin) or ps(linux)
++            procps
++          ]
++          # the following packages are required for the sandbox to work (Linux only)
++          ++ lib.optionals stdenv.hostPlatform.isLinux [
++            bubblewrap
++            socat
++          ]
++        )
+       }
+   '';
+ 
