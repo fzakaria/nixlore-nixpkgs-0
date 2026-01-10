@@ -1,21 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deckboard: init at 3.1.4
-Date: Sat, 10 Jan 2026 11:14:01 +0000
-Message-ID: <478413.c3732470134@nixpkgs.nixlore.dev>
-In-Reply-To: <478413@nixpkgs.nixlore.dev>
-References: <478413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.apparmor: adapt test to new pathname style
+Date: Sat, 10 Jan 2026 11:15:03 +0000
+Message-ID: <478406.merged.1768043703@nixpkgs.nixlore.dev>
+In-Reply-To: <478406@nixpkgs.nixlore.dev>
+References: <478406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478413#issuecomment-3732470134
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478406
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've 2 suggestions:
-> 
->     * I think the commit where you add GuildedThorn as maintainer should come first
-> 
->     * It's probably better to squash the `fixup` changes into the `package init` commit instead of creating a new one
-
-I was planning to do that tmr, once I feel better.
+Merged into master as d1845c648a8e8f2f24f95b44fc68e27d2c9eeb08.
