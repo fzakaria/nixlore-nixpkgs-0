@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "LouisJalouzot" <LouisJalouzot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] wasm-bindgen-cli_0_2_106: init at 0.2.106
-Date: Sat, 10 Jan 2026 09:37:27 +0000
-Message-ID: <475122.c3732267997@nixpkgs.nixlore.dev>
-In-Reply-To: <475122@nixpkgs.nixlore.dev>
-References: <475122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
+Date: Sat, 10 Jan 2026 09:56:00 +0000
+Message-ID: <475273.c3732316182@nixpkgs.nixlore.dev>
+In-Reply-To: <475273@nixpkgs.nixlore.dev>
+References: <475273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475122#issuecomment-3732267997
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#issuecomment-3732316182
+X-GitHub-Login: LouisJalouzot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will merge later today if nobody objects.
+Thanks a lot @gaelj for taking a look at this PR! 
+
+- I have moved the `meta` block at the end of the `package.nix` file
+- I wrote a custom `update.sh` script referenced via `passthru.updateScript = ./update.sh` to update the `version` tag and the hashes. It skips if the version has not changed.
+- I built and tested the application on my `x86_64-linux` machine.
+
+I force pushed the changes to have a single init commit.
