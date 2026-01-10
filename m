@@ -1,15 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.nvim-treesitter: incomplete queries for javascript/typescript
-Date: Sat, 10 Jan 2026 22:41:01 +0000
-Message-ID: <478561.c3733638064@nixpkgs.nixlore.dev>
-In-Reply-To: <478561@nixpkgs.nixlore.dev>
-References: <478561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nextcloud-notify_push: 1.2.1 -> 1.3.0
+Date: Sat, 10 Jan 2026 22:41:15 +0000
+Message-ID: <478843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478561#issuecomment-3733638064
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Query dependencies can be picked up using the optional `requires` field: https://github.com/lumen-oss/nurr/blob/cee5ebf22c561f63c36328b1b128468756be0527/tree-sitter-parsers.json#L25
+Bot-based backport to `release-25.11`, triggered by a label in #478838.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478843
+base-commit: 6032510e2809bf81d4b01aa07491e1e7c2f961d1
