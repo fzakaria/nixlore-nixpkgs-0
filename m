@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: drop wr0belj
-Date: Sat, 10 Jan 2026 23:00:03 +0000
-Message-ID: <478849.patch.9664e08e4b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: drop wintrmvte
+Date: Sat, 10 Jan 2026 23:00:04 +0000
+Message-ID: <478849.patch.81e9157d043f@nixpkgs.nixlore.dev>
 In-Reply-To: <478849@nixpkgs.nixlore.dev>
 References: <478849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478849/commits/9664e08e4b19d76cd6f7bbebfd5044c966fe3282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478849/commits/81e9157d043fb959306c076416f5143b98d2e58b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,31 +20,31 @@ according to the maintainer guidelines.
  2 files changed, 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 29df4d5cdc6d..463aec5cc7d8 100644
+index 463aec5cc7d8..ec25489d2dd9 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -28532,12 +28532,6 @@
-     github = "wrrrzr";
-     githubId = 161970349;
+@@ -28387,12 +28387,6 @@
+     githubId = 78392041;
+     name = "Winter";
    };
--  wr0belj = {
--    name = "Jakub Wróbel";
--    email = "wrobel.jakub@protonmail.com";
--    github = "wr0belj";
--    githubId = 40501814;
+-  wintrmvte = {
+-    name = "Jakub Lutczyn";
+-    email = "kubalutczyn@gmail.com";
+-    github = "wintrmvte";
+-    githubId = 41823252;
 -  };
-   wr7 = {
-     name = "wr7";
-     email = "d-wr7@outlook.com";
+   wirew0rm = {
+     email = "alex@wirew0rm.de";
+     github = "wirew0rm";
 diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 7b95a1030df9..7adf797dd7cb 100644
+index 7adf797dd7cb..eefd601a8c1d 100644
 --- a/maintainers/team-list.nix
 +++ b/maintainers/team-list.nix
 @@ -861,7 +861,6 @@ with lib.maintainers;
    redcodelabs = {
      members = [
        unrooted
--      wr0belj
-       wintrmvte
+-      wintrmvte
      ];
      scope = "Maintain Red Code Labs related packages and modules.";
+     shortName = "Red Code Labs";
