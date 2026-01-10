@@ -1,50 +1,26 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "n3tshift" <n3tshift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iterable-io: 1.0.0 -> 1.0.1
-Date: Sat, 10 Jan 2026 17:38:41 +0000
-Message-ID: <478745.r3647085605@nixpkgs.nixlore.dev>
-In-Reply-To: <478745@nixpkgs.nixlore.dev>
-References: <478745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh-askpass: init at 10.2.p1
+Date: Sat, 10 Jan 2026 17:44:11 +0000
+Message-ID: <478773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478745#pullrequestreview-3647085605
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478773
+X-GitHub-Login: n3tshift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+first time contrib, followed the official docs but reckon there's bound to be some mistakes even though it does build locally with `nix-build`. not sure if it will work but i have also enabled `nix-update-script` for automatic package updates as per the guide
 
-## `nixpkgs-review` result
+main reasoning for trying to get this in nixpkgs is:
 
-Failures are unrelated and already occur on master.
+1) it uses the official openssh (contrib) sources;
+2) doesn't rely on 3rd-party github projects;
+3) looks more modern than the likes of x11_ssh_askpass;
+4) other distros such as alpine provide it as well
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478745`
-Commit: `fc48e8729c75217b19dcdf77dde0fe8d16ee8ba7`
+set myself as the maintainer in the process. let me know if any of this needs adjustments
 
 ---
-### `x86_64-linux`
-
-  :x: 7 packages failed to build:
-
-- python314Packages.magic-wormhole
-- python314Packages.magic-wormhole.dist
-- tahoe-lafs
-- tahoe-lafs.dist
-- tahoe-lafs.doc
-- tahoe-lafs.info
-- tahoe-lafs.man
-
-  :white_check_mark: 8 packages built:
-
-- gnome-keysign
-- gnome-keysign.dist
-- magic-wormhole (python313Packages.magic-wormhole)
-- magic-wormhole.dist (python313Packages.magic-wormhole.dist)
-- python313Packages.iterable-io
-- python313Packages.iterable-io.dist
-- python314Packages.iterable-io
-- python314Packages.iterable-io.dist
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/478773
+base-commit: 23e4fab8788f8b002557738e5810614148b99064
