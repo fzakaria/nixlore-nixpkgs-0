@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illia-bobyr" <illia-bobyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basedpyright: 1.36.2 -> 1.37.1
-Date: Sat, 10 Jan 2026 02:24:16 +0000
-Message-ID: <478608.patch.914ed377ccfc@nixpkgs.nixlore.dev>
-In-Reply-To: <478608@nixpkgs.nixlore.dev>
-References: <478608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audible-cli: 0.3.2 -> 0.3.3
+Date: Sat, 10 Jan 2026 02:29:38 +0000
+Message-ID: <478609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478608/commits/914ed377ccfc32a46793260ce6406e00a1e6c5a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478609
+X-GitHub-Login: illia-bobyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/basedpyright/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just a version bump.
 
-diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-index 61c77331a8ec..5fa1d6a58a09 100644
---- a/pkgs/by-name/ba/basedpyright/package.nix
-+++ b/pkgs/by-name/ba/basedpyright/package.nix
-@@ -18,16 +18,16 @@
- 
- buildNpmPackage rec {
-   pname = "basedpyright";
--  version = "1.36.2";
-+  version = "1.37.1";
- 
-   src = fetchFromGitHub {
-     owner = "detachhead";
-     repo = "basedpyright";
-     tag = "v${version}";
--    hash = "sha256-fi1TGvlH6h9MHymCn0INc1lIqTyMnHEhxXJuAiYmkpo=";
-+    hash = "sha256-lBCCd9t6E0lUHOKc+5G1Ab3FmD/zj6g6SPoJ0Lh6oDE=";
-   };
- 
--  npmDepsHash = "sha256-VHQOmRWirZYnoxk/JzGwFFV5QEIyHGg/isDvf/f7uro=";
-+  npmDepsHash = "sha256-aZ9kfkW+S6Hjt59Z4Fc5joghs7OQ32354IYevFuKNeo=";
-   npmWorkspace = "packages/pyright";
- 
-   preBuild = ''
+0.3.3 replaces `setuptools` with `hatchling` for the build process.
+
+Full upstream changes between 0.3.2 and 0.3.3 are here: https://github.com/mkb79/audible-cli/compare/v0.3.2...v0.3.3
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478609
+base-commit: bf1bd14d27d69afe74e2948515ca23c7588c39e5
