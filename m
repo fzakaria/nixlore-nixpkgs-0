@@ -1,15 +1,27 @@
-From: "omares" <omares@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.211.1 -> 0.300.3
-Date: Sat, 10 Jan 2026 19:10:32 +0000
-Message-ID: <478712.c3733400209@nixpkgs.nixlore.dev>
-In-Reply-To: <478712@nixpkgs.nixlore.dev>
-References: <478712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/cachix: handle team with external membership
+Date: Sat, 10 Jan 2026 19:15:44 +0000
+Message-ID: <478788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478712#issuecomment-3733400209
-X-GitHub-Login: omares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478788
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has no vendor directory, so we have to download the dependencies via the `-mod=mod` go flag in the module fetching phase.
+The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
+
+We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
+
+@domenkozar @sandydoo 
+
+This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
+
+- Redistribute members to maintainer lists of individual packages per their request.
+- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
+- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478788
+base-commit: 7ab1c2b1e354733b4b00e416b688f71728444f8c
