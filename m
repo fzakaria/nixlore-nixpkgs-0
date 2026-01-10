@@ -1,55 +1,51 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "Patrick Hobusch" <patrick@hobusch.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlassian-plugin-sdk: 9.1.1 -> 9.9.1
-Date: Sat, 10 Jan 2026 01:09:23 +0000
-Message-ID: <478589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlassian-plugin-sdk: 9.1.1 -> 9.9.1
+Date: Sat, 10 Jan 2026 01:09:24 +0000
+Message-ID: <478589.patch.6f4c57dbae7d@nixpkgs.nixlore.dev>
+In-Reply-To: <478589@nixpkgs.nixlore.dev>
+References: <478589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478589/commits/6f4c57dbae7d836594ced7e5a883c96aab405ccc
 X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fix updateScript to follow HTTP redirects with curl -L flag.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/at/atlassian-plugin-sdk/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478589
-base-commit: 7eb4ce634d0aa4ab797702e415e2f754d54f1d93
+diff --git a/pkgs/by-name/at/atlassian-plugin-sdk/package.nix b/pkgs/by-name/at/atlassian-plugin-sdk/package.nix
+index f3915dbd578a..e8c20ce197e5 100644
+--- a/pkgs/by-name/at/atlassian-plugin-sdk/package.nix
++++ b/pkgs/by-name/at/atlassian-plugin-sdk/package.nix
+@@ -15,15 +15,15 @@
+ 
+ let
+   mavenGroupIdUrl = "https://packages.atlassian.com/maven/public/com/atlassian/amps";
+-
+ in
++
+ stdenv.mkDerivation rec {
+   pname = "atlassian-plugin-sdk";
+-  version = "9.1.1";
++  version = "9.9.1";
+ 
+   src = fetchurl {
+     url = "${mavenGroupIdUrl}/atlassian-plugin-sdk/${version}/atlassian-plugin-sdk-${version}.tar.gz";
+-    hash = "sha256-sEAe1eif9qXvIOu8RfZ4MWngEO5yCjU74g4Crd85J3Y=";
++    hash = "sha256-6svtGwk9d+/ipPHy/1kCQ5kyt1v9uaTwjYv6/ncCStc=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
+         ]
+       }:$PATH"
+ 
+-      NEW_VERSION=$(curl -s ${mavenGroupIdUrl}/atlassian-plugin-sdk/maven-metadata.xml | xq -r '.metadata.versioning.latest')
++      NEW_VERSION=$(curl -sL ${mavenGroupIdUrl}/atlassian-plugin-sdk/maven-metadata.xml | xq -r '.metadata.versioning.latest')
+ 
+       if [[ "${version}" = "$NEW_VERSION" ]]; then
+           echo "The new version same as the old version."
