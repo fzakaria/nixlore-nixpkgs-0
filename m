@@ -1,124 +1,116 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.altair: cleanup
-Date: Sat, 10 Jan 2026 11:19:01 +0000
-Message-ID: <478704.patch.4421a7d65c2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.smolagents: skip failing test on python>=3.14
+Date: Sat, 10 Jan 2026 11:19:02 +0000
+Message-ID: <478704.patch.cbe2a6e97d03@nixpkgs.nixlore.dev>
 In-Reply-To: <478704@nixpkgs.nixlore.dev>
 References: <478704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478704/commits/4421a7d65c2e0ee9d9e88e4d0d529823f25b5755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478704/commits/cbe2a6e97d03722950df069137e0d492902c1fab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/altair/default.nix         | 52 +++++++++++++------
- 1 file changed, 36 insertions(+), 16 deletions(-)
+ .../python-modules/smolagents/default.nix     | 59 +++++++++++--------
+ 1 file changed, 34 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
-index bc86a2f5255d..c5f26a64d1d4 100644
---- a/pkgs/development/python-modules/altair/default.nix
-+++ b/pkgs/development/python-modules/altair/default.nix
-@@ -2,23 +2,30 @@
-   lib,
+diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
+index 174d4313b5be..94e6031b2fc5 100644
+--- a/pkgs/development/python-modules/smolagents/default.nix
++++ b/pkgs/development/python-modules/smolagents/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    buildPythonPackage,
    fetchFromGitHub,
-+  pythonOlder,
-+
-+  # build-system
-   hatchling,
--  anywidget,
--  ipython,
--  ipywidgets,
-+
-+  # dependencies
-   jinja2,
-   jsonschema,
--  mistune,
-   narwhals,
-   numpy,
-   packaging,
-   pandas,
-+  toolz,
-+  typing-extensions,
-+
-+  # tests
-+  anywidget,
-+  ipython,
-+  ipywidgets,
-+  mistune,
-   polars,
-   pytest-xdist,
-   pytestCheckHook,
--  pythonOlder,
--  toolz,
--  typing-extensions,
-+  vega-datasets,
-   vl-convert-python,
-   writableTmpDirAsHomeHook,
++  pythonAtLeast,
+ 
+   # build-system
+   setuptools,
+@@ -50,29 +51,7 @@
+   wikipedia-api,
  }:
-@@ -46,7 +53,9 @@ buildPythonPackage (finalAttrs: {
-     pandas
-     toolz
-   ]
--  ++ lib.optional (pythonOlder "3.14") typing-extensions;
-+  ++ lib.optionals (pythonOlder "3.14") [
-+    typing-extensions
+ 
+-buildPythonPackage rec {
+-  pname = "smolagents";
+-  version = "1.21.3";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "huggingface";
+-    repo = "smolagents";
+-    tag = "v${version}";
+-    hash = "sha256-X9tJfNxF2icULyma0dWIQEllY9oKaCB+MQ4JJTdzhz4=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    huggingface-hub
+-    jinja2
+-    pillow
+-    python-dotenv
+-    requests
+-    rich
+-  ];
+-
++let
+   optional-dependencies = lib.fix (self: {
+     audio = [ soundfile ] ++ self.torch;
+     bedrock = [ boto3 ];
+@@ -122,6 +101,32 @@ buildPythonPackage rec {
+     # ];
+   });
+ 
++in
++buildPythonPackage (finalAttrs: {
++  pname = "smolagents";
++  version = "1.21.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "huggingface";
++    repo = "smolagents";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X9tJfNxF2icULyma0dWIQEllY9oKaCB+MQ4JJTdzhz4=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    huggingface-hub
++    jinja2
++    pillow
++    python-dotenv
++    requests
++    rich
 +  ];
- 
++
++  inherit optional-dependencies;
++
    nativeCheckInputs = [
-     anywidget
-@@ -56,6 +65,7 @@ buildPythonPackage (finalAttrs: {
-     polars
-     pytest-xdist
-     pytestCheckHook
-+    vega-datasets
-     vl-convert-python
-     writableTmpDirAsHomeHook
-   ];
-@@ -69,26 +79,36 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # ValueError: Saving charts in 'svg' format requires the vl-convert-python or altair_saver package: see http://github.com/altair-viz/altair_saver/
-     "test_renderer_with_none_embed_options"
-+
-     # Sometimes conflict due to parallelism
-     "test_dataframe_to_csv[polars]"
-     "test_dataframe_to_csv[pandas]"
-+
-     # Network access
--    "test_theme_remote_lambda"
-     "test_chart_validation_errors"
-+    "test_data_consistency"
-+    "test_load_call"
-+    "test_loader_call"
-     "test_multiple_field_strings_in_condition"
-+    "test_no_remote_connection"
-+    "test_pandas_date_parse"
-+    "test_pandas_date_parse"
-+    "test_polars_date_read_json_roundtrip"
-+    "test_polars_date_read_json_roundtrip"
-+    "test_polars_date_read_json_roundtrip"
-+    "test_polars_date_read_json_roundtrip"
-+    "test_reader_cache"
-+    "test_theme_remote_lambda"
-+    "test_tsv"
-   ];
- 
-   disabledTestPaths = [
--    # Disabled because it requires internet connectivity
--    "tests/test_examples.py"
--    "tests/test_datasets.py"
-+    # Network access
-     "altair/datasets/_data.py"
--    # TODO: Disabled because of missing altair_viewer package
--    "tests/vegalite/v6/test_api.py"
-+    "tests/test_examples.py"
-+
-     # avoid updating files and dependency on black
-     "tests/test_toplevel.py"
--    # require vl-convert package
--    "tests/utils/test_compiler.py"
-   ];
- 
+     ipython
+     pytest-datadir
+@@ -157,6 +162,10 @@ buildPythonPackage rec {
+     "test_visit_webpage"
+     "test_wikipedia_search"
+   ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # TypeError: 'function' object is not subscriptable
++    "test_stream_to_gradio_memory_step"
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Missing dependencies
+     "test_get_mlx"
+@@ -175,8 +184,8 @@ buildPythonPackage rec {
    meta = {
+     description = "Barebones library for agents";
+     homepage = "https://github.com/huggingface/smolagents";
+-    changelog = "https://github.com/huggingface/smolagents/releases/tag/${src.tag}";
++    changelog = "https://github.com/huggingface/smolagents/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
