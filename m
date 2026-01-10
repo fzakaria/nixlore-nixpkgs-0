@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: 1.5.2 -> 1.5.3
-Date: Sat, 10 Jan 2026 11:55:49 +0000
-Message-ID: <475755.merged.1768046149@nixpkgs.nixlore.dev>
-In-Reply-To: <475755@nixpkgs.nixlore.dev>
-References: <475755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
+Date: Sat, 10 Jan 2026 13:08:30 +0000
+Message-ID: <475836.c3732698022@nixpkgs.nixlore.dev>
+In-Reply-To: <475836@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475755
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-3732698022
+X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f33d551b4cf59ee0c119fede3108ff4ee0354fd1.
+@lorenzleutgeb @ju1m may interest you as radicle maintainers.
