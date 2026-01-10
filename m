@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-lib: 1.2.14 -> 1.2.15.1
-Date: Fri, 09 Jan 2026 20:06:01 +0000
-Message-ID: <475808.merged.1767989161@nixpkgs.nixlore.dev>
-In-Reply-To: <475808@nixpkgs.nixlore.dev>
-References: <475808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edl: fix Python dependencies
+Date: Sat, 10 Jan 2026 11:11:12 +0000
+Message-ID: <475736.c3732468008@nixpkgs.nixlore.dev>
+In-Reply-To: <475736@nixpkgs.nixlore.dev>
+References: <475736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475808
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475736#issuecomment-3732468008
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 42070e9e5622a39852c142af8d88d9600f16a147.
+LGTM, thanks!
+
+@NixOS/nixpkgs-merge-bot merge
