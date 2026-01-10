@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nextcloud-notify_push: 1.2.1 -> 1.3.0
-Date: Sat, 10 Jan 2026 22:41:15 +0000
-Message-ID: <478843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.2.1 -> 1.3.0
+Date: Sat, 10 Jan 2026 22:41:16 +0000
+Message-ID: <478838.c3733638249@nixpkgs.nixlore.dev>
+In-Reply-To: <478838@nixpkgs.nixlore.dev>
+References: <478838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478838#issuecomment-3733638249
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478838.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478843
-base-commit: 6032510e2809bf81d4b01aa07491e1e7c2f961d1
+Successfully created backport PR for `release-25.11`:
+- #478843
