@@ -1,63 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.paddlepaddle: fix evaluation error when selecting unsupported cuda version
-Date: Sat, 10 Jan 2026 09:53:59 +0000
-Message-ID: <478681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.paddlepaddle: fix evaluation error when selecting unsupported cuda version
+Date: Sat, 10 Jan 2026 09:54:00 +0000
+Message-ID: <478681.patch.5a9f5ec038cc@nixpkgs.nixlore.dev>
+In-Reply-To: <478681@nixpkgs.nixlore.dev>
+References: <478681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478681/commits/5a9f5ec038cc3ce924ca45df061aa6a4ce5139a9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Currently **hard** fails evaluating:
-```
-error: attribute 'cu128' missing
-```
-With this patch:
-```
-error: Unsupported CUDA version: cu128. Supported versions: cu126, cu129, cu130
-```
-cc @happysalada @NixOS/cuda-maintainers
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/paddlepaddle/default.nix   | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478681
-base-commit: a007cbce3e877dfea12cedd252771cfbe028df4d
+diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+index 96bdf6a76480..fe0f6519409f 100644
+--- a/pkgs/development/python-modules/paddlepaddle/default.nix
++++ b/pkgs/development/python-modules/paddlepaddle/default.nix
+@@ -34,21 +34,25 @@ let
+   version = sources.version;
+   format = "wheel";
+   pyShortVersion = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
+-  hash =
+-    if cudaSupport then
+-      sources."${stdenv.hostPlatform.system}"."gpu"."cu${
+-        lib.replaceStrings [ "." ] [ "" ] cudaPackages.cudatoolkit.version
+-      }"."${pyShortVersion}"
+-    else
+-      sources."${stdenv.hostPlatform.system}"."cpu"."${pyShortVersion}"
+-        or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-  platform = sources."${stdenv.hostPlatform.system}".platform;
++  cudaVersion = "cu${lib.replaceStrings [ "." ] [ "" ] cudaPackages.cudatoolkit.version}";
++
++  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
++  systemSources = sources."${stdenv.hostPlatform.system}" or throwSystem;
++
++  supportedCudaVersions = lib.concatStringsSep ", " (builtins.attrNames systemSources.gpu);
++  throwCuda = throw "Unsupported CUDA version: ${cudaVersion}. Supported versions: ${supportedCudaVersions}";
++  platformSources =
++    if cudaSupport then systemSources.gpu.${cudaVersion} or throwCuda else systemSources.cpu;
++
++  throwPython = throw "Unsupported python version: ${pyShortVersion}";
++  hash = platformSources.${pyShortVersion} or throwPython;
++
++  platform = sources.${stdenv.hostPlatform.system}.platform;
++
+   src =
+     if cudaSupport then
+       (fetchurl {
+-        url = "https://paddle-whl.bj.bcebos.com/stable/cu${
+-          lib.replaceStrings [ "." ] [ "" ] cudaPackages.cudatoolkit.version
+-        }/paddlepaddle-gpu/paddlepaddle_gpu-${version}-${pyShortVersion}-${pyShortVersion}-linux_x86_64.whl";
++        url = "https://paddle-whl.bj.bcebos.com/stable/${cudaVersion}/paddlepaddle-gpu/paddlepaddle_gpu-${version}-${pyShortVersion}-${pyShortVersion}-linux_x86_64.whl";
+         inherit hash;
+       })
+     else
