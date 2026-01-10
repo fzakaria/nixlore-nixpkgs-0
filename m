@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/programs/fish: set absolute path in babelfishTranslate
-Date: Sat, 10 Jan 2026 08:37:12 +0000
-Message-ID: <478669.c3732159355@nixpkgs.nixlore.dev>
-In-Reply-To: <478669@nixpkgs.nixlore.dev>
-References: <478669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-track: 0.3.0 -> 0.5.0
+Date: Sat, 10 Jan 2026 08:37:56 +0000
+Message-ID: <478560.c3732159951@nixpkgs.nixlore.dev>
+In-Reply-To: <478560@nixpkgs.nixlore.dev>
+References: <478560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478669#issuecomment-3732159355
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478560#issuecomment-3732159951
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am absolutely useless with any non-x86_64-linux architectures, but given that a lot of `fish` (the package) maintainers use Darwin and aarch64-*, they might be able to test cross.
+@NixOS/nixpkgs-merge-bot merge
