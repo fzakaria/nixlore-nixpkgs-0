@@ -1,23 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build with modern compilers
-Date: Sat, 10 Jan 2026 13:39:08 +0000
-Message-ID: <478703.rc2678663442@nixpkgs.nixlore.dev>
-In-Reply-To: <478703.rc2678587633@nixpkgs.nixlore.dev>
-References: <478703@nixpkgs.nixlore.dev> <478703.rc2678587633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr: remove unused and none existing input
+Date: Sat, 10 Jan 2026 13:40:08 +0000
+Message-ID: <478698.merged.1768052408@nixpkgs.nixlore.dev>
+In-Reply-To: <478698@nixpkgs.nixlore.dev>
+References: <478698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478703#discussion_r2678663442
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478698
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-> @@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
->      install_name_tool -add_rpath ${mesa_glu.out}/lib $out/lib/magic/tcl/magicexec
->    '';
->  
-> -  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
-> +  env.NIX_CFLAGS_COMPILE = "-std=gnu89 -Wno-implicit-function-declaration";
-
-I added a comment.
+Merged into master as 828174d74a9fc7c3feba5dc24927e9e124c44c0c.
