@@ -1,17 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gomtree: 0.6.0 -> 0.7.0
-Date: Sat, 10 Jan 2026 08:48:11 +0000
-Message-ID: <478662.r3646607797@nixpkgs.nixlore.dev>
-In-Reply-To: <478662@nixpkgs.nixlore.dev>
-References: <478662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/programs/fish: set absolute path in babelfishTranslate
+Date: Sat, 10 Jan 2026 08:49:58 +0000
+Message-ID: <478669.rc2678466471@nixpkgs.nixlore.dev>
+In-Reply-To: <478669.rc2678459078@nixpkgs.nixlore.dev>
+References: <478669@nixpkgs.nixlore.dev> <478669.rc2678459078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478662#pullrequestreview-3646607797
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478669#discussion_r2678466471
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -48,7 +48,7 @@ let
+>      path: name:
+>      pkgs.runCommandLocal "${name}.fish" {
+>        nativeBuildInputs = [ pkgs.babelfish ];
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+No, I think we still need to keep that, as that's the actual package ran at build time.
+
+This should ideally only change the argv0 that babelfish sees so that [babelFishLocation](https://github.com/bouk/babelfish/blob/f072ccd68910dc9a63ef3a89ba97b8d39e681bac/translate/translate.go#L20) will be correctly set here: https://github.com/bouk/babelfish/blob/f072ccd68910dc9a63ef3a89ba97b8d39e681bac/main.go#L28-L35.
