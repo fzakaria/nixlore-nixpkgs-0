@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hyper-connections: 0.3.4 -> 0.4.0
-Date: Sat, 10 Jan 2026 20:58:07 +0000
-Message-ID: <478799.r3647200101@nixpkgs.nixlore.dev>
-In-Reply-To: <478799@nixpkgs.nixlore.dev>
-References: <478799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Sat, 10 Jan 2026 20:59:29 +0000
+Message-ID: <478575.rc2678980196@nixpkgs.nixlore.dev>
+In-Reply-To: <478575.rc2678717551@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev> <478575.rc2678717551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478799#pullrequestreview-3647200101
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678980196
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
+> @@ -6,82 +6,63 @@
+> [...]
+> -  productShort ? product,
+> -  meta,
+> +lib.extendMkDerivation {
+> +  constructDrv = mkJetBrainsProductCore;
+>  
+> -  libdbm,
+> -  fsnotifier,
+> +  extendDrvArgs =
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Maybe I misread the diff, but I couldn't see an `excludeDrvArgNames` in this file.
