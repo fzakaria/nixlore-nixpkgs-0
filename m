@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.coloraide: 6.2 -> 7.0
-Date: Sat, 10 Jan 2026 04:36:36 +0000
-Message-ID: <478631.patch.05bde1589029@nixpkgs.nixlore.dev>
-In-Reply-To: <478631@nixpkgs.nixlore.dev>
-References: <478631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_vaultwarden_1.34.3_=E2=86=92_1.35.1?=
+Date: Sat, 10 Jan 2026 04:42:00 +0000
+Message-ID: <478632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478631/commits/05bde1589029dcd54522a1cfbdfba02d33b17454
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478632
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coloraide/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Package name
 
-diff --git a/pkgs/development/python-modules/coloraide/default.nix b/pkgs/development/python-modules/coloraide/default.nix
-index ca0e879f3a85..2fbe4ca62e78 100644
---- a/pkgs/development/python-modules/coloraide/default.nix
-+++ b/pkgs/development/python-modules/coloraide/default.nix
-@@ -7,7 +7,7 @@
-   typing-extensions,
- }:
- let
--  version = "6.2";
-+  version = "7.0";
- in
- buildPythonPackage {
-   pname = "coloraide";
-@@ -18,7 +18,7 @@ buildPythonPackage {
-     owner = "facelessuser";
-     repo = "coloraide";
-     tag = version;
--    hash = "sha256-WWqHYeFqdVAgBIiBgr5o8URI+ZyMIn7efnbTyelJgII=";
-+    hash = "sha256-RjccFdsI7VAVieyVR2XbMTuG2SgPGCLzxjPrJ5G7tIo=";
-   };
- 
-   build-system = [
+vaultwarden
+
+### Version in unstable
+
+1.35.1
+
+### Version in stable
+
+1.34.3
+
+### Reasoning for backport
+
+The Release 1.35.0 did not only add new features, but also security related fixes
+> Fix issue with key-rotation and emergency-access by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/6421
+
+### Notify maintainers
+
+@dotlambda 
+@SuperSandro2000 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/478632
