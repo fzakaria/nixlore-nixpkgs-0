@@ -1,26 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hammerspoon: init at 1.1.0
-Date: Sat, 10 Jan 2026 10:08:06 +0000
-Message-ID: <477520.c3732325846@nixpkgs.nixlore.dev>
-In-Reply-To: <477520@nixpkgs.nixlore.dev>
-References: <477520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-25.11] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
+Date: Sat, 10 Jan 2026 10:18:11 +0000
+Message-ID: <477270.c3732335977@nixpkgs.nixlore.dev>
+In-Reply-To: <477270@nixpkgs.nixlore.dev>
+References: <477270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#issuecomment-3732325846
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477270#issuecomment-3732335977
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### xcbuild
-> 
-> Segfaults when building. The build log shows `warning: object version 54 may be unsupported` before crashing. The [package](https://github.com/facebook/xcbuild?rgh-link-date=2026-01-09T17%3A48%3A56Z) has been unmaintained since 2019, predating this xcode project format.
-> Build log
->
-> Source at: [`hammerspoon-build-from-source` branch](https://github.com/bearoffwork/nixpkgs/tree/hammerspoon-build-from-source/pkgs/by-name/ha/hammerspoon/package.nix?rgh-link-date=2026-01-09T17%3A48%3A56Z).
+Builds (including the usual tests) after rebasing to `release-25.11` on x86_64-linux.
 
-@NixOS/darwin-maintainers You have been pinged for this before in the [stats pr](https://github.com/NixOS/nixpkgs/pull/333546). Is there a fix/solution to this yet?
-
-> Given these constraints, would the upstream binary approach be acceptable?
-
-Since it's opensource it would be best to wait for a solution before upstreaming this as binary can cause many problems such as supply chain attacks and vendored outdated dependacies, as stated by my [review comment](https://github.com/NixOS/nixpkgs/pull/477520#pullrequestreview-3637628212).
+To any committer who may want to merge this: please change the target to `release-25.11` if possible, the only reason this targeted staging was that it depends on https://github.com/NixOS/nixpkgs/pull/472912 which has arrived by now.
