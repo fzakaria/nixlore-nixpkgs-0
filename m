@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airshipper: 0.16.0 -> 0.17.0
-Date: Sat, 10 Jan 2026 09:29:33 +0000
-Message-ID: <478585.c3732250846@nixpkgs.nixlore.dev>
-In-Reply-To: <478585@nixpkgs.nixlore.dev>
-References: <478585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasktimer: 1.11.0 -> 1.12.0
+Date: Sat, 10 Jan 2026 09:29:34 +0000
+Message-ID: <478668.c3732250862@nixpkgs.nixlore.dev>
+In-Reply-To: <478668@nixpkgs.nixlore.dev>
+References: <478668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478585#issuecomment-3732250846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478668#issuecomment-3732250862
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,6 +27,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - 90-008
+> - caarlos0
+> - wahjava
 
 :x: Pull Request could not be merged (#305350)
