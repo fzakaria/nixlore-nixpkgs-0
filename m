@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: drop mockersf
-Date: Sat, 10 Jan 2026 20:53:04 +0000
-Message-ID: <478812.patch.0b33339a16b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: drop NthTensor
+Date: Sat, 10 Jan 2026 20:53:05 +0000
+Message-ID: <478812.patch.cedc564f5677@nixpkgs.nixlore.dev>
 In-Reply-To: <478812@nixpkgs.nixlore.dev>
 References: <478812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478812/commits/0b33339a16b5e3c7a85f00ae7db65d211cf72712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478812/commits/cedc564f5677542d33b407722a7e5148d99c985a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,31 +20,31 @@ maintainer guidelines.
  2 files changed, 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 29df4d5cdc6d..6b52c7e7dcfd 100644
+index 6b52c7e7dcfd..d77b6698dc81 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -17617,12 +17617,6 @@
-       }
-     ];
+@@ -19295,12 +19295,6 @@
+     githubId = 1839979;
+     name = "Niklas Thörne";
    };
--  mockersf = {
--    email = "francois.mockers@vleue.com";
--    github = "mockersf";
--    githubId = 8672791;
--    name = "François Mockers";
+-  NthTensor = {
+-    email = "miles.silberlingcook@gmail.com";
+-    github = "NthTensor";
+-    githubId = 16138381;
+-    name = "Miles Silberling-Cook";
 -  };
-   modderme123 = {
-     email = "modderme123@gmail.com";
-     github = "milomg";
+   nudelsalat = {
+     email = "nudelsalat@clouz.de";
+     name = "Fabian Dreßler";
 diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 7b95a1030df9..b766cd52d7d8 100644
+index b766cd52d7d8..fc6768b08047 100644
 --- a/maintainers/team-list.nix
 +++ b/maintainers/team-list.nix
 @@ -398,7 +398,6 @@ with lib.maintainers;
      # Verify additions to this team with at least one already existing member of the team.
      members = [
        lpostula
--      mockersf
-       NthTensor
+-      NthTensor
      ];
      scope = "Group registration for packages maintained by Foresight Spatial Labs.";
+     shortName = "Foresight Spatial Labs employees";
