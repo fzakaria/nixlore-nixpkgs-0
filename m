@@ -1,15 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] code-cursor: 2.2.44 -> 2.3.29, auto-update vscodeVersion and save to sources.json
-Date: Sat, 10 Jan 2026 08:21:26 +0000
-Message-ID: <478227.c3732145911@nixpkgs.nixlore.dev>
-In-Reply-To: <478227@nixpkgs.nixlore.dev>
-References: <478227@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.18.0_=E2=86=92_0.19.1?=
+Date: Sat, 10 Jan 2026 09:24:45 +0000
+Message-ID: <478390.c3732246484@nixpkgs.nixlore.dev>
+In-Reply-To: <478390@nixpkgs.nixlore.dev>
+References: <478390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478227#issuecomment-3732145911
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478390#issuecomment-3732246484
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Aleksanaa for merge
+I've tried running nixpkgs-review-gha a couple times, but the ~300 rebuilds seems too much for it and it is unable to produce a report.
+
+I'll try running locally, but that'll only cover one system. EDIT: running nixpkgs-review locally did highlight a few build failures, but it eventually caused the whole system to run out of memory and crash, so still no report generated.
+
+This doesn't block merging for me, but it'd be nice to know whether reverse dependencies are broken by this update.
