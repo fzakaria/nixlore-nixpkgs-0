@@ -1,51 +1,15 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: enable cargo-nextest
-Date: Sat, 10 Jan 2026 11:07:30 +0000
-Message-ID: <478699.patch.22f0c5aaa16b@nixpkgs.nixlore.dev>
-In-Reply-To: <478699@nixpkgs.nixlore.dev>
-References: <478699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xf86-video-{vbox,vesa}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Sat, 10 Jan 2026 11:08:14 +0000
+Message-ID: <478638.merged.1768043294@nixpkgs.nixlore.dev>
+In-Reply-To: <478638@nixpkgs.nixlore.dev>
+References: <478638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478699/commits/22f0c5aaa16b71e32ef891c833afd71f2ef18eea
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478638
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is using cargo-nextest and some tests are actually failing
-without it.
-
-(cherry picked from commit 1566daa69241ebdcb0edc2c7ed2cda792d781e39)
----
- pkgs/by-name/ze/zed-editor/package.nix | 18 +-----------------
- 1 file changed, 1 insertion(+), 17 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 67d715832024..570e11426837 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -226,23 +226,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
--  checkFlags = [
--    # Flaky: unreliably fails on certain hosts (including Hydra)
--    "--skip=zed::tests::test_window_edit_state_restoring_enabled"
--    # The following tests are flaky on at least x86_64-linux and aarch64-darwin,
--    # where they sometimes fail with: "database table is locked: workspaces".
--    "--skip=zed::tests::test_open_file_in_many_spaces"
--    "--skip=zed::tests::test_open_non_existing_file"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # Flaky: unreliably fails on certain hosts (including Hydra)
--    "--skip=zed::open_listener::tests::test_open_workspace_with_directory"
--    "--skip=zed::open_listener::tests::test_open_workspace_with_nonexistent_files"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    # Fails on certain hosts (including Hydra) for unclear reason
--    "--skip=test_open_paths_action"
--  ];
-+  useNextest = true;
- 
-   installPhase = ''
-     runHook preInstall
+Merged into master as a5402171db87d50ae3ccd20f9b5299dfc9b30475.
