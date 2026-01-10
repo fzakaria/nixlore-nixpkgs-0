@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasktimer: 1.11.0 -> 1.12.0
-Date: Sat, 10 Jan 2026 09:29:34 +0000
-Message-ID: <478668.c3732250862@nixpkgs.nixlore.dev>
-In-Reply-To: <478668@nixpkgs.nixlore.dev>
-References: <478668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: 0.21.0 -> 0.22.0
+Date: Sat, 10 Jan 2026 09:29:35 +0000
+Message-ID: <478614.c3732250880@nixpkgs.nixlore.dev>
+In-Reply-To: <478614@nixpkgs.nixlore.dev>
+References: <478614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478668#issuecomment-3732250862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478614#issuecomment-3732250880
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +27,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - caarlos0
-> - wahjava
+> - dywedir
+> - D4ndellion
+> - 0x4A6F
 
 :x: Pull Request could not be merged (#305350)
