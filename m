@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
-Date: Sat, 10 Jan 2026 13:35:47 +0000
-Message-ID: <478539.rc2678661407@nixpkgs.nixlore.dev>
-In-Reply-To: <478539.rc2678137006@nixpkgs.nixlore.dev>
-References: <478539@nixpkgs.nixlore.dev> <478539.rc2678137006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cwe-client-cli: drop; maintainers: drop tbwanderer
+Date: Sat, 10 Jan 2026 13:39:58 +0000
+Message-ID: <478449.c3732791890@nixpkgs.nixlore.dev>
+In-Reply-To: <478449@nixpkgs.nixlore.dev>
+References: <478449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2678661407
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478449#issuecomment-3732791890
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-> @@ -166,6 +168,57 @@ There are several ways to tweak how Nix handles a package which has been marked
-> [...]
-> +  ];
-> +}
-> +```
-> +
-> +Matchers can match one or more of package name, problem name or problem kind.
-> +If multiple conditions are present, all must be met to match.
-> +If multiple matchers match a problem, then the highest severity handler will be chosen.
-> +The current default value contains `{ kind = "removal"; handler = "error"; }`, meaning that people will be notified about package removals in advance.
+> The project has no license in the [github repository](https://github.com/NotBalds/cwe-client-cli?rgh-link-date=2026-01-09T15%3A52%3A20Z) or in the [Cargo.toml](https://github.com/NotBalds/cwe-client-cli/blob/779e172446afda68f7e4cb971ab3bcc81659546a/Cargo.toml#L6).
 
-Good point, this originated from https://github.com/NixOS/nixpkgs/pull/177272, but there's no mention anywhere about this needing to be `error`, and I think it makes sense to change it to a `warn`
+That doesn't mean we can't add them. Just set their license to unfree and try to ask the upstream.
+
+https://github.com/NotBalds/cwe-client-cli/blob/v1.0.0-dev/Cargo.toml 1.0.0-dev branch has a license and still has some activity.
+
+Note that if you want to remove a package, you have to add `pkgs/top-level/aliases.nix`.
+
+
+
+> Following the removal, @TBWanderer will maintain no packages in the tree so I dropped them as well.
+
+But we need to wait for their response, probably at least a week, before we can deal with this issue.
