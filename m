@@ -1,27 +1,19 @@
-From: "cowburrs" <cowburrs@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] periodic-table-cli: init at 2.1.2
-Date: Sat, 10 Jan 2026 05:34:51 +0000
-Message-ID: <478478.c3731857893@nixpkgs.nixlore.dev>
-In-Reply-To: <478478@nixpkgs.nixlore.dev>
-References: <478478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita-plugin-gmic: 3.2.4.1 -> 3.6.4.1
+Date: Sat, 10 Jan 2026 05:43:15 +0000
+Message-ID: <478510.r3646458709@nixpkgs.nixlore.dev>
+In-Reply-To: <478510@nixpkgs.nixlore.dev>
+References: <478510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478478#issuecomment-3731857893
-X-GitHub-Login: cowburrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478510#pullrequestreview-3646458709
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+:+1: Built and tested, it works great
 
-Command: `nixpkgs-review pr 478478`
-Commit: `179ced71b01c05c72b208cc195f5c3ef234d8280`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- periodic-table-cli
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
