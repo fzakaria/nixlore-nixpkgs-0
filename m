@@ -1,61 +1,59 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/68] haskellPackages.{egison-quote,linux-ptrace}: mark as broken
-Date: Sat, 10 Jan 2026 16:29:11 +0000
-Message-ID: <478767.patch.79410e43e937@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/68] haskellPackages: update list of transitively broken packages
+Date: Sat, 10 Jan 2026 16:29:12 +0000
+Message-ID: <478767.patch.e7136c1529ad@nixpkgs.nixlore.dev>
 In-Reply-To: <478767@nixpkgs.nixlore.dev>
 References: <478767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767/commits/79410e43e9370c52a21700ca7b3ba463995159db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767/commits/e7136c1529adda9f1ca56f2b19a85b4d86c7191f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix         | 4 ++++
- 2 files changed, 6 insertions(+)
+ .../configuration-hackage2nix/transitive-broken.yaml            | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 89a7b4dd8093..e35464a23ff4 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1588,6 +1588,7 @@ broken-packages:
-   - effin # failure in job https://hydra.nixos.org/build/233212960 at 2023-09-02
-   - eflint # failure in job https://hydra.nixos.org/build/295122827 at 2025-04-22
-   - egison-pattern-src-haskell-mode # failure in job https://hydra.nixos.org/build/295093048 at 2025-04-22
-+  - egison-quote # failure in job https://hydra.nixos.org/build/320478191 at 2026-01-30
-   - ehaskell # failure in job https://hydra.nixos.org/build/233196183 at 2023-09-02
-   - ehs # failure in job https://hydra.nixos.org/build/233234594 at 2023-09-02
-   - eibd-client-simple # failure in job https://hydra.nixos.org/build/233225416 at 2023-09-02
-@@ -3790,6 +3791,7 @@ broken-packages:
-   - linux-framebuffer # failure in job https://hydra.nixos.org/build/252721503 at 2024-03-16
-   - linux-kmod # failure in job https://hydra.nixos.org/build/233205933 at 2023-09-02
-   - linux-perf # failure in job https://hydra.nixos.org/build/233193731 at 2023-09-02
-+  - linux-ptrace # failure in job https://hydra.nixos.org/build/320478197 at 2026-01-30
-   - linux-xattr # failure in job https://hydra.nixos.org/build/233226493 at 2023-09-02
-   - linx-gateway # failure in job https://hydra.nixos.org/build/233220744 at 2023-09-02
-   - lio-fs # failure in job https://hydra.nixos.org/build/252736678 at 2024-03-16
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 23542585d80c..f4d282280474 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2702,7 +2702,6 @@ dont-distribute-packages:
+  - ports
+  - poseidon
+  - poseidon-postgis
+- - postgres-websockets
+  - postgresql-common-persistent
+  - postgresql-pure
+  - postgresql-simple-ltree
+@@ -2711,7 +2710,6 @@ dont-distribute-packages:
+  - postgresql-tx-query
+  - postgresql-tx-squeal
+  - postgresql-tx-squeal-compat-simple
+- - postgrest
+  - postmark
+  - potoki
+  - potoki-cereal
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 4a9b76e628c9..564f64b115be 100644
+index 564f64b115be..848f5b78dee1 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -212937,6 +212937,8 @@ self: {
+@@ -539912,7 +539912,6 @@ self: {
        ];
-       description = "A quasi quotes for using Egison expression in Haskell code";
-       license = lib.licenses.mit;
-+      hydraPlatforms = lib.platforms.none;
-+      broken = true;
+       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
+       license = lib.licensesSpdx."BSD-3-Clause";
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "postgres-websockets";
+       maintainers = [ lib.maintainers.wolfgangwalther ];
      }
-   ) { };
- 
-@@ -428329,6 +428331,8 @@ self: {
+@@ -542165,7 +542164,6 @@ self: {
        ];
-       description = "Wrapping of Linux' ptrace(2)";
+       description = "REST API for any Postgres database";
        license = lib.licenses.mit;
-+      hydraPlatforms = lib.platforms.none;
-+      broken = true;
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "postgrest";
+       maintainers = [ lib.maintainers.wolfgangwalther ];
      }
-   ) { };
- 
