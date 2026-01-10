@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-vector-stores-milvus: 0.9.4 -> 0.9.5
-Date: Sat, 10 Jan 2026 20:43:15 +0000
-Message-ID: <478618.merged.1768077795@nixpkgs.nixlore.dev>
-In-Reply-To: <478618@nixpkgs.nixlore.dev>
-References: <478618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/c3d2: handle team with external membership
+Date: Sat, 10 Jan 2026 20:43:42 +0000
+Message-ID: <478787.c3733513091@nixpkgs.nixlore.dev>
+In-Reply-To: <478787@nixpkgs.nixlore.dev>
+References: <478787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478618
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478787#issuecomment-3733513091
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ede603d7b0a9f399650a704ea77b02ed7b5e35d.
+(marked as spam, because the image is really annoying to browse through when reading the PR)
+
+I have a hard time parsing your message in terms of which of the proposed solutions you'd prefer, @SuperSandro2000.
