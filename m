@@ -1,33 +1,33 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/68] haskellPackages: prepend triple to `targetPrefix` only when the target is a different triple
-Date: Sat, 10 Jan 2026 16:29:05 +0000
-Message-ID: <478767.patch.c83edba0a54b@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/68] haskellPackages.postgrest: unmark broken
+Date: Sat, 10 Jan 2026 16:29:06 +0000
+Message-ID: <478767.patch.6a84aaa2dd0c@nixpkgs.nixlore.dev>
 In-Reply-To: <478767@nixpkgs.nixlore.dev>
 References: <478767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767/commits/c83edba0a54b880af3bce98f69d74d55392b9ff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767/commits/6a84aaa2dd0c59f6020510f4bac256855cf88832
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was marked broken, because the latest version of hasql-notification
+currently fails to build and was marked as broken automatically.
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 364eac1a492a..0fe3796c00b7 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -356,7 +356,9 @@ let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-   # TODO(@Ericson2314) Make unconditional
--  targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
-+  targetPrefix = lib.optionalString (
-+    targetPlatform.config != hostPlatform.config
-+  ) "${targetPlatform.config}-";
- 
-   # TODO(@sternenseemann): there's no stage0:exe:haddock target by default,
-   # so haddock isn't available for GHC cross-compilers. Can we fix that?
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d219804b52d0..0342841c315d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2722,7 +2722,7 @@ with haskellLib;
+           # Matching dependencies for hasql < 1.6.x
+           hasql-dynamic-statements = dontCheck super.hasql-dynamic-statements_0_3_1_5;
+           hasql-implicits = dontCheck super.hasql-implicits_0_1_1_3;
+-          hasql-notifications = dontCheck super.hasql-notifications_0_2_2_2;
++          hasql-notifications = unmarkBroken (dontCheck super.hasql-notifications_0_2_2_2);
+           hasql-pool = dontCheck super.hasql-pool_1_0_1;
+           hasql-transaction = dontCheck super.hasql-transaction_1_1_0_1;
+           text-builder = super.text-builder_0_6_10;
