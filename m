@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] xf86-video-amdgpu: 23.0.0 -> 25.0.0, refactor, move to pkgs/by-name & rename from xorg.xf86videoamdgpu
-Date: Sat, 10 Jan 2026 11:21:31 +0000
-Message-ID: <478705.patch.055c416bca76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] xf86-video-dummy: refactor, move to pkgs/by-name & rename from xorg.xf86videodummy
+Date: Sat, 10 Jan 2026 11:21:32 +0000
+Message-ID: <478705.patch.7df3c266eccf@nixpkgs.nixlore.dev>
 In-Reply-To: <478705@nixpkgs.nixlore.dev>
 References: <478705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478705/commits/055c416bca76a1de2caa10ee5ccf23085ddb564e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478705/commits/7df3c266eccfe50ac3e3cd760c493346afd740d1
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,131 +14,114 @@ Content-Transfer-Encoding: 8bit
 
 relevant changes:
 - switch to GitLab source instead of release tarball
-- switch to meson build system
-    - remove useless configureFlag (this is already the default)
-- set platforms to linux since udev is linux only
-    - https://gitlab.freedesktop.org/xorg/driver/xf86-video-amdgpu/-/issues/84
 ---
- pkgs/by-name/xf/xf86-video-amdgpu/package.nix | 61 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 46 +-------------
+ pkgs/by-name/xf/xf86-video-dummy/package.nix  | 52 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  4 --
+ pkgs/servers/x11/xorg/overrides.nix           | 14 -----
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 65 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/by-name/xf/xf86-video-amdgpu/package.nix
+ 5 files changed, 56 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xf86-video-dummy/package.nix
 
-diff --git a/pkgs/by-name/xf/xf86-video-amdgpu/package.nix b/pkgs/by-name/xf/xf86-video-amdgpu/package.nix
+diff --git a/pkgs/by-name/xf/xf86-video-dummy/package.nix b/pkgs/by-name/xf/xf86-video-dummy/package.nix
 new file mode 100644
-index 000000000000..a2eef5f5729b
+index 000000000000..6bf910666a12
 --- /dev/null
-+++ b/pkgs/by-name/xf/xf86-video-amdgpu/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/xf/xf86-video-dummy/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitLab,
-+  meson,
-+  ninja,
++  autoreconfHook,
 +  pkg-config,
-+  libdrm,
-+  libgbm,
-+  libGL,
-+  udev,
++  util-macros,
 +  xorgproto,
 +  xorg-server,
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xf86-video-amdgpu";
-+  version = "25.0.0";
++  pname = "xf86-video-dummy";
++  version = "0.4.1";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
 +    owner = "driver";
-+    repo = "xf86-video-amdgpu";
-+    tag = "xf86-video-amdgpu-${finalAttrs.version}";
-+    hash = "sha256-7dLoKxBbE98FjADTYjjwj6OafJdecAkOCMRcYUYuYV4=";
++    repo = "xf86-video-dummy";
++    tag = "xf86-video-dummy-${finalAttrs.version}";
++    hash = "sha256-lEqA716pg1mjTLEkHLITXJMZY9Vj8VByEs49ONNxpHs=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    meson
-+    ninja
++    autoreconfHook
 +    pkg-config
++    util-macros
++    xorg-server # for some autoconf macros
 +  ];
 +
 +  buildInputs = [
-+    libdrm
-+    libgbm
-+    libGL
-+    udev
 +    xorgproto
 +    xorg-server
 +  ];
 +
 +  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-amdgpu-(.*)" ]; };
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-dummy-(.*)" ]; };
 +  };
 +
 +  meta = {
-+    description = "Xorg driver for AMD Radeon GPUs using the amdgpu kernel driver";
-+    homepage = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-amdgpu";
-+    license = with lib.licenses; [
-+      hpndSellVariant
-+      mit
-+      x11
-+    ];
++    description = "Virtual/offscreen frame buffer driver for the Xorg X server";
++    homepage = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-dummy";
++    # dummy driver was imported from XFree86 which was under the x11 license
++    license = lib.licenses.x11;
 +    maintainers = [ ];
-+    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
++    broken = stdenv.hostPlatform.isDarwin;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index df56945b4ffd..c7ffb39bbb9e 100644
+index c7ffb39bbb9e..30e0913286d5 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -136,6 +136,7 @@
-   xf86-input-synaptics,
-   xf86-input-vmmouse,
-   xf86-input-void,
-+  xf86-video-amdgpu,
-   xf86-video-apm,
-   xf86-video-ark,
-   xf86-video-ast,
-@@ -382,6 +383,7 @@ self: with self; {
-   xf86inputsynaptics = xf86-input-synaptics;
-   xf86inputvmmouse = xf86-input-vmmouse;
-   xf86inputvoid = xf86-input-void;
-+  xf86videoamdgpu = xf86-video-amdgpu;
-   xf86videoapm = xf86-video-apm;
-   xf86videoark = xf86-video-ark;
-   xf86videoast = xf86-video-ast;
-@@ -412,50 +414,6 @@ self: with self; {
+@@ -143,6 +143,7 @@
+   xf86-video-ati,
+   xf86-video-chips,
+   xf86-video-cirrus,
++  xf86-video-dummy,
+   xf86-video-geode,
+   xf86-video-i128,
+   xf86-video-i740,
+@@ -390,6 +391,7 @@ self: with self; {
+   xf86videoati = xf86-video-ati;
+   xf86videochips = xf86-video-chips;
+   xf86videocirrus = xf86-video-cirrus;
++  xf86videodummy = xf86-video-dummy;
+   xf86videogeode = xf86-video-geode;
+   xf86videoi128 = xf86-video-i128;
+   xf86videoi740 = xf86-video-i740;
+@@ -414,42 +416,6 @@ self: with self; {
    xorgserver = xorg-server;
    xorgsgmldoctools = xorg-sgml-doctools;
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xf86videoamdgpu = callPackage (
+-  xf86videodummy = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      xorgproto,
--      libgbm,
--      libGL,
--      libdrm,
--      udev,
 -      xorgserver,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xf86-video-amdgpu";
--      version = "23.0.0";
+-      pname = "xf86-video-dummy";
+-      version = "0.4.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/driver/xf86-video-amdgpu-23.0.0.tar.xz";
--        sha256 = "0qf0kjh6pww5abxmqa4c9sfa2qq1hq4p8qcgqpfd1kpkcvmg012g";
+-        url = "mirror://xorg/individual/driver/xf86-video-dummy-0.4.1.tar.xz";
+-        sha256 = "1byzsdcnlnzvkcqrzaajzc3nzm7y7ydrk9bjr4x9lx8gznkj069m";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -148,10 +131,6 @@ index df56945b4ffd..c7ffb39bbb9e 100644
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
 -        xorgproto
--        libgbm
--        libGL
--        libdrm
--        udev
 -        xorgserver
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
@@ -163,49 +142,63 @@ index df56945b4ffd..c7ffb39bbb9e 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xf86videodummy = callPackage (
+   xf86videofbdev = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index acc1b7a0f865..40b7a5a65c80 100755
+index 40b7a5a65c80..04abce81b889 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -468,6 +468,7 @@ print OUT <<EOF;
-   xf86-input-synaptics,
-   xf86-input-vmmouse,
-   xf86-input-void,
-+  xf86-video-amdgpu,
-   xf86-video-apm,
-   xf86-video-ark,
-   xf86-video-ast,
-@@ -714,6 +715,7 @@ self: with self; {
-   xf86inputsynaptics = xf86-input-synaptics;
-   xf86inputvmmouse = xf86-input-vmmouse;
-   xf86inputvoid = xf86-input-void;
-+  xf86videoamdgpu = xf86-video-amdgpu;
-   xf86videoapm = xf86-video-apm;
-   xf86videoark = xf86-video-ark;
-   xf86videoast = xf86-video-ast;
+@@ -475,6 +475,7 @@ print OUT <<EOF;
+   xf86-video-ati,
+   xf86-video-chips,
+   xf86-video-cirrus,
++  xf86-video-dummy,
+   xf86-video-geode,
+   xf86-video-i128,
+   xf86-video-i740,
+@@ -722,6 +723,7 @@ self: with self; {
+   xf86videoati = xf86-video-ati;
+   xf86videochips = xf86-video-chips;
+   xf86videocirrus = xf86-video-cirrus;
++  xf86videodummy = xf86-video-dummy;
+   xf86videogeode = xf86-video-geode;
+   xf86videoi128 = xf86-video-i128;
+   xf86videoi740 = xf86-video-i740;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 3eb0fde0215f..3b622289896e 100644
+index 3b622289896e..81b9f5e9d96d 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -77,10 +77,6 @@ self: super:
+@@ -55,24 +55,10 @@
+   mesa-gl-headers,
+   dri-pkgconfig-stub,
+ }:
+-
+-let
+-  inherit (stdenv.hostPlatform) isDarwin;
+-
+-  brokenOnDarwin =
+-    pkg:
+-    pkg.overrideAttrs (attrs: {
+-      meta = attrs.meta // {
+-        broken = isDarwin;
+-      };
+-    });
+-in
+ self: super:
+ {
+   mkfontdir = xorg.mkfontscale;
+ 
+-  xf86videodummy = brokenOnDarwin super.xf86videodummy; # never worked: https://hydra.nixos.org/job/nixpkgs/trunk/xorg.xf86videodummy.x86_64-darwin
+-
+   xf86videoomap = super.xf86videoomap.overrideAttrs (attrs: {
      env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=format-overflow" ];
    });
- 
--  xf86videoamdgpu = super.xf86videoamdgpu.overrideAttrs (attrs: {
--    configureFlags = [ "--with-xorg-conf-dir=$(out)/share/X11/xorg.conf.d" ];
--  });
--
-   xf86videovmware = super.xf86videovmware.overrideAttrs (attrs: {
-     env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=address" ]; # gcc12
-     meta = attrs.meta // {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 73048e618689..d6d0be97354c 100644
+index d6d0be97354c..11f436599671 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -1,4 +1,3 @@
--mirror://xorg/individual/driver/xf86-video-amdgpu-23.0.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-dummy-0.4.1.tar.xz
+-mirror://xorg/individual/driver/xf86-video-dummy-0.4.1.tar.xz
  mirror://xorg/individual/driver/xf86-video-fbdev-0.5.1.tar.xz
  mirror://xorg/individual/driver/xf86-video-intel-2.99.917.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-nv-2.1.23.tar.xz
