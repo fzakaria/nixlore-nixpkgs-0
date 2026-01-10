@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "charlieegan3" <charlieegan3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tyrolienne: 1.1.0 -> 1.2.0, add darwin support
-Date: Sat, 10 Jan 2026 07:06:41 +0000
-Message-ID: <477888.c3731987382@nixpkgs.nixlore.dev>
-In-Reply-To: <477888@nixpkgs.nixlore.dev>
-References: <477888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regal: Update regal package source to OPA org
+Date: Sat, 10 Jan 2026 08:11:20 +0000
+Message-ID: <477700.c3732136236@nixpkgs.nixlore.dev>
+In-Reply-To: <477700@nixpkgs.nixlore.dev>
+References: <477700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477888#issuecomment-3731987382
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477700#issuecomment-3732136236
+X-GitHub-Login: charlieegan3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #478656
+Thanks both!
