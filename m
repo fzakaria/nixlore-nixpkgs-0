@@ -1,28 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firebase-tools: note: candidate expects 1 argument, 4 provided
-Date: Sat, 10 Jan 2026 18:42:35 +0000
-Message-ID: <478586.c3733362578@nixpkgs.nixlore.dev>
-In-Reply-To: <478586@nixpkgs.nixlore.dev>
-References: <478586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/apm: handle team with external membership
+Date: Sat, 10 Jan 2026 18:45:04 +0000
+Message-ID: <478781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478586#issuecomment-3733362578
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478781
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build error looks like it's in the `re2` npm package.
+The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
 
-This release of `firebase-tools` has built in the past:
+We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
 
-```sh
-Build Status for firebase-tools.aarch64-darwin on jobset nixpkgs/unstable
-https://hydra.nixos.org/job/nixpkgs/unstable/firebase-tools.aarch64-darwin
-✖ (Failed)     firebase-tools-15.1.0   2026-01-08  https://hydra.nixos.org/build/318496533
-⏹ (Cancelled)  firebase-tools-15.1.0   2026-01-08  https://hydra.nixos.org/build/318436803
-✖ (Failed)     firebase-tools-15.1.0   2025-12-31  https://hydra.nixos.org/build/317991473
-✔              firebase-tools-15.1.0   2025-12-25  https://hydra.nixos.org/build/317074806
-```
+@DutchGerman @friedow
 
-It may take a while to find the culprit, but I'm looking.
+This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
+
+- Redistribute members to maintainer lists of individual packages per their request.
+- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
+- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478781
+base-commit: e2297765121186a8a16a2b6a86a0e3a713be5a65
