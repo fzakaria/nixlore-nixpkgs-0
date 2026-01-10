@@ -1,32 +1,25 @@
-From: "statusfailed" <statusfailed@users.noreply.github.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nixos no longer boots since kernel 6.17
-Date: Sat, 10 Jan 2026 22:10:17 +0000
-Message-ID: <449939.c3733608325@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 22:30:48 +0000
+Message-ID: <449939.c3733631110@nixpkgs.nixlore.dev>
 In-Reply-To: <449939@nixpkgs.nixlore.dev>
 References: <449939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3733608325
-X-GitHub-Login: statusfailed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449939#issuecomment-3733631110
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I also have this problem after upgrading my HP Zbook Ultra G1a to 25.11. when selecting an entry in the systemd bootloader, I just get a black screen (no cursor or any output whatsoever), then after <60s i'm back to the bootloader.
+I have the same issue described by @statusfailed on my HP Z2 G1a: ~black screen~ the below two lines for a few seconds and then back to bootloader. All is fine on 25.05 with kernel 6.12.58 LTS from nixpkgs `117cc7f94e8072499b0a7aa4c52084fa4e11cc9b` (Nov 20, 2025). I haven't experimented too closely, but I ran into this a few days later both when I tried to upgrade to a newer 25.05 (6.12.?) and to 25.11.
 
-I tried to upgrade from this version of nixpkgs:
-```nix
-nixpkgs.url = "github:NixOS/nixpkgs/6c8f0cc";
-```
-with kernel `6.17.9` - this *works*.
-
-### what doesn't work
-
-as of today, using nixpkgs `25.05` or `25.11` instead of `6c8f0cc` both exhibit this problem. This happened on a few different kernels:
-
-- 6.18.2
-- 6.18.3
-- 6.12
-- a couple zen variants
-
-I was also not able to boot with nixpkgs `5e90d1ff10fc39e0eae61348e1e8eec9bed7cd23` (2025-12-18) which i happened to use by accident.
+EDIT: I misremembered; I saw these two lines as well:
+> wait, i forgot some key info: i got a couple lines of output when booting 6.12, but they only appeared for a second so I only got them partially from a blurry photo of my screen:
+> 
+> ```
+> EFI stub: Loaded initrd from LINUX_EFI_INITRD_??_GUID device path
+> EFI stub: Measured initrd data ??? PCR 9
+> ```
+> 
+> then screen went black & back to bootloader after a short delay again.
