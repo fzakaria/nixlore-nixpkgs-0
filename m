@@ -1,23 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teams/cloudposse: drop inactive team
-Date: Sat, 10 Jan 2026 19:27:03 +0000
-Message-ID: <478790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: drop dudymas
+Date: Sat, 10 Jan 2026 19:27:04 +0000
+Message-ID: <478790.patch.1fa522b9db73@nixpkgs.nixlore.dev>
+In-Reply-To: <478790@nixpkgs.nixlore.dev>
+References: <478790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478790/commits/1fa522b9db7323d75fef82d0de806725ba4baf22
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@dudymas 
-
-This team was flagged as apparently having external membership criteria. Since all members are eligible for removal per our [inactive maintainer removal criteria](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), this PR drops the maintainers entries and the team. By default, we’ll merge this after a week if we don’t hear back from you.
-
+Inactive for half a year. Dropping according to maintainer guidelines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478790
-base-commit: 84f771f192a379ba03ac23c016602c555835c44a
+ maintainers/maintainer-list.nix | 6 ------
+ maintainers/team-list.nix       | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 25280bec5ac5..0a578c2882d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7188,12 +7188,6 @@
+     name = "Louis Orleans";
+     keys = [ { fingerprint = "llSOkL8Tn5+LOmWa4PDci+dQXZIRy11NSumDiFzNkAM"; } ];
+   };
+-  dudymas = {
+-    email = "jeremy.white@cloudposse.com";
+-    github = "dudymas";
+-    githubId = 928448;
+-    name = "Jeremy White";
+-  };
+   dukc = {
+     email = "ajieskola@gmail.com";
+     github = "dukc";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index fe37f175fff7..3a369e577c42 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -142,7 +142,6 @@ with lib.maintainers;
+   };
+ 
+   cloudposse = {
+-    members = [ dudymas ];
+     scope = "Maintain atmos and applications made by the Cloud Posse team.";
+     shortName = "CloudPosse";
+     enableFeatureFreezePing = true;
