@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2026.1 -> 2026.1.1
-Date: Sat, 10 Jan 2026 09:38:44 +0000
-Message-ID: <478558.r3646667714@nixpkgs.nixlore.dev>
-In-Reply-To: <478558@nixpkgs.nixlore.dev>
-References: <478558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: 0.21.0 -> 0.22.0
+Date: Sat, 10 Jan 2026 09:38:47 +0000
+Message-ID: <478614.merged.1768037927@nixpkgs.nixlore.dev>
+In-Reply-To: <478614@nixpkgs.nixlore.dev>
+References: <478614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478558#pullrequestreview-3646667714
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478614
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 9e2d8102deda07016077f7699443f201aba04e39.
