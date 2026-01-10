@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lvanasse" <lvanasse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.julialang.language-julia: 1.170.2 -> 1.171.2
-Date: Sat, 10 Jan 2026 21:25:59 +0000
-Message-ID: <478826.patch.7dc44e51e063@nixpkgs.nixlore.dev>
-In-Reply-To: <478826@nixpkgs.nixlore.dev>
-References: <478826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracecompass: init at 11.2.0
+Date: Sat, 10 Jan 2026 21:26:34 +0000
+Message-ID: <478786.c3733571383@nixpkgs.nixlore.dev>
+In-Reply-To: <478786@nixpkgs.nixlore.dev>
+References: <478786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478826/commits/7dc44e51e0631c758e6f6135ca0caab81b5e9647
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478786#issuecomment-3733571383
+X-GitHub-Login: lvanasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@qzylinra Thank you for the comment. And I'm sorry if you feel like I might have wasted your time. I didn't see that in the CoC.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8e270b905249..a0acb62f7759 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2611,8 +2611,8 @@ let
-         mktplcRef = {
-           name = "language-julia";
-           publisher = "julialang";
--          version = "1.170.2";
--          hash = "sha256-1Qu7d3Acrb/+uvAQMID3daH7UJcxt/Lr4yG0sVSlsYU=";
-+          version = "1.171.2";
-+          hash = "sha256-XELIrqcyd6DEpJjbSlE17noiYa8CZvDwnodA1QALewM=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/julialang.language-julia/changelog";
+ I'd definitely be able to write something more standard, I'm curious as to which part feels like it needs improvement?
