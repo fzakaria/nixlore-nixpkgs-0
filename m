@@ -1,13 +1,13 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enola: init at 0.4.0
-Date: Sat, 10 Jan 2026 15:22:30 +0000
-Message-ID: <478750.c3733019026@nixpkgs.nixlore.dev>
-In-Reply-To: <478750@nixpkgs.nixlore.dev>
-References: <478750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] dioxus-cli: fix missing wasm-bindgen-cli runtime dependency
+Date: Sat, 10 Jan 2026 15:24:32 +0000
+Message-ID: <478746.c3733027604@nixpkgs.nixlore.dev>
+In-Reply-To: <478746@nixpkgs.nixlore.dev>
+References: <478746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478750#issuecomment-3733019026
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478746#issuecomment-3733027604
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 478750`
-Commit: `14ea128c04c1a95dade3c39a7446b23cd8ed81ef`
+Command: `nixpkgs-review pr 478746`
+Commit: `7b33f0e23d04ad13b7e123b680c3cf8a0806b58c`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- enola
+- dioxus-cli
