@@ -1,21 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmlgui: Fix GCC 15 compat
-Date: Sat, 10 Jan 2026 12:27:50 +0000
-Message-ID: <478164.c3732550407@nixpkgs.nixlore.dev>
-In-Reply-To: <478164@nixpkgs.nixlore.dev>
-References: <478164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
+Date: Sat, 10 Jan 2026 12:37:05 +0000
+Message-ID: <478539.rc2678622697@nixpkgs.nixlore.dev>
+In-Reply-To: <478539.rc2678579071@nixpkgs.nixlore.dev>
+References: <478539@nixpkgs.nixlore.dev> <478539.rc2678579071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478164#issuecomment-3732550407
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2678622697
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Patches already merged upstream should be fetched instead of vendored.
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -166,6 +168,57 @@ There are several ways to tweak how Nix handles a package which has been marked
+> [...]
+>  
+> +## Packages with problems {#sec-problems}
+> +
+> +A package may have several problems associated with it.
+> +These can be either manually declared in `meta.problems`, or automatically generated from its other `meta` attributes.
+> +Each problem has a name, a "kind", a message, and optionally a list of URLs.
+> +Not all kinds can be manually specified in `meta.problems`, and some kinds can exist only up to once per package.
+> +Currently, the following problem kinds are known (with more reserved to be added in the future):
 
-This was submitted before they were merged upstream, so vendoring was the correct approach.
-
-> Also, I suggest adding a comment to explain when these patches can be removed (next upstream release, I suppose?).
-
-Commits are merged upstream now, and this is an unstable package, so the answer to when these can be removed is: now :)
+From the RFC, there was the idea of rolling `meta.knownVulnerabilities`, `meta.broken`, `meta.platforms`, or `meta.sourceProvenance` into the new problems framework.
