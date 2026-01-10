@@ -1,27 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja-dup: fix fusermount permission error
-Date: Sat, 10 Jan 2026 03:47:54 +0000
-Message-ID: <478621.rc2678288087@nixpkgs.nixlore.dev>
-In-Reply-To: <478621.patch.05c7601a6afc@nixpkgs.nixlore.dev>
-References: <478621@nixpkgs.nixlore.dev> <478621.patch.05c7601a6afc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workset: 0.2.1 -> 0.3.0
+Date: Sat, 10 Jan 2026 03:48:27 +0000
+Message-ID: <478620.c3731779544@nixpkgs.nixlore.dev>
+In-Reply-To: <478620@nixpkgs.nixlore.dev>
+References: <478620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478621#discussion_r2678288087
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478620#issuecomment-3731779544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
-> @@ -60,13 +60,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
->    mesonFlags = [
->      # Check https://gitlab.gnome.org/World/deja-dup/-/blob/main/meson.options
->      (lib.mesonOption "borg_command" (lib.getExe borgbackup))
->      (lib.mesonOption "duplicity_command" (lib.getExe duplicity))
-> -    (lib.mesonOption "fusermount_command" (lib.getExe' fuse "fusermount"))
-> +    (lib.mesonOption "fusermount_command" "/run/wrappers/bin/fusermount3")
+@cilki wants to merge this PR.
 
-It would be better to pick up from PATH so it doesn't break on non-nixos
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: cilki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cilki is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
