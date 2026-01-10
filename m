@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: 0.10.23 -> 0.10.25, adopt
-Date: Fri, 09 Jan 2026 22:53:48 +0000
-Message-ID: <474808.merged.1767999228@nixpkgs.nixlore.dev>
-In-Reply-To: <474808@nixpkgs.nixlore.dev>
-References: <474808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uriparser: 0.9.9 -> 1.0.0
+Date: Sat, 10 Jan 2026 00:05:37 +0000
+Message-ID: <474698.merged.1768003537@nixpkgs.nixlore.dev>
+In-Reply-To: <474698@nixpkgs.nixlore.dev>
+References: <474698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474698
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0da36beb7058bc1f2bf19a901e1f723a1928064.
+Merged into release-25.11 as 348a10c96f44af305b827876e1ce65b920ca2971.
