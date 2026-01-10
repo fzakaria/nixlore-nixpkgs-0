@@ -1,54 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] func: 1.16.2 -> 1.20.1
-Date: Sat, 10 Jan 2026 02:16:47 +0000
-Message-ID: <478604.patch.52d17da0aa86@nixpkgs.nixlore.dev>
-In-Reply-To: <478604@nixpkgs.nixlore.dev>
-References: <478604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] outfox: 0.5.0-pre042 -> 0.5.0-pre043
+Date: Sat, 10 Jan 2026 02:17:37 +0000
+Message-ID: <478605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478604/commits/52d17da0aa861d12981ed7cab4d3a30bb00c1029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 156b33dcbb522e663485eda769406b858356b762)
----
- pkgs/by-name/fu/func/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477218.
 
-diff --git a/pkgs/by-name/fu/func/package.nix b/pkgs/by-name/fu/func/package.nix
-index a2a5b15cd8ef..8bbbd2f9dd96 100644
---- a/pkgs/by-name/fu/func/package.nix
-+++ b/pkgs/by-name/fu/func/package.nix
-@@ -10,24 +10,24 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "func";
--  version = "1.16.2";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "func";
-     tag = "knative-v${finalAttrs.version}";
--    hash = "sha256-nbS7X5WPu+WBtPUKShE5aWve5m2gw2naQQzNeG7pbGM=";
-+    hash = "sha256-SYqkWE7dVFy6stibcWayU2J+oIFIfwNDoK6TzchgBzo=";
-   };
- 
--  vendorHash = "sha256-Gn+nyck/VOwf8iKPeyLvsPWOpfdN/maUcQOLFAU0oic=";
-+  vendorHash = "sha256-F/TQ1QwfQfum1DOY2xrzpTlm7jvuJQUjtBLY6pZfTh8=";
- 
-   subPackages = [ "cmd/func" ];
- 
-   ldflags = [
--    "-X knative.dev/func/pkg/app.vers=v${finalAttrs.version}"
-+    "-X knative.dev/func/pkg/version.Vers=v${finalAttrs.version}"
-     "-X main.date=19700101T000000Z"
--    "-X knative.dev/func/pkg/app.hash=${finalAttrs.version}"
--    "-X knative.dev/func/pkg/app.kver=${finalAttrs.src.tag}"
-+    "-X knative.dev/func/pkg/version.Hash=${finalAttrs.version}"
-+    "-X knative.dev/func/pkg/version.Kver=${finalAttrs.src.tag}"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478605
+base-commit: 348a10c96f44af305b827876e1ce65b920ca2971
