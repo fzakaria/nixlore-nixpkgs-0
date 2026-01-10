@@ -1,17 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "sparky3387" <sparky3387@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
-Date: Fri, 09 Jan 2026 16:13:05 +0000
-Message-ID: <460730.r3644619667@nixpkgs.nixlore.dev>
-In-Reply-To: <460730@nixpkgs.nixlore.dev>
-References: <460730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
+Date: Sat, 10 Jan 2026 00:38:10 +0000
+Message-ID: <460557.c3731145907@nixpkgs.nixlore.dev>
+In-Reply-To: <460557@nixpkgs.nixlore.dev>
+References: <460557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730#pullrequestreview-3644619667
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#issuecomment-3731145907
+X-GitHub-Login: sparky3387
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Bumped version to 0.1.15
