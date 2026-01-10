@@ -1,27 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyphen: Add more languages
-Date: Sat, 10 Jan 2026 11:59:55 +0000
-Message-ID: <433492.rc2678597386@nixpkgs.nixlore.dev>
-In-Reply-To: <433492.rc2675285334@nixpkgs.nixlore.dev>
-References: <433492@nixpkgs.nixlore.dev> <433492.rc2675285334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages: define tcl8Packages and tcl9Packages
+Date: Sat, 10 Jan 2026 16:44:47 +0000
+Message-ID: <433414.rc2678810387@nixpkgs.nixlore.dev>
+In-Reply-To: <433414.rc2433166112@nixpkgs.nixlore.dev>
+References: <433414@nixpkgs.nixlore.dev> <433414.rc2433166112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433492#discussion_r2678597386
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433414#discussion_r2678810387
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hyphen/dictionaries.nix b/pkgs/development/libraries/hyphen/dictionaries.nix
-> @@ -115,4 +418,114 @@ rec {
-> [...]
-> +
-> +  zu_ZA = zu-za;
-> +  zu-za = mkDictFromLibreofficeGitCustom {
-> +    subdir = "zu_ZA";
-> +    shortName = "zu-za";
-> +    shortDescription = "Zulu";
-> +    dictFilePath = "hyph_zu_ZA.dic";
-> +    readmeFilePath = "description.xml";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6617,10 +6617,21 @@ with pkgs;
+>    tcl-8_6 = callPackage ../development/interpreters/tcl/8.6.nix { };
+>    tcl-9_0 = callPackage ../development/interpreters/tcl/9.0.nix { };
+>  
+> -  # We don't need versioned package sets thanks to the tcl stubs mechanism
+> -  tclPackages = recurseIntoAttrs (callPackage ./tcl-packages.nix { });
+> +  tclPackages = tcl8Packages;
 
-I'd say keep it simple and don't include a README here. Better not to, if not all of them have it anyway, than including something that is broken.
+Sorry, I missed the notification ^_^"
+
+As far as I can see with other ecosystems we use the unversioned set by default unless the program does not compile with the default version. We can do the same.
