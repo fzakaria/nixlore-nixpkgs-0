@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomtree: 0.6.0 -> 0.7.0
-Date: Sat, 10 Jan 2026 07:33:50 +0000
-Message-ID: <478272.c3732103230@nixpkgs.nixlore.dev>
-In-Reply-To: <478272@nixpkgs.nixlore.dev>
-References: <478272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pynintendoparental: 2.3.0 -> 2.3.2
+Date: Sat, 10 Jan 2026 07:35:56 +0000
+Message-ID: <478501.merged.1768030556@nixpkgs.nixlore.dev>
+In-Reply-To: <478501@nixpkgs.nixlore.dev>
+References: <478501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478272#issuecomment-3732103230
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478501
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c1cfd7b5ed8db5316e5a314578cc2b857f80bc17.
