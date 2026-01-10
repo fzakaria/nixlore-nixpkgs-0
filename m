@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] func: 1.16.2 -> 1.20.1
-Date: Sat, 10 Jan 2026 05:31:19 +0000
-Message-ID: <478604.c3731855391@nixpkgs.nixlore.dev>
-In-Reply-To: <478604@nixpkgs.nixlore.dev>
-References: <478604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] outfox: 0.5.0-pre042 -> 0.5.0-pre043
+Date: Sat, 10 Jan 2026 05:31:21 +0000
+Message-ID: <478605.c3731855479@nixpkgs.nixlore.dev>
+In-Reply-To: <478605@nixpkgs.nixlore.dev>
+References: <478605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478604#issuecomment-3731855391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478605#issuecomment-3731855479
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
