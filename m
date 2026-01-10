@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: fix Japanese text selection with patched luajit
-Date: Sat, 10 Jan 2026 00:41:50 +0000
-Message-ID: <478448.c3731150946@nixpkgs.nixlore.dev>
-In-Reply-To: <478448@nixpkgs.nixlore.dev>
-References: <478448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.179.0 -> 3.180.0
+Date: Sat, 10 Jan 2026 00:46:30 +0000
+Message-ID: <478465.merged.1768005990@nixpkgs.nixlore.dev>
+In-Reply-To: <478465@nixpkgs.nixlore.dev>
+References: <478465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478448#issuecomment-3731150946
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(but please mention the initial problem and solution in the commit message such that `git blame/git log` can help future maintainers - that includes yourself - why it was done like this. In the past I would have add the necessary information via github's squash UI but it's not possible anymore with the new workflow)
+Merged into master as 7eb4ce634d0aa4ab797702e415e2f754d54f1d93.
