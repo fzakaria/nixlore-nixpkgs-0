@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superscs: fix build with gcc 15
-Date: Sat, 10 Jan 2026 16:03:12 +0000
-Message-ID: <477003.merged.1768060992@nixpkgs.nixlore.dev>
-In-Reply-To: <477003@nixpkgs.nixlore.dev>
-References: <477003@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager: 10-second delay for wifi after wake
+Date: Sat, 10 Jan 2026 19:42:05 +0000
+Message-ID: <476906.c3733430103@nixpkgs.nixlore.dev>
+In-Reply-To: <476906@nixpkgs.nixlore.dev>
+References: <476906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477003
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3733430103
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9639dc09756f494050ed2106e7ae63f96631ff7a.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/no-internet-after-rebuilding-on-nixos-unstable-what-are-my-options/74148/1
