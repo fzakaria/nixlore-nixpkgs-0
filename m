@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] linux-firmware: 20251125-unstable-2025-12-18 -> 20260110
-Date: Sat, 10 Jan 2026 20:33:20 +0000
-Message-ID: <478806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20251125-unstable-2025-12-18 -> 20260110
+Date: Sat, 10 Jan 2026 20:33:21 +0000
+Message-ID: <478792.c3733494709@nixpkgs.nixlore.dev>
+In-Reply-To: <478792@nixpkgs.nixlore.dev>
+References: <478792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478792#issuecomment-3733494709
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478792.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478806
-base-commit: 57a0f4c38d5723874a0173cab12575d01b7e1d9e
+Successfully created backport PR for `release-25.11`:
+- #478806
