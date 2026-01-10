@@ -1,56 +1,85 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-09-22 -> 0.5.0-unstable-2026-01-03
-Date: Sat, 10 Jan 2026 15:13:53 +0000
-Message-ID: <478748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] holo-cli: 0.5.0-unstable-2025-09-22 -> 0.5.0-unstable-2026-01-03
+Date: Sat, 10 Jan 2026 15:13:54 +0000
+Message-ID: <478748.patch.f0b0fde051e1@nixpkgs.nixlore.dev>
+In-Reply-To: <478748@nixpkgs.nixlore.dev>
+References: <478748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478748/commits/f0b0fde051e1fbe7261699b1cbafe03045dc5490
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Supersedes and closes: https://github.com/NixOS/nixpkgs/pull/473191
-- Supersedes and closes: https://github.com/NixOS/nixpkgs/pull/478347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ho/holo-cli/libyang4-sys.patch | 12 ++++++++++++
+ pkgs/by-name/ho/holo-cli/package.nix        | 21 +++++++++++++++++----
+ 2 files changed, 29 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/ho/holo-cli/libyang4-sys.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478748
-base-commit: 1de85f4c808a70f012571ca7ab52a61724f950d8
+diff --git a/pkgs/by-name/ho/holo-cli/libyang4-sys.patch b/pkgs/by-name/ho/holo-cli/libyang4-sys.patch
+new file mode 100644
+index 000000000000..829d39818da5
+--- /dev/null
++++ b/pkgs/by-name/ho/holo-cli/libyang4-sys.patch
+@@ -0,0 +1,12 @@
++--- a/build.rs
+++++ b/build.rs
++@@ -62,6 +62,9 @@
++         cmake_config.define("ENABLE_BUILD_TESTS", "OFF");
++         cmake_config.define("CMAKE_BUILD_TYPE", "Release");
++         cmake_config.define("CMAKE_POSITION_INDEPENDENT_CODE", "ON");
+++        // https://github.com/CESNET/libyang/blob/3d07c3a71534a580c3960907da17568eff7e5c64/CMakeModules/FindPCRE2.cmake#L9
+++        cmake_config.define("PCRE2_INCLUDE_DIRS", "@PCRE2_INCLUDE_DIRS@");
+++        cmake_config.define("PCRE2_LIBRARIES", "@PCRE2_LIBRARIES@");
++         let cmake_dst = cmake_config.build();
++         println!("cargo:root={}", env::var("OUT_DIR").unwrap());
++         println!("cargo:rustc-link-search=native={}/lib", cmake_dst.display());
+diff --git a/pkgs/by-name/ho/holo-cli/package.nix b/pkgs/by-name/ho/holo-cli/package.nix
+index e3efcf600528..2dbca4df2ad0 100644
+--- a/pkgs/by-name/ho/holo-cli/package.nix
++++ b/pkgs/by-name/ho/holo-cli/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  stdenv,
++  replaceVars,
+   cmake,
+   pkg-config,
+   protobuf,
+@@ -11,18 +13,29 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "holo-cli";
+-  version = "0.5.0-unstable-2025-09-22";
++  version = "0.5.0-unstable-2026-01-03";
+ 
+   src = fetchFromGitHub {
+     owner = "holo-routing";
+     repo = "holo-cli";
+-    rev = "7d99e7de5eb5226728ee57153c03362c90eb65b2";
+-    hash = "sha256-O509LNSpak+MJPQheYLPtJQcNGPyZLMHMasKScoVnls=";
++    rev = "8a8f02fc56f30cca216e9a99029b736fe57b3d59";
++    hash = "sha256-pCupXT4fymydzOpdsMbimAcQZzVUNzfG3VRnrD3q7Xw=";
+   };
+ 
+-  cargoHash = "sha256-bsoxWjOMzRRtFGEaaqK0/adhGpDcejCIY0Pzw1HjQ5U=";
++  cargoHash = "sha256-7/OtT2TdLhFVZeuQOg6xQJFnGJNz/G9mna8vIeh86/k=";
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    pushd $cargoDepsCopy/libyang4-sys-*
++    patch -p1 < ${
++      replaceVars ./libyang4-sys.patch {
++        PCRE2_INCLUDE_DIRS = "${lib.getInclude pcre2}/include";
++        PCRE2_LIBRARIES = "${lib.getLib pcre2}/lib/libpcre2-8${stdenv.hostPlatform.extensions.sharedLibrary}";
++      }
++    }
++    popd
++  '';
++
+   # Use rust nightly features
+   env.RUSTC_BOOTSTRAP = 1;
+ 
