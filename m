@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "i-love-lean" <i-love-lean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.execnb: 0.1.16 -> 0.1.18
-Date: Sat, 10 Jan 2026 04:09:19 +0000
-Message-ID: <478630.patch.f02ff76da151@nixpkgs.nixlore.dev>
-In-Reply-To: <478630@nixpkgs.nixlore.dev>
-References: <478630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja-dup: fix fusermount permission error
+Date: Sat, 10 Jan 2026 04:18:19 +0000
+Message-ID: <478621.rc2678305020@nixpkgs.nixlore.dev>
+In-Reply-To: <478621.rc2678288087@nixpkgs.nixlore.dev>
+References: <478621@nixpkgs.nixlore.dev> <478621.rc2678288087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478630/commits/f02ff76da151f7c1bd52b0b1e0f88c3d36a47ecb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478621#discussion_r2678305020
+X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/execnb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
+> @@ -60,13 +60,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+>    mesonFlags = [
+>      # Check https://gitlab.gnome.org/World/deja-dup/-/blob/main/meson.options
+>      (lib.mesonOption "borg_command" (lib.getExe borgbackup))
+>      (lib.mesonOption "duplicity_command" (lib.getExe duplicity))
+> -    (lib.mesonOption "fusermount_command" (lib.getExe' fuse "fusermount"))
+> +    (lib.mesonOption "fusermount_command" "/run/wrappers/bin/fusermount3")
 
-diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-index a7d918e3ace6..75936524cb7e 100644
---- a/pkgs/development/python-modules/execnb/default.nix
-+++ b/pkgs/development/python-modules/execnb/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "execnb";
--  version = "0.1.16";
-+  version = "0.1.18";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZsnACca6Awv9DA9qce5NhWodjvxDBv6ajBU3DAZFAAw=";
-+    hash = "sha256-VM2WsdFICc7trCjfupL5wW0UFTzRW5RPfWs6jYpCSDM=";
-   };
- 
-   build-system = [ setuptools ];
+Unfortunately deleting that line entirely and making deja-dup search for `fusermount3` doesn't work, because [deja-dup uses `command -pv` to find `fusermount3`](https://gitlab.gnome.org/World/deja-dup/-/blob/775b87c2dc13203d3c2260ccee031d465fad4b0c/libdeja/find-fusermount#L24), which returns `/run/current-system/sw/bin/fusermount3` instead of the setuid wrapper.
