@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] treewide: rename all references to xorg.imake to imake
-Date: Sat, 10 Jan 2026 21:51:10 +0000
-Message-ID: <478832.patch.ca34f16c3ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] treewide: rename all references to xorg.libfontenc to libfontenc
+Date: Sat, 10 Jan 2026 21:51:11 +0000
+Message-ID: <478832.patch.0453aaa3ea51@nixpkgs.nixlore.dev>
 In-Reply-To: <478832@nixpkgs.nixlore.dev>
 References: <478832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/ca34f16c3ae1648b4c2f766ac33a529203137c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/0453aaa3ea51c433d677403cc5903c6933c62fbb
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/nx/nx-libs/package.nix | 3 ++-
- pkgs/by-name/xl/xlife/package.nix   | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/turbovnc/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nx/nx-libs/package.nix b/pkgs/by-name/nx/nx-libs/package.nix
-index 29a20261f108..a0150da77155 100644
---- a/pkgs/by-name/nx/nx-libs/package.nix
-+++ b/pkgs/by-name/nx/nx-libs/package.nix
-@@ -12,6 +12,7 @@
-   pkg-config,
-   which,
+diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
+index 566793985bbc..93d6a49bcc38 100644
+--- a/pkgs/tools/admin/turbovnc/default.nix
++++ b/pkgs/tools/admin/turbovnc/default.nix
+@@ -26,6 +26,7 @@
+   xkbcomp,
+   xkeyboard_config,
    xorg,
-+  imake,
-   gccmakedep,
-   libtirpc,
- }:
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     which
-     gccmakedep
--    xorg.imake
-+    imake
-   ];
-   buildInputs = [
-     libjpeg_turbo
-diff --git a/pkgs/by-name/xl/xlife/package.nix b/pkgs/by-name/xl/xlife/package.nix
-index 758a3b618b6a..58311fa9cd89 100644
---- a/pkgs/by-name/xl/xlife/package.nix
-+++ b/pkgs/by-name/xl/xlife/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchsvn,
-   xorg,
-+  imake,
-   gccmakedep,
++  libfontenc,
+   xterm,
  }:
  
-@@ -17,7 +18,7 @@ stdenv.mkDerivation {
-   };
+@@ -74,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     openssl
+     pam
+     perl
+-    xorg.libfontenc # for -DTVNC_SYSTEMX11=1
++    libfontenc # for -DTVNC_SYSTEMX11=1
+     xorg.libSM
+     xorg.libX11
+     xorg.libXdamage # for -DTVNC_SYSTEMX11=1
+@@ -92,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [
--    xorg.imake
-+    imake
-     gccmakedep
-   ];
-   buildInputs = [ xorg.libX11 ];
+   postPatch = ''
+     substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "Xfont2" X11_Xfont2_LIB' 'set(X11_Xfont2_LIB ${xorg.libXfont2}/lib/libXfont2.so)  #'
+-    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "fontenc" X11_Fontenc_LIB' 'set(X11_Fontenc_LIB ${xorg.libfontenc}/lib/libfontenc.so)  #'
++    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "fontenc" X11_Fontenc_LIB' 'set(X11_Fontenc_LIB ${libfontenc}/lib/libfontenc.so)  #'
+     substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "pixman-1" X11_Pixman_LIB' 'set(X11_Pixman_LIB ${xorg.pixman}/lib/libpixman-1.so)  #'
+   '';
+ 
