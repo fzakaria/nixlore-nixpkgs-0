@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.9-unstable-2026-01-03 -> 3.2.10-unstable-2026-01-06
-Date: Sat, 10 Jan 2026 10:30:33 +0000
-Message-ID: <478350.c3732362088@nixpkgs.nixlore.dev>
-In-Reply-To: <478350@nixpkgs.nixlore.dev>
-References: <478350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetrd: 1.0.4 -> 1.3.1-1, modify module
+Date: Sat, 10 Jan 2026 10:31:08 +0000
+Message-ID: <478196.r3646685827@nixpkgs.nixlore.dev>
+In-Reply-To: <478196@nixpkgs.nixlore.dev>
+References: <478196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478350#issuecomment-3732362088
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478196#pullrequestreview-3646685827
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+Welcome to nixpkgs! Looks good overall, just a few things. The second commit should also be prefixed with `nixos/tetrd` rather than `nixos/services.tetrd` (see the [conventions](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions)), and the PR should be renamed to something like `tetrd: 1.0.4 -> 1.3.1-1, modify module`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+PS: Since the package has no listed maintainers, would you consider becoming one? If you care about the package it's a great way to contribute, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
