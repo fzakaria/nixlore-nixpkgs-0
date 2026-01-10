@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.energyzero: 2.1.1 -> 3.0.0
-Date: Wed, 07 Jan 2026 17:13:44 +0000
-Message-ID: <442107.closed.1767806024@nixpkgs.nixlore.dev>
-In-Reply-To: <442107@nixpkgs.nixlore.dev>
-References: <442107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.55 -> 0.57
+Date: Sat, 10 Jan 2026 09:59:42 +0000
+Message-ID: <442072.c3732318565@nixpkgs.nixlore.dev>
+In-Reply-To: <442072@nixpkgs.nixlore.dev>
+References: <442072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442107
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442072#issuecomment-3732318565
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by https://github.com/NixOS/nixpkgs/pull/471062.
