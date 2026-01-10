@@ -1,29 +1,51 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_rt_*: updates
-Date: Sat, 10 Jan 2026 15:41:11 +0000
-Message-ID: <478421.rc2678765019@nixpkgs.nixlore.dev>
-In-Reply-To: <478421.rc2678718657@nixpkgs.nixlore.dev>
-References: <478421@nixpkgs.nixlore.dev> <478421.rc2678718657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.15.1 -> 0.17.1
+Date: Sat, 10 Jan 2026 15:44:01 +0000
+Message-ID: <478369.c3733057838@nixpkgs.nixlore.dev>
+In-Reply-To: <478369@nixpkgs.nixlore.dev>
+References: <478369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478421#discussion_r2678765019
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478369#issuecomment-3733057838
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.12.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.12.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +          name = "rt";
-> +          patch = fetchurl {
-> +            url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
-> +            hash = "sha256-+mjg+g8EkSWxudBVjRf1fsW6dNO63XJ2/3y0VQqfGzQ=";
-> +          };
-> +        };
-> +      in
-> +      [ rt-patch ] ++ kernelPatches;
+## `nixpkgs-review` result
 
-Also, another thing I saw is that the add/update script is not very well done because no matter which version you add, in that package.nix there will be `isLTS = true;` even if the kernel is not LTS.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Someone that wants should convert the script to python like the other non RT kernel versions, to give them more flexibility for what gets created/updated.
+Command: `nixpkgs-review pr 478369`
+Commit: [`ab3d5cb1e56b2ccefa803ec9cca8001f0bcfe4a7`](https://github.com/NixOS/nixpkgs/commit/ab3d5cb1e56b2ccefa803ec9cca8001f0bcfe4a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab3d5cb1e56b2ccefa803ec9cca8001f0bcfe4a7..pull/478369/head))
+Merge: [`357596c9adc22cf0feb581f00e7226936286f111`](https://github.com/NixOS/nixpkgs/commit/357596c9adc22cf0feb581f00e7226936286f111)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/20880429408
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
