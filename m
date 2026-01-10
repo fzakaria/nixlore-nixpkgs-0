@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "erdosxx" <erdosxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.morph-browser: 1.99.1 -> 1.99.2
-Date: Sat, 10 Jan 2026 00:44:02 +0000
-Message-ID: <475310.c3731153968@nixpkgs.nixlore.dev>
-In-Reply-To: <475310@nixpkgs.nixlore.dev>
-References: <475310@nixpkgs.nixlore.dev>
+Subject: Re: Some packages may fail to compile with GCC 15
+Date: Sat, 10 Jan 2026 00:49:13 +0000
+Message-ID: <475479.c3731160847@nixpkgs.nixlore.dev>
+In-Reply-To: <475479@nixpkgs.nixlore.dev>
+References: <475479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475310#issuecomment-3731153968
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475479#issuecomment-3731160847
+X-GitHub-Login: erdosxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Borked due to #475938. I really need to find the spoons to look into https://github.com/NixOS/nixpkgs/pull/467662#issuecomment-3651527720 …
+I also have following two packages that fail build with gcc 15.
+https://search.nixos.org/packages?channel=unstable&show=runit @joachifm 
+https://search.nixos.org/packages?channel=unstable&show=imwheel @jhillyerd
