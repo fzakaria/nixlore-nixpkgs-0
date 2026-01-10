@@ -1,57 +1,32 @@
 From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/borgbackup: Add option `randomizedOffset`
-Date: Sat, 10 Jan 2026 14:22:12 +0000
-Message-ID: <478737.patch.7ca623901606@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/borgbackup: Remove unnecessary parentheses
+Date: Sat, 10 Jan 2026 14:22:13 +0000
+Message-ID: <478737.patch.1d58e8b4c8e7@nixpkgs.nixlore.dev>
 In-Reply-To: <478737@nixpkgs.nixlore.dev>
 References: <478737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478737/commits/7ca6239016067f4dcd2e72e8d4f32d12819a5e63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478737/commits/1d58e8b4c8e7aba9a7512805974aaf81e9a8690b
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running multiple borgbackup jobs at the same time is not possible:
-Borg locks the state directory and concurrent jobs will be killed and
-not run.
-
-With the new option `randomizedOffset`, jobs can be staggered over a
-timeframe. This has also the added benefit of stretching the load.
+As mentioned by @dotlambda in https://github.com/NixOS/nixpkgs/pull/447400#discussion_r2401276653
 ---
- nixos/modules/services/backup/borgbackup.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/modules/services/backup/borgbackup.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 2512f4643c68..472bdf650555 100644
+index 472bdf650555..6c20be2e6e58 100644
 --- a/nixos/modules/services/backup/borgbackup.nix
 +++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -194,6 +194,7 @@ let
-       timerConfig = {
-         Persistent = cfg.persistentTimer;
-         OnCalendar = cfg.startAt;
-+        RandomizedOffsetSec = cfg.randomizedOffset;
-       };
-       # if remote-backup wait for network
-       after = lib.optional (cfg.persistentTimer && !isLocalPath cfg.repo) "network-online.target";
-@@ -500,6 +501,20 @@ in
-               '';
-             };
- 
-+            randomizedOffset = lib.mkOption {
-+              default = "0";
-+              type = lib.types.str;
-+              example = "2h";
-+              description = ''
-+                Set the `RandomizedOffsetSec` option for the
-+                {manpage}`systemd.timer(5)`
-+                which adds a random but static offset to the starting time of
-+                the different jobs. This prevents locking issues with borg and resource
-+                exhaustion. Must be in the format described in
-+                {manpage}`systemd.time(7)`.
-+              '';
-+            };
-+
-             inhibitsSleep = lib.mkOption {
-               default = false;
-               type = lib.types.bool;
+@@ -971,7 +971,7 @@ in
+       environment.systemPackages = [
+         config.services.borgbackup.package
+       ]
+-      ++ (lib.flatten (lib.mapAttrsToList mkBorgWrapper jobs));
++      ++ lib.flatten (lib.mapAttrsToList mkBorgWrapper jobs);
+     }
+   );
+ }
