@@ -1,15 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: 1.42.0 -> 1.43.1
-Date: Sat, 10 Jan 2026 11:40:50 +0000
-Message-ID: <477804.merged.1768045250@nixpkgs.nixlore.dev>
-In-Reply-To: <477804@nixpkgs.nixlore.dev>
-References: <477804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switchable-system: improve switch inhibitors
+Date: Sat, 10 Jan 2026 11:45:11 +0000
+Message-ID: <477800.rc2678589363@nixpkgs.nixlore.dev>
+In-Reply-To: <477800.rc2673412600@nixpkgs.nixlore.dev>
+References: <477800@nixpkgs.nixlore.dev> <477800.rc2673412600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477804
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477800#discussion_r2678589363
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db1b81525891d60bb7d148cfa09cc6c01b5221a5.
+> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+> @@ -104,6 +104,8 @@ in
+>  
+>    config = mkIf cfg.enable (mkMerge [
+>      {
+> +      system.switch.inhibitors.dbus-implementation = cfg.implementation;
+
+Done.
