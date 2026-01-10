@@ -1,27 +1,17 @@
 From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-25.11] dioxus-cli: fix missing wasm-bindgen-cli runtime dependency
-Date: Sat, 10 Jan 2026 15:24:32 +0000
-Message-ID: <478746.c3733027604@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 15:24:35 +0000
+Message-ID: <478746.r3646978892@nixpkgs.nixlore.dev>
 In-Reply-To: <478746@nixpkgs.nixlore.dev>
 References: <478746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478746#issuecomment-3733027604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478746#pullrequestreview-3646978892
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478746`
-Commit: `7b33f0e23d04ad13b7e123b680c3cf8a0806b58c`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dioxus-cli
+Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
