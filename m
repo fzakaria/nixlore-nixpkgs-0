@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.79.0 -> 0.80.0
-Date: Sat, 10 Jan 2026 18:15:03 +0000
-Message-ID: <478541.merged.1768068903@nixpkgs.nixlore.dev>
-In-Reply-To: <478541@nixpkgs.nixlore.dev>
-References: <478541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wayvr: init at 26.1.2
+Date: Sat, 10 Jan 2026 20:47:53 +0000
+Message-ID: <478553.r3647194093@nixpkgs.nixlore.dev>
+In-Reply-To: <478553@nixpkgs.nixlore.dev>
+References: <478553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478541
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478553#pullrequestreview-3647194093
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c3d728764f1dcdec264d59c323bbcd88642ede8.
+Approved.
+
+Love this, looks good!
+
+Reviewed-by: nanoyaki <nanoyaki@users.noreply.github.com>
