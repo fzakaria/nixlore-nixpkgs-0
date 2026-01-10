@@ -1,40 +1,28 @@
-From: "siphc" <ayfpan@ucla.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leetcode-cli: 0.4.7 -> 0.5.0
-Date: Sat, 10 Jan 2026 05:30:40 +0000
-Message-ID: <478637.patch.cfa8089eb150@nixpkgs.nixlore.dev>
-In-Reply-To: <478637@nixpkgs.nixlore.dev>
-References: <478637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] func: 1.16.2 -> 1.20.1
+Date: Sat, 10 Jan 2026 05:31:19 +0000
+Message-ID: <478604.c3731855391@nixpkgs.nixlore.dev>
+In-Reply-To: <478604@nixpkgs.nixlore.dev>
+References: <478604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478637/commits/cfa8089eb150b0790773ecaf421bf1c6400fce51
-X-GitHub-Login: siphc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478604#issuecomment-3731855391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leetcode-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Maxwell-lt wants to merge this PR.
 
-diff --git a/pkgs/by-name/le/leetcode-cli/package.nix b/pkgs/by-name/le/leetcode-cli/package.nix
-index d75c4a25d81a..430a1412dc38 100644
---- a/pkgs/by-name/le/leetcode-cli/package.nix
-+++ b/pkgs/by-name/le/leetcode-cli/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "leetcode-cli";
--  version = "0.4.7";
-+  version = "0.5.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-zxaBSZS2mlGaKT+AN4oS8eJmoLdVe2/T/G41ERj3gDg=";
-+    hash = "sha256-EafEz5MhY9f56N1LCPaW+ktYrV01r9vHCbublDnfAKg=";
-   };
- 
--  cargoHash = "sha256-JsWMQp93fGXitnZ9LLGD9dZddc6Z7jRuAyx6HreV+XM=";
-+  cargoHash = "sha256-8bHpNckEsJ4VWlmEaDTeMW+Txi9SQh30lK5CKKperC8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Maxwell-lt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Maxwell-lt is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
