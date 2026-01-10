@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.13.0 -> 2.13.2
-Date: Sat, 10 Jan 2026 22:40:07 +0000
-Message-ID: <476327.merged.1768084807@nixpkgs.nixlore.dev>
-In-Reply-To: <476327@nixpkgs.nixlore.dev>
-References: <476327@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud32: notify_push broken with sqlite
+Date: Sat, 10 Jan 2026 23:22:39 +0000
+Message-ID: <476262.c3733673755@nixpkgs.nixlore.dev>
+In-Reply-To: <476262@nixpkgs.nixlore.dev>
+References: <476262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476327
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476262#issuecomment-3733673755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fdaee8d73483e51ed94095d5a41739d2b49191a.
+Didn't know that there was a test for that. 🤔 
+
+Going to add an assertion to prevent this with notify_push.
