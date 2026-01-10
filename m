@@ -1,27 +1,89 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams/uzinfocom: handle team with external membership
-Date: Sat, 10 Jan 2026 23:19:27 +0000
-Message-ID: <478863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/uzinfocom: drop
+Date: Sat, 10 Jan 2026 23:19:28 +0000
+Message-ID: <478863.patch.c4707b709717@nixpkgs.nixlore.dev>
+In-Reply-To: <478863@nixpkgs.nixlore.dev>
+References: <478863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478863/commits/c4707b709717224f53ab9472d7a7e677b71020e2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@orzklv @bahrom04 @bemeritus @shakhzodkudratov 
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478863
-base-commit: 716ce36d516db80162b8936f61aefa0d9925b81c
+ maintainers/team-list.nix                  | 11 -----------
+ nixos/modules/services/security/e-imzo.nix |  2 --
+ pkgs/by-name/e-/e-imzo-manager/package.nix |  1 -
+ pkgs/by-name/e-/e-imzo/package.nix         |  1 -
+ pkgs/by-name/hu/hunspell/dictionaries.nix  |  1 -
+ 5 files changed, 16 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 7b95a1030df9..3611f3d18637 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -961,17 +961,6 @@ with lib.maintainers;
+     shortName = "coqui-ai TTS";
+   };
+ 
+-  uzinfocom = {
+-    members = [
+-      orzklv
+-      bahrom04
+-      bemeritus
+-      shakhzodkudratov
+-    ];
+-    scope = "Maintain Uzbek Linux state & community packages and modules.";
+-    shortName = "Uzinfocom Open Source";
+-  };
+-
+   wdz = {
+     members = [
+       n0emis
+diff --git a/nixos/modules/services/security/e-imzo.nix b/nixos/modules/services/security/e-imzo.nix
+index d710cc9ac012..1f36bddee9ca 100644
+--- a/nixos/modules/services/security/e-imzo.nix
++++ b/nixos/modules/services/security/e-imzo.nix
+@@ -45,6 +45,4 @@ in
+       };
+     };
+   };
+-
+-  meta.maintainers = lib.teams.uzinfocom.members;
+ }
+diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
+index 0f44d22a597c..f583bcbd2686 100644
+--- a/pkgs/by-name/e-/e-imzo-manager/package.nix
++++ b/pkgs/by-name/e-/e-imzo-manager/package.nix
+@@ -77,6 +77,5 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "GTK application for managing E-IMZO keys";
+     license = with lib.licenses; [ agpl3Plus ];
+     platforms = lib.platforms.linux;
+-    teams = [ lib.teams.uzinfocom ];
+   };
+ })
+diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+index 623f391ce77a..5aa2467eb8e5 100644
+--- a/pkgs/by-name/e-/e-imzo/package.nix
++++ b/pkgs/by-name/e-/e-imzo/package.nix
+@@ -49,6 +49,5 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://e-imzo.soliq.uz";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-    teams = [ lib.teams.uzinfocom ];
+   };
+ })
+diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
+index 56b04d1ead2b..263618faaf3a 100644
+--- a/pkgs/by-name/hu/hunspell/dictionaries.nix
++++ b/pkgs/by-name/hu/hunspell/dictionaries.nix
+@@ -844,7 +844,6 @@ rec {
+       license = with lib.licenses; [
+         gpl3Plus
+       ];
+-      teams = [ lib.teams.uzinfocom ];
+     };
+   };
+ 
