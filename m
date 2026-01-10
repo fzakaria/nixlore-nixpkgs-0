@@ -1,92 +1,102 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gst-thumbnailers: init at 1.0.alpha.1
-Date: Sat, 10 Jan 2026 02:01:21 +0000
-Message-ID: <478601.patch.4e5d418a4777@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] constrict: init at 25.12.1
+Date: Sat, 10 Jan 2026 02:01:22 +0000
+Message-ID: <478601.patch.6f56b0ae1783@nixpkgs.nixlore.dev>
 In-Reply-To: <478601@nixpkgs.nixlore.dev>
 References: <478601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478601/commits/4e5d418a47773e9c804abe3acf39e1b2d9b9252a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478601/commits/6f56b0ae1783d2c43f7717fc6fc8ac68a1bf5f72
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gs/gst-thumbnailers/package.nix | 67 ++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/gs/gst-thumbnailers/package.nix
+ pkgs/by-name/co/constrict/package.nix | 77 +++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/co/constrict/package.nix
 
-diff --git a/pkgs/by-name/gs/gst-thumbnailers/package.nix b/pkgs/by-name/gs/gst-thumbnailers/package.nix
+diff --git a/pkgs/by-name/co/constrict/package.nix b/pkgs/by-name/co/constrict/package.nix
 new file mode 100644
-index 000000000000..3b84499f8a7c
+index 000000000000..8df59d9f2d9c
 --- /dev/null
-+++ b/pkgs/by-name/gs/gst-thumbnailers/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/co/constrict/package.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  rustPlatform,
++  python3Packages,
++  fetchFromGitHub,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  cargo,
-+  rustc,
-+  wrapGAppsNoGuiHook,
-+  gst_all_1,
-+  fontconfig,
++  blueprint-compiler,
++  gobject-introspection,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  libadwaita,
 +  libglycin,
++  libva-utils,
++  ffmpeg,
++  gst-thumbnailers,
 +  glycin-loaders,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gst-thumbnailers";
-+  version = "1.0.alpha.1";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "constrict";
++  version = "25.12.1";
++  pyproject = false; # Built with meson
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "gst-thumbnailers";
++  src = fetchFromGitHub {
++    owner = "Wartybix";
++    repo = "Constrict";
 +    tag = finalAttrs.version;
-+    hash = "sha256-LOdD8ECSK+QuXkE8jjIg5IfZSQ5FcIi3hmZ2vAaaBKI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-PIqEEijKe+wsX6idqoIB591h1Yj4mixwXDKDN4caO9I=";
++    hash = "sha256-ZSiBlejNFakz+/3qj3n+ekB5l9JOk3MiQ8PRZOdxtLQ=";
 +  };
 +
 +  nativeBuildInputs = [
 +    meson
 +    ninja
 +    pkg-config
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+    wrapGAppsNoGuiHook
++    blueprint-compiler
++    gobject-introspection
++    wrapGAppsHook4
++    desktop-file-utils
 +  ];
 +
 +  buildInputs = [
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
-+    fontconfig
++    libadwaita
 +    libglycin
 +  ];
 +
++  dependencies = [
++    python3Packages.pygobject3
++  ];
++
++  # Search for use of subprocess
++  runtimeDeps = [
++    libva-utils
++    ffmpeg
++    gst-thumbnailers
++  ];
++
++  dontWrapGApps = true;
++
 +  preFixup = ''
-+    gappsWrapperArgs+=(
++    makeWrapperArgs+=(
++      ''${gappsWrapperArgs[@]}
 +      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
++      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDeps}
 +    )
 +  '';
 +
 +  meta = {
-+    description = "Generate thumbnailer for video and audio files";
-+    homepage = "https://gitlab.gnome.org/GNOME/gst-thumbnailers";
++    description = "Compresses your videos to your chosen file size";
++    homepage = "https://github.com/Wartybix/Constrict";
++    changelog = "https://github.com/Wartybix/Constrict/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.aleksana ];
++    mainProgram = "constrict";
++    teams = [ lib.teams.gnome-circle ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
