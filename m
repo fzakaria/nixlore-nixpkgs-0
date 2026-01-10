@@ -1,40 +1,27 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] treewide: rename all references to xorg.xlsatoms to xlsatoms
-Date: Sat, 10 Jan 2026 21:51:45 +0000
-Message-ID: <478832.patch.eed86ef5aaf8@nixpkgs.nixlore.dev>
-In-Reply-To: <478832@nixpkgs.nixlore.dev>
-References: <478832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Sat, 10 Jan 2026 21:51:46 +0000
+Message-ID: <478575.rc2679012718@nixpkgs.nixlore.dev>
+In-Reply-To: <478575.rc2678717551@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev> <478575.rc2678717551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/eed86ef5aaf824e865134619a04c4d8d1681d278
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2679012718
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this shouldn't create any rebuilds
----
- pkgs/by-name/xq/xquartz/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
+> @@ -6,82 +6,63 @@
+> [...]
+> -  productShort ? product,
+> -  meta,
+> +lib.extendMkDerivation {
+> +  constructDrv = mkJetBrainsProductCore;
+>  
+> -  libdbm,
+> -  fsnotifier,
+> +  extendDrvArgs =
 
-diff --git a/pkgs/by-name/xq/xquartz/package.nix b/pkgs/by-name/xq/xquartz/package.nix
-index ba6354451c3c..b7cc7e6fadda 100644
---- a/pkgs/by-name/xq/xquartz/package.nix
-+++ b/pkgs/by-name/xq/xquartz/package.nix
-@@ -6,6 +6,7 @@
-   gnused,
-   writeScript,
-   xorg,
-+  xlsatoms,
-   xkill,
-   xkbutils,
-   xkbevd,
-@@ -176,7 +177,7 @@ let
-     xkbevd
-     xkbutils
-     xkill
--    xorg.xlsatoms
-+    xlsatoms
-     xorg.xlsclients
-     xorg.xmessage
-     xorg.xmodmap
+Oh okay, I misunderstood you. But if I add them here, won't they also not be passed to the Linux and Darwin builders?
