@@ -1,17 +1,29 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dioxus-cli: fix missing wasm-bindgen-cli runtime dependency
-Date: Sat, 10 Jan 2026 00:04:19 +0000
-Message-ID: <478568.rc2677978552@nixpkgs.nixlore.dev>
-In-Reply-To: <478568.patch.8fd13fc71bc1@nixpkgs.nixlore.dev>
-References: <478568@nixpkgs.nixlore.dev> <478568.patch.8fd13fc71bc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-{devedition,beta}-unwrapped: 146.0b9 -> 147.0b9
+Date: Sat, 10 Jan 2026 00:05:02 +0000
+Message-ID: <478573.rc2677979817@nixpkgs.nixlore.dev>
+In-Reply-To: <478573.patch.2eb8cbeb7841@nixpkgs.nixlore.dev>
+References: <478573@nixpkgs.nixlore.dev> <478573.patch.2eb8cbeb7841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478568#discussion_r2677978552
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478573#discussion_r2677979817
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -581,7 +582,16 @@ buildStdenv.mkDerivation {
+> [...]
+> +      if (lib.versionAtLeast version "147") then
+> +        icu78
+> +      else if (lib.versionAtLeast version "138") then
+> +        icu77
+> +      else
+> +        icu73
+> +    )
+> +  ]
 
-Should remove the `nix-update-script` usage here now. Since we'll need to keep the wasm-bindgen-cli version synced manually.
+```suggestion
+  ++ [ (if (lib.versionAtLeast version "147") then icu78 else icu77) ]
+```
