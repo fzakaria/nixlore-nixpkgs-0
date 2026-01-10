@@ -1,25 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] various: remove from xorg namespace
-Date: Sat, 10 Jan 2026 16:38:01 +0000
-Message-ID: <478700.rc2678805958@nixpkgs.nixlore.dev>
-In-Reply-To: <478700.patch.6a1820c4d6b2@nixpkgs.nixlore.dev>
-References: <478700@nixpkgs.nixlore.dev> <478700.patch.6a1820c4d6b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bilibili-tui: init at 1.0.6
+Date: Sat, 10 Jan 2026 16:40:41 +0000
+Message-ID: <478768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478700#discussion_r2678805958
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
-> @@ -134,8 +135,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ffmpeg
->    ]
->    ++ lib.optionals stdenv.hostPlatform.isLinux (
-> -    with xorg;
-> -    [
-> +    [ libpciaccess ]
-> +    ++ (with xorg; [
+Bot-based backport to `release-25.11`, triggered by a label in #478306.
 
-Rebuilds are from this change
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478768
+base-commit: 1fff2f4be62979650466d3414d1cdd4506c647e8
