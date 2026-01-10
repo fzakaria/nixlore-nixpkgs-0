@@ -1,15 +1,25 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-09-22 -> 0.5.0-unstable-2026-01-03
-Date: Sat, 10 Jan 2026 16:42:27 +0000
-Message-ID: <478748.c3733194340@nixpkgs.nixlore.dev>
-In-Reply-To: <478748@nixpkgs.nixlore.dev>
-References: <478748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] various: remove from xorg namespace
+Date: Sat, 10 Jan 2026 16:43:57 +0000
+Message-ID: <478700.rc2678809867@nixpkgs.nixlore.dev>
+In-Reply-To: <478700.rc2678805958@nixpkgs.nixlore.dev>
+References: <478700@nixpkgs.nixlore.dev> <478700.rc2678805958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478748#issuecomment-3733194340
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478700#discussion_r2678809867
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @eljamm could you test the changes using tests in NGIpkgs?
+> diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
+> @@ -134,8 +135,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ffmpeg
+>    ]
+>    ++ lib.optionals stdenv.hostPlatform.isLinux (
+> -    with xorg;
+> -    [
+> +    [ libpciaccess ]
+> +    ++ (with xorg; [
+
+its kind of a design error in the nix language that there are no unordered lists for things like lists of dependencies.
