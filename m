@@ -1,29 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
-Date: Sat, 10 Jan 2026 22:04:15 +0000
-Message-ID: <478575.rc2679018909@nixpkgs.nixlore.dev>
-In-Reply-To: <478575.rc2678717551@nixpkgs.nixlore.dev>
-References: <478575@nixpkgs.nixlore.dev> <478575.rc2678717551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] teams/ororatech: handle team with external membership
+Date: Sat, 10 Jan 2026 22:07:46 +0000
+Message-ID: <478835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2679018909
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478835
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-> @@ -6,82 +6,63 @@
-> [...]
-> -  productShort ? product,
-> -  meta,
-> +lib.extendMkDerivation {
-> +  constructDrv = mkJetBrainsProductCore;
->  
-> -  libdbm,
-> -  fsnotifier,
-> +  extendDrvArgs =
+The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
 
-In part, that's kinda my point. Are these args handled here, by the base builder, or both?
+We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
 
-IMO, whichever function is _using_ the args should be the one that a) _declares_ the arg and b) decides whether to _propagate or exclude_ it from the call to its underlying builder.
+@kip93 @victormeriqui
+
+This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
+
+- Redistribute members to maintainer lists of individual packages per their request.
+- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
+- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478835
+base-commit: 902537293f9a6f5ed8436ea2738f7f7f0b8a430f
