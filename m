@@ -1,12 +1,12 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xf86-video-{apm,ast,ati,chips,cirrus}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 10:18:04 +0000
-Message-ID: <478210.c3732335888@nixpkgs.nixlore.dev>
-In-Reply-To: <478210@nixpkgs.nixlore.dev>
-References: <478210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xf86-video-{i128,i740,mga,neomagic}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Sat, 10 Jan 2026 10:18:05 +0000
+Message-ID: <478240.c3732335907@nixpkgs.nixlore.dev>
+In-Reply-To: <478240@nixpkgs.nixlore.dev>
+References: <478240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478210#issuecomment-3732335888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478240#issuecomment-3732335907
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 478210`
-Commit: `1a032e7eaabad752d499c09a3308ef8d8a31816c`
+Command: `nixpkgs-review pr 478240`
+Commit: `7bef2c4e4b475f468c1ce444ff00d47447bc200f`
 
 ---
 ### `x86_64-darwin`
