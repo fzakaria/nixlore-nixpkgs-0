@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Sat, 10 Jan 2026 14:21:20 +0000
-Message-ID: <475201.rc2678707447@nixpkgs.nixlore.dev>
-In-Reply-To: <475201.rc2674094191@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev> <475201.rc2674094191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wasm-bindgen-cli_0_2_106: init at 0.2.106
+Date: Sat, 10 Jan 2026 15:09:10 +0000
+Message-ID: <475122.merged.1768057750@nixpkgs.nixlore.dev>
+In-Reply-To: <475122@nixpkgs.nixlore.dev>
+References: <475122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2678707447
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475122
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
-> @@ -57,13 +57,31 @@ composerInstallBuildHook() {
-> [...]
-> +    if [[ -e "${composerVendor}/${installer_path}" ]]; then
-> +      echo -e "\e[32mRestoring custom installer path: ${installer_path}\e[0m"
-> +      mkdir -p "$(dirname "${installer_path}")"
-> +      cp -ar "${composerVendor}/${installer_path}" "${installer_path}"
-> +      # Strip out the git repositories
-> +      find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
-> +      chmod -R +w "${installer_path}"
-> +    fi
-
-Fine by me then :+1:
+Merged into release-25.11 as 34e3ca93cb22c52e8340bc581885019535fafd9c.
