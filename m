@@ -1,17 +1,27 @@
 From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_rt_*: updates
-Date: Sat, 10 Jan 2026 15:34:41 +0000
-Message-ID: <478421.rc2678761364@nixpkgs.nixlore.dev>
-In-Reply-To: <478421.patch.14761b93fb80@nixpkgs.nixlore.dev>
-References: <478421@nixpkgs.nixlore.dev> <478421.patch.14761b93fb80@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 15:36:07 +0000
+Message-ID: <478421.rc2678762089@nixpkgs.nixlore.dev>
+In-Reply-To: <478421.rc2678718657@nixpkgs.nixlore.dev>
+References: <478421@nixpkgs.nixlore.dev> <478421.rc2678718657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478421#discussion_r2678761364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478421#discussion_r2678762089
 X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/update-rt.sh b/pkgs/os-specific/linux/kernel/update-rt.sh
+> diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.12.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.12.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +          name = "rt";
+> +          patch = fetchurl {
+> +            url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+> +            hash = "sha256-+mjg+g8EkSWxudBVjRf1fsW6dNO63XJ2/3y0VQqfGzQ=";
+> +          };
+> +        };
+> +      in
+> +      [ rt-patch ] ++ kernelPatches;
 
-@Ma27 here
+Looking now, I can see that all the other versions have the same thing as this new version added, so...
