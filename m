@@ -1,36 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysigma-backend-elasticsearch: 2.0.0 -> 2.0.1
+Subject: [PATCH 3/3] teams/fslabs: drop
 Date: Sat, 10 Jan 2026 20:53:06 +0000
-Message-ID: <478733.c3733532393@nixpkgs.nixlore.dev>
-In-Reply-To: <478733@nixpkgs.nixlore.dev>
-References: <478733@nixpkgs.nixlore.dev>
+Message-ID: <478812.patch.b43b145639f8@nixpkgs.nixlore.dev>
+In-Reply-To: <478812@nixpkgs.nixlore.dev>
+References: <478812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478733#issuecomment-3733532393
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478812/commits/b43b145639f855bc4041aaa00d4e40ff602eb151
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478733`
-Commit: `cbd3b7c4a9a50c2c9e0dec2753781322aec5c9c6`
-
 ---
-### `x86_64-linux`
+ maintainers/team-list.nix                                | 9 ---------
+ .../plugins/grafana-exploretraces-app/default.nix        | 2 +-
+ .../grafana/plugins/grafana-lokiexplore-app/default.nix  | 2 +-
+ .../grafana/plugins/grafana-oncall-app/default.nix       | 2 +-
+ .../grafana/plugins/grafana-pyroscope-app/default.nix    | 2 +-
+ 5 files changed, 4 insertions(+), 13 deletions(-)
 
-  :white_check_mark: 10 packages built:
-
-- python313Packages.pysigma-backend-elasticsearch
-- python313Packages.pysigma-backend-elasticsearch.dist
-- python313Packages.pysigma-backend-opensearch
-- python313Packages.pysigma-backend-opensearch.dist
-- python314Packages.pysigma-backend-elasticsearch
-- python314Packages.pysigma-backend-elasticsearch.dist
-- python314Packages.pysigma-backend-opensearch
-- python314Packages.pysigma-backend-opensearch.dist
-- sigma-cli
-- sigma-cli.dist
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index fc6768b08047..f9cce198d97f 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -394,15 +394,6 @@ with lib.maintainers;
+     github = "freedesktop";
+   };
+ 
+-  fslabs = {
+-    # Verify additions to this team with at least one already existing member of the team.
+-    members = [
+-      lpostula
+-    ];
+-    scope = "Group registration for packages maintained by Foresight Spatial Labs.";
+-    shortName = "Foresight Spatial Labs employees";
+-  };
+-
+   gcc = {
+     members = [
+       synthetica
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
+index a5c62f35b612..b443e16cc6fa 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
+@@ -7,7 +7,7 @@ grafanaPlugin {
+   meta = {
+     description = "Opinionated traces app";
+     license = lib.licenses.agpl3Only;
+-    teams = [ lib.teams.fslabs ];
++    maintainers = with lib.maintainers; [ lpostula ];
+     platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
+index 5c81315bd639..92b882907fc4 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
+@@ -7,7 +7,7 @@ grafanaPlugin {
+   meta = {
+     description = "Browse Loki logs without the need for writing complex queries";
+     license = lib.licenses.agpl3Only;
+-    teams = [ lib.teams.fslabs ];
++    maintainers = with lib.maintainers; [ lpostula ];
+     platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
+index fc8617ecd582..2039160a6437 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
+@@ -7,7 +7,7 @@ grafanaPlugin {
+   meta = {
+     description = "Developer-friendly incident response for Grafana";
+     license = lib.licenses.agpl3Only;
+-    teams = [ lib.teams.fslabs ];
++    maintainers = with lib.maintainers; [ lpostula ];
+     platforms = lib.platforms.unix;
+   };
+ }
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
+index 04486f08f241..4b42fbb8c125 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
+@@ -7,7 +7,7 @@ grafanaPlugin {
+   meta = {
+     description = "Integrate seamlessly with Pyroscope, the open-source continuous profiling platform, providing a smooth, query-less experience for browsing and analyzing profiling data";
+     license = lib.licenses.agpl3Only;
+-    teams = [ lib.teams.fslabs ];
++    maintainers = with lib.maintainers; [ lpostula ];
+     platforms = lib.platforms.unix;
+   };
+ }
