@@ -1,15 +1,17 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mdbook_0.4.52_=E2=86=92_0.5.1?=
-Date: Thu, 08 Jan 2026 08:51:12 +0000
-Message-ID: <465024.c3722850987@nixpkgs.nixlore.dev>
-In-Reply-To: <465024@nixpkgs.nixlore.dev>
-References: <465024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
+Date: Sat, 10 Jan 2026 07:20:13 +0000
+Message-ID: <464965.c3732056957@nixpkgs.nixlore.dev>
+In-Reply-To: <464965@nixpkgs.nixlore.dev>
+References: <464965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465024#issuecomment-3722850987
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3732056957
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package seems to have been updated in https://github.com/NixOS/nixpkgs/commit/f19b523d5c05d4f58256924cc8b05a7406127fa8. The package is now at version `0.5.1`. Closing as completed.
+@wolfgangwalther @flacks pushed a commit that fixes the `selfservice` issue i was running into. 
+
+Spent way too much time tonight trying to figure it out... but i'm not sure if it's the best way. Just wanted to get something so I didn't have to keep my citrix app pinned to a super old nixpkgs revision lol
