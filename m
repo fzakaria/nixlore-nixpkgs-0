@@ -1,24 +1,27 @@
-From: "cardboardcpu" <cardboardcpu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: use systemd cache directory
-Date: Sat, 10 Jan 2026 18:44:38 +0000
-Message-ID: <474615.rc2678891119@nixpkgs.nixlore.dev>
-In-Reply-To: <474615.patch.1b689fe57e80@nixpkgs.nixlore.dev>
-References: <474615@nixpkgs.nixlore.dev> <474615.patch.1b689fe57e80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] element-desktop: use electron-builder, update to electron_39, update license
+Date: Sat, 10 Jan 2026 21:37:14 +0000
+Message-ID: <474644.rc2679003175@nixpkgs.nixlore.dev>
+In-Reply-To: <474644.rc2678805117@nixpkgs.nixlore.dev>
+References: <474644@nixpkgs.nixlore.dev> <474644.rc2678805117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474615#discussion_r2678891119
-X-GitHub-Login: cardboardcpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474644#discussion_r2679003175
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -1392,6 +1394,8 @@ in
->          TimeoutSec = cfg.settings.ShutdownWaitLength + 30; # Wait a bit longer than ShutdownWaitLength before actually timing out
->          Restart = "on-failure";
->          LimitNOFILE = 32768;
-> +        CacheDirectory = lib.mkIf (cfg.settings.CacheDirectory == "/var/cache/tor") "tor";
+> diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+> @@ -63,62 +67,76 @@ stdenv.mkDerivation (
+> [...]
+>  
+>        # executable wrapper
+>        # LD_PRELOAD workaround for sqlcipher not found: https://github.com/matrix-org/seshat/issues/102
+> -      makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
+> +      makeWrapper '${lib.getExe electron}' "$out/bin/${executableName}" \
+>          --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher.so \
+> -        --add-flags "$out/share/element/electron" \
+> +        --set-default ELECTRON_IS_DEV 0 \
 
-I don't know if this should be handled like this. _Ideally_, upstream would be using both better defaults and directory conventions...
-
-Maybe adding it opportunistically is better than nothing tho.
+That seems to come from https://github.com/sindresorhus/electron-is-dev which I cannot find the lock file.
