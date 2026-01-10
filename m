@@ -1,56 +1,113 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgda5: Fix build with gettext 0.25
-Date: Sat, 10 Jan 2026 15:32:46 +0000
-Message-ID: <478754.patch.ab159e07f3d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sequeler: 0.8.2 -> 0.9.0
+Date: Sat, 10 Jan 2026 15:32:47 +0000
+Message-ID: <478754.patch.3c2807dfa686@nixpkgs.nixlore.dev>
 In-Reply-To: <478754@nixpkgs.nixlore.dev>
 References: <478754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478754/commits/ab159e07f3d47a9ae662fee94792ccb898f56db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478754/commits/3c2807dfa6867ae32db6da864c58241d98f0bc8d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/318044074/nixlog/1
+https://github.com/ellie-commons/sequeler/compare/v0.8.2...v0.9.0
 ---
- pkgs/development/libraries/libgda/5.x.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/by-name/se/sequeler/package.nix | 33 +++++++++++++---------------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgda/5.x.nix b/pkgs/development/libraries/libgda/5.x.nix
-index ff40c3ccf86e..ea59cdbeb500 100644
---- a/pkgs/development/libraries/libgda/5.x.nix
-+++ b/pkgs/development/libraries/libgda/5.x.nix
-@@ -8,6 +8,7 @@
-   libxml2,
-   gtk3,
-   openssl,
-+  gettext,
-   gnome,
-   gobject-introspection,
+diff --git a/pkgs/by-name/se/sequeler/package.nix b/pkgs/by-name/se/sequeler/package.nix
+index 7083159764a5..52b5d2a656c5 100644
+--- a/pkgs/by-name/se/sequeler/package.nix
++++ b/pkgs/by-name/se/sequeler/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  nix-update-script,
++  gitUpdater,
    vala,
-@@ -46,12 +47,24 @@ stdenv.mkDerivation rec {
+   meson,
+   ninja,
+@@ -10,13 +10,12 @@
+   pantheon,
+   gettext,
+   wrapGAppsHook3,
+-  python3,
+   desktop-file-utils,
+   gtk3,
+   glib,
+   libgee,
+   libgda5,
+-  gtksourceview,
++  gtksourceview4,
+   libxml2,
+   libsecret,
+   libssh2,
+@@ -31,13 +30,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "sequeler";
+-  version = "0.8.2";
++  version = "0.9.0";
  
-     # Fix configure detection of features with c99.
-     ./0001-gcc14-fix.patch
-+
-+    # Fix build with gettext 0.25
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/libgda5/raw/945495e5c6cdd98a5360eff77245421876a97a57/f/gettext.patch";
-+      hash = "sha256-DOCsCbx+HLZvlpMgSQrW5YoWl/EhDuQEln18YDqgCVk=";
-+    })
-+    # Fix conflicting types
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/libgda5/raw/76be2c07cb747ce30cc63da21662abb589814404/f/types.patch";
-+      hash = "sha256-LdvDQm7p0uWznBCD8qhJ5h44zNWLmI0BoqYPCeTBN9M=";
-+    })
-   ];
+   src = fetchFromGitHub {
+-    owner = "Alecaddd";
++    owner = "ellie-commons";
+     repo = "sequeler";
+-    rev = "v${version}";
+-    sha256 = "sha256-MsHHTYERe0v+u3KnVtx+jmJTKORJTJ7bNfJMZHV9Ly4=";
++    tag = "v${version}";
++    hash = "sha256-dFmR5SfzT/1UVwcnB3Y3kB1h0DapwN/2/KQAHiMpk/8=";
+   };
  
    nativeBuildInputs = [
-     pkg-config
-     intltool
-     itstool
-+    gettext
-     gobject-introspection
+@@ -47,7 +46,6 @@ stdenv.mkDerivation rec {
      vala
-     autoreconfHook
+     gettext
+     wrapGAppsHook3
+-    python3
+     desktop-file-utils
+   ];
+ 
+@@ -57,19 +55,18 @@ stdenv.mkDerivation rec {
+     pantheon.granite
+     libgee
+     sqlGda
+-    gtksourceview
++    gtksourceview4
+     libxml2
+     libsecret
+     libssh2
+   ];
+ 
+-  postPatch = ''
+-    chmod +x build-aux/meson_post_install.py
+-    patchShebangs build-aux/meson_post_install.py
+-  '';
+-
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = gitUpdater {
++      # Upstream frequently tags these to fix flatpak builds, which are mostly irrelevant to us.
++      ignoredVersions = "-";
++      rev-prefix = "v";
++    };
+   };
+ 
+   meta = {
+@@ -80,10 +77,10 @@ stdenv.mkDerivation rec {
+       editor with language recognition, and visualize SELECT results in a
+       Gtk.Grid Widget.
+     '';
+-    homepage = "https://github.com/Alecaddd/sequeler";
+-    license = lib.licenses.gpl3;
++    homepage = "https://github.com/ellie-commons/sequeler";
++    license = lib.licenses.gpl3Plus;
+     teams = [ lib.teams.pantheon ];
+     platforms = lib.platforms.linux;
+-    mainProgram = "com.github.alecaddd.sequeler";
++    mainProgram = "io.github.ellie_commons.sequeler";
+   };
+ }
