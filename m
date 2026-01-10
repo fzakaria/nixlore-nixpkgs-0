@@ -1,29 +1,53 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hostapd: set ieee80211w to 2 for wpa3-sae
-Date: Sat, 10 Jan 2026 11:05:52 +0000
-Message-ID: <478616.rc2678561718@nixpkgs.nixlore.dev>
-In-Reply-To: <478616.patch.7ae1e7bb8114@nixpkgs.nixlore.dev>
-References: <478616@nixpkgs.nixlore.dev> <478616.patch.7ae1e7bb8114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antlr: remove unused and none existing input
+Date: Sat, 10 Jan 2026 11:06:41 +0000
+Message-ID: <478698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478616#discussion_r2678561718
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1079,18 +1074,27 @@ in
-> [...]
-> +                          # Per WPA3 spec, MFP is required.
-> +                          ieee80211w = 2;
->                          }
->                          // optionalAttrs (bssCfg.authentication.mode == "wpa3-sae-transition") {
->                            wpa = 2;
->                            wpa_key_mgmt = "WPA-PSK-SHA256 SAE";
-> +
-> +                          ieee80211w = mkDefault 1;
+## Things done
 
-> "The AP's BSS Configuration shall be PMF Capable, i.e., AP sets MFPC to 1 and MFPR to 0 in beacons and probe responses of the BSS."
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-If I interpret this quote from the spec correctly, it sounds like we should probably drop the `mkDefault` here. What do you think?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478698
+base-commit: 3ac4009b2e06774440878e10115632e48e33f0a9
