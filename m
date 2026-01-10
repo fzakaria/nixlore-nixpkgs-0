@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanban: init at 0.1.16
-Date: Fri, 09 Jan 2026 23:36:46 +0000
-Message-ID: <456042.merged.1768001806@nixpkgs.nixlore.dev>
-In-Reply-To: <456042@nixpkgs.nixlore.dev>
-References: <456042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: run nixDowloadDeps without configuration cache
+Date: Sat, 10 Jan 2026 20:04:01 +0000
+Message-ID: <455979.c3733447452@nixpkgs.nixlore.dev>
+In-Reply-To: <455979@nixpkgs.nixlore.dev>
+References: <455979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455979#issuecomment-3733447452
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e48b6f963005c7e9673d2a1237b00a14a301242.
+@NixOS/java any chance to get some eyes on this? I've rebased but am unable to run nixpkgs-review on this. It keeps crashing my computer. Honestly I don't think it's required because my change does not affect building the package. It's only active when we capture deps.
