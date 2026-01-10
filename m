@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memo: delete
-Date: Sat, 10 Jan 2026 10:13:15 +0000
-Message-ID: <478682.r3646683963@nixpkgs.nixlore.dev>
-In-Reply-To: <478682@nixpkgs.nixlore.dev>
-References: <478682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xf86-video-{qxl,r128}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Sat, 10 Jan 2026 10:17:13 +0000
+Message-ID: <478625.c3732335265@nixpkgs.nixlore.dev>
+In-Reply-To: <478625@nixpkgs.nixlore.dev>
+References: <478625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478682#pullrequestreview-3646683963
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478625#issuecomment-3732335265
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478625`
+Commit: `bbba467c66cea3ee34d4fcb84aad941adf46bac8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
