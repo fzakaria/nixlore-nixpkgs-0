@@ -1,46 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vaultwarden.webvault: 2025.12.0.0 -> 2025.12.1.0
-Date: Sat, 10 Jan 2026 07:03:30 +0000
-Message-ID: <478655.patch.7a54eb8a9b9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] vaultwarden: 1.34.3 -> 1.35.1; vaultwarden.webvault: 2025.7.0.0 -> 2025.12.0
+Date: Sat, 10 Jan 2026 07:03:57 +0000
+Message-ID: <478655.r3646506923@nixpkgs.nixlore.dev>
 In-Reply-To: <478655@nixpkgs.nixlore.dev>
 References: <478655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478655/commits/7a54eb8a9b9b36cdbdcb5b88792ee33bf796ca57
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478655#pullrequestreview-3646506923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vaultwarden/vw_web_builds/compare/v2025.12.0.0...v2025.12.1.0
+Approved.
 
-Changelog: https://github.com/dani-garcia/bw_web_builds/releases/tag/v2025.12.1
-(cherry picked from commit cb3a910f418b61363b477951e7fdae8960e97ebd)
----
- pkgs/by-name/va/vaultwarden/webvault.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
-index 214915182c8b..4e4d9179bc13 100644
---- a/pkgs/by-name/va/vaultwarden/webvault.nix
-+++ b/pkgs/by-name/va/vaultwarden/webvault.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vaultwarden-webvault";
--  version = "2025.12.0.0";
-+  version = "2025.12.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "vaultwarden";
-     repo = "vw_web_builds";
-     tag = "v${version}";
--    hash = "sha256-j31wroJKBa6pQFDTGtZBBljXVvpt8233G2oTj8oz3fo=";
-+    hash = "sha256-s2PTB6ABN2qubwAjqWvO9jXndQxIHlI3qoTFBCRw8iU=";
-   };
- 
--  npmDepsHash = "sha256-OT9Ll+F4e/yOJVpay/zwfEHcBqRvSFOM2mtlrJ8E6fs=";
-+  npmDepsHash = "sha256-tM+jAhM+/QB+o6wNJJMSZ/HTcWnPR0DyYItdhlVVyc4=";
- 
-   nativeBuildInputs = [
-     python3
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
