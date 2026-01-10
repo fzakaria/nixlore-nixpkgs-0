@@ -1,15 +1,18 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.8.0 -> 0.8.86
-Date: Fri, 09 Jan 2026 23:55:07 +0000
-Message-ID: <478021.c3731040020@nixpkgs.nixlore.dev>
-In-Reply-To: <478021@nixpkgs.nixlore.dev>
-References: <478021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jadx: 1.5.0 -> 1.5.3
+Date: Sat, 10 Jan 2026 00:10:23 +0000
+Message-ID: <477759.c3731097728@nixpkgs.nixlore.dev>
+In-Reply-To: <477759@nixpkgs.nixlore.dev>
+References: <477759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478021#issuecomment-3731040020
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477759#issuecomment-3731097728
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure seems like something temporary. Trying again. @NixOS/nixpkgs-merge-bot merge
+Interesting, unlike @Misaka13514, I'm not able to build `jadx` on `aarch64-darwin` (even when disabling the sandbox).
+Having said that, it also fails the same way on `master`.
+
+EDIT: I was able to build it on a separate mac... weird.
