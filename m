@@ -1,37 +1,24 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 8.1.2 -> 8.2.2
-Date: Sat, 10 Jan 2026 21:17:34 +0000
-Message-ID: <478821.c3733562439@nixpkgs.nixlore.dev>
-In-Reply-To: <478821@nixpkgs.nixlore.dev>
-References: <478821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] graalvm-ce: Do not move the JDK `release` file to `share/`
+Date: Sat, 10 Jan 2026 21:17:42 +0000
+Message-ID: <478822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478821#issuecomment-3733562439
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #468293.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 478821`
-Commit: [`6a404f9397f8e63e8fefccd7ddf0de8b0daa79b4`](https://github.com/NixOS/nixpkgs/commit/6a404f9397f8e63e8fefccd7ddf0de8b0daa79b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a404f9397f8e63e8fefccd7ddf0de8b0daa79b4..pull/478821/head))
-Merge: [`c7c6d8bae5f7fdd53d7c8cadc204b8e4ff0c8c0c`](https://github.com/NixOS/nixpkgs/commit/c7c6d8bae5f7fdd53d7c8cadc204b8e4ff0c8c0c)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/20884452885
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nzbhydra2
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nzbhydra2
+GitHub: https://github.com/NixOS/nixpkgs/pull/478822
+base-commit: ff8a91eb93e8abfceed1957330b54e54e99c747a
