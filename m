@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edl: fix Python dependencies
-Date: Sat, 10 Jan 2026 11:16:22 +0000
-Message-ID: <475736.c3732471759@nixpkgs.nixlore.dev>
-In-Reply-To: <475736@nixpkgs.nixlore.dev>
-References: <475736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dav1d: 1.5.2 -> 1.5.3
+Date: Sat, 10 Jan 2026 11:46:48 +0000
+Message-ID: <475755.r3646748538@nixpkgs.nixlore.dev>
+In-Reply-To: <475755@nixpkgs.nixlore.dev>
+References: <475755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475736#issuecomment-3732471759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475755#pullrequestreview-3646748538
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenz wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: lorenz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lorenz is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
