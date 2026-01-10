@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rrrnld" <rrrnld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.97.1 -> 1.97.2
-Date: Sat, 10 Jan 2026 22:16:42 +0000
-Message-ID: <478666.c3733621043@nixpkgs.nixlore.dev>
-In-Reply-To: <478666@nixpkgs.nixlore.dev>
-References: <478666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-chickadee: ensure `chickadee` binary can resolve dynamic libaries via `LD_LIBARY_PATH`
+Date: Sat, 10 Jan 2026 22:17:13 +0000
+Message-ID: <478696.rc2679030127@nixpkgs.nixlore.dev>
+In-Reply-To: <478696.rc2678986634@nixpkgs.nixlore.dev>
+References: <478696@nixpkgs.nixlore.dev> <478696.rc2678986634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478666#issuecomment-3733621043
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478696#discussion_r2679030127
+X-GitHub-Login: rrrnld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lelgenio wants to merge this PR.
+> diff --git a/pkgs/by-name/gu/guile-chickadee/package.nix b/pkgs/by-name/gu/guile-chickadee/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lelgenio is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@pancaek you're right! this is not something i introduced, but i removed both redundant var declarations in https://github.com/NixOS/nixpkgs/pull/478696/commits/556d3eb4fdec42e5218c0d466b498c9b54682b8b.
