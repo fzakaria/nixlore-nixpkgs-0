@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gei: 1.23.0 -> 1.26.0
-Date: Sat, 10 Jan 2026 02:49:56 +0000
-Message-ID: <470984.merged.1768013396@nixpkgs.nixlore.dev>
-In-Reply-To: <470984@nixpkgs.nixlore.dev>
-References: <470984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/oauth2-proxy: require secrets be put in files
+Date: Sat, 10 Jan 2026 05:04:36 +0000
+Message-ID: <470783.rc2678327767@nixpkgs.nixlore.dev>
+In-Reply-To: <470783.patch.0f7f3caa32a7@nixpkgs.nixlore.dev>
+References: <470783@nixpkgs.nixlore.dev> <470783.patch.0f7f3caa32a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470984
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470783#discussion_r2678327767
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d059481acb2b2a71ebe1b4031d4ea5e5c764e21d.
+> diff --git a/nixos/modules/services/security/oauth2-proxy.nix b/nixos/modules/services/security/oauth2-proxy.nix
+> @@ -181,6 +183,15 @@ in
+>        '';
+>      };
+>  
+> +    clientSecretFile = lib.mkOption {
+> +      type = lib.types.nullOr lib.types.path;
+> +      default = null;
+> +      description = ''
+> +        Alternative to `clientSecret`: path to a file containing the OAuth Client Secret.
+
+```suggestion
+        Alternative to `clientSecret` and `keyFile`: path to a file containing the OAuth Client Secret.
+```
