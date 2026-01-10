@@ -1,61 +1,48 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] keycloak.plugins: use tag instead of rev
-Date: Sat, 10 Jan 2026 23:22:30 +0000
-Message-ID: <478864.patch.b73b32f73ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] keycloak.plugins: throw on unsupported platforms
+Date: Sat, 10 Jan 2026 23:22:31 +0000
+Message-ID: <478864.patch.8f64f716ca74@nixpkgs.nixlore.dev>
 In-Reply-To: <478864@nixpkgs.nixlore.dev>
 References: <478864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478864/commits/b73b32f73ab61256ceede8fdd0222a3d18b1f0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478864/commits/8f64f716ca748f9abf61bbcd5256c8ddc5815204
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-(cherry picked from commit 7b6ad04342f34d551aeae3a08e9fe7919d0f419c)
+(cherry picked from commit 3d00fdf5d7290167b3d351152d7a9a3700d3b79a)
 ---
- pkgs/by-name/ke/keycloak/keycloak-discord/default.nix           | 2 +-
- .../ke/keycloak/keycloak-remember-me-authenticator/default.nix  | 2 +-
- .../ke/keycloak/scim-keycloak-user-storage-spi/default.nix      | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ke/keycloak/keycloak-discord/default.nix     | 3 ++-
+ pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-index be305b2ffd15..7e43e863d8bb 100644
+index 7e43e863d8bb..0e85c71c99a7 100644
 --- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
 +++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-@@ -11,7 +11,7 @@ maven.buildMavenPackage rec {
-   src = fetchFromGitHub {
-     owner = "wadahiro";
-     repo = "keycloak-discord";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-BA7x28k/aMI3VPQmEgNhKD9N34DdYqadAD/m4cxLSYg=";
-   };
+@@ -24,7 +24,8 @@ maven.buildMavenPackage rec {
+         "x86_64-linux" = "sha256-uhm++MGgTN32/xbHNd+Z3Hes9Q5tl8ztIQ92LxMWKjg=";
+       };
+     in
+-    mvnHashes.${stdenv.hostPlatform.system};
++    mvnHashes.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix
-index a0e810f7ade2..bfca258c77d6 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix
-@@ -10,7 +10,7 @@ maven.buildMavenPackage rec {
-   src = fetchFromGitHub {
-     owner = "Herdo";
-     repo = "keycloak-remember-me-authenticator";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-zIFWbv02wbf3D6Weyc8N4YM+fFFxnve0ti5yS52KN3c=";
-   };
+   installPhase = ''
+     runHook preInstall
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
+index 2b7e478215d9..7ae12fc8023a 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
+@@ -24,7 +24,8 @@ maven.buildMavenPackage rec {
+         "x86_64-linux" = "sha256-oHMkzXHR4mETH6VsxhFuap3AcjvTXytNkKlLY/mzT3g=";
+       };
+     in
+-    mvnHashes.${stdenv.hostPlatform.system};
++    mvnHashes.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-diff --git a/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix b/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix
-index 3be683858f69..63ce83c62778 100644
---- a/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix
-+++ b/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix
-@@ -10,7 +10,7 @@ maven.buildMavenPackage rec {
-   src = fetchFromGitHub {
-     owner = "justin-stephenson";
-     repo = "scim-keycloak-user-storage-spi";
--    rev = version;
-+    tag = version;
-     hash = "sha256-xEnYblL5lxs1pebxGy4pXiZrMJT0KwIZqB4dztRyz/A=";
-   };
- 
+   installPhase = ''
+     runHook preInstall
