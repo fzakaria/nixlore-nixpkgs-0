@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_vaultwarden_1.34.3_=E2=86=92_1.35.1?=
-Date: Sat, 10 Jan 2026 07:05:06 +0000
-Message-ID: <478632.c3731979441@nixpkgs.nixlore.dev>
-In-Reply-To: <478632@nixpkgs.nixlore.dev>
-References: <478632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] tyrolienne: 1.1.0 -> 1.2.0, add darwin support
+Date: Sat, 10 Jan 2026 07:06:40 +0000
+Message-ID: <478656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478632#issuecomment-3731979441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478656
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#478655
+Bot-based backport to `release-25.11`, triggered by a label in #477888.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478656
+base-commit: d03088749a110d52a4739348f39a63f84bb0be14
