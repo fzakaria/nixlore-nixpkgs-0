@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
-Date: Sat, 10 Jan 2026 12:38:11 +0000
-Message-ID: <478575.rc2678623438@nixpkgs.nixlore.dev>
-In-Reply-To: <478575.patch.f55d624a637f@nixpkgs.nixlore.dev>
-References: <478575@nixpkgs.nixlore.dev> <478575.patch.f55d624a637f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.211.1 -> 0.300.3
+Date: Sat, 10 Jan 2026 12:39:05 +0000
+Message-ID: <478712.c3732586735@nixpkgs.nixlore.dev>
+In-Reply-To: <478712@nixpkgs.nixlore.dev>
+References: <478712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678623438
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478712#issuecomment-3732586735
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-> @@ -6,82 +6,63 @@
-> [...]
-> -      plugins = callPackage ../plugins/tests.nix { ideName = pname; };
-> -    };
-> -  };
-> -
-> -  meta = meta // {
-> -    teams = [ lib.teams.jetbrains ];
-> -  };
-> +      meta = (lib.optionalAttrs (args ? meta) args.meta) // {
-
-Same feedback(s) as the other `meta`
+Created an issue report https://github.com/evcc-io/evcc/issues/26587
