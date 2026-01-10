@@ -1,125 +1,56 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] xorg/overrides.nix, top-leve/splice.nix: support xorg aliases for packages that still exists in xorg namespace
-Date: Sat, 10 Jan 2026 11:10:30 +0000
-Message-ID: <478700.patch.81f37befb1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <478700@nixpkgs.nixlore.dev>
-References: <478700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf_33: 33.2 -> 33.3
+Date: Sat, 10 Jan 2026 11:11:47 +0000
+Message-ID: <478701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478700/commits/81f37befb1f2a5d660ad10a82930cb6dcab17e01
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478701
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 47 +++++++++++++++++++++--------
- pkgs/top-level/splice.nix           | 31 +++++++++----------
- 2 files changed, 48 insertions(+), 30 deletions(-)
+## Things done
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 8778b47193fb..546bd73378e3 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -103,21 +103,8 @@ self: super:
- # deprecate some packages
- // lib.optionalAttrs config.allowAliases {
-   # keep-sorted start
--  appres = lib.warnOnInstantiate "appres has been removed from xorg namespace, use pkgs.appres instead" pkgs.appres; # added 2026-01-10
--  bdftopcf = lib.warnOnInstantiate "bdftopcf has been removed from xorg namespace, use pkgs.bdftopcf instead" pkgs.bdftopcf; # added 2026-01-10
--  bitmap = lib.warnOnInstantiate "bitmap has been removed from xorg namespace, use pkgs.bitmap instead" pkgs.bitmap; # added 2026-01-10
--  editres = lib.warnOnInstantiate "editres has been removed from xorg namespace, use pkgs.editres instead" pkgs.editres; # added 2026-01-10
-   fontbitstreamspeedo = throw "Bitstream Speedo is an obsolete font format that hasn't been supported by Xorg since 2005"; # added 2025-09-24
-   libXtrap = throw "XTrap was a proposed X11 extension that hasn't been in Xorg since X11R6 in 1994, it is deprecated and archived upstream."; # added 2025-12-13
--  fonttosfnt = lib.warnOnInstantiate "fonttosfnt has been removed from xorg namespace, use pkgs.fonttosfnt instead" pkgs.fonttosfnt; # added 2026-01-10
--  gccmakedep = lib.warnOnInstantiate "gccmakedep has been removed from xorg namespace, use pkgs.gccmakedep instead" pkgs.gccmakedep; # added 2026-01-10
--  iceauth = lib.warnOnInstantiate "iceauth has been removed from xorg namespace, use pkgs.iceauth instead" pkgs.iceauth; # added 2026-01-10
--  ico = lib.warnOnInstantiate "ico has been removed from xorg namespace, use pkgs.ico instead" pkgs.ico; # added 2026-01-10
--  imake = lib.warnOnInstantiate "imake has been removed from xorg namespace, use pkgs.imake instead" pkgs.imake; # added 2026-01-10
--  libdmx = lib.warnOnInstantiate "libdmx has been removed from xorg namespace, use pkgs.libdmx instead" pkgs.libdmx; # added 2026-01-10
--  libfontenc = lib.warnOnInstantiate "libfontenc has been removed from xorg namespace, use pkgs.libfontenc instead" pkgs.libfontenc; # added 2026-01-10
--  libpciaccess = lib.warnOnInstantiate "libpciaccess has been removed from xorg namespace, use pkgs.libpciaccess instead" pkgs.libpciaccess; # added 2026-01-10
--  luit = lib.warnOnInstantiate "luit has been removed from xorg namespace, use pkgs.luit instead" pkgs.luit; # added 2026-01-10
-   xf86videoglide = throw "The Xorg Glide video driver has been archived upstream due to being obsolete"; # added 2025-12-13
-   xf86videoglint = throw ''
-     The Xorg GLINT/Permedia video driver has been broken since xorg 21.
-@@ -128,3 +115,37 @@ self: super:
-   xtrap = throw "XTrap was a proposed X11 extension that hasn't been in Xorg since X11R6 in 1994, it is deprecated and archived upstream."; # added 2025-12-13
-   # keep-sorted end
- }
-+
-+# Packages moved to top-level (pkgs/by-name). These aliases provide a clear
-+# error message when someone explicitly uses xorg.X. They are excluded from
-+# pkgsForCall merge in splice.nix via the deprecatedAliases list.
-+// (
-+  let
-+    # added 2026-01-10
-+    movedToToplevel = [
-+      "appres"
-+      "bdftopcf"
-+      "bitmap"
-+      "editres"
-+      "fonttosfnt"
-+      "gccmakedep"
-+      "iceauth"
-+      "ico"
-+      "imake"
-+      "libdmx"
-+      "libfontenc"
-+      "libpciaccess"
-+      "luit"
-+    ];
-+  in
-+  lib.optionalAttrs config.allowAliases (
-+    lib.genAttrs movedToToplevel (
-+      name:
-+      lib.warnOnInstantiate "${name} has been removed from xorg namespace, use pkgs.${name} instead"
-+        pkgs.${name}
-+    )
-+  )
-+  // {
-+    deprecatedAliases = movedToToplevel;
-+  }
-+)
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 66721e3bee56..b51f19f5eb88 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -106,23 +106,20 @@ let
-         ;
-     };
- 
--  splicedPackagesWithXorg =
--    splicedPackages
--    // removeAttrs splicedPackages.xorg [
--      "callPackage"
--      "newScope"
--      "overrideScope"
--      "packages"
--    ];
--
--  packagesWithXorg =
--    pkgs
--    // removeAttrs pkgs.xorg [
--      "callPackage"
--      "newScope"
--      "overrideScope"
--      "packages"
--    ];
-+  # Attributes to exclude when merging xorg into pkgsForCall.
-+  # deprecatedAliases are packages moved to by-name that are still present in xorg namespace.
-+  xorgExcludedAttrs = [
-+    "callPackage"
-+    "deprecatedAliases"
-+    "newScope"
-+    "overrideScope"
-+    "packages"
-+  ]
-+  ++ (splicedPackages.xorg.deprecatedAliases or [ ]);
-+
-+  splicedPackagesWithXorg = splicedPackages // removeAttrs splicedPackages.xorg xorgExcludedAttrs;
-+
-+  packagesWithXorg = pkgs // removeAttrs pkgs.xorg xorgExcludedAttrs;
- 
-   pkgsForCall = if actuallySplice then splicedPackagesWithXorg else packagesWithXorg;
- 
+Diff: https://github.com/protocolbuffers/protobuf/compare/v33.2...v33.3
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v33.3
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478701
+base-commit: f57fd108e9b4df150ff8affa7c99b87cce17ecd9
