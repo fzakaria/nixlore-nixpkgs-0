@@ -1,21 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/nix: clarify relation to Nix team
-Date: Sat, 10 Jan 2026 22:32:50 +0000
-Message-ID: <478834.c3733632495@nixpkgs.nixlore.dev>
-In-Reply-To: <478834@nixpkgs.nixlore.dev>
-References: <478834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.1 -> 0.5.2
+Date: Sat, 10 Jan 2026 22:33:08 +0000
+Message-ID: <478759.c3733632692@nixpkgs.nixlore.dev>
+In-Reply-To: <478759@nixpkgs.nixlore.dev>
+References: <478759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478834#issuecomment-3733632495
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478759#issuecomment-3733632692
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This team was flagged as apparently having external membership criteria.
+> > This would be a good time to also update `buildFeatures` to match upstream and to fix #474916
 > 
-> Hm, what's the reasoning behind that? I'm not sure what criteria that would be.
+> im currently in talks with the devs if the custom rocksdb is needed. if not it might be possible to remove the whole thing, after which we could just use the default features
 
-The comment above `lib.teams.nix` clearly said that the membership criterium for the Nixpkgs team is membership in the @NixOS/nix-team right now. And that team is managed externally (to Nixpkgs). If it was managed internally to Nixpkgs, essentially every committer could appoint new members to the team (by merging their addition). This is not the case for the @NixOS/nix-team.
+so after some discussion it seems that rocksdb has a bug that upstream doesnt fix which is why they maintain their own version.
 
-Hopefully that clarifies why the @NixOS/nix-team is considered to have "external membership criteria"?
+@nyabinary
+#474916 would probably be resolved by just using the default flags which would include io_uring (which in turn would break darwin). i doubt that anybody runs continuwuity on darwin though. i also dont know how much the "systemd" buildFeature is compatible with darwin.
