@@ -1,51 +1,24 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.12
-Date: Sat, 10 Jan 2026 23:06:26 +0000
-Message-ID: <478846.c3733662164@nixpkgs.nixlore.dev>
-In-Reply-To: <478846@nixpkgs.nixlore.dev>
-References: <478846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.1 -> 0.5.2
+Date: Sat, 10 Jan 2026 23:08:24 +0000
+Message-ID: <478759.c3733663701@nixpkgs.nixlore.dev>
+In-Reply-To: <478759@nixpkgs.nixlore.dev>
+References: <478759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478846#issuecomment-3733662164
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478759#issuecomment-3733663701
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > > This would be a good time to also update `buildFeatures` to match upstream and to fix #474916
+> > 
+> > 
+> > im currently in talks with the devs if the custom rocksdb is needed. if not it might be possible to remove the whole thing, after which we could just use the default features
+> 
+> so after some discussion it seems that rocksdb has a bug that upstream doesnt fix which is why they maintain their own version.
+> 
+> @nyabinary #474916 would probably be resolved by just using the default flags which would include io_uring (which in turn would break darwin). i doubt that anybody runs continuwuity on darwin though. i also dont know how much the "systemd" buildFeature is compatible with darwin.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 478846`
-Commit: [`2f7d41c51088a313009236ddbc621f19ab7c9b81`](https://github.com/NixOS/nixpkgs/commit/2f7d41c51088a313009236ddbc621f19ab7c9b81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f7d41c51088a313009236ddbc621f19ab7c9b81..pull/478846/head))
-Merge: [`81bb5bf8720cfd2ab8d6369bafc26800654287c2`](https://github.com/NixOS/nixpkgs/commit/81bb5bf8720cfd2ab8d6369bafc26800654287c2)
-
-Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/20885639745
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode-desktop
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- opencode-desktop
+Well yeah the main reason I made io_uring optional though is that some people would rather not have it, whether for security reasons or whatever. Is there any other way to keep it but updated the flags?
