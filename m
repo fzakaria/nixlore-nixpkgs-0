@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-cli: 2.0.6 -> 2.0.7
-Date: Sat, 10 Jan 2026 22:03:17 +0000
-Message-ID: <478827.c3733602229@nixpkgs.nixlore.dev>
-In-Reply-To: <478827@nixpkgs.nixlore.dev>
-References: <478827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Sat, 10 Jan 2026 22:04:15 +0000
+Message-ID: <478575.rc2679018909@nixpkgs.nixlore.dev>
+In-Reply-To: <478575.rc2678717551@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev> <478575.rc2678717551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478827#issuecomment-3733602229
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2679018909
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
+> @@ -6,82 +6,63 @@
+> [...]
+> -  productShort ? product,
+> -  meta,
+> +lib.extendMkDerivation {
+> +  constructDrv = mkJetBrainsProductCore;
+>  
+> -  libdbm,
+> -  fsnotifier,
+> +  extendDrvArgs =
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages.
+In part, that's kinda my point. Are these args handled here, by the base builder, or both?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+IMO, whichever function is _using_ the args should be the one that a) _declares_ the arg and b) decides whether to _propagate or exclude_ it from the call to its underlying builder.
