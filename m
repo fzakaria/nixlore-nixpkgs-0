@@ -1,19 +1,15 @@
-From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmlgui: Fix GCC 15 compat
-Date: Sat, 10 Jan 2026 10:34:02 +0000
-Message-ID: <478164.r3646696747@nixpkgs.nixlore.dev>
-In-Reply-To: <478164@nixpkgs.nixlore.dev>
-References: <478164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-unstable: 3.2.9-unstable-2026-01-03 -> 3.2.10-unstable-2026-01-06
+Date: Sat, 10 Jan 2026 10:35:43 +0000
+Message-ID: <478350.merged.1768041343@nixpkgs.nixlore.dev>
+In-Reply-To: <478350@nixpkgs.nixlore.dev>
+References: <478350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478164#pullrequestreview-3646696747
-X-GitHub-Login: MaxWipfli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Patches already merged upstream should be fetched instead of vendored.
-
-Also, I suggest adding a comment to explain when these patches can be removed (next upstream release, I suppose?).
+Merged into master as f75fe7131ebd5b0cea52d2dc9d9be8423455fa1e.
