@@ -1,33 +1,27 @@
-From: "eihqnh" <eihqnh@outlook.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graalvm-ce: do not move the JDK `release` file to `share/`
-Date: Sat, 10 Jan 2026 21:17:43 +0000
-Message-ID: <478822.patch.4200c878a778@nixpkgs.nixlore.dev>
-In-Reply-To: <478822@nixpkgs.nixlore.dev>
-References: <478822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] teams/iog: handle team with external membership
+Date: Sat, 10 Jan 2026 21:17:49 +0000
+Message-ID: <478823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478822/commits/4200c878a778874a3d97daff473d69106682a3dc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478823
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8959c385c53697fac2e77eef6322b370fa66c12)
----
- .../compilers/graalvm/community-edition/buildGraalvm.nix       | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index 3ebd4398c87a..eb1d3d5410ee 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -172,7 +172,8 @@ let
- 
-           mkdir -p $out/share
-           # move files in $out like LICENSE.txt
--          find $out/ -maxdepth 1 -type f -exec mv {} $out/share \;
-+          # NOTE: The `release` file must be located at $JAVA_HOME/release
-+          find $out/ -maxdepth 1 -type f ! -name release -exec mv {} $out/share \;
-           # symbolic link to $out/lib/svm/LICENSE_NATIVEIMAGE.txt
-           rm -f $out/LICENSE_NATIVEIMAGE.txt
- 
+We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
+
+@cleverca22 @disassembler @manveru 
+
+This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
+
+- Redistribute members to maintainer lists of individual packages per their request.
+- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
+- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478823
+base-commit: 359411d3d4a0e9dcdb379a46b4ed149225f4eb27
