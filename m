@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: add hyprland-uwsm to passthru.providedSessions
-Date: Sat, 10 Jan 2026 04:20:06 +0000
-Message-ID: <478472.merged.1768018806@nixpkgs.nixlore.dev>
-In-Reply-To: <478472@nixpkgs.nixlore.dev>
-References: <478472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: disable automatic updates
+Date: Sat, 10 Jan 2026 04:21:50 +0000
+Message-ID: <478524.r3646428963@nixpkgs.nixlore.dev>
+In-Reply-To: <478524@nixpkgs.nixlore.dev>
+References: <478524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478472
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478524#pullrequestreview-3646428963
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f21b52639c3dcf4a47dc63ba697f49a3b69442a4.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
