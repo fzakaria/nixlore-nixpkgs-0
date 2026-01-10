@@ -1,51 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svu: add shell completions
-Date: Sat, 10 Jan 2026 12:09:27 +0000
-Message-ID: <478490.c3732526489@nixpkgs.nixlore.dev>
-In-Reply-To: <478490@nixpkgs.nixlore.dev>
-References: <478490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpris: 1.1 -> 1.2
+Date: Sat, 10 Jan 2026 12:15:29 +0000
+Message-ID: <478494.c3732539614@nixpkgs.nixlore.dev>
+In-Reply-To: <478494@nixpkgs.nixlore.dev>
+References: <478494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478490#issuecomment-3732526489
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478494#issuecomment-3732539614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SchweGELBin wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: SchweGELBin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchweGELBin is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 478490`
-Commit: [`ac06c1de436370299766f770ad27699e1738bb8a`](https://github.com/NixOS/nixpkgs/commit/ac06c1de436370299766f770ad27699e1738bb8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac06c1de436370299766f770ad27699e1738bb8a..pull/478490/head))
-Merge: [`e01911a8bc1ad3abdd952cb70a19cb5ca65d5961`](https://github.com/NixOS/nixpkgs/commit/e01911a8bc1ad3abdd952cb70a19cb5ca65d5961)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20877960957
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- svu
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- svu
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- svu
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- svu
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
