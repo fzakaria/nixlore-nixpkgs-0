@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] smoked-salmon: init at 0.9.7.4
-Date: Sat, 10 Jan 2026 21:20:20 +0000
-Message-ID: <476193.merged.1768080020@nixpkgs.nixlore.dev>
-In-Reply-To: <476193@nixpkgs.nixlore.dev>
-References: <476193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.13.0 -> 2.13.2
+Date: Sat, 10 Jan 2026 22:31:06 +0000
+Message-ID: <476327.c3733631323@nixpkgs.nixlore.dev>
+In-Reply-To: <476327@nixpkgs.nixlore.dev>
+References: <476327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476327#issuecomment-3733631323
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e7c86e2f10b92f01954095aed3f5cba58af850c4.
+@NixOS/nixpkgs-merge-bot merge
