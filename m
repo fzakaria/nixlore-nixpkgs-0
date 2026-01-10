@@ -1,27 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] teams/redcodelabs: handle team with external membership
-Date: Sat, 10 Jan 2026 23:00:02 +0000
-Message-ID: <478849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: drop wr0belj
+Date: Sat, 10 Jan 2026 23:00:03 +0000
+Message-ID: <478849.patch.9664e08e4b19@nixpkgs.nixlore.dev>
+In-Reply-To: <478849@nixpkgs.nixlore.dev>
+References: <478849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478849/commits/9664e08e4b19d76cd6f7bbebfd5044c966fe3282
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@unrooted @wr0belj @wintrmvte
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
+Was added in 2021, but never had any activity in Nixpkgs. Dropping
+according to the maintainer guidelines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478849
-base-commit: 716ce36d516db80162b8936f61aefa0d9925b81c
+ maintainers/maintainer-list.nix | 6 ------
+ maintainers/team-list.nix       | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 29df4d5cdc6d..463aec5cc7d8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28532,12 +28532,6 @@
+     github = "wrrrzr";
+     githubId = 161970349;
+   };
+-  wr0belj = {
+-    name = "Jakub Wróbel";
+-    email = "wrobel.jakub@protonmail.com";
+-    github = "wr0belj";
+-    githubId = 40501814;
+-  };
+   wr7 = {
+     name = "wr7";
+     email = "d-wr7@outlook.com";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 7b95a1030df9..7adf797dd7cb 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -861,7 +861,6 @@ with lib.maintainers;
+   redcodelabs = {
+     members = [
+       unrooted
+-      wr0belj
+       wintrmvte
+     ];
+     scope = "Maintain Red Code Labs related packages and modules.";
