@@ -1,62 +1,143 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] onnxruntime: remove unnecessary nvcc-gsl.patch
-Date: Sat, 10 Jan 2026 22:26:26 +0000
-Message-ID: <478840.patch.fb1d8dc060e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.rembg: 2.0.69 -> 2.0.72
+Date: Sat, 10 Jan 2026 22:26:27 +0000
+Message-ID: <478840.patch.c2526df7d550@nixpkgs.nixlore.dev>
 In-Reply-To: <478840@nixpkgs.nixlore.dev>
 References: <478840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478840/commits/fb1d8dc060e31be92b849e8c805acb38096f2a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478840/commits/c2526df7d550420a52b1857efdea49fdbce73abb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onnxruntime/nvcc-gsl.patch | 20 --------------------
- pkgs/by-name/on/onnxruntime/package.nix    |  5 -----
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/by-name/on/onnxruntime/nvcc-gsl.patch
+Diff: https://github.com/danielgatis/rembg/compare/v2.0.69...v2.0.72
 
-diff --git a/pkgs/by-name/on/onnxruntime/nvcc-gsl.patch b/pkgs/by-name/on/onnxruntime/nvcc-gsl.patch
-deleted file mode 100644
-index 11127d93e1ce..000000000000
---- a/pkgs/by-name/on/onnxruntime/nvcc-gsl.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/cmake/external/onnxruntime_external_deps.cmake b/cmake/external/onnxruntime_external_deps.cmake
--index ebf20ab21b..2aa5d9e908 100644
----- a/cmake/external/onnxruntime_external_deps.cmake
--+++ b/cmake/external/onnxruntime_external_deps.cmake
--@@ -403,15 +403,6 @@ if (CPUINFO_SUPPORTED)
-- endif()
-- 
-- if(onnxruntime_USE_CUDA)
---  onnxruntime_fetchcontent_declare(
---    GSL
---    URL ${DEP_URL_microsoft_gsl}
---    URL_HASH SHA1=${DEP_SHA1_microsoft_gsl}
---    PATCH_COMMAND ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 < ${PROJECT_SOURCE_DIR}/patches/gsl/1064.patch
---    EXCLUDE_FROM_ALL
---    FIND_PACKAGE_ARGS 4.0 NAMES Microsoft.GSL
---  )
---else()
--   onnxruntime_fetchcontent_declare(
--     GSL
--     URL ${DEP_URL_microsoft_gsl}
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index bd9e9242239b..3e7b182813af 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -103,11 +103,6 @@ effectiveStdenv.mkDerivation rec {
-     # https://github.com/microsoft/onnxruntime/pull/15661
-     # https://github.com/microsoft/onnxruntime/pull/20509
-     ./cpuinfo-logging.patch
--  ]
--  ++ lib.optionals cudaSupport [
--    # We apply the referenced 1064.patch ourselves to our nix dependency.
--    #  FIND_PACKAGE_ARGS for CUDA was added in https://github.com/microsoft/onnxruntime/commit/87744e5 so it might be possible to delete this patch after upgrading to 1.17.0
--    ./nvcc-gsl.patch
+Changelog: https://github.com/danielgatis/rembg/releases/tag/v2.0.72
+---
+ .../python-modules/rembg/default.nix          | 53 +++++++++++++------
+ 1 file changed, 37 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rembg/default.nix b/pkgs/development/python-modules/rembg/default.nix
+index 089f0516f1d5..58652d3d6d0f 100644
+--- a/pkgs/development/python-modules/rembg/default.nix
++++ b/pkgs/development/python-modules/rembg/default.nix
+@@ -2,16 +2,15 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
+-  wheel,
+-  versionCheckHook,
+-  withCli ? false,
++
++  # build-system
++  poetry-core,
++  poetry-dynamic-versioning,
+ 
+   # dependencies
+   jsonschema,
+   numpy,
+   onnxruntime,
+-  opencv-python-headless,
+   pillow,
+   pooch,
+   pymatting,
+@@ -27,31 +26,44 @@
+   filetype,
+   gradio,
+   python-multipart,
++  sniffio,
+   uvicorn,
+   watchdog,
++
++  # tests
++  versionCheckHook,
++
++  withCli ? false,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "rembg";
+-  version = "2.0.69";
++  version = "2.0.72";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "danielgatis";
+     repo = "rembg";
+-    tag = "v${version}";
+-    hash = "sha256-9Ncs1DHPG3ouU5yFyeH0M2ZCQ9yHqJhVjkDO8fNSqIg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KYpqRuC7EjgH0UqgIoMaeHF3oQSI87j6J3bcqU+43Wo=";
+   };
+ 
++  env.POETRY_DYNAMIC_VERSIONING_BYPASS = finalAttrs.version;
++
+   build-system = [
+-    setuptools
+-    wheel
++    poetry-core
++    poetry-dynamic-versioning
    ];
  
-   nativeBuildInputs = [
++  pythonRelaxDeps = [
++    "jsonschema"
++    "pillow"
++    "pymatting"
++    "scikit-image"
++  ];
+   dependencies = [
+     jsonschema
+     numpy
+-    opencv-python-headless
+     onnxruntime
+     pillow
+     pooch
+@@ -60,7 +72,7 @@ buildPythonPackage rec {
+     scipy
+     tqdm
+   ]
+-  ++ lib.optionals withCli optional-dependencies.cli;
++  ++ lib.optionals withCli finalAttrs.passthru.optional-dependencies.cli;
+ 
+   optional-dependencies = {
+     cli = [
+@@ -71,6 +83,7 @@ buildPythonPackage rec {
+       filetype
+       gradio
+       python-multipart
++      sniffio
+       uvicorn
+       watchdog
+     ];
+@@ -83,16 +96,24 @@ buildPythonPackage rec {
+   postInstall = lib.optionalString (!withCli) "rm -r $out/bin";
+ 
+   # not running python tests, as they require network access
+-  nativeCheckInputs = lib.optionals withCli [ versionCheckHook ];
++  nativeCheckInputs = lib.optionals withCli [
++    versionCheckHook
++  ];
++  versionCheckKeepEnvironment = [
++    # Otherwise, fail with:
++    # RuntimeError: cannot cache function '_make_tree': no locator available for file
++    # '{{storeDir}}/lib/python3.13/site-packages/pymatting/util/kdtree.py'
++    "NUMBA_CACHE_DIR"
++  ];
+ 
+   pythonImportsCheck = [ "rembg" ];
+ 
+   meta = {
+     description = "Tool to remove background from images";
+     homepage = "https://github.com/danielgatis/rembg";
+-    changelog = "https://github.com/danielgatis/rembg/releases/tag/${src.tag}";
++    changelog = "https://github.com/danielgatis/rembg/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ defelo ];
+     mainProgram = "rembg";
+   };
+-}
++})
