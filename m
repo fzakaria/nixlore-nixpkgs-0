@@ -1,56 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf_33: 33.2 -> 33.3
-Date: Sat, 10 Jan 2026 11:11:47 +0000
-Message-ID: <478701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf_33: 33.2 -> 33.3
+Date: Sat, 10 Jan 2026 11:11:48 +0000
+Message-ID: <478701.patch.e47388e6ef3d@nixpkgs.nixlore.dev>
+In-Reply-To: <478701@nixpkgs.nixlore.dev>
+References: <478701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478701/commits/e47388e6ef3dad1136bcb5f5482489d083395b3e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Diff: https://github.com/protocolbuffers/protobuf/compare/v33.2...v33.3
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v33.3
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/protobuf/33.nix     | 4 ++--
+ pkgs/development/python-modules/protobuf/6.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478701
-base-commit: f57fd108e9b4df150ff8affa7c99b87cce17ecd9
+diff --git a/pkgs/development/libraries/protobuf/33.nix b/pkgs/development/libraries/protobuf/33.nix
+index dec1aa836ed8..3945cf75cc8a 100644
+--- a/pkgs/development/libraries/protobuf/33.nix
++++ b/pkgs/development/libraries/protobuf/33.nix
+@@ -2,8 +2,8 @@
+ 
+ callPackage ./generic.nix (
+   {
+-    version = "33.2";
+-    hash = "sha256-SguWBa9VlE15C+eLzcqqusVLgx9kDyPXwYImSE75HCM=";
++    version = "33.3";
++    hash = "sha256-why+EKsH19jSj6LmlUySidx6shbvpItVjWq5deH3EXw=";
+   }
+   // args
+ )
+diff --git a/pkgs/development/python-modules/protobuf/6.nix b/pkgs/development/python-modules/protobuf/6.nix
+index 16e959977440..5c601b531683 100644
+--- a/pkgs/development/python-modules/protobuf/6.nix
++++ b/pkgs/development/python-modules/protobuf/6.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "protobuf";
+-  version = "6.33.2";
++  version = "6.33.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Vtw3DJH7uKyFvBNYLJ43NWlmiikKouZqWQwqDTXdueQ=";
++    hash = "sha256-yHlN6+tAKWP93/QaWV4fZJvNdmFrpWyDVkXKtFOegQ4=";
+   };
+ 
+   build-system = [ setuptools ];
