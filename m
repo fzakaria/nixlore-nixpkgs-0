@@ -1,25 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: add comments for patches
-Date: Fri, 09 Jan 2026 15:37:06 +0000
-Message-ID: <469913.rc2676649623@nixpkgs.nixlore.dev>
-In-Reply-To: <469913.rc2676454919@nixpkgs.nixlore.dev>
-References: <469913@nixpkgs.nixlore.dev> <469913.rc2676454919@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 03:04:41 +0000
+Message-ID: <469913.r3646392362@nixpkgs.nixlore.dev>
+In-Reply-To: <469913@nixpkgs.nixlore.dev>
+References: <469913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469913#discussion_r2676649623
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469913#pullrequestreview-3646392362
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
-> @@ -34,10 +34,42 @@ assert (enableCrypt -> (libxcrypt != null));
->  let
->    crossCompiling = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
->    commonPatches = [
-> +    # Do not look in /usr etc. for dependencies.
->      ./no-sys-dirs.patch
->    ]
-> -  ++ lib.optional stdenv.hostPlatform.isSunOS ./ld-shared.patch
+Approved.
 
-Don't know how that happened, will fix :sweat_smile:
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
