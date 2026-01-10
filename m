@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20251125-unstable-2025-12-18 -> 20260110
-Date: Sat, 10 Jan 2026 20:32:49 +0000
-Message-ID: <478792.merged.1768077169@nixpkgs.nixlore.dev>
-In-Reply-To: <478792@nixpkgs.nixlore.dev>
-References: <478792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/c3d2: handle team with external membership
+Date: Sat, 10 Jan 2026 20:33:14 +0000
+Message-ID: <478787.c3733494638@nixpkgs.nixlore.dev>
+In-Reply-To: <478787@nixpkgs.nixlore.dev>
+References: <478787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478792
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478787#issuecomment-3733494638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 396b7feed3b1de8972ad5dea58becac89822fd5c.
+Take it with a laugh
+
+https://github.com/user-attachments/assets/620b9ce1-369a-4fb6-9a6e-c308b390167d
