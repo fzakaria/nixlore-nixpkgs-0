@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Cinnamon updates 2026-01-09
-Date: Sat, 10 Jan 2026 10:26:01 +0000
-Message-ID: <478420.merged.1768040761@nixpkgs.nixlore.dev>
-In-Reply-To: <478420@nixpkgs.nixlore.dev>
-References: <478420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 2.2.44 -> 2.3.29, auto-update vscodeVersion and save to sources.json
+Date: Sat, 10 Jan 2026 10:26:18 +0000
+Message-ID: <478227.merged.1768040778@nixpkgs.nixlore.dev>
+In-Reply-To: <478227@nixpkgs.nixlore.dev>
+References: <478227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478420
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478227
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 274f85519bc507ee78e75a6b7664f4279f5021c2.
+Merged into master as 0dc259d2d706ad63e4eae8e2d1c11704a30d3aa1.
