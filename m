@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] changedetection-io: add missing dependency playwright
-Date: Sat, 10 Jan 2026 15:57:00 +0000
-Message-ID: <478762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] changedetection-io: add missing dependency playwright
+Date: Sat, 10 Jan 2026 15:57:01 +0000
+Message-ID: <478762.patch.980f6bfcf506@nixpkgs.nixlore.dev>
+In-Reply-To: <478762@nixpkgs.nixlore.dev>
+References: <478762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478762/commits/980f6bfcf5068cf4f76a92a839e4731b249b5662
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467379.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bc952b946e8d12e3ba71610b5b9d0681b1928bfa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478762
-base-commit: 34e3ca93cb22c52e8340bc581885019535fafd9c
+ pkgs/by-name/ch/changedetection-io/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index 51b30a9845ba..777fb073314b 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -57,6 +57,7 @@ python3.pkgs.buildPythonApplication rec {
+       openpyxl
+       paho-mqtt
+       panzi-json-logic
++      playwright
+       pluggy
+       price-parser
+       psutil
