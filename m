@@ -1,55 +1,81 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-25.11] keycloak: add plugin, updates, and support for Unix socket auth
-Date: Sat, 10 Jan 2026 23:22:23 +0000
-Message-ID: <478864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] keycloak.plugins.keycloak-discord: 0.5.0 -> 0.6.1
+Date: Sat, 10 Jan 2026 23:22:24 +0000
+Message-ID: <478864.patch.33b7a2f2fd6c@nixpkgs.nixlore.dev>
+In-Reply-To: <478864@nixpkgs.nixlore.dev>
+References: <478864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478864/commits/33b7a2f2fd6cc8dcf99487c01801480f8b60f770
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/472219
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 26c458685cfbbdd39dc9fdaad4eafd45298e74e9)
 ---
+ .../ke/keycloak/keycloak-discord/default.nix  | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478864
-base-commit: 999ca0e5484922624254294ea1adc2b90081579e
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
+index 3394d910e605..be305b2ffd15 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
+@@ -1,32 +1,44 @@
+ {
+   stdenv,
++  maven,
+   lib,
+-  fetchurl,
++  fetchFromGitHub,
+ }:
+-
+-stdenv.mkDerivation rec {
++maven.buildMavenPackage rec {
+   pname = "keycloak-discord";
+-  version = "0.5.0";
++  version = "0.6.1";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/wadahiro/keycloak-discord/releases/download/v${version}/keycloak-discord-${version}.jar";
+-    hash = "sha256-radvUu2a6t0lbo5f/ADqy7+I/ONXB7/8pk2d1BtYzQA=";
++  src = fetchFromGitHub {
++    owner = "wadahiro";
++    repo = "keycloak-discord";
++    rev = "v${version}";
++    hash = "sha256-BA7x28k/aMI3VPQmEgNhKD9N34DdYqadAD/m4cxLSYg=";
+   };
+ 
+-  dontUnpack = true;
+-  dontBuild = true;
++  mvnHash =
++    let
++      mvnHashes = {
++        "aarch64-darwin" = "sha256-Or7VOZwz4NfDtb0kmHbbTYE/avAc+H8+Y6JPw+HGjxs=";
++        "x86_64-darwin" = "sha256-sX10vYlb2hWArTLZsPTcKYHHsPffQKtBxpcI42wcZZA=";
++        "aarch64-linux" = "sha256-I5qjhfAXPXMb+1SPG29t/IKH/zBQqdnu3U7dYSQhTL8=";
++        "x86_64-linux" = "sha256-uhm++MGgTN32/xbHNd+Z3Hes9Q5tl8ztIQ92LxMWKjg=";
++      };
++    in
++    mvnHashes.${stdenv.hostPlatform.system};
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm444 "$src" "$out/keycloak-discord-$version.jar"
++    install -Dm444 target/keycloak-discord-${version}.jar "$out/keycloak-discord-${version}.jar"
+     runHook postInstall
+   '';
+ 
+   meta = {
+     homepage = "https://github.com/wadahiro/keycloak-discord";
+-    description = "Keycloak Social Login extension for Discord";
++    description = "Keycloak Identity Provider extension for Discord";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ mkg20001 ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    maintainers = with lib.maintainers; [
++      mkg20001
++      anish
++    ];
+   };
+ }
