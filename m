@@ -1,68 +1,28 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual-fastdatatable: 0.12.0 -> 0.14.0
-Date: Sat, 10 Jan 2026 22:15:04 +0000
-Message-ID: <478837.patch.06e55ffc7418@nixpkgs.nixlore.dev>
-In-Reply-To: <478837@nixpkgs.nixlore.dev>
-References: <478837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.97.1 -> 1.97.2
+Date: Sat, 10 Jan 2026 22:16:42 +0000
+Message-ID: <478666.c3733621043@nixpkgs.nixlore.dev>
+In-Reply-To: <478666@nixpkgs.nixlore.dev>
+References: <478666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478837/commits/06e55ffc74181d8be640a1fb2836f5e688863560
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478666#issuecomment-3733621043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../textual-fastdatatable/default.nix             | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+@lelgenio wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/textual-fastdatatable/default.nix b/pkgs/development/python-modules/textual-fastdatatable/default.nix
-index 98064b9bfce1..d97f7d3730f4 100644
---- a/pkgs/development/python-modules/textual-fastdatatable/default.nix
-+++ b/pkgs/development/python-modules/textual-fastdatatable/default.nix
-@@ -2,7 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-+  pandas,
-   pyarrow,
-   pytz,
-   textual,
-@@ -15,19 +16,20 @@
- 
- buildPythonPackage rec {
-   pname = "textual-fastdatatable";
--  version = "0.12.0";
-+  version = "0.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tconbeer";
-     repo = "textual-fastdatatable";
-     tag = "v${version}";
--    hash = "sha256-aQduVFHsdAMwjJzFPqOGB5Ec16YZ9YOYnEK6Ilf96xM=";
-+    hash = "sha256-gm1h+r8rZO1/9sXoNwqVuBbv7CpZm2a3YAMHRHGg5uo=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-+    pandas
-     pyarrow
-     pytz
-     textual
-@@ -46,6 +48,11 @@ buildPythonPackage rec {
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
- 
-+  pythonRelaxDeps = [
-+    "numpy"
-+    "pyarrow"
-+  ];
-+
-   pythonImportsCheck = [ "textual_fastdatatable" ];
- 
-   disabledTestPaths = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lelgenio is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
