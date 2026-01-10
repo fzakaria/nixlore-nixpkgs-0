@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.25 -> LTS 24.26
-Date: Sat, 10 Jan 2026 16:14:50 +0000
-Message-ID: <475278.merged.1768061690@nixpkgs.nixlore.dev>
-In-Reply-To: <475278@nixpkgs.nixlore.dev>
-References: <475278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Sat, 10 Jan 2026 19:35:04 +0000
+Message-ID: <475201.rc2678924376@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.rc2674090733@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.rc2674090733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2678924376
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3eea1697fe302346dab7385ca85cebab6f3bd2ba.
+> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
+> @@ -57,13 +57,31 @@ composerInstallBuildHook() {
+> [...]
+> +      find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
+> +      chmod -R +w "${installer_path}"
+> +    fi
+> +  done
+> +
+> +  # Run this only if composer.lock is available.
+> +  # e.g., php-codesniffer doesn't need a composer.lock file.
+> +  if [[ -f "composer.lock" ]]; then
+
+So we actually have no guard for missing composer.lock :melting_face: 
+
+Yeah in that case, never mind.
