@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau-lsp: 1.59.0 -> 1.60.0
+Subject: Re: [PATCH 0/1] nextcloud31.packages.apps.recognize: 9.0.7 -> 9.0.9, 10.0.4 -> 10.0.7
 Date: Sat, 10 Jan 2026 22:40:25 +0000
-Message-ID: <478776.merged.1768084825@nixpkgs.nixlore.dev>
-In-Reply-To: <478776@nixpkgs.nixlore.dev>
-References: <478776@nixpkgs.nixlore.dev>
+Message-ID: <478798.merged.1768084825@nixpkgs.nixlore.dev>
+In-Reply-To: <478798@nixpkgs.nixlore.dev>
+References: <478798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478776
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 321f3d40a474d15615901d42496ad28f3f22dfbc.
+Merged into master as 803f0f97601305b41fadcddc8e6f30815e5887e5.
