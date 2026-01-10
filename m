@@ -1,27 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xf86-video-{amdgpu,dummy,fbdev,intel,nv,omap}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 12:04:24 +0000
-Message-ID: <478705.rc2678599969@nixpkgs.nixlore.dev>
-In-Reply-To: <478705.rc2678584856@nixpkgs.nixlore.dev>
-References: <478705@nixpkgs.nixlore.dev> <478705.rc2678584856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] zed-editor: enable cargo-nextest
+Date: Sat, 10 Jan 2026 12:04:49 +0000
+Message-ID: <478699.c3732514971@nixpkgs.nixlore.dev>
+In-Reply-To: <478699@nixpkgs.nixlore.dev>
+References: <478699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478705#discussion_r2678599969
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478699#issuecomment-3732514971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xf86-video-intel/package.nix b/pkgs/by-name/xf/xf86-video-intel/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    "--enable-tools"
-> +  ];
-> +
-> +  patches = [ ./use_crocus_and_iris.patch ];
-> +
-> +  # passthru = {
-> +  #   updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-intel-(.*)" ]; };
-> +  # };
+## `nixpkgs-review` result
 
-Adding `"--version=branch"` to the `extraArgs` list would make it do that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478699`
+Commit: `22f0c5aaa16b71e32ef891c833afd71f2ef18eea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
