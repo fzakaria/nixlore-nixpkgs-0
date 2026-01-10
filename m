@@ -1,21 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.lib: drop
-Date: Sat, 10 Jan 2026 13:57:26 +0000
-Message-ID: <462386.c3732855834@nixpkgs.nixlore.dev>
-In-Reply-To: <462386@nixpkgs.nixlore.dev>
-References: <462386@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift 5.10
+Date: Sat, 10 Jan 2026 16:57:20 +0000
+Message-ID: <462451.c3733220416@nixpkgs.nixlore.dev>
+In-Reply-To: <462451@nixpkgs.nixlore.dev>
+References: <462451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462386#issuecomment-3732855834
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462451#issuecomment-3733220416
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really care about this anymore; nixpkgs is already such a hot mess of mixing so many data types
+I do not think it is worth linking upstream gcc15 issues.
+This build failure started ~1 month before `staging` with gcc15 got to `master` (#471587) and was from `staging` before that one (#457894).
+gcc15 related problems seem to be limited to missing headers, most of which are covered by #468796. The other few should come up only if build can get further past this error.
 
-Certainly, but that's no reason to make it worse on purpose. Please revert this change.
-
-> Our lib is currently not fully evaluable in a strict eval mode, making it annoying to find stuff added in `pkgs` compared to what's from `lib`.
-
-I don't understand what this has to do with `agdaPackages.lib` extending `lib` or not. Can you elaborate?
+For this error, somebody who understands `swift`/`cc-wrapper` things would need to look at #445095, as revert of those 2 commits seems to fix it.
