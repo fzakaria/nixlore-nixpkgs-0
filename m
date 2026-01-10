@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysigma-backend-elasticsearch: 2.0.0 -> 2.0.1
-Date: Sat, 10 Jan 2026 21:00:46 +0000
-Message-ID: <478733.r3647200980@nixpkgs.nixlore.dev>
-In-Reply-To: <478733@nixpkgs.nixlore.dev>
-References: <478733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.usort: 1.1.0 -> 1.1.1
+Date: Sat, 10 Jan 2026 21:01:20 +0000
+Message-ID: <478663.r3647201171@nixpkgs.nixlore.dev>
+In-Reply-To: <478663@nixpkgs.nixlore.dev>
+References: <478663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478733#pullrequestreview-3647200980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478663#pullrequestreview-3647201171
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
