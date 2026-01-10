@@ -1,17 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: 0.80.1 -> 0.81.1
-Date: Fri, 09 Jan 2026 12:49:02 +0000
-Message-ID: <463024.r3643788139@nixpkgs.nixlore.dev>
-In-Reply-To: <463024@nixpkgs.nixlore.dev>
-References: <463024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/inputplumber: add dbus service
+Date: Sat, 10 Jan 2026 09:21:28 +0000
+Message-ID: <463014.c3732242662@nixpkgs.nixlore.dev>
+In-Reply-To: <463014@nixpkgs.nixlore.dev>
+References: <463014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463024#pullrequestreview-3643788139
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463014#issuecomment-3732242662
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>
+We might also want to change the service to the DBUS type like upstream does: https://github.com/ShadowBlip/InputPlumber/commit/b5fd18896d08a91cdb7b649409ce0cd17b5a1a83
