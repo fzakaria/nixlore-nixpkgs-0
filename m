@@ -1,19 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] tyrolienne: 1.1.0 -> 1.2.0, add darwin support
-Date: Sat, 10 Jan 2026 09:42:55 +0000
-Message-ID: <478656.r3646671674@nixpkgs.nixlore.dev>
-In-Reply-To: <478656@nixpkgs.nixlore.dev>
-References: <478656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2026.1 -> 2026.1.1
+Date: Sat, 10 Jan 2026 09:43:59 +0000
+Message-ID: <478558.merged.1768038239@nixpkgs.nixlore.dev>
+In-Reply-To: <478558@nixpkgs.nixlore.dev>
+References: <478558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478656#pullrequestreview-3646671674
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478558
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>
+Merged into master as 2cfc6ca52dcc8a92c638ccfb8561c90bd70aa176.
