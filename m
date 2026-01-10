@@ -1,29 +1,31 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] constrict: init at 25.12.1
-Date: Sat, 10 Jan 2026 12:28:47 +0000
-Message-ID: <478601.rc2678616706@nixpkgs.nixlore.dev>
-In-Reply-To: <478601.patch.6f56b0ae1783@nixpkgs.nixlore.dev>
-References: <478601@nixpkgs.nixlore.dev> <478601.patch.6f56b0ae1783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Sat, 10 Jan 2026 12:28:52 +0000
+Message-ID: <478575.rc2678616775@nixpkgs.nixlore.dev>
+In-Reply-To: <478575.patch.a6276debdd09@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev> <478575.patch.a6276debdd09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478601#discussion_r2678616706
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678616775
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/constrict/package.nix b/pkgs/by-name/co/constrict/package.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/applications/editors/jetbrains/builder/darwin.nix b/pkgs/applications/editors/jetbrains/builder/darwin.nix
+> @@ -1,57 +1,57 @@
 > [...]
-> +      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDeps}
-> +    )
-> +  '';
+> +        runHook postInstall
+> +      '';
 > +
-> +  meta = {
-> +    description = "Compresses your videos to your chosen file size";
-> +    homepage = "https://github.com/Wartybix/Constrict";
-> +    changelog = "https://github.com/Wartybix/Constrict/releases/tag/${finalAttrs.src.rev}";
+> +      nativeBuildInputs = [ undmg ] ++ nativeBuildInputs;
+> +
+> +      sourceRoot = ".";
+> +
+> +      meta = (lib.optionalAttrs (args ? meta) args.meta) // {
+
+No need for `optionalAttrs` here:
 
 ```suggestion
-    changelog = "https://github.com/Wartybix/Constrict/releases/tag/${finalAttrs.src.tag}";
+      meta = args.meta or { } // {
 ```
