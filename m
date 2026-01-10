@@ -1,39 +1,24 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
-Date: Sat, 10 Jan 2026 10:37:33 +0000
-Message-ID: <478676.rc2678540457@nixpkgs.nixlore.dev>
-In-Reply-To: <478676.patch.972e6ce7adf3@nixpkgs.nixlore.dev>
-References: <478676@nixpkgs.nixlore.dev> <478676.patch.972e6ce7adf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] insync: Make system tray icons work
+Date: Sat, 10 Jan 2026 10:39:44 +0000
+Message-ID: <478691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#discussion_r2678540457
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478691
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -34,7 +39,14 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> -      --unset DEV
-> +      --unset DEV \
-> +      --unset DEV \
-> +      --prefix PATH : ${
-> +        lib.makeBinPath [
-> +          socat
-> +          bubblewrap
-> +        ]
+Bot-based backport to `release-25.11`, triggered by a label in #477784.
 
-```js
-  if (((R3 = A), !SVB())) {
-    let G = RR(),
-      Z = "Sandbox dependencies are not available on this system.";
-    if (G === "linux")
-      Z += " Required: ripgrep (rg), bubblewrap (bwrap), and socat.";
-    else if (G === "macos") Z += " Required: ripgrep (rg).";
-    else Z += ` Platform '${G}' is not supported.`;
-    throw Error(Z);
-  }
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-So we should only add it in linux
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478691
+base-commit: 98788db324645361e697a79423c7462746842402
