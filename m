@@ -1,31 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apprise: add support for macOS desktop notifications
-Date: Sat, 10 Jan 2026 14:55:50 +0000
-Message-ID: <478344.rc2678731586@nixpkgs.nixlore.dev>
-In-Reply-To: <478344.patch.3e991220051d@nixpkgs.nixlore.dev>
-References: <478344@nixpkgs.nixlore.dev> <478344.patch.3e991220051d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.79.0 -> 0.80.0
+Date: Sat, 10 Jan 2026 15:08:11 +0000
+Message-ID: <478541.c3732982043@nixpkgs.nixlore.dev>
+In-Reply-To: <478541@nixpkgs.nixlore.dev>
+References: <478541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478344#discussion_r2678731586
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478541#issuecomment-3732982043
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-> @@ -32,6 +35,12 @@ buildPythonPackage rec {
->      hash = "sha256-Qga+nLVpSj0I3Y4Dk7u5s2ISrDp3acJjNiAFXnXGyu8=";
->    };
->  
-> +  patches = [
-> +    (replaceVars ./add-terminal-notifier-path.patch {
-> +      terminalNotifierPath = "${lib.getExe' terminal-notifier "terminal-notifier"}";
-> +    })
-> +  ];
+## `nixpkgs-review` result
 
-```suggestion
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    substituteInPlace apprise/plugins/macosx.py \
-      --replace-fail "/opt/homebrew/bin/terminal-notifier" "${lib.getExe' terminal-notifier "terminal-notifier"}"
-  '';
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478541`
+Commit: `2d586eeca3fbad7c5061a8a6a488bb2184517713`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
