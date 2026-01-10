@@ -1,27 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] teams/wdz: handle team with external membership
-Date: Sat, 10 Jan 2026 23:31:06 +0000
-Message-ID: <478870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: drop n0emis
+Date: Sat, 10 Jan 2026 23:31:07 +0000
+Message-ID: <478870.patch.815ae19f6f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <478870@nixpkgs.nixlore.dev>
+References: <478870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870/commits/815ae19f6f8b4d7ffd94d505cb331285f3f17ced
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@n0emis @johannwagner @yuyuyureka 
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
+Not reacting to maintainer pings for more than half a year. Dropping
+according to maintainer guidelines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478870
-base-commit: 8f4ebf9e161a0037b582999fce8bd962086c5687
+ maintainers/maintainer-list.nix | 6 ------
+ maintainers/team-list.nix       | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7871d5523d49..1ba8df33734d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18195,12 +18195,6 @@
+     githubId = 61601147;
+     name = "basti n00b0ss";
+   };
+-  n0emis = {
+-    email = "nixpkgs@n0emis.network";
+-    github = "n0emis";
+-    githubId = 22817873;
+-    name = "Ember Keske";
+-  };
+   n3oney = {
+     name = "Michał Minarowski";
+     email = "nixpkgs@neoney.dev";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index baa945e20841..6a45c1d74c55 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -838,7 +838,6 @@ with lib.maintainers;
+ 
+   wdz = {
+     members = [
+-      n0emis
+       johannwagner
+       yuka
+     ];
