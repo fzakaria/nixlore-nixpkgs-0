@@ -1,15 +1,19 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: 30.1 -> 29.1
-Date: Sat, 10 Jan 2026 16:47:49 +0000
-Message-ID: <477611.c3733206798@nixpkgs.nixlore.dev>
-In-Reply-To: <477611@nixpkgs.nixlore.dev>
-References: <477611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pocket-id: 1.16.0 -> 2.1.0
+Date: Sat, 10 Jan 2026 17:18:43 +0000
+Message-ID: <477919.r3647071572@nixpkgs.nixlore.dev>
+In-Reply-To: <477919@nixpkgs.nixlore.dev>
+References: <477919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477611#issuecomment-3733206798
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477919#pullrequestreview-3647071572
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/478769 for v30.2
+Approved.
+
+Lgtm :)
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
