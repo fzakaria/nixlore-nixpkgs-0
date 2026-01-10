@@ -1,36 +1,21 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrd: 1.0.4 -> 1.3.1-1, modify module
-Date: Sat, 10 Jan 2026 12:25:45 +0000
-Message-ID: <478196.r3646769274@nixpkgs.nixlore.dev>
-In-Reply-To: <478196@nixpkgs.nixlore.dev>
-References: <478196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmlgui: Fix GCC 15 compat
+Date: Sat, 10 Jan 2026 12:27:50 +0000
+Message-ID: <478164.c3732550407@nixpkgs.nixlore.dev>
+In-Reply-To: <478164@nixpkgs.nixlore.dev>
+References: <478164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478196#pullrequestreview-3646769274
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478164#issuecomment-3732550407
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Patches already merged upstream should be fetched instead of vendored.
 
-## `nixpkgs-review` result
+This was submitted before they were merged upstream, so vendoring was the correct approach.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Also, I suggest adding a comment to explain when these patches can be removed (next upstream release, I suppose?).
 
-Command: `nixpkgs-review pr 478196`
-Commit: `9edb6a68ff6fde573771c11ba9c144850333e845`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- tetrd
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+Commits are merged upstream now, and this is an unstable package, so the answer to when these can be removed is: now :)
