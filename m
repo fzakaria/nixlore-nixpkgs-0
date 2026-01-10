@@ -1,27 +1,27 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] uutils-tar: init at 0.0.1-unstable-2026-01-08
-Date: Sat, 10 Jan 2026 23:38:38 +0000
-Message-ID: <478872.patch.e67bc8716c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] uutils-login: init at 0.0.1-unstable-2026-01-08
+Date: Sat, 10 Jan 2026 23:38:39 +0000
+Message-ID: <478872.patch.1ab82ab851e8@nixpkgs.nixlore.dev>
 In-Reply-To: <478872@nixpkgs.nixlore.dev>
 References: <478872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872/commits/e67bc8716c34380606de202398337a43c658b44e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872/commits/1ab82ab851e803b701f0fe4080d155fdd6ed17e1
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uu/uutils-tar/package.nix | 33 ++++++++++++++++++++++++++
+ pkgs/by-name/uu/uutils-login/package.nix | 33 ++++++++++++++++++++++++
  1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/uu/uutils-tar/package.nix
+ create mode 100644 pkgs/by-name/uu/uutils-login/package.nix
 
-diff --git a/pkgs/by-name/uu/uutils-tar/package.nix b/pkgs/by-name/uu/uutils-tar/package.nix
+diff --git a/pkgs/by-name/uu/uutils-login/package.nix b/pkgs/by-name/uu/uutils-login/package.nix
 new file mode 100644
-index 000000000000..31a8d514bc64
+index 000000000000..c1bb42b59a8a
 --- /dev/null
-+++ b/pkgs/by-name/uu/uutils-tar/package.nix
++++ b/pkgs/by-name/uu/uutils-login/package.nix
 @@ -0,0 +1,33 @@
 +{
 +  lib,
@@ -31,27 +31,27 @@ index 000000000000..31a8d514bc64
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "uutils-tar";
++  pname = "uutils-login";
 +  version = "0.0.1-unstable-2026-01-08";
 +
 +  src = fetchFromGitHub {
 +    owner = "uutils";
-+    repo = "tar";
-+    rev = "a73ac381d8fd78f8cb05236d26edfdae37a80ee3";
-+    hash = "sha256-b8Nzp5zZuULH5YkCexVOPxioPiuauGL4+KarBAdVAd4=";
++    repo = "login";
++    rev = "24c158ef78ef8e769337a91c563223a1bf1b58a7";
++    hash = "sha256-1pJhFtY3zJTDIKX9SXuv3yfrvPMNCiC/b7WKdBU1Nqk=";
 +  };
 +
-+  cargoHash = "sha256-UFRe+dBQhsV91tenZY4uqw9gs4ZqbYDtvBeA98dk3po=";
++  cargoHash = "sha256-V0Cb3Vz3MpVxqaHpIxrfYD+EAjjQ0jKI9Qc6pN13deg=";
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
 +  meta = {
-+    description = "Rust implementation of tar";
-+    homepage = "https://github.com/uutils/tar";
++    description = "Rust reimplemtation of the login project";
++    homepage = "https://github.com/uutils/login";
 +    license = lib.licenses.mit;
-+    mainProgram = "tarapp";
++    mainProgram = "shadow";
 +    maintainers = with lib.maintainers; [ kyehn ];
 +    platforms = lib.platforms.unix;
 +  };
