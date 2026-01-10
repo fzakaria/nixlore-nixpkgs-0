@@ -1,223 +1,173 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] xf86-video-openchrome: 0.6.0 -> 0.6.225, refactor, move to pkgs/by-name & rename from xorg.xf86videoopenchrome
-Date: Sat, 10 Jan 2026 18:52:36 +0000
-Message-ID: <478783.patch.10850b9b3111@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] xkeyboard-config_custom: move to pkgs/by-name & rename from xorg.xkeyboardconfig_custom
+Date: Sat, 10 Jan 2026 18:52:37 +0000
+Message-ID: <478783.patch.7672ec21d31d@nixpkgs.nixlore.dev>
 In-Reply-To: <478783@nixpkgs.nixlore.dev>
 References: <478783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478783/commits/10850b9b31118e8e1ec16a30e66ebed1bf4bde9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478783/commits/7672ec21d31d282700f74e903fa0997dc6ca93e1
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant changes:
-- the version bump also fixes the build that broke somewhere
-  in 2025-12
-- switch to direct source (weirdly not openchrome is not on
-  the freedesktop gitlab)
-  - this is also required for the version bump because new
-    releases are have not been tagged and tarballed.
-    suse has them, so we should too https://packagehub.suse.com/packages/xf86-video-openchrome/
 ---
- .../xf/xf86-video-openchrome/package.nix      | 64 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 50 +--------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 12 ----
- pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 68 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/xf/xf86-video-openchrome/package.nix
+ pkgs/by-name/xk/xkeyboard-config/custom.nix | 64 +++++++++++++++++++++
+ pkgs/servers/x11/xorg/overrides.nix         | 58 -------------------
+ pkgs/top-level/all-packages.nix             |  1 +
+ 3 files changed, 65 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/by-name/xk/xkeyboard-config/custom.nix
 
-diff --git a/pkgs/by-name/xf/xf86-video-openchrome/package.nix b/pkgs/by-name/xf/xf86-video-openchrome/package.nix
+diff --git a/pkgs/by-name/xk/xkeyboard-config/custom.nix b/pkgs/by-name/xk/xkeyboard-config/custom.nix
 new file mode 100644
-index 000000000000..9e227ff23d34
+index 000000000000..374112f51b08
 --- /dev/null
-+++ b/pkgs/by-name/xf/xf86-video-openchrome/package.nix
++++ b/pkgs/by-name/xk/xkeyboard-config/custom.nix
 @@ -0,0 +1,64 @@
++# xkeyboardconfig variant extensible with custom layouts.
++# See nixos/modules/services/x11/extra-layouts.nix
 +{
 +  lib,
-+  stdenv,
-+  fetchgit,
-+  autoreconfHook,
-+  pkg-config,
-+  util-macros,
-+  libdrm,
-+  libpciaccess,
-+  libx11,
-+  libxext,
-+  libxv,
-+  libxvmc,
-+  udev,
-+  xorgproto,
-+  xorg-server,
++  xkeyboard-config,
++  automake,
++  ed,
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xf86-video-openchrome";
-+  version = "0.6.225";
++{
++  layouts ? { },
++}:
++let
++  patchIn = name: layout: ''
++    # install layout files
++    ${lib.optionalString (layout.compatFile != null) "cp '${layout.compatFile}' 'compat/${name}'"}
++    ${lib.optionalString (layout.geometryFile != null) "cp '${layout.geometryFile}' 'geometry/${name}'"}
++    ${lib.optionalString (layout.keycodesFile != null) "cp '${layout.keycodesFile}' 'keycodes/${name}'"}
++    ${lib.optionalString (layout.symbolsFile != null) "cp '${layout.symbolsFile}' 'symbols/${name}'"}
++    ${lib.optionalString (layout.typesFile != null) "cp '${layout.typesFile}' 'types/${name}'"}
 +
-+  src = fetchgit {
-+    url = "https://anongit.freedesktop.org/git/openchrome/xf86-video-openchrome.git";
-+    # release is unfortunately not tagged so also no automatic updates
-+    rev = "ab03de703b91c7e0fd3e4d1ca06ad5add7f077a1";
-+    hash = "sha256-Aa0Mhb6miSakAEZKCZ5/+n9oyCp4y4srq9ljRNqP7F4=";
-+  };
++    # add model description
++    ${ed}/bin/ed -v rules/base.xml <<EOF
++    /<\/modelList>
++    -
++    a
++    <model>
++      <configItem>
++        <name>${name}</name>
++        <description>${layout.description}</description>
++        <vendor>${layout.description}</vendor>
++      </configItem>
++    </model>
++    .
++    w
++    EOF
 +
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    util-macros
++    # add layout description
++    ed -v rules/base.xml <<EOF
++    /<\/layoutList>
++    -
++    a
++    <layout>
++      <configItem>
++        <name>${name}</name>
++        <shortDescription>${name}</shortDescription>
++        <description>${layout.description}</description>
++        <languageList>
++          ${lib.concatMapStrings (lang: "<iso639Id>${lang}</iso639Id>\n") layout.languages}
++        </languageList>
++      </configItem>
++      <variantList/>
++    </layout>
++    .
++    w
++    EOF
++  '';
++in
++xkeyboard-config.overrideAttrs (old: {
++  nativeBuildInputs = old.nativeBuildInputs ++ [
++    automake
++    ed
 +  ];
-+
-+  buildInputs = [
-+    libdrm
-+    libpciaccess
-+    libx11
-+    libxext
-+    libxv
-+    libxvmc
-+    xorgproto
-+    xorg-server
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    udev
-+  ];
-+
-+  meta = {
-+    description = "VIA Technologies UniChrome and Chrome9 IGP video driver for the Xorg X server";
-+    longDescription = ''
-+      OpenChrome DDX is an open source implementation of X.Org Server DDX (Device Dependent X)
-+      graphics device driver for VIA Technologies UniChrome and Chrome9 IGPs. (Integrated Graphics
-+      Processor) OpenChrome DDX handles only 2D and video acceleration.
-+    '';
-+    homepage = "http://www.freedesktop.org/wiki/Openchrome";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-+    broken = stdenv.hostPlatform.isAarch64;
-+  };
++  postPatch = lib.concatStrings (lib.mapAttrsToList patchIn layouts);
 +})
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 1249e05ee808..6ed053db16bc 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -154,6 +154,7 @@
-   xf86-video-nouveau,
-   xf86-video-nv,
-   xf86-video-omap,
-+  xf86-video-openchrome,
-   xf86-video-qxl,
-   xf86-video-r128,
-   xf86-video-s3virge,
-@@ -411,6 +412,7 @@ self: with self; {
-   xf86videonouveau = xf86-video-nouveau;
-   xf86videonv = xf86-video-nv;
-   xf86videoomap = xf86-video-omap;
-+  xf86videoopenchrome = xf86-video-openchrome;
-   xf86videoqxl = xf86-video-qxl;
-   xf86videor128 = xf86-video-r128;
-   xf86videos3virge = xf86-video-s3virge;
-@@ -434,52 +436,4 @@ self: with self; {
-   xorgserver = xorg-server;
-   xorgsgmldoctools = xorg-sgml-doctools;
- 
--  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xf86videoopenchrome = callPackage (
--    {
--      stdenv,
--      pkg-config,
--      fetchurl,
--      xorgproto,
--      libdrm,
--      udev,
--      libpciaccess,
--      libX11,
--      libXext,
--      xorgserver,
--      libXvMC,
--      testers,
--    }:
--    stdenv.mkDerivation (finalAttrs: {
--      pname = "xf86-video-openchrome";
--      version = "0.6.0";
--      builder = ./builder.sh;
--      src = fetchurl {
--        url = "mirror://xorg/individual/driver/xf86-video-openchrome-0.6.0.tar.bz2";
--        sha256 = "0x9gq3hw6k661k82ikd1y2kkk4dmgv310xr5q59dwn4k6z37aafs";
--      };
--      hardeningDisable = [
--        "bindnow"
--        "relro"
--      ];
--      strictDeps = true;
--      nativeBuildInputs = [ pkg-config ];
--      buildInputs = [
--        xorgproto
--        libdrm
--        udev
--        libpciaccess
--        libX11
--        libXext
--        xorgserver
--        libXvMC
--      ];
--      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--      meta = {
--        pkgConfigModules = [ ];
--        platforms = lib.platforms.unix;
--      };
--    })
--  ) { };
--
- }
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index ab31d4f787db..755f489112c5 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -486,6 +486,7 @@ print OUT <<EOF;
-   xf86-video-nouveau,
-   xf86-video-nv,
-   xf86-video-omap,
-+  xf86-video-openchrome,
-   xf86-video-qxl,
-   xf86-video-r128,
-   xf86-video-s3virge,
-@@ -743,6 +744,7 @@ self: with self; {
-   xf86videonouveau = xf86-video-nouveau;
-   xf86videonv = xf86-video-nv;
-   xf86videoomap = xf86-video-omap;
-+  xf86videoopenchrome = xf86-video-openchrome;
-   xf86videoqxl = xf86-video-qxl;
-   xf86videor128 = xf86-video-r128;
-   xf86videos3virge = xf86-video-s3virge;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 53f06c363e39..3bcb71760ab3 100644
+index 3bcb71760ab3..8ae25cca55fb 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -115,18 +115,6 @@ self: super:
-       nativeBuildInputs = old.nativeBuildInputs ++ [ automake ];
-       postPatch = lib.concatStrings (lib.mapAttrsToList patchIn layouts);
-     });
+@@ -58,65 +58,7 @@
+ self: super:
+ {
+   mkfontdir = xorg.mkfontscale;
 -
--  xf86videoopenchrome = super.xf86videoopenchrome.overrideAttrs (attrs: {
--    buildInputs = attrs.buildInputs ++ [ xorg.libXv ];
--    patches = [
--      # Pull upstream fix for -fno-common toolchains.
--      (fetchpatch {
--        name = "fno-common.patch";
--        url = "https://github.com/freedesktop/openchrome-xf86-video-openchrome/commit/edb46574d4686c59e80569ba236d537097dcdd0e.patch";
--        sha256 = "0xqawg9zzwb7x5vaf3in60isbkl3zfjq0wcnfi45s3hiii943sxz";
--      })
--    ];
--  });
+-  # xkeyboardconfig variant extensible with custom layouts.
+-  # See nixos/modules/services/x11/extra-layouts.nix
+-  xkeyboardconfig_custom =
+-    {
+-      layouts ? { },
+-    }:
+-    let
+-      patchIn = name: layout: ''
+-        # install layout files
+-        ${lib.optionalString (layout.compatFile != null) "cp '${layout.compatFile}'   'compat/${name}'"}
+-        ${lib.optionalString (layout.geometryFile != null) "cp '${layout.geometryFile}' 'geometry/${name}'"}
+-        ${lib.optionalString (layout.keycodesFile != null) "cp '${layout.keycodesFile}' 'keycodes/${name}'"}
+-        ${lib.optionalString (layout.symbolsFile != null) "cp '${layout.symbolsFile}'  'symbols/${name}'"}
+-        ${lib.optionalString (layout.typesFile != null) "cp '${layout.typesFile}'    'types/${name}'"}
+-
+-        # add model description
+-        ${ed}/bin/ed -v rules/base.xml <<EOF
+-        /<\/modelList>
+-        -
+-        a
+-        <model>
+-          <configItem>
+-            <name>${name}</name>
+-            <description>${layout.description}</description>
+-            <vendor>${layout.description}</vendor>
+-          </configItem>
+-        </model>
+-        .
+-        w
+-        EOF
+-
+-        # add layout description
+-        ${ed}/bin/ed -v rules/base.xml <<EOF
+-        /<\/layoutList>
+-        -
+-        a
+-        <layout>
+-          <configItem>
+-            <name>${name}</name>
+-            <shortDescription>${name}</shortDescription>
+-            <description>${layout.description}</description>
+-            <languageList>
+-              ${lib.concatMapStrings (lang: "<iso639Id>${lang}</iso639Id>\n") layout.languages}
+-            </languageList>
+-          </configItem>
+-          <variantList/>
+-        </layout>
+-        .
+-        w
+-        EOF
+-      '';
+-    in
+-    xorg.xkeyboardconfig.overrideAttrs (old: {
+-      nativeBuildInputs = old.nativeBuildInputs ++ [ automake ];
+-      postPatch = lib.concatStrings (lib.mapAttrsToList patchIn layouts);
+-    });
  }
- 
+-
  # deprecate some packages
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index a266f46412c0..e69de29bb2d1 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -1 +0,0 @@
--mirror://xorg/individual/driver/xf86-video-openchrome-0.6.0.tar.bz2
+ // lib.optionalAttrs config.allowAliases {
+   fontbitstreamspeedo = throw "Bitstream Speedo is an obsolete font format that hasn't been supported by Xorg since 2005"; # added 2025-09-24
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a14ad2814a34..1902a0b75c07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10188,6 +10188,7 @@ with pkgs;
+   tex-gyre-math = recurseIntoAttrs (callPackages ../data/fonts/tex-gyre-math { });
+ 
+   xkeyboard_config = xkeyboard-config;
++  xkeyboard-config_custom = callPackage ../by-name/xk/xkeyboard-config/custom.nix { };
+ 
+   xlsx2csv = with python3Packages; toPythonApplication xlsx2csv;
+ 
