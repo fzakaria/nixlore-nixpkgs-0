@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cog: init at 0.0.46
-Date: Sat, 10 Jan 2026 22:35:47 +0000
-Message-ID: <478752.merged.1768084547@nixpkgs.nixlore.dev>
-In-Reply-To: <478752@nixpkgs.nixlore.dev>
-References: <478752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-chickadee: ensure `chickadee` binary can resolve dynamic libaries via `LD_LIBARY_PATH`
+Date: Sat, 10 Jan 2026 22:37:32 +0000
+Message-ID: <478696.rc2679040664@nixpkgs.nixlore.dev>
+In-Reply-To: <478696.rc2678986634@nixpkgs.nixlore.dev>
+References: <478696@nixpkgs.nixlore.dev> <478696.rc2678986634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478696#discussion_r2679040664
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddeb3e2129f495916b9b1599023c4bc73b143059.
+> diff --git a/pkgs/by-name/gu/guile-chickadee/package.nix b/pkgs/by-name/gu/guile-chickadee/package.nix
+
+cool, thanks!
