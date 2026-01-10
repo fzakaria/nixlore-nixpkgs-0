@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.28.1 -> 0.30.1
-Date: Sat, 10 Jan 2026 09:52:19 +0000
-Message-ID: <478426.r3646675055@nixpkgs.nixlore.dev>
-In-Reply-To: <478426@nixpkgs.nixlore.dev>
-References: <478426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpris: 1.1 -> 1.2
+Date: Sat, 10 Jan 2026 10:01:08 +0000
+Message-ID: <478494.c3732319667@nixpkgs.nixlore.dev>
+In-Reply-To: <478494@nixpkgs.nixlore.dev>
+References: <478494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478426#pullrequestreview-3646675055
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478494#issuecomment-3732319667
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
