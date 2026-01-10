@@ -1,15 +1,15 @@
-From: "siphc" <siphc@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discordo: 0-unstable-2025-12-06 -> 0-unstable-2026-01-23
-Date: Sat, 10 Jan 2026 05:07:55 +0000
-Message-ID: <476153.c3731838914@nixpkgs.nixlore.dev>
-In-Reply-To: <476153@nixpkgs.nixlore.dev>
-References: <476153@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] vendor patches from opened prs
+Date: Sat, 10 Jan 2026 06:01:47 +0000
+Message-ID: <476406.c3731876356@nixpkgs.nixlore.dev>
+In-Reply-To: <476406@nixpkgs.nixlore.dev>
+References: <476406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476153#issuecomment-3731838914
-X-GitHub-Login: siphc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476406#issuecomment-3731876356
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Arian-D Wayland dependency should be resolved now. There was a security patch committed just earlier (rev `ba4718a`, username-password login was causing platform suspensions) so I updated the PR to the newest rev. Feel free to review this again when you have the time :)
+When fetching patches from open PRs, if the PR author is also the corresponding Nixpkgs maintainer, it is not clear whether vendoring is better or worse.
