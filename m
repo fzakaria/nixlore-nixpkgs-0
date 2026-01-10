@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasktimer: 1.11.0 -> 1.12.0
-Date: Sat, 10 Jan 2026 09:38:47 +0000
-Message-ID: <478668.merged.1768037927@nixpkgs.nixlore.dev>
-In-Reply-To: <478668@nixpkgs.nixlore.dev>
-References: <478668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.tensorrt-samples: init
+Date: Sat, 10 Jan 2026 09:38:57 +0000
+Message-ID: <478619.c3732280271@nixpkgs.nixlore.dev>
+In-Reply-To: <478619@nixpkgs.nixlore.dev>
+References: <478619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478668
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478619#issuecomment-3732280271
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85b84a48eca69102f20abdaa53ceaeb96ef9759.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478619`
+Commit: `a72215af73a72b6a58cbcda743a91ea917f8bc7f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cudaPackages.tensorrt-samples
