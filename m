@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
-Date: Sat, 10 Jan 2026 13:49:34 +0000
-Message-ID: <478539.rc2678669623@nixpkgs.nixlore.dev>
-In-Reply-To: <478539.rc2678250314@nixpkgs.nixlore.dev>
-References: <478539@nixpkgs.nixlore.dev> <478539.rc2678250314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-09-22 -> 0.5.0-unstable-2025-12-19
+Date: Sat, 10 Jan 2026 13:49:40 +0000
+Message-ID: <478347.c3732814290@nixpkgs.nixlore.dev>
+In-Reply-To: <478347@nixpkgs.nixlore.dev>
+References: <478347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2678669623
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478347#issuecomment-3732814290
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-> @@ -166,6 +168,57 @@ There are several ways to tweak how Nix handles a package which has been marked
-> [...]
-> +Not all kinds can be manually specified in `meta.problems`, and some kinds can exist only up to once per package.
-> +Currently, the following problem kinds are known (with more reserved to be added in the future):
-> +
-> +- "removal": The package is planned to be removed some time in the future. Unique.
-> +- "deprecated": The package relies on software which has reached its end of life.
-> +- "maintainerless": Automatically generated for packages with `meta.maintainers == []`. Unique, not manually specifiable.
-> +
-> +Each problem has a handler that deals with it, which can be one of "error", "warn" or "ignore".
-
-I like the idea. It's a derivation from the RFC, but I don't think we need to follow it to the dot.
+looks like its `pcre2`. I only can confirm/work on it using this PR as I don't have a darwin machine to build/test on
