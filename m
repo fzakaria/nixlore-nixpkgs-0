@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "daimond113" <daimond113@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xf86-video-{ark,geode,nouveau,s3virge,v4l}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 10:30:16 +0000
-Message-ID: <470613.merged.1768041016@nixpkgs.nixlore.dev>
-In-Reply-To: <470613@nixpkgs.nixlore.dev>
-References: <470613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/oauth2-proxy: require secrets be put in files
+Date: Sat, 10 Jan 2026 11:50:50 +0000
+Message-ID: <470783.c3732503592@nixpkgs.nixlore.dev>
+In-Reply-To: <470783@nixpkgs.nixlore.dev>
+References: <470783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470613
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470783#issuecomment-3732503592
+X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 884ead7d8c034c7392e2bc212056fe66890cae90.
+> I don't like that we now have 3 ways to do the same thing. Can we somehow reduce that?
+
+Perhaps I could remove the current secret options, as they need to be specified in Nix? This would leave only the new *File options and the `keyFile` option.
