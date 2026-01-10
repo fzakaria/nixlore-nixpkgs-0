@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Max Wipfli" <mail@maxwipfli.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] insync: Make system tray icons work
-Date: Sat, 10 Jan 2026 10:39:44 +0000
-Message-ID: <478691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insync: Make system tray icons work
+Date: Sat, 10 Jan 2026 10:39:45 +0000
+Message-ID: <478691.patch.65f88703084b@nixpkgs.nixlore.dev>
+In-Reply-To: <478691@nixpkgs.nixlore.dev>
+References: <478691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478691/commits/65f88703084b177fa0b7729bfbd68d7986f24bb8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477784.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3464af1959b2d8023a5d22f7cbc61348b775c203)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478691
-base-commit: 98788db324645361e697a79423c7462746842402
+ pkgs/by-name/in/insync/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
+index 1cdc8816d1ea..b9257b1a572b 100644
+--- a/pkgs/by-name/in/insync/package.nix
++++ b/pkgs/by-name/in/insync/package.nix
+@@ -74,6 +74,9 @@ buildFHSEnv {
+     pkgs: with pkgs; [
+       libudev0-shim
+       insync-pkg
++      # Qt requires usr/share/icons/hicolor/index.theme file (provided by hicolor-icon-theme) to be
++      # present to successfully find the system tray icons.
++      hicolor-icon-theme
+     ];
+ 
+   extraInstallCommands = ''
+@@ -117,10 +120,6 @@ buildFHSEnv {
+       and built in sharing.
+ 
+       There is a 15-day free trial, and it is a paid application after that.
+-
+-      Known bug(s):
+-
+-      1) Currently the system try icon does not render correctly.
+     '';
+     mainProgram = "insync";
+   };
