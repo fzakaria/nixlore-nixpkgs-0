@@ -1,15 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: fix build with Clang 21 by adding missing type_traits include
-Date: Wed, 07 Jan 2026 15:44:36 +0000
-Message-ID: <461790.c3719509653@nixpkgs.nixlore.dev>
-In-Reply-To: <461790@nixpkgs.nixlore.dev>
-References: <461790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nim: huge refactor of versioning
+Date: Sat, 10 Jan 2026 15:16:24 +0000
+Message-ID: <461756.c3733003294@nixpkgs.nixlore.dev>
+In-Reply-To: <461756@nixpkgs.nixlore.dev>
+References: <461756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461790#issuecomment-3719509653
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461756#issuecomment-3733003294
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/462451#issuecomment-3539837729
+The `nph` commit fd109bee71d946650f02eddea3f6f84a555a23c4 is missing from the PR, as is e994a18418984c192bcfa010f1273190dde1584e.
