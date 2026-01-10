@@ -1,17 +1,28 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] various: remove from xorg namespace
-Date: Sat, 10 Jan 2026 12:51:28 +0000
-Message-ID: <478700.c3732651453@nixpkgs.nixlore.dev>
-In-Reply-To: <478700@nixpkgs.nixlore.dev>
-References: <478700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: enable cargo-nextest
+Date: Sat, 10 Jan 2026 12:53:09 +0000
+Message-ID: <478690.c3732657545@nixpkgs.nixlore.dev>
+In-Reply-To: <478690@nixpkgs.nixlore.dev>
+References: <478690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478700#issuecomment-3732651453
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478690#issuecomment-3732657545
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah thats why i wanted to wait for all packages to be moved
-so i can just take the whole default.nix, do some sed magic on it and move it to `top-level/aliases.nix`
-This should theoretically be possible without any rebulds.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478690`
+Commit: `1566daa69241ebdcb0edc2c7ed2cda792d781e39`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
