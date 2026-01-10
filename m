@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] treewide: rename all references to xorg.libAppleWM to libapplewm
-Date: Sat, 10 Jan 2026 21:52:14 +0000
-Message-ID: <478832.patch.8724892e4dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] treewide: rename all references to xorg.libFS to libfs
+Date: Sat, 10 Jan 2026 21:52:15 +0000
+Message-ID: <478832.patch.59a72bdb48fe@nixpkgs.nixlore.dev>
 In-Reply-To: <478832@nixpkgs.nixlore.dev>
 References: <478832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/8724892e4dd13fc26f4a7e0cb6b68b8c99a5e51e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/59a72bdb48fec5f6a46c7176a02df3c9d1227c81
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/qu/quartz-wm/package.nix | 4 ++--
+ pkgs/by-name/xa/xawtv/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quartz-wm/package.nix b/pkgs/by-name/qu/quartz-wm/package.nix
-index 65b3708a7f1b..324533c5cc29 100644
---- a/pkgs/by-name/qu/quartz-wm/package.nix
-+++ b/pkgs/by-name/qu/quartz-wm/package.nix
-@@ -7,7 +7,7 @@
-   pkg-config,
-   util-macros,
-   libXinerama,
--  libAppleWM,
-+  libapplewm,
+diff --git a/pkgs/by-name/xa/xawtv/package.nix b/pkgs/by-name/xa/xawtv/package.nix
+index 663b0bf31985..0b2e30d69757 100644
+--- a/pkgs/by-name/xa/xawtv/package.nix
++++ b/pkgs/by-name/xa/xawtv/package.nix
+@@ -11,7 +11,7 @@
+   libXft,
    xorgproto,
-   libXrandr,
+   libv4l,
+-  libFS,
++  libfs,
+   libXaw,
+   libXpm,
    libXext,
-@@ -31,7 +31,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = [
-     libXinerama
--    libAppleWM
-+    libapplewm
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     libXt
+     libXft
      xorgproto
-     libXrandr
-     libXext
+-    libFS
++    libfs
+     perl
+     alsa-lib
+     aalib
