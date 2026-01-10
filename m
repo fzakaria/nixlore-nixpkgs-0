@@ -1,19 +1,15 @@
-From: "cardboardcpu" <cardboardcpu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/flaresolverr: add systemd hardening
-Date: Sat, 10 Jan 2026 17:47:46 +0000
-Message-ID: <477925.r3647092300@nixpkgs.nixlore.dev>
-In-Reply-To: <477925@nixpkgs.nixlore.dev>
-References: <477925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llhttp: improve pkg-config integration
+Date: Sat, 10 Jan 2026 17:53:15 +0000
+Message-ID: <477842.merged.1768067595@nixpkgs.nixlore.dev>
+In-Reply-To: <477842@nixpkgs.nixlore.dev>
+References: <477842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477925#pullrequestreview-3647092300
-X-GitHub-Login: cardboardcpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: cardboardcpu <cardboardcpu@users.noreply.github.com>
+Merged into staging as 2cbece369b46d5af7ca0b93a2d918617a5cb3bb3.
