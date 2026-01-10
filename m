@@ -1,49 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readest: 0.9.96 -> 0.9.97
-Date: Sat, 10 Jan 2026 20:29:03 +0000
-Message-ID: <478804.patch.62e9ede25014@nixpkgs.nixlore.dev>
-In-Reply-To: <478804@nixpkgs.nixlore.dev>
-References: <478804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20251125-unstable-2025-12-18 -> 20260110
+Date: Sat, 10 Jan 2026 20:32:49 +0000
+Message-ID: <478792.merged.1768077169@nixpkgs.nixlore.dev>
+In-Reply-To: <478792@nixpkgs.nixlore.dev>
+References: <478792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478804/commits/62e9ede2501417d6c7d2acaab612f1cc6cf79c7a
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478792
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.97
-Diff: https://github.com/readest/readest/compare/v0.9.96...v0.9.97
----
- pkgs/by-name/re/readest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 87c4ba573fff..479a194ec1c2 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -21,13 +21,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.96";
-+  version = "0.9.97";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3PCdcSF9ocDqHzK9P/FJQwch5u5zVLQ3eDNSGJQGSKw=";
-+    hash = "sha256-JrqjOFfO6GGggRhHWq1B/mhcVQgQeFfT51WXlvlFW5Y=";
-     fetchSubmodules = true;
-   };
- 
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_9;
-     fetcherVersion = 1;
--    hash = "sha256-Ea/J3W3L8vVDlIRY/szaCfcqunjiFU6yL+e8h4c5UHg=";
-+    hash = "sha256-Y4GaHo1Jf99F8UhHbNfaAje2tE1QXwbd2upr6eN9qKE=";
-   };
- 
-   pnpmRoot = "../..";
+Merged into master as 396b7feed3b1de8972ad5dea58becac89822fd5c.
