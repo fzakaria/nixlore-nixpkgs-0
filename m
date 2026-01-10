@@ -1,19 +1,27 @@
-From: "juli0604" <juli0604@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] part-db: 1.14.5 -> 2.4.0
-Date: Sat, 10 Jan 2026 13:48:32 +0000
-Message-ID: <478418.r3646864764@nixpkgs.nixlore.dev>
-In-Reply-To: <478418@nixpkgs.nixlore.dev>
-References: <478418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
+Date: Sat, 10 Jan 2026 13:49:34 +0000
+Message-ID: <478539.rc2678669623@nixpkgs.nixlore.dev>
+In-Reply-To: <478539.rc2678250314@nixpkgs.nixlore.dev>
+References: <478539@nixpkgs.nixlore.dev> <478539.rc2678250314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478418#pullrequestreview-3646864764
-X-GitHub-Login: juli0604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2678669623
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -166,6 +168,57 @@ There are several ways to tweak how Nix handles a package which has been marked
+> [...]
+> +Not all kinds can be manually specified in `meta.problems`, and some kinds can exist only up to once per package.
+> +Currently, the following problem kinds are known (with more reserved to be added in the future):
+> +
+> +- "removal": The package is planned to be removed some time in the future. Unique.
+> +- "deprecated": The package relies on software which has reached its end of life.
+> +- "maintainerless": Automatically generated for packages with `meta.maintainers == []`. Unique, not manually specifiable.
+> +
+> +Each problem has a handler that deals with it, which can be one of "error", "warn" or "ignore".
 
-not tested but lgtm, thank you
-
-Reviewed-by: juli0604 <juli0604@users.noreply.github.com>
+I like the idea. It's a derivation from the RFC, but I don't think we need to follow it to the dot.
