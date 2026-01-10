@@ -1,19 +1,33 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] part-db: 1.14.5 -> 2.4.0
-Date: Sat, 10 Jan 2026 11:43:50 +0000
-Message-ID: <478418.r3646747226@nixpkgs.nixlore.dev>
-In-Reply-To: <478418@nixpkgs.nixlore.dev>
-References: <478418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird,netbird-*: 0.61.0 -> 0.62.1
+Date: Sat, 10 Jan 2026 11:48:24 +0000
+Message-ID: <478098.c3732501962@nixpkgs.nixlore.dev>
+In-Reply-To: <478098@nixpkgs.nixlore.dev>
+References: <478098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478418#pullrequestreview-3646747226
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478098#issuecomment-3732501962
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-didn't test but diff lgtm, thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Command: `nixpkgs-review pr 478098`
+Commit: `467c26c195dcce726fa1170ba4cfb78a12f1793e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- netbird
+- netbird-dashboard
+- netbird-management
+- netbird-relay
+- netbird-signal
+- netbird-ui
+- netbird-upload
