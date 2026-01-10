@@ -1,53 +1,48 @@
-From: "ryu" <135518701+ryuryu333@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bats: improve longDescription formatting
-Date: Sat, 10 Jan 2026 13:20:08 +0000
-Message-ID: <478728.patch.43cfd42b4d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <478728@nixpkgs.nixlore.dev>
-References: <478728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rl-2605: Mention Cinnamon 6.6
+Date: Sat, 10 Jan 2026 13:21:33 +0000
+Message-ID: <478729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478728/commits/43cfd42b4d8eadf2c2ee58fcfea17f930d4eae6f
-X-GitHub-Login: ryuryu333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478729
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply suggestions to use markdown fenced code blocks for the usage example and bullet points for the library list.
+Forgotten in #464969.
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ba/bats/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/ba/bats/package.nix b/pkgs/by-name/ba/bats/package.nix
-index 8dfd6e1a2308..5396fb6ffa22 100644
---- a/pkgs/by-name/ba/bats/package.nix
-+++ b/pkgs/by-name/ba/bats/package.nix
-@@ -258,17 +258,18 @@ resholve.mkDerivation rec {
-     longDescription = ''
-       Bats can be extended with libraries. The available libraries are:
- 
--        bats-assert
--        bats-file
--        bats-detik
--        bats-support
-+      - `bats-assert`
-+      - `bats-file`
-+      - `bats-detik`
-+      - `bats-support`
- 
-       An example of building this package with a few libraries:
--
--        bats.withLibraries (p: [
--          p.bats-assert
--          p.bats-support
--        ])
-+      ```nix
-+      bats.withLibraries (p: [
-+        p.bats-assert
-+        p.bats-support
-+      ])
-+      ```
-     '';
-     mainProgram = "bats";
-     maintainers = with lib.maintainers; [ abathur ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/478729
+base-commit: 1cfde673a60f731228439c57f0922529a0252fbf
