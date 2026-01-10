@@ -1,32 +1,69 @@
-From: "ruffsl" <ruffsl@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nordvpn: init at 5.2.0, maintainers: add different-error
-Date: Sat, 10 Jan 2026 04:43:40 +0000
-Message-ID: <477174.c3731820311@nixpkgs.nixlore.dev>
-In-Reply-To: <477174@nixpkgs.nixlore.dev>
-References: <477174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_openrgb:_0.9_=E2=86=92_1.0rc2?=
+Date: Sat, 10 Jan 2026 06:45:15 +0000
+Message-ID: <477198.c3731951044@nixpkgs.nixlore.dev>
+In-Reply-To: <477198@nixpkgs.nixlore.dev>
+References: <477198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477174#issuecomment-3731820311
-X-GitHub-Login: ruffsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477198#issuecomment-3731951044
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this along with the networking service module from https://github.com/NixOS/nixpkgs/pull/406725 :
+## `nixpkgs-review` result
 
-- compilation took a lot longer than before, not sure I incorporated it into my local config correctly.
-  - perhaps it because I need this to nix compile locally? Probably wrong.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```diff
--          extraPreBuild + (old.preBuild or "");
-+          extraPreBuild + (if old ? preBuild then old.preBuild else "");
-```
+Command: `nixpkgs-review pr 477198`
+Commit: [`e1eb3592c26b635af1e705accce2c4475b241f2f`](https://github.com/NixOS/nixpkgs/commit/e1eb3592c26b635af1e705accce2c4475b241f2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1eb3592c26b635af1e705accce2c4475b241f2f..pull/477198/head))
+Merge: [`507995bcf6469d965d705d801fb9dbb26e33edca`](https://github.com/NixOS/nixpkgs/commit/507995bcf6469d965d705d801fb9dbb26e33edca)
 
-- had to `sudo systemctl stop nordvpnd.service` and wipe `/var/lib/nordvpn/data` to switch to this branch
-- CLI works fine for login and connecting to servers
-- GUI no longer installs a desktop icon
-  - had to launch system tray manually via `systemctl start --user norduserd.service`
-  - system tray menu otherwise works as expected
-- Desktop notifications for connect and disconnections working as expected
-- tested VPN protocols via GUI: NordLynx, OpenVPN (TCP) and (UDP) look to be working
-  - but NordWhisper would not toggle: "Something went wrong. Please try again." when selected
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20874180541
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 5 packages built:
+
+- nixpkgs-manual
+- openrgb
+- openrgb-plugin-effects
+- openrgb-plugin-hardwaresync
+- openrgb-with-all-plugins
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 5 packages built:
+
+- nixpkgs-manual
+- openrgb
+- openrgb-plugin-effects
+- openrgb-plugin-hardwaresync
+- openrgb-with-all-plugins
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
