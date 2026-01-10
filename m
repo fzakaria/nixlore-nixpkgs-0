@@ -1,15 +1,27 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s_1_35: init at 1.35.0+k3s1
-Date: Sat, 10 Jan 2026 10:47:52 +0000
-Message-ID: <477570.c3732407456@nixpkgs.nixlore.dev>
-In-Reply-To: <477570@nixpkgs.nixlore.dev>
-References: <477570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen-vlsi: init at 1.5.314
+Date: Sat, 10 Jan 2026 11:00:17 +0000
+Message-ID: <477797.rc2678556633@nixpkgs.nixlore.dev>
+In-Reply-To: <477797.rc2678547274@nixpkgs.nixlore.dev>
+References: <477797@nixpkgs.nixlore.dev> <477797.rc2678547274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477570#issuecomment-3732407456
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477797#discussion_r2678556633
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrmilling I think you ran into the broken thing because `nixosTests.k3s_1_35` isn't an attr, you probably meant to build `k3s_1_35.tests`.
+> diff --git a/pkgs/by-name/ne/netgen-vlsi/package.nix b/pkgs/by-name/ne/netgen-vlsi/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  tk,
+> +  m4,
+> +  makeWrapper,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "netgen";
+> +  version = "1.5.269";
+
+You're right. Done.
