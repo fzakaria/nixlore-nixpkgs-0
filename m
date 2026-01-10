@@ -1,18 +1,52 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Low-hanging fruit to make everyone's lives easier
-Date: Sat, 10 Jan 2026 23:45:43 +0000
-Message-ID: <478862.c3733689201@nixpkgs.nixlore.dev>
-In-Reply-To: <478862@nixpkgs.nixlore.dev>
-References: <478862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnx: 1.20.0 -> 1.20.1
+Date: Sat, 10 Jan 2026 23:50:58 +0000
+Message-ID: <478567.c3733696445@nixpkgs.nixlore.dev>
+In-Reply-To: <478567@nixpkgs.nixlore.dev>
+References: <478567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478862#issuecomment-3733689201
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478567#issuecomment-3733696445
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't mass-notification have a «how much is too much» global decision to make? 
-ETA: Ah I see, if it tells the user _first_ how much notifying is to be done, then the user has to actively agree after seeing the stats, then we could put the responsibility on the user.
+## `nixpkgs-review` result
 
-Annoying detail about marking broken: probably needs to check if it is broken on all platforms or only on some of them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478567 --package onnx`
+Commit: `ecaed02ea8626c5ee85d305648297f4bf1a1ab10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- onnx
+- onnx.dist (onnx.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- onnx
+- onnx.dist (onnx.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- onnx
+- onnx.dist (onnx.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- onnx
+- onnx.dist (onnx.dist.dist)
