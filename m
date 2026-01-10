@@ -1,27 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xf86-video-{i128,i740,mga,neomagic}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 10:18:05 +0000
-Message-ID: <478240.c3732335907@nixpkgs.nixlore.dev>
-In-Reply-To: <478240@nixpkgs.nixlore.dev>
-References: <478240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 1.3.0 -> 1.4.0
+Date: Sat, 10 Jan 2026 10:19:05 +0000
+Message-ID: <478191.merged.1768040345@nixpkgs.nixlore.dev>
+In-Reply-To: <478191@nixpkgs.nixlore.dev>
+References: <478191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478240#issuecomment-3732335907
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478240`
-Commit: `7bef2c4e4b475f468c1ce444ff00d47447bc200f`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Merged into master as 95315fd00d6676a31567d8dcc80235047eb522f8.
