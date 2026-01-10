@@ -1,56 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changelogger: 0.6.1 -> 0.7.0
-Date: Sat, 10 Jan 2026 11:40:36 +0000
-Message-ID: <478708.patch.c111781ec4e3@nixpkgs.nixlore.dev>
-In-Reply-To: <478708@nixpkgs.nixlore.dev>
-References: <478708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build with modern compilers
+Date: Sat, 10 Jan 2026 11:41:59 +0000
+Message-ID: <478703.rc2678587633@nixpkgs.nixlore.dev>
+In-Reply-To: <478703.patch.13e3a337def6@nixpkgs.nixlore.dev>
+References: <478703@nixpkgs.nixlore.dev> <478703.patch.13e3a337def6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478708/commits/c111781ec4e351b6b9f6f03e91946cf8b746ca1f
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478703#discussion_r2678587633
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53c440273ba8e9d735fb864ce67c335f7a6a090b)
----
- pkgs/by-name/ch/changelogger/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+>      install_name_tool -add_rpath ${mesa_glu.out}/lib $out/lib/magic/tcl/magicexec
+>    '';
+>  
+> -  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+> +  env.NIX_CFLAGS_COMPILE = "-std=gnu89 -Wno-implicit-function-declaration";
 
-diff --git a/pkgs/by-name/ch/changelogger/package.nix b/pkgs/by-name/ch/changelogger/package.nix
-index 74f1680b478d..172d3f8aaf6e 100644
---- a/pkgs/by-name/ch/changelogger/package.nix
-+++ b/pkgs/by-name/ch/changelogger/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "changelogger";
--  version = "0.6.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "MarkusFreitag";
-     repo = "changelogger";
-     rev = "v${version}";
--    sha256 = "sha256-XDiO8r1HpdsfBKzFLnsWdxte2EqL1blPH21137fNm5M=";
-+    sha256 = "sha256-Glup2Y3sGO2hNKFeZXOrffHct2F4Ebn9+f6yOy3pekY=";
-   };
- 
--  vendorHash = "sha256-E6J+0tZriskBnXdhQOQA240c3z+laXM5honoREjHPfM=";
-+  vendorHash = "sha256-f6ojMri3m3pwLXbLnNbS/Xl2lqo0eEHLGbbT5KR1Clc=";
- 
-   ldflags = [
-     "-s"
-@@ -26,6 +26,12 @@ buildGoModule rec {
-     "-X github.com/MarkusFreitag/changelogger/cmd.BuildDate=1970-01-01T00:00:00"
-   ];
- 
-+  preCheck = ''
-+    # Test needs gitconfig
-+    substituteInPlace pkg/gitconfig/gitconfig_test.go \
-+      --replace-fail "TestGetGitAuthor" "SkipGetGitAuthor"
-+  '';
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+What was the error you got?
+Maybe it's worth to add a comment.
