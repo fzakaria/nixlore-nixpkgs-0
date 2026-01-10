@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hyper-connections: 0.3.4 -> 0.4.0
-Date: Sat, 10 Jan 2026 20:20:38 +0000
-Message-ID: <478799.patch.e36ab53ae3d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.hyper-connections: migrate to finalAttrs
+Date: Sat, 10 Jan 2026 20:20:39 +0000
+Message-ID: <478799.patch.63c5128587fe@nixpkgs.nixlore.dev>
 In-Reply-To: <478799@nixpkgs.nixlore.dev>
 References: <478799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478799/commits/e36ab53ae3d8295d50eae9a9ba96c5bca3c53314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478799/commits/63c5128587fef9c6903ff95cf8edcce42bccb60a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hyper-connections/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hyper-connections/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hyper-connections/default.nix b/pkgs/development/python-modules/hyper-connections/default.nix
-index fd6724635ac5..1bc4ab579c93 100644
+index 1bc4ab579c93..d355145b81e7 100644
 --- a/pkgs/development/python-modules/hyper-connections/default.nix
 +++ b/pkgs/development/python-modules/hyper-connections/default.nix
-@@ -10,14 +10,14 @@
+@@ -8,7 +8,7 @@
+   torch,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "hyper-connections";
--  version = "0.3.4";
-+  version = "0.4.0";
+   version = "0.4.0";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "lucidrains";
      repo = "hyper-connections";
-     tag = version;
--    hash = "sha256-GRP4ODCs/MMx9S/6LYFMpIoZNJinkcMeY73x4aFacsg=";
-+    hash = "sha256-nMNAuHOLOgrWNrMFko5ARBOyp9TyUhJfldPihV012K4=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-nMNAuHOLOgrWNrMFko5ARBOyp9TyUhJfldPihV012K4=";
    };
  
-   build-system = [ hatchling ];
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to make multiple residual streams";
+     homepage = "https://github.com/lucidrains/hyper-connections";
+-    changelog = "https://github.com/lucidrains/hyper-connections/releases/tag/${src.tag}";
++    changelog = "https://github.com/lucidrains/hyper-connections/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
