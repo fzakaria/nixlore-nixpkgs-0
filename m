@@ -1,20 +1,40 @@
-From: "korrat" <korrat@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 6.0-alpha.3 -> 6.0-alpha.4
-Date: Sat, 10 Jan 2026 12:18:11 +0000
-Message-ID: <477819.c3732541920@nixpkgs.nixlore.dev>
-In-Reply-To: <477819@nixpkgs.nixlore.dev>
-References: <477819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] pkgsMusl.which: fix build
+Date: Sat, 10 Jan 2026 12:38:16 +0000
+Message-ID: <477577.c3732582279@nixpkgs.nixlore.dev>
+In-Reply-To: <477577@nixpkgs.nixlore.dev>
+References: <477577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477819#issuecomment-3732541920
-X-GitHub-Login: korrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477577#issuecomment-3732582279
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting jabref from the nixpkgs-review environment fails with:
+## `nixpkgs-review` result
 
-```
-Error occurred during initialization of boot layer
-java.lang.module.FindException: Module jdk.httpserver not found, required by org.glassfish.jersey.core.server
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477577 --package pkgsMusl.which --package which`
+Commit: `45b1bbef701502130d1e97ecd681dd0909365bfe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pkgsMusl.which
+- which
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pkgsMusl.which
+- which
+
+---
+
+still double-checking the build for aarch64-darwin.
