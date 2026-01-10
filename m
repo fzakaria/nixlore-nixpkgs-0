@@ -1,27 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xf86-video-{vbox,vesa}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 10:18:09 +0000
-Message-ID: <478638.c3732335957@nixpkgs.nixlore.dev>
-In-Reply-To: <478638@nixpkgs.nixlore.dev>
-References: <478638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memo: delete
+Date: Sat, 10 Jan 2026 10:19:05 +0000
+Message-ID: <478682.merged.1768040345@nixpkgs.nixlore.dev>
+In-Reply-To: <478682@nixpkgs.nixlore.dev>
+References: <478682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478638#issuecomment-3732335957
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478682
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478638`
-Commit: `97d2415714f4ae44aebbf3409e25f88afcbac176`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Merged into master as bcaa3d7cc40675aab68b13c757e2890958eea3f3.
