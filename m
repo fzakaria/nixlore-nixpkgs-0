@@ -1,58 +1,27 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coreutils.passthru.binlore: fix chcon/runcon
-Date: Sat, 10 Jan 2026 01:29:38 +0000
-Message-ID: <478594.patch.213240c7e482@nixpkgs.nixlore.dev>
-In-Reply-To: <478594@nixpkgs.nixlore.dev>
-References: <478594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.idanp.checkpatch: init at 0.0.9
+Date: Sat, 10 Jan 2026 01:31:03 +0000
+Message-ID: <478592.c3731324732@nixpkgs.nixlore.dev>
+In-Reply-To: <478592@nixpkgs.nixlore.dev>
+References: <478592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478594/commits/213240c7e48251dfa7716c197617c668f4c24da9
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478592#issuecomment-3731324732
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-coreutils 9.9 stopped building these by default if SELinux support is not present.
----
- pkgs/tools/misc/coreutils/default.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index d8ef264a0c92..998050399cda 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -229,19 +229,27 @@ stdenv.mkDerivation (finalAttrs: {
-       #
-       # binlore only spots exec in runcon on some platforms (i.e., not
-       # darwin; see comment on inverse case below)
--      binlore.out = binlore.synthesize finalAttrs.finalPackage ''
--        execer can bin/{chroot,env,install,nice,nohup,runcon,sort,split,stdbuf,timeout}
--        execer cannot bin/{[,b2sum,base32,base64,basename,basenc,cat,chcon,chgrp,chmod,chown,cksum,comm,cp,csplit,cut,date,dd,df,dir,dircolors,dirname,du,echo,expand,expr,factor,false,fmt,fold,groups,head,hostid,id,join,kill,link,ln,logname,ls,md5sum,mkdir,mkfifo,mknod,mktemp,mv,nl,nproc,numfmt,od,paste,pathchk,pinky,pr,printenv,printf,ptx,pwd,readlink,realpath,rm,rmdir,seq,sha1sum,sha224sum,sha256sum,sha384sum,sha512sum,shred,shuf,sleep,stat,stty,sum,sync,tac,tail,tee,test,touch,tr,true,truncate,tsort,tty,uname,unexpand,uniq,unlink,uptime,users,vdir,wc,who,whoami,yes}
--      '';
-+      binlore.out = binlore.synthesize finalAttrs.finalPackage (
-+        ''
-+          execer can bin/{chroot,env,install,nice,nohup,sort,split,stdbuf,timeout}
-+          execer cannot bin/{[,b2sum,base32,base64,basename,basenc,cat,chgrp,chmod,chown,cksum,comm,cp,csplit,cut,date,dd,df,dir,dircolors,dirname,du,echo,expand,expr,factor,false,fmt,fold,groups,head,hostid,id,join,kill,link,ln,logname,ls,md5sum,mkdir,mkfifo,mknod,mktemp,mv,nl,nproc,numfmt,od,paste,pathchk,pinky,pr,printenv,printf,ptx,pwd,readlink,realpath,rm,rmdir,seq,sha1sum,sha224sum,sha256sum,sha384sum,sha512sum,shred,shuf,sleep,stat,stty,sum,sync,tac,tail,tee,test,touch,tr,true,truncate,tsort,tty,uname,unexpand,uniq,unlink,uptime,users,vdir,wc,who,whoami,yes}
-+        ''
-+        + optionalString selinuxSupport ''
-+          execer can bin/runcon
-+          execer cannot bin/chcon
-+        ''
-+      );
-     }
-     // optionalAttrs (singleBinary == false) {
-       # binlore only spots exec in runcon on some platforms (i.e., not
-       # darwin; I have a note that the behavior may need selinux?).
-       # hard-set it so people working on macOS don't miss cases of
-       # runcon until ofBorg fails.
--      binlore.out = binlore.synthesize finalAttrs.finalPackage ''
--        execer can bin/runcon
--      '';
-+      binlore.out = binlore.synthesize finalAttrs.finalPackage (
-+        optionalString selinuxSupport ''
-+          execer can bin/runcon
-+        ''
-+      );
-     };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478592`
+Commit: `5addc2dd51588306a26bdf85b93e98efba5500b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.idanp.checkpatch
