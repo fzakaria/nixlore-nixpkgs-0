@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mutsuha Asada" <me@momee.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ocamlPackages.ansiterminal: fix licenses
-Date: Sat, 10 Jan 2026 13:58:08 +0000
-Message-ID: <478735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ansiterminal: fix licenses
+Date: Sat, 10 Jan 2026 13:58:09 +0000
+Message-ID: <478735.patch.22ef7ca270dd@nixpkgs.nixlore.dev>
+In-Reply-To: <478735@nixpkgs.nixlore.dev>
+References: <478735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478735/commits/22ef7ca270dd631cac82567f78c9f4fb4cbcd64e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478001.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Jo <jopejoe1@missing.ninja>
+(cherry picked from commit ace5e37d5d6ae6f3fab10941d8b9d4529b24b0b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478735
-base-commit: 3cd55e673d48010c3443475a1bcbb36d7da58afd
+ pkgs/development/ocaml-modules/ansiterminal/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/ansiterminal/default.nix b/pkgs/development/ocaml-modules/ansiterminal/default.nix
+index ecbb4c9d7b2e..07652e61dd94 100644
+--- a/pkgs/development/ocaml-modules/ansiterminal/default.nix
++++ b/pkgs/development/ocaml-modules/ansiterminal/default.nix
+@@ -27,7 +27,10 @@ buildDunePackage rec {
+       this part is currently work in progress).
+     '';
+     homepage = "https://github.com/Chris00/ANSITerminal";
+-    license = lib.licenses.lgpl3;
++    license = with lib.licenses; [
++      lgpl3Plus
++      ocamlLgplLinkingException
++    ];
+     maintainers = [ lib.maintainers.jirkamarsik ];
+   };
+ }
