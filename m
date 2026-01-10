@@ -1,17 +1,27 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synology-drive-client: 3.5.1-16101 -> 4.0.1-17885
-Date: Sat, 10 Jan 2026 11:18:35 +0000
-Message-ID: <474063.r3646730395@nixpkgs.nixlore.dev>
-In-Reply-To: <474063@nixpkgs.nixlore.dev>
-References: <474063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuwaita-icon-theme: init at unstable-2025-12-04
+Date: Sat, 10 Jan 2026 14:37:21 +0000
+Message-ID: <474120.rc2678716629@nixpkgs.nixlore.dev>
+In-Reply-To: <474120.patch.7d2273a07719@nixpkgs.nixlore.dev>
+References: <474120@nixpkgs.nixlore.dev> <474120.patch.7d2273a07719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474063#pullrequestreview-3646730395
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474120#discussion_r2678716629
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ne/neuwaita-icon-theme/package.nix b/pkgs/by-name/ne/neuwaita-icon-theme/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  fetchFromGitHub,
+> +  kdePackages,
+> +  hicolor-icon-theme,
+> +  gitUpdater,
+> +  color ? null,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
 
-As I cannot reasonably test the package I can only comment in the general changes. The only nitpick I have in that regard is that the darwin hash needs to be updated.
+`finalAttrs` is unused
