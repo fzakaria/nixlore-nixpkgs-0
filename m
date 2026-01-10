@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hyper-connections: 0.3.4 -> 0.4.0
-Date: Sat, 10 Jan 2026 21:03:21 +0000
-Message-ID: <478799.merged.1768079001@nixpkgs.nixlore.dev>
-In-Reply-To: <478799@nixpkgs.nixlore.dev>
-References: <478799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Sat, 10 Jan 2026 21:03:26 +0000
+Message-ID: <478575.rc2678982339@nixpkgs.nixlore.dev>
+In-Reply-To: <478575.rc2678727550@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev> <478575.rc2678727550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478799
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678982339
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f459b4b49ce1cf60cc6d90a5feff3e0eb958678.
+> diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
+> @@ -1,8 +1,8 @@
+>  {
+>    lib,
+> -  mkJetBrainsProduct,
+> +  mkPyCharmProduct,
+>    mkJetBrainsSource,
+> -  pyCharmCommonOverrides,
+> +  ...
+
+I'll probably need to clone this locally to fully understand, but my instinct is that unnecessary `...` is a code smell. How come `mkJetBrainsProduct` and `mkPyCharmProduct` get supplied unconditionally?
