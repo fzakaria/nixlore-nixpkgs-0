@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyghidra: init at 12.0
-Date: Sat, 10 Jan 2026 06:58:14 +0000
-Message-ID: <448010.rc2678390121@nixpkgs.nixlore.dev>
-In-Reply-To: <448010.patch.72419f1e1cb6@nixpkgs.nixlore.dev>
-References: <448010@nixpkgs.nixlore.dev> <448010.patch.72419f1e1cb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: expose all binaries under support dir
+Date: Sat, 10 Jan 2026 10:47:42 +0000
+Message-ID: <448011.merged.1768042062@nixpkgs.nixlore.dev>
+In-Reply-To: <448011@nixpkgs.nixlore.dev>
+References: <448011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448010#discussion_r2678390121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448011
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyghidra/default.nix b/pkgs/development/python-modules/pyghidra/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  pyproject = true;
-> +
-> +  build-system = [ setuptools ];
-> +  dependencies = [ jpype1 ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-
-```suggestion
-```
-That is not being used
+Merged into master as ef238826a7297113dfeda5c10017c4649468b653.
