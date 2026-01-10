@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langsmith: 0.5.1 -> 0.6.4
-Date: Sat, 10 Jan 2026 20:26:47 +0000
-Message-ID: <478802.patch.5b96ac878a03@nixpkgs.nixlore.dev>
-In-Reply-To: <478802@nixpkgs.nixlore.dev>
-References: <478802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/cyberus: handle team with external membership
+Date: Sat, 10 Jan 2026 20:27:04 +0000
+Message-ID: <478803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478802/commits/5b96ac878a033349ebf654164c77002db0d36731
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478803
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langsmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index 2d336e2bdbbc..c6d4eb68507d 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.5.1";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     tag = "v${version}";
--    hash = "sha256-6iJk8JfGIhrAcEXrsJKWn0G2jJ2kitWjx/YJCWcGNfY=";
-+    hash = "sha256-325A2kEx2UrykxVRzp6WQCPrg92Vy+6R1CfgnCLV2V8=";
-   };
- 
-   sourceRoot = "${src.name}/python";
+We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
+
+@xanderio @snue @e1mo 
+
+This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
+
+- Redistribute members to maintainer lists of individual packages per their request.
+- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
+- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478803
+base-commit: 6e805e923b82573456c9a6d3a19a4ae0f6a01a2c
