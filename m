@@ -1,31 +1,17 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] changelogger: add hythera as maintainer
-Date: Sat, 10 Jan 2026 12:49:53 +0000
-Message-ID: <478726.patch.94d3e26d63f3@nixpkgs.nixlore.dev>
-In-Reply-To: <478726@nixpkgs.nixlore.dev>
-References: <478726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] various: remove from xorg namespace
+Date: Sat, 10 Jan 2026 12:51:28 +0000
+Message-ID: <478700.c3732651453@nixpkgs.nixlore.dev>
+In-Reply-To: <478700@nixpkgs.nixlore.dev>
+References: <478700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478726/commits/94d3e26d63f367d67cc1d01bff719b929098d677
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478700#issuecomment-3732651453
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 624c40579e612d287b134dbd0f62feea24124d30)
----
- pkgs/by-name/ch/changelogger/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ch/changelogger/package.nix b/pkgs/by-name/ch/changelogger/package.nix
-index deacb100c080..64d3dd1fb480 100644
---- a/pkgs/by-name/ch/changelogger/package.nix
-+++ b/pkgs/by-name/ch/changelogger/package.nix
-@@ -47,6 +47,6 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/MarkusFreitag/changelogger";
-     license = lib.licenses.mit;
-     mainProgram = "changelogger";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hythera ];
-   };
- })
+yeah thats why i wanted to wait for all packages to be moved
+so i can just take the whole default.nix, do some sed magic on it and move it to `top-level/aliases.nix`
+This should theoretically be possible without any rebulds.
