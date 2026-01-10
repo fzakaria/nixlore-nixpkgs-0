@@ -1,27 +1,100 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] constrict: init at 25.12.1
-Date: Sat, 10 Jan 2026 12:29:37 +0000
-Message-ID: <478601.rc2678617198@nixpkgs.nixlore.dev>
-In-Reply-To: <478601.patch.6f56b0ae1783@nixpkgs.nixlore.dev>
-References: <478601@nixpkgs.nixlore.dev> <478601.patch.6f56b0ae1783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.smolagents: skip failing test on python>=3.14
+Date: Sat, 10 Jan 2026 12:29:38 +0000
+Message-ID: <478704.c3732554221@nixpkgs.nixlore.dev>
+In-Reply-To: <478704@nixpkgs.nixlore.dev>
+References: <478704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478601#discussion_r2678617198
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478704#issuecomment-3732554221
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/constrict/package.nix b/pkgs/by-name/co/constrict/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    libadwaita
-> +    libglycin
-> +  ];
-> +
-> +  dependencies = with python3Packages; [
+## `nixpkgs-review` result
 
-Nitpick: the use of `with` incurs more typing than not.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478704`
+Commit: `ff018d863c0e37a09004368f7f65482443ac2181`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 74 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- python313Packages.altair
+- python313Packages.altair.dist
+- python313Packages.extra-streamlit-components
+- python313Packages.extra-streamlit-components.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.st-pages
+- python313Packages.st-pages.dist
+- streamlit (python313Packages.streamlit)
+- python313Packages.streamlit-avatar
+- python313Packages.streamlit-avatar.dist
+- python313Packages.streamlit-card
+- python313Packages.streamlit-card.dist
+- python313Packages.streamlit-echarts
+- python313Packages.streamlit-echarts.dist
+- python313Packages.streamlit-folium
+- python313Packages.streamlit-folium.dist
+- python313Packages.streamlit-kpi-card
+- python313Packages.streamlit-kpi-card.dist
+- python313Packages.streamlit-notify
+- python313Packages.streamlit-notify.dist
+- streamlit.dist (python313Packages.streamlit.dist)
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+- python314Packages.altair
+- python314Packages.altair.dist
+- python314Packages.extra-streamlit-components
+- python314Packages.extra-streamlit-components.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.lida
+- python314Packages.lida.dist
+- python314Packages.pyecharts
+- python314Packages.pyecharts.dist
+- python314Packages.skops
+- python314Packages.skops.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.st-pages
+- python314Packages.st-pages.dist
+- python314Packages.streamlit
+- python314Packages.streamlit-avatar
+- python314Packages.streamlit-avatar.dist
+- python314Packages.streamlit-card
+- python314Packages.streamlit-card.dist
+- python314Packages.streamlit-echarts
+- python314Packages.streamlit-echarts.dist
+- python314Packages.streamlit-folium
+- python314Packages.streamlit-folium.dist
+- python314Packages.streamlit-kpi-card
+- python314Packages.streamlit-kpi-card.dist
+- python314Packages.streamlit-notify
+- python314Packages.streamlit-notify.dist
+- python314Packages.streamlit.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.vega
+- python314Packages.vega.dist
+- rembg
+- rembg.dist
