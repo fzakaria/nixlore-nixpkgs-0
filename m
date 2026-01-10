@@ -1,55 +1,58 @@
-From: "localcc" <localcc@users.noreply.github.com>
+From: "kate" <work@localcc.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Make unifi data directory configurable
-Date: Sat, 10 Jan 2026 19:00:10 +0000
-Message-ID: <478785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unifi: make data directory configurable
+Date: Sat, 10 Jan 2026 19:00:11 +0000
+Message-ID: <478785.patch.b888221157d5@nixpkgs.nixlore.dev>
+In-Reply-To: <478785@nixpkgs.nixlore.dev>
+References: <478785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478785/commits/b888221157d51f5b2ee910e11aec92d2bea8e6ef
 X-GitHub-Login: localcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR makes the data directory of the unifi service configurable, allowing users to put it on different drives.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This allows users to store persistent configuration on different volumes.
 ---
+ nixos/modules/services/networking/unifi.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478785
-base-commit: 5ec7af3953380bb3c8924454e4751820c55711c1
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 50f8f844188a..fab1cf0947c6 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -94,6 +94,14 @@ in
+       '';
+     };
+ 
++    services.unifi.dataDir = lib.mkOption {
++      type = lib.types.str;
++      default = "/var/lib/unifi/data";
++      description = ''
++        Directory used to save all unifi data.
++      '';
++    };
++
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -215,6 +223,7 @@ in
+         BindPaths = [
+           "/var/log/unifi:${stateDir}/logs"
+           "/run/unifi:${stateDir}/run"
++          "${cfg.dataDir}:${stateDir}/data"
+           "${cfg.unifiPackage}/dl:${stateDir}/dl"
+           "${cfg.unifiPackage}/lib:${stateDir}/lib"
+           "${cfg.mongodbPackage}/bin:${stateDir}/bin"
+@@ -230,11 +239,6 @@ in
+ 
+   };
+   imports = [
+-    (lib.mkRemovedOptionModule [
+-      "services"
+-      "unifi"
+-      "dataDir"
+-    ] "You should move contents of dataDir to /var/lib/unifi/data")
+     (lib.mkRenamedOptionModule [ "services" "unifi" "openPorts" ] [ "services" "unifi" "openFirewall" ])
+   ];
+ }
