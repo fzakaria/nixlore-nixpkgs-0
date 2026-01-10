@@ -1,15 +1,16 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Sat, 10 Jan 2026 18:38:40 +0000
-Message-ID: <475836.c3733354020@nixpkgs.nixlore.dev>
-In-Reply-To: <475836@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: fix fetchedMavenDeps hash
+Date: Sat, 10 Jan 2026 21:03:28 +0000
+Message-ID: <475604.c3733550836@nixpkgs.nixlore.dev>
+In-Reply-To: <475604@nixpkgs.nixlore.dev>
+References: <475604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-3733354020
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475604#issuecomment-3733550836
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a note: In Radicle itself, we're looking to support systemd credentials more directly soon, see https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/patches/cfbc8ab4edd0eddb24e56a7ce56a1a0f6d2d3d39
+@matteo-pacini I think it's fine, I got the same hash (the one I wrote above) several times. Perhaps some minor detail about the upstream source archives changed.
+But since there was an update anyway in the meantime, I'll simply create a PR for that update (with a hash that should hopefully work for the forseeable future).
