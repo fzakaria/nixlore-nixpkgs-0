@@ -1,15 +1,16 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
-Date: Sat, 10 Jan 2026 07:23:49 +0000
-Message-ID: <471062.c3732071884@nixpkgs.nixlore.dev>
-In-Reply-To: <471062@nixpkgs.nixlore.dev>
-References: <471062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.103.1 -> 1.106.3
+Date: Sat, 10 Jan 2026 12:11:29 +0000
+Message-ID: <471541.c3732535012@nixpkgs.nixlore.dev>
+In-Reply-To: <471541@nixpkgs.nixlore.dev>
+References: <471541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#issuecomment-3732071884
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471541#issuecomment-3732535012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @GaetanLepage!
+Successfully created backport PR for `release-25.11`:
+- #478714
