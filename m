@@ -1,27 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] teams/fslabs: handle team with external membership
-Date: Sat, 10 Jan 2026 20:53:03 +0000
-Message-ID: <478812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: drop mockersf
+Date: Sat, 10 Jan 2026 20:53:04 +0000
+Message-ID: <478812.patch.0b33339a16b5@nixpkgs.nixlore.dev>
+In-Reply-To: <478812@nixpkgs.nixlore.dev>
+References: <478812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478812/commits/0b33339a16b5e3c7a85f00ae7db65d211cf72712
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@loispostula @mockersf @NthTensor
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
+Inactive since their addition in August 2025. Removing according to the
+maintainer guidelines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478812
-base-commit: da7f6ef39ed615a13a270e7fab2905496a1524ac
+ maintainers/maintainer-list.nix | 6 ------
+ maintainers/team-list.nix       | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 29df4d5cdc6d..6b52c7e7dcfd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17617,12 +17617,6 @@
+       }
+     ];
+   };
+-  mockersf = {
+-    email = "francois.mockers@vleue.com";
+-    github = "mockersf";
+-    githubId = 8672791;
+-    name = "François Mockers";
+-  };
+   modderme123 = {
+     email = "modderme123@gmail.com";
+     github = "milomg";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 7b95a1030df9..b766cd52d7d8 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -398,7 +398,6 @@ with lib.maintainers;
+     # Verify additions to this team with at least one already existing member of the team.
+     members = [
+       lpostula
+-      mockersf
+       NthTensor
+     ];
+     scope = "Group registration for packages maintained by Foresight Spatial Labs.";
