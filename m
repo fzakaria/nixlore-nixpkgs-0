@@ -1,42 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20251125-unstable-2025-12-18 -> 20260110
-Date: Sat, 10 Jan 2026 19:30:33 +0000
-Message-ID: <478792.patch.fe1469983014@nixpkgs.nixlore.dev>
-In-Reply-To: <478792@nixpkgs.nixlore.dev>
-References: <478792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Sat, 10 Jan 2026 19:30:38 +0000
+Message-ID: <478575.rc2678922014@nixpkgs.nixlore.dev>
+In-Reply-To: <478575.rc2678710664@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev> <478575.rc2678710664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478792/commits/fe1469983014d76c8c8faa4cc720d947ec70fe68
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678922014
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-firmware/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/editors/jetbrains/builder/extras/patch-shared-libs-hook.nix b/pkgs/applications/editors/jetbrains/builder/extras/patch-shared-libs-hook.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +          $out/*/plugins/*/bin/*/linux/*/lib/python*/lib-dynload/* |
+> +        xargs patchelf \
+> +          --replace-needed libssl.so.10 libssl.so \
+> +          --replace-needed libssl.so.1.1 libssl.so \
+> +          --replace-needed libcrypto.so.10 libcrypto.so \
+> +          --replace-needed libcrypto.so.1.1 libcrypto.so \
+> +          --replace-needed libcrypt.so.1 libcrypt.so \
+> +          ${lib.optionalString stdenv.hostPlatform.isAarch "--replace-needed libxml2.so.2 libxml2.so"}
 
-diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
-index a95b8ada1e35..1b5cbb5f71a6 100644
---- a/pkgs/by-name/li/linux-firmware/package.nix
-+++ b/pkgs/by-name/li/linux-firmware/package.nix
-@@ -20,15 +20,15 @@ let
-     fi
-   '';
- in
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20251125-unstable-2025-12-18";
-+  version = "20260110";
- 
-   src = fetchFromGitLab {
-     owner = "kernel-firmware";
-     repo = "linux-firmware";
--    rev = "881c549a82203abd9a88870ba27f3e8ce754b2c4";
--    hash = "sha256-ziKzNbP8pqwFilzQb227FtVMqaUGDcbZ57tc9mAMSxs=";
-+    tag = version;
-+    hash = "sha256-zL2ck91IBjBw/10YirxfoScEjbvEXVBR7bpLzuF3kDc=";
-   };
- 
-   postUnpack = ''
+Sounds good! I mostly didn't want to have too many places where subtle changes may break something, but if we end up splitting this PR I'll do this in the new PR. If not I'd still like to do this change in a follow-up PR along with other minor changes like that.
