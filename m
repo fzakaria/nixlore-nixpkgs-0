@@ -1,29 +1,27 @@
-From: "MrSn0wy" <MrSn0wy@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrd: 1.0.4 -> 1.3.1-1, modify module
-Date: Sat, 10 Jan 2026 11:25:38 +0000
-Message-ID: <478196.rc2678576276@nixpkgs.nixlore.dev>
-In-Reply-To: <478196.rc2678526061@nixpkgs.nixlore.dev>
-References: <478196@nixpkgs.nixlore.dev> <478196.rc2678526061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
+Date: Sat, 10 Jan 2026 11:27:25 +0000
+Message-ID: <478539.rc2678579071@nixpkgs.nixlore.dev>
+In-Reply-To: <478539.patch.27dd4344807c@nixpkgs.nixlore.dev>
+References: <478539@nixpkgs.nixlore.dev> <478539.patch.27dd4344807c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478196#discussion_r2678576276
-X-GitHub-Login: MrSn0wy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2678579071
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tetrd.nix b/nixos/modules/services/networking/tetrd.nix
-> @@ -6,23 +6,26 @@
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -166,6 +168,57 @@ There are several ways to tweak how Nix handles a package which has been marked
 > [...]
-> +  };
 >  
->    config = lib.mkIf config.services.tetrd.enable {
->      environment = {
-> -      systemPackages = [ pkgs.tetrd ];
-> -      etc."resolv.conf".source = "/etc/tetrd/resolv.conf";
-> +      systemPackages = [ config.services.tetrd.package ];
-> +      # etc."resolv.conf".source = "/etc/tetrd/resolv.conf";
+> +## Packages with problems {#sec-problems}
+> +
+> +A package may have several problems associated with it.
+> +These can be either manually declared in `meta.problems`, or automatically generated from its other `meta` attributes.
+> +Each problem has a name, a "kind", a message, and optionally a list of URLs.
+> +Not all kinds can be manually specified in `meta.problems`, and some kinds can exist only up to once per package.
+> +Currently, the following problem kinds are known (with more reserved to be added in the future):
 
-I put in the commit message the reason for the removal, but I will also add it to the comment.
-
-I was maybe thinking to add a nix option for it if someone wants to have this old functionality _for some reason_ but idk if I should, that's why I left it commented, what do you think?
+prior art on further potential 'problems' might be F-Droid's [anti-features](https://f-droid.org/docs/Anti-Features/)
