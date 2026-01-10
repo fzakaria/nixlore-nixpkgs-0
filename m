@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rl-2605: Mention Cinnamon 6.6
-Date: Sat, 10 Jan 2026 13:31:16 +0000
-Message-ID: <478729.merged.1768051876@nixpkgs.nixlore.dev>
-In-Reply-To: <478729@nixpkgs.nixlore.dev>
-References: <478729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr: remove unused and none existing input
+Date: Sat, 10 Jan 2026 13:34:29 +0000
+Message-ID: <478698.rc2678660359@nixpkgs.nixlore.dev>
+In-Reply-To: <478698.rc2678590510@nixpkgs.nixlore.dev>
+References: <478698@nixpkgs.nixlore.dev> <478698.rc2678590510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478729
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478698#discussion_r2678660359
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb8e502a4e917d9420a066dc4039cc040c9f2d74.
+> diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
+> @@ -8,9 +8,6 @@
+>    ninja,
+>    pkg-config,
+>  
+> -  # darwin only
+> -  CoreFoundation ? null,
+> -
+
+No. https://github.com/NixOS/nixpkgs/pull/131271 can limit this kind of pattern for existing packages, but doesn't work for this case because we cannot differentiate it with an option. If you want to differentiate it robustly, you might want to introduce a type system, but that's another story
