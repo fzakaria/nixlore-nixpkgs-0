@@ -1,27 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teams/deshaw: handle team with external membership
-Date: Sat, 10 Jan 2026 22:45:44 +0000
-Message-ID: <478844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: drop invokes-su
+Date: Sat, 10 Jan 2026 22:45:45 +0000
+Message-ID: <478844.patch.abd6ddeea6e4@nixpkgs.nixlore.dev>
+In-Reply-To: <478844@nixpkgs.nixlore.dev>
+References: <478844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478844/commits/abd6ddeea6e4283ad134841952acd311be63fbdb
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@de11n @DESPsyched @invokes-su
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
+Inactive since 2024. Dropping according to maintainer guidelines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478844
-base-commit: 1e628b13a4a8c976ba7dc69eae0455698e725a87
+ maintainers/maintainer-list.nix | 6 ------
+ maintainers/team-list.nix       | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 34306201bac1..0939d2543903 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11273,12 +11273,6 @@
+     name = "Antoine Labarussias";
+     keys = [ { fingerprint = "5CB5 9AA0 D180 1997 2FB3  E0EC 943A 1DE9 372E BE4E"; } ];
+   };
+-  invokes-su = {
+-    email = "nixpkgs-commits@deshaw.com";
+-    github = "invokes-su";
+-    githubId = 88038050;
+-    name = "Souvik Sen";
+-  };
+   io12 = {
+     github = "io12";
+     githubId = 7348004;
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index e30102efbf5e..995239662b5f 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -193,7 +193,6 @@ with lib.maintainers;
+     members = [
+       de11n
+       despsyched
+-      invokes-su
+     ];
+     scope = "Group registration for D. E. Shaw employees who collectively maintain packages.";
+     shortName = "D. E. Shaw employees";
