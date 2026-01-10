@@ -1,53 +1,95 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.securesystemslib: cleanup
-Date: Sat, 10 Jan 2026 22:54:22 +0000
-Message-ID: <478847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.securesystemslib: cleanup
+Date: Sat, 10 Jan 2026 22:54:23 +0000
+Message-ID: <478847.patch.d416307cd169@nixpkgs.nixlore.dev>
+In-Reply-To: <478847@nixpkgs.nixlore.dev>
+References: <478847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478847/commits/d416307cd169d7d4990cbedacc3367d7d447ea5f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../securesystemslib/default.nix              | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478847
-base-commit: 9892b5290293bdacb1d1a461381fbf367837898e
+diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
+index e416b31ce826..8d4b76915755 100644
+--- a/pkgs/development/python-modules/securesystemslib/default.nix
++++ b/pkgs/development/python-modules/securesystemslib/default.nix
+@@ -1,22 +1,34 @@
+ {
+   lib,
+-  asn1crypto,
+-  azure-identity,
+-  azure-keyvault-keys,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatchling,
++
++  # optional-dependencies
++  # PySPX
++  pyspx,
++  # awskms
+   boto3,
+   botocore,
+-  buildPythonPackage,
+   cryptography,
+-  ed25519,
+-  fetchFromGitHub,
++  # azurekms
++  azure-identity,
++  azure-keyvault-keys,
++  # hsm
++  asn1crypto,
++  # gcpkms
+   google-cloud-kms,
+-  hatchling,
++  # pynacl
+   pynacl,
+-  pyspx,
++
++  # tests
++  ed25519,
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "securesystemslib";
+   version = "1.3.1";
+   pyproject = true;
+@@ -24,7 +36,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "secure-systems-lab";
+     repo = "securesystemslib";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ERFRLNHD3OhbMEGBEnDLkRYGv4f+bYg9MStS5IarcPA=";
+   };
+ 
+@@ -68,7 +80,7 @@ buildPythonPackage rec {
+     ed25519
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "securesystemslib" ];
+ 
+@@ -82,8 +94,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Cryptographic and general-purpose routines";
+     homepage = "https://github.com/secure-systems-lab/securesystemslib";
+-    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
