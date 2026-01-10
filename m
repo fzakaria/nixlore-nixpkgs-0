@@ -1,15 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "l4l4l4l4" <l4l4l4l4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
-Date: Sat, 10 Jan 2026 21:19:40 +0000
-Message-ID: <475273.r3647206298@nixpkgs.nixlore.dev>
-In-Reply-To: <475273@nixpkgs.nixlore.dev>
-References: <475273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
+Date: Sat, 10 Jan 2026 22:49:15 +0000
+Message-ID: <475169.c3733643485@nixpkgs.nixlore.dev>
+In-Reply-To: <475169@nixpkgs.nixlore.dev>
+References: <475169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#pullrequestreview-3647206298
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475169#issuecomment-3733643485
+X-GitHub-Login: l4l4l4l4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+the answer to all questions is yes
