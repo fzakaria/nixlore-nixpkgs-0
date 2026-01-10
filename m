@@ -1,46 +1,56 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sequeler: 0.8.2 -> 0.9.0
-Date: Sat, 10 Jan 2026 15:32:45 +0000
-Message-ID: <478754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgda5: Fix build with gettext 0.25
+Date: Sat, 10 Jan 2026 15:32:46 +0000
+Message-ID: <478754.patch.ab159e07f3d4@nixpkgs.nixlore.dev>
+In-Reply-To: <478754@nixpkgs.nixlore.dev>
+References: <478754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478754/commits/ab159e07f3d47a9ae662fee94792ccb898f56db0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://hydra.nixos.org/build/318044074/nixlog/1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478754
-base-commit: 1a0803015ec0eca8d420234c2c918af3bc7059a0
+ pkgs/development/libraries/libgda/5.x.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/libraries/libgda/5.x.nix b/pkgs/development/libraries/libgda/5.x.nix
+index ff40c3ccf86e..ea59cdbeb500 100644
+--- a/pkgs/development/libraries/libgda/5.x.nix
++++ b/pkgs/development/libraries/libgda/5.x.nix
+@@ -8,6 +8,7 @@
+   libxml2,
+   gtk3,
+   openssl,
++  gettext,
+   gnome,
+   gobject-introspection,
+   vala,
+@@ -46,12 +47,24 @@ stdenv.mkDerivation rec {
+ 
+     # Fix configure detection of features with c99.
+     ./0001-gcc14-fix.patch
++
++    # Fix build with gettext 0.25
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/libgda5/raw/945495e5c6cdd98a5360eff77245421876a97a57/f/gettext.patch";
++      hash = "sha256-DOCsCbx+HLZvlpMgSQrW5YoWl/EhDuQEln18YDqgCVk=";
++    })
++    # Fix conflicting types
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/libgda5/raw/76be2c07cb747ce30cc63da21662abb589814404/f/types.patch";
++      hash = "sha256-LdvDQm7p0uWznBCD8qhJ5h44zNWLmI0BoqYPCeTBN9M=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+     intltool
+     itstool
++    gettext
+     gobject-introspection
+     vala
+     autoreconfHook
