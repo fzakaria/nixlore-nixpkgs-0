@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.9-unstable-2026-01-03 -> 3.2.10-unstable-2026-01-06
-Date: Sat, 10 Jan 2026 10:35:43 +0000
-Message-ID: <478350.merged.1768041343@nixpkgs.nixlore.dev>
-In-Reply-To: <478350@nixpkgs.nixlore.dev>
-References: <478350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xf86-video-{apm,ast,ati,chips,cirrus}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Sat, 10 Jan 2026 10:46:58 +0000
+Message-ID: <478210.r3646707325@nixpkgs.nixlore.dev>
+In-Reply-To: <478210@nixpkgs.nixlore.dev>
+References: <478210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478350
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478210#pullrequestreview-3646707325
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f75fe7131ebd5b0cea52d2dc9d9be8423455fa1e.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
