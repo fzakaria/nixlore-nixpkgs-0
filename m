@@ -1,27 +1,15 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hue: init at 1.0.0
-Date: Thu, 08 Jan 2026 20:46:48 +0000
-Message-ID: <427730.rc2673845540@nixpkgs.nixlore.dev>
-In-Reply-To: <427730.rc2673840738@nixpkgs.nixlore.dev>
-References: <427730@nixpkgs.nixlore.dev> <427730.rc2673840738@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_JADX_1.5.0_=E2=86=92_1.5.2?=
+Date: Sat, 10 Jan 2026 00:17:54 +0000
+Message-ID: <427621.closed.1768004274@nixpkgs.nixlore.dev>
+In-Reply-To: <427621@nixpkgs.nixlore.dev>
+References: <427621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427730#discussion_r2673845540
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427621
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hue/package.nix b/pkgs/by-name/hu/hue/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  patches = [
-> +    # These patches are required because the old versions of these dependencies do not
-> +    # play nicely on NixOS - so they were updated. Unfortunately, these updates also came with
-> +    # API updates, so I had to patch those too myself.
-> +    ./cargo-toml.patch
-> +    ./xtask-cargo-toml.patch
-> +    ./src-editor.patch
-> +    ./src-gui-analyzer.patch
-
-we could, but the author seems pretty dead on github.
+Closed.
