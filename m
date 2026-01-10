@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llhttp: improve pkg-config integration
-Date: Sat, 10 Jan 2026 17:44:42 +0000
-Message-ID: <477842.c3733278913@nixpkgs.nixlore.dev>
-In-Reply-To: <477842@nixpkgs.nixlore.dev>
-References: <477842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.21.8
+Date: Sat, 10 Jan 2026 17:44:48 +0000
+Message-ID: <477892.rc2678851033@nixpkgs.nixlore.dev>
+In-Reply-To: <477892.rc2671560324@nixpkgs.nixlore.dev>
+References: <477892@nixpkgs.nixlore.dev> <477892.rc2671560324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477842#issuecomment-3733278913
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477892#discussion_r2678851033
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  # https://github.com/paradedb/paradedb/tree/v0.21.0/pg_search
+> +  cargoPgrxFlags = [
+> +    "--package"
+> +    "pg_search"
+> +  ];
+> +
+> +  # tests don't pass on darwin and not yet tried on Linux
+> +  doCheck = false;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aduh95 is a maintainer of all touched packages.
+Sorry, I should have been clearer: Please improve the *code comment* according to the [contribution guidelines about this special packaging choice of disabling the tests](https://github.com/NixOS/nixpkgs/tree/master/pkgs#new-packages): It needs to say *why* the tests are disabled, not just "they don't pass" - and surely not "I didn't try, yet".
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+Please add the comment and _disable the tests only for Darwin_, unless you have tested them on Linux by now. You can then see whether they pass on ofborg's Linux build or have somebody else run a nixpkgs-review on the PR.
