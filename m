@@ -1,32 +1,40 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/68] haskellPackages.pantry_0_11_2: disable test suite requiring network
-Date: Sat, 10 Jan 2026 16:28:51 +0000
-Message-ID: <478767.patch.7d7913958b18@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/68] haskellPackages.hpack_0_39_1: disable test cases requiring network
+Date: Sat, 10 Jan 2026 16:28:52 +0000
+Message-ID: <478767.patch.0aa332c7e206@nixpkgs.nixlore.dev>
 In-Reply-To: <478767@nixpkgs.nixlore.dev>
 References: <478767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767/commits/7d7913958b18325d1c331f6e99a2d83836e67031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767/commits/0aa332c7e2062ace0da773aed49edb63bda8be4e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../development/haskell-modules/configuration-nix.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 847f385e3da8..f8812dcbc2cb 100644
+index f8812dcbc2cb..b5c448eaf6b1 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1194,8 +1194,7 @@ builtins.intersectAttrs super {
-   http-download = dontCheck super.http-download;
-   http-download_0_2_1_0 = doDistribute (dontCheck super.http-download_0_2_1_0);
-   pantry = dontCheck super.pantry;
--  pantry_0_9_3_1 = dontCheck super.pantry_0_9_3_1;
--  pantry_0_10_0 = dontCheck super.pantry_0_10_0;
-+  pantry_0_11_2 = doDistribute (dontCheck super.pantry_0_11_2);
+@@ -500,6 +500,17 @@ builtins.intersectAttrs super {
+   mustache = dontCheck super.mustache;
+   arch-web = dontCheck super.arch-web;
  
-   # gtk2hs-buildtools is listed in setupHaskellDepends, but we
-   # need it during the build itself, too.
++  # Some test cases require network access
++  hpack_0_39_1 = doDistribute (
++    overrideCabal (drv: {
++      testFlags = drv.testFlags or [ ] ++ [
++        "--skip=/EndToEnd/hpack/defaults/fails if defaults don't exist/"
++        "--skip=/Hpack.Defaults/ensureFile/downloads file if missing/"
++        "--skip=/Hpack.Defaults/ensureFile/with 404/does not create any files/"
++      ];
++    }) super.hpack_0_39_1
++  );
++
+   # Tries accessing the GitHub API
+   github-app-token = dontCheck super.github-app-token;
+ 
