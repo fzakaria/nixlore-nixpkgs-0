@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] treewide: rename all references to xorg.libXdamage to libxdamage
-Date: Sat, 10 Jan 2026 21:52:24 +0000
-Message-ID: <478832.patch.d2ffe7375653@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] treewide: rename all references to xorg.libXdmcp to libxdmcp
+Date: Sat, 10 Jan 2026 21:52:25 +0000
+Message-ID: <478832.patch.e06fc969cd84@nixpkgs.nixlore.dev>
 In-Reply-To: <478832@nixpkgs.nixlore.dev>
 References: <478832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/d2ffe73756531dff429b82fef56cb669016ff3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832/commits/e06fc969cd84d73f7992af9ee87ae7a1364be0d4
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,3323 +14,3040 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/applications/editors/android-studio/common.nix         | 4 ++--
- pkgs/applications/editors/vscode/generic.nix                | 3 ++-
- .../misc/cubocore-packages/coretoppings/default.nix         | 4 ++--
- pkgs/applications/networking/browsers/chromium/common.nix   | 6 +++---
- pkgs/applications/networking/dropbox/default.nix            | 2 +-
- .../networking/instant-messengers/discord/linux.nix         | 6 +++---
- .../networking/instant-messengers/franz/generic.nix         | 3 ++-
- .../instant-messengers/telegram/telegram-desktop/tg_owt.nix | 4 ++--
- pkgs/applications/networking/remote/teamviewer/default.nix  | 4 ++--
- pkgs/applications/version-management/p4v/linux.nix          | 4 ++--
- pkgs/applications/video/streamlink-twitch-gui/bin.nix       | 3 ++-
- pkgs/build-support/appimage/default.nix                     | 2 +-
- pkgs/build-support/build-mozilla-mach/default.nix           | 3 ++-
- pkgs/by-name/_1/_1password-gui/linux.nix                    | 4 ++--
- pkgs/by-name/ai/airtame/package.nix                         | 3 ++-
- pkgs/by-name/an/animeko/package.nix                         | 4 ++--
- pkgs/by-name/an/anydesk/package.nix                         | 3 ++-
- pkgs/by-name/ap/appgate-sdp/package.nix                     | 3 ++-
- pkgs/by-name/av/avocode/package.nix                         | 3 ++-
- pkgs/by-name/az/azuredatastudio/package.nix                 | 3 ++-
- pkgs/by-name/be/beekeeper-studio/package.nix                | 3 ++-
- pkgs/by-name/bl/bloodhound/package.nix                      | 3 ++-
- pkgs/by-name/bl/bluemail/package.nix                        | 4 ++--
- pkgs/by-name/br/brave/make-brave.nix                        | 4 ++--
- pkgs/by-name/bu/burpsuite/package.nix                       | 2 +-
- pkgs/by-name/by/byzanz/package.nix                          | 4 ++--
- pkgs/by-name/ce/cef-binary/package.nix                      | 3 ++-
- pkgs/by-name/ce/celestegame/package.nix                     | 2 +-
- pkgs/by-name/ci/cinnamon/package.nix                        | 4 ++--
- pkgs/by-name/ci/ciscoPacketTracer8/package.nix              | 3 ++-
- pkgs/by-name/cl/clutter/package.nix                         | 4 ++--
- pkgs/by-name/co/cogl/package.nix                            | 3 ++-
- pkgs/by-name/da/davinci-resolve/package.nix                 | 3 ++-
- pkgs/by-name/de/deezer-enhanced/package.nix                 | 5 +++--
- pkgs/by-name/e1/e16/package.nix                             | 4 ++--
- pkgs/by-name/el/electron-fiddle/package.nix                 | 2 +-
- pkgs/by-name/ex/exodus/package.nix                          | 3 ++-
- pkgs/by-name/fa/fastcompmgr/package.nix                     | 3 ++-
- pkgs/by-name/fe/feishu/package.nix                          | 6 +++---
- pkgs/by-name/fi/find-cursor/package.nix                     | 4 ++--
- pkgs/by-name/fr/freerdp/package.nix                         | 4 ++--
- pkgs/by-name/ga/gamescope/package.nix                       | 3 ++-
- pkgs/by-name/gi/github-desktop/package.nix                  | 4 ++--
- pkgs/by-name/gi/gitkraken/package.nix                       | 4 ++--
- pkgs/by-name/go/google-chrome/package.nix                   | 4 ++--
- pkgs/by-name/gp/gpu-screen-recorder/package.nix             | 4 ++--
- pkgs/by-name/gr/grayjay/package.nix                         | 3 ++-
- pkgs/by-name/he/hey-mail/package.nix                        | 3 ++-
- pkgs/by-name/ho/houdini/package.nix                         | 2 +-
- pkgs/by-name/hy/hyper/package.nix                           | 4 ++--
- pkgs/by-name/ic/icewm/package.nix                           | 4 ++--
- pkgs/by-name/ma/magpie/package.nix                          | 4 ++--
- pkgs/by-name/ma/mailspring/linux.nix                        | 3 ++-
- pkgs/by-name/ma/mathematica/generic.nix                     | 3 ++-
- pkgs/by-name/me/metacity/package.nix                        | 3 ++-
- pkgs/by-name/mi/microsoft-edge/package.nix                  | 4 ++--
- pkgs/by-name/mo/mongodb-compass/package.nix                 | 3 ++-
- pkgs/by-name/mu/muffin/package.nix                          | 4 ++--
- pkgs/by-name/mu/mullvad-vpn/package.nix                     | 3 ++-
- pkgs/by-name/mu/multiviewer-for-f1/package.nix              | 3 ++-
- pkgs/by-name/mu/mutter/package.nix                          | 4 ++--
- pkgs/by-name/mu/mutter46/package.nix                        | 4 ++--
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix          | 3 ++-
- pkgs/by-name/no/nordpass/package.nix                        | 3 ++-
- pkgs/by-name/nx/nx-libs/package.nix                         | 3 ++-
- pkgs/by-name/on/onlyoffice-desktopeditors/package.nix       | 3 ++-
- pkgs/by-name/pc/pcloud/package.nix                          | 4 ++--
- pkgs/by-name/pe/pencil/package.nix                          | 3 ++-
- pkgs/by-name/pi/pixinsight/package.nix                      | 3 ++-
- pkgs/by-name/pl/planetary_annihilation/package.nix          | 3 ++-
- pkgs/by-name/pl/plasticity/package.nix                      | 3 ++-
- pkgs/by-name/pl/plex-desktop/package.nix                    | 3 ++-
- pkgs/by-name/pl/plex-htpc/package.nix                       | 3 ++-
- pkgs/by-name/po/polar-bookshelf/package.nix                 | 4 ++--
- pkgs/by-name/po/polar-bookshelf1/package.nix                | 4 ++--
- pkgs/by-name/po/positron-bin/package.nix                    | 4 ++--
- pkgs/by-name/po/postman/linux.nix                           | 4 ++--
- pkgs/by-name/pr/premid/package.nix                          | 6 +++---
- pkgs/by-name/pu/pulsar/package.nix                          | 3 ++-
- pkgs/by-name/qq/qq/package.nix                              | 4 ++--
- pkgs/by-name/qq/qqmusic/package.nix                         | 3 ++-
- pkgs/by-name/re/react-native-debugger/package.nix           | 3 ++-
- pkgs/by-name/ro/roam-research/linux.nix                     | 4 ++--
- pkgs/by-name/sa/saleae-logic-2/package.nix                  | 2 +-
- pkgs/by-name/si/sidequest/package.nix                       | 3 ++-
- pkgs/by-name/si/signal-desktop-bin/generic.nix              | 4 ++--
- pkgs/by-name/sk/skippy-xd/package.nix                       | 4 ++--
- pkgs/by-name/sl/slack/linux.nix                             | 3 ++-
- pkgs/by-name/sn/snapmaker-luban/package.nix                 | 6 +++---
- pkgs/by-name/sp/spotify/linux.nix                           | 3 ++-
- pkgs/by-name/st/staruml/package.nix                         | 3 ++-
- pkgs/by-name/st/stm32cubemx/package.nix                     | 2 +-
- pkgs/by-name/ta/tana/package.nix                            | 4 ++--
- pkgs/by-name/te/teamspeak6-client/package.nix               | 3 ++-
- pkgs/by-name/te/tetrd/package.nix                           | 3 ++-
- pkgs/by-name/ti/tidal-hifi/package.nix                      | 4 ++--
- pkgs/by-name/ti/tigervnc/package.nix                        | 3 ++-
- pkgs/by-name/ti/tint2/package.nix                           | 4 ++--
- pkgs/by-name/to/todesk/package.nix                          | 4 ++--
- pkgs/by-name/ty/typora/package.nix                          | 2 +-
- pkgs/by-name/un/unityhub/package.nix                        | 2 +-
- pkgs/by-name/up/upwork/package.nix                          | 4 ++--
- pkgs/by-name/vi/viber/package.nix                           | 3 ++-
- pkgs/by-name/vi/vivaldi/package.nix                         | 4 ++--
- pkgs/by-name/vk/vk-messenger/package.nix                    | 3 ++-
- pkgs/by-name/vm/vmware-workstation/package.nix              | 3 ++-
- pkgs/by-name/wa/waveterm/package.nix                        | 4 ++--
- pkgs/by-name/we/webex/package.nix                           | 4 ++--
- pkgs/by-name/we/wechat-uos/package.nix                      | 3 ++-
- pkgs/by-name/we/wemeet/package.nix                          | 5 +++--
- pkgs/by-name/wp/wpsoffice-cn/package.nix                    | 3 ++-
- pkgs/by-name/wp/wpsoffice/package.nix                       | 3 ++-
- pkgs/by-name/x1/x11vnc/package.nix                          | 3 ++-
- pkgs/by-name/xf/xfdashboard/package.nix                     | 4 ++--
- pkgs/by-name/xf/xfwm4/package.nix                           | 4 ++--
- pkgs/by-name/xm/xmind/package.nix                           | 3 ++-
- pkgs/by-name/xp/xpipe/package.nix                           | 4 ++--
- pkgs/by-name/xp/xpra/package.nix                            | 3 ++-
- pkgs/by-name/xu/xunlei-uos/package.nix                      | 4 ++--
- pkgs/by-name/xw/xwinmosaic/package.nix                      | 4 ++--
- pkgs/by-name/zo/zoom-us/package.nix                         | 2 +-
- pkgs/by-name/zo/zotero-beta/package.nix                     | 3 ++-
- pkgs/by-name/zo/zotero/linux.nix                            | 3 ++-
- pkgs/desktops/enlightenment/efl/default.nix                 | 3 ++-
- pkgs/desktops/lumina/lumina/default.nix                     | 3 ++-
- pkgs/desktops/lxqt/lxqt-panel/default.nix                   | 4 ++--
- pkgs/desktops/mate/marco/default.nix                        | 4 ++--
- pkgs/development/compilers/jetbrains-jdk/17.nix             | 4 ++--
- pkgs/development/compilers/jetbrains-jdk/default.nix        | 4 ++--
- pkgs/development/compilers/jetbrains-jdk/jcef.nix           | 4 ++--
- pkgs/development/cuda-modules/packages/nsight_systems.nix   | 3 ++-
- pkgs/development/interpreters/python/conda/default.nix      | 2 +-
- pkgs/development/libraries/gstreamer/good/default.nix       | 3 ++-
- pkgs/development/libraries/gtk/2.x.nix                      | 4 ++--
- pkgs/development/libraries/gtk/3.x.nix                      | 3 ++-
- pkgs/development/libraries/gtk/4.x.nix                      | 3 ++-
- pkgs/development/libraries/intel-oneapi/base.nix            | 5 +++--
- pkgs/development/libraries/qt-5/modules/qtwebengine.nix     | 4 ++--
- .../libraries/qt-6/modules/qtwebengine/default.nix          | 3 ++-
- pkgs/development/mobile/androidenv/emulator.nix             | 2 +-
- pkgs/development/tools/electron/binary/generic.nix          | 3 ++-
- pkgs/development/tools/nwjs/default.nix                     | 3 ++-
- pkgs/development/tools/replay-io/default.nix                | 4 ++--
- pkgs/development/web/playwright/chromium-headless-shell.nix | 4 ++--
- pkgs/development/web/playwright/chromium.nix                | 3 ++-
- pkgs/kde/gear/krfb/default.nix                              | 4 ++--
- pkgs/os-specific/linux/conky/default.nix                    | 6 +++---
- pkgs/tools/admin/turbovnc/default.nix                       | 3 ++-
- pkgs/tools/security/keybase/gui.nix                         | 3 ++-
- 149 files changed, 294 insertions(+), 222 deletions(-)
+ pkgs/applications/audio/mmlgui/default.nix               | 4 ++--
+ pkgs/applications/graphics/rawtherapee/default.nix       | 4 ++--
+ pkgs/applications/misc/input-leap/default.nix            | 4 ++--
+ pkgs/applications/misc/maliit-framework/default.nix      | 3 ++-
+ pkgs/applications/misc/opencpn/default.nix               | 3 ++-
+ pkgs/applications/office/libreoffice/default.nix         | 3 ++-
+ pkgs/applications/video/kodi/unwrapped.nix               | 4 ++--
+ pkgs/applications/video/natron/default.nix               | 4 ++--
+ pkgs/applications/video/obs-studio/default.nix           | 4 ++--
+ .../video/obs-studio/plugins/input-overlay.nix           | 3 ++-
+ .../video/obs-studio/plugins/obs-vkcapture.nix           | 4 ++--
+ pkgs/applications/window-managers/awesome/default.nix    | 3 ++-
+ .../applications/window-managers/hyprwm/hypr/default.nix | 4 ++--
+ pkgs/applications/window-managers/jwm/default.nix        | 4 ++--
+ pkgs/by-name/ai/airwin2rack/package.nix                  | 3 ++-
+ pkgs/by-name/an/ansel/package.nix                        | 4 ++--
+ pkgs/by-name/ar/arcan/package.nix                        | 4 ++--
+ pkgs/by-name/ar/argyllcms/package.nix                    | 4 ++--
+ pkgs/by-name/ar/art/package.nix                          | 4 ++--
+ pkgs/by-name/ar/artyFX/package.nix                       | 4 ++--
+ pkgs/by-name/au/audacity/package.nix                     | 4 ++--
+ pkgs/by-name/bb/bb/package.nix                           | 4 ++--
+ pkgs/by-name/be/bemenu/package.nix                       | 3 ++-
+ pkgs/by-name/bo/bottles/package.nix                      | 2 +-
+ pkgs/by-name/cd/cdesktopenv/package.nix                  | 4 ++--
+ pkgs/by-name/ce/celestegame/package.nix                  | 2 +-
+ pkgs/by-name/ch/chow-phaser/package.nix                  | 4 ++--
+ pkgs/by-name/ch/chow-tape-model/package.nix              | 4 ++--
+ pkgs/by-name/cl/clightd/package.nix                      | 4 ++--
+ pkgs/by-name/cp/cpu-x/package.nix                        | 4 ++--
+ pkgs/by-name/cr/crossfire-client/package.nix             | 4 ++--
+ pkgs/by-name/ct/ctagdrc/package.nix                      | 4 ++--
+ pkgs/by-name/da/darktable/package.nix                    | 4 ++--
+ pkgs/by-name/di/dillo-plus/package.nix                   | 4 ++--
+ pkgs/by-name/do/dolphin-emu-primehack/package.nix        | 4 ++--
+ pkgs/by-name/do/dolphin-emu/package.nix                  | 4 ++--
+ pkgs/by-name/en/entangle/package.nix                     | 3 ++-
+ pkgs/by-name/eq/eq10q/package.nix                        | 4 ++--
+ pkgs/by-name/fa/fastfetch/package.nix                    | 3 ++-
+ pkgs/by-name/fc/fceux/package.nix                        | 4 ++--
+ pkgs/by-name/fr/freerdp/package.nix                      | 4 ++--
+ pkgs/by-name/fr/fricas/package.nix                       | 4 ++--
+ pkgs/by-name/gd/gdm/package.nix                          | 4 ++--
+ pkgs/by-name/gr/gromit-mpx/package.nix                   | 4 ++--
+ pkgs/by-name/ha/hardinfo2/package.nix                    | 4 ++--
+ pkgs/by-name/he/herbstluftwm/package.nix                 | 4 ++--
+ pkgs/by-name/hy/hybridreverb2/package.nix                | 4 ++--
+ pkgs/by-name/hy/hyprland/package.nix                     | 3 ++-
+ pkgs/by-name/hy/hyprpicker/package.nix                   | 4 ++--
+ pkgs/by-name/ic/icewm/package.nix                        | 4 ++--
+ pkgs/by-name/in/infamousPlugins/package.nix              | 4 ++--
+ pkgs/by-name/in/intel-media-sdk/package.nix              | 4 ++--
+ pkgs/by-name/io/io/package.nix                           | 4 ++--
+ pkgs/by-name/ju/juce/package.nix                         | 4 ++--
+ pkgs/by-name/ki/kicad/base.nix                           | 4 ++--
+ pkgs/by-name/kn/knobkraft-orm/package.nix                | 3 ++-
+ pkgs/by-name/le/legends-of-equestria/package.nix         | 3 ++-
+ pkgs/by-name/li/libclipboard/package.nix                 | 4 ++--
+ pkgs/by-name/li/libgaminggear/package.nix                | 4 ++--
+ pkgs/by-name/li/libuiohook/package.nix                   | 3 ++-
+ pkgs/by-name/li/libvdpau-va-gl/package.nix               | 4 ++--
+ pkgs/by-name/li/lightdm-enso-os-greeter/package.nix      | 4 ++--
+ pkgs/by-name/li/lightdm/package.nix                      | 4 ++--
+ pkgs/by-name/li/linux-wallpaperengine/package.nix        | 4 ++--
+ pkgs/by-name/lo/looking-glass-client/package.nix         | 4 ++--
+ pkgs/by-name/lu/luastatus/package.nix                    | 4 ++--
+ pkgs/by-name/lu/lutris/package.nix                       | 2 +-
+ pkgs/by-name/mo/monado/package.nix                       | 4 ++--
+ pkgs/by-name/mu/multivnc/package.nix                     | 3 ++-
+ pkgs/by-name/nx/nx-libs/package.nix                      | 3 ++-
+ pkgs/by-name/op/openscad-unstable/package.nix            | 4 ++--
+ pkgs/by-name/op/opentrack/package.nix                    | 4 ++--
+ pkgs/by-name/pl/plugdata/package.nix                     | 3 ++-
+ pkgs/by-name/pl/pluginval/package.nix                    | 4 ++--
+ pkgs/by-name/po/polybar/package.nix                      | 4 ++--
+ pkgs/by-name/qd/qdelay/package.nix                       | 4 ++--
+ pkgs/by-name/qm/qmplay2/package.nix                      | 4 ++--
+ pkgs/by-name/qt/qtox/package.nix                         | 4 ++--
+ pkgs/by-name/qu/quartus-prime-lite/package.nix           | 2 +-
+ pkgs/by-name/re/remmina/package.nix                      | 4 ++--
+ pkgs/by-name/re/renderdoc/package.nix                    | 4 ++--
+ pkgs/by-name/re/retroarch-bare/package.nix               | 4 ++--
+ pkgs/by-name/ro/roxterm/package.nix                      | 4 ++--
+ pkgs/by-name/sf/sfizz-ui/package.nix                     | 3 ++-
+ pkgs/by-name/sf/sfizz/package.nix                        | 3 ++-
+ pkgs/by-name/sg/sg-323/package.nix                       | 4 ++--
+ pkgs/by-name/sl/slstatus/package.nix                     | 4 ++--
+ pkgs/by-name/sn/snes9x/package.nix                       | 4 ++--
+ pkgs/by-name/so/socalabs-papu/package.nix                | 4 ++--
+ pkgs/by-name/so/socalabs-rp2a03/package.nix              | 4 ++--
+ pkgs/by-name/so/socalabs-sid/package.nix                 | 3 ++-
+ pkgs/by-name/so/socalabs-sn76489/package.nix             | 4 ++--
+ pkgs/by-name/so/socalabs-voc/package.nix                 | 4 ++--
+ pkgs/by-name/so/solvespace/package.nix                   | 3 ++-
+ pkgs/by-name/st/strawberry/package.nix                   | 4 ++--
+ pkgs/by-name/su/sunshine/package.nix                     | 3 ++-
+ pkgs/by-name/te/tenacity/package.nix                     | 4 ++--
+ pkgs/by-name/te/tetraproc/package.nix                    | 3 ++-
+ pkgs/by-name/ti/tint2/package.nix                        | 4 ++--
+ pkgs/by-name/to/touchegg/package.nix                     | 3 ++-
+ pkgs/by-name/vl/vlang/package.nix                        | 4 ++--
+ pkgs/by-name/vm/vmware-workstation/package.nix           | 3 ++-
+ pkgs/by-name/vu/vulkan-cts/package.nix                   | 4 ++--
+ pkgs/by-name/vu/vulkan-tools-lunarg/package.nix          | 4 ++--
+ pkgs/by-name/vu/vulkan-tools/package.nix                 | 4 ++--
+ pkgs/by-name/vu/vulkan-validation-layers/package.nix     | 4 ++--
+ pkgs/by-name/wa/wasistlos/package.nix                    | 3 ++-
+ pkgs/by-name/wl/wlay/package.nix                         | 4 ++--
+ pkgs/by-name/xa/xarcan/package.nix                       | 4 ++--
+ pkgs/by-name/xl/xlockmore/package.nix                    | 4 ++--
+ pkgs/by-name/xs/xss-lock/package.nix                     | 4 ++--
+ pkgs/by-name/xw/xwayland/package.nix                     | 4 ++--
+ pkgs/by-name/yo/yoshimi/package.nix                      | 4 ++--
+ pkgs/by-name/ze/zeal/package.nix                         | 4 ++--
+ pkgs/data/themes/qtcurve/default.nix                     | 4 ++--
+ pkgs/desktops/lxqt/libfm-qt/default.nix                  | 4 ++--
+ pkgs/desktops/lxqt/lximage-qt/default.nix                | 4 ++--
+ pkgs/desktops/lxqt/lxqt-config/default.nix               | 4 ++--
+ pkgs/desktops/lxqt/lxqt-panel/default.nix                | 4 ++--
+ pkgs/desktops/lxqt/lxqt-session/default.nix              | 4 ++--
+ pkgs/desktops/lxqt/obconf-qt/default.nix                 | 4 ++--
+ pkgs/desktops/lxqt/screengrab/default.nix                | 4 ++--
+ pkgs/development/haskell-modules/configuration-nix.nix   | 2 +-
+ pkgs/development/libraries/allegro/5.nix                 | 4 ++--
+ .../libraries/kde-frameworks/kglobalaccel.nix            | 4 ++--
+ .../libraries/kde-frameworks/kwindowsystem/default.nix   | 4 ++--
+ .../libraries/qt-6/modules/qtbase/default.nix            | 3 ++-
+ pkgs/development/libraries/qwlroots/default.nix          | 3 ++-
+ pkgs/development/r-modules/default.nix                   | 4 ++--
+ pkgs/development/ruby-modules/gem-config/default.nix     | 9 +++++----
+ pkgs/tools/admin/turbovnc/default.nix                    | 3 ++-
+ pkgs/tools/inputmethods/fcitx5/default.nix               | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix            | 4 ++--
+ pkgs/tools/misc/ckb-next/default.nix                     | 4 ++--
+ 134 files changed, 266 insertions(+), 237 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 838362f5fa85..d4493842ec1a 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -46,7 +46,7 @@
-   libxkbfile,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -181,7 +181,7 @@ let
-             libxkbfile
-             libxcomposite
-             libxcursor
--            libXdamage
-+            libxdamage
-             libXfixes
-             libGL
-             libdrm
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 381ae127e8d6..bdeef43960ee 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -17,6 +17,7 @@
-   nss,
-   nspr,
-   xorg,
-+  libxdamage,
-   libxcomposite,
+diff --git a/pkgs/applications/audio/mmlgui/default.nix b/pkgs/applications/audio/mmlgui/default.nix
+index 335c5eeb82a1..40ef6fa5ae23 100644
+--- a/pkgs/applications/audio/mmlgui/default.nix
++++ b/pkgs/applications/audio/mmlgui/default.nix
+@@ -8,7 +8,7 @@
+   libvgm,
    libx11,
-   libxkbfile,
-@@ -118,7 +119,7 @@ stdenv.mkDerivation (
-             libxkbcommon
-             libx11
-             libxcomposite
--            xorg.libXdamage
-+            libxdamage
-             libxcb
-             xorg.libXext
-             xorg.libXfixes
-diff --git a/pkgs/applications/misc/cubocore-packages/coretoppings/default.nix b/pkgs/applications/misc/cubocore-packages/coretoppings/default.nix
-index bdde242eae78..8c42c4bc91b8 100644
---- a/pkgs/applications/misc/cubocore-packages/coretoppings/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/coretoppings/default.nix
-@@ -11,7 +11,7 @@
-   wf-recorder,
-   libdbusmenu,
-   playerctl,
--  xorg,
-+  libxdamage,
-   xrandr,
-   xinput,
-   iio-sensor-proxy,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     playerctl
-     xrandr
-     xinput
--    xorg.libXdamage
-+    libxdamage
-     iio-sensor-proxy
-     inotify-tools
-     bluez
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 3e7133398dfc..ca98f57f1db7 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -70,7 +70,7 @@
-   pciutils,
-   protobuf,
-   speechd-minimal,
--  libXdamage,
-+  libxdamage,
-   at-spi2-core,
-   pipewire,
-   libva,
-@@ -367,7 +367,7 @@ let
-       pciutils
-       protobuf
-       speechd-minimal
--      libXdamage
-+      libxdamage
-       at-spi2-core
-       pipewire
-       libva
-@@ -428,7 +428,7 @@ let
-       pciutils
-       protobuf
-       speechd-minimal
--      libXdamage
-+      libxdamage
-       at-spi2-core
-       pipewire
-       libva
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index ce6c6f2fda23..e16c87a42d6b 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -60,7 +60,7 @@ buildFHSEnv {
-       libsm
-       libx11
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXrender
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index 8e73ad125483..9789894ac06b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -36,7 +36,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cups
-     libdrm
-     libuuid
--    libXdamage
-+    libxdamage
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   cppunit,
+ }:
+ 
+@@ -57,7 +57,7 @@ stdenv.mkDerivation {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
      libx11
-     libXScrnSaver
+     libxau
+-    libXdmcp
++    libxdmcp
+   ];
+ 
+   checkInputs = [
+diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
+index 25a39b95fed5..5740b79c544c 100644
+--- a/pkgs/applications/graphics/rawtherapee/default.nix
++++ b/pkgs/applications/graphics/rawtherapee/default.nix
+@@ -19,7 +19,7 @@
+   libpthread-stubs,
+   gtkmm3,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   lcms2,
+   libiptcdata,
+   fftw,
+@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
+     libpthread-stubs
+     gtkmm3
+     libxau
+-    libXdmcp
++    libxdmcp
+     lcms2
+     libiptcdata
+     fftw
+diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
+index d4711489a54d..3fb753c2f7c2 100644
+--- a/pkgs/applications/misc/input-leap/default.nix
++++ b/pkgs/applications/misc/input-leap/default.nix
+@@ -11,7 +11,7 @@
+   libice,
+   libsm,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXinerama,
+   libXrandr,
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
      libXtst
-@@ -159,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
-       libuuid
-       libva
-       libxcursor
--      libXdamage
-+      libxdamage
-       libXext
-       libXfixes
-       libXi
-diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-index ff49e71e2436..ff3d4144c6a7 100644
---- a/pkgs/applications/networking/instant-messengers/franz/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-@@ -6,6 +6,7 @@
-   autoPatchelfHook,
-   dpkg,
+     libXinerama
+     libXrandr
+-    libXdmcp
++    libxdmcp
+     libice
+     libsm
+   ]
+diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+index 6bcc95825548..d80e8db43610 100644
+--- a/pkgs/applications/misc/maliit-framework/default.nix
++++ b/pkgs/applications/misc/maliit-framework/default.nix
+@@ -18,6 +18,7 @@
+   util-linux,
+   wayland,
    xorg,
-+  libxdamage,
++  libxdmcp,
+ 
+   cmake,
+   doxygen,
+@@ -49,7 +50,7 @@ mkDerivation {
+     pcre
+     util-linux
+     wayland
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+   ];
+ 
+diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
+index 84433d5492f4..1ec43b4f586c 100644
+--- a/pkgs/applications/misc/opencpn/default.nix
++++ b/pkgs/applications/misc/opencpn/default.nix
+@@ -44,6 +44,7 @@
+   util-linux,
+   wxGTK32,
+   xorg,
++  libxdmcp,
+   xz,
+ }:
+ 
+@@ -119,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libselinux
+     libsepol
+     util-linux
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+   ]
+   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 7f3fdd50345a..939085acc166 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -39,6 +39,7 @@
+   ant,
+   cups,
+   xorg,
++  libxdmcp,
+   libxaw,
+   libx11,
+   libpthread-stubs,
+@@ -439,7 +440,7 @@ stdenv.mkDerivation (finalAttrs: {
+       libtool
+       libx11
+       libxaw
+-      xorg.libXdmcp
++      libxdmcp
+       xorg.libXext
+       xorg.libXi
+       xorg.libXinerama
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 4c189f075ad5..f68b53e7ed03 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -102,7 +102,7 @@
+   libXtst,
+   libXfixes,
+   xdpyinfo,
+-  libXdmcp,
++  libxdmcp,
+   dbusSupport ? true,
+   dbus,
+   joystickSupport ? true,
+@@ -355,7 +355,7 @@ stdenv.mkDerivation (
+       libXt
+       libXmu
+       libXext.dev
+-      libXdmcp
++      libxdmcp
+       libXinerama
+       libXrandr.dev
+       libXtst
+diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
+index a79bb1e575ae..7889794a06c1 100644
+--- a/pkgs/applications/video/natron/default.nix
++++ b/pkgs/applications/video/natron/default.nix
+@@ -12,7 +12,7 @@
+   expat,
+   extra-cmake-modules,
+   glog,
+-  libXdmcp,
++  libxdmcp,
+   python312,
+   wayland,
+ }:
+@@ -76,7 +76,7 @@ stdenv.mkDerivation {
+     wayland
+     glog
+     ceres-solver
+-    libXdmcp
++    libxdmcp
+   ];
+ 
+   postInstall = ''
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 8509abe841b4..d336c02105c6 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -18,7 +18,7 @@
+   libjack2,
+   libxkbcommon,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   qtbase,
+   qtsvg,
+   speex,
+@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libv4l
+     libxkbcommon
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     qtbase
+     qtsvg
+     speex
+diff --git a/pkgs/applications/video/obs-studio/plugins/input-overlay.nix b/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
+index 2aa52f51c24e..7c5f7d40bf1d 100644
+--- a/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
++++ b/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
+@@ -8,6 +8,7 @@
+   obs-studio,
+   qtbase,
+   xorg,
++  libxdmcp,
+   libxau,
+   libx11,
+   libxkbcommon,
+@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sdl3
+     libx11
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+     xorg.libXext
+     xorg.libXi
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+index 871e13c15b50..b4546c885f8e 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+@@ -11,7 +11,7 @@
+   libffi,
+   libx11,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libxcb,
+   vulkan-headers,
+   vulkan-loader,
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libffi
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libxcb
+     vulkan-headers
+     vulkan-loader
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 2fc41a669408..95fb40a17e7d 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -11,6 +11,7 @@
+   pkg-config,
+   gdk-pixbuf,
+   xorg,
++  libxdmcp,
+   libxau,
+   libxshmfence,
+   libxcb,
+@@ -126,7 +127,7 @@ stdenv.mkDerivation rec {
+     pango
+     xcb-util-cursor
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
+     libxcb
+     libxshmfence
+     xorg.xcbutil
+diff --git a/pkgs/applications/window-managers/hyprwm/hypr/default.nix b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+index e447b45445a6..662e330df9a2 100644
+--- a/pkgs/applications/window-managers/hyprwm/hypr/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+@@ -8,7 +8,7 @@
+   gtkmm3,
+   harfbuzz,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
+   libxcb,
+   makeWrapper,
+   pcre2,
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtkmm3
+     harfbuzz
+     libx11
+-    libXdmcp
++    libxdmcp
+     libxcb
+     pcre2
+     xcbutilcursor
+diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
+index 7002704ee329..44b779c5588c 100644
+--- a/pkgs/applications/window-managers/jwm/default.nix
++++ b/pkgs/applications/window-managers/jwm/default.nix
+@@ -10,7 +10,7 @@
+   gettext,
+   libx11,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXft,
+   libXinerama,
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     freetype
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXft
+     libXinerama
+diff --git a/pkgs/by-name/ai/airwin2rack/package.nix b/pkgs/by-name/ai/airwin2rack/package.nix
+index b08d28fe71fc..63d63e5764f4 100644
+--- a/pkgs/by-name/ai/airwin2rack/package.nix
++++ b/pkgs/by-name/ai/airwin2rack/package.nix
+@@ -9,6 +9,7 @@
+   pkg-config,
+   alsa-lib,
+   xorg,
++  libxdmcp,
    libxcursor,
    libxcomposite,
    libx11,
-@@ -73,7 +74,7 @@ stdenv.mkDerivation (
-     buildInputs = extraBuildInputs ++ [
-       xorg.libXi
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXrandr
-       libxcomposite
-       xorg.libXext
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-index def62439a348..9d5bf433da9e 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+@@ -109,7 +110,7 @@ stdenv.mkDerivation {
+     xorg.libXrandr
+     xorg.libXrender
+     xorg.libXtst
+-    xorg.libXdmcp
++    libxdmcp
+     libGLU
+     libjack2
+     freetype
+diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
+index 771643576542..7077277d0d9c 100644
+--- a/pkgs/by-name/an/ansel/package.nix
++++ b/pkgs/by-name/an/ansel/package.nix
+@@ -41,7 +41,7 @@
+   libsysprof-capture,
+   libthai,
+   libwebp,
+-  libXdmcp,
++  libxdmcp,
+   libxkbcommon,
+   libxml2,
+   libXtst,
+@@ -149,7 +149,7 @@ stdenv.mkDerivation {
+     libsysprof-capture
+     libthai
+     libwebp
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     libxml2
+     libXtst
+diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
+index 403e07a8c44a..2199e1804114 100644
+--- a/pkgs/by-name/ar/arcan/package.nix
++++ b/pkgs/by-name/ar/arcan/package.nix
 @@ -16,7 +16,7 @@
    libx11,
-   libXtst,
+   libxau,
    libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXrender,
-   libXrandr,
-@@ -83,7 +83,7 @@ stdenv.mkDerivation {
+-  libXdmcp,
++  libxdmcp,
+   libXfixes,
+   libdrm,
+   libffi,
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
      libx11
-     libXtst
+     libxau
      libxcomposite
--    libXdamage
-+    libxdamage
+-    libXdmcp
++    libxdmcp
+     libXfixes
+     libdrm
+     libffi
+diff --git a/pkgs/by-name/ar/argyllcms/package.nix b/pkgs/by-name/ar/argyllcms/package.nix
+index 9cb572b3190b..ba366abe9a84 100644
+--- a/pkgs/by-name/ar/argyllcms/package.nix
++++ b/pkgs/by-name/ar/argyllcms/package.nix
+@@ -14,7 +14,7 @@
+   libpng,
+   libXScrnSaver,
+   writeText,
+-  libXdmcp,
++  libxdmcp,
+   libxau,
+   lib,
+   openssl,
+@@ -143,7 +143,7 @@ stdenv.mkDerivation rec {
      libXext
      libXrender
-     libXrandr
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 9f21ab5959c6..80c1a6bb7dcd 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -12,7 +12,7 @@
-   libXrandr,
-   libx11,
-   libXext,
--  libXdamage,
-+  libxdamage,
+     libXScrnSaver
+-    libXdmcp
++    libxdmcp
+     libxau
+     openssl
+   ];
+diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
+index 25b0efa9a24d..41cdc2b316bc 100644
+--- a/pkgs/by-name/ar/art/package.nix
++++ b/pkgs/by-name/ar/art/package.nix
+@@ -18,7 +18,7 @@
+   libpthread-stubs,
+   gtkmm3,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   lcms2,
+   libraw,
+   libiptcdata,
+@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
+     libpthread-stubs
+     gtkmm3
+     libxau
+-    libXdmcp
++    libxdmcp
+     lcms2
+     libraw
+     libiptcdata
+diff --git a/pkgs/by-name/ar/artyFX/package.nix b/pkgs/by-name/ar/artyFX/package.nix
+index e0e737fad9c5..5146c33ef49f 100644
+--- a/pkgs/by-name/ar/artyFX/package.nix
++++ b/pkgs/by-name/ar/artyFX/package.nix
+@@ -6,7 +6,7 @@
+   cmake,
+   libjack2,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libxshmfence,
+   libsndfile,
+   lv2,
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     cairomm
+     libjack2
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libxshmfence
+     libsndfile
+     lv2
+diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
+index 89b4349b79e8..1bf497fe70f1 100644
+--- a/pkgs/by-name/au/audacity/package.nix
++++ b/pkgs/by-name/au/audacity/package.nix
+@@ -41,7 +41,7 @@
+   at-spi2-core,
+   dbus,
+   libepoxy,
+-  libXdmcp,
++  libxdmcp,
    libXtst,
-   libsm,
-   libXfixes,
-@@ -130,7 +130,7 @@ mkDerivation rec {
-         libXrandr
-         libx11
-         libXext
--        libXdamage
-+        libxdamage
-         libXtst
-         libsm
-         libXfixes
-diff --git a/pkgs/applications/version-management/p4v/linux.nix b/pkgs/applications/version-management/p4v/linux.nix
-index 76545ef56dad..a4f5086cd367 100644
---- a/pkgs/applications/version-management/p4v/linux.nix
-+++ b/pkgs/applications/version-management/p4v/linux.nix
-@@ -8,7 +8,7 @@
+   libpthread-stubs,
+   libsbsms_2_3_0,
+@@ -135,7 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+     at-spi2-core
+     dbus
+     libepoxy
+-    libXdmcp
++    libxdmcp
+     libXtst
+     libpthread-stubs
+     libxkbcommon
+diff --git a/pkgs/by-name/bb/bb/package.nix b/pkgs/by-name/bb/bb/package.nix
+index 55777e53c5f9..2041e2bbe59b 100644
+--- a/pkgs/by-name/bb/bb/package.nix
++++ b/pkgs/by-name/bb/bb/package.nix
+@@ -5,7 +5,7 @@
+   autoreconfHook,
+   aalib,
+   ncurses,
+-  xorg,
++  libxdmcp,
+   libxau,
    libx11,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXi,
-   libXrandr,
-@@ -50,7 +50,7 @@ let
-       libx11
-       libxcomposite
-       libxcursor
--      libXdamage
-+      libxdamage
-       libXext
-       libXi
-       libXrandr
-diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-index 0fa5931a7987..663ad3f19a88 100644
---- a/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-+++ b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-@@ -25,6 +25,7 @@
-   nss,
-   nspr,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -80,7 +81,7 @@ stdenv.mkDerivation rec {
-     libxcb
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index e09cc9c5faa7..f0ddda2009ee 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -160,7 +160,7 @@ rec {
-         gdk-pixbuf
- 
-         xorg.libXinerama
--        xorg.libXdamage
-+        libxdamage
-         libxcursor
-         xorg.libXrender
-         xorg.libXScrnSaver
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 5479efab8129..afadba8212f0 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -94,6 +94,7 @@ in
-   onnxruntime,
-   pango,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libx11,
-   xorgproto,
-@@ -564,7 +565,7 @@ buildStdenv.mkDerivation {
-       pango
-       libx11
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXft
-       xorg.libXi
-diff --git a/pkgs/by-name/_1/_1password-gui/linux.nix b/pkgs/by-name/_1/_1password-gui/linux.nix
-index a8d336addfa6..d49e14163fad 100644
---- a/pkgs/by-name/_1/_1password-gui/linux.nix
-+++ b/pkgs/by-name/_1/_1password-gui/linux.nix
-@@ -20,7 +20,7 @@
-   gtk3,
-   libx11,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXrandr,
-@@ -84,7 +84,7 @@ stdenv.mkDerivation {
-           gtk3
-           libx11
-           libxcomposite
--          libXdamage
-+          libxdamage
-           libXext
-           libXfixes
-           libXrandr
-diff --git a/pkgs/by-name/ai/airtame/package.nix b/pkgs/by-name/ai/airtame/package.nix
-index 704a85c5c838..7691cfa0b236 100644
---- a/pkgs/by-name/ai/airtame/package.nix
-+++ b/pkgs/by-name/ai/airtame/package.nix
-@@ -24,6 +24,7 @@
-   vulkan-loader,
-   curlWithGnuTls,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   lib,
-   libnotify,
-@@ -33,7 +34,7 @@
- }:
- let
-   xorgDeps = [
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     libxcomposite
-diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
-index e30ad57876de..d0b290710d29 100644
---- a/pkgs/by-name/an/animeko/package.nix
-+++ b/pkgs/by-name/an/animeko/package.nix
-@@ -80,7 +80,7 @@
-   thrift,
-   libGL,
-   libx11,
--  libXdamage,
-+  libxdamage,
-   nss,
-   nspr,
- }:
-@@ -231,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
-     nspr
-     libGL
+   libmikmod,
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     ncurses
+     libmikmod
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
      libx11
--    libXdamage
-+    libxdamage
    ];
  
-   dontWrapQtApps = true;
-diff --git a/pkgs/by-name/an/anydesk/package.nix b/pkgs/by-name/an/anydesk/package.nix
-index 22ee2359243b..6dc274c14c07 100644
---- a/pkgs/by-name/an/anydesk/package.nix
-+++ b/pkgs/by-name/an/anydesk/package.nix
+diff --git a/pkgs/by-name/be/bemenu/package.nix b/pkgs/by-name/be/bemenu/package.nix
+index 6829a54a11cb..5fe1bbf2b9a2 100644
+--- a/pkgs/by-name/be/bemenu/package.nix
++++ b/pkgs/by-name/be/bemenu/package.nix
 @@ -18,6 +18,7 @@
-   libGL,
-   pango,
+   wayland-scanner,
+   x11Support ? stdenv.hostPlatform.isLinux,
    xorg,
-+  libxdamage,
++  libxdmcp,
    libx11,
-   libsm,
-   libice,
-@@ -71,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb
-     libxkbfile
-     libx11
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/ap/appgate-sdp/package.nix b/pkgs/by-name/ap/appgate-sdp/package.nix
-index 5cb2fe947f46..bc1d382beb7f 100644
---- a/pkgs/by-name/ap/appgate-sdp/package.nix
-+++ b/pkgs/by-name/ap/appgate-sdp/package.nix
-@@ -37,6 +37,7 @@
-   systemd,
-   xdg-utils,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -78,7 +79,7 @@ let
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/av/avocode/package.nix b/pkgs/by-name/av/avocode/package.nix
-index 612949c64703..fe31a9dce511 100644
---- a/pkgs/by-name/av/avocode/package.nix
-+++ b/pkgs/by-name/av/avocode/package.nix
-@@ -22,6 +22,7 @@
-   udev,
-   adwaita-icon-theme,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -71,7 +72,7 @@ stdenv.mkDerivation rec {
-     libxkbcommon
-     xorg.libXi
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXrandr
-     libxcomposite
-     xorg.libXext
-diff --git a/pkgs/by-name/az/azuredatastudio/package.nix b/pkgs/by-name/az/azuredatastudio/package.nix
-index acd6f8c5d7ad..ef09069e8805 100644
---- a/pkgs/by-name/az/azuredatastudio/package.nix
-+++ b/pkgs/by-name/az/azuredatastudio/package.nix
-@@ -30,6 +30,7 @@
-   systemd,
-   wrapGAppsHook3,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxshmfence,
-@@ -172,7 +173,7 @@ stdenv.mkDerivation rec {
-       libx11
-       libxcb
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXrandr
-diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-index 774a61959e25..cc33a8c26ecb 100644
---- a/pkgs/by-name/be/beekeeper-studio/package.nix
-+++ b/pkgs/by-name/be/beekeeper-studio/package.nix
-@@ -21,6 +21,7 @@
-   nss,
-   nspr,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
+   libpthread-stubs,
    libxcb,
-@@ -70,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.getLib stdenv.cc.cc)
+@@ -62,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
      libx11
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
-diff --git a/pkgs/by-name/bl/bloodhound/package.nix b/pkgs/by-name/bl/bloodhound/package.nix
-index 0c358cc61b2f..540732029eb1 100644
---- a/pkgs/by-name/bl/bloodhound/package.nix
-+++ b/pkgs/by-name/bl/bloodhound/package.nix
-@@ -34,6 +34,7 @@
-   unzip,
-   xdg-utils,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -81,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/bl/bluemail/package.nix b/pkgs/by-name/bl/bluemail/package.nix
-index d8e70610d742..b131da910a02 100644
---- a/pkgs/by-name/bl/bluemail/package.nix
-+++ b/pkgs/by-name/bl/bluemail/package.nix
-@@ -9,7 +9,7 @@
-   gtk3,
-   alsa-lib,
-   nss,
--  libXdamage,
-+  libxdamage,
-   libdrm,
-   libgbm,
-   libxshmfence,
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     alsa-lib
-     nss
--    libXdamage
-+    libxdamage
-     libdrm
-     libgbm
-     libxshmfence
-diff --git a/pkgs/by-name/br/brave/make-brave.nix b/pkgs/by-name/br/brave/make-brave.nix
-index 67120bde71b3..0326efd60dca 100644
---- a/pkgs/by-name/br/brave/make-brave.nix
-+++ b/pkgs/by-name/br/brave/make-brave.nix
-@@ -25,7 +25,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -116,7 +116,7 @@ let
-     libXScrnSaver
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index de1574bfdc8f..d339cbda163e 100644
---- a/pkgs/by-name/bu/burpsuite/package.nix
-+++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -79,7 +79,7 @@ buildFHSEnv {
-       libx11
-       libxcb
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXrandr
-diff --git a/pkgs/by-name/by/byzanz/package.nix b/pkgs/by-name/by/byzanz/package.nix
-index f124dda04f77..a40f53ee2e59 100644
---- a/pkgs/by-name/by/byzanz/package.nix
-+++ b/pkgs/by-name/by/byzanz/package.nix
-@@ -13,7 +13,7 @@
-   libtool,
-   pkg-config,
-   which,
--  xorg,
-+  libxdamage,
-   xwininfo,
- }:
- 
-@@ -59,7 +59,7 @@ stdenv.mkDerivation {
-     cairo
-     gtk3
-     xwininfo
--    xorg.libXdamage
-+    libxdamage
-   ]
-   ++ (with gst_all_1; [
-     gstreamer
-diff --git a/pkgs/by-name/ce/cef-binary/package.nix b/pkgs/by-name/ce/cef-binary/package.nix
-index 83e03baa9da3..d6bf2527a790 100644
---- a/pkgs/by-name/ce/cef-binary/package.nix
-+++ b/pkgs/by-name/ce/cef-binary/package.nix
-@@ -22,6 +22,7 @@
-   udev,
-   systemdLibs,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxshmfence,
-@@ -62,7 +63,7 @@ let
+     xorg.libXinerama
+     xorg.libXft
+-    xorg.libXdmcp
++    libxdmcp
+     libpthread-stubs
      libxcb
-     libx11
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
+   ];
+diff --git a/pkgs/by-name/bo/bottles/package.nix b/pkgs/by-name/bo/bottles/package.nix
+index 6bf6ff42f1d3..abc08e0172cc 100644
+--- a/pkgs/by-name/bo/bottles/package.nix
++++ b/pkgs/by-name/bo/bottles/package.nix
+@@ -35,7 +35,7 @@ let
+             libxcb
+             libxcomposite
+             libxcursor
+-            xorg.libXdmcp
++            libxdmcp
+             xorg.libXext
+             xorg.libXi
+             xorg.libXinerama
+diff --git a/pkgs/by-name/cd/cdesktopenv/package.nix b/pkgs/by-name/cd/cdesktopenv/package.nix
+index 9e51b3202771..25e6f97c1b12 100644
+--- a/pkgs/by-name/cd/cdesktopenv/package.nix
++++ b/pkgs/by-name/cd/cdesktopenv/package.nix
+@@ -15,7 +15,7 @@
+   xbitmaps,
+   libjpeg,
+   libXmu,
+-  libXdmcp,
++  libxdmcp,
+   libXScrnSaver,
+   bdftopcf,
+   ncompress,
+@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+     xbitmaps
+     libjpeg
+     libXmu
+-    libXdmcp
++    libxdmcp
+     libXScrnSaver
+     tcl
+     libxaw
 diff --git a/pkgs/by-name/ce/celestegame/package.nix b/pkgs/by-name/ce/celestegame/package.nix
-index 4e741c5406f6..1f3f8f6cf271 100644
+index 1f3f8f6cf271..bedf360da8f7 100644
 --- a/pkgs/by-name/ce/celestegame/package.nix
 +++ b/pkgs/by-name/ce/celestegame/package.nix
-@@ -134,7 +134,7 @@ buildFHSEnv {
-       vulkan-loader
-       libx11
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXfixes
-       xorg.libXext
-       libxcb
-diff --git a/pkgs/by-name/ci/cinnamon/package.nix b/pkgs/by-name/ci/cinnamon/package.nix
-index 058fb39eff7f..d9769300e661 100644
---- a/pkgs/by-name/ci/cinnamon/package.nix
-+++ b/pkgs/by-name/ci/cinnamon/package.nix
-@@ -23,7 +23,7 @@
-   libsecret,
-   libstartup_notification,
-   libXtst,
--  libXdamage,
-+  libxdamage,
-   libgbm,
-   muffin,
-   networkmanager,
-@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
-     libsecret
-     libstartup_notification
-     libXtst
--    libXdamage
-+    libxdamage
-     libgbm
-     muffin
-     networkmanager
-diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-index 3131cb313320..f4a333193ded 100644
---- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-+++ b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-@@ -21,6 +21,7 @@
-   nss,
-   wayland,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -89,7 +90,7 @@ let
+@@ -145,7 +145,7 @@ buildFHSEnv {
        xorg.libXScrnSaver
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/by-name/cl/clutter/package.nix b/pkgs/by-name/cl/clutter/package.nix
-index a6eb4a7bb363..99bf09fafdbe 100644
---- a/pkgs/by-name/cl/clutter/package.nix
-+++ b/pkgs/by-name/cl/clutter/package.nix
-@@ -8,7 +8,7 @@
-   libx11,
-   libXext,
-   libXfixes,
--  libXdamage,
-+  libxdamage,
-   libxcomposite,
-   libXi,
-   libxcb,
-@@ -59,7 +59,7 @@ stdenv.mkDerivation {
-     libGLU
-     libXext
-     libXfixes
--    libXdamage
-+    libxdamage
-     libxcomposite
-     libXi
-     libxcb
-diff --git a/pkgs/by-name/co/cogl/package.nix b/pkgs/by-name/co/cogl/package.nix
-index 91ebf4a7aaa5..68065a6f6b0d 100644
---- a/pkgs/by-name/co/cogl/package.nix
-+++ b/pkgs/by-name/co/cogl/package.nix
-@@ -7,6 +7,7 @@
-   glib,
-   gdk-pixbuf,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libintl,
-   pangoSupport ? true,
-@@ -91,7 +92,7 @@ stdenv.mkDerivation rec {
-     xorg.libXrandr
-     xorg.libXfixes
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-   ]
-   ++ lib.optionals gstreamerSupport [
-     gst_all_1.gstreamer
-diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index 0e994dd2a415..e437b5d6ae3d 100644
---- a/pkgs/by-name/da/davinci-resolve/package.nix
-+++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -10,6 +10,7 @@
-   dbus,
-   libGLU,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -232,7 +233,7 @@ buildFHSEnv {
-       libx11
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/by-name/de/deezer-enhanced/package.nix b/pkgs/by-name/de/deezer-enhanced/package.nix
-index d09bee879e33..4e87ea1d8ff4 100644
---- a/pkgs/by-name/de/deezer-enhanced/package.nix
-+++ b/pkgs/by-name/de/deezer-enhanced/package.nix
-@@ -10,6 +10,7 @@
+       xorg.libXxf86vm
+       libxau
+-      xorg.libXdmcp
++      libxdmcp
+     ];
  
-   ### Libs
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxcb,
-@@ -52,7 +53,7 @@ stdenvNoCC.mkDerivation rec {
-     ### Xorg libs
-     libx11
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
-@@ -95,7 +96,7 @@ stdenvNoCC.mkDerivation rec {
-           ### Xorg libs
-           libx11
-           libxcomposite
--          xorg.libXdamage
-+          libxdamage
-           xorg.libXext
-           xorg.libXfixes
-           xorg.libXrandr
-diff --git a/pkgs/by-name/e1/e16/package.nix b/pkgs/by-name/e1/e16/package.nix
-index 4bcc8572065c..dea8e51f11a7 100644
---- a/pkgs/by-name/e1/e16/package.nix
-+++ b/pkgs/by-name/e1/e16/package.nix
-@@ -7,7 +7,7 @@
-   imlib2,
-   libsm,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
+   targetPkgs = pkgs: [ celeste ];
+diff --git a/pkgs/by-name/ch/chow-phaser/package.nix b/pkgs/by-name/ch/chow-phaser/package.nix
+index 003074637f0a..1c9629bbc1a2 100644
+--- a/pkgs/by-name/ch/chow-phaser/package.nix
++++ b/pkgs/by-name/ch/chow-phaser/package.nix
+@@ -13,7 +13,7 @@
+   lib,
+   libGL,
+   libxcursor,
+-  libXdmcp,
++  libxdmcp,
    libXext,
-   libXfixes,
-   libXft,
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     imlib2
-     libsm
-     libxcomposite
--    libXdamage
-+    libxdamage
+   libXinerama,
+   libXrandr,
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+     libGL
+     libxcursor
+-    libXdmcp
++    libxdmcp
      libXext
-     libXfixes
-     libXft
-diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
-index 07be9704f2f8..c6c6c5ef48da 100644
---- a/pkgs/by-name/el/electron-fiddle/package.nix
-+++ b/pkgs/by-name/el/electron-fiddle/package.nix
-@@ -131,7 +131,7 @@ buildFHSEnv {
-       pango
-       libx11
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXrandr
-diff --git a/pkgs/by-name/ex/exodus/package.nix b/pkgs/by-name/ex/exodus/package.nix
-index d653faa71dda..96ed79c0e087 100644
---- a/pkgs/by-name/ex/exodus/package.nix
-+++ b/pkgs/by-name/ex/exodus/package.nix
-@@ -13,6 +13,7 @@
-   cairo,
-   gdk-pixbuf,
-   xorg,
-+  libxdamage,
+     libXinerama
+     libXrandr
+diff --git a/pkgs/by-name/ch/chow-tape-model/package.nix b/pkgs/by-name/ch/chow-tape-model/package.nix
+index 2a795100bba5..a549100a8a0f 100644
+--- a/pkgs/by-name/ch/chow-tape-model/package.nix
++++ b/pkgs/by-name/ch/chow-tape-model/package.nix
+@@ -12,7 +12,7 @@
+   lib,
+   libGL,
    libxcursor,
-   libxcomposite,
-   libx11,
-@@ -71,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-         libxcb
-         libxcomposite
-         libxcursor
--        xorg.libXdamage
-+        libxdamage
-         xorg.libXext
-         xorg.libXfixes
-         xorg.libXi
-diff --git a/pkgs/by-name/fa/fastcompmgr/package.nix b/pkgs/by-name/fa/fastcompmgr/package.nix
-index eed5459d84ea..a8e7e60a0634 100644
---- a/pkgs/by-name/fa/fastcompmgr/package.nix
-+++ b/pkgs/by-name/fa/fastcompmgr/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   fetchFromGitHub,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   pkgs,
-@@ -23,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libx11
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXfixes
-     xorg.libXrender
-   ];
-diff --git a/pkgs/by-name/fe/feishu/package.nix b/pkgs/by-name/fe/feishu/package.nix
-index 4b4cf49f13a6..bcba882be00b 100644
---- a/pkgs/by-name/fe/feishu/package.nix
-+++ b/pkgs/by-name/fe/feishu/package.nix
-@@ -24,7 +24,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
+-  libXdmcp,
++  libxdmcp,
    libXext,
-   libXfixes,
-   libXi,
-@@ -99,7 +99,7 @@ let
-     libXScrnSaver
+   libXinerama,
+   libXrandr,
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+     libGL
+     libxcursor
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXinerama
+     libXrandr
+diff --git a/pkgs/by-name/cl/clightd/package.nix b/pkgs/by-name/cl/clightd/package.nix
+index 33fa4c4fd91f..b135c8e0a661 100644
+--- a/pkgs/by-name/cl/clightd/package.nix
++++ b/pkgs/by-name/cl/clightd/package.nix
+@@ -12,7 +12,7 @@
+   libusb1,
+   libjpeg,
+   libmodule,
+-  libXdmcp,
++  libxdmcp,
+   util-linux,
+   libpthread-stubs,
+   enableDdc ? true,
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libmodule
+     libiio
+ 
+-    libXdmcp
++    libxdmcp
+     util-linux
+     libpthread-stubs
+   ]
+diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
+index 0817e99d435e..5d376f293378 100644
+--- a/pkgs/by-name/cp/cpu-x/package.nix
++++ b/pkgs/by-name/cp/cpu-x/package.nix
+@@ -17,7 +17,7 @@
+   vulkan-headers,
+   vulkan-loader,
+   glfw,
+-  libXdmcp,
++  libxdmcp,
+   pcre,
+   util-linux,
+   libselinux,
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glfw
+     opencl-headers
+     ocl-icd
+-    libXdmcp
++    libxdmcp
+     pcre
+     util-linux
+     libselinux
+diff --git a/pkgs/by-name/cr/crossfire-client/package.nix b/pkgs/by-name/cr/crossfire-client/package.nix
+index 320ab72ee149..79ac50a254c0 100644
+--- a/pkgs/by-name/cr/crossfire-client/package.nix
++++ b/pkgs/by-name/cr/crossfire-client/package.nix
+@@ -14,7 +14,7 @@
+   libpng,
+   fribidi,
+   harfbuzzFull,
+-  xorg,
++  libxdmcp,
+   libpthread-stubs,
+   util-linux,
+   curl,
+@@ -51,7 +51,7 @@ stdenv.mkDerivation {
+     fribidi
+     harfbuzzFull
+     libpthread-stubs
+-    xorg.libXdmcp
++    libxdmcp
+     curl
+     SDL2
+     SDL2_image
+diff --git a/pkgs/by-name/ct/ctagdrc/package.nix b/pkgs/by-name/ct/ctagdrc/package.nix
+index ed7e45507553..003df3512169 100644
+--- a/pkgs/by-name/ct/ctagdrc/package.nix
++++ b/pkgs/by-name/ct/ctagdrc/package.nix
+@@ -10,7 +10,7 @@
+   libx11,
+   libxcomposite,
+   libxcursor,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXinerama,
+   libXrandr,
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
      libxcomposite
      libxcursor
--    libXdamage
-+    libxdamage
+-    libXdmcp
++    libxdmcp
      libXext
-     libXfixes
-     libXi
-@@ -152,7 +152,7 @@ stdenv.mkDerivation {
-     # for autopatchelf
-     alsa-lib
-     cups
--    libXdamage
-+    libxdamage
-     libXtst
-     libdrm
-     libgcrypt
-diff --git a/pkgs/by-name/fi/find-cursor/package.nix b/pkgs/by-name/fi/find-cursor/package.nix
-index 582475b313cd..ebc3b641fef0 100644
---- a/pkgs/by-name/fi/find-cursor/package.nix
-+++ b/pkgs/by-name/fi/find-cursor/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
+     libXinerama
+     libXrandr
+diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+index 972eaa77ba5f..8639e7d21d08 100644
+--- a/pkgs/by-name/da/darktable/package.nix
++++ b/pkgs/by-name/da/darktable/package.nix
+@@ -68,7 +68,7 @@
+   libselinux,
+   libsepol,
    libx11,
--  libXdamage,
-+  libxdamage,
-   libXrender,
-   libxcomposite,
-   libXext,
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
+-  libXdmcp,
++  libxdmcp,
+   libxkbcommon,
+   libXtst,
+   ocl-icd,
+@@ -154,7 +154,7 @@ stdenv.mkDerivation rec {
+     libselinux
+     libsepol
      libx11
--    libXdamage
-+    libxdamage
-     libXrender
-     libxcomposite
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     libXtst
+     ocl-icd
+diff --git a/pkgs/by-name/di/dillo-plus/package.nix b/pkgs/by-name/di/dillo-plus/package.nix
+index e6032ba38c95..f1caa7955ea2 100644
+--- a/pkgs/by-name/di/dillo-plus/package.nix
++++ b/pkgs/by-name/di/dillo-plus/package.nix
+@@ -6,7 +6,7 @@
+   giflib,
+   libjpeg,
+   libpng,
+-  libXdmcp,
++  libxdmcp,
+   openssl,
+   pkg-config,
+   wget,
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     giflib
+     libjpeg
+     libpng
+-    libXdmcp
++    libxdmcp
+     openssl
+   ];
+ 
+diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+index a15859c43049..de7b8e9790a5 100644
+--- a/pkgs/by-name/do/dolphin-emu-primehack/package.nix
++++ b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+@@ -17,7 +17,7 @@
+   libGL,
+   libGLU,
+   libsm,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXinerama,
+   libXrandr,
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libGL
+     libGLU
+     libsm
+-    libXdmcp
++    libxdmcp
      libXext
+     libXinerama
+     libXrandr
+diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+index 3edb8c1be552..1243a9a420d9 100644
+--- a/pkgs/by-name/do/dolphin-emu/package.nix
++++ b/pkgs/by-name/do/dolphin-emu/package.nix
+@@ -21,7 +21,7 @@
+   glslang,
+   gtest,
+   hidapi,
+-  libXdmcp,
++  libxdmcp,
+   libpulseaudio,
+   libspng,
+   libusb1,
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glslang
+     gtest
+     hidapi
+-    libXdmcp
++    libxdmcp
+     libpulseaudio
+     libspng
+     libusb1
+diff --git a/pkgs/by-name/en/entangle/package.nix b/pkgs/by-name/en/entangle/package.nix
+index 88826ecb4d3e..025ad1924c8b 100644
+--- a/pkgs/by-name/en/entangle/package.nix
++++ b/pkgs/by-name/en/entangle/package.nix
+@@ -36,6 +36,7 @@
+   udev,
+   util-linux,
+   xorg,
++  libxdmcp,
+   zstd,
+ }:
+ 
+@@ -107,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+     udev
+     util-linux
+     zstd
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+   ];
+ 
+diff --git a/pkgs/by-name/eq/eq10q/package.nix b/pkgs/by-name/eq/eq10q/package.nix
+index 8e79a5961419..377268ae9e49 100644
+--- a/pkgs/by-name/eq/eq10q/package.nix
++++ b/pkgs/by-name/eq/eq10q/package.nix
+@@ -9,7 +9,7 @@
+   libxcb,
+   lv2,
+   pkg-config,
+-  xorg,
++  libxdmcp,
+   libpthread-stubs,
+   libxshmfence,
+ }:
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     libxcb
+     lv2
+     libpthread-stubs
+-    xorg.libXdmcp
++    libxdmcp
+     libxshmfence
+   ];
+ 
+diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
+index 8c2618019815..7fb8d7a33b28 100644
+--- a/pkgs/by-name/fa/fastfetch/package.nix
++++ b/pkgs/by-name/fa/fastfetch/package.nix
+@@ -36,6 +36,7 @@
+   wayland,
+   xfconf,
+   xorg,
++  libxdmcp,
+   libxau,
+   yyjson,
+   zlib,
+@@ -171,7 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
+           libxcb
+           # Required by libxcb messages
+           libxau
+-          xorg.libXdmcp
++          libxdmcp
+           xorg.libXext
+         ]
+         ++ lib.optionals xfceSupport [
+diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
+index 755c78accc83..bc75054d3b11 100644
+--- a/pkgs/by-name/fc/fceux/package.nix
++++ b/pkgs/by-name/fc/fceux/package.nix
+@@ -6,7 +6,7 @@
+   fetchFromGitHub,
+   ffmpeg,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
+   libxcb,
+   lua5_1,
+   minizip,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     SDL2
+     ffmpeg
+     libx11
+-    libXdmcp
++    libxdmcp
+     libxcb
+     lua5_1
+     minizip
 diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index fc26bffbceb5..02f610487fd9 100644
+index 02f610487fd9..5f7f073500c9 100644
 --- a/pkgs/by-name/fr/freerdp/package.nix
 +++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -21,7 +21,7 @@
-   zlib,
+@@ -22,7 +22,7 @@
    libx11,
    libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXdmcp,
+   libxdamage,
+-  libXdmcp,
++  libxdmcp,
    libXext,
    libXi,
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     icu
+   libXinerama,
+@@ -120,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
      libx11
      libxcursor
--    libXdamage
-+    libxdamage
-     libXdmcp
+     libxdamage
+-    libXdmcp
++    libxdmcp
      libXext
      libXi
-diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index 7e9132c8994c..0bd7673025fe 100644
---- a/pkgs/by-name/ga/gamescope/package.nix
-+++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -9,6 +9,7 @@
-   ninja,
-   cmake,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -149,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # gamescope uses a custom wlroots branch
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXi
-       xorg.libXmu
-diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index f76a30656619..3ac3f6182756 100644
---- a/pkgs/by-name/gi/github-desktop/package.nix
-+++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -10,7 +10,7 @@
-   curl,
-   nss,
-   nspr,
--  xorg,
-+  libxdamage,
-   libx11,
-   libdrm,
-   alsa-lib,
-@@ -54,7 +54,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     libXinerama
+diff --git a/pkgs/by-name/fr/fricas/package.nix b/pkgs/by-name/fr/fricas/package.nix
+index c94191a758a4..902a22e656d0 100644
+--- a/pkgs/by-name/fr/fricas/package.nix
++++ b/pkgs/by-name/fr/fricas/package.nix
+@@ -9,7 +9,7 @@
+   libsm,
+   libXt,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+ }:
  
-   buildInputs = [
-     gnome-keyring
--    xorg.libXdamage
-+    libxdamage
-     libx11
-     libsecret
-     git
-diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
-index 558f7407ffd1..040f33644c97 100644
---- a/pkgs/by-name/gi/gitkraken/package.nix
-+++ b/pkgs/by-name/gi/gitkraken/package.nix
-@@ -30,7 +30,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -126,7 +126,7 @@ let
-       expat
-       gdk-pixbuf
-       dbus
--      libXdamage
-+      libxdamage
-       libXrandr
-       atk
-       pango
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 5b0163612651..d240a3c05999 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -29,7 +29,7 @@
+ stdenv.mkDerivation rec {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     libsm
+     libXt
+     libxau
+-    libXdmcp
++    libxdmcp
+   ];
+ 
+   # Remove when updating to next version
+diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
+index cec264895489..72a3fe6d97e4 100644
+--- a/pkgs/by-name/gd/gdm/package.nix
++++ b/pkgs/by-name/gd/gdm/package.nix
+@@ -12,7 +12,7 @@
+   itstool,
+   accountsservice,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
    libxcb,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -134,7 +134,7 @@ let
+   gnome,
+   systemd,
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+     keyutils
+     libx11
+-    libXdmcp
++    libxdmcp
      libxcb
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index 6cb123848294..2ff7c78de70a 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -18,7 +18,7 @@
-   libdrm,
-   libva,
-   libglvnd,
--  libXdamage,
-+  libxdamage,
-   libXi,
-   libXrandr,
-   libXfixes,
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     libgudev
+     libselinux
+diff --git a/pkgs/by-name/gr/gromit-mpx/package.nix b/pkgs/by-name/gr/gromit-mpx/package.nix
+index fa1c855b8bcf..ea65d36cb5f2 100644
+--- a/pkgs/by-name/gr/gromit-mpx/package.nix
++++ b/pkgs/by-name/gr/gromit-mpx/package.nix
+@@ -8,7 +8,7 @@
+   glib,
+   libappindicator-gtk3,
+   libpthread-stubs,
+-  xorg,
++  libxdmcp,
+   libxkbcommon,
+   libepoxy,
+   at-spi2-core,
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     libappindicator-gtk3
+     libpthread-stubs
+-    xorg.libXdmcp
++    libxdmcp
+     libxkbcommon
+     libepoxy
+     at-spi2-core
+diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
+index 63c8658cdc9f..140e5798987a 100644
+--- a/pkgs/by-name/ha/hardinfo2/package.nix
++++ b/pkgs/by-name/ha/hardinfo2/package.nix
+@@ -25,7 +25,7 @@
+   libsysprof-capture,
+   libthai,
+   libxkbcommon,
+-  libXdmcp,
++  libxdmcp,
+   libXtst,
+   pcre2,
+   sqlite,
+@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre2
+     sqlite
+     util-linux
+-    libXdmcp
++    libxdmcp
+     libXtst
      vulkan-headers
-     libdrm
-     libva
--    libXdamage
-+    libxdamage
-     libXi
-     libXrandr
-     libXfixes
-diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
-index 82c671322442..45c9ad705d7f 100644
---- a/pkgs/by-name/gr/grayjay/package.nix
-+++ b/pkgs/by-name/gr/grayjay/package.nix
-@@ -8,6 +8,7 @@
-   icu,
-   openssl,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxcb,
-@@ -159,7 +160,7 @@ buildDotnetModule (finalAttrs: {
-     libz
- 
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
-diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-index 21b03836d0f8..f44170d6fd3e 100644
---- a/pkgs/by-name/he/hey-mail/package.nix
-+++ b/pkgs/by-name/he/hey-mail/package.nix
-@@ -31,6 +31,7 @@
-   pango,
-   cairo,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -70,7 +71,7 @@ let
-     libx11
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/ho/houdini/package.nix b/pkgs/by-name/ho/houdini/package.nix
-index 2d72715dbd0b..301d679a47f3 100644
---- a/pkgs/by-name/ho/houdini/package.nix
-+++ b/pkgs/by-name/ho/houdini/package.nix
-@@ -54,7 +54,7 @@ buildFHSEnv {
-       xorg.libXfixes
-       xorg.libXrender
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXtst
-       libxcb
-       xorg.libXScrnSaver
-diff --git a/pkgs/by-name/hy/hyper/package.nix b/pkgs/by-name/hy/hyper/package.nix
-index 75869c04bb44..3c4cbb4c23f8 100644
---- a/pkgs/by-name/hy/hyper/package.nix
-+++ b/pkgs/by-name/hy/hyper/package.nix
-@@ -14,7 +14,7 @@
-   dbus,
-   libXi,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
+     wayland
+diff --git a/pkgs/by-name/he/herbstluftwm/package.nix b/pkgs/by-name/he/herbstluftwm/package.nix
+index f20b0571fc2f..5282effe3300 100644
+--- a/pkgs/by-name/he/herbstluftwm/package.nix
++++ b/pkgs/by-name/he/herbstluftwm/package.nix
+@@ -11,7 +11,7 @@
    libXrandr,
-   libxcomposite,
-   libXext,
-@@ -54,7 +54,7 @@ let
-     dbus
-     libXi
-     libxcursor
--    libXdamage
-+    libxdamage
+   libXft,
+   libXrender,
+-  libXdmcp,
++  libxdmcp,
+   libXfixes,
+   freetype,
+   asciidoc,
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
      libXrandr
-     libxcomposite
-     libXext
+     libXft
+     libXrender
+-    libXdmcp
++    libxdmcp
+     libXfixes
+     freetype
+   ];
+diff --git a/pkgs/by-name/hy/hybridreverb2/package.nix b/pkgs/by-name/hy/hybridreverb2/package.nix
+index d080e06472cb..af49089fd471 100644
+--- a/pkgs/by-name/hy/hybridreverb2/package.nix
++++ b/pkgs/by-name/hy/hybridreverb2/package.nix
+@@ -12,7 +12,7 @@
+   gtk3,
+   pcre,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libxkbcommon,
+   libepoxy,
+   at-spi2-core,
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+     gtk3
+     pcre
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     libepoxy
+     at-spi2-core
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index b5484317a4e3..46a4a47889c3 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -40,6 +40,7 @@
+   wayland-protocols,
+   wayland-scanner,
+   xorg,
++  libxdmcp,
+   libxcursor,
+   libxcb,
+   xwayland,
+@@ -178,7 +179,7 @@ customStdenv.mkDerivation (finalAttrs: {
+     (optionals customStdenv.hostPlatform.isMusl [ libexecinfo ])
+     (optionals enableXWayland [
+       libxcb
+-      xorg.libXdmcp
++      libxdmcp
+       xorg.xcbutilerrors
+       xorg.xcbutilwm
+       xwayland
+diff --git a/pkgs/by-name/hy/hyprpicker/package.nix b/pkgs/by-name/hy/hyprpicker/package.nix
+index e640542cd6d1..147def6b9ac3 100644
+--- a/pkgs/by-name/hy/hyprpicker/package.nix
++++ b/pkgs/by-name/hy/hyprpicker/package.nix
+@@ -15,7 +15,7 @@
+   wayland,
+   wayland-protocols,
+   wayland-scanner,
+-  libXdmcp,
++  libxdmcp,
+   debug ? false,
+ }:
+ gcc15Stdenv.mkDerivation (finalAttrs: {
+@@ -47,7 +47,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
+     wayland
+     wayland-protocols
+     wayland-scanner
+-    libXdmcp
++    libxdmcp
+   ];
+ 
+   postInstall = ''
 diff --git a/pkgs/by-name/ic/icewm/package.nix b/pkgs/by-name/ic/icewm/package.nix
-index 8c8519b3133a..8ef0a89696c1 100644
+index 8ef0a89696c1..feaa9377dde4 100644
 --- a/pkgs/by-name/ic/icewm/package.nix
 +++ b/pkgs/by-name/ic/icewm/package.nix
-@@ -18,7 +18,7 @@
-   libsm,
-   libx11,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXdmcp,
-   libXext,
-   libXfixes,
-@@ -75,7 +75,7 @@ gccStdenv.mkDerivation (finalAttrs: {
-     libsm
-     libx11
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXdmcp
-     libXext
-     libXfixes
-diff --git a/pkgs/by-name/ma/magpie/package.nix b/pkgs/by-name/ma/magpie/package.nix
-index a63fd4dfff81..b34a4fd05d0a 100644
---- a/pkgs/by-name/ma/magpie/package.nix
-+++ b/pkgs/by-name/ma/magpie/package.nix
-@@ -20,7 +20,7 @@
-   xkeyboard_config,
-   libxcvt,
-   libxkbfile,
--  libXdamage,
-+  libxdamage,
-   libxkbcommon,
-   libXtst,
-   libinput,
-@@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libwacom
-     libxkbcommon
-     libxkbfile
--    libXdamage
-+    libxdamage
-     colord
-     lcms2
-     pango
-diff --git a/pkgs/by-name/ma/mailspring/linux.nix b/pkgs/by-name/ma/mailspring/linux.nix
-index 23d5dc066f4d..96b25cec1b21 100644
---- a/pkgs/by-name/ma/mailspring/linux.nix
-+++ b/pkgs/by-name/ma/mailspring/linux.nix
-@@ -19,6 +19,7 @@
-   openssl,
-   udev,
-   xorg,
-+  libxdamage,
-   libxshmfence,
-   libxkbfile,
-   libgbm,
-@@ -49,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libsecret
-     nss
-     libxkbfile
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXScrnSaver
-     xorg.libXtst
-     libxshmfence
-diff --git a/pkgs/by-name/ma/mathematica/generic.nix b/pkgs/by-name/ma/mathematica/generic.nix
-index ea74ee34092f..280487093004 100644
---- a/pkgs/by-name/ma/mathematica/generic.nix
-+++ b/pkgs/by-name/ma/mathematica/generic.nix
-@@ -46,6 +46,7 @@
-   xcbutilkeysyms,
-   xkeyboard_config,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -127,7 +128,7 @@ stdenv.mkDerivation {
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/me/metacity/package.nix b/pkgs/by-name/me/metacity/package.nix
-index 8a1e29f71efb..436c33fe669c 100644
---- a/pkgs/by-name/me/metacity/package.nix
-+++ b/pkgs/by-name/me/metacity/package.nix
-@@ -8,6 +8,7 @@
-   gsettings-desktop-schemas,
-   gtk3,
-   xorg,
-+  libxdamage,
-   libx11,
-   libcanberra-gtk3,
-   libgtop,
-@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     xorg.libXres
-     xorg.libXpresent
--    xorg.libXdamage
-+    libxdamage
-     libx11
-     glib
-     gsettings-desktop-schemas
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index ce561857812e..d2a50f22e3bb 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -29,7 +29,7 @@
-   libxcb,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -126,7 +126,7 @@ let
-     libxcb
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
-index 9c3754ae7847..05e4e39d0e37 100644
---- a/pkgs/by-name/mo/mongodb-compass/package.nix
-+++ b/pkgs/by-name/mo/mongodb-compass/package.nix
-@@ -9,6 +9,7 @@
-   runtimeShell,
-   gtk3,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -99,7 +100,7 @@ let
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
-index 3222e693173f..326a3e3b333d 100644
---- a/pkgs/by-name/mu/muffin/package.nix
-+++ b/pkgs/by-name/mu/muffin/package.nix
-@@ -22,7 +22,7 @@
-   libstartup_notification,
-   libwacom,
-   libxcvt,
--  libXdamage,
-+  libxdamage,
-   libxkbcommon,
-   libXtst,
-   mesa-gl-headers,
-@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
-     libstartup_notification
-     libwacom
-     libxcvt
--    libXdamage
-+    libxdamage
-     libxkbcommon
-     pipewire
-     udev
-diff --git a/pkgs/by-name/mu/mullvad-vpn/package.nix b/pkgs/by-name/mu/mullvad-vpn/package.nix
-index 92105b2d659c..1a6b959338df 100644
---- a/pkgs/by-name/mu/mullvad-vpn/package.nix
-+++ b/pkgs/by-name/mu/mullvad-vpn/package.nix
-@@ -21,6 +21,7 @@
-   libGL,
-   wayland,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -58,7 +59,7 @@ let
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-index a69859cd4abf..10151e25ccd9 100644
---- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-+++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
-@@ -22,6 +22,7 @@
-   nss,
-   pango,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxcb,
-@@ -64,7 +65,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     libx11
-     libxcomposite
-     libxcb
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 84d30e9176df..c0f67f0676f5 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -22,7 +22,7 @@
-   libx11,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -164,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libx11
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/mu/mutter46/package.nix b/pkgs/by-name/mu/mutter46/package.nix
-index 70c20492cd0f..ec5c15169dc8 100644
---- a/pkgs/by-name/mu/mutter46/package.nix
-+++ b/pkgs/by-name/mu/mutter46/package.nix
 @@ -19,7 +19,7 @@
    libx11,
    libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
+   libxdamage,
+-  libXdmcp,
++  libxdmcp,
    libXext,
    libXfixes,
-   libXi,
-@@ -154,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
+   libXft,
+@@ -76,7 +76,7 @@ gccStdenv.mkDerivation (finalAttrs: {
      libx11
      libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
+     libxdamage
+-    libXdmcp
++    libxdmcp
      libXext
      libXfixes
-     libXi
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index e90622d5c894..32c3878fa982 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -9,6 +9,7 @@
-   nss,
-   cairo,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
+     libXft
+diff --git a/pkgs/by-name/in/infamousPlugins/package.nix b/pkgs/by-name/in/infamousPlugins/package.nix
+index c67de23fa57c..cec8c32215b7 100644
+--- a/pkgs/by-name/in/infamousPlugins/package.nix
++++ b/pkgs/by-name/in/infamousPlugins/package.nix
+@@ -7,7 +7,7 @@
+   cmake,
+   lv2,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libXft,
+   ntk,
+   pcre,
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     cairomm
+     lv2
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libXft
+     ntk
+     pcre
+diff --git a/pkgs/by-name/in/intel-media-sdk/package.nix b/pkgs/by-name/in/intel-media-sdk/package.nix
+index d1e20d59cc56..18509b93aa2d 100644
+--- a/pkgs/by-name/in/intel-media-sdk/package.nix
++++ b/pkgs/by-name/in/intel-media-sdk/package.nix
+@@ -10,7 +10,7 @@
+   libva,
    libx11,
-@@ -96,7 +97,7 @@ let
-       libglvnd
-       libx11
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXrandr
-       xorg.libXfixes
-       libxcursor
-diff --git a/pkgs/by-name/no/nordpass/package.nix b/pkgs/by-name/no/nordpass/package.nix
-index a9c326e91ef3..19c0e456f218 100644
---- a/pkgs/by-name/no/nordpass/package.nix
-+++ b/pkgs/by-name/no/nordpass/package.nix
-@@ -4,6 +4,7 @@
-   stdenv,
-   squashfsTools,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libpthread-stubs,
+   fetchpatch,
+ }:
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     libpciaccess
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libpthread-stubs
+   ];
+   nativeCheckInputs = [ gtest ];
+diff --git a/pkgs/by-name/io/io/package.nix b/pkgs/by-name/io/io/package.nix
+index 1bce2be773cb..8155d0e95f6c 100644
+--- a/pkgs/by-name/io/io/package.nix
++++ b/pkgs/by-name/io/io/package.nix
+@@ -30,7 +30,7 @@
+   glfw,
+   pkg-config,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libmemcached,
+ }:
+ 
+@@ -88,7 +88,7 @@ stdenv.mkDerivation {
+     glfw
+     openssl
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libmemcached
+     python3
+   ];
+diff --git a/pkgs/by-name/ju/juce/package.nix b/pkgs/by-name/ju/juce/package.nix
+index f57300ec78f8..3fef559f70f5 100644
+--- a/pkgs/by-name/ju/juce/package.nix
++++ b/pkgs/by-name/ju/juce/package.nix
+@@ -21,7 +21,7 @@
+   libsepol,
+   libthai,
+   libdatrie,
+-  libXdmcp,
++  libxdmcp,
+   lerc,
+   libxkbcommon,
+   libepoxy,
+@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+     util-linuxMinimal
+     libselinux
+     libsepol
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     libXtst
+   ];
+diff --git a/pkgs/by-name/ki/kicad/base.nix b/pkgs/by-name/ki/kicad/base.nix
+index 5fa7b320281d..c18f75c5b24b 100644
+--- a/pkgs/by-name/ki/kicad/base.nix
++++ b/pkgs/by-name/ki/kicad/base.nix
+@@ -19,7 +19,7 @@
+   doxygen,
+   graphviz,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   unixODBC,
+   libgit2,
+   libsecret,
+@@ -160,7 +160,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     wxGTK
+     gtk3
+-    libXdmcp
++    libxdmcp
+     gettext
+     glew
+     glm
+diff --git a/pkgs/by-name/kn/knobkraft-orm/package.nix b/pkgs/by-name/kn/knobkraft-orm/package.nix
+index c33071a73b34..b90917531b13 100644
+--- a/pkgs/by-name/kn/knobkraft-orm/package.nix
++++ b/pkgs/by-name/kn/knobkraft-orm/package.nix
+@@ -24,6 +24,7 @@
+   libthai,
+   libdatrie,
    xorg,
-+  libxdamage,
++  libxdmcp,
+   lerc,
+   libxkbcommon,
+   libepoxy,
+@@ -71,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libsepol
+     libthai
+     libdatrie
+-    xorg.libXdmcp
++    libxdmcp
+     lerc
+     libxkbcommon
+     libepoxy
+diff --git a/pkgs/by-name/le/legends-of-equestria/package.nix b/pkgs/by-name/le/legends-of-equestria/package.nix
+index cefa6dbf2ce3..97ba732cc6cb 100644
+--- a/pkgs/by-name/le/legends-of-equestria/package.nix
++++ b/pkgs/by-name/le/legends-of-equestria/package.nix
+@@ -28,6 +28,7 @@
+   libasyncns,
+   pango,
+   xorg,
++  libxdmcp,
    libxcursor,
-   libxcomposite,
+   libxau,
    libx11,
-@@ -83,7 +84,7 @@ let
+@@ -73,7 +74,7 @@ let
+     libx11
      libxcb
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
      xorg.libXext
-     xorg.libXfixes
+     libxcursor
+     xorg.libXrender
+diff --git a/pkgs/by-name/li/libclipboard/package.nix b/pkgs/by-name/li/libclipboard/package.nix
+index 3b7818d0ebc0..b24ba87672e3 100644
+--- a/pkgs/by-name/li/libclipboard/package.nix
++++ b/pkgs/by-name/li/libclipboard/package.nix
+@@ -5,7 +5,7 @@
+   pkg-config,
+   libxcb,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   lib,
+ }:
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     libxcb
+     libxau
+-    libXdmcp
++    libxdmcp
+   ];
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/by-name/li/libgaminggear/package.nix b/pkgs/by-name/li/libgaminggear/package.nix
+index 7fdd25de5465..5d11ff8a1de0 100644
+--- a/pkgs/by-name/li/libgaminggear/package.nix
++++ b/pkgs/by-name/li/libgaminggear/package.nix
+@@ -11,7 +11,7 @@
+   libnotify,
+   pcre,
+   sqlite,
+-  xorg,
++  libxdmcp,
+   libpthread-stubs,
+   harfbuzz,
+ }:
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     libnotify
+     pcre
+     sqlite
+-    xorg.libXdmcp
++    libxdmcp
+     libpthread-stubs
+   ];
+ 
+diff --git a/pkgs/by-name/li/libuiohook/package.nix b/pkgs/by-name/li/libuiohook/package.nix
+index 7f6998dfc8bc..28cbf021d4f7 100644
+--- a/pkgs/by-name/li/libuiohook/package.nix
++++ b/pkgs/by-name/li/libuiohook/package.nix
+@@ -10,6 +10,7 @@
+   libxkbcommon,
+   xinput,
+   xorg,
++  libxdmcp,
+   libxau,
+   libxkbfile,
+ }:
+@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
+     libxkbcommon
+     xinput
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
      xorg.libXi
+     xorg.libXinerama
+     xorg.libXt
+diff --git a/pkgs/by-name/li/libvdpau-va-gl/package.nix b/pkgs/by-name/li/libvdpau-va-gl/package.nix
+index 443f6c46a877..eee184294228 100644
+--- a/pkgs/by-name/li/libvdpau-va-gl/package.nix
++++ b/pkgs/by-name/li/libvdpau-va-gl/package.nix
+@@ -7,7 +7,7 @@
+   libx11,
+   libpthread-stubs,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libvdpau,
+   glib,
+@@ -35,7 +35,7 @@ stdenv.mkDerivation {
+     libx11
+     libpthread-stubs
+     libxau
+-    libXdmcp
++    libxdmcp
+     libXext
+     libvdpau
+     glib
+diff --git a/pkgs/by-name/li/lightdm-enso-os-greeter/package.nix b/pkgs/by-name/li/lightdm-enso-os-greeter/package.nix
+index a3f8ce781be7..91bbedc0e5dd 100644
+--- a/pkgs/by-name/li/lightdm-enso-os-greeter/package.nix
++++ b/pkgs/by-name/li/lightdm-enso-os-greeter/package.nix
+@@ -8,7 +8,7 @@
+   dbus,
+   pcre,
+   libepoxy,
+-  xorg,
++  libxdmcp,
+   libx11,
+   libpthread-stubs,
+   at-spi2-core,
+@@ -55,7 +55,7 @@ stdenv.mkDerivation {
+     libgee
+     libx11
+     lightdm
+-    xorg.libXdmcp
++    libxdmcp
+     gdk-pixbuf
+     clutter-gtk
+     libxklavier
+diff --git a/pkgs/by-name/li/lightdm/package.nix b/pkgs/by-name/li/lightdm/package.nix
+index 49931a0ba5ed..3b250902fc43 100644
+--- a/pkgs/by-name/li/lightdm/package.nix
++++ b/pkgs/by-name/li/lightdm/package.nix
+@@ -13,7 +13,7 @@
+   libtool,
+   libxcb,
+   glib,
+-  libXdmcp,
++  libxdmcp,
+   itstool,
+   intltool,
+   libxklavier,
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     accountsservice
+     audit
+     glib
+-    libXdmcp
++    libxdmcp
+     libgcrypt
+     libxcb
+     libxklavier
+diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
+index 6278671279c9..02991e80a35e 100644
+--- a/pkgs/by-name/li/linux-wallpaperengine/package.nix
++++ b/pkgs/by-name/li/linux-wallpaperengine/package.nix
+@@ -19,7 +19,7 @@
+   gmp,
+   kissfftFloat,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libXpm,
+   libXrandr,
+   libXxf86vm,
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gmp
+     kissfftFloat
+     libxau
+-    libXdmcp
++    libxdmcp
+     libXpm
+     libXrandr
+     libXxf86vm
+diff --git a/pkgs/by-name/lo/looking-glass-client/package.nix b/pkgs/by-name/lo/looking-glass-client/package.nix
+index 52d4588dedd2..cb8f4cade421 100644
+--- a/pkgs/by-name/lo/looking-glass-client/package.nix
++++ b/pkgs/by-name/lo/looking-glass-client/package.nix
+@@ -23,7 +23,7 @@
+   libXinerama,
+   libxcursor,
+   libXpresent,
+-  libXdmcp,
++  libxdmcp,
+ 
+   wayland,
+   wayland-protocols,
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXpresent
+     libXext
+     libXrandr
+-    libXdmcp
++    libxdmcp
+   ]
+   ++ lib.optionals waylandSupport [
+     libxkbcommon
+diff --git a/pkgs/by-name/lu/luastatus/package.nix b/pkgs/by-name/lu/luastatus/package.nix
+index 524d39ea84ce..435f20069fe8 100644
+--- a/pkgs/by-name/lu/luastatus/package.nix
++++ b/pkgs/by-name/lu/luastatus/package.nix
+@@ -14,7 +14,7 @@
+   libnl,
+   udev,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   pcre2,
+   pcre,
+   util-linux,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     xcbutil
+     xcbutilwm
+-    libXdmcp
++    libxdmcp
+     libxau
+     libpulseaudio
+     libnl
+diff --git a/pkgs/by-name/lu/lutris/package.nix b/pkgs/by-name/lu/lutris/package.nix
+index 529772bc7a77..f31e74c1b765 100644
+--- a/pkgs/by-name/lu/lutris/package.nix
++++ b/pkgs/by-name/lu/lutris/package.nix
+@@ -33,7 +33,7 @@ let
+       xorg.libXmu
+       libpthread-stubs
+       xorg.libXext
+-      xorg.libXdmcp
++      libxdmcp
+       xorg.libXxf86vm
+       xorg.libXinerama
+       libsm
+diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+index 3a51699e9f10..ea44d2aada06 100644
+--- a/pkgs/by-name/mo/monado/package.nix
++++ b/pkgs/by-name/mo/monado/package.nix
+@@ -29,7 +29,7 @@
+   libv4l,
+   libxau,
+   libxcb,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXrandr,
+   nix-update-script,
+@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libv4l
+     libxau
+     libxcb
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXrandr
+     onnxruntime
+diff --git a/pkgs/by-name/mu/multivnc/package.nix b/pkgs/by-name/mu/multivnc/package.nix
+index a17e323628c1..ac5ef0b50b92 100644
+--- a/pkgs/by-name/mu/multivnc/package.nix
++++ b/pkgs/by-name/mu/multivnc/package.nix
+@@ -18,6 +18,7 @@
+   libthai,
+   libdatrie,
+   xorg,
++  libxdmcp,
+   lerc,
+   libxkbcommon,
+   libepoxy,
+@@ -84,7 +85,7 @@ stdenv.mkDerivation {
+     lerc
+     libxkbcommon
+     libepoxy
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+   ];
+ 
 diff --git a/pkgs/by-name/nx/nx-libs/package.nix b/pkgs/by-name/nx/nx-libs/package.nix
-index 13d08658ae2e..f779a551ab43 100644
+index f779a551ab43..0bc3c8a7ff30 100644
 --- a/pkgs/by-name/nx/nx-libs/package.nix
 +++ b/pkgs/by-name/nx/nx-libs/package.nix
 @@ -12,6 +12,7 @@
    pkg-config,
    which,
    xorg,
-+  libxdamage,
++  libxdmcp,
+   libxdamage,
    libxcomposite,
    font-util,
-   xkbcomp,
-@@ -53,7 +54,7 @@ stdenv.mkDerivation rec {
-     libxml2
+@@ -55,7 +56,7 @@ stdenv.mkDerivation rec {
      font-util
      libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXdmcp
+     libxdamage
+-    xorg.libXdmcp
++    libxdmcp
      xorg.libXext
      xorg.libXfont2
-diff --git a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
-index 9419395dbbd2..b5ab05d7d5ce 100644
---- a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
-+++ b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
-@@ -36,6 +36,7 @@
+     xorg.libXinerama
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index 48d47c9c87c0..fad9219bd2f2 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -38,7 +38,7 @@
+   wayland,
+   wayland-protocols,
    wrapGAppsHook3,
-   xkeyboard_config,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -114,7 +115,7 @@ let
-       libxcb
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
-index 0f0f637c8f12..62199f8631e3 100644
---- a/pkgs/by-name/pc/pcloud/package.nix
-+++ b/pkgs/by-name/pc/pcloud/package.nix
-@@ -32,7 +32,7 @@
-   gsettings-desktop-schemas,
-   gtk3,
-   libdbusmenu-gtk2,
--  libXdamage,
-+  libxdamage,
-   nss,
-   udev,
- }:
-@@ -73,7 +73,7 @@ stdenv.mkDerivation {
-     fuse
-     gtk3
-     libdbusmenu-gtk2
--    libXdamage
-+    libxdamage
-     nss
-     udev
-   ];
-diff --git a/pkgs/by-name/pe/pencil/package.nix b/pkgs/by-name/pe/pencil/package.nix
-index 41048c3cedb7..6d72cb7467d8 100644
---- a/pkgs/by-name/pe/pencil/package.nix
-+++ b/pkgs/by-name/pe/pencil/package.nix
-@@ -24,6 +24,7 @@
-   nss,
-   pango,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -56,7 +57,7 @@ let
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
-index a85a1484e0ea..64e038f13cc8 100644
---- a/pkgs/by-name/pi/pixinsight/package.nix
-+++ b/pkgs/by-name/pi/pixinsight/package.nix
-@@ -28,6 +28,7 @@
-   libxkbcommon,
-   libxcb,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   xrandr,
-@@ -155,7 +156,7 @@ let
-         libxkbcommon
-         libxcb
-         libx11
--        xorg.libXdamage
-+        libxdamage
-         xrandr
-         xorg.libXtst
-         libxcomposite
-diff --git a/pkgs/by-name/pl/planetary_annihilation/package.nix b/pkgs/by-name/pl/planetary_annihilation/package.nix
-index 6026df849ffd..a9b0a733afdb 100644
---- a/pkgs/by-name/pl/planetary_annihilation/package.nix
-+++ b/pkgs/by-name/pl/planetary_annihilation/package.nix
-@@ -19,6 +19,7 @@
+-  xorg,
++  libxdmcp,
+   mimalloc,
+   opencsg,
+   ctestCheckHook,
+@@ -106,7 +106,7 @@ clangStdenv.mkDerivation rec {
+       qtmultimedia
+     ]
+     ++ lib.optionals clangStdenv.hostPlatform.isLinux [
+-      xorg.libXdmcp
++      libxdmcp
+       libice
+       libsm
+       wayland
+diff --git a/pkgs/by-name/op/opentrack/package.nix b/pkgs/by-name/op/opentrack/package.nix
+index ff563f2c97bb..3f0e59c1947a 100644
+--- a/pkgs/by-name/op/opentrack/package.nix
++++ b/pkgs/by-name/op/opentrack/package.nix
+@@ -12,7 +12,7 @@
+   opencv4,
+   procps,
+   eigen,
+-  libXdmcp,
++  libxdmcp,
+   libevdev,
+   makeDesktopItem,
+   wineWowPackages,
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     finalAttrs.aruco
+     eigen
+-    libXdmcp
++    libxdmcp
+     libevdev
+     onnxruntime
+     opencv4
+diff --git a/pkgs/by-name/pl/plugdata/package.nix b/pkgs/by-name/pl/plugdata/package.nix
+index 72ce961f91c4..cce5ecfa8574 100644
+--- a/pkgs/by-name/pl/plugdata/package.nix
++++ b/pkgs/by-name/pl/plugdata/package.nix
+@@ -13,6 +13,7 @@
+   zenity,
    curl,
-   systemd,
    xorg,
-+  libxdamage,
++  libxdmcp,
    libxcursor,
-   libxcomposite,
    libx11,
-@@ -53,7 +54,7 @@ stdenv.mkDerivation rec {
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" --set-rpath "${
-       lib.makeLibraryPath [
-         stdenv.cc.cc
--        xorg.libXdamage
-+        libxdamage
-         xorg.libXfixes
-         gtk2
-         glib
-diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
-index a127774b1c3e..07ea79e2a2d6 100644
---- a/pkgs/by-name/pl/plasticity/package.nix
-+++ b/pkgs/by-name/pl/plasticity/package.nix
-@@ -30,6 +30,7 @@
-   wrapGAppsHook3,
-   xdg-utils,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxcb,
-@@ -83,7 +84,7 @@ stdenv.mkDerivation rec {
-     libx11
-     libxcb
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
+   xvfb,
+@@ -69,7 +70,7 @@ stdenv.mkDerivation {
+     xorg.libXinerama
+     xorg.libXrender
      xorg.libXrandr
-diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
-index 74a89c4de199..845923e2898c 100644
---- a/pkgs/by-name/pl/plex-desktop/package.nix
-+++ b/pkgs/by-name/pl/plex-desktop/package.nix
-@@ -21,6 +21,7 @@
-   writeShellScript,
-   xkeyboard_config,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   xrandr,
-   libxshmfence,
-@@ -69,7 +70,7 @@ let
-       nss
-       stdenv.cc.cc
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXinerama
-       xorg.libXrandr
-       xorg.libXrender
-diff --git a/pkgs/by-name/pl/plex-htpc/package.nix b/pkgs/by-name/pl/plex-htpc/package.nix
-index 8a4f856881d2..7f0fd07966eb 100644
---- a/pkgs/by-name/pl/plex-htpc/package.nix
-+++ b/pkgs/by-name/pl/plex-htpc/package.nix
-@@ -21,6 +21,7 @@
-   writeShellScript,
-   xkeyboard_config,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   xrandr,
-   libxshmfence,
-@@ -69,7 +70,7 @@ let
-       nss
-       stdenv.cc.cc
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXinerama
-       xorg.libXrandr
-       xorg.libXrender
-diff --git a/pkgs/by-name/po/polar-bookshelf/package.nix b/pkgs/by-name/po/polar-bookshelf/package.nix
-index d500b2ba5b45..687b770cb3d3 100644
---- a/pkgs/by-name/po/polar-bookshelf/package.nix
-+++ b/pkgs/by-name/po/polar-bookshelf/package.nix
-@@ -18,7 +18,7 @@
-   libxcb,
-   libXi,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXrandr,
-   libxcomposite,
-   libXext,
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     libxcb
-     libXi
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXrandr
-     libxcomposite
-     libXext
-diff --git a/pkgs/by-name/po/polar-bookshelf1/package.nix b/pkgs/by-name/po/polar-bookshelf1/package.nix
-index a58cae2371d8..0af4af2b7a86 100644
---- a/pkgs/by-name/po/polar-bookshelf1/package.nix
-+++ b/pkgs/by-name/po/polar-bookshelf1/package.nix
-@@ -22,7 +22,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-     libXScrnSaver
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index 492a628b410e..b8e300e0a2cb 100644
---- a/pkgs/by-name/po/positron-bin/package.nix
-+++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -18,7 +18,7 @@
-   patchelf,
-   openssl,
-   stdenv,
--  xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxkbfile,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation {
-     openssl
-     libx11
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     libxkbfile
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-diff --git a/pkgs/by-name/po/postman/linux.nix b/pkgs/by-name/po/postman/linux.nix
-index 042d4c9384cd..a1936fc905ec 100644
---- a/pkgs/by-name/po/postman/linux.nix
-+++ b/pkgs/by-name/po/postman/linux.nix
-@@ -20,7 +20,7 @@
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+     xvfb
+     libsysprof-capture
+diff --git a/pkgs/by-name/pl/pluginval/package.nix b/pkgs/by-name/pl/pluginval/package.nix
+index 51fb091d43d0..cae045d5d1ab 100644
+--- a/pkgs/by-name/pl/pluginval/package.nix
++++ b/pkgs/by-name/pl/pluginval/package.nix
+@@ -10,7 +10,7 @@
    libx11,
    libxcomposite,
    libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -128,7 +128,7 @@ stdenv.mkDerivation {
-           libx11
-           libxcomposite
-           libxcursor
--          libXdamage
-+          libxdamage
-           libXext
-           libXfixes
-           libXi
-diff --git a/pkgs/by-name/pr/premid/package.nix b/pkgs/by-name/pr/premid/package.nix
-index 21c62a86c6ac..de682963a859 100644
---- a/pkgs/by-name/pr/premid/package.nix
-+++ b/pkgs/by-name/pr/premid/package.nix
-@@ -28,7 +28,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-     cups
-     libdrm
-     libuuid
--    libXdamage
-+    libxdamage
-     libx11
-     libXScrnSaver
-     libXtst
-@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
-     libxcomposite
-     libuuid
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/pu/pulsar/package.nix b/pkgs/by-name/pu/pulsar/package.nix
-index 75da1d8f1358..6c813bda3941 100644
---- a/pkgs/by-name/pu/pulsar/package.nix
-+++ b/pkgs/by-name/pu/pulsar/package.nix
-@@ -19,6 +19,7 @@
-   nss,
-   nspr,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxshmfence,
-@@ -70,7 +71,7 @@ let
-     libx11
-     libxcb
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
-diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
-index 5677c6e288c4..8f8e29ad5ae4 100644
---- a/pkgs/by-name/qq/qq/package.nix
-+++ b/pkgs/by-name/qq/qq/package.nix
-@@ -17,7 +17,7 @@
-   libpulseaudio,
-   libGL,
-   nss,
--  xorg,
-+  libxdamage,
-   systemd,
-   stdenv,
-   undmg,
-@@ -113,7 +113,7 @@ else
-       libgbm
-       nss
-       vips
--      xorg.libXdamage
-+      libxdamage
-     ];
- 
-     dontWrapGApps = true;
-diff --git a/pkgs/by-name/qq/qqmusic/package.nix b/pkgs/by-name/qq/qqmusic/package.nix
-index 1545805e8934..f08091b1a91c 100644
---- a/pkgs/by-name/qq/qqmusic/package.nix
-+++ b/pkgs/by-name/qq/qqmusic/package.nix
-@@ -28,6 +28,7 @@
-   pciutils,
-   udev,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -77,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/re/react-native-debugger/package.nix b/pkgs/by-name/re/react-native-debugger/package.nix
-index 03d5f96a786b..7332a2eef328 100644
---- a/pkgs/by-name/re/react-native-debugger/package.nix
-+++ b/pkgs/by-name/re/react-native-debugger/package.nix
-@@ -5,6 +5,7 @@
-   unzip,
-   cairo,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -62,7 +63,7 @@ let
-     libxcb
-     xorg.libXext
-     xorg.libXi
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXrandr
-     libxcomposite
-     xorg.libXfixes
-diff --git a/pkgs/by-name/ro/roam-research/linux.nix b/pkgs/by-name/ro/roam-research/linux.nix
-index 0ee8e3b6c69c..12d54f15713c 100644
---- a/pkgs/by-name/ro/roam-research/linux.nix
-+++ b/pkgs/by-name/ro/roam-research/linux.nix
-@@ -16,7 +16,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -50,7 +50,7 @@ let
-     gtk3
-     libx11
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/sa/saleae-logic-2/package.nix b/pkgs/by-name/sa/saleae-logic-2/package.nix
-index 90f7b0b7d898..ba0e341a7fb3 100644
---- a/pkgs/by-name/sa/saleae-logic-2/package.nix
-+++ b/pkgs/by-name/sa/saleae-logic-2/package.nix
-@@ -45,7 +45,7 @@ appimageTools.wrapType2 {
-       libxcb
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/by-name/si/sidequest/package.nix b/pkgs/by-name/si/sidequest/package.nix
-index bf202f1725a1..abe988e901ae 100644
---- a/pkgs/by-name/si/sidequest/package.nix
-+++ b/pkgs/by-name/si/sidequest/package.nix
-@@ -21,6 +21,7 @@
-   nspr,
-   libdrm,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxkbfile,
-@@ -100,7 +101,7 @@ let
-             libx11
-             libxcb
-             libxcomposite
--            xorg.libXdamage
-+            libxdamage
-             xorg.libXext
-             xorg.libXfixes
-             xorg.libXrandr
-diff --git a/pkgs/by-name/si/signal-desktop-bin/generic.nix b/pkgs/by-name/si/signal-desktop-bin/generic.nix
-index c389bb55542b..37cb4074f945 100644
---- a/pkgs/by-name/si/signal-desktop-bin/generic.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/generic.nix
-@@ -27,7 +27,7 @@
-   libxcb,
-   libXi,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXrandr,
-   libxcomposite,
-   libXext,
-@@ -172,7 +172,7 @@ stdenv.mkDerivation rec {
-     libXScrnSaver
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/sk/skippy-xd/package.nix b/pkgs/by-name/sk/skippy-xd/package.nix
-index 0ee88e9bcf35..a8c15adfe669 100644
---- a/pkgs/by-name/sk/skippy-xd/package.nix
-+++ b/pkgs/by-name/sk/skippy-xd/package.nix
-@@ -6,7 +6,7 @@
-   libx11,
-   libXft,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
+-  libXdmcp,
++  libxdmcp,
    libXext,
    libXinerama,
-   libjpeg,
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   libXrandr,
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
      libx11
-     libXft
      libxcomposite
--    libXdamage
-+    libxdamage
+     libxcursor
+-    libXdmcp
++    libxdmcp
      libXext
      libXinerama
-     libjpeg
-diff --git a/pkgs/by-name/sl/slack/linux.nix b/pkgs/by-name/sl/slack/linux.nix
-index 931e33a19c22..086fa9a11b93 100644
---- a/pkgs/by-name/sl/slack/linux.nix
-+++ b/pkgs/by-name/sl/slack/linux.nix
-@@ -41,6 +41,7 @@
-   wayland,
-   xdg-utils,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -92,7 +93,7 @@ stdenv.mkDerivation rec {
-       xorg.libXScrnSaver
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/by-name/sn/snapmaker-luban/package.nix b/pkgs/by-name/sn/snapmaker-luban/package.nix
-index 0d149876c03a..87a3ab6d77fc 100644
---- a/pkgs/by-name/sn/snapmaker-luban/package.nix
-+++ b/pkgs/by-name/sn/snapmaker-luban/package.nix
-@@ -23,7 +23,7 @@
-   libXScrnSaver,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-     gcc-unwrapped
-     gtk3
-     libdrm
--    libXdamage
-+    libxdamage
-     libx11
-     libXScrnSaver
-     libXtst
-@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
-     libxcomposite
-     libxshmfence
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
-index b190341e7985..dc8f57190f94 100644
---- a/pkgs/by-name/sp/spotify/linux.nix
-+++ b/pkgs/by-name/sp/spotify/linux.nix
-@@ -4,6 +4,7 @@
-   stdenv,
-   squashfsTools,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -92,7 +93,7 @@ let
-     libxcb
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/by-name/st/staruml/package.nix b/pkgs/by-name/st/staruml/package.nix
-index bf5feece56c2..782a8eda3967 100644
---- a/pkgs/by-name/st/staruml/package.nix
-+++ b/pkgs/by-name/st/staruml/package.nix
-@@ -9,6 +9,7 @@
-   glib,
-   systemd,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -80,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-         lib.makeLibraryPath [
-           glib
-           gtk3
--          xorg.libXdamage
-+          libxdamage
-           libx11
-           libxcb
-           libxcomposite
-diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
-index ae520f5891d0..24ff0450a45b 100644
---- a/pkgs/by-name/st/stm32cubemx/package.nix
-+++ b/pkgs/by-name/st/stm32cubemx/package.nix
-@@ -133,7 +133,7 @@ buildFHSEnv {
-       libx11
-       libxcb
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXrandr
-diff --git a/pkgs/by-name/ta/tana/package.nix b/pkgs/by-name/ta/tana/package.nix
-index e383f552a9d3..adff58456f0b 100644
---- a/pkgs/by-name/ta/tana/package.nix
-+++ b/pkgs/by-name/ta/tana/package.nix
-@@ -2,7 +2,7 @@
-   libx11,
-   libxcb,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXrandr,
-@@ -48,7 +48,7 @@ let
-     libx11
-     libxcb
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libxkbcommon
-diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
-index ace1b94c0fb3..5dc4b15235b4 100644
---- a/pkgs/by-name/te/teamspeak6-client/package.nix
-+++ b/pkgs/by-name/te/teamspeak6-client/package.nix
-@@ -27,6 +27,7 @@
-   udev,
-   libGL,
-   xorg,
-+  libxdamage,
-   libx11,
-   libxshmfence,
- }:
-@@ -63,7 +64,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     pipewire
-     libx11
-     xorg.libXScrnSaver
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXfixes
-     libxshmfence
-     xorg.libXtst
-diff --git a/pkgs/by-name/te/tetrd/package.nix b/pkgs/by-name/te/tetrd/package.nix
-index e7694d7ec5f4..02b844062b45 100644
---- a/pkgs/by-name/te/tetrd/package.nix
-+++ b/pkgs/by-name/te/tetrd/package.nix
-@@ -10,6 +10,7 @@
-   libvpx,
-   libxslt,
-   xorg,
-+  libxdamage,
-   minizip,
-   nss,
-   re2,
-@@ -46,7 +47,7 @@ stdenv.mkDerivation rec {
-     libvpx
-     libxslt
-     xorg.libXScrnSaver
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXtst
-     minizip
-     nss
-diff --git a/pkgs/by-name/ti/tidal-hifi/package.nix b/pkgs/by-name/ti/tidal-hifi/package.nix
-index bc6126f35a32..912e96b4192b 100644
---- a/pkgs/by-name/ti/tidal-hifi/package.nix
-+++ b/pkgs/by-name/ti/tidal-hifi/package.nix
-@@ -29,7 +29,7 @@
-   libx11,
-   libxcb,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXrandr,
-@@ -65,7 +65,7 @@ let
-     libx11
-     libxcb
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
      libXrandr
-diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
-index b09d5d76cd26..0b1efd94fe28 100644
---- a/pkgs/by-name/ti/tigervnc/package.nix
-+++ b/pkgs/by-name/ti/tigervnc/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
+index 3344c9cded83..45b8256b9a19 100644
+--- a/pkgs/by-name/po/polybar/package.nix
++++ b/pkgs/by-name/po/polybar/package.nix
+@@ -5,7 +5,7 @@
    fetchFromGitHub,
-   xorg,
-+  libxdamage,
+   fetchpatch,
+   libuv,
+-  libXdmcp,
++  libxdmcp,
+   libpthread-stubs,
+   libxcb,
+   pcre,
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     cairo
+     libuv
+-    libXdmcp
++    libxdmcp
+     libpthread-stubs
+     libxcb
+     pcre
+diff --git a/pkgs/by-name/qd/qdelay/package.nix b/pkgs/by-name/qd/qdelay/package.nix
+index 1c76c828e24c..00c1db6cc60f 100644
+--- a/pkgs/by-name/qd/qdelay/package.nix
++++ b/pkgs/by-name/qd/qdelay/package.nix
+@@ -10,7 +10,7 @@
    libx11,
-   libsm,
-   libice,
-@@ -160,7 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
-       libpciaccess
-       libGLU
-       xorg.libXrandr
--      xorg.libXdamage
-+      libxdamage
-     ]
-     ++ xorg.xorgserver.buildInputs
-   );
+   libxcomposite,
+   libxcursor,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXinerama,
+   libXrandr,
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libxcomposite
+     libxcursor
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXinerama
+     libXrandr
+diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
+index 383cd0c4a0ff..b244cca806e8 100644
+--- a/pkgs/by-name/qm/qmplay2/package.nix
++++ b/pkgs/by-name/qm/qmplay2/package.nix
+@@ -7,7 +7,7 @@
+   ffmpeg,
+   fribidi,
+   game-music-emu,
+-  libXdmcp,
++  libxdmcp,
+   libXv,
+   libass,
+   libcddb,
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ffmpeg
+     fribidi
+     game-music-emu
+-    libXdmcp
++    libxdmcp
+     libXv
+     libass
+     libcddb
+diff --git a/pkgs/by-name/qt/qtox/package.nix b/pkgs/by-name/qt/qtox/package.nix
+index cb404120325d..e78d0c027d30 100644
+--- a/pkgs/by-name/qt/qtox/package.nix
++++ b/pkgs/by-name/qt/qtox/package.nix
+@@ -8,7 +8,7 @@
+   kdePackages,
+   libtoxcore,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libXScrnSaver,
+   ffmpeg,
+   filter-audio,
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     kdePackages.sonnet
+     libtoxcore
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libXScrnSaver
+     ffmpeg
+     filter-audio
+diff --git a/pkgs/by-name/qu/quartus-prime-lite/package.nix b/pkgs/by-name/qu/quartus-prime-lite/package.nix
+index 2afe13a60058..6489ad69d0da 100644
+--- a/pkgs/by-name/qu/quartus-prime-lite/package.nix
++++ b/pkgs/by-name/qu/quartus-prime-lite/package.nix
+@@ -53,7 +53,7 @@ buildFHSEnv rec {
+       libice
+       libsm
+       libxau
+-      xorg.libXdmcp
++      libxdmcp
+       xorg.libXScrnSaver
+       libudev0-shim
+       bzip2
+diff --git a/pkgs/by-name/re/remmina/package.nix b/pkgs/by-name/re/remmina/package.nix
+index afe92d338bf0..e11909347633 100644
+--- a/pkgs/by-name/re/remmina/package.nix
++++ b/pkgs/by-name/re/remmina/package.nix
+@@ -24,7 +24,7 @@
+   libappindicator-gtk3,
+   libvncserver,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libxkbcommon,
+   libsecret,
+   libsoup_3,
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre2
+     libvncserver
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     libsoup_3
+     spice-protocol
+diff --git a/pkgs/by-name/re/renderdoc/package.nix b/pkgs/by-name/re/renderdoc/package.nix
+index 5eb038d83252..aba66916b67b 100644
+--- a/pkgs/by-name/re/renderdoc/package.nix
++++ b/pkgs/by-name/re/renderdoc/package.nix
+@@ -7,7 +7,7 @@
+   cmake,
+   fetchFromGitHub,
+   fetchpatch,
+-  libXdmcp,
++  libxdmcp,
+   libglvnd,
+   libpthread-stubs,
+   makeWrapper,
+@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    libXdmcp
++    libxdmcp
+     libpthread-stubs
+     python312Packages.pyside2
+     python312Packages.pyside2-tools
+diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
+index 5fa81fcf5a71..54a74ccc3e6e 100644
+--- a/pkgs/by-name/re/retroarch-bare/package.nix
++++ b/pkgs/by-name/re/retroarch-bare/package.nix
+@@ -16,7 +16,7 @@
+   libpulseaudio,
+   libv4l,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libxkbcommon,
+   libxml2,
+@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
+     alsa-lib
+     dbus
+     libx11
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXxf86vm
+     libdrm
+diff --git a/pkgs/by-name/ro/roxterm/package.nix b/pkgs/by-name/ro/roxterm/package.nix
+index 0c0a7f281104..91b4a14716db 100644
+--- a/pkgs/by-name/ro/roxterm/package.nix
++++ b/pkgs/by-name/ro/roxterm/package.nix
+@@ -9,7 +9,7 @@
+   gtk3,
+   harfbuzz,
+   lib,
+-  libXdmcp,
++  libxdmcp,
+   libXtst,
+   libepoxy,
+   libpthread-stubs,
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     gtk3
+     harfbuzz
+-    libXdmcp
++    libxdmcp
+     libXtst
+     libepoxy
+     libpthread-stubs
+diff --git a/pkgs/by-name/sf/sfizz-ui/package.nix b/pkgs/by-name/sf/sfizz-ui/package.nix
+index a007401f3b05..34c47b1d2953 100644
+--- a/pkgs/by-name/sf/sfizz-ui/package.nix
++++ b/pkgs/by-name/sf/sfizz-ui/package.nix
+@@ -5,6 +5,7 @@
+   libjack2,
+   libsndfile,
+   xorg,
++  libxdmcp,
+   libxau,
+   libx11,
+   libxcb,
+@@ -51,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libxau
+     libxcb
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.xcbutil
+     xorg.xcbutilcursor
+     xorg.xcbutilimage
+diff --git a/pkgs/by-name/sf/sfizz/package.nix b/pkgs/by-name/sf/sfizz/package.nix
+index e09be6d73bd7..55d73d269e58 100644
+--- a/pkgs/by-name/sf/sfizz/package.nix
++++ b/pkgs/by-name/sf/sfizz/package.nix
+@@ -5,6 +5,7 @@
+   libjack2,
+   libsndfile,
+   xorg,
++  libxdmcp,
+   libxau,
+   libx11,
+   libxcb,
+@@ -45,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libxcb
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.xcbutil
+     xorg.xcbutilcursor
+     xorg.xcbutilrenderutil
+diff --git a/pkgs/by-name/sg/sg-323/package.nix b/pkgs/by-name/sg/sg-323/package.nix
+index af6e658007dd..d0a0adcdd529 100644
+--- a/pkgs/by-name/sg/sg-323/package.nix
++++ b/pkgs/by-name/sg/sg-323/package.nix
+@@ -10,7 +10,7 @@
+   libx11,
+   libxcomposite,
+   libxcursor,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXinerama,
+   libXrandr,
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libxcomposite
+     libxcursor
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXinerama
+     libXrandr
+diff --git a/pkgs/by-name/sl/slstatus/package.nix b/pkgs/by-name/sl/slstatus/package.nix
+index cc2a2faf72e5..1bf9c9330cf1 100644
+--- a/pkgs/by-name/sl/slstatus/package.nix
++++ b/pkgs/by-name/sl/slstatus/package.nix
+@@ -7,7 +7,7 @@
+   libx11,
+   libxcb,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   config,
+   conf ? config.slstatus.conf or null,
+   patches ? config.slstatus.patches or [ ],
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libxcb
+     libxau
+-    libXdmcp
++    libxdmcp
+   ]
+   ++ extraLibs;
+ 
+diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
+index 86c53fc769a0..765ee5284568 100644
+--- a/pkgs/by-name/sn/snes9x/package.nix
++++ b/pkgs/by-name/sn/snes9x/package.nix
+@@ -7,7 +7,7 @@
+   gtkmm3,
+   libGLX,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   libXinerama,
+   libXrandr,
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals withGtk [
+     gtkmm3
+     libepoxy
+-    libXdmcp
++    libxdmcp
+     libXrandr
+     pcre2
+     portaudio
+diff --git a/pkgs/by-name/so/socalabs-papu/package.nix b/pkgs/by-name/so/socalabs-papu/package.nix
+index f9654263d687..77bf2069f73e 100644
+--- a/pkgs/by-name/so/socalabs-papu/package.nix
++++ b/pkgs/by-name/so/socalabs-papu/package.nix
+@@ -13,7 +13,7 @@
+   libXinerama,
+   libXrandr,
+   libXtst,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   xvfb,
+   freetype,
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXinerama
+     libXrandr
+     libXtst
+-    libXdmcp
++    libxdmcp
+     libXext
+     xvfb
+     libGL
+diff --git a/pkgs/by-name/so/socalabs-rp2a03/package.nix b/pkgs/by-name/so/socalabs-rp2a03/package.nix
+index c088cc2941e9..e872cbfce67e 100644
+--- a/pkgs/by-name/so/socalabs-rp2a03/package.nix
++++ b/pkgs/by-name/so/socalabs-rp2a03/package.nix
+@@ -13,7 +13,7 @@
+   libXinerama,
+   libXrandr,
+   libXtst,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   xvfb,
+   freetype,
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXinerama
+     libXrandr
+     libXtst
+-    libXdmcp
++    libxdmcp
+     libXext
+     xvfb
+     libGL
+diff --git a/pkgs/by-name/so/socalabs-sid/package.nix b/pkgs/by-name/so/socalabs-sid/package.nix
+index ae85f204e52c..75865539ce37 100644
+--- a/pkgs/by-name/so/socalabs-sid/package.nix
++++ b/pkgs/by-name/so/socalabs-sid/package.nix
+@@ -8,6 +8,7 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   xorg,
++  libxdmcp,
+   libxcursor,
+   libxcomposite,
+   libx11,
+@@ -81,7 +82,7 @@ stdenv.mkDerivation {
+     xorg.libXinerama
+     xorg.libXrandr
+     xorg.libXtst
+-    xorg.libXdmcp
++    libxdmcp
+     xvfb
+     libGL
+     libjack2
+diff --git a/pkgs/by-name/so/socalabs-sn76489/package.nix b/pkgs/by-name/so/socalabs-sn76489/package.nix
+index 42367c870850..53416d7fc01e 100644
+--- a/pkgs/by-name/so/socalabs-sn76489/package.nix
++++ b/pkgs/by-name/so/socalabs-sn76489/package.nix
+@@ -13,7 +13,7 @@
+   libXinerama,
+   libXrandr,
+   libXtst,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   xvfb,
+   freetype,
+@@ -80,7 +80,7 @@ stdenv.mkDerivation {
+     libXinerama
+     libXrandr
+     libXtst
+-    libXdmcp
++    libxdmcp
+     libXext
+     xvfb
+     libGL
+diff --git a/pkgs/by-name/so/socalabs-voc/package.nix b/pkgs/by-name/so/socalabs-voc/package.nix
+index a5ba7a53837c..f225623aaed5 100644
+--- a/pkgs/by-name/so/socalabs-voc/package.nix
++++ b/pkgs/by-name/so/socalabs-voc/package.nix
+@@ -13,7 +13,7 @@
+   libXinerama,
+   libXrandr,
+   libXtst,
+-  libXdmcp,
++  libxdmcp,
+   libXext,
+   xvfb,
+   freetype,
+@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXinerama
+     libXrandr
+     libXtst
+-    libXdmcp
++    libxdmcp
+     libXext
+     xvfb
+     libGL
+diff --git a/pkgs/by-name/so/solvespace/package.nix b/pkgs/by-name/so/solvespace/package.nix
+index 00aa7b165cb9..a472e6059634 100644
+--- a/pkgs/by-name/so/solvespace/package.nix
++++ b/pkgs/by-name/so/solvespace/package.nix
+@@ -27,6 +27,7 @@
+   pcre,
+   util-linuxMinimal, # provides libmount
+   xorg,
++  libxdmcp,
+   libpthread-stubs,
+   zlib,
+ }:
+@@ -72,7 +73,7 @@ stdenv.mkDerivation rec {
+     pcre
+     util-linuxMinimal
+     libpthread-stubs
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+     zlib
+   ];
+diff --git a/pkgs/by-name/st/strawberry/package.nix b/pkgs/by-name/st/strawberry/package.nix
+index 59e4e7025513..2dabd20aa1ac 100644
+--- a/pkgs/by-name/st/strawberry/package.nix
++++ b/pkgs/by-name/st/strawberry/package.nix
+@@ -10,7 +10,7 @@
+   gst_all_1,
+   kdsingleapplication,
+   lib,
+-  libXdmcp,
++  libxdmcp,
+   libcdio,
+   libebur128,
+   libidn2,
+@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fftw
+     gnutls
+     kdsingleapplication
+-    libXdmcp
++    libxdmcp
+     libcdio
+     libebur128
+     libidn2
+diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
+index df3b5fa6d0bf..001701f74995 100644
+--- a/pkgs/by-name/su/sunshine/package.nix
++++ b/pkgs/by-name/su/sunshine/package.nix
+@@ -12,6 +12,7 @@
+   libevdev,
+   libpulseaudio,
+   xorg,
++  libxdmcp,
+   libx11,
+   libxcb,
+   openssl,
+@@ -154,7 +155,7 @@ stdenv'.mkDerivation (finalAttrs: {
+     libsepol
+     libthai
+     libdatrie
+-    xorg.libXdmcp
++    libxdmcp
+     libxkbcommon
+     libepoxy
+     libva
+diff --git a/pkgs/by-name/te/tenacity/package.nix b/pkgs/by-name/te/tenacity/package.nix
+index 0c217be181d9..7de6a801598e 100644
+--- a/pkgs/by-name/te/tenacity/package.nix
++++ b/pkgs/by-name/te/tenacity/package.nix
+@@ -39,7 +39,7 @@
+   at-spi2-core,
+   dbus,
+   libepoxy,
+-  libXdmcp,
++  libxdmcp,
+   libXtst,
+   libpthread-stubs,
+   libselinux,
+@@ -167,7 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
+     at-spi2-core
+     dbus
+     libepoxy
+-    libXdmcp
++    libxdmcp
+     libXtst
+     libpthread-stubs
+     libxkbcommon
+diff --git a/pkgs/by-name/te/tetraproc/package.nix b/pkgs/by-name/te/tetraproc/package.nix
+index e2188d828d3f..6e640280dc2e 100644
+--- a/pkgs/by-name/te/tetraproc/package.nix
++++ b/pkgs/by-name/te/tetraproc/package.nix
+@@ -14,6 +14,7 @@
+   libsndfile,
+   libxcb,
+   xorg,
++  libxdmcp,
+   libxau,
+   libx11,
+ }:
+@@ -41,7 +42,7 @@ stdenv.mkDerivation rec {
+     libxcb
+     libx11
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXft
+     xorg.libXrender
+   ];
 diff --git a/pkgs/by-name/ti/tint2/package.nix b/pkgs/by-name/ti/tint2/package.nix
-index 5a3b4177d2bb..d29a57b9ea33 100644
+index d29a57b9ea33..3cf1bd11b867 100644
 --- a/pkgs/by-name/ti/tint2/package.nix
 +++ b/pkgs/by-name/ti/tint2/package.nix
-@@ -14,7 +14,7 @@
-   libXinerama,
-   libXrender,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libx11,
+@@ -19,7 +19,7 @@
    libXrandr,
    librsvg,
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-     libXinerama
-     libXrender
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libx11
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
+   libstartup_notification,
+   wrapGAppsHook3,
+   versionCheckHook,
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
      libXrandr
      librsvg
-diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
-index c05504d222a6..759aa5323e11 100644
---- a/pkgs/by-name/to/todesk/package.nix
-+++ b/pkgs/by-name/to/todesk/package.nix
-@@ -23,7 +23,7 @@
-   libGL,
-   bash,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXfixes,
-   libXtst,
-   nss,
-@@ -93,7 +93,7 @@ buildFHSEnv {
-     procps
-     cairo
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXfixes
-     libXtst
-     nss
-diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
-index bb7701bd3567..d2ba800386cf 100644
---- a/pkgs/by-name/ty/typora/package.nix
-+++ b/pkgs/by-name/ty/typora/package.nix
-@@ -90,7 +90,7 @@ let
-         libxcursor
-         xorg.libXrandr
-         libxcomposite
--        xorg.libXdamage
-+        libxdamage
-         xorg.libXext
-         xorg.libXfixes
-         libxcb
-diff --git a/pkgs/by-name/un/unityhub/package.nix b/pkgs/by-name/un/unityhub/package.nix
-index 77bc858bafcd..f27ea46c654e 100644
---- a/pkgs/by-name/un/unityhub/package.nix
-+++ b/pkgs/by-name/un/unityhub/package.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-         pango
-         libxcomposite
-         xorg.libXext
--        xorg.libXdamage
-+        libxdamage
-         xorg.libXfixes
-         libxcb
-         libxshmfence
-diff --git a/pkgs/by-name/up/upwork/package.nix b/pkgs/by-name/up/upwork/package.nix
-index 843b4319146f..bfd17e982d63 100644
---- a/pkgs/by-name/up/upwork/package.nix
-+++ b/pkgs/by-name/up/upwork/package.nix
-@@ -27,7 +27,7 @@
-   libxcb,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXext,
-   libXfixes,
-   libXi,
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
-     libxcb
-     libxcomposite
-     libxcursor
--    libXdamage
-+    libxdamage
-     libXext
-     libXfixes
-     libXi
-diff --git a/pkgs/by-name/vi/viber/package.nix b/pkgs/by-name/vi/viber/package.nix
-index 5b725c6d45e4..0a62cee5dc06 100644
---- a/pkgs/by-name/vi/viber/package.nix
-+++ b/pkgs/by-name/vi/viber/package.nix
-@@ -56,6 +56,7 @@
-   wavpack,
-   wayland,
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     libstartup_notification
+   ];
+ 
+diff --git a/pkgs/by-name/to/touchegg/package.nix b/pkgs/by-name/to/touchegg/package.nix
+index b51fa0622eaa..b42c71493794 100644
+--- a/pkgs/by-name/to/touchegg/package.nix
++++ b/pkgs/by-name/to/touchegg/package.nix
+@@ -9,6 +9,7 @@
+   pugixml,
+   cairo,
    xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
++  libxdmcp,
    libx11,
-@@ -144,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libx11
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
+   libpthread-stubs,
+   libxcb,
+@@ -67,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xorg.libXtst
+     xorg.libXrandr
      xorg.libXi
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 25d7cb5f257e..7bf2dc81d4f3 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -16,7 +16,7 @@
-   libxcursor,
-   libXScrnSaver,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXtst,
-   libXrandr,
-   alsa-lib,
-@@ -118,7 +118,7 @@ stdenv.mkDerivation rec {
-     libXfixes
-     libXScrnSaver
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXtst
-     libXrandr
-     atk
-diff --git a/pkgs/by-name/vk/vk-messenger/package.nix b/pkgs/by-name/vk/vk-messenger/package.nix
-index 78db87335f8a..bcb4c86de7aa 100644
---- a/pkgs/by-name/vk/vk-messenger/package.nix
-+++ b/pkgs/by-name/vk/vk-messenger/package.nix
-@@ -6,6 +6,7 @@
-   undmg,
-   autoPatchelfHook,
-   xorg,
-+  libxdamage,
-   libxkbfile,
-   gtk3,
-   nss,
-@@ -63,7 +64,7 @@ let
-       wrapGAppsHook3
-     ];
-     buildInputs = [
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXtst
-       xorg.libXScrnSaver
-       libxkbfile
+-    xorg.libXdmcp
++    libxdmcp
+     libpthread-stubs
+     libxcb
+   ];
+diff --git a/pkgs/by-name/vl/vlang/package.nix b/pkgs/by-name/vl/vlang/package.nix
+index 54bdc4b978de..ef330235d743 100644
+--- a/pkgs/by-name/vl/vlang/package.nix
++++ b/pkgs/by-name/vl/vlang/package.nix
+@@ -8,7 +8,7 @@
+   makeWrapper,
+   upx,
+   boehmgc,
+-  xorg,
++  libxdmcp,
+   libxau,
+   libx11,
+   xorgproto,
+@@ -81,7 +81,7 @@ stdenv.mkDerivation {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     libx11
+     libxau
+-    xorg.libXdmcp
++    libxdmcp
+     xorgproto
+   ];
+ 
 diff --git a/pkgs/by-name/vm/vmware-workstation/package.nix b/pkgs/by-name/vm/vmware-workstation/package.nix
-index 5d0608c990fe..513208f91afb 100644
+index 513208f91afb..678629a6358e 100644
 --- a/pkgs/by-name/vm/vmware-workstation/package.nix
 +++ b/pkgs/by-name/vm/vmware-workstation/package.nix
 @@ -20,6 +20,7 @@
    libGL,
    numactl,
    xorg,
-+  libxdamage,
++  libxdmcp,
+   libxdamage,
    libxcursor,
    libxcomposite,
-   libxau,
-@@ -114,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxau
+@@ -116,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
      libxcomposite
      libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXdmcp
+     libxdamage
+-    xorg.libXdmcp
++    libxdmcp
      xorg.libXext
      xorg.libXfixes
-diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
-index 6513226bfc29..9f54e9da8888 100644
---- a/pkgs/by-name/wa/waveterm/package.nix
-+++ b/pkgs/by-name/wa/waveterm/package.nix
+     xorg.libXft
+diff --git a/pkgs/by-name/vu/vulkan-cts/package.nix b/pkgs/by-name/vu/vulkan-cts/package.nix
+index ba53fb8ddd14..ab390744efa4 100644
+--- a/pkgs/by-name/vu/vulkan-cts/package.nix
++++ b/pkgs/by-name/vu/vulkan-cts/package.nix
 @@ -13,7 +13,7 @@
-   cairo,
+   libpng,
    libx11,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libxcb,
+   makeWrapper,
+   mesa,
+@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libpng
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libxcb
+     vulkan-headers
+     vulkan-utility-libraries
+diff --git a/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix b/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
+index f56cdd9750f6..fd6322c59255 100644
+--- a/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
++++ b/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
+@@ -8,7 +8,7 @@
+   expat,
+   jsoncpp,
+   libx11,
+-  libXdmcp,
++  libxdmcp,
+   libXrandr,
+   libffi,
+   libxcb,
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     expat
+     jsoncpp
+     libx11
+-    libXdmcp
++    libxdmcp
+     libXrandr
+     libffi
+     libxcb
+diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
+index 841e6a093f3e..fff354c8abeb 100644
+--- a/pkgs/by-name/vu/vulkan-tools/package.nix
++++ b/pkgs/by-name/vu/vulkan-tools/package.nix
+@@ -11,7 +11,7 @@
+   libx11,
+   libxau,
+   libxcb,
+-  libXdmcp,
++  libxdmcp,
+   libXrandr,
+   vulkan-headers,
+   vulkan-loader,
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     libx11
+     libxau
+     libxcb
+-    libXdmcp
++    libxdmcp
+     libXrandr
+     wayland
+     wayland-protocols
+diff --git a/pkgs/by-name/vu/vulkan-validation-layers/package.nix b/pkgs/by-name/vu/vulkan-validation-layers/package.nix
+index 370281833b4c..33f82a3a0abe 100644
+--- a/pkgs/by-name/vu/vulkan-validation-layers/package.nix
++++ b/pkgs/by-name/vu/vulkan-validation-layers/package.nix
+@@ -12,7 +12,7 @@
+   libx11,
+   libxau,
+   libxcb,
+-  libXdmcp,
++  libxdmcp,
+   libXrandr,
+   spirv-headers,
+   spirv-tools,
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libXrandr
+     libffi
+     libxcb
+diff --git a/pkgs/by-name/wa/wasistlos/package.nix b/pkgs/by-name/wa/wasistlos/package.nix
+index 3b5ae22e2e00..bb6a78e6a06a 100644
+--- a/pkgs/by-name/wa/wasistlos/package.nix
++++ b/pkgs/by-name/wa/wasistlos/package.nix
+@@ -24,6 +24,7 @@
+   webkitgtk_4_1,
+   wrapGAppsHook3,
+   xorg,
++  libxdmcp,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -65,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre2
+     sqlite
+     webkitgtk_4_1
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+   ];
+ 
+diff --git a/pkgs/by-name/wl/wlay/package.nix b/pkgs/by-name/wl/wlay/package.nix
+index e4bf50cc8194..2bacf54729d9 100644
+--- a/pkgs/by-name/wl/wlay/package.nix
++++ b/pkgs/by-name/wl/wlay/package.nix
+@@ -7,7 +7,7 @@
+   glfw3,
+   libx11,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libepoxy,
+   libffi,
+   libxcb,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+     glfw3
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libepoxy
+     libffi
+     libxcb
+diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
+index cb556064e3be..d02bddc19934 100644
+--- a/pkgs/by-name/xa/xarcan/package.nix
++++ b/pkgs/by-name/xa/xarcan/package.nix
+@@ -11,7 +11,7 @@
+   libGL,
+   libx11,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   libXfont2,
+   libdrm,
+   libgcrypt,
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalPackages: rec {
+     libGL
+     libx11
+     libxau
+-    libXdmcp
++    libxdmcp
+     libXfont2
+     libdrm
+     libgcrypt
+diff --git a/pkgs/by-name/xl/xlockmore/package.nix b/pkgs/by-name/xl/xlockmore/package.nix
+index 7a3bacbbfb50..06f22158a31f 100644
+--- a/pkgs/by-name/xl/xlockmore/package.nix
++++ b/pkgs/by-name/xl/xlockmore/package.nix
+@@ -6,7 +6,7 @@
+   libx11,
+   libXext,
+   libXinerama,
+-  libXdmcp,
++  libxdmcp,
+   libXt,
+   autoreconfHook,
+ }:
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     libx11
+     libXext.dev
+     libXinerama
+-    libXdmcp
++    libxdmcp
+     libXt
+   ];
+   nativeBuildInputs = [ autoreconfHook ];
+diff --git a/pkgs/by-name/xs/xss-lock/package.nix b/pkgs/by-name/xs/xss-lock/package.nix
+index 7274a84980f0..0b890a7c4470 100644
+--- a/pkgs/by-name/xs/xss-lock/package.nix
++++ b/pkgs/by-name/xs/xss-lock/package.nix
+@@ -8,7 +8,7 @@
+   glib,
+   libpthread-stubs,
+   libxau,
+-  libXdmcp,
++  libxdmcp,
+   xcbutil,
+   nixosTests,
+ }:
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+     glib
+     libpthread-stubs
+     libxau
+-    libXdmcp
++    libxdmcp
+     xcbutil
+   ];
+ 
+diff --git a/pkgs/by-name/xw/xwayland/package.nix b/pkgs/by-name/xw/xwayland/package.nix
+index 98ee44f80f24..e799379e8dd4 100644
+--- a/pkgs/by-name/xw/xwayland/package.nix
++++ b/pkgs/by-name/xw/xwayland/package.nix
+@@ -14,7 +14,7 @@
+   libx11,
+   libxau,
+   libxaw,
+-  libXdmcp,
++  libxdmcp,
    libXext,
    libXfixes,
-   libXrandr,
-@@ -82,7 +82,7 @@ let
-       cairo
-       libx11
-       libxcomposite
--      libXdamage
-+      libxdamage
-       libXext
-       libXfixes
-       libXrandr
-diff --git a/pkgs/by-name/we/webex/package.nix b/pkgs/by-name/we/webex/package.nix
-index cbce518000d7..a4cdcc586a23 100644
---- a/pkgs/by-name/we/webex/package.nix
-+++ b/pkgs/by-name/we/webex/package.nix
-@@ -36,7 +36,7 @@
+   libXfont2,
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+     libx11
+     libxau
+     libxaw
+-    libXdmcp
++    libxdmcp
+     libXext
+     libXfixes
+     libXfont2
+diff --git a/pkgs/by-name/yo/yoshimi/package.nix b/pkgs/by-name/yo/yoshimi/package.nix
+index 902e3f3b75c5..dbabc2edc926 100644
+--- a/pkgs/by-name/yo/yoshimi/package.nix
++++ b/pkgs/by-name/yo/yoshimi/package.nix
+@@ -11,7 +11,7 @@
+   libGLU,
+   libjack2,
+   libsndfile,
+-  libXdmcp,
++  libxdmcp,
+   lv2,
+   minixml,
+   pcre,
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     libGLU
+     libjack2
+     libsndfile
+-    libXdmcp
++    libxdmcp
+     lv2
+     minixml
+     pcre
+diff --git a/pkgs/by-name/ze/zeal/package.nix b/pkgs/by-name/ze/zeal/package.nix
+index 74623664194b..a8c1d170286b 100644
+--- a/pkgs/by-name/ze/zeal/package.nix
++++ b/pkgs/by-name/ze/zeal/package.nix
+@@ -7,7 +7,7 @@
+   pkg-config,
+   httplib,
+   libarchive,
+-  libXdmcp,
++  libxdmcp,
+   libpthread-stubs,
+   xcbutilkeysyms,
+   qt6,
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     httplib
+-    libXdmcp
++    libxdmcp
+     libarchive
+     libpthread-stubs
+     qt6.qtbase
+diff --git a/pkgs/data/themes/qtcurve/default.nix b/pkgs/data/themes/qtcurve/default.nix
+index df15b5379b9a..86b2590685de 100644
+--- a/pkgs/data/themes/qtcurve/default.nix
++++ b/pkgs/data/themes/qtcurve/default.nix
+@@ -22,7 +22,7 @@
+   kiconthemes,
+   libpthread-stubs,
+   pcre,
+-  libXdmcp,
++  libxdmcp,
    libx11,
-   libxcomposite,
+   libxau, # X11 dependencies
+   fetchpatch,
+@@ -78,7 +78,7 @@ mkDerivation rec {
+     frameworkintegration
+     libpthread-stubs
+     pcre
+-    libXdmcp
++    libxdmcp
+     libx11
+     libxau
+   ]
+diff --git a/pkgs/desktops/lxqt/libfm-qt/default.nix b/pkgs/desktops/lxqt/libfm-qt/default.nix
+index 19e005ac9e1d..f0c2c46d9c87 100644
+--- a/pkgs/desktops/lxqt/libfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/libfm-qt/default.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+-  libXdmcp,
++  libxdmcp,
+   libexif,
+   libfm,
+   libpthread-stubs,
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    libXdmcp
++    libxdmcp
+     libexif
+     libfm
+     libpthread-stubs
+diff --git a/pkgs/desktops/lxqt/lximage-qt/default.nix b/pkgs/desktops/lxqt/lximage-qt/default.nix
+index b6d0eb7cfe1e..72030d8d5df8 100644
+--- a/pkgs/desktops/lxqt/lximage-qt/default.nix
++++ b/pkgs/desktops/lxqt/lximage-qt/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   pkg-config,
+-  libXdmcp,
++  libxdmcp,
+   libexif,
+   libfm-qt,
+   libpthread-stubs,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    libXdmcp
++    libxdmcp
+     libexif
+     libfm-qt
+     libpthread-stubs
+diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
+index fa22c3cb415d..8a67b7a2744e 100644
+--- a/pkgs/desktops/lxqt/lxqt-config/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
+@@ -7,7 +7,7 @@
+   kwindowsystem,
+   libXScrnSaver,
    libxcursor,
--  libXdamage,
-+  libxdamage,
+-  libXdmcp,
++  libxdmcp,
+   libkscreen,
+   liblxqt,
+   libpthread-stubs,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     kwindowsystem
+     libXScrnSaver
+     libxcursor
+-    libXdmcp
++    libxdmcp
+     libkscreen
+     liblxqt
+     libpthread-stubs
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+index b09b1a7df3e7..f6c9b21750ab 100644
+--- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+@@ -10,7 +10,7 @@
+   kwindowsystem,
+   layer-shell-qt,
+   libxdamage,
+-  libXdmcp,
++  libxdmcp,
+   libXtst,
+   libdbusmenu,
+   liblxqt,
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     kwindowsystem
+     layer-shell-qt
+     libxdamage
+-    libXdmcp
++    libxdmcp
+     libXtst
+     libdbusmenu
+     liblxqt
+diff --git a/pkgs/desktops/lxqt/lxqt-session/default.nix b/pkgs/desktops/lxqt/lxqt-session/default.nix
+index e3f885ffcd1e..1026c8fbdb98 100644
+--- a/pkgs/desktops/lxqt/lxqt-session/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-session/default.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   kwindowsystem,
+   layer-shell-qt,
+-  libXdmcp,
++  libxdmcp,
+   liblxqt,
+   libpthread-stubs,
+   libqtxdg,
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     kwindowsystem
+     layer-shell-qt
+-    libXdmcp
++    libxdmcp
+     liblxqt
+     libpthread-stubs
+     libqtxdg
+diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
+index 8f77173f9c7a..31f2ef03909e 100644
+--- a/pkgs/desktops/lxqt/obconf-qt/default.nix
++++ b/pkgs/desktops/lxqt/obconf-qt/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   libsm,
+-  libXdmcp,
++  libxdmcp,
+   libpthread-stubs,
+   lxqt-build-tools,
+   openbox,
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libsm
+-    libXdmcp
++    libxdmcp
+     libpthread-stubs
+     openbox
+     pcre
+diff --git a/pkgs/desktops/lxqt/screengrab/default.nix b/pkgs/desktops/lxqt/screengrab/default.nix
+index 1414ed9973e4..caa8717adc43 100644
+--- a/pkgs/desktops/lxqt/screengrab/default.nix
++++ b/pkgs/desktops/lxqt/screengrab/default.nix
+@@ -7,7 +7,7 @@
+   gitUpdater,
+   kwindowsystem,
+   layer-shell-qt,
+-  libXdmcp,
++  libxdmcp,
+   libpthread-stubs,
+   libqtxdg,
+   lxqt-build-tools,
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     kwindowsystem
+     layer-shell-qt
+-    libXdmcp
++    libxdmcp
+     libpthread-stubs
+     libqtxdg
+     qtbase
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 59d514fb1616..edd1a6ad5d01 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -715,7 +715,7 @@ builtins.intersectAttrs super {
+   pcap = addExtraLibrary pkgs.libpcap super.pcap;
+ 
+   # https://github.com/NixOS/nixpkgs/issues/53336
+-  greenclip = addExtraLibrary pkgs.xorg.libXdmcp super.greenclip;
++  greenclip = addExtraLibrary pkgs.libxdmcp super.greenclip;
+ 
+   # The cabal files for these libraries do not list the required system dependencies.
+   libjwt-typed = addExtraLibrary pkgs.libjwt super.libjwt-typed;
+diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+index 4e4b1db84c0d..f2c7ce842a0a 100644
+--- a/pkgs/development/libraries/allegro/5.nix
++++ b/pkgs/development/libraries/allegro/5.nix
+@@ -21,7 +21,7 @@
+   libwebp,
+   libx11,
+   libxcursor,
+-  libXdmcp,
++  libxdmcp,
    libXext,
    libXfixes,
    libXi,
-@@ -102,7 +102,7 @@ stdenv.mkDerivation rec {
+@@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
+     libpulseaudio
      libx11
-     libxcomposite
      libxcursor
--    libXdamage
-+    libxdamage
+-    libXdmcp
++    libxdmcp
      libXext
      libXfixes
      libXi
-diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
-index dac26a964aff..9eb31ba632ea 100644
---- a/pkgs/by-name/we/wechat-uos/package.nix
-+++ b/pkgs/by-name/we/wechat-uos/package.nix
-@@ -7,6 +7,7 @@
-   nss,
-   nspr,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -93,7 +94,7 @@ let
-     xorg.libXfixes
-     xorg.libXScrnSaver
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXtst
-     xorg.libXrandr
-     libnotify
-diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
-index 74f25763e111..72eaff017816 100644
---- a/pkgs/by-name/we/wemeet/package.nix
-+++ b/pkgs/by-name/we/wemeet/package.nix
-@@ -7,6 +7,7 @@
-   makeWrapper,
-   nss,
-   xorg,
-+  libxdamage,
-   libx11,
-   libsm,
-   libice,
-@@ -71,7 +72,7 @@ let
-       libsForQt5.qtwayland
-       opencv4WithoutCuda
-       pipewire
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXrandr
-       libx11
-     ];
-@@ -276,7 +277,7 @@ stdenv.mkDerivation {
-         "--set QT_STYLE_OVERRIDE fusion"
-         "--set IBUS_USE_PORTAL 1"
-         "--set XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
--        "--prefix LD_LIBRARY_PATH : $out/app/wemeet/lib:$out/translations:${xorg.libXext}/lib:${xorg.libXdamage}/lib:${opencv4WithoutCuda}/lib:${xorg.libXrandr}/lib"
-+        "--prefix LD_LIBRARY_PATH : $out/app/wemeet/lib:$out/translations:${xorg.libXext}/lib:${libxdamage}/lib:${opencv4WithoutCuda}/lib:${xorg.libXrandr}/lib"
-         "--prefix PATH : $out/app/wemeet/bin"
-         "--prefix QT_PLUGIN_PATH : $out/app/wemeet/plugins"
-       ];
-diff --git a/pkgs/by-name/wp/wpsoffice-cn/package.nix b/pkgs/by-name/wp/wpsoffice-cn/package.nix
-index e2e05298aaa6..c7445ca9b768 100644
---- a/pkgs/by-name/wp/wpsoffice-cn/package.nix
-+++ b/pkgs/by-name/wp/wpsoffice-cn/package.nix
-@@ -23,6 +23,7 @@
-   libmysqlclient,
-   libsForQt5,
-   xorg,
-+  libxdamage,
-   # wpsoffice runtime dependencies
-   cups,
-   dbus,
-@@ -145,7 +146,7 @@ else
-       libusb1
-       unixODBC
-       libsForQt5.qtbase
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXtst
-       xorg.libXv
-     ];
-diff --git a/pkgs/by-name/wp/wpsoffice/package.nix b/pkgs/by-name/wp/wpsoffice/package.nix
-index 5f1243d51d7b..9a42f5efbc73 100644
---- a/pkgs/by-name/wp/wpsoffice/package.nix
-+++ b/pkgs/by-name/wp/wpsoffice/package.nix
-@@ -13,6 +13,7 @@
-   udev,
-   gtk3,
-   xorg,
-+  libxdamage,
-   cups,
-   pango,
-   runCommandLocal,
-@@ -74,7 +75,7 @@ stdenv.mkDerivation rec {
-     udev
-     gtk3
-     libsForQt5.qt5.qtbase
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXtst
-     xorg.libXv
-   ];
-diff --git a/pkgs/by-name/x1/x11vnc/package.nix b/pkgs/by-name/x1/x11vnc/package.nix
-index 0b9e54457fb2..b2c43fde1698 100644
---- a/pkgs/by-name/x1/x11vnc/package.nix
-+++ b/pkgs/by-name/x1/x11vnc/package.nix
-@@ -6,6 +6,7 @@
-   zlib,
-   libjpeg,
-   xorg,
-+  libxdamage,
-   libx11,
-   xorgproto,
-   xdpyinfo,
-@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xorg.libXfixes
-     xorgproto
-     openssl
--    xorg.libXdamage
-+    libxdamage
-     zlib
-     libx11
-     libjpeg
-diff --git a/pkgs/by-name/xf/xfdashboard/package.nix b/pkgs/by-name/xf/xfdashboard/package.nix
-index cdb8f0ebb940..333c4851cbc4 100644
---- a/pkgs/by-name/xf/xfdashboard/package.nix
-+++ b/pkgs/by-name/xf/xfdashboard/package.nix
-@@ -11,7 +11,7 @@
-   gettext,
-   libxcomposite,
-   libXinerama,
--  libXdamage,
-+  libxdamage,
-   libx11,
-   libwnck,
-   libxfce4ui,
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk3
-     libx11
-     libxcomposite
--    libXdamage
-+    libxdamage
-     libXinerama
-     libwnck
-     libxfce4ui
-diff --git a/pkgs/by-name/xf/xfwm4/package.nix b/pkgs/by-name/xf/xfwm4/package.nix
-index ed8e2fa7632b..e3b1342253bd 100644
---- a/pkgs/by-name/xf/xfwm4/package.nix
-+++ b/pkgs/by-name/xf/xfwm4/package.nix
+diff --git a/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix b/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix
+index 147dd2ebd0aa..766bc3dec3ed 100644
+--- a/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix
++++ b/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix
 @@ -10,7 +10,7 @@
-   dbus-glib,
-   libepoxy,
-   gtk3,
--  libXdamage,
-+  libxdamage,
-   libstartup_notification,
-   libxfce4ui,
-   libxfce4util,
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     dbus-glib
-     libepoxy
-     gtk3
--    libXdamage
-+    libxdamage
-     libstartup_notification
-     libxfce4ui
-     libxfce4util
-diff --git a/pkgs/by-name/xm/xmind/package.nix b/pkgs/by-name/xm/xmind/package.nix
-index 67b94a0f1450..28aecb16af23 100644
---- a/pkgs/by-name/xm/xmind/package.nix
-+++ b/pkgs/by-name/xm/xmind/package.nix
-@@ -18,6 +18,7 @@
-   alsa-lib,
-   expat,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxkbfile,
-@@ -47,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xorg.libXext
-     libxcb
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXfixes
-     xorg.libXrandr
-     libxkbfile
-diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
-index b263d39408de..877a95dcaea6 100644
---- a/pkgs/by-name/xp/xpipe/package.nix
-+++ b/pkgs/by-name/xp/xpipe/package.nix
-@@ -13,7 +13,7 @@
-   makeShellWrapper,
-   libx11,
-   libXext,
--  libXdamage,
-+  libxdamage,
-   libXfixes,
-   libxcb,
-   libxcomposite,
-@@ -73,7 +73,7 @@ stdenvNoCC.mkDerivation rec {
-     libx11
-     libx11
-     libXext
--    libXdamage
-+    libxdamage
-     libXfixes
-     libxcb
-     libxcomposite
-diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
-index 95c874360b9d..ee0f2550eb3e 100644
---- a/pkgs/by-name/xp/xpra/package.nix
-+++ b/pkgs/by-name/xp/xpra/package.nix
-@@ -42,6 +42,7 @@
-   xauth,
-   xdg-utils,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   xorgproto,
-@@ -134,7 +135,7 @@ effectiveBuildPythonApplication rec {
-   buildInputs = [
-     libx11
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXfixes
-     xorg.libXi
-     libxkbfile
-diff --git a/pkgs/by-name/xu/xunlei-uos/package.nix b/pkgs/by-name/xu/xunlei-uos/package.nix
-index 02cc121439c3..bc1e494635d3 100644
---- a/pkgs/by-name/xu/xunlei-uos/package.nix
-+++ b/pkgs/by-name/xu/xunlei-uos/package.nix
-@@ -12,7 +12,7 @@
-   alsa-lib,
-   dbus-glib,
-   libXtst,
--  libXdamage,
-+  libxdamage,
-   libXScrnSaver,
- }:
- 
-@@ -47,7 +47,7 @@ let
-       alsa-lib
-       dbus-glib
-       libXtst
--      libXdamage
-+      libxdamage
-       libXScrnSaver
-     ];
- 
-diff --git a/pkgs/by-name/xw/xwinmosaic/package.nix b/pkgs/by-name/xw/xwinmosaic/package.nix
-index 75ffc31d4bd5..78a4f7d68435 100644
---- a/pkgs/by-name/xw/xwinmosaic/package.nix
-+++ b/pkgs/by-name/xw/xwinmosaic/package.nix
-@@ -6,7 +6,7 @@
-   gtk2,
-   cmake,
-   pkg-config,
--  libXdamage,
-+  libxdamage,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     gtk2
--    libXdamage
-+    libxdamage
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index bacb3ccf1f9a..817d263851a5 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -198,7 +198,7 @@ let
-       pkgs.wayland
-       pkgs.libx11
-       pkgs.libxcomposite
--      pkgs.xorg.libXdamage
-+      pkgs.libxdamage
-       pkgs.xorg.libXext
-       pkgs.xorg.libXfixes
-       pkgs.xorg.libXrandr
-diff --git a/pkgs/by-name/zo/zotero-beta/package.nix b/pkgs/by-name/zo/zotero-beta/package.nix
-index 3e5137ccacac..a9351befb0e5 100644
---- a/pkgs/by-name/zo/zotero-beta/package.nix
-+++ b/pkgs/by-name/zo/zotero-beta/package.nix
-@@ -13,6 +13,7 @@
-   gtk3,
-   libGL,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -51,7 +52,7 @@ stdenv.mkDerivation rec {
-       libx11
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/by-name/zo/zotero/linux.nix b/pkgs/by-name/zo/zotero/linux.nix
-index bc8564a5fcb2..a6f38dca4c5c 100644
---- a/pkgs/by-name/zo/zotero/linux.nix
-+++ b/pkgs/by-name/zo/zotero/linux.nix
-@@ -16,6 +16,7 @@
-   libGL,
-   libva,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -58,7 +59,7 @@ stdenv.mkDerivation rec {
-         libx11
-         libxcomposite
-         libxcursor
--        xorg.libXdamage
-+        libxdamage
-         xorg.libXext
-         xorg.libXfixes
-         xorg.libXi
-diff --git a/pkgs/desktops/enlightenment/efl/default.nix b/pkgs/desktops/enlightenment/efl/default.nix
-index ccec0589bba0..d7cf6bcc6393 100644
---- a/pkgs/desktops/enlightenment/efl/default.nix
-+++ b/pkgs/desktops/enlightenment/efl/default.nix
-@@ -54,6 +54,7 @@
-   wayland-scanner,
-   writeText,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -140,7 +141,7 @@ stdenv.mkDerivation rec {
-     wayland
-     xorg.libXScrnSaver
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
-diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
-index 2e78440a3dfa..5bb08c9e5555 100644
---- a/pkgs/desktops/lumina/lumina/default.nix
-+++ b/pkgs/desktops/lumina/lumina/default.nix
-@@ -13,6 +13,7 @@
+   qtbase,
    qttools,
    qtx11extras,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcb,
-   xscreensaver,
-@@ -46,7 +47,7 @@ mkDerivation rec {
-     qtsvg
-     qtx11extras
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     libxcb
-     xorg.xcbutilimage
-     xorg.xcbutilwm
-diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
-index 77b627c97e3a..b09b1a7df3e7 100644
---- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
-@@ -9,7 +9,7 @@
-   kguiaddons,
-   kwindowsystem,
-   layer-shell-qt,
--  libXdamage,
-+  libxdamage,
-   libXdmcp,
-   libXtst,
-   libdbusmenu,
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     kguiaddons
+-  libXdmcp,
++  libxdmcp,
+ }:
+ 
+ mkDerivation {
+@@ -25,7 +25,7 @@ mkDerivation {
      kwindowsystem
-     layer-shell-qt
--    libXdamage
-+    libxdamage
-     libXdmcp
-     libXtst
-     libdbusmenu
-diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
-index fdfe06118510..1751ce912bda 100644
---- a/pkgs/desktops/mate/marco/default.nix
-+++ b/pkgs/desktops/mate/marco/default.nix
-@@ -8,7 +8,7 @@
-   libxml2,
-   libcanberra-gtk3,
-   libgtop,
--  libXdamage,
-+  libxdamage,
-   libXpresent,
-   libXres,
-   libstartup_notification,
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libcanberra-gtk3
-     libgtop
--    libXdamage
-+    libxdamage
-     libXpresent
-     libXres
-     libstartup_notification
-diff --git a/pkgs/development/compilers/jetbrains-jdk/17.nix b/pkgs/development/compilers/jetbrains-jdk/17.nix
-index c255f8080ee1..9d45a40eebd5 100644
---- a/pkgs/development/compilers/jetbrains-jdk/17.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/17.nix
-@@ -12,7 +12,7 @@
-   debugBuild ? false,
-   withJcef ? true,
- 
--  libXdamage,
-+  libxdamage,
-   libXxf86vm,
-   libXrandr,
-   libXi,
-@@ -121,7 +121,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-     # Build the set of output library directories to rpath against
-     LIBDIRS="${
-       lib.makeLibraryPath [
--        libXdamage
-+        libxdamage
-         libXxf86vm
-         libXrandr
-         libXi
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 9111b1eac09b..c20f7019f67a 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -11,7 +11,7 @@
-   debugBuild ? false,
-   withJcef ? true,
- 
--  libXdamage,
-+  libxdamage,
-   libXxf86vm,
-   libXrandr,
-   libXi,
-@@ -135,7 +135,7 @@ jdk.overrideAttrs (oldAttrs: rec {
-     # Build the set of output library directories to rpath against
-     LIBDIRS="${
-       lib.makeLibraryPath [
--        libXdamage
-+        libxdamage
-         libXxf86vm
-         libXrandr
-         libXi
-diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-index 3fc6e43ba559..2bc5004691aa 100644
---- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-@@ -21,7 +21,7 @@
-   nspr,
-   libGL,
-   libx11,
--  libXdamage,
-+  libxdamage,
-   boost,
-   thrift,
-   cef-binary,
-@@ -113,7 +113,7 @@ stdenv.mkDerivation rec {
-     boost
-     libGL
-     libx11
--    libXdamage
-+    libxdamage
-     nss
-     nspr
-     thrift20
-diff --git a/pkgs/development/cuda-modules/packages/nsight_systems.nix b/pkgs/development/cuda-modules/packages/nsight_systems.nix
-index 14ea01875927..f0b2b19dd980 100644
---- a/pkgs/development/cuda-modules/packages/nsight_systems.nix
-+++ b/pkgs/development/cuda-modules/packages/nsight_systems.nix
-@@ -15,6 +15,7 @@
-   ucx,
-   wayland,
-   xorg,
-+  libxdamage,
-   libxcursor,
- }:
- let
-@@ -121,7 +122,7 @@ buildRedist (
-       ucx
-       wayland
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXrandr
-       xorg.libXtst
-     ]
-diff --git a/pkgs/development/interpreters/python/conda/default.nix b/pkgs/development/interpreters/python/conda/default.nix
-index 93c97092eb51..e32d7e935487 100644
---- a/pkgs/development/interpreters/python/conda/default.nix
-+++ b/pkgs/development/interpreters/python/conda/default.nix
-@@ -15,7 +15,7 @@
-       libice
-       libx11
-       libxau
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXi
-       xorg.libXrender
-       xorg.libXrandr
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 1089c7e8a9cc..a4198fc8676c 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -48,6 +48,7 @@
-   libjack2,
-   enableX11 ? stdenv.hostPlatform.isLinux,
-   xorg,
-+  libxdamage,
-   ncurses,
-   enableWayland ? stdenv.hostPlatform.isLinux,
-   wayland,
-@@ -160,7 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals enableX11 [
-     xorg.libXext
-     xorg.libXfixes
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXtst
-     xorg.libXi
-   ]
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index e7ab3bd6fcee..9b6d0230f8b3 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -14,7 +14,7 @@
-   gobject-introspection,
-   libxcomposite,
-   libxcursor,
--  libXdamage,
-+  libxdamage,
-   libXi,
-   libXinerama,
-   libXrandr,
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional xineramaSupport libXinerama
-   ++ lib.optional cupsSupport cups
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    libXdamage
-+    libxdamage
+     qttools
+     qtx11extras
+-    libXdmcp
++    libxdmcp
    ];
- 
-   preConfigure = lib.optionalString (
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 84a4e2134c15..c63f4c96447b 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -30,6 +30,7 @@
-   compileSchemas ? stdenv.hostPlatform.emulatorAvailable buildPackages,
-   fribidi,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libsm,
-@@ -170,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libsm
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXfixes
-     xorg.libXi
-     xorg.libXrandr
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 6a77f39ec9a3..ee4f7f15a0cf 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -25,6 +25,7 @@
-   fribidi,
-   harfbuzz,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libsm,
-   libice,
-@@ -147,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libice
-     libsm
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXi
-     xorg.libXrandr
-     xorg.libXrender
-diff --git a/pkgs/development/libraries/intel-oneapi/base.nix b/pkgs/development/libraries/intel-oneapi/base.nix
-index 1d78cfca6073..3a99d05f531c 100644
---- a/pkgs/development/libraries/intel-oneapi/base.nix
-+++ b/pkgs/development/libraries/intel-oneapi/base.nix
-@@ -11,6 +11,7 @@
-   libdrm,
-   elfutils,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxcb,
-@@ -94,7 +95,7 @@ intel-oneapi.mkIntelOneApi (finalAttrs: {
-       xorg.libXext
-       libxcb
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXfixes
-       xorg.libXrandr
-       nss
-@@ -141,7 +142,7 @@ intel-oneapi.mkIntelOneApi (finalAttrs: {
-       xorg.libXext
-       libxcb
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXfixes
-       xorg.libXrandr
-       glib
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 12dbd99a86f9..0ebad4ddc488 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -20,7 +20,7 @@
-   pkgsBuildTarget,
-   pkgsBuildBuild,
- 
--  xorg,
-+  libxdamage,
-   libxcomposite,
-   xrandr,
-   libxkbfile,
-@@ -388,7 +388,7 @@ qtModule (
-       libpciaccess
-       libXtst
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       libdrm
-       libxkbfile
- 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-index 2e4f748ca0cd..f1afffa4d2b4 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-@@ -16,6 +16,7 @@
-   which,
-   nodejs,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   xrandr,
-   libxkbfile,
-@@ -265,7 +266,7 @@ qtModule {
-     libpciaccess
-     libXtst
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     libdrm
-     libxkbfile
-     libxshmfence
-diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
-index c7e8f17607fc..028533e0b829 100644
---- a/pkgs/development/mobile/androidenv/emulator.nix
-+++ b/pkgs/development/mobile/androidenv/emulator.nix
-@@ -42,7 +42,7 @@ deployAndroidPackage {
-     ++ (with pkgs; [
-       libx11
-       xorg.libXext
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXfixes
-       libxcb
-       libxcomposite
-diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-index 00adefb8573c..06eae97e55de 100644
---- a/pkgs/development/tools/electron/binary/generic.nix
-+++ b/pkgs/development/tools/electron/binary/generic.nix
-@@ -25,6 +25,7 @@
-   nss,
-   nspr,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxkbfile,
-@@ -108,7 +109,7 @@ let
-     libx11
-     libxcb
-     libxcomposite
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXrandr
-diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-index 65c019b22c98..a687c9765234 100644
---- a/pkgs/development/tools/nwjs/default.nix
-+++ b/pkgs/development/tools/nwjs/default.nix
-@@ -35,6 +35,7 @@
-   systemd,
-   udev,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -72,7 +73,7 @@ let
-       xorg.libXScrnSaver
-       libxcomposite
-       libxcursor
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXi
-diff --git a/pkgs/development/tools/replay-io/default.nix b/pkgs/development/tools/replay-io/default.nix
-index fcb0be5a3a08..96603815f3fb 100644
---- a/pkgs/development/tools/replay-io/default.nix
-+++ b/pkgs/development/tools/replay-io/default.nix
-@@ -8,7 +8,7 @@
-   libcxx,
-   libx11,
-   libXt,
--  libXdamage,
-+  libxdamage,
-   glib,
-   gtk3,
-   dbus-glib,
-@@ -63,7 +63,7 @@ rec {
-       glib
-       gtk3
-       libx11
--      libXdamage
-+      libxdamage
-       libXt
-     ];
-     installPhase = ''
-diff --git a/pkgs/development/web/playwright/chromium-headless-shell.nix b/pkgs/development/web/playwright/chromium-headless-shell.nix
-index 4ce6db72ac55..e7659275e8fa 100644
---- a/pkgs/development/web/playwright/chromium-headless-shell.nix
-+++ b/pkgs/development/web/playwright/chromium-headless-shell.nix
-@@ -12,7 +12,7 @@
-   at-spi2-atk,
-   glib,
-   libxcomposite,
--  libXdamage,
-+  libxdamage,
-   libXfixes,
-   libXrandr,
-   libgbm,
-@@ -46,7 +46,7 @@ let
-       at-spi2-atk
-       glib
-       libxcomposite
--      libXdamage
-+      libxdamage
-       libXfixes
-       libXrandr
-       libgbm
-diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
-index ea8bed0c7fe2..6adcb2779f89 100644
---- a/pkgs/development/web/playwright/chromium.nix
-+++ b/pkgs/development/web/playwright/chromium.nix
-@@ -32,6 +32,7 @@
-   systemd,
-   vulkan-loader,
-   xorg,
-+  libxdamage,
-   libxcomposite,
-   libx11,
-   libxcb,
-@@ -85,7 +86,7 @@ let
-       systemd
-       libx11
-       libxcomposite
--      xorg.libXdamage
-+      libxdamage
-       xorg.libXext
-       xorg.libXfixes
-       xorg.libXrandr
-diff --git a/pkgs/kde/gear/krfb/default.nix b/pkgs/kde/gear/krfb/default.nix
-index d2be34808082..a52efeb15511 100644
---- a/pkgs/kde/gear/krfb/default.nix
-+++ b/pkgs/kde/gear/krfb/default.nix
-@@ -4,7 +4,7 @@
+   outputs = [
+     "out"
+diff --git a/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix b/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
+index ff5da40077aa..dd94f7131e7c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
+@@ -2,7 +2,7 @@
+   mkDerivation,
+   extra-cmake-modules,
+   libpthread-stubs,
+-  libXdmcp,
++  libxdmcp,
    qtbase,
-   libvncserver,
-   pipewire,
--  xorg,
-+  libxdamage,
- }:
- mkKdeDerivation {
-   pname = "krfb";
-@@ -17,6 +17,6 @@ mkKdeDerivation {
-   extraBuildInputs = [
-     libvncserver
-     pipewire
--    xorg.libXdamage
-+    libxdamage
+   qttools,
+   qtx11extras,
+@@ -13,7 +13,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [
+     libpthread-stubs
+-    libXdmcp
++    libxdmcp
+     qttools
+     qtx11extras
    ];
- }
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index a71b109503b9..170d5cacaaed 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -39,7 +39,7 @@
-   wayland-protocols,
-   wayland-scanner,
-   xdamageSupport ? x11Support,
--  libXdamage ? null,
-+  libxdamage ? null,
-   doubleBufferSupport ? x11Support,
-   imlib2Support ? x11Support,
-   imlib2 ? null,
-@@ -75,7 +75,7 @@ assert docsSupport -> pandoc != null && python3 != null;
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index badb62f20fe2..09a1c494eae5 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -14,6 +14,7 @@
+   ninja,
+   libproxy,
+   xorg,
++  libxdmcp,
+   zstd,
+   double-conversion,
+   util-linux,
+@@ -156,7 +157,7 @@ stdenv.mkDerivation rec {
+     xcbutilkeysyms
+     xcbutilrenderutil
+     xcbutilwm
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.libXtst
+     xorg.xcbutilcursor
+     libepoxy
+diff --git a/pkgs/development/libraries/qwlroots/default.nix b/pkgs/development/libraries/qwlroots/default.nix
+index eab87539f1d9..27a791cc845d 100644
+--- a/pkgs/development/libraries/qwlroots/default.nix
++++ b/pkgs/development/libraries/qwlroots/default.nix
+@@ -15,6 +15,7 @@
+   vulkan-loader,
+   libinput,
+   xorg,
++  libxdmcp,
+   seatd,
+   wlroots,
+ }:
+@@ -45,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libgbm
+     vulkan-loader
+     libinput
+-    xorg.libXdmcp
++    libxdmcp
+     xorg.xcbutilerrors
+     seatd
+   ];
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 84293f4680d0..5f4e3d2040f1 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -541,7 +541,7 @@ let
+       ]
+       ++ lib.optionals stdenv.hostPlatform.isDarwin [
+         expat
+-        xorg.libXdmcp
++        libxdmcp
+       ];
+     GeneralizedWendland = [ pkgs.gsl ];
+     ggiraph = [ pkgs.libpng.dev ];
+@@ -1540,7 +1540,7 @@ let
+       ]
+       ++ lib.optionals stdenv.hostPlatform.isDarwin [
+         expat
+-        xorg.libXdmcp
++        libxdmcp
+       ];
+     HilbertVisGUI = [ pkgs.gtkmm2.dev ];
+     textshaping = with pkgs; [
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 0f3b378cf6d6..e475eb427428 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -66,6 +66,7 @@
+   lxc,
+   libpcap,
+   xorg,
++  libxdmcp,
+   libpthread-stubs,
+   gtk3,
+   lerc,
+@@ -182,7 +183,7 @@ in
+       libsysprof-capture
+       pcre2
+       libpthread-stubs
+-      xorg.libXdmcp
++      libxdmcp
+     ];
+   };
  
- assert ncursesSupport -> ncurses != null;
+@@ -194,7 +195,7 @@ in
+       libsysprof-capture
+       pcre2
+       libpthread-stubs
+-      xorg.libXdmcp
++      libxdmcp
+     ];
+   };
  
--assert xdamageSupport -> x11Support && libXdamage != null;
-+assert xdamageSupport -> x11Support && libxdamage != null;
- assert imlib2Support -> x11Support && imlib2 != null;
- assert luaSupport -> lua != null;
- assert luaImlib2Support -> luaSupport && imlib2Support && toluapp != null;
-@@ -148,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wayland
-     wayland-protocols
-   ]
--  ++ lib.optional xdamageSupport libXdamage
-+  ++ lib.optional xdamageSupport libxdamage
-   ++ lib.optional imlib2Support imlib2
-   ++ lib.optional luaSupport lua
-   ++ lib.optional luaImlib2Support imlib2
+@@ -565,7 +566,7 @@ in
+       libthai
+       pcre2
+       libpthread-stubs
+-      xorg.libXdmcp
++      libxdmcp
+       xorg.libXtst
+       libxkbcommon
+       libepoxy
+@@ -871,7 +872,7 @@ in
+       libsysprof-capture
+       pcre2
+       libpthread-stubs
+-      xorg.libXdmcp
++      libxdmcp
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       libselinux
 diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
-index 33903d237f0a..666f17db39e1 100644
+index 666f17db39e1..e5cebec1029f 100644
 --- a/pkgs/tools/admin/turbovnc/default.nix
 +++ b/pkgs/tools/admin/turbovnc/default.nix
 @@ -26,6 +26,7 @@
    xkbcomp,
    xkeyboard_config,
    xorg,
-+  libxdamage,
++  libxdmcp,
+   libxdamage,
    libx11,
    libsm,
-   xtrans,
-@@ -86,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libfontenc # for -DTVNC_SYSTEMX11=1
+@@ -88,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
      libsm
      libx11
--    xorg.libXdamage # for -DTVNC_SYSTEMX11=1
-+    libxdamage # for -DTVNC_SYSTEMX11=1
-     xorg.libXdmcp # for -DTVNC_SYSTEMX11=1
+     libxdamage # for -DTVNC_SYSTEMX11=1
+-    xorg.libXdmcp # for -DTVNC_SYSTEMX11=1
++    libxdmcp # for -DTVNC_SYSTEMX11=1
      xorg.libXext
      xorg.libXfont2 # for -DTVNC_SYSTEMX11=1
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index f0f9d6fe66ad..ec621257a2bd 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -23,6 +23,7 @@
-   pango,
-   systemd,
-   xorg,
-+  libxdamage,
-   libxcursor,
-   libxcomposite,
-   libx11,
-@@ -74,7 +75,7 @@ stdenv.mkDerivation rec {
-     xorg.libXScrnSaver
-     libxcomposite
-     libxcursor
--    xorg.libXdamage
-+    libxdamage
-     xorg.libXext
-     xorg.libXfixes
-     xorg.libXi
+     libxkbfile # for -DTVNC_SYSTEMX11=1
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index 4287ee5e00f6..55e190cef9e5 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -23,7 +23,7 @@
+   libGL,
+   libuuid,
+   libselinux,
+-  libXdmcp,
++  libxdmcp,
+   libsepol,
+   libxkbcommon,
+   libthai,
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     libuuid
+     libselinux
+     libsepol
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     xcbutil
+     xcbutilwm
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+index 3d7725904916..3ed12a347bfc 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+@@ -17,7 +17,7 @@
+   libsepol,
+   libthai,
+   libdatrie,
+-  libXdmcp,
++  libxdmcp,
+   libxkbcommon,
+   libepoxy,
+   dbus,
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+     libsepol
+     libthai
+     libdatrie
+-    libXdmcp
++    libxdmcp
+     libxkbcommon
+     libepoxy
+     dbus
+diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
+index 61682c9b017c..ef05e041315c 100644
+--- a/pkgs/tools/misc/ckb-next/default.nix
++++ b/pkgs/tools/misc/ckb-next/default.nix
+@@ -10,7 +10,7 @@
+   cmake,
+   zlib,
+   kmod,
+-  libXdmcp,
++  libxdmcp,
+   qttools,
+   qtx11extras,
+   libdbusmenu,
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     udev
+     qtbase
+     zlib
+-    libXdmcp
++    libxdmcp
+     qttools
+     qtx11extras
+     libdbusmenu
