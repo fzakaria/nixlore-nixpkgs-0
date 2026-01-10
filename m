@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] changelogger: 0.6.1 -> 0.7.0, modernize, adopt
-Date: Sat, 10 Jan 2026 13:04:35 +0000
-Message-ID: <478726.merged.1768050275@nixpkgs.nixlore.dev>
-In-Reply-To: <478726@nixpkgs.nixlore.dev>
-References: <478726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] various: remove from xorg namespace
+Date: Sat, 10 Jan 2026 13:05:29 +0000
+Message-ID: <478700.closed.1768050329@nixpkgs.nixlore.dev>
+In-Reply-To: <478700@nixpkgs.nixlore.dev>
+References: <478700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478726
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3cd55e673d48010c3443475a1bcbb36d7da58afd.
+Closed without merging.
