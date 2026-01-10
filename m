@@ -1,47 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.libllvm: disable `getMacOSHostVersion` on LLVM < 21
-Date: Sat, 10 Jan 2026 18:55:12 +0000
-Message-ID: <478778.c3733386653@nixpkgs.nixlore.dev>
-In-Reply-To: <478778@nixpkgs.nixlore.dev>
-References: <478778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/bitnomial: handle team with external membership
+Date: Sat, 10 Jan 2026 18:56:57 +0000
+Message-ID: <478784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478778#issuecomment-3733386653
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478784
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff of `llvm_18` on `aarch64-darwin`:
+The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
 
-```
-- /nix/store/3dq3yd8nwdki4afhrpayhh9rknpfd4j1-llvm-18.1.8.drv:{out}
-+ /nix/store/n83i0zsdh343xbf1954ndzcn8c9chf6y-llvm-18.1.8.drv:{out}
-• The environments do not match:
-    postPatch=''
-      substituteInPlace cmake/modules/AddLLVM.cmake \
-        --replace-fail 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)"
-      rm test/MC/ELF/cfi-version.ll
-    
-      substituteInPlace unittests/TargetParser/Host.cpp \
-        --replace-fail '/usr/bin/sw_vers' "/nix/store/9h1l6sxvvcrbdh44lgfg48dn52lp2vv4-DarwinTools-1/bin/sw_vers"
-      substituteInPlace test/ExecutionEngine/Interpreter/intrinsics.ll \
-        --replace-fail "%roundeven32 = call float @llvm.roundeven.f32(float 0.000000e+00)" "" \
-        --replace-fail "%roundeven64 = call double @llvm.roundeven.f64(double 0.000000e+00)" ""
-      substituteInPlace unittests/Support/VirtualFileSystemTest.cpp \
-        --replace-fail "PhysicalFileSystemWorkingDirFailure" "DISABLED_PhysicalFileSystemWorkingDirFailure"
-    + substituteInPlace unittests/TargetParser/Host.cpp \
-    +   --replace-fail "getMacOSHostVersion" "DISABLED_getMacOSHostVersion"
-      substituteInPlace unittests/Support/CMakeLists.txt \
-        --replace-fail "Path.cpp" ""
-      rm unittests/Support/Path.cpp
-      substituteInPlace unittests/IR/CMakeLists.txt \
-        --replace-fail "PassBuilderCallbacksTest.cpp" ""
-      rm unittests/IR/PassBuilderCallbacksTest.cpp
-      rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
-      rm test/tools/llvm-objcopy/ELF/strip-preserve-atime.test
-      patchShebangs test/BugPoint/compile-custom.ll.py
-''
-```
+We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
 
-I don’t really feel like running an entire LLVM build to validate; it’s the same method we’re already using to disable the test on `x86_64-darwin`. This should be good to go.
+@cdepillabout @wraithm
+
+This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
+
+- Redistribute members to maintainer lists of individual packages per their request.
+- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
+- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478784
+base-commit: e945b04c50ff19cd474321f38f7b314f8bf21625
