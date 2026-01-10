@@ -1,35 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
-Date: Sat, 10 Jan 2026 14:40:17 +0000
-Message-ID: <478575.rc2678720632@nixpkgs.nixlore.dev>
-In-Reply-To: <478575.patch.f55d624a637f@nixpkgs.nixlore.dev>
-References: <478575@nixpkgs.nixlore.dev> <478575.patch.f55d624a637f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Adjust `__call__` timeout parameter to match new name
+Date: Sat, 10 Jan 2026 14:41:14 +0000
+Message-ID: <478571.r3646913887@nixpkgs.nixlore.dev>
+In-Reply-To: <478571@nixpkgs.nixlore.dev>
+References: <478571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678720632
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478571#pullrequestreview-3646913887
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-> @@ -6,82 +6,63 @@
-> [...]
-> -  meta = meta // {
-> -    teams = [ lib.teams.jetbrains ];
-> -  };
-> +      meta = (lib.optionalAttrs (args ? meta) args.meta) // {
-> +        teams = [ lib.teams.jetbrains ];
-> +      };
-> +    }
-> +    // (lib.optionalAttrs (args ? passthru) args.passthru);
+Changes requested.
 
-This isn't needed. Passing supplied args down to `constructDrv` is already handled by `extendMkDerivation`.
-
-
-```suggestion
-```
-
-It'd also shadow your `passthru.tests` (etc) defined above.
-
-Instead, you should add a default `passthru ? {}` arg declaration, and do `passthru = passthru // {` above. Additionally, `tests = passthru.tests or { } // {`
+Change looks correct, but this must target staging-nixos.
