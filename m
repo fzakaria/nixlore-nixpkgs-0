@@ -1,15 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.1.8 -> 1.1.11
-Date: Sat, 10 Jan 2026 12:03:23 +0000
-Message-ID: <478581.c3732513918@nixpkgs.nixlore.dev>
-In-Reply-To: <478581@nixpkgs.nixlore.dev>
-References: <478581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xf86-video-{amdgpu,dummy,fbdev,intel,nv,omap}: refactor, move to pkgs/by-name & rename from xorg namespace
+Date: Sat, 10 Jan 2026 12:04:24 +0000
+Message-ID: <478705.rc2678599969@nixpkgs.nixlore.dev>
+In-Reply-To: <478705.rc2678584856@nixpkgs.nixlore.dev>
+References: <478705@nixpkgs.nixlore.dev> <478705.rc2678584856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478581#issuecomment-3732513918
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478705#discussion_r2678599969
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/xf/xf86-video-intel/package.nix b/pkgs/by-name/xf/xf86-video-intel/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    "--enable-tools"
+> +  ];
+> +
+> +  patches = [ ./use_crocus_and_iris.patch ];
+> +
+> +  # passthru = {
+> +  #   updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-intel-(.*)" ]; };
+> +  # };
+
+Adding `"--version=branch"` to the `extraArgs` list would make it do that.
