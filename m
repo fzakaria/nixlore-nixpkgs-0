@@ -1,28 +1,51 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xf86-video-{amdgpu,dummy,fbdev,intel,nv,omap}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Sat, 10 Jan 2026 11:50:01 +0000
-Message-ID: <478705.rc2678592344@nixpkgs.nixlore.dev>
-In-Reply-To: <478705.rc2678584856@nixpkgs.nixlore.dev>
-References: <478705@nixpkgs.nixlore.dev> <478705.rc2678584856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] changelogger: 0.6.1 -> 0.7.0
+Date: Sat, 10 Jan 2026 11:51:05 +0000
+Message-ID: <478708.c3732503734@nixpkgs.nixlore.dev>
+In-Reply-To: <478708@nixpkgs.nixlore.dev>
+References: <478708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478705#discussion_r2678592344
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478708#issuecomment-3732503734
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xf86-video-intel/package.nix b/pkgs/by-name/xf/xf86-video-intel/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    "--enable-tools"
-> +  ];
-> +
-> +  patches = [ ./use_crocus_and_iris.patch ];
-> +
-> +  # passthru = {
-> +  #   updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-intel-(.*)" ]; };
-> +  # };
+## `nixpkgs-review` result
 
-because xf86-video-intel hasn't had a release in ages and we use some unreleased git rev
-do you know of a way to make nix-update look for new git commits instead of tags or releases?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478708`
+Commit: [`c111781ec4e351b6b9f6f03e91946cf8b746ca1f`](https://github.com/NixOS/nixpkgs/commit/c111781ec4e351b6b9f6f03e91946cf8b746ca1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c111781ec4e351b6b9f6f03e91946cf8b746ca1f..pull/478708/head))
+Merge: [`8d601f89354ce270f00db80ce04b023dbccf14f9`](https://github.com/NixOS/nixpkgs/commit/8d601f89354ce270f00db80ce04b023dbccf14f9)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20877763657
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- changelogger
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- changelogger
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- changelogger
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- changelogger
