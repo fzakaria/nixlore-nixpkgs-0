@@ -1,24 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antlr: remove unused and none existing input
-Date: Sat, 10 Jan 2026 13:34:29 +0000
-Message-ID: <478698.rc2678660359@nixpkgs.nixlore.dev>
-In-Reply-To: <478698.rc2678590510@nixpkgs.nixlore.dev>
-References: <478698@nixpkgs.nixlore.dev> <478698.rc2678590510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linenoise: 1.0-34-g93b2db9 -> 2.0
+Date: Sat, 10 Jan 2026 13:38:02 +0000
+Message-ID: <478673.rc2678662810@nixpkgs.nixlore.dev>
+In-Reply-To: <478673.rc2678532205@nixpkgs.nixlore.dev>
+References: <478673@nixpkgs.nixlore.dev> <478673.rc2678532205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478698#discussion_r2678660359
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478673#discussion_r2678662810
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
-> @@ -8,9 +8,6 @@
->    ninja,
->    pkg-config,
+> diff --git a/pkgs/by-name/li/linenoise/package.nix b/pkgs/by-name/li/linenoise/package.nix
+> @@ -8,13 +8,13 @@
 >  
-> -  # darwin only
-> -  CoreFoundation ? null,
-> -
+>  stdenv.mkDerivation {
 
-No. https://github.com/NixOS/nixpkgs/pull/131271 can limit this kind of pattern for existing packages, but doesn't work for this case because we cannot differentiate it with an option. If you want to differentiate it robustly, you might want to introduce a type system, but that's another story
+Sounds good. Done.
