@@ -1,15 +1,15 @@
-From: "hast0011" <hast0011@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-gtk: 100% cpu usage and no print-dialog shown
-Date: Sat, 10 Jan 2026 21:24:36 +0000
-Message-ID: <477826.c3733568836@nixpkgs.nixlore.dev>
-In-Reply-To: <477826@nixpkgs.nixlore.dev>
-References: <477826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: enable strictDeps by default
+Date: Sat, 10 Jan 2026 21:27:42 +0000
+Message-ID: <478031.c3733572261@nixpkgs.nixlore.dev>
+In-Reply-To: <478031@nixpkgs.nixlore.dev>
+References: <478031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477826#issuecomment-3733568836
-X-GitHub-Login: hast0011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478031#issuecomment-3733572261
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also updated to cups 2.4.16 and the problem persited. Must be something more...
+mudlet / qtgreet / sumneko / python313Packages.flet-cli (and its dependencies) already failed on master so I think it's ok to merge. While this doesn't improve current packages, it will improve new packages. We can fix the packages for which I added `strictDeps = false` on the go. I will probably have a look at rest-nvim and orgmode.
