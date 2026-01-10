@@ -1,23 +1,15 @@
-From: "aleclearmind" <aleclearmind@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build with modern compilers
-Date: Sat, 10 Jan 2026 13:26:31 +0000
-Message-ID: <478703.rc2678655531@nixpkgs.nixlore.dev>
-In-Reply-To: <478703.rc2678587633@nixpkgs.nixlore.dev>
-References: <478703@nixpkgs.nixlore.dev> <478703.rc2678587633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix end quote typo
+Date: Sat, 10 Jan 2026 13:27:32 +0000
+Message-ID: <478600.merged.1768051652@nixpkgs.nixlore.dev>
+In-Reply-To: <478600@nixpkgs.nixlore.dev>
+References: <478600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478703#discussion_r2678655531
-X-GitHub-Login: aleclearmind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478600
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-> @@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
->      install_name_tool -add_rpath ${mesa_glu.out}/lib $out/lib/magic/tcl/magicexec
->    '';
->  
-> -  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
-> +  env.NIX_CFLAGS_COMPILE = "-std=gnu89 -Wno-implicit-function-declaration";
-
-OK, I suggest to add a brief comment about this then.
+Merged into master as 9808fe7a18610264ea58abf24ab814903010437f.
