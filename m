@@ -1,29 +1,70 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teams/ctrl-os: handle team with external membership
-Date: Sat, 10 Jan 2026 19:39:28 +0000
-Message-ID: <478793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: remove flyfloh as maintainer from packages
+Date: Sat, 10 Jan 2026 19:39:29 +0000
+Message-ID: <478793.patch.b9900f0f0fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <478793@nixpkgs.nixlore.dev>
+References: <478793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478793/commits/b9900f0f0fd8c76c639dd55708208b5efd009ca1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
+Inactive as a package maintainer since 2021. Removing as maintainer from
+the packages according to the maintainer guidelines.
 
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@blitz @messemar @flyfloh
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
-We noticed that the two packages this team is currently listed on are for CycloneDX – we are working on formalizing SBOM initiatives in Nixpkgs and will likely reach out in relation to this soon.
-
+Keeping the maintainer handle, because it is also referenced in the
+marketing team in which flyfloh is still active.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478793
-base-commit: 5969fd0d3cc7f2967d49dd4c57d02ad3b4fd5a5b
+ pkgs/development/python-modules/localzone/default.nix   | 1 -
+ pkgs/development/python-modules/pymetno/default.nix     | 1 -
+ pkgs/development/python-modules/python-miio/default.nix | 1 -
+ pkgs/development/python-modules/rxv/default.nix         | 1 -
+ 4 files changed, 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/localzone/default.nix b/pkgs/development/python-modules/localzone/default.nix
+index 7bf9973cfdd9..7dc5851f836c 100644
+--- a/pkgs/development/python-modules/localzone/default.nix
++++ b/pkgs/development/python-modules/localzone/default.nix
+@@ -39,6 +39,5 @@ buildPythonPackage rec {
+     homepage = "https://localzone.iomaestro.com";
+     changelog = "https://github.com/ags-slc/localzone/blob/v${version}/CHANGELOG.rst";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ flyfloh ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pymetno/default.nix b/pkgs/development/python-modules/pymetno/default.nix
+index 886d62c6b4f9..ed2da81a1f8c 100644
+--- a/pkgs/development/python-modules/pymetno/default.nix
++++ b/pkgs/development/python-modules/pymetno/default.nix
+@@ -35,6 +35,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Danielhiversen/pyMetno/";
+     changelog = "https://github.com/Danielhiversen/pyMetno/releases/tag/${version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ flyfloh ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/python-miio/default.nix b/pkgs/development/python-modules/python-miio/default.nix
+index cc43decbb3bc..12b8e76d37a9 100644
+--- a/pkgs/development/python-modules/python-miio/default.nix
++++ b/pkgs/development/python-modules/python-miio/default.nix
+@@ -82,6 +82,5 @@ buildPythonPackage rec {
+     description = "Python library for interfacing with Xiaomi smart appliances";
+     homepage = "https://github.com/rytilahti/python-miio";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ flyfloh ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/rxv/default.nix b/pkgs/development/python-modules/rxv/default.nix
+index dc99e198525d..da84c5561716 100644
+--- a/pkgs/development/python-modules/rxv/default.nix
++++ b/pkgs/development/python-modules/rxv/default.nix
+@@ -47,6 +47,5 @@ buildPythonPackage rec {
+     description = "Python library for communicate with Yamaha RX-Vxxx receivers";
+     homepage = "https://github.com/wuub/rxv";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ flyfloh ];
+   };
+ }
