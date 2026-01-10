@@ -1,17 +1,15 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.18.0_=E2=86=92_0.19.1?=
-Date: Sat, 10 Jan 2026 06:17:02 +0000
-Message-ID: <478390.r3646474430@nixpkgs.nixlore.dev>
-In-Reply-To: <478390@nixpkgs.nixlore.dev>
-References: <478390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver_6: 6.0.17 -> 6.1.0
+Date: Sat, 10 Jan 2026 06:18:21 +0000
+Message-ID: <478078.c3731894952@nixpkgs.nixlore.dev>
+In-Reply-To: <478078@nixpkgs.nixlore.dev>
+References: <478078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478390#pullrequestreview-3646474430
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478078#issuecomment-3731894952
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: poperigby <poperigby@users.noreply.github.com>
+It's there already, all knot-resolver updates in PR https://github.com/NixOS/nixpkgs/pull/468271
