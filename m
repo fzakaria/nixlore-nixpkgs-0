@@ -1,57 +1,32 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Tan Siewert" <tan@siewert.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-25.11] changelogger: 0.6.1 -> 0.7.0, modernize, adopt
-Date: Sat, 10 Jan 2026 12:49:47 +0000
-Message-ID: <478726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] changelogger: remove sinuscosinustan from maintainers
+Date: Sat, 10 Jan 2026 12:49:48 +0000
+Message-ID: <478726.patch.6479ee3ef5ea@nixpkgs.nixlore.dev>
+In-Reply-To: <478726@nixpkgs.nixlore.dev>
+References: <478726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478726/commits/6479ee3ef5eaa8c39333cc779963ed4dc64e3565
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #476373 (one commit) and #476427.
-
-Closes #478708: the adoption should be backported too, so you can use the merge bot on backports. And the housekeeping changes make automatic backports possible more likely to succeed and are non-breaking, so they can be backported too.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9d31b18ecc92482f5d69025e68539c0ba9aa8629)
 ---
+ pkgs/by-name/ch/changelogger/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478726
-base-commit: 63c677e454e13ed77f2ef4d4309faa85ee7be98a
+diff --git a/pkgs/by-name/ch/changelogger/package.nix b/pkgs/by-name/ch/changelogger/package.nix
+index 74f1680b478d..8327dcff00f9 100644
+--- a/pkgs/by-name/ch/changelogger/package.nix
++++ b/pkgs/by-name/ch/changelogger/package.nix
+@@ -40,7 +40,7 @@ buildGoModule rec {
+     homepage = "https://github.com/MarkusFreitag/changelogger";
+     changelog = "https://github.com/MarkusFreitag/changelogger/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ tomsiewert ];
++    maintainers = [ ];
+     mainProgram = "changelogger";
+   };
+ }
