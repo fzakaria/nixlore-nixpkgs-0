@@ -1,47 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.yara-x: 1.10.0 -> 1.12.0
-Date: Sat, 10 Jan 2026 14:50:53 +0000
-Message-ID: <478742.patch.786d9ecd27d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.yara-x: add lesuisse to maintainers
+Date: Sat, 10 Jan 2026 14:50:54 +0000
+Message-ID: <478742.patch.b7a404a22d55@nixpkgs.nixlore.dev>
 In-Reply-To: <478742@nixpkgs.nixlore.dev>
 References: <478742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478742/commits/786d9ecd27d9e0875e96d2794427d58049652ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478742/commits/b7a404a22d554c07f2be8e79646dc81208921ac2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/yara-x/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index 01c4e15df120..54a959fe35dc 100644
+index 54a959fe35dc..305336dd4f68 100644
 --- a/pkgs/development/python-modules/yara-x/default.nix
 +++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,21 +9,21 @@
- 
- buildPythonPackage rec {
-   pname = "yara-x";
--  version = "1.10.0";
-+  version = "1.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${version}";
--    hash = "sha256-aRFDutYFD476xq2TTVWB5CxF1pi3C24NJpfc5kD+aNA=";
-+    hash = "sha256-od7RWHhyFQ7l3HZaqpOkUVtiWKDQj/tUsd5lGi6m34I=";
+@@ -42,6 +42,9 @@ buildPythonPackage rec {
+     homepage = "https://github.com/VirusTotal/yara-x/tree/main/py";
+     changelog = "https://github.com/VirusTotal/yara-x/tree/${src.tag}/py";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ ivyfanchiang ];
++    maintainers = with lib.maintainers; [
++      ivyfanchiang
++      lesuisse
++    ];
    };
- 
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-CT+walpFIFTaO480ATHO1E38K9Tw14QqLRYzztWQmeA=";
-+    hash = "sha256-YW4Yi1gvMjTNAgsAlyX1KMlyQPHCXh/jAoO/Nkrn2Sc=";
-   };
- 
-   nativeBuildInputs = [
+ }
