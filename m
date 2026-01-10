@@ -1,29 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hongdown: init at 0.3.2
-Date: Sat, 10 Jan 2026 19:30:48 +0000
-Message-ID: <478761.rc2678922133@nixpkgs.nixlore.dev>
-In-Reply-To: <478761.patch.d6964203f5af@nixpkgs.nixlore.dev>
-References: <478761@nixpkgs.nixlore.dev> <478761.patch.d6964203f5af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Adjust `__call__` timeout parameter to match new name
+Date: Sat, 10 Jan 2026 19:32:04 +0000
+Message-ID: <478571.merged.1768073524@nixpkgs.nixlore.dev>
+In-Reply-To: <478571@nixpkgs.nixlore.dev>
+References: <478571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478761#discussion_r2678922133
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478571
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hongdown/package.nix b/pkgs/by-name/ho/hongdown/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  meta = {
-> +    description = "A Markdown formatter that enforces Hong Minhee's Markdown style conventions";
-> +    mainProgram = "hongdown";
-> +    homepage = "https://github.com/dahlia/hongdown";
-> +    license = lib.licenses.gpl3;
-> +    maintainers = [ ];
-> +  };
-> +}
-
-```suggestion
-})
-```
+Merged into staging-nixos as c7f262f2517a18f305ff4bbddb15ee519018a196.
