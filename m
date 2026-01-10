@@ -1,27 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
-Date: Sat, 10 Jan 2026 15:01:43 +0000
-Message-ID: <478575.rc2678737079@nixpkgs.nixlore.dev>
-In-Reply-To: <478575.patch.a6276debdd09@nixpkgs.nixlore.dev>
-References: <478575@nixpkgs.nixlore.dev> <478575.patch.a6276debdd09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.22 -> 0.9.24
+Date: Sat, 10 Jan 2026 15:02:52 +0000
+Message-ID: <478721.c3732962947@nixpkgs.nixlore.dev>
+In-Reply-To: <478721@nixpkgs.nixlore.dev>
+References: <478721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2678737079
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478721#issuecomment-3732962947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/linux.nix b/pkgs/applications/editors/jetbrains/builder/linux.nix
-> @@ -18,163 +18,176 @@
-> [...]
-> +        ln -s "$out/$pname/bin/remote-dev-server-wrapped.sh" $out/bin/$pname-remote-dev-server
-> +        ln -s "$item/share/applications" $out/share
-> +
-> +        runHook postInstall
-> +      '';
-> +
-> +      meta = oldMeta // {
-> +        mainProgram = finalAttrs.pname;
+@bengsparks wants to merge this PR.
 
-Again, this shouldn't use the _final_ `pname`, because the `mainProgram` shouldn't change if `pname` gets overridden.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
