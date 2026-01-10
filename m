@@ -1,88 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] teams/redcodelabs: drop
-Date: Sat, 10 Jan 2026 23:00:05 +0000
-Message-ID: <478849.patch.3f0e1cf7ac81@nixpkgs.nixlore.dev>
-In-Reply-To: <478849@nixpkgs.nixlore.dev>
-References: <478849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.jupyter-api-nvim: init at 2026-01-10
+Date: Sat, 10 Jan 2026 23:00:35 +0000
+Message-ID: <478850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478849/commits/3f0e1cf7ac818300ffb4ba82341c896047c10b3b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478850
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix             | 8 --------
- pkgs/by-name/go/godspeed/package.nix  | 1 -
- pkgs/by-name/go/gosh/package.nix      | 1 -
- pkgs/by-name/sa/sammler/package.nix   | 1 -
- pkgs/by-name/sn/snowcrash/package.nix | 1 -
- 5 files changed, 12 deletions(-)
+## Things done
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index eefd601a8c1d..cc33c3de3349 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -858,14 +858,6 @@ with lib.maintainers;
-     enableFeatureFreezePing = true;
-   };
- 
--  redcodelabs = {
--    members = [
--      unrooted
--    ];
--    scope = "Maintain Red Code Labs related packages and modules.";
--    shortName = "Red Code Labs";
--  };
--
-   rocm = {
-     github = "rocm";
-   };
-diff --git a/pkgs/by-name/go/godspeed/package.nix b/pkgs/by-name/go/godspeed/package.nix
-index f07e8209dcd7..a56c0ca52524 100644
---- a/pkgs/by-name/go/godspeed/package.nix
-+++ b/pkgs/by-name/go/godspeed/package.nix
-@@ -31,7 +31,6 @@ buildGoModule rec {
-     changelog = "https://github.com/redcode-labs/GodSpeed/releases/tag/${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
--    teams = [ lib.teams.redcodelabs ];
-     mainProgram = "godspeed";
-     broken = stdenv.hostPlatform.isDarwin;
-   };
-diff --git a/pkgs/by-name/go/gosh/package.nix b/pkgs/by-name/go/gosh/package.nix
-index fe30e145947e..047eae776bf7 100644
---- a/pkgs/by-name/go/gosh/package.nix
-+++ b/pkgs/by-name/go/gosh/package.nix
-@@ -24,7 +24,6 @@ buildGoModule rec {
-     homepage = "https://github.com/redcode-labs/GoSH";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
--    teams = [ lib.teams.redcodelabs ];
-     mainProgram = "GoSH";
-   };
- }
-diff --git a/pkgs/by-name/sa/sammler/package.nix b/pkgs/by-name/sa/sammler/package.nix
-index 80d9cfc1c93a..7d6866807892 100644
---- a/pkgs/by-name/sa/sammler/package.nix
-+++ b/pkgs/by-name/sa/sammler/package.nix
-@@ -26,6 +26,5 @@ buildGoModule rec {
-     homepage = "https://github.com/redcode-labs/Sammler";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
--    teams = [ lib.teams.redcodelabs ];
-   };
- }
-diff --git a/pkgs/by-name/sn/snowcrash/package.nix b/pkgs/by-name/sn/snowcrash/package.nix
-index 2a2de3416d7a..253c059d057f 100644
---- a/pkgs/by-name/sn/snowcrash/package.nix
-+++ b/pkgs/by-name/sn/snowcrash/package.nix
-@@ -29,7 +29,6 @@ buildGoModule rec {
-     homepage = "https://github.com/redcode-labs/SNOWCRASH";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
--    teams = [ lib.teams.redcodelabs ];
-     mainProgram = "SNOWCRASH";
-   };
- }
+Add [`jupyter-api.nvim`](https://github.com/bitbloxhub/jupyter-api.nvim/), a library for interacting with Jupyter kernels from Neovim Lua.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478850
+base-commit: 8aacbf8bd1cc3c9553db6dee2cda260462604c8c
