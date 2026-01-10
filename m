@@ -1,27 +1,23 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linenoise: 1.0-34-g93b2db9 -> 2.0
-Date: Sat, 10 Jan 2026 13:38:12 +0000
-Message-ID: <478673.rc2678662867@nixpkgs.nixlore.dev>
-In-Reply-To: <478673.rc2678532635@nixpkgs.nixlore.dev>
-References: <478673@nixpkgs.nixlore.dev> <478673.rc2678532635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build with modern compilers
+Date: Sat, 10 Jan 2026 13:39:08 +0000
+Message-ID: <478703.rc2678663442@nixpkgs.nixlore.dev>
+In-Reply-To: <478703.rc2678587633@nixpkgs.nixlore.dev>
+References: <478703@nixpkgs.nixlore.dev> <478703.rc2678587633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478673#discussion_r2678662867
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478703#discussion_r2678663442
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linenoise/package.nix b/pkgs/by-name/li/linenoise/package.nix
-> @@ -8,13 +8,13 @@
-> [...]
-> +  version = "2.0";
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+>      install_name_tool -add_rpath ${mesa_glu.out}/lib $out/lib/magic/tcl/magicexec
+>    '';
 >  
->    src = fetchFromGitHub {
->      owner = "antirez";
->      repo = "linenoise";
-> -    rev = "1.0-34-g93b2db9";
-> -    hash = "sha256-GsrYg16gpjHkkmpCU3yGzqNS/buZl+JoWALLvwzmT4A=";
-> +    rev = "2.0";
+> -  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+> +  env.NIX_CFLAGS_COMPILE = "-std=gnu89 -Wno-implicit-function-declaration";
 
-done.
+I added a comment.
