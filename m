@@ -1,13 +1,13 @@
-From: "httpdev" <httpdev@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hyphen: Add more languages
-Date: Sat, 10 Jan 2026 00:29:17 +0000
-Message-ID: <433492.rc2678007551@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 11:59:18 +0000
+Message-ID: <433492.rc2678597028@nixpkgs.nixlore.dev>
 In-Reply-To: <433492.rc2675290386@nixpkgs.nixlore.dev>
 References: <433492@nixpkgs.nixlore.dev> <433492.rc2675290386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433492#discussion_r2678007551
-X-GitHub-Login: httpdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433492#discussion_r2678597028
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      be_BY
 > +      bg_BG
 
-I will check, but this needs some attention because of the inherited doubling (there is always af-za and af_ZA, be-by and be_BY, etc.). But it might be possible to automate this as well.
+A simple `lib.unique (lib.attrValues dicts)` should do it, I think.
