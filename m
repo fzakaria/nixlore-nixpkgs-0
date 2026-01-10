@@ -1,27 +1,27 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] uutils-login: init at 0.0.1-unstable-2026-01-08
-Date: Sat, 10 Jan 2026 23:38:39 +0000
-Message-ID: <478872.patch.1ab82ab851e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uutils-hostname: init at 0.0.1-unstable-2026-01-08
+Date: Sat, 10 Jan 2026 23:38:40 +0000
+Message-ID: <478872.patch.9d19724632d9@nixpkgs.nixlore.dev>
 In-Reply-To: <478872@nixpkgs.nixlore.dev>
 References: <478872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872/commits/1ab82ab851e803b701f0fe4080d155fdd6ed17e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872/commits/9d19724632d96fe35eed3e3e90f47e738f14a04a
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uu/uutils-login/package.nix | 33 ++++++++++++++++++++++++
+ pkgs/by-name/uu/uutils-hostname/package.nix | 33 +++++++++++++++++++++
  1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/uu/uutils-login/package.nix
+ create mode 100644 pkgs/by-name/uu/uutils-hostname/package.nix
 
-diff --git a/pkgs/by-name/uu/uutils-login/package.nix b/pkgs/by-name/uu/uutils-login/package.nix
+diff --git a/pkgs/by-name/uu/uutils-hostname/package.nix b/pkgs/by-name/uu/uutils-hostname/package.nix
 new file mode 100644
-index 000000000000..c1bb42b59a8a
+index 000000000000..f9de647f54b9
 --- /dev/null
-+++ b/pkgs/by-name/uu/uutils-login/package.nix
++++ b/pkgs/by-name/uu/uutils-hostname/package.nix
 @@ -0,0 +1,33 @@
 +{
 +  lib,
@@ -31,27 +31,27 @@ index 000000000000..c1bb42b59a8a
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "uutils-login";
++  pname = "uutils-hostname";
 +  version = "0.0.1-unstable-2026-01-08";
 +
 +  src = fetchFromGitHub {
 +    owner = "uutils";
-+    repo = "login";
-+    rev = "24c158ef78ef8e769337a91c563223a1bf1b58a7";
-+    hash = "sha256-1pJhFtY3zJTDIKX9SXuv3yfrvPMNCiC/b7WKdBU1Nqk=";
++    repo = "hostname";
++    rev = "a5590e823e2cb488ad14f61dee92e04cb4dc2704";
++    hash = "sha256-nWRkqONxbSwhphULpM+m14H/DSPmM4XdLJ7q2D4kooo=";
 +  };
 +
-+  cargoHash = "sha256-V0Cb3Vz3MpVxqaHpIxrfYD+EAjjQ0jKI9Qc6pN13deg=";
++  cargoHash = "sha256-1H4h01IqLVZrXNjnI36lGgsmg8rxHDAn9sbuvUxqPEQ=";
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
 +  meta = {
-+    description = "Rust reimplemtation of the login project";
-+    homepage = "https://github.com/uutils/login";
++    description = "Rust reimplementation of the hostname project";
++    homepage = "https://github.com/uutils/hostname";
 +    license = lib.licenses.mit;
-+    mainProgram = "shadow";
++    mainProgram = "hostname";
 +    maintainers = with lib.maintainers; [ kyehn ];
 +    platforms = lib.platforms.unix;
 +  };
