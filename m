@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cnijfilter2
-Date: Sat, 10 Jan 2026 12:09:40 +0000
-Message-ID: <476330.closed.1768046980@nixpkgs.nixlore.dev>
-In-Reply-To: <476330@nixpkgs.nixlore.dev>
-References: <476330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.45.0 -> 1.46.0
+Date: Sat, 10 Jan 2026 16:24:57 +0000
+Message-ID: <476307.r3647034985@nixpkgs.nixlore.dev>
+In-Reply-To: <476307@nixpkgs.nixlore.dev>
+References: <476307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476330
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476307#pullrequestreview-3647034985
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
