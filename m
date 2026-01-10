@@ -1,27 +1,29 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netgen-vlsi: init at 1.5.314
-Date: Sat, 10 Jan 2026 11:00:17 +0000
-Message-ID: <477797.rc2678556633@nixpkgs.nixlore.dev>
-In-Reply-To: <477797.rc2678547274@nixpkgs.nixlore.dev>
-References: <477797@nixpkgs.nixlore.dev> <477797.rc2678547274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herbstluftwm: fix build with GCC 15
+Date: Sat, 10 Jan 2026 11:02:34 +0000
+Message-ID: <478026.c3732450668@nixpkgs.nixlore.dev>
+In-Reply-To: <478026@nixpkgs.nixlore.dev>
+References: <478026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477797#discussion_r2678556633
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478026#issuecomment-3732450668
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netgen-vlsi/package.nix b/pkgs/by-name/ne/netgen-vlsi/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  tk,
-> +  m4,
-> +  makeWrapper,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "netgen";
-> +  version = "1.5.269";
+## `nixpkgs-review` result
 
-You're right. Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478026`
+Commit: `7768f78065d2c6a330efd4d2806370c3e7d8b05b`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- herbstluftwm
+- herbstluftwm.doc
+- herbstluftwm.man
