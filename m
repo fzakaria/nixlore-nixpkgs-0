@@ -1,27 +1,109 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams/mercury: handle team with external membership
-Date: Sat, 10 Jan 2026 22:51:38 +0000
-Message-ID: <478845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/mercury: drop
+Date: Sat, 10 Jan 2026 22:51:39 +0000
+Message-ID: <478845.patch.97fe4a07cba3@nixpkgs.nixlore.dev>
+In-Reply-To: <478845@nixpkgs.nixlore.dev>
+References: <478845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478845/commits/97fe4a07cba3a6383e662165b816eaad2899632b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @NixOS/nixpkgs-core team has recently reviewed Nixpkgs teams, and decided that teams should be organized internally around specific topics of maintenance, rather than having membership gated by external criteria. This means having maintainer responsibility and authority decided by consensus of existing maintainers and team members in an area of interest, rather than being granted or revoked based on employment, membership in an external organization, or role in another FOSS project. The reasoning is given in the full statement at https://github.com/NixOS/org/issues/220#issuecomment-3678147410.
-
-We are now triaging teams to make sure they’re in line with this model and working with their members to find the best way forward for each case. This is being tracked at #478780.
-
-@9999years @Gabriella439 @curranosaurus @lf- @jkachmar 
-
-This team was flagged as apparently having external membership criteria. By default, we’ll merge this to drop the team after a week if we don’t hear back from you, but we’re also happy to implement alternatives, e.g.:
-
-- Redistribute members to maintainer lists of individual packages per their request.
-- Reorganize or merge the team into one or more teams relating to specific areas of maintenance interest with open membership criteria.
-- Clarify that the team is dedicated to maintenance of software maintained upstream by a certain organization, but is open to all contributors. For example, `lib.teams.jetbrains` and `lib.teams.qt-kde` handle maintenance of JetBrains IDEs and KDE software, but have no expectation that members are affiliated with those organizations, even though some may be.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478845
-base-commit: dfb95773ec639e8315dc2c33978bcd3d462fb1e0
+ maintainers/team-list.nix                      | 12 ------------
+ pkgs/by-name/ho/honeycomb-refinery/package.nix |  5 ++++-
+ pkgs/by-name/py/pyroscope/package.nix          |  5 ++++-
+ pkgs/by-name/tc/tcld/package.nix               |  4 +++-
+ pkgs/test/haskell/incremental/default.nix      |  8 ++++++--
+ 5 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 7b95a1030df9..04e7acf560ab 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -670,18 +670,6 @@ with lib.maintainers;
+     shortName = "Matrix";
+   };
+ 
+-  mercury = {
+-    members = [
+-      _9999years
+-      Gabriella439
+-      curran
+-      lf-
+-      jkachmar
+-    ];
+-    scope = "Group registry for packages maintained by Mercury";
+-    shortName = "Mercury Employees";
+-  };
+-
+   minimal-bootstrap = {
+     members = [
+       alejandrosame
+diff --git a/pkgs/by-name/ho/honeycomb-refinery/package.nix b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+index 596b7fbc8c4a..b6c806815f0c 100644
+--- a/pkgs/by-name/ho/honeycomb-refinery/package.nix
++++ b/pkgs/by-name/ho/honeycomb-refinery/package.nix
+@@ -52,6 +52,9 @@ buildGoModule (finalAttrs: {
+     description = "Tail-sampling proxy for OpenTelemetry";
+     mainProgram = "refinery";
+     license = lib.licenses.asl20;
+-    teams = [ lib.teams.mercury ];
++    maintainers = with lib.maintainers; [
++      jkachmar
++      lf-
++    ];
+   };
+ })
+diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
+index 98dcb16a7d04..14299eb73584 100644
+--- a/pkgs/by-name/py/pyroscope/package.nix
++++ b/pkgs/by-name/py/pyroscope/package.nix
+@@ -55,7 +55,10 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/grafana/pyroscope";
+     changelog = "https://github.com/grafana/pyroscope/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+-    teams = [ lib.teams.mercury ];
++    maintainers = with lib.maintainers; [
++      jkachmar
++      lf-
++    ];
+     mainProgram = "pyroscope";
+   };
+ })
+diff --git a/pkgs/by-name/tc/tcld/package.nix b/pkgs/by-name/tc/tcld/package.nix
+index 00f2f57b38c1..82107b84653a 100644
+--- a/pkgs/by-name/tc/tcld/package.nix
++++ b/pkgs/by-name/tc/tcld/package.nix
+@@ -69,7 +69,9 @@ buildGoModule (finalAttrs: {
+     homepage = "https://www.github.com/temporalio/tcld";
+     changelog = "https://github.com/temporalio/tcld/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    teams = [ lib.teams.mercury ];
++    maintainers = with lib.maintainers; [
++      jkachmar
++    ];
+     mainProgram = "tcld";
+   };
+ })
+diff --git a/pkgs/test/haskell/incremental/default.nix b/pkgs/test/haskell/incremental/default.nix
+index c9ade36deb2a..329346d9ce83 100644
+--- a/pkgs/test/haskell/incremental/default.nix
++++ b/pkgs/test/haskell/incremental/default.nix
+@@ -33,7 +33,11 @@ let
+   }) temporary;
+ in
+ temporary-incremental-build.overrideAttrs (old: {
+-  meta = {
+-    teams = [ lib.teams.mercury ];
++  meta = old.meta // {
++    maintainers = old.meta.maintainers or [ ] ++ [
++      lib.maintainers._9999years
++      lib.maintainers.Gabriella439
++      lib.maintainers.lf-
++    ];
+   };
+ })
