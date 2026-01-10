@@ -1,17 +1,19 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrd: 1.0.4 -> 1.3.1-1, modify module
-Date: Sat, 10 Jan 2026 10:31:08 +0000
-Message-ID: <478196.r3646685827@nixpkgs.nixlore.dev>
-In-Reply-To: <478196@nixpkgs.nixlore.dev>
-References: <478196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmlgui: Fix GCC 15 compat
+Date: Sat, 10 Jan 2026 10:34:02 +0000
+Message-ID: <478164.r3646696747@nixpkgs.nixlore.dev>
+In-Reply-To: <478164@nixpkgs.nixlore.dev>
+References: <478164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478196#pullrequestreview-3646685827
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478164#pullrequestreview-3646696747
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs! Looks good overall, just a few things. The second commit should also be prefixed with `nixos/tetrd` rather than `nixos/services.tetrd` (see the [conventions](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions)), and the PR should be renamed to something like `tetrd: 1.0.4 -> 1.3.1-1, modify module`.
+Changes requested.
 
-PS: Since the package has no listed maintainers, would you consider becoming one? If you care about the package it's a great way to contribute, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+Patches already merged upstream should be fetched instead of vendored.
+
+Also, I suggest adding a comment to explain when these patches can be removed (next upstream release, I suppose?).
