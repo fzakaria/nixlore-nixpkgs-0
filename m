@@ -1,27 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuwaita-icon-theme: init at unstable-2025-12-04
-Date: Sat, 10 Jan 2026 14:37:21 +0000
-Message-ID: <474120.rc2678716629@nixpkgs.nixlore.dev>
-In-Reply-To: <474120.patch.7d2273a07719@nixpkgs.nixlore.dev>
-References: <474120@nixpkgs.nixlore.dev> <474120.patch.7d2273a07719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] synology-drive-client: 3.5.1-16101 -> 4.0.1-17885
+Date: Sat, 10 Jan 2026 14:38:40 +0000
+Message-ID: <474063.r3646910051@nixpkgs.nixlore.dev>
+In-Reply-To: <474063@nixpkgs.nixlore.dev>
+References: <474063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474120#discussion_r2678716629
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474063#pullrequestreview-3646910051
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neuwaita-icon-theme/package.nix b/pkgs/by-name/ne/neuwaita-icon-theme/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  fetchFromGitHub,
-> +  kdePackages,
-> +  hicolor-icon-theme,
-> +  gitUpdater,
-> +  color ? null,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
+Changed the darwin hash.
+Not sure what the best way to do that is.
 
-`finalAttrs` is unused
+I used:
+nix-prefetch-url \
+  https://global.synologydownload.com/download/Utility/SynologyDriveClient/4.0.1-17885/Mac/Installer/synology-drive-client-17885.dmg
+  
+  and then
+  nix hash to-sri sha256:1ranqgwhwf1avkyix97px4fv229dy21mvg2zk8mgw2niiz1vpcnj
+  
+  If there is a better way, please let me know.
