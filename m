@@ -1,12 +1,12 @@
 From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neuwaita-icon-theme: init at unstable-2025-12-04
-Date: Sat, 10 Jan 2026 15:41:02 +0000
-Message-ID: <474120.rc2678764981@nixpkgs.nixlore.dev>
-In-Reply-To: <474120.rc2678723980@nixpkgs.nixlore.dev>
-References: <474120@nixpkgs.nixlore.dev> <474120.rc2678723980@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 15:41:10 +0000
+Message-ID: <474120.rc2678765012@nixpkgs.nixlore.dev>
+In-Reply-To: <474120.rc2678716629@nixpkgs.nixlore.dev>
+References: <474120@nixpkgs.nixlore.dev> <474120.rc2678716629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474120#discussion_r2678764981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474120#discussion_r2678765012
 X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ne/neuwaita-icon-theme/package.nix b/pkgs/by-name/ne/neuwaita-icon-theme/package.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    kdePackages.breeze-icons
-> +    hicolor-icon-theme
-> +  ];
+> +  fetchFromGitHub,
+> +  kdePackages,
+> +  hicolor-icon-theme,
+> +  gitUpdater,
+> +  color ? null,
+> +}:
 > +
-> +  dontWrapQtApps = true;
-> +
-> +  dontDropIconThemeCache = true;
+> +stdenvNoCC.mkDerivation (finalAttrs: {
 
-yea i don't think there is
+o mb i took an habit of having it there, should i remove it?
