@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2025-12-24 -> 0-unstable-2026-01-11
-Date: Sun, 11 Jan 2026 11:29:12 +0000
-Message-ID: <478995.patch.e9e3f15fcd3b@nixpkgs.nixlore.dev>
-In-Reply-To: <478995@nixpkgs.nixlore.dev>
-References: <478995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scspell: enable tests, fix license
+Date: Sun, 11 Jan 2026 11:31:13 +0000
+Message-ID: <478873.c3734426466@nixpkgs.nixlore.dev>
+In-Reply-To: <478873@nixpkgs.nixlore.dev>
+References: <478873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478995/commits/e9e3f15fcd3b268eb4560ebb95833ba162b67170
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478873#issuecomment-3734426466
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I can't see why it's important to switch to an experimental version.
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 382894ea6d2b..b176c8e7cd50 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -35,13 +35,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2025-12-24";
-+  version = "0-unstable-2026-01-11";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdBrowser";
-     repo = "ladybird";
--    rev = "5b4341996b2d22e549f0bc6f749b188e5014847f";
--    hash = "sha256-EVP8OoFqOySAhy02nQpc4CKYCV/rPW87pjMxb/IdBxM=";
-+    rev = "7814b497850ce131dfbfff8bd48836c121c2b237";
-+    hash = "sha256-MMIk1FF9GB4pPNDdeSAGMjqqbVybn67EVtzcEOVbRIg=";
-   };
- 
-   postPatch = ''
+`python314Packages.scspell` currently [doesn't build](https://hydra.nixos.org/build/317383048/nixlog/2). This is because 2.3 ships with a `setup.py` that tries to access a property of `ast.Constant` that was removed in Python 3.14 (and deprecated long before). One of the few commits that upstream made since 2.3 replaces `setup.py` with a `pyproject.toml`, which removes the offending property access. Therefore, as upstream already resolved the issue, although they haven't yet released a new version, bumping the `rev` is the most straightforward way to fix the build in nixpkgs.
+
+> Furthermore, version [2.3](https://github.com/myint/scspell/releases/tag/v2.3) is not unstable.
+
+Please see our [versioning guidelines](https://github.com/NixOS/nixpkgs/blob/b4262d9cfe384fd40a13954fda8b0a371601b85e/pkgs/README.md#versioning) on why I put `unstable` in the version string.
+
+> I don't see, why the `rec` has to be removed.
+
+With the changes I made, `rec` is not needed anymore, so I removed it. I was under the impression that this is common practice in nixpkgs.
