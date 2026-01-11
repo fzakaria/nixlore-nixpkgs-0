@@ -1,22 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teams/wdz: handle team with external membership
-Date: Sun, 11 Jan 2026 10:08:12 +0000
-Message-ID: <478870.rc2679404546@nixpkgs.nixlore.dev>
-In-Reply-To: <478870.rc2679399465@nixpkgs.nixlore.dev>
-References: <478870@nixpkgs.nixlore.dev> <478870.rc2679399465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-workflows: 2.11.6 -> 2.11.7
+Date: Sun, 11 Jan 2026 10:08:21 +0000
+Message-ID: <478874.merged.1768126101@nixpkgs.nixlore.dev>
+In-Reply-To: <478874@nixpkgs.nixlore.dev>
+References: <478874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870#discussion_r2679404546
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478874
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/airscan/package.nix b/pkgs/by-name/ai/airscan/package.nix
-> @@ -23,6 +23,5 @@ buildGoModule rec {
->      homepage = "https://github.com/stapelberg/airscan";
->      changelog = "https://github.com/stapelberg/airscan/releases/tag/v${version}";
->      license = lib.licenses.asl20;
-> -    maintainers = with lib.maintainers; [ johannwagner ];
-
-Did that.
+Merged into master as 6d91c62609810a55ef6673ea682ecde3a19e174c.
