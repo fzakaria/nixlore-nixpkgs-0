@@ -1,96 +1,57 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coolercontrol: 3.0.2 -> 3.1.1
-Date: Sun, 11 Jan 2026 04:10:11 +0000
-Message-ID: <478915.patch.44b6c90623c3@nixpkgs.nixlore.dev>
-In-Reply-To: <478915@nixpkgs.nixlore.dev>
-References: <478915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-webui: 0.7.1 -> 0.7.2
+Date: Sun, 11 Jan 2026 04:10:40 +0000
+Message-ID: <478916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478915/commits/44b6c90623c3dec8a01d9c2d4a5dcfe546e52d1d
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478916
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/system/coolercontrol/coolercontrol-gui.nix  | 4 ++++
- .../system/coolercontrol/coolercontrol-ui-data.nix            | 2 +-
- pkgs/applications/system/coolercontrol/coolercontrold.nix     | 4 +++-
- pkgs/applications/system/coolercontrol/default.nix            | 4 ++--
- 4 files changed, 10 insertions(+), 4 deletions(-)
+Diff: https://github.com/open-webui/open-webui/compare/v0.7.1...v0.7.2
 
-diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix b/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
-index b9a2ae22ff67..5b87ee59497b 100644
---- a/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
-+++ b/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
-@@ -29,7 +29,11 @@ stdenv.mkDerivation {
-     install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.desktop" -t "$out/share/applications/"
-     install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.metainfo.xml" -t "$out/share/metainfo/"
-     install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.png" -t "$out/share/icons/hicolor/256x256/apps/"
-+    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl-alert.png" -t "$out/share/icons/hicolor/256x256/apps/"
-     install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.svg" -t "$out/share/icons/hicolor/scalable/apps/"
-+    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl-alert.svg" -t "$out/share/icons/hicolor/scalable/apps/"
-+    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl-symbolic.svg" -t "$out/share/icons/hicolor/symbolic/apps/"
-+    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl-symbolic-alert.svg" -t "$out/share/icons/hicolor/symbolic/apps/"
-   '';
- 
-   meta = meta // {
-diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix b/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
-index 5a591c01e114..17aa677cb734 100644
---- a/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
-+++ b/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
-@@ -11,7 +11,7 @@ buildNpmPackage {
-   inherit version src;
-   sourceRoot = "${src.name}/coolercontrol-ui";
- 
--  npmDepsHash = "sha256-pXK2wyRujUqnRZNIf/bDXpYdfEYHeia/E/jwLkfWwfo=";
-+  npmDepsHash = "sha256-crkAK9k7wwbjiAQGBK584/29Zi0TZlljuASdvni8RkQ=";
- 
-   postBuild = ''
-     cp -r dist $out
-diff --git a/pkgs/applications/system/coolercontrol/coolercontrold.nix b/pkgs/applications/system/coolercontrol/coolercontrold.nix
-index 1022560eeb1c..75142ec80f49 100644
---- a/pkgs/applications/system/coolercontrol/coolercontrold.nix
-+++ b/pkgs/applications/system/coolercontrol/coolercontrold.nix
-@@ -7,6 +7,7 @@
-   addDriverRunpath,
-   python3Packages,
-   liquidctl,
-+  protobuf,
- }:
- 
- {
-@@ -20,11 +21,12 @@ rustPlatform.buildRustPackage {
-   inherit version src;
-   sourceRoot = "${src.name}/coolercontrold";
- 
--  cargoHash = "sha256-teKMz6ruTSwQ76dMXoupS3D7n1ashfHPpxMGo3Qm6FI=";
-+  cargoHash = "sha256-5YYodScAAs6ERVbj+irvyNS9IOkVaBHR4DCXTrrtyVI=";
- 
-   buildInputs = [ libdrm ];
- 
-   nativeBuildInputs = [
-+    protobuf
-     addDriverRunpath
-     python3Packages.wrapPython
-   ];
-diff --git a/pkgs/applications/system/coolercontrol/default.nix b/pkgs/applications/system/coolercontrol/default.nix
-index 12b176cfdd8b..0aa095f4f763 100644
---- a/pkgs/applications/system/coolercontrol/default.nix
-+++ b/pkgs/applications/system/coolercontrol/default.nix
-@@ -5,13 +5,13 @@
- }:
- 
- let
--  version = "3.0.2";
-+  version = "3.1.1";
- 
-   src = fetchFromGitLab {
-     owner = "coolercontrol";
-     repo = "coolercontrol";
-     rev = version;
--    hash = "sha256-puWnnNc3T/R+vPp3oyxP2aTHo1rZ5RWyW6KF6wywF1I=";
-+    hash = "sha256-ocGW55z/cbO7uXWxiHoE798hN56fLlSgmZkO507eruY=";
-   };
- 
-   meta = {
+Changelog: https://github.com/open-webui/open-webui/blob/v0.7.2/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478916
+base-commit: d2857cb4762e5e54b0f5c13d785ce0d15945e592
