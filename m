@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 18 Dec 2025 08:50:48 +0000
-Message-ID: <429780.c3669153113@nixpkgs.nixlore.dev>
-In-Reply-To: <429780@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-tools: Fix build of vkcube
+Date: Sun, 11 Jan 2026 14:15:19 +0000
+Message-ID: <429720.c3734621351@nixpkgs.nixlore.dev>
+In-Reply-To: <429720@nixpkgs.nixlore.dev>
+References: <429720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-3669153113
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429720#issuecomment-3734621351
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get this going?
+Done in https://github.com/NixOS/nixpkgs/pull/449577
