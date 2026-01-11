@@ -1,53 +1,122 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode-desktop: init at 1.1.41
-Date: Sun, 11 Jan 2026 20:09:16 +0000
-Message-ID: <479132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode-desktop: init at 1.1.30
+Date: Sun, 11 Jan 2026 20:09:17 +0000
+Message-ID: <479132.patch.b962807d0c2a@nixpkgs.nixlore.dev>
+In-Reply-To: <479132@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132/commits/b962807d0c2ae00e0513b21dce3933e0263fc912
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opencode-desktop/package.nix | 97 ++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencode-desktop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479132
-base-commit: 16f4143e72305eeb5067112e16b024584494a671
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+new file mode 100644
+index 000000000000..085ff3fb8567
+--- /dev/null
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  pkg-config,
++  cargo-tauri,
++  bun,
++  nodejs,
++  cargo,
++  rustc,
++  jq,
++  wrapGAppsHook4,
++  makeWrapper,
++  dbus,
++  glib,
++  gtk3,
++  libsoup_3,
++  librsvg,
++  libappindicator-gtk3,
++  glib-networking,
++  openssl,
++  webkitgtk_4_1,
++  opencode,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "opencode-desktop";
++  inherit (opencode)
++    version
++    src
++    node_modules
++    patches
++    ;
++
++  cargoRoot = "packages/desktop/src-tauri";
++  cargoHash = "sha256-bLM/ZcUaaswFrg+WogY81HnTn5do/7tu+JA/+tJNmMw=";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  nativeBuildInputs = [
++    pkg-config
++    cargo-tauri.hook
++    bun
++    nodejs # for patchShebangs node_modules
++    cargo
++    rustc
++    jq
++    makeWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
++
++  buildInputs = lib.optionals stdenv.isLinux [
++    dbus
++    glib
++    gtk3
++    libsoup_3
++    librsvg
++    libappindicator-gtk3
++    glib-networking
++    openssl
++    webkitgtk_4_1
++  ];
++
++  strictDeps = true;
++
++  tauriBuildFlags = [
++    "--config"
++    "tauri.conf.json"
++    "--config"
++    "tauri.prod.conf.json"
++    "--no-sign"
++  ];
++
++  preBuild = ''
++    cp -a ${finalAttrs.node_modules}/{node_modules,packages} .
++    chmod -R u+w node_modules packages
++    patchShebangs node_modules
++    patchShebangs packages/desktop/node_modules
++
++    mkdir -p packages/desktop/src-tauri/sidecars
++    cp ${opencode}/bin/opencode packages/desktop/src-tauri/sidecars/opencode-cli-${stdenv.hostPlatform.rust.rustcTarget}
++  '';
++
++  meta = with lib; {
++    description = "AI coding agent desktop client";
++    homepage = "https://opencode.ai";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      xiaoxiangmoe
++    ];
++    mainProgram = "OpenCode";
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++  };
++})
