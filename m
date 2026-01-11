@@ -1,28 +1,27 @@
 From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 11 Jan 2026 16:17:40 +0000
-Message-ID: <446307.c3734925593@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 22:03:11 +0000
+Message-ID: <446307.rc2680380098@nixpkgs.nixlore.dev>
+In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3734925593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2680380098
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to have gotify notifications.
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -489,474 +445,419 @@ in
+> [...]
+> +
+> +          message = "`config.services.crowdsec.settings.general.api.server.online_client.credentials_path` needs to set.";
+> +        }
+> +      ];
+> +
+> +      services.crowdsec.settings.general = rec {
+>          common = {
+>            daemonize = false;
 
-Any idea how to integrate the package provided in https://github.com/NixOS/nixpkgs/pull/445639 into this module, as suggested by the author ? Unfortunately that PR is 4 months old and was never merged and followed upon.
-
-Simply adding the package to the environment still results in the same error as when it's absent:
-
-```
- sudo cscli notifications test http_default
-Error: cscli notifications test: loading plugin: binary for plugin http_default not found
-```
-
-Edit: i haven't noticed that package comes from the main crowdsec repo. So I guess that PR should be closed and this PR could integrate building the plugin.
-
-Edit2: I got it working. I'll [submit a PR](https://github.com/TornaxO7/nixpkgs/pull/2) to you
+running `sudo cscli notifications test http_default --debug`, I got `DEBUG the option 'daemonize' is deprecated and ignored` so I think this line can be removed
