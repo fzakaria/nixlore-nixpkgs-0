@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psitransfer: 2.3.1 -> 2.3.2
-Date: Sun, 11 Jan 2026 22:24:49 +0000
-Message-ID: <476765.merged.1768170289@nixpkgs.nixlore.dev>
-In-Reply-To: <476765@nixpkgs.nixlore.dev>
-References: <476765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] uptime-kuma: 1.23.16 -> 1.23.17
+Date: Sun, 11 Jan 2026 23:34:10 +0000
+Message-ID: <477000.c3736341286@nixpkgs.nixlore.dev>
+In-Reply-To: <477000@nixpkgs.nixlore.dev>
+References: <477000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476765
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477000#issuecomment-3736341286
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39b3864e11d4782e886d8ab008ffd72fde742946.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6263
