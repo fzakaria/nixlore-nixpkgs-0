@@ -1,31 +1,24 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] daemontools: fix build with gcc15
-Date: Sun, 11 Jan 2026 04:27:32 +0000
-Message-ID: <478921.patch.47b7700d5587@nixpkgs.nixlore.dev>
-In-Reply-To: <478921@nixpkgs.nixlore.dev>
-References: <478921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] teams/darwin-core: add samasaur
+Date: Sun, 11 Jan 2026 04:27:43 +0000
+Message-ID: <478922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478921/commits/47b7700d5587fdf925130936cc24527f99f3ed5d
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/daemontools/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478468.
 
-diff --git a/pkgs/by-name/da/daemontools/package.nix b/pkgs/by-name/da/daemontools/package.nix
-index ff4b1597c869..c3f9d28f38c7 100644
---- a/pkgs/by-name/da/daemontools/package.nix
-+++ b/pkgs/by-name/da/daemontools/package.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
- 
-     cd daemontools-${version}
- 
--    sed -i -e '1 s_$_ -include ${glibc.dev}/include/errno.h_' src/conf-cc
-+    sed -i -e '1 s_$_ -include ${glibc.dev}/include/errno.h -std=gnu17_' src/conf-cc
- 
-     substituteInPlace src/Makefile \
-       --replace-fail '/bin/sh' '${bash}/bin/bash -oxtrace'
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478922
+base-commit: 51825d8e653716967014d526311cf451b1fd8dde
