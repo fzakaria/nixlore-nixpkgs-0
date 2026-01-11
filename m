@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaidan: 0.13.0-unstable-2025-12-25 -> 0.14.0
-Date: Sun, 11 Jan 2026 11:17:20 +0000
-Message-ID: <478807.r3647608949@nixpkgs.nixlore.dev>
-In-Reply-To: <478807@nixpkgs.nixlore.dev>
-References: <478807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-01-08
+Date: Sun, 11 Jan 2026 11:18:02 +0000
+Message-ID: <478990.merged.1768130282@nixpkgs.nixlore.dev>
+In-Reply-To: <478990@nixpkgs.nixlore.dev>
+References: <478990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478807#pullrequestreview-3647608949
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478990
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into release-25.11 as 3bb0067937fe6c1adec9068b9ba24b1adc8defae.
