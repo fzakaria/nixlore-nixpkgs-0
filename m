@@ -1,146 +1,161 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] onnxruntime: drop rocmSupport
-Date: Sun, 11 Jan 2026 23:15:58 +0000
-Message-ID: <479179.patch.a63429a7942d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] pkgsMusl.onnxruntime: fix build
+Date: Sun, 11 Jan 2026 23:15:59 +0000
+Message-ID: <479179.patch.9b8d469148ea@nixpkgs.nixlore.dev>
 In-Reply-To: <479179@nixpkgs.nixlore.dev>
 References: <479179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479179/commits/a63429a7942dc87f315cc7b80a70a417cf22f3b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479179/commits/9b8d469148eaa3389fd1596d02d012eda3577321
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/microsoft/onnxruntime/pull/25181
 ---
- pkgs/by-name/on/onnxruntime/package.nix | 58 +------------------------
- 1 file changed, 1 insertion(+), 57 deletions(-)
+ .../by-name/on/onnxruntime/musl-cstdint.patch | 24 ++++++++++++++
+ .../on/onnxruntime/musl-execinfo.patch        | 33 +++++++++++++++++++
+ pkgs/by-name/on/onnxruntime/package.nix       | 24 +++++++++++++-
+ 3 files changed, 80 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/on/onnxruntime/musl-cstdint.patch
+ create mode 100644 pkgs/by-name/on/onnxruntime/musl-execinfo.patch
 
+diff --git a/pkgs/by-name/on/onnxruntime/musl-cstdint.patch b/pkgs/by-name/on/onnxruntime/musl-cstdint.patch
+new file mode 100644
+index 000000000000..cf98d69fd88f
+--- /dev/null
++++ b/pkgs/by-name/on/onnxruntime/musl-cstdint.patch
+@@ -0,0 +1,24 @@
++diff --git a/include/onnxruntime/core/framework/tensor_shape.h b/include/onnxruntime/core/framework/tensor_shape.h
++index d4ee4a0e5e..c33bea9cf7 100644
++--- a/include/onnxruntime/core/framework/tensor_shape.h
+++++ b/include/onnxruntime/core/framework/tensor_shape.h
++@@ -8,6 +8,7 @@
++ #include <iosfwd>
++ #include <string>
++ #include <vector>
+++#include <cstdint>
++ 
++ #include <gsl/gsl>
++ #include "core/common/inlined_containers_fwd.h"
++diff --git a/onnxruntime/test/perftest/strings_helper.h b/onnxruntime/test/perftest/strings_helper.h
++index d6c6f6112a..8580c86db6 100644
++--- a/onnxruntime/test/perftest/strings_helper.h
+++++ b/onnxruntime/test/perftest/strings_helper.h
++@@ -7,6 +7,7 @@
++ #include <unordered_map>
++ #include <unordered_set>
++ #include <vector>
+++#include <cstdint>
++ 
++ namespace onnxruntime {
++ namespace perftest {
+diff --git a/pkgs/by-name/on/onnxruntime/musl-execinfo.patch b/pkgs/by-name/on/onnxruntime/musl-execinfo.patch
+new file mode 100644
+index 000000000000..3d6b4c014e4d
+--- /dev/null
++++ b/pkgs/by-name/on/onnxruntime/musl-execinfo.patch
+@@ -0,0 +1,33 @@
++From 7bc56c886c8b9fa27842a14bbb964ffe8e576a9e Mon Sep 17 00:00:00 2001
++From: Jaeyoon Jung <jaeyoon.jung@lge.com>
++Date: Tue, 12 Aug 2025 10:55:52 +0900
++Subject: [PATCH] Fix build with musl
++
++Added __GLIBC__ macro for 'execinfo.h' and related functions as they are
++GLIBC specific and not available in other libc implementation like musl.
++---
++ onnxruntime/core/platform/posix/stacktrace.cc | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/onnxruntime/core/platform/posix/stacktrace.cc b/onnxruntime/core/platform/posix/stacktrace.cc
++index a34f6fd82ddd1..ab00f5fbb233e 100644
++--- a/onnxruntime/core/platform/posix/stacktrace.cc
+++++ b/onnxruntime/core/platform/posix/stacktrace.cc
++@@ -3,7 +3,7 @@
++ 
++ #include "core/common/common.h"
++ 
++-#if !defined(__ANDROID__) && !defined(__wasm__) && !defined(_OPSCHEMA_LIB_) && !defined(_AIX)
+++#if !defined(__ANDROID__) && !defined(__wasm__) && !defined(_OPSCHEMA_LIB_) && !defined(_AIX) && defined(__GLIBC__)
++ #include <execinfo.h>
++ #endif
++ #include <vector>
++@@ -13,7 +13,7 @@ namespace onnxruntime {
++ std::vector<std::string> GetStackTrace() {
++   std::vector<std::string> stack;
++ 
++-#if !defined(NDEBUG) && !defined(__ANDROID__) && !defined(__wasm__) && !defined(_OPSCHEMA_LIB_)
+++#if !defined(NDEBUG) && !defined(__ANDROID__) && !defined(__wasm__) && !defined(_OPSCHEMA_LIB_) && defined(__GLIBC__)
++   constexpr int kCallstackLimit = 64;  // Maximum depth of callstack
++ 
++   void* array[kCallstackLimit];
 diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index 1e4ef640cd2a..abf2e6846d3f 100644
+index abf2e6846d3f..cebc6880df3c 100644
 --- a/pkgs/by-name/on/onnxruntime/package.nix
 +++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -15,7 +15,6 @@
-   howard-hinnant-date,
-   libpng,
-   nlohmann_json,
--  perl,
-   pkg-config,
-   python3Packages,
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   applyPatches,
+   fetchpatch,
++  fetchurl,
+   abseil-cpp_202407,
+   cmake,
+   cpuinfo,
+@@ -20,6 +21,7 @@
    removeReferencesTo,
-@@ -27,10 +26,8 @@
-   pythonSupport ? true,
-   cudaSupport ? config.cudaSupport,
-   ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
--  rocmSupport ? config.rocmSupport,
-   withFullProtobuf ? false,
-   cudaPackages ? { },
--  rocmPackages,
- }@inputs:
+   re2,
+   zlib,
++  protobuf_32,
+   protobuf_21,
+   microsoft-gsl,
+   darwinMinVersionHook,
+@@ -40,7 +42,7 @@ let
+   # TODO: update the following dependencies according to:
+   # https://github.com/microsoft/onnxruntime/blob/v<VERSION>/cmake/deps.txt
  
- let
-@@ -155,9 +152,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals isCudaJetson [
-     cudaPackages.autoAddCudaCompatRunpath
--  ]
--  ++ lib.optionals rocmSupport [
--    perl # for tools/ci_build/hipify-perl
+-  protobuf = protobuf_21;
++  protobuf = if cudaSupport then protobuf_21 else protobuf_32;
+ 
+   mp11-src = fetchFromGitHub {
+     name = "mp11-src";
+@@ -128,6 +130,20 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/microsoft/onnxruntime/commit/8ebd0bf1cf02414584d15d7244b07fa97d65ba02.patch";
+       hash = "sha256-vX+kaFiNdmqWI91JELcLpoaVIHBb5EPbI7rCAMYAx04=";
+     })
++
++    # Skip execinfo include on musl
++    # https://github.com/microsoft/onnxruntime/pull/25726
++    ./musl-execinfo.patch
++    # Add missing include which is only needed on musl (is implied in other includes on glibc)
++    # https://github.com/microsoft/onnxruntime/pull/26969
++    ./musl-cstdint.patch
++
++    # Fix build of unit tests with musl libc
++    # https://github.com/microsoft/onnxruntime/issues/9155
++    (fetchurl {
++      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/462dfe0eb4b66948fe48de44545cc22bb64fdf9f/community/onnxruntime/0001-Remove-MATH_NO_EXCEPT-macro.patch";
++      hash = "sha256-BdeGYevZExWWCuJ1lSw0Roy3h+9EbJgFF8qMwVxSn1A=";
++    })
    ];
  
-   buildInputs = [
-@@ -194,22 +188,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     ]
-     ++ lib.optionals ncclSupport [ nccl ]
-   )
--  ++ lib.optionals rocmSupport [
--    rocmPackages.clr
--    rocmPackages.hipblas
--    rocmPackages.hipcub
--    rocmPackages.hipfft
--    rocmPackages.hiprand
--    rocmPackages.hipsparse
--    rocmPackages.rocblas
--    rocmPackages.rocprim
--    rocmPackages.rocrand
--    rocmPackages.rocthrust
--    rocmPackages.miopen
--    rocmPackages.rccl
--    rocmPackages.rocm-smi
--    rocmPackages.roctracer
--  ]
-   ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
-     (darwinMinVersionHook "13.3")
-   ];
-@@ -259,13 +237,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "onnxruntime_USE_FULL_PROTOBUF" withFullProtobuf)
-     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
-     (lib.cmakeBool "onnxruntime_USE_NCCL" (cudaSupport && ncclSupport))
--    (lib.cmakeBool "onnxruntime_USE_ROCM" rocmSupport)
-     (lib.cmakeBool "onnxruntime_ENABLE_LTO" (!cudaSupport || cudaPackages.cudaOlder "12.8"))
-   ]
--  ++ lib.optionals (effectiveStdenv.cc.isClang || rocmSupport) [
--    # Disable -Werror from COMPILE_WARNING_AS_ERROR target property
--    "--compile-no-warning-as-error"
--  ]
-   ++ lib.optionals pythonSupport [
-     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
-   ]
-@@ -276,37 +249,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" "${cudaPackages.cudnn}")
-     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaArchitecturesString)
+   nativeBuildInputs = [
+@@ -251,6 +267,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
      (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
--  ]
--  ++ lib.optionals rocmSupport [
--    (lib.cmakeFeature "CMAKE_HIP_ARCHITECTURES" (
--      builtins.concatStringsSep ";" rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets
--    ))
--    (lib.cmakeFeature "onnxruntime_ROCM_HOME" "${rocmPackages.clr}")
--    # Incompatible with packaged version, far too slow to build vendored version
--    (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL" false)
--    (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL_CK_TILE" false)
    ];
  
--  env = lib.optionalAttrs rocmSupport {
--    MIOPEN_PATH = rocmPackages.miopen;
--    # HIP steps fail to find ROCm libs when not in HIPFLAGS, causing
--    # fatal error: 'rocrand/rocrand.h' file not found
--    HIPFLAGS = lib.concatMapStringsSep " " (pkg: "-I${lib.getInclude pkg}/include") [
--      rocmPackages.hipblas
--      rocmPackages.hipcub
--      rocmPackages.hiprand
--      rocmPackages.hipsparse
--      rocmPackages.rocblas
--      rocmPackages.rocprim
--      rocmPackages.rocrand
--      rocmPackages.rocthrust
--    ];
--  };
--
++  env = lib.optionalAttrs effectiveStdenv.hostPlatform.isMusl {
++    NIX_CFLAGS_COMPILE = "-DFLATBUFFERS_LOCALE_INDEPENDENT=0";
++    GTEST_FILTER = "*:-ContribOpTest.StringNormalizer*";
++  };
++
    doCheck =
      !(
        cudaSupport
--      || rocmSupport
-       || builtins.elem effectiveStdenv.buildPlatform.system [
-         # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
-         "aarch64-linux"
-@@ -316,7 +263,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       ]
-     );
- 
--  requiredSystemFeatures = lib.optionals (cudaSupport || rocmSupport) [ "big-parallel" ];
-+  requiredSystemFeatures = lib.optionals cudaSupport [ "big-parallel" ];
- 
+@@ -268,6 +289,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
    hardeningEnable = lib.optionals (effectiveStdenv.hostPlatform.system == "loongarch64-linux") [
      "nostrictaliasing"
-@@ -333,9 +280,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       "GetRuntimePath() const { return PathString(); }" \
-       "GetRuntimePath() const { return PathString(\"$out/lib/\"); }"
-   ''
--  + lib.optionalString rocmSupport ''
--    patchShebangs tools/ci_build/hipify-perl
--  ''
-   # https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1663028691
-   + lib.optionalString (effectiveStdenv.hostPlatform.system == "aarch64-linux") ''
-     rm -v onnxruntime/test/optimizer/nhwc_transformer_test.cc
+   ];
++  hardeningDisable = lib.optional effectiveStdenv.hostPlatform.isMusl "fortify";
+ 
+   postPatch = ''
+     substituteInPlace cmake/libonnxruntime.pc.cmake.in \
