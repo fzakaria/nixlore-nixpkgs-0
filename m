@@ -1,55 +1,77 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "rczb" <rc-zb@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rime-latex: init at 0-unstable-2025-04-04
-Date: Sun, 11 Jan 2026 06:42:38 +0000
-Message-ID: <478940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rime-latex: init at 0-unstable-2025-04-04
+Date: Sun, 11 Jan 2026 06:42:39 +0000
+Message-ID: <478940.patch.50b2ac3d0939@nixpkgs.nixlore.dev>
+In-Reply-To: <478940@nixpkgs.nixlore.dev>
+References: <478940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478940/commits/50b2ac3d09394e7c38dd7e358a099eef2f784a0f
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [rime_latex](https://github.com/shenlebantongying/rime_latex), a handy input method for entering symbols in LaTeX encoding without dedicated editor plugins.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ri/rime-latex/package.nix | 52 ++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rime-latex/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478940
-base-commit: 4c41b0361812441bf3b4427195e57ab271d5167f
+diff --git a/pkgs/by-name/ri/rime-latex/package.nix b/pkgs/by-name/ri/rime-latex/package.nix
+new file mode 100644
+index 000000000000..3f9ac9a86cdb
+--- /dev/null
++++ b/pkgs/by-name/ri/rime-latex/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rime-latex";
++  version = "0-unstable-2025-04-04";
++
++  src = fetchFromGitHub {
++    owner = "shenlebantongying";
++    repo = "rime_latex";
++    rev = "858f2abc645f0e459e468e98122470ce20b16b30";
++    hash = "sha256-i8Rgze+tQhbE+nl+JSj09ILXeUvf6MOS9Eqsuqis1n0=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf README.md .git* LICENSE .script
++
++    mkdir -p $out/share
++    cp -r . $out/share/rime-data
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Typing LaTeX math symbols in RIME";
++    longDescription = ''
++      Typing LaTeX math symbols in RIME.
++
++      Add those lines to `default.custom.yaml`:
++
++      ```yaml
++      patch:
++        schema_list:
++          - schema: latex
++      ```
++
++      Press `\` key then input latex symbol's name: `\lambda` will automatically become `λ`.
++    '';
++    homepage = "https://github.com/shenlebantongying/rime_latex";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ rc-zb ];
++    platforms = lib.platforms.all;
++  };
++})
