@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xmlschema: 4.2.0 -> 4.3.0
-Date: Sun, 11 Jan 2026 19:12:19 +0000
-Message-ID: <479009.merged.1768158739@nixpkgs.nixlore.dev>
-In-Reply-To: <479009@nixpkgs.nixlore.dev>
-References: <479009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnotify: 0.8.7 -> 0.8.8
+Date: Sun, 11 Jan 2026 19:13:47 +0000
+Message-ID: <478938.r3648332765@nixpkgs.nixlore.dev>
+In-Reply-To: <478938@nixpkgs.nixlore.dev>
+References: <478938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479009
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478938#pullrequestreview-3648332765
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bea58e23250e5e4b0127b11792c089c2e2671363.
+Approved.
+
+Skimmed [upstream diff](https://gitlab.gnome.org/GNOME/libnotify/-/compare/0.8.7...0.8.8), looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
