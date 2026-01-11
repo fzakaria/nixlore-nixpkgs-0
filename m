@@ -1,42 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotest: 0.0.6 -> 0.0.7
-Date: Sun, 11 Jan 2026 01:21:42 +0000
-Message-ID: <478895.patch.afbd7aafb5f9@nixpkgs.nixlore.dev>
-In-Reply-To: <478895@nixpkgs.nixlore.dev>
-References: <478895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langchain-mongodb: 0.9.0 -> 0.10.0
+Date: Sun, 11 Jan 2026 01:29:30 +0000
+Message-ID: <478833.c3733800341@nixpkgs.nixlore.dev>
+In-Reply-To: <478833@nixpkgs.nixlore.dev>
+References: <478833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478895/commits/afbd7aafb5f941e1f87e8b12ecf513f0dfca30de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478833#issuecomment-3733800341
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`x86_64-darwin` is broken due to some thrift tests failing, i.e., unrelated.
 
-diff --git a/pkgs/by-name/go/gotest/package.nix b/pkgs/by-name/go/gotest/package.nix
-index 4b9d4ba49fbf..773e97387a56 100644
---- a/pkgs/by-name/go/gotest/package.nix
-+++ b/pkgs/by-name/go/gotest/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "gotest";
--  version = "0.0.6";
-+  version = "0.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "rakyll";
-     repo = "gotest";
-     rev = "v${version}";
--    sha256 = "1v11ccrjghq7nsz0f91r17di14yixsw28vs0m3dwzwqkh1a20img";
-+    sha256 = "sha256-i9kM421O8sbL4SSQrEeRbtDaqOCA1y22b7QCxvt4Oow=";
-   };
- 
--  vendorHash = "sha256-pVq6H1HoKqCMRfJg7FftRf3vh+BWZQe6cQAX+TBzKqw=";
-+  vendorHash = "sha256-Zq8alVfojJbrzw3fpYnYDxAMc/rYO9WIuRb1OcNcBaw=";
- 
-   subPackages = [ "." ];
- 
+## `nixpkgs-review` result for [#478833](https://github.com/NixOS/nixpkgs/pull/478833)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478833`
+Commit: [`3d4df2fc15c06eaeb18dabc28bb342bb7cbc474c`](https://github.com/NixOS/nixpkgs/commit/3d4df2fc15c06eaeb18dabc28bb342bb7cbc474c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d4df2fc15c06eaeb18dabc28bb342bb7cbc474c..pull/478833/head))
+Merge: [`cd36ce167d690f075c11d1c51c22943f3d1799b8`](https://github.com/NixOS/nixpkgs/commit/cd36ce167d690f075c11d1c51c22943f3d1799b8)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/20886638867
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 12 packages failed to build:
+
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
