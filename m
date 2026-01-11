@@ -1,62 +1,85 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] onnxruntime: remove unnecessary nvcc-gsl.patch
+Subject: bitwig-studio: onset detection no longer works
 Date: Sun, 11 Jan 2026 23:15:56 +0000
-Message-ID: <479179.patch.b3dc07d1a2df@nixpkgs.nixlore.dev>
-In-Reply-To: <479179@nixpkgs.nixlore.dev>
-References: <479179@nixpkgs.nixlore.dev>
+Message-ID: <479180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479179/commits/b3dc07d1a2df1b72ad8d2d0ba1653bf4ad191f26
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479180
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onnxruntime/nvcc-gsl.patch | 20 --------------------
- pkgs/by-name/on/onnxruntime/package.nix    |  5 -----
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/by-name/on/onnxruntime/nvcc-gsl.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/on/onnxruntime/nvcc-gsl.patch b/pkgs/by-name/on/onnxruntime/nvcc-gsl.patch
-deleted file mode 100644
-index 11127d93e1ce..000000000000
---- a/pkgs/by-name/on/onnxruntime/nvcc-gsl.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/cmake/external/onnxruntime_external_deps.cmake b/cmake/external/onnxruntime_external_deps.cmake
--index ebf20ab21b..2aa5d9e908 100644
----- a/cmake/external/onnxruntime_external_deps.cmake
--+++ b/cmake/external/onnxruntime_external_deps.cmake
--@@ -403,15 +403,6 @@ if (CPUINFO_SUPPORTED)
-- endif()
-- 
-- if(onnxruntime_USE_CUDA)
---  onnxruntime_fetchcontent_declare(
---    GSL
---    URL ${DEP_URL_microsoft_gsl}
---    URL_HASH SHA1=${DEP_SHA1_microsoft_gsl}
---    PATCH_COMMAND ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 < ${PROJECT_SOURCE_DIR}/patches/gsl/1064.patch
---    EXCLUDE_FROM_ALL
---    FIND_PACKAGE_ARGS 4.0 NAMES Microsoft.GSL
---  )
---else()
--   onnxruntime_fetchcontent_declare(
--     GSL
--     URL ${DEP_URL_microsoft_gsl}
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index f376bd903847..7e3caa65386e 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -103,11 +103,6 @@ effectiveStdenv.mkDerivation rec {
-     # https://github.com/microsoft/onnxruntime/pull/15661
-     # https://github.com/microsoft/onnxruntime/pull/20509
-     ./cpuinfo-logging.patch
--  ]
--  ++ lib.optionals cudaSupport [
--    # We apply the referenced 1064.patch ourselves to our nix dependency.
--    #  FIND_PACKAGE_ARGS for CUDA was added in https://github.com/microsoft/onnxruntime/commit/87744e5 so it might be possible to delete this patch after upgrading to 1.17.0
--    ./nvcc-gsl.patch
-   ];
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Describe the bug
+
+Onset detection appears to no longer work on the latest Bitwig Studio 5.3.13.
+
+This was previously fixed in [the PR that upgraded to 5.2.7](https://github.com/NixOS/nixpkgs/pull/360198) with use of Bubblewrap. I'm not sure why that solution appears to no longer be sufficient. Perhaps @polygon has some ideas?  
+
+### Steps to reproduce
+
+- Install bitwig-studio5
+- Drag a sample into an audio track
+- Click Onsets
+
+
+
+### Expected behaviour
+
+There should be markers indicating the start of each onset in the sample, such as those on [this page](https://www.bitwig.com/userguide/latest/event_menu_functions/).
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.64, NixOS, 26.05 (Yarara), 26.05.20260108.3497aa5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.30.3+1`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - channels(andrew): `"home-manager, nixpkgs-unstable"`
+ - nixpkgs: `/nix/store/aqhcr0kv7d91rfm0ca77rbakjk5gkbq6-source`
+
+### Notify maintainers
+
+@bfortz
+@michalrus
+@mrVanDalo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/479180
