@@ -1,56 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyright: 1.1.407 -> 1.1.408
-Date: Sun, 11 Jan 2026 22:19:29 +0000
-Message-ID: <479168.patch.fa00b8a86889@nixpkgs.nixlore.dev>
-In-Reply-To: <479168@nixpkgs.nixlore.dev>
-References: <479168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo-runner: 12.4.0 -> 12.5.0
+Date: Sun, 11 Jan 2026 22:19:51 +0000
+Message-ID: <479169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479168/commits/fa00b8a86889ffc5fa02fbb0aa3b5298a976002f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479169
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyright/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://code.forgejo.org/forgejo/runner/releases/tag/v12.5.0
 
-diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
-index d21cf6254984..96d0b5d8aedb 100644
---- a/pkgs/by-name/py/pyright/package.nix
-+++ b/pkgs/by-name/py/pyright/package.nix
-@@ -7,13 +7,13 @@
- }:
- 
- let
--  version = "1.1.407";
-+  version = "1.1.408";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "pyright";
-     tag = version;
--    hash = "sha256-TQrmA65CzXar++79DLRWINaMsjoqNFdvNlwDzAcqOjM=";
-+    hash = "sha256-+tU4BiAqKsX+4dX1k3JvygrzCoHaoXcCXKJgecvfN60=";
-   };
- 
-   patchedPackageJSON =
-@@ -49,7 +49,7 @@ let
-     pname = "pyright-internal";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/pyright-internal";
--    npmDepsHash = "sha256-0czcnWOgIp/KtqBts908r4vGgMuwFLvIom89v+uCzpk=";
-+    npmDepsHash = "sha256-/Y+DhyWC34Rco6qSQTZBm3Kqh2fKrk+kaHH9x+C6wP8=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -63,7 +63,7 @@ buildNpmPackage rec {
-   inherit version src;
- 
-   sourceRoot = "${src.name}/packages/pyright";
--  npmDepsHash = "sha256-NyZAvboojw9gTj52WrdNIL2Oyy2wtpVnb5JyxKLJqWM=";
-+  npmDepsHash = "sha256-3w2XEURdfriVaQ2ruSbxVfwcZEEXKt0/51TFR3rR8tc=";
- 
-   postPatch = ''
-     chmod +w ../../
+diff: https://code.forgejo.org/forgejo/runner/compare/v12.4.0...v12.5.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479169
+base-commit: f1088b35d1649b74b5bbc467b1cfb1a17fdc1184
