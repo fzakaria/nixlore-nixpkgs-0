@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dbt-protos: 1.0.413 -> 1.0.415
-Date: Sun, 11 Jan 2026 16:08:23 +0000
-Message-ID: <479068.patch.cf2a5b85935e@nixpkgs.nixlore.dev>
-In-Reply-To: <479068@nixpkgs.nixlore.dev>
-References: <479068@nixpkgs.nixlore.dev>
+Subject: Genymobile/scrcpy <= 3.3.3 Global Buffer Overflow
+Date: Sun, 11 Jan 2026 16:09:30 +0000
+Message-ID: <479069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479068/commits/cf2a5b85935e35f810796962c0ea0536a6876b3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479069
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbt-protos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2025-34449](https://nvd.nist.gov/vuln/detail/CVE-2025-34449)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0001)
+- affected package maintainers: cc @Aleksanaa, @Daru-san, @DeltaEvo, @ryand56
 
-diff --git a/pkgs/development/python-modules/dbt-protos/default.nix b/pkgs/development/python-modules/dbt-protos/default.nix
-index e868e99e6708..97dab4809897 100644
---- a/pkgs/development/python-modules/dbt-protos/default.nix
-+++ b/pkgs/development/python-modules/dbt-protos/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "dbt-protos";
--  version = "1.0.413";
-+  version = "1.0.415";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dbt-labs";
-     repo = "proto-python-public";
-     tag = "v${version}";
--    hash = "sha256-WY8q06FyZliwdbIcLZPzpEpdxG6AeK+6EQU4bm8e4EE=";
-+    hash = "sha256-mCvds8tfBmiGjQlSTX4JFyLniCk5E3aIsDnkhie9QmU=";
-   };
- 
-   build-system = [
+## Description
+
+Genymobile/scrcpy versions up to and including 3.3.3 and prior to commit 3e40b24 contain a global buffer overflow vulnerability in the function sc_read32be, invoked via sc_device_msg_deserialize() and process_msgs(). Processing crafted device messages can cause reads beyond the bounds of a global buffer, leading to memory corruption or crashes. This vulnerability can be exploited to cause a denial of service and, under certain conditions, may be leveraged for further exploitation depending on the execution environment and available mitigations.
+
+Affected packages
+- `scrcpy` (3.3@nixos-25.05, 3.3.3@nixos-25.11, 3.3.3@nixos-unstable)
+
+## Additional comment
+```
+Patch: https://github.com/Genymobile/scrcpy/commit/3e40b2473772cea3a23d4932088fd0bc4cc0f52c
+
+Fixed in 3.3.4 https://github.com/Genymobile/scrcpy/releases/tag/v3.3.4
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/479069
