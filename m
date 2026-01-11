@@ -1,30 +1,30 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] python3Packages.tzdata: adopt
-Date: Sun, 11 Jan 2026 18:46:13 +0000
-Message-ID: <479113.patch.c7c1de57b78d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] shadow: adopt
+Date: Sun, 11 Jan 2026 18:46:14 +0000
+Message-ID: <479113.patch.fba9334438ba@nixpkgs.nixlore.dev>
 In-Reply-To: <479113@nixpkgs.nixlore.dev>
 References: <479113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479113/commits/c7c1de57b78da87363cc947c6c8a05ac3696f4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479113/commits/fba9334438ba5622b0dc2b229217d9398d8bedc4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tzdata/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sh/shadow/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
-index 889178fea5bb..0c90372bbdc6 100644
---- a/pkgs/development/python-modules/tzdata/default.nix
-+++ b/pkgs/development/python-modules/tzdata/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage rec {
-     description = "Provider of IANA time zone data";
-     homepage = "https://github.com/python/tzdata";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
+diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
+index c904337dc53d..12f71cc5eb79 100644
+--- a/pkgs/by-name/sh/shadow/package.nix
++++ b/pkgs/by-name/sh/shadow/package.nix
+@@ -133,6 +133,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/shadow-maint/shadow";
+     description = "Suite containing authentication-related tools such as passwd and su";
+     license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ mdaniels5757 ];
+     platforms = lib.platforms.linux;
    };
- }
+ 
