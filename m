@@ -1,55 +1,47 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "eihqnh" <eihqnh@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openapi-tui: fix build gcc 15
-Date: Sun, 11 Jan 2026 05:29:05 +0000
-Message-ID: <478931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openapi-tui: fix build with gcc 15
+Date: Sun, 11 Jan 2026 05:29:06 +0000
+Message-ID: <478931.patch.c8ccb5ef7a96@nixpkgs.nixlore.dev>
+In-Reply-To: <478931@nixpkgs.nixlore.dev>
+References: <478931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478931/commits/c8ccb5ef7a96c095c09a7b3bb9bb45856ec3d11f
 X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-fix gcc 15 oniguruma build failed
-track: https://github.com/NixOS/nixpkgs/issues/475479
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/openapi-tui/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478931
-base-commit: 4c41b0361812441bf3b4427195e57ab271d5167f
+diff --git a/pkgs/by-name/op/openapi-tui/package.nix b/pkgs/by-name/op/openapi-tui/package.nix
+index 9b6b3047cfaa..b95ae2e1eace 100644
+--- a/pkgs/by-name/op/openapi-tui/package.nix
++++ b/pkgs/by-name/op/openapi-tui/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
++  oniguruma,
+   openssl,
+ }:
+ 
+@@ -19,10 +20,15 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-911ARjYvTNqLVVUWxATbtiKXOC9AqalFvDvp/qAef1Q=";
+ 
++  # Do not vendor Oniguruma
++  env.RUSTONIG_SYSTEM_LIBONIG = true;
+   env.OPENSSL_NO_VENDOR = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++    oniguruma
++  ];
+ 
+   meta = {
+     description = "Terminal UI to list, browse and run APIs defined with openapi spec";
