@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 9.3.9 -> 9.3.14
-Date: Sun, 11 Jan 2026 11:51:43 +0000
-Message-ID: <479000.patch.9c49dfe72720@nixpkgs.nixlore.dev>
-In-Reply-To: <479000@nixpkgs.nixlore.dev>
-References: <479000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watcher: 0.14.2 -> 0.14.3
+Date: Sun, 11 Jan 2026 11:51:49 +0000
+Message-ID: <478910.c3734450255@nixpkgs.nixlore.dev>
+In-Reply-To: <478910@nixpkgs.nixlore.dev>
+References: <478910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479000/commits/9c49dfe72720de83ca6279c99f428ccd444a7c03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478910#issuecomment-3734450255
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqlite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rq/rqlite/package.nix b/pkgs/by-name/rq/rqlite/package.nix
-index 2f2057aa9204..c290ee4e10e9 100644
---- a/pkgs/by-name/rq/rqlite/package.nix
-+++ b/pkgs/by-name/rq/rqlite/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "rqlite";
--  version = "9.3.9";
-+  version = "9.3.14";
- 
-   src = fetchFromGitHub {
-     owner = "rqlite";
-     repo = "rqlite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4SotO+tOa9V2CRKDBFA+KRpd2jgYwdALJzX5Oy4cA8M=";
-+    hash = "sha256-DZOL2klXdB7fKWnImQeRbeSSeDgluAHAPO7yP8QNak4=";
-   };
- 
-   vendorHash = "sha256-4HHUtmF4Q9QzVCqHYCkIG8lHlQ7soBXsGFuGl4uL8PQ=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478910`
+Commit: `35b3e73f9c15b277b5aa220e4c6bab665e06b448`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- frankenphp
+- watcher
