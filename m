@@ -1,190 +1,168 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] budgie-desktop: 10.9.4 -> 10.10.1
-Date: Sun, 11 Jan 2026 04:28:58 +0000
-Message-ID: <478923.patch.9379ee757a0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] budgie-control-center: 1.4.1 -> 2.1.0
+Date: Sun, 11 Jan 2026 04:28:59 +0000
+Message-ID: <478923.patch.48e18848e86f@nixpkgs.nixlore.dev>
 In-Reply-To: <478923@nixpkgs.nixlore.dev>
 References: <478923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478923/commits/9379ee757a0b28986cc6ab652362e929497cafcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478923/commits/48e18848e86fc951914ee7ee8ab44c55d039ba09
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BuddiesOfBudgie/budgie-desktop/compare/v10.9.4...v10.10.1
+https://github.com/BuddiesOfBudgie/budgie-control-center/compare/v1.4.1...v2.1.0
 ---
- pkgs/by-name/bu/budgie-desktop/package.nix | 74 +++++++++++-----------
- 1 file changed, 37 insertions(+), 37 deletions(-)
+ .../budgie-control-center/introduction.list   |  5 +++
+ .../bu/budgie-control-center/package.nix      | 37 +++++++------------
+ 2 files changed, 18 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/by-name/bu/budgie-control-center/introduction.list
 
-diff --git a/pkgs/by-name/bu/budgie-desktop/package.nix b/pkgs/by-name/bu/budgie-desktop/package.nix
-index 29e729bfa3d3..0eb71d8165a3 100644
---- a/pkgs/by-name/bu/budgie-desktop/package.nix
-+++ b/pkgs/by-name/bu/budgie-desktop/package.nix
-@@ -4,58 +4,61 @@
+diff --git a/pkgs/by-name/bu/budgie-control-center/introduction.list b/pkgs/by-name/bu/budgie-control-center/introduction.list
+new file mode 100644
+index 000000000000..520e673a2c03
+--- /dev/null
++++ b/pkgs/by-name/bu/budgie-control-center/introduction.list
+@@ -0,0 +1,5 @@
++# Introduction panel default applications
++# This file contains full paths to .desktop files to display
++# Lines starting with # are comments
++@wdisplays@/share/applications/network.cycles.wdisplays.desktop
++@budgie_desktop@/share/applications/org.buddiesofbudgie.BudgieDesktopSettings.desktop
+diff --git a/pkgs/by-name/bu/budgie-control-center/package.nix b/pkgs/by-name/bu/budgie-control-center/package.nix
+index 1dc34f6398af..341af1c971dc 100644
+--- a/pkgs/by-name/bu/budgie-control-center/package.nix
++++ b/pkgs/by-name/bu/budgie-control-center/package.nix
+@@ -4,11 +4,8 @@
    fetchFromGitHub,
+   replaceVars,
    accountsservice,
-   alsa-lib,
--  budgie-screensaver,
-+  budgie-desktop-services,
-+  budgie-session,
-   docbook-xsl-nons,
-   glib,
+-  adwaita-icon-theme,
+   budgie-desktop,
+   cheese,
+-  clutter,
+-  clutter-gtk,
+   colord,
+   colord-gtk,
+   cups,
+@@ -25,14 +22,11 @@
+   gnome-bluetooth_1_0,
+   gnome-color-manager,
    gnome-desktop,
+-  gnome-remote-desktop,
    gnome-settings-daemon,
-   gobject-introspection,
--  graphene,
-   gst_all_1,
-   gtk-doc,
+-  gnome-user-share,
+   gsettings-desktop-schemas,
+   gsound,
    gtk3,
-+  gtk-layer-shell,
    ibus,
-   intltool,
-   libcanberra-gtk3,
-   libgee,
--  libGL,
--  libgudev,
-   libnotify,
-   libpeas2,
-   libpulseaudio,
-   libuuid,
-   libwacom,
-   libwnck,
--  magpie,
--  libgbm,
-+  libxfce4windowing,
+-  libcanberra-gtk3,
+   libepoxy,
+   libgnomekbd,
+   libgtop,
+@@ -49,7 +43,6 @@
+   libxslt,
    meson,
-   mutter,
+   modemmanager,
+-  mutter,
+   networkmanager,
+   networkmanagerapplet,
    ninja,
-   nix-update-script,
--  nixosTests,
-   pkg-config,
--  polkit,
-+  python3,
-   sassc,
-   testers,
--  udev,
+@@ -63,21 +56,30 @@
+   tzdata,
+   udisks,
    upower,
-   vala,
-   validatePkgConfig,
--  libxfce4windowing,
++  wdisplays,
+   webp-pixbuf-loader,
    wrapGAppsHook3,
--  zenity,
+   enableSshSocket ? false,
  }:
  
 +let
-+  pythonEnv = python3.withPackages (
-+    pp: with pp; [
-+      psutil
-+      pygobject3
-+      systemd-python
-+    ]
++  introduction_list = (
++    replaceVars ./introduction.list {
++      budgie_desktop = budgie-desktop;
++      inherit wdisplays;
++    }
 +  );
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "budgie-desktop";
--  version = "10.9.4";
-+  version = "10.10.1";
+   pname = "budgie-control-center";
+-  version = "1.4.1";
++  version = "2.1.0";
  
    src = fetchFromGitHub {
      owner = "BuddiesOfBudgie";
-     repo = "budgie-desktop";
+     repo = "budgie-control-center";
      tag = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-e1kkmzSYX8TwiY0IIZYIK/FgMbZ/8PqkUn8pk3CcXHU=";
-+    hash = "sha256-6SRnub0FMRE9AcHwsnYH4WMdG2kqEpl5dfHy56FwrGU=";
+-    hash = "sha256-Je3X1V4U2t0LMxWwtoYZKEI56IS4zK/w6OL615tqKkk=";
++    hash = "sha256-sdAzReZVAZ5omLOhly/l3buiw01eem+k9+3RbVPzS2g=";
    };
  
-   outputs = [
-@@ -76,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
-+    sassc
-     vala
-     validatePkgConfig
-     wrapGAppsHook3
-@@ -84,54 +88,50 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+@@ -106,8 +108,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    buildInputs = [
      accountsservice
-     alsa-lib
--    budgie-screensaver
-     glib
+-    clutter
+-    clutter-gtk
+     colord
+     colord-gtk
+     fontconfig
+@@ -117,18 +117,13 @@ stdenv.mkDerivation (finalAttrs: {
+     glib-networking
      gnome-desktop
-     gnome-settings-daemon
--    mutter
--    zenity
--    graphene
      gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
+-    adwaita-icon-theme
+     cheese
+     gnome-bluetooth_1_0
+-    gnome-remote-desktop
+     gnome-settings-daemon
+-    gnome-user-share
+-    mutter
+     gsettings-desktop-schemas
+     gsound
      gtk3
-+    gtk-layer-shell
      ibus
-     libcanberra-gtk3
-     libgee
--    libGL
--    libgudev
-     libnotify
+-    libcanberra-gtk3
+     libepoxy
+     libgtop
+     libgudev
+@@ -137,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libnma
      libpulseaudio
-     libuuid
+     libpwquality
+-    librsvg
+     libsecret
      libwacom
-     libwnck
--    magpie
--    libgbm
--    polkit
--    sassc
--    udev
--    upower
-     libxfce4windowing
-+    mutter # org.gnome.mutter.keybindings
-+    pythonEnv
-+    upower
-   ];
+     libxml2
+@@ -167,6 +161,8 @@ stdenv.mkDerivation (finalAttrs: {
+         ];
+       }
+     }"
++
++    install -Dm644 ${introduction_list} $out/share/budgie-control-center/introduction/introduction.list
+   '';
  
-   propagatedBuildInputs = [
--    # budgie-1.0.pc, budgie-raven-plugin-1.0.pc
-+    # budgie-3.0.pc, budgie-raven-plugin-3.0.pc
-     libpeas2
-   ];
+   preFixup = ''
+@@ -176,18 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
+       # Thumbnailers (for setting user profile pictures)
+       --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
+       --prefix XDG_DATA_DIRS : "${librsvg}/share"
+-      # WM keyboard shortcuts
+-      --prefix XDG_DATA_DIRS : "${mutter}/share"
+     )
+   '';
  
-   mesonFlags = [
--    # FIXME: The meson option name is confusing
--    # https://github.com/BuddiesOfBudgie/budgie-desktop/pull/739#discussion_r2359421711
--    "-Dbsd-libexecdir=${gnome-settings-daemon}/libexec"
-+    "-Dgsd-libexecdir=${gnome-settings-daemon}/libexec"
-+    "-Dwith-runtime-dependencies=false"
-   ];
+   separateDebugInfo = true;
  
--  passthru = {
--    providedSessions = [ "budgie-desktop" ];
-+  postPatch = ''
-+    substituteInPlace src/session/budgie-desktop.in \
-+      --replace-fail "@bindir@/org.buddiesofbudgie.Services" "${lib.getExe budgie-desktop-services}" \
-+      --replace-fail "@gsd_libexecdir@/budgie-session-compositor-ready" "${budgie-session}/libexec/budgie-session-compositor-ready"
- 
--    tests = {
--      inherit (nixosTests) budgie;
--      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
--    };
-+    chmod +x src/bridges/labwc/labwc_bridge.py
-+    substituteInPlace src/bridges/labwc/org.buddiesofbudgie.labwc-bridge.desktop.in \
-+      --replace-fail "Exec=python3 @libexecdir@/labwc_bridge.py" "Exec=@libexecdir@/labwc_bridge.py"
-+  '';
- 
-+  passthru = {
-+    providedSessions = [ "budgie-desktop" ];
-+    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+-  # Fix GCC 14 build.
+-  # cc-display-panel.c:962:41: error: passing argument 1 of 'gtk_widget_set_sensitive'
+-  # from incompatible pointer type [-Wincompatible-pointer-types]
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+-
+   passthru = {
+     tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
      updateScript = nix-update-script { };
-   };
- 
-@@ -147,8 +147,8 @@ stdenv.mkDerivation (finalAttrs: {
-     teams = [ lib.teams.budgie ];
-     platforms = lib.platforms.linux;
-     pkgConfigModules = [
--      "budgie-2.0"
--      "budgie-raven-plugin-2.0"
-+      "budgie-3.0"
-+      "budgie-raven-plugin-3.0"
-       "budgie-theme-1.0"
-     ];
-   };
