@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndrielFR" <AndrielFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: aws-sam-cli
-Date: Fri, 09 Jan 2026 17:18:04 +0000
-Message-ID: <459334.closed.1767979084@nixpkgs.nixlore.dev>
-In-Reply-To: <459334@nixpkgs.nixlore.dev>
-References: <459334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
+Date: Sun, 11 Jan 2026 04:19:21 +0000
+Message-ID: <459254.c3733981634@nixpkgs.nixlore.dev>
+In-Reply-To: <459254@nixpkgs.nixlore.dev>
+References: <459254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#issuecomment-3733981634
+X-GitHub-Login: AndrielFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+so, 3 weeks and no fix?
