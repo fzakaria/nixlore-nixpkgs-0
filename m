@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioesphomeapi: 43.10.1 -> 43.12.0
-Date: Sun, 11 Jan 2026 15:34:29 +0000
-Message-ID: <479023.merged.1768145669@nixpkgs.nixlore.dev>
-In-Reply-To: <479023@nixpkgs.nixlore.dev>
-References: <479023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 42.71.0 -> 42.76.4
+Date: Sun, 11 Jan 2026 15:36:18 +0000
+Message-ID: <478736.r3647918791@nixpkgs.nixlore.dev>
+In-Reply-To: <478736@nixpkgs.nixlore.dev>
+References: <478736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479023
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478736#pullrequestreview-3647918791
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16a6a01791155e1739d9bf21bebb7c4312e0eaec.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
