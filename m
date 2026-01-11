@@ -1,64 +1,52 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/tests: init umask test
-Date: Sun, 11 Jan 2026 20:47:29 +0000
-Message-ID: <479143.patch.4a931b41639c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/shadow: add HOME_MODE option
+Date: Sun, 11 Jan 2026 20:47:30 +0000
+Message-ID: <479143.patch.6e1c3aeb6469@nixpkgs.nixlore.dev>
 In-Reply-To: <479143@nixpkgs.nixlore.dev>
 References: <479143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479143/commits/4a931b41639ce74f54387da95b4668b2ddcd19c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479143/commits/6e1c3aeb6469b558b6dde087194f4609478ca094
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The UMASK default is 077 in order to ensure privacy for newly created
+home directories. But since pam_umask has never been enabled, the
+effective default for file creation is actually 022. By explicitly
+configuring HOME_MODE, we can correct the UMASK default to match what
+users have come to expect.
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/umask.nix     | 26 ++++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 nixos/tests/umask.nix
+ nixos/modules/programs/shadow.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2b538a450c2f..c06815b6b54d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1653,6 +1653,7 @@ in
-   udp-over-tcp = runTest ./udp-over-tcp.nix;
-   ulogd = runTest ./ulogd/ulogd.nix;
-   umami = runTest ./web-apps/umami.nix;
-+  umask = runTest ./umask.nix;
-   umurmur = runTest ./umurmur.nix;
-   unbound = runTest ./unbound.nix;
-   unifi = runTest ./unifi.nix;
-diff --git a/nixos/tests/umask.nix b/nixos/tests/umask.nix
-new file mode 100644
-index 000000000000..f4935c72fe52
---- /dev/null
-+++ b/nixos/tests/umask.nix
-@@ -0,0 +1,26 @@
-+{ pkgs, ... }:
-+{
-+  name = "umask";
-+  meta.maintainers = with pkgs.lib.maintainers; [ majiir ];
+diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
+index 12c9a84333bf..2ab47ddabdfd 100644
+--- a/nixos/modules/programs/shadow.nix
++++ b/nixos/modules/programs/shadow.nix
+@@ -74,6 +74,12 @@ in
+               ];
+             };
+ 
++            HOME_MODE = lib.mkOption {
++              description = "The mode for new home directories.";
++              default = "077";
++              type = lib.types.str;
++            };
 +
-+  nodes.machine = {
-+    users.users.test = {
-+      isNormalUser = true;
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+
-+    home_mode = machine.succeed("stat -c '%a' /home/test").strip()
-+    assert home_mode == "700", f"Home directory has incorrect permissions: {home_mode}"
-+
-+    machine.succeed("su test -l -c 'mkdir /home/test/foo'")
-+    dir_mode = machine.succeed("stat -c '%a' /home/test/foo").strip()
-+    assert dir_mode == "755", f"New directory has incorrect permissions: {dir_mode}"
-+
-+    machine.succeed("su test -l -c 'touch /home/test/foo/bar'")
-+    file_mode = machine.succeed("stat -c '%a' /home/test/foo/bar").strip()
-+    assert file_mode == "644", f"New file has incorrect permissions: {file_mode}"
-+  '';
-+}
+             SYS_UID_MIN = lib.mkOption {
+               description = "Range of user IDs used for the creation of system users by useradd or newusers.";
+               default = 400;
+@@ -138,10 +144,9 @@ in
+               type = lib.types.str;
+             };
+ 
+-            # Ensure privacy for newly created home directories.
+             UMASK = lib.mkOption {
+               description = "The file mode creation mask is initialized to this value.";
+-              default = "077";
++              default = "022";
+               type = lib.types.str;
+             };
+           };
