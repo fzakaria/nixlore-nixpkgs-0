@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.obspy: 1.4.2 -> 1.4.3-unstable-2025-08-21
-Date: Sun, 11 Jan 2026 20:05:10 +0000
-Message-ID: <477342.c3735642603@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 20:18:41 +0000
+Message-ID: <477342.c3735681987@nixpkgs.nixlore.dev>
 In-Reply-To: <477342@nixpkgs.nixlore.dev>
 References: <477342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477342#issuecomment-3735642603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477342#issuecomment-3735681987
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 477342`
 Commit: `c5bc39601cf228585c8859b0fc33a342a10528d0`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 8 packages built:
 
