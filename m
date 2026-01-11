@@ -1,53 +1,212 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGraalvm{,Product}: uncurse
-Date: Sun, 11 Jan 2026 21:06:52 +0000
-Message-ID: <479146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGraalvm{,Product}: uncurse
+Date: Sun, 11 Jan 2026 21:06:53 +0000
+Message-ID: <479146.patch.140577846e12@nixpkgs.nixlore.dev>
+In-Reply-To: <479146@nixpkgs.nixlore.dev>
+References: <479146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479146/commits/140577846e12f9f50432cb42ccde48387f539865
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../community-edition/buildGraalvm.nix        | 66 +++++--------------
+ .../community-edition/buildGraalvmProduct.nix | 44 +++++--------
+ .../development/compilers/graalvm/default.nix |  4 +-
+ 3 files changed, 36 insertions(+), 78 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479146
-base-commit: 3e8d094c0900b6aacda4bb81259c4453378ca576
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+index d65b4775fae4..a3ade8a49256 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+@@ -20,6 +20,8 @@
+   libxext,
+   libx11,
+   zlib,
++}:
++{
+   # extra params
+   extraCLibs ? [ ],
+   gtkSupport ? stdenv.hostPlatform.isLinux,
+@@ -29,34 +31,9 @@
+ 
+ let
+   extraArgs = removeAttrs args [
+-    "lib"
+-    "stdenv"
+-    "alsa-lib"
+-    "autoPatchelfHook"
+-    "cairo"
+-    "cups"
+-    "darwin"
+-    "darwinMinVersionHook"
+-    "fontconfig"
+-    "glib"
+-    "glibc"
+-    "gtk3"
+-    "makeWrapper"
+-    "musl"
+-    "runCommandCC"
+-    "setJavaClassPath"
+-    "unzip"
+-    "libxtst"
+-    "libxrender"
+-    "libxi"
+-    "libxext"
+-    "libx11"
+-    "zlib"
+     "extraCLibs"
+     "gtkSupport"
+     "useMusl"
+-    "passthru"
+-    "meta"
+   ];
+ 
+   cLibs = lib.optionals stdenv.hostPlatform.isLinux (
+@@ -88,7 +65,7 @@ let
+   );
+ 
+   graalvm-ce = stdenv.mkDerivation (
+-    {
++    lib.recursiveUpdate {
+       pname = "graalvm-ce";
+ 
+       unpackPhase = ''
+@@ -259,29 +236,22 @@ let
+           ./update.sh
+           "graalvm-ce"
+         ];
+-      }
+-      // (args.passhtru or { });
+-
+-      meta =
++      };
+ 
+-        (
+-          {
+-            homepage = "https://www.graalvm.org/";
+-            description = "High-Performance Polyglot VM";
+-            license = with lib.licenses; [
+-              upl
+-              gpl2
+-              classpathException20
+-              bsd3
+-            ];
+-            sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-            mainProgram = "java";
+-            teams = [ lib.teams.graalvm-ce ];
+-          }
+-          // (args.meta or { })
+-        );
+-    }
+-    // extraArgs
++      meta = {
++        homepage = "https://www.graalvm.org/";
++        description = "High-Performance Polyglot VM";
++        license = with lib.licenses; [
++          upl
++          gpl2
++          classpathException20
++          bsd3
++        ];
++        sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++        mainProgram = "java";
++        teams = [ lib.teams.graalvm-ce ];
++      };
++    } extraArgs
+   );
+ in
+ graalvm-ce
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+index b8c061f88c7d..c915abc46138 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+@@ -6,6 +6,8 @@
+   makeWrapper,
+   zlib,
+   libxcrypt-legacy,
++}:
++{
+   # extra params
+   product,
+   extraBuildInputs ? [ ],
+@@ -15,22 +17,13 @@
+ 
+ let
+   extraArgs = removeAttrs args [
+-    "lib"
+-    "stdenv"
+-    "autoPatchelfHook"
+-    "darwin"
+-    "graalvm-ce"
+-    "libxcrypt-legacy"
+-    "makeWrapper"
+-    "zlib"
+     "product"
+     "extraBuildInputs"
+     "extraNativeBuildInputs"
+-    "meta"
+   ];
+ in
+ stdenv.mkDerivation (
+-  {
++  lib.recursiveUpdate {
+     pname = product;
+ 
+     nativeBuildInputs = [
+@@ -72,23 +65,18 @@ stdenv.mkDerivation (
+         ./update.sh
+         product
+       ];
+-    }
+-    // (args.passhtru or { });
++    };
+ 
+-    meta = (
+-      {
+-        inherit (graalvm-ce.meta)
+-          homepage
+-          license
+-          sourceProvenance
+-          teams
+-          platforms
+-          ;
+-        description = "High-Performance Polyglot VM (Product: ${product})";
+-        mainProgram = "js";
+-      }
+-      // (args.meta or { })
+-    );
+-  }
+-  // extraArgs
++    meta = {
++      inherit (graalvm-ce.meta)
++        homepage
++        license
++        sourceProvenance
++        teams
++        platforms
++        ;
++      description = "High-Performance Polyglot VM (Product: ${product})";
++      mainProgram = "js";
++    };
++  } extraArgs
+ )
+diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
+index 7cc634d7995e..71e97b717bdd 100644
+--- a/pkgs/development/compilers/graalvm/default.nix
++++ b/pkgs/development/compilers/graalvm/default.nix
+@@ -7,9 +7,9 @@
+ lib.makeScope pkgs.newScope (
+   self:
+   {
+-    buildGraalvm = self.callPackage ./community-edition/buildGraalvm.nix;
++    buildGraalvm = self.callPackage ./community-edition/buildGraalvm.nix { };
+ 
+-    buildGraalvmProduct = self.callPackage ./community-edition/buildGraalvmProduct.nix;
++    buildGraalvmProduct = self.callPackage ./community-edition/buildGraalvmProduct.nix { };
+ 
+     graalvm-ce = self.callPackage ./community-edition/graalvm-ce { };
+ 
