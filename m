@@ -1,52 +1,31 @@
 From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] waywall: add wrapper with xwayland
-Date: Sun, 11 Jan 2026 16:22:38 +0000
-Message-ID: <479079.patch.dfb99f975f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] waywall: add uku3lig to maintainers
+Date: Sun, 11 Jan 2026 16:22:39 +0000
+Message-ID: <479079.patch.70ac73d9e271@nixpkgs.nixlore.dev>
 In-Reply-To: <479079@nixpkgs.nixlore.dev>
 References: <479079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479079/commits/dfb99f975f79ed216b2980e818826d8a00e96d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479079/commits/70ac73d9e2716931b87afa5c93aa1daa0393a7cf
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is required for waywall to launch an xwayland instance, for example
-to be able to use Ninjabrain-Bot
-
-(cherry picked from commit 764b73813c5c29f3bd7d438adec204fb9ee54e9d)
+(cherry picked from commit e3856ab6619b63c56e729ab258ac0e42da7b39ae)
 ---
- pkgs/by-name/wa/waywall/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/wa/waywall/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/wa/waywall/package.nix b/pkgs/by-name/wa/waywall/package.nix
-index 597692add9a1..8eaf30bbfed6 100644
+index 8eaf30bbfed6..8d36e31cf2fb 100644
 --- a/pkgs/by-name/wa/waywall/package.nix
 +++ b/pkgs/by-name/wa/waywall/package.nix
-@@ -6,6 +6,7 @@
-   libspng,
-   libxkbcommon,
-   luajit,
-+  makeWrapper,
-   meson,
-   ninja,
-   pkg-config,
-@@ -27,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
-+    makeWrapper
-     meson
-     ninja
-     pkg-config
-@@ -49,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     install -Dm755 waywall/waywall -t $out/bin
- 
-+    wrapProgram $out/bin/waywall \
-+      --prefix PATH : ${lib.makeBinPath [ xwayland ]}
-+
-     runHook postInstall
-   '';
- 
+@@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       monkieeboi
++      uku3lig
+     ];
+     platforms = lib.platforms.linux;
+     mainProgram = "waywall";
