@@ -1,85 +1,154 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python313Packages.reconspread: init at 0.1.0-unstable-2025-07-27
-Date: Sun, 11 Jan 2026 21:54:55 +0000
-Message-ID: <479162.patch.e9438ba72695@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python313Packages.flowsint-core: init at 1.0.0
+Date: Sun, 11 Jan 2026 21:54:56 +0000
+Message-ID: <479162.patch.4f322a334c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <479162@nixpkgs.nixlore.dev>
 References: <479162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/e9438ba7269527969c545eece862121e368b9ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/4f322a334c3bee98c5d0b83ec21b30c3e5daf17b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to extract links
+Core utilities and base classes for flowsint modules
 
-https://github.com/reconurge/reconspread
+https://github.com/reconurge/flowsint/blob/main/flowsint-core
 ---
- .../python-modules/reconspread/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/reconspread/default.nix
+ .../python-modules/flowsint-core/default.nix  | 112 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flowsint-core/default.nix
 
-diff --git a/pkgs/development/python-modules/reconspread/default.nix b/pkgs/development/python-modules/reconspread/default.nix
+diff --git a/pkgs/development/python-modules/flowsint-core/default.nix b/pkgs/development/python-modules/flowsint-core/default.nix
 new file mode 100644
-index 000000000000..2b49aa67a4a5
+index 000000000000..f86fa2e9546f
 --- /dev/null
-+++ b/pkgs/development/python-modules/reconspread/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/flowsint-core/default.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
-+  beautifulsoup4,
++  alembic,
++  asyncpg,
++  bcrypt,
 +  buildPythonPackage,
++  celery,
++  cryptography,
++  docker,
++  fastapi,
 +  fetchFromGitHub,
-+  lxml,
-+  requests,
++  #flowsint-enrichers,
++  flowsint,
++  flowsint-types,
++  neo4j,
++  networkx,
++  openpyxl,
++  passlib,
++  phonenumbers,
++  poetry-core,
++  psycopg2,
++  pydantic,
++  pytest-asyncio,
 +  pytestCheckHook,
-+  setuptools,
++  python-dotenv,
++  python-jose,
++  python-multipart,
++  redis,
++  requests,
++  sqlalchemy,
++  sse-starlette,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "reconspread";
-+  version = "0.1.0-unstable-2025-07-27";
++  pname = "flowsint-core";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "reconurge";
-+    repo = "reconspread";
-+    # https://github.com/reconurge/reconspread/issues/1
-+    rev = "118f8fb7a0d4e6e5ec2d78999f89ce168aa8429a";
-+    hash = "sha256-7lsCuSmUwz/PfgWmy2vIyMcjxuRz7Lb0TM1Ax9BJruU=";
-+  };
++  inherit (flowsint) src version;
 +
-+  build-system = [ setuptools ];
++  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
 +
-+  dependencies = [
-+    beautifulsoup4
-+    lxml
-+    requests
++  pythonRelaxDeps = [
++    "alembic"
++    "bcrypt"
++    "cryptography"
++    "neo4j"
++    "networkx"
++    "redis"
++    "sse-starlette"
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonRemoveDeps = [
++    # Circular dependency
++    "flowsint-enrichers"
++    "psycopg2-binary"
++  ];
 +
-+  pythonImportsCheck = [ "reconspread" ];
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    alembic
++    asyncpg
++    bcrypt
++    celery
++    cryptography
++    docker
++    flowsint-types
++    neo4j
++    networkx
++    openpyxl
++    passlib
++    phonenumbers
++    psycopg2
++    pydantic
++    python-dotenv
++    python-jose
++    python-multipart
++    redis
++    requests
++    sqlalchemy
++    sse-starlette
++  ]
++  ++ passlib.optional-dependencies.bcrypt
++  ++ pydantic.optional-dependencies.email
++  ++ python-jose.optional-dependencies.cryptography;
++
++  nativeCheckInputs = [
++    fastapi
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  env.AUTH_SECRET = "Test";
++  env.REDIS_URL = "redis://localhost";
++
++  pythonImportsCheck = [ "flowsint_core" ];
++
++  disabledTestPaths = [
++    # Test requires Neo4j
++    "tests/enrichers/test_enricher_base_simplified_api.py"
++    "tests/test_enricher_base_simplified_api.py"
++    "tests/vault/test_enricher_vault_integration.py"
++  ];
 +
 +  meta = {
-+    description = "Module to extract links";
-+    homepage = "https://github.com/reconurge/reconspread";
-+    license = lib.licenses.mit;
++    description = "Core utilities and base classes for flowsint modules";
++    homepage = "https://github.com/reconurge/flowsint/blob/main/flowsint-core";
++    changelog = "https://github.com/reconurge/flowsint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 779e8c989f55..1008f4c3fe83 100644
+index 1008f4c3fe83..d5fdb7095b1e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16961,6 +16961,8 @@ self: super: with self; {
+@@ -5902,6 +5902,8 @@ self: super: with self; {
  
-   reconplogger = callPackage ../development/python-modules/reconplogger { };
+   flowmc = callPackage ../development/python-modules/flowmc { };
  
-+  reconspread = callPackage ../development/python-modules/reconspread { };
++  flowsint-core = callPackage ../development/python-modules/flowsint-core { };
 +
-   recontrack = callPackage ../development/python-modules/recontrack { };
+   flowsint-types = callPackage ../development/python-modules/flowsint-types { };
  
-   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
+   fluent-logger = callPackage ../development/python-modules/fluent-logger { };
