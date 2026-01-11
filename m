@@ -1,25 +1,15 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
-Date: Sun, 11 Jan 2026 00:21:56 +0000
-Message-ID: <477049.c3733743231@nixpkgs.nixlore.dev>
-In-Reply-To: <477049@nixpkgs.nixlore.dev>
-References: <477049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navicat-premium: 17.3.5 -> 17.3.7
+Date: Sun, 11 Jan 2026 00:34:24 +0000
+Message-ID: <477021.merged.1768091664@nixpkgs.nixlore.dev>
+In-Reply-To: <477021@nixpkgs.nixlore.dev>
+References: <477021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-3733743231
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it enable `iptables-nft` for backward compatibility?
-
-While `iptables-nft` is not made avaliable in systemPackages, any package that uses iptables should pull it in anyways making this a non-issue.
-
-That includes waydroid, so if you set:
-```nix
-networking.nftables.enable = true; # which will be the default
-virtualisation.waydroid.package = pkgs.waydroid; # not pkgs.waydroid-nftables!
-```
-Waydroid will start fine. (given you have a kernel version < 6.17 of course)
-I have just tested this, to make sure.
+Merged into master as 71f588872cd62512f91399bd01c5cf5d4126a6bb.
