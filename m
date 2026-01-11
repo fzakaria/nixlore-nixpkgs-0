@@ -1,29 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twinejs: init at 2.11.1
-Date: Sun, 11 Jan 2026 15:28:51 +0000
-Message-ID: <478865.rc2679733413@nixpkgs.nixlore.dev>
-In-Reply-To: <478865.patch.c73a67fbd468@nixpkgs.nixlore.dev>
-References: <478865@nixpkgs.nixlore.dev> <478865.patch.c73a67fbd468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xmlschema: 4.2.0 -> 4.3.0
+Date: Sun, 11 Jan 2026 15:31:09 +0000
+Message-ID: <479009.rc2679738419@nixpkgs.nixlore.dev>
+In-Reply-To: <479009.patch.c660bdb273d2@nixpkgs.nixlore.dev>
+References: <479009@nixpkgs.nixlore.dev> <479009.patch.c660bdb273d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478865#discussion_r2679733413
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479009#discussion_r2679738419
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twinejs/package.nix b/pkgs/by-name/tw/twinejs/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  inherit (stdenv.hostPlatform) system;
-> +  pname = "twinejs";
-> +  version = "2.11.1";
-> +  meta = {
-> +    description = "Twine, a tool for telling interactive, nonlinear stories";
-> +    homepage = "https://twinery.org";
-> +    downloadPage = "https://github.com/klembot/twinejs/releases/tag/2.11.1";
-> +    mainProgram = "obsidian";
+> diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "xmlschema";
+> -  version = "4.2.0";
+> +  version = "4.3.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
 
 ```suggestion
-    mainProgram = "twinejs";
 ```
