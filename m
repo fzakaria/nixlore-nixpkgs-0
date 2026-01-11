@@ -1,34 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.smolagents: 1.21.3 -> 1.23.0; fix python3.14 build
-Date: Sun, 11 Jan 2026 03:24:13 +0000
-Message-ID: <477978.c3733927971@nixpkgs.nixlore.dev>
-In-Reply-To: <477978@nixpkgs.nixlore.dev>
-References: <477978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyarrow: disable test that breaks on Darwin
+Date: Sun, 11 Jan 2026 03:37:59 +0000
+Message-ID: <477944.c3733942851@nixpkgs.nixlore.dev>
+In-Reply-To: <477944@nixpkgs.nixlore.dev>
+References: <477944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477978#issuecomment-3733927971
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477944#issuecomment-3733942851
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> even with the sandbox off.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It builds on hydra: https://hydra.nixos.org/eval/1821902?filter=pyarrow&compare=1821892&full=#tabs-still-succeed
 
-Command: `nixpkgs-review pr 477978`
-Commit: `1a39cd8a9e9a9373805c2c6eb82ceba2e225fb75`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
+I'm afraid this introduces unnecessary workload to unstable.
