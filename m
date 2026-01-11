@@ -1,38 +1,63 @@
-From: "ryoppippi" <1560508+ryoppippi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] git-wt: 0.12.1 -> 0.13.0
-Date: Sun, 11 Jan 2026 18:06:56 +0000
-Message-ID: <479107.patch.2432dae38b0b@nixpkgs.nixlore.dev>
-In-Reply-To: <479107@nixpkgs.nixlore.dev>
-References: <479107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtwebengine: Pin to GCC 14
+Date: Sun, 11 Jan 2026 18:07:57 +0000
+Message-ID: <479108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479107/commits/2432dae38b0baf807d4231166472d0b7aa92c46d
-X-GitHub-Login: ryoppippi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479108
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-wt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No longer receiving fixes, and known-insecure.
 
-diff --git a/pkgs/by-name/gi/git-wt/package.nix b/pkgs/by-name/gi/git-wt/package.nix
-index 1db351f16dc7..3172e9624534 100644
---- a/pkgs/by-name/gi/git-wt/package.nix
-+++ b/pkgs/by-name/gi/git-wt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-wt";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "git-wt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-poAKWBKvTOCIuBrDMm9S1TaYqsK5HweybTNO+p0FBfk=";
-+    hash = "sha256-513y6uB32ln1k3N4f8L2ph6sf2/1tLfLSO+4kEc4nB8=";
-   };
- 
-   vendorHash = "sha256-K5geAvG+mvnKeixOyZt0C1T5ojSBFmx2K/Msol0HsSg=";
+---
+
+Closes #475938
+
+I noticed that changes to `stdenv` weren't actually reaching into the build cus of the whole `qtModule` thing, so I'm not sure if the existing `llvmPackages_19.stdenv` change actually ever did anything… Should do something now, I guess?
+
+AFAIU, there is a desire to not keep `qt5` around for *too* much longer, so this temporary-permanent pin should hopefully not be an issue…
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479108
+base-commit: b5ed4acb2d2f7108351c679146af240ecad0d101
