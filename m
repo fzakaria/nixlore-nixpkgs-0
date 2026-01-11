@@ -1,79 +1,24 @@
-From: "Mohamed Hisham Abdelzaher" <mohamed.hisham.abdelzaher@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cagent: init at 1.19.0
-Date: Sun, 11 Jan 2026 17:56:17 +0000
-Message-ID: <479102.patch.a2e247703853@nixpkgs.nixlore.dev>
-In-Reply-To: <479102@nixpkgs.nixlore.dev>
-References: <479102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] llvmPackages.libllvm: disable `getMacOSHostVersion` on LLVM < 21
+Date: Sun, 11 Jan 2026 17:57:09 +0000
+Message-ID: <479103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479102/commits/a2e247703853e37cd2983935dc0c7981982eb27b
-X-GitHub-Login: MH0386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479103
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cagent/package.nix | 54 ++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/ca/cagent/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #478778.
 
-diff --git a/pkgs/by-name/ca/cagent/package.nix b/pkgs/by-name/ca/cagent/package.nix
-new file mode 100644
-index 000000000000..bc04212f31fa
---- /dev/null
-+++ b/pkgs/by-name/ca/cagent/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "cagent";
-+  version = "1.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "docker";
-+    repo = "cagent";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-J7IRlSsjXRDvbUKwnV2rrWnEmvqciJw3mN8NerQBtl4=";
-+  };
-+
-+  vendorHash = "sha256-q7mP9JWJEdDbUO/3MHsJwiySNvN2SbhnhEbJArnCW3M=";
-+
-+  # Disable tests: Networked model providers and writable cache directories are required.
-+  doCheck = false;
-+
-+  # Skip install checks on macOS: The build sandbox is missing the `/etc/protocols` file, which is required for validation.
-+  doInstallCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X"
-+    "github.com/docker/cagent/pkg/version.Version=${finalAttrs.version}"
-+    "-X"
-+    "github.com/docker/cagent/pkg/version.Commit=${finalAttrs.src.tag}"
-+  ];
-+
-+  meta = {
-+    description = "Agent Builder and Runtime by Docker Engineering";
-+    longDescription = ''
-+      A powerful, easy-to-use, customizable multi-agent runtime that
-+      orchestrates AI agents with specialized capabilities and tools,
-+      and the interactions between agents.
-+    '';
-+    homepage = "https://github.com/docker/cagent";
-+    changelog = "https://github.com/docker/cagent/releases/tag/v${finalAttrs.version}";
-+    downloadPage = "https://github.com/docker/cagent/releases";
-+    license = lib.licenses.asl20;
-+    mainProgram = "cagent";
-+    maintainers = with lib.maintainers; [ MH0386 ];
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479103
+base-commit: e72d39b08cbae6d0d539ec5f5e79aa990fc2c135
