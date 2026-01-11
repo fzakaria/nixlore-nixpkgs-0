@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sgdboop
-Date: Sat, 10 Jan 2026 22:08:41 +0000
-Message-ID: <475987.closed.1768082921@nixpkgs.nixlore.dev>
-In-Reply-To: <475987@nixpkgs.nixlore.dev>
-References: <475987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: run pytest unit tests
+Date: Sun, 11 Jan 2026 13:37:02 +0000
+Message-ID: <475943.c3734566322@nixpkgs.nixlore.dev>
+In-Reply-To: <475943@nixpkgs.nixlore.dev>
+References: <475943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475987
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475943#issuecomment-3734566322
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Damn, how did I never stumble into that? Thanks for the hint, that simplifies things greatly.
+
+~~The test could optionally also utilise `redisTestHook` but I'm not there yet.~~ :heavy_check_mark:
