@@ -1,51 +1,55 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad-unstable: fix version number
-Date: Sun, 11 Jan 2026 01:34:19 +0000
-Message-ID: <478887.c3733806340@nixpkgs.nixlore.dev>
-In-Reply-To: <478887@nixpkgs.nixlore.dev>
-References: <478887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] impala: add meta.mainProgram
+Date: Sun, 11 Jan 2026 01:36:57 +0000
+Message-ID: <478896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478887#issuecomment-3733806340
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478896
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+impala misses meta.mainProgram
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 478887`
-Commit: [`7fa894b87206fdaf233a4bb47c83600e35e01907`](https://github.com/NixOS/nixpkgs/commit/7fa894b87206fdaf233a4bb47c83600e35e01907) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fa894b87206fdaf233a4bb47c83600e35e01907..pull/478887/head))
-Merge: [`a08ee7752d01e10da9a223824af965c9fd80c931`](https://github.com/NixOS/nixpkgs/commit/a08ee7752d01e10da9a223824af965c9fd80c931)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/TheRobot2105/nixpkgs-review-gha/actions/runs/20887080794
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- openscad-unstable
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openscad-unstable
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openscad-unstable
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openscad-unstable
+GitHub: https://github.com/NixOS/nixpkgs/pull/478896
+base-commit: 61eab513fd94c7f421fb04a634d6c3eb352b4a7f
