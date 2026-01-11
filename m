@@ -1,27 +1,15 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.jupyter-api-nvim: init at 2026-01-10
-Date: Sun, 11 Jan 2026 20:45:52 +0000
-Message-ID: <478850.rc2680248783@nixpkgs.nixlore.dev>
-In-Reply-To: <478850.rc2679500985@nixpkgs.nixlore.dev>
-References: <478850@nixpkgs.nixlore.dev> <478850.rc2679500985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: Fix Gnome app wrapper
+Date: Sun, 11 Jan 2026 20:47:18 +0000
+Message-ID: <479011.merged.1768164438@nixpkgs.nixlore.dev>
+In-Reply-To: <479011@nixpkgs.nixlore.dev>
+References: <479011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478850#discussion_r2680248783
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479011
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/jupyter-api-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/jupyter-api-nvim/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      attrPath = "vimPlugins.jupyter-api-nvim.jupyter-api-nvim-lib";
-> +    };
-> +
-> +    # needed for the update script
-> +    inherit jupyter-api-nvim-lib;
-> +  };
-> +
-> +  meta = {
-
-Added.
+Merged into master as 9c5e7d5692a8c6783c74d3df8d842208f6cb8d06.
