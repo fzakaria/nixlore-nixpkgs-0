@@ -1,22 +1,31 @@
-From: "ihaveamac" <ihaveamac@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vanilla-wiiu: init at 0-unstable-2026-09-22
-Date: Sun, 11 Jan 2026 17:05:51 +0000
-Message-ID: <479026.c3735060372@nixpkgs.nixlore.dev>
-In-Reply-To: <479026@nixpkgs.nixlore.dev>
-References: <479026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
+Date: Sun, 11 Jan 2026 17:07:00 +0000
+Message-ID: <478695.c3735062793@nixpkgs.nixlore.dev>
+In-Reply-To: <478695@nixpkgs.nixlore.dev>
+References: <478695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026#issuecomment-3735060372
-X-GitHub-Login: ihaveamac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478695#issuecomment-3735062793
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be worth adding a module, patch, or something for polkit configuration? Vanilla has an option to write a polkit rule/policy to allow executing `vanilla-pipe` as root. It normally attempts to write this to /usr/share/polkit-1.
+I think we need to put some context on these FontForge CVEs.
 
-I included the template files here: https://github.com/ihaveamac/nur-packages/tree/bec2f89030d720a7d1164941f3d56d9d6eb20825/pkgs/vanilla
-com.mattkc.vanilla.policy needs to be edited to put the actual path to vanilla-pipe.
+FontForge's [security policy](https://github.com/fontforge/fontforge/wiki/Community-guidelines#D1) explicitly states the application "should not, ever receive untrusted input." As a desktop font editor without network interfaces or elevated privileges, the project considers sandboxing untrusted input to be the user's responsibility rather than a development priority. Maintainer @skef [noted](https://github.com/fontforge/fontforge/issues/5706#issuecomment-2779553029):
 
-A systemd unit wouldn't be ideal in its current state because, when vanilla-pipe is running (even when not connected to a GamePad), it takes control of the wireless interface.
+> "FontForge is riddled with potential security problems and the project is generally speaking not interested in security reports."
 
-The polkit setup code, if it's needed: https://github.com/vanilla-wiiu/vanilla/blob/8e2f86712aba0e9020430dea9aea0a592375d380/pipe/linux/wpa.c#L1075
+This isn't a case of neglectful maintainers. The project welcomes PRs that fix issues but not standalone "vulnerability reports".
+
+These CVEs came about because a security researcher who goes by "volticks" from the Zero Day Initiative filed 12 vulnerability reports on [SourceForge](https://sourceforge.net/p/fontforge/patches/32/), which wasn't actively monitored by maintainers. After the 120-day disclosure window expired without response, ZDI published them as 0-day advisories on December 29, 2025.
+
+The patches in this PR come from contributor [@ahmetfurkankavraz](https://github.com/ahmetfurkankavraz) who created fixes for the 3 CVEs where reproducer files were available:
+
+- [#5720](https://github.com/fontforge/fontforge/pull/5720) - CVE-2025-15279 (BMP heap overflow)
+- [#5721](https://github.com/fontforge/fontforge/pull/5721) - CVE-2025-15275 (SFD heap overflow)
+- [#5722](https://github.com/fontforge/fontforge/pull/5722) - CVE-2025-15269 (SFD use-after-free)
+
+The remaining 9 CVEs lack patches. @ahmetfurkankavraz [noted](https://github.com/fontforge/fontforge/issues/5706#issuecomment-2782553498) they could only find reproducers for 4 of the 12 reported issues.
