@@ -1,47 +1,57 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: lua regression patch
-Date: Sun, 11 Jan 2026 16:04:45 +0000
-Message-ID: <479066.patch.d082d0a0a741@nixpkgs.nixlore.dev>
-In-Reply-To: <479066@nixpkgs.nixlore.dev>
-References: <479066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.md2pdf: 1.0.1 -> 2.0.0
+Date: Sun, 11 Jan 2026 16:06:49 +0000
+Message-ID: <479067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479066/commits/d082d0a0a7414fc1708ac3281421585d02c55d94
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479067
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Diff: https://github.com/jmaupetit/md2pdf/compare/1.0.1...v2.0.0
 
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index aa0ac0ab42ec..4e621946302a 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -7,6 +7,7 @@
-   stdenvNoCC,
-   nodejs,
-   nix-update-script,
-+  fetchpatch,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sketchybar-app-font";
-@@ -51,6 +52,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  patches = [
-+    # TODO: remove on next release
-+    (fetchpatch {
-+      name = "lua-regression-patch";
-+      url = "https://github.com/kvndrsslr/sketchybar-app-font/commit/f6735ef0acacc700b84b31b2cc3f430bf0f01f6e.patch";
-+      hash = "sha256-Fj3oqRdEvRcM0Bz6E97lN02H+nRx5vonW1p2jcSig7s=";
-+    })
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Changelog: https://github.com/jmaupetit/md2pdf/blob/v2.0.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479067
+base-commit: 7ab1c2b1e354733b4b00e416b688f71728444f8c
