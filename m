@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] budgie-screensaver: drop
-Date: Sun, 11 Jan 2026 04:29:04 +0000
-Message-ID: <478923.patch.1e0f19379a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] magpie: drop
+Date: Sun, 11 Jan 2026 04:29:05 +0000
+Message-ID: <478923.patch.2ea7cdf2e9c9@nixpkgs.nixlore.dev>
 In-Reply-To: <478923@nixpkgs.nixlore.dev>
 References: <478923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478923/commits/1e0f19379a67ea15904f67b5d03cada0b7d14cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478923/commits/2ea7cdf2e9c927f3f0fc47dc7834c3b4762dfad9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,130 +14,231 @@ Content-Transfer-Encoding: 8bit
 
 No longer used by budgie-desktop.
 ---
- .../services/desktop-managers/budgie.nix      |  4 -
- .../by-name/bu/budgie-screensaver/package.nix | 81 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 1 insertion(+), 85 deletions(-)
- delete mode 100644 pkgs/by-name/bu/budgie-screensaver/package.nix
+ .../services/desktop-managers/budgie.nix      |   5 -
+ pkgs/by-name/ma/magpie/package.nix            | 188 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 3 files changed, 1 insertion(+), 193 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/magpie/package.nix
 
 diff --git a/nixos/modules/services/desktop-managers/budgie.nix b/nixos/modules/services/desktop-managers/budgie.nix
-index 9e97cdab9e3c..a1b975f2d66f 100644
+index a1b975f2d66f..a32caa838779 100644
 --- a/nixos/modules/services/desktop-managers/budgie.nix
 +++ b/nixos/modules/services/desktop-managers/budgie.nix
-@@ -169,7 +169,6 @@ in
-         budgie-desktop-services
-         (budgie-desktop-with-plugins.override { plugins = cfg.extraPlugins; })
-         budgie-desktop-view
--        budgie-screensaver
-         budgie-session
+@@ -290,11 +290,6 @@ in
+       pkgs.budgie-desktop-services
+     ];
  
-         # Required by Budgie Menu.
-@@ -240,9 +239,6 @@ in
-     services.xserver.updateDbusEnvironment = true;
-     programs.dconf.enable = true;
- 
--    # Required by Budgie Screensaver.
--    security.pam.services.budgie-screensaver = { };
+-    # Register packages for udev.
+-    services.udev.packages = with pkgs; [
+-      magpie
+-    ];
 -
-     # Required by Budgie's Polkit Dialog.
-     security.polkit.enable = mkDefault true;
- 
-diff --git a/pkgs/by-name/bu/budgie-screensaver/package.nix b/pkgs/by-name/bu/budgie-screensaver/package.nix
+     # Shell integration for MATE Terminal.
+     programs.bash.vteIntegration = true;
+     programs.zsh.vteIntegration = true;
+diff --git a/pkgs/by-name/ma/magpie/package.nix b/pkgs/by-name/ma/magpie/package.nix
 deleted file mode 100644
-index 59c6b9dbbe44..000000000000
---- a/pkgs/by-name/bu/budgie-screensaver/package.nix
+index a63fd4dfff81..000000000000
+--- a/pkgs/by-name/ma/magpie/package.nix
 +++ /dev/null
-@@ -1,81 +0,0 @@
+@@ -1,188 +0,0 @@
 -{
--  lib,
--  stdenv,
 -  fetchFromGitHub,
--  dbus-glib,
--  glib,
--  gnome-desktop,
--  gtk3,
--  intltool,
--  libgnomekbd,
--  libX11,
--  linux-pam,
--  meson,
--  ninja,
--  nix-update-script,
+-  runCommand,
+-  lib,
+-  fetchpatch,
+-  stdenv,
 -  pkg-config,
--  systemd,
--  testers,
+-  gnome-settings-daemon,
+-  gettext,
+-  gobject-introspection,
+-  cairo,
+-  colord,
+-  lcms2,
+-  pango,
+-  json-glib,
+-  libstartup_notification,
+-  libcanberra,
+-  ninja,
+-  xvfb-run,
+-  xkeyboard_config,
+-  libxcvt,
+-  libxkbfile,
+-  libXdamage,
+-  libxkbcommon,
+-  libXtst,
+-  libinput,
+-  libdrm,
+-  libgbm,
+-  gsettings-desktop-schemas,
+-  glib,
+-  gtk3,
+-  gnome-desktop,
+-  pipewire,
+-  libgudev,
+-  libwacom,
+-  mesa-gl-headers,
+-  meson,
+-  nix-update-script,
+-  validatePkgConfig,
+-  xorgserver,
+-  python3,
 -  wrapGAppsHook3,
--  libxxf86vm,
+-  gi-docgen,
+-  sysprof,
+-  testers,
+-  libsysprof-capture,
+-  desktop-file-utils,
+-  libcap_ng,
+-  graphene,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "budgie-screensaver";
--  version = "5.1.0";
--
--  src = fetchFromGitHub {
--    owner = "BuddiesOfBudgie";
--    repo = "budgie-screensaver";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-N8x9hdbaMDisTbQPJedNO4UMLnCn+Q2hhm4udJZgQlc=";
--  };
+-  pname = "magpie";
+-  version = "0.9.4";
 -
 -  outputs = [
 -    "out"
--    "man"
+-    "dev"
+-    "devdoc"
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "BuddiesOfBudgie";
+-    repo = "magpie";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-a8e0uzbS0HEH/0sOOnwIiQI0/BizKbpdlVdfb3IbmcU=";
+-  };
+-
+-  patches = [
+-    # Fix build with separate sysprof.
+-    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2572
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
+-      hash = "sha256-/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
+-    })
+-  ];
+-
+-  mesonFlags = [
+-    "-Degl_device=true"
+-    "-Dprofiler=true"
+-    "-Ddocs=true"
+-  ];
+-
+-  propagatedBuildInputs = [
+-    # required for pkg-config to detect magpie-clutter
+-    json-glib
+-    libXtst
+-    libcap_ng
+-    graphene
+-    mesa-gl-headers
 -  ];
 -
 -  nativeBuildInputs = [
--    intltool
+-    desktop-file-utils
+-    gettext
+-    libxcvt
 -    meson
 -    ninja
+-    xvfb-run
 -    pkg-config
+-    python3
+-    validatePkgConfig
 -    wrapGAppsHook3
+-    gi-docgen
+-    xorgserver
 -  ];
 -
 -  buildInputs = [
--    dbus-glib
+-    cairo
 -    glib
 -    gnome-desktop
+-    gnome-settings-daemon
+-    gobject-introspection
+-    gsettings-desktop-schemas
 -    gtk3
--    libgnomekbd
--    libX11
--    linux-pam
--    systemd
--    libxxf86vm
+-    libcanberra
+-    libdrm
+-    libgbm
+-    libgudev
+-    libinput
+-    libstartup_notification
+-    libwacom
+-    libxkbcommon
+-    libxkbfile
+-    libXdamage
+-    colord
+-    lcms2
+-    pango
+-    pipewire
+-    sysprof # for D-Bus interfaces
+-    libsysprof-capture
+-    xkeyboard_config
 -  ];
 -
--  # Fix GCC 14 build.
--  # https://hydra.nixos.org/build/282164464/nixlog/3
--  env.NIX_CFLAGS_COMPILE = "-D_POSIX_C_SOURCE -Wno-error=implicit-function-declaration";
+-  postPatch = ''
+-    patchShebangs src/backends/native/gen-default-modes.py
+-    # Magpie does not install any .desktop files
+-    substituteInPlace scripts/mesonPostInstall.sh --replace "update-desktop-database" "# update-desktop-database"
+-
+-    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3187
+-    substituteInPlace meson.build \
+-      --replace "dependency('sysprof-4')" "dependency('sysprof-6')"
+-  '';
+-
+-  postFixup = ''
+-    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+-    # TODO: Move this into a directory devhelp can find.
+-    moveToOutput "share/magpie-0/doc" "$devdoc"
+-  '';
+-
+-  # Install udev files into our own tree.
+-  env.PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
+-
+-  separateDebugInfo = true;
 -
 -  passthru = {
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      command = "budgie-screensaver-command --version";
+-    libdir = "${finalAttrs.finalPackage}/lib/magpie-0";
+-
+-    tests = {
+-      libdirExists = runCommand "magpie-libdir-exists" { } ''
+-        if [[ ! -d ${finalAttrs.finalPackage.libdir} ]]; then
+-          echo "passthru.libdir should contain a directory, “${finalAttrs.finalPackage.libdir}” is not one."
+-          exit 1
+-        fi
+-        touch $out
+-      '';
+-
+-      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
 -    };
 -
 -    updateScript = nix-update-script { };
 -  };
 -
 -  meta = {
--    description = "Fork of old GNOME Screensaver for purposes of providing an authentication prompt on wake";
--    homepage = "https://github.com/BuddiesOfBudgie/budgie-screensaver";
--    changelog = "https://github.com/BuddiesOfBudgie/budgie-screensaver/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.gpl2Only;
+-    description = "Softish fork of Mutter 43.x";
+-    homepage = "https://github.com/BuddiesOfBudgie/magpie";
+-    changelog = "https://github.com/BuddiesOfBudgie/magpie/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl2Plus;
 -    teams = [ lib.teams.budgie ];
--    mainProgram = "budgie-screensaver";
 -    platforms = lib.platforms.linux;
+-    pkgConfigModules = [
+-      "libmagpie-0"
+-      "magpie-clutter-0"
+-      "magpie-cogl-0"
+-      "magpie-cogl-pango-0"
+-    ];
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d2686039707a..87a447700925 100644
+index 87a447700925..a10b9f0cb61c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -390,6 +390,7 @@ mapAliases {
-   brogue = warnAlias "Use 'brogue-ce' instead of 'brogue' for updated releases" brogue-ce; # Added 2025-10-04
-   btanks = throw "'btanks' has been removed as it's been unmaintained since 2010 and fails to build"; # Added 2025-11-29
-   buck = throw "'buck' has been removed has it was deprecated and archived upstream. Consider moving to buck2"; # Added 2026-01-16
-+  budgie-screensaver = throw "'budgie-screensaver' has been removed, no longer used by budgie-desktop."; # Added 2025-11-19
-   buildBowerComponents = throw "buildBowerComponents has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
-   buildGo123Module = throw "Go 1.23 is end-of-life, and 'buildGo123Module' has been removed. Please use a newer builder version."; # Added 2025-08-13
-   buildPlatform = warnAlias "'buildPlatform' has been renamed to/replaced by 'stdenv.buildPlatform'" stdenv.buildPlatform; # Converted to warning 2025-10-28
+@@ -1148,6 +1148,7 @@ mapAliases {
+   MACS2 = throw "'MACS2' has been renamed to/replaced by 'macs2'"; # Converted to throw 2025-10-27
+   magma_2_6_2 = throw "'magma_2_6_2' has been removed, use the latest 'magma' package instead."; # Added 2025-07-20
+   magma_2_7_2 = throw "'magma_2_7_2' has been removed, use the latest 'magma' package instead."; # Added 2025-07-20
++  magpie = throw "'magpie' has been removed, no longer used by budgie-desktop."; # Added 2025-11-19
+   mailcore2 = throw "'mailcore2' has been removed due to lack of upstream maintenance."; # Added 2025-06-09
+   mailnag = throw "mailnag has been removed because it has been marked as broken since 2022."; # Added 2025-10-12
+   mailnagWithPlugins = throw "mailnagWithPlugins has been removed because mailnag has been marked as broken since 2022."; # Added 2025-10-12
