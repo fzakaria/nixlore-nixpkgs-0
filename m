@@ -1,27 +1,31 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
-Date: Sun, 11 Jan 2026 10:01:59 +0000
-Message-ID: <478575.rc2679400665@nixpkgs.nixlore.dev>
-In-Reply-To: <478575.rc2678717551@nixpkgs.nixlore.dev>
-References: <478575@nixpkgs.nixlore.dev> <478575.rc2678717551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-bsblan: 3.1.4 -> 3.1.6
+Date: Sun, 11 Jan 2026 10:02:37 +0000
+Message-ID: <478740.c3734342929@nixpkgs.nixlore.dev>
+In-Reply-To: <478740@nixpkgs.nixlore.dev>
+References: <478740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#discussion_r2679400665
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478740#issuecomment-3734342929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-> @@ -6,82 +6,63 @@
-> [...]
-> -  productShort ? product,
-> -  meta,
-> +lib.extendMkDerivation {
-> +  constructDrv = mkJetBrainsProductCore;
->  
-> -  libdbm,
-> -  fsnotifier,
-> +  extendDrvArgs =
+## `nixpkgs-review` result
 
-`wmClass` was still in the args by accident, all others are used here. All in the `excludeDrvArgNames` passed to the base builder are used by the linux base builder.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478740`
+Commit: `a7e249ea8bd131977a63bc7e8e740d8dc4c9ea18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.bsblan
+- python313Packages.python-bsblan
+- python313Packages.python-bsblan.dist
+- python314Packages.python-bsblan
+- python314Packages.python-bsblan.dist
