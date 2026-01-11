@@ -1,55 +1,45 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/README: update guidelines around closed teams
-Date: Sun, 11 Jan 2026 15:39:15 +0000
-Message-ID: <479060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/README: update guidelines around closed teams
+Date: Sun, 11 Jan 2026 15:39:16 +0000
+Message-ID: <479060.patch.ea17f27c985c@nixpkgs.nixlore.dev>
+In-Reply-To: <479060@nixpkgs.nixlore.dev>
+References: <479060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479060/commits/ea17f27c985c844affcfaaa73884d90d3fc6943c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/478780 and https://github.com/NixOS/org/issues/220#issuecomment-3678147410 for background.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/README.md | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479060
-base-commit: 589807caf6b7f64ff28d4cafca99049c0df58e09
+diff --git a/maintainers/README.md b/maintainers/README.md
+index dee6bde1fae9..5a4009055aa6 100644
+--- a/maintainers/README.md
++++ b/maintainers/README.md
+@@ -145,18 +145,11 @@ When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the followi
+ Feel free to create a new maintainer team in [`team-list.nix`](./team-list.nix) when a group is collectively responsible for a collection of packages.
+ Use taste and personal judgment when deciding if a team is warranted.
+ 
+-Teams are allowed to define their own rules about membership.
++Teams should be organised around areas of maintenance interest and expertise, rather than employer or participation in another project or organization.
++For example, a team dedicated to maintaining support for a desktop environment or programming language in Nixpkgs makes sense, as does a team to maintain packaging of software from a given vendor, but a team exclusive to employees of a company or maintainers of another project does not.
+ 
+-For example, some teams will represent a business or other group which wants to carefully track its members.
+-Other teams may be very open about who can join, and allow anybody to participate.
+-
+-When reviewing changes to a team, read the team's scope and the context around the member list for indications about the team's membership policy.
+-
+-In any case, request reviews from the existing team members.
+-If the team lists no specific membership policy, feel free to merge changes to the team after giving the existing members a few days to respond.
+-
+-> [!IMPORTANT]
+-> If a team says it is a closed group, do not merge additions to the team without an approval by at least one existing member.
++When reviewing changes to a team, request reviews from the existing team members.
++Feel free to merge changes to the team if the existing members are unresponsive.
+ 
+ #### Synced GitHub teams
+ 
