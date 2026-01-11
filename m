@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code: 0.6.5 -> 0.6.44
-Date: Sun, 11 Jan 2026 12:22:46 +0000
-Message-ID: <478264.closed.1768134166@nixpkgs.nixlore.dev>
-In-Reply-To: <478264@nixpkgs.nixlore.dev>
-References: <478264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.validobj: 1.5 -> 1.6
+Date: Sun, 11 Jan 2026 12:40:06 +0000
+Message-ID: <478526.r3647657916@nixpkgs.nixlore.dev>
+In-Reply-To: <478526@nixpkgs.nixlore.dev>
+References: <478526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478264
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478526#pullrequestreview-3647657916
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
