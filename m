@@ -1,17 +1,23 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.tensorrt-samples: init
-Date: Sun, 11 Jan 2026 00:11:43 +0000
-Message-ID: <478619.c3733724537@nixpkgs.nixlore.dev>
-In-Reply-To: <478619@nixpkgs.nixlore.dev>
-References: <478619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dissolve c3d2 team
+Date: Sun, 11 Jan 2026 00:16:28 +0000
+Message-ID: <478809.rc2679109596@nixpkgs.nixlore.dev>
+In-Reply-To: <478809.patch.c5478461d835@nixpkgs.nixlore.dev>
+References: <478809@nixpkgs.nixlore.dev> <478809.patch.c5478461d835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478619#issuecomment-3733724537
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478809#discussion_r2679109596
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I verified all 2490 tests produced by the gist I linked work on an x86_64-linux system with the `cuda` system feature and nix-required-mounts.
+> diff --git a/nixos/tests/web-apps/pretalx.nix b/nixos/tests/web-apps/pretalx.nix
+> @@ -2,7 +2,7 @@
+>  
+>  {
+>    name = "pretalx";
+> -  meta.maintainers = lib.teams.c3d2.members;
+> +  meta.maintainers = with lib.maintainers; [ SuperSandro2000 ];
 
-I similarly verified a huge number of tests for Jetson devices.
+Uh, yeah. I wrote that test and we can just inherit maintainers from pretalx instead.
