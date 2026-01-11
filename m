@@ -1,19 +1,27 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.webtorrent-mpv-hook: 1.4.4 -> 1.4.6
-Date: Sun, 11 Jan 2026 11:16:12 +0000
-Message-ID: <478972.r3647608538@nixpkgs.nixlore.dev>
-In-Reply-To: <478972@nixpkgs.nixlore.dev>
-References: <478972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaidan: 0.13.0-unstable-2025-12-25 -> 0.14.0
+Date: Sun, 11 Jan 2026 11:16:26 +0000
+Message-ID: <478807.rc2679451111@nixpkgs.nixlore.dev>
+In-Reply-To: <478807.rc2679318011@nixpkgs.nixlore.dev>
+References: <478807@nixpkgs.nixlore.dev> <478807.rc2679318011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478972#pullrequestreview-3647608538
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478807#discussion_r2679451111
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ka/kaidan/package.nix b/pkgs/by-name/ka/kaidan/package.nix
+> @@ -21,14 +21,14 @@
+> [...]
+>  
+>    src = fetchFromGitLab {
+>      domain = "invent.kde.org";
+>      owner = "network";
+>      repo = "kaidan";
+> -    rev = "834d89c2115a48188e827089db05a88db5dc1f8f";
+> -    hash = "sha256-o7x6Ib9zL4akzjvz+mSACQHyj2xH6RzoCniumNjK1lw=";
+> +    tag = "v${finalAttrs.version}";
 
-Built fine on aarch64-linux.
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+I've dropped `extraArgs = [ "--version=branch" ];` from the script.
