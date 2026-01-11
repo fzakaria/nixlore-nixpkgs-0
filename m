@@ -1,15 +1,15 @@
-From: "ikcii" <ikcii@users.noreply.github.com>
+From: "Amronos" <Amronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiosource: init at 1.4
-Date: Sun, 11 Jan 2026 02:49:29 +0000
-Message-ID: <473776.c3733858139@nixpkgs.nixlore.dev>
-In-Reply-To: <473776@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.15.10 -> 0.18.8
+Date: Sun, 11 Jan 2026 08:23:11 +0000
+Message-ID: <473706.c3734227412@nixpkgs.nixlore.dev>
+In-Reply-To: <473706@nixpkgs.nixlore.dev>
+References: <473706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#issuecomment-3733858139
-X-GitHub-Login: ikcii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473706#issuecomment-3734227412
+X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, seems like the lint check failure was due to incorrect commit name not following the right convention when I applied the code review changes back then, should I manually revert things to fix this or something like that? Also tell me in case the most recent commit message from the commit I just pushed should be improved in some way.
+Resolves #456654. Thanks!
