@@ -1,56 +1,51 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.screeninfo: fix darwin build
-Date: Sun, 11 Jan 2026 11:34:51 +0000
-Message-ID: <478996.patch.23e144bb23b4@nixpkgs.nixlore.dev>
-In-Reply-To: <478996@nixpkgs.nixlore.dev>
-References: <478996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-25.11] jackett: 0.22.2390 -> 0.24.1066
+Date: Sun, 11 Jan 2026 11:36:42 +0000
+Message-ID: <478956.c3734434656@nixpkgs.nixlore.dev>
+In-Reply-To: <478956@nixpkgs.nixlore.dev>
+References: <478956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478996/commits/23e144bb23b459444bf6131d2bd36aa95897ca54
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478956#issuecomment-3734434656
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/screeninfo/default.nix            | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
-index 508d4d3e0f1a..a049c289cd74 100644
---- a/pkgs/development/python-modules/screeninfo/default.nix
-+++ b/pkgs/development/python-modules/screeninfo/default.nix
-@@ -7,6 +7,8 @@
-   libXinerama,
-   libXrandr,
-   poetry-core,
-+  pyobjc-framework-Cocoa,
-+  cython,
-   pytestCheckHook,
-   pythonOlder,
- }:
-@@ -25,9 +27,14 @@ buildPythonPackage rec {
-     hash = "sha256-TEy4wff0eRRkX98yK9054d33Tm6G6qWrd9Iv+ITcFmA=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  postPatch = ''
-+  dependencies = lib.optionals (stdenv.isDarwin) [
-+    pyobjc-framework-Cocoa
-+    cython
-+  ];
-+
-+  postPatch = lib.optionalString (stdenv.isLinux) ''
-     substituteInPlace screeninfo/enumerators/xinerama.py \
-       --replace 'load_library("X11")' 'ctypes.cdll.LoadLibrary("${libX11}/lib/libX11.so")' \
-       --replace 'load_library("Xinerama")' 'ctypes.cdll.LoadLibrary("${libXinerama}/lib/libXinerama.so")'
-@@ -46,7 +53,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "screeninfo" ];
- 
-   meta = {
--    broken = stdenv.hostPlatform.isDarwin;
-     description = "Fetch location and size of physical screens";
-     homepage = "https://github.com/rr-/screeninfo";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478956`
+Commit: [`bce117990ad11b6c0379673484882e15d4859387`](https://github.com/NixOS/nixpkgs/commit/bce117990ad11b6c0379673484882e15d4859387) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bce117990ad11b6c0379673484882e15d4859387..pull/478956/head))
+Merge: [`ff4d96d058aa0c10513adb073b833378d36b25c8`](https://github.com/NixOS/nixpkgs/commit/ff4d96d058aa0c10513adb073b833378d36b25c8)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20892230617
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jackett
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jackett
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jackett
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- jackett
