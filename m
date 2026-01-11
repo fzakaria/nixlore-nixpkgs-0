@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "signal-desktop: determine SOURCE_DATE_EPOCH via git"
-Date: Sun, 11 Jan 2026 00:28:48 +0000
-Message-ID: <478522.r3647326730@nixpkgs.nixlore.dev>
-In-Reply-To: <478522@nixpkgs.nixlore.dev>
-References: <478522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: disable automatic updates
+Date: Sun, 11 Jan 2026 00:38:08 +0000
+Message-ID: <478524.merged.1768091888@nixpkgs.nixlore.dev>
+In-Reply-To: <478524@nixpkgs.nixlore.dev>
+References: <478524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478522#pullrequestreview-3647326730
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into release-25.11 as b8eb2867d70370faa1e463bc2aeb724651e6d102.
