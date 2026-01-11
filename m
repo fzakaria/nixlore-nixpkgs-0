@@ -1,84 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python313Packages.recontrack: init at 0.1.0-unstable-2025-07-16
-Date: Sun, 11 Jan 2026 21:54:53 +0000
-Message-ID: <479162.patch.f6db30c1c44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python313Packages.reconcrawl: init at 0.1.0-unstable-2025-07-16
+Date: Sun, 11 Jan 2026 21:54:54 +0000
+Message-ID: <479162.patch.ac3c15a247cb@nixpkgs.nixlore.dev>
 In-Reply-To: <479162@nixpkgs.nixlore.dev>
 References: <479162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/f6db30c1c44b6a8f1585fbe60c763d941f35c190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/ac3c15a247cbbf9fc84b7ed5a4d695ae002c2add
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to sniff out tracking codes from websites by analyzing their
-HTML and embedded scripts
+Module to crawl out emails and phone numbers
 
-https://github.com/reconurge/recontrack
+https://github.com/reconurge/reconcrawl
 ---
- .../python-modules/recontrack/default.nix     | 41 +++++++++++++++++++
+ .../python-modules/reconcrawl/default.nix     | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/recontrack/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reconcrawl/default.nix
 
-diff --git a/pkgs/development/python-modules/recontrack/default.nix b/pkgs/development/python-modules/recontrack/default.nix
+diff --git a/pkgs/development/python-modules/reconcrawl/default.nix b/pkgs/development/python-modules/reconcrawl/default.nix
 new file mode 100644
-index 000000000000..82343446d287
+index 000000000000..4181f3bf2a65
 --- /dev/null
-+++ b/pkgs/development/python-modules/recontrack/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/reconcrawl/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  beautifulsoup4,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  lxml,
 +  requests,
 +  pytestCheckHook,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "recontrack";
++  pname = "reconcrawl";
 +  version = "0.1.0-unstable-2025-07-16";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "reconurge";
-+    repo = "recontrack";
-+    # https://github.com/reconurge/recontrack/issues/1
-+    rev = "07b3e027d3182d2b03a5b638652bbf7e3dd33714";
-+    hash = "sha256-MQGbMZc8YgJbVKRzbtz4nfaAztV8mk1k/2CA3ZU2yRM=";
++    repo = "reconcrawl";
++    # https://github.com/reconurge/reconcrawl/issues/1
++    rev = "7333d1de13711be28eb01aed58e34a89c58f489b";
++    hash = "sha256-NFCA9fEFnhg+2Edv6AM3e6uWBWBhqrjdroLKu0/g+zg=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    beautifulsoup4
++    lxml
 +    requests
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "recontrack" ];
++  pythonImportsCheck = [ "reconcrawl" ];
 +
 +  meta = {
-+    description = "Module to sniff out tracking codes from websites by analyzing their HTML and embedded scripts";
-+    homepage = "https://github.com/reconurge/recontrack";
++    description = "Module to crawl out emails and phone numbers";
++    homepage = "https://github.com/reconurge/reconcrawl";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b3aa7327b183..92ea475fce6e 100644
+index 92ea475fce6e..779e8c989f55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16959,6 +16959,8 @@ self: super: with self; {
+@@ -16957,6 +16957,8 @@ self: super: with self; {
  
+   recommonmark = callPackage ../development/python-modules/recommonmark { };
+ 
++  reconcrawl = callPackage ../development/python-modules/reconcrawl { };
++
    reconplogger = callPackage ../development/python-modules/reconplogger { };
  
-+  recontrack = callPackage ../development/python-modules/recontrack { };
-+
-   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
- 
-   rectangle-packer = callPackage ../development/python-modules/rectangle-packer { };
+   recontrack = callPackage ../development/python-modules/recontrack { };
