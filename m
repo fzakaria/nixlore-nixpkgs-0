@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index-unwrapped: add meta.mainProgram
-Date: Sun, 11 Jan 2026 02:09:39 +0000
-Message-ID: <478902.merged.1768097379@nixpkgs.nixlore.dev>
-In-Reply-To: <478902@nixpkgs.nixlore.dev>
-References: <478902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.211.1 -> 0.300.3
+Date: Sun, 11 Jan 2026 02:23:38 +0000
+Message-ID: <478712.c3733841615@nixpkgs.nixlore.dev>
+In-Reply-To: <478712@nixpkgs.nixlore.dev>
+References: <478712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478902
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478712#issuecomment-3733841615
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec807f2f2d5bc4fb83d4cc5fce7d934d1616da4.
+We're jumping over two minor releases, please add their release note urls to the commit message.
