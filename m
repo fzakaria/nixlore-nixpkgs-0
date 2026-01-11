@@ -1,24 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.posix-waitpid: unbreak
-Date: Sun, 11 Jan 2026 10:25:09 +0000
-Message-ID: <478857.rc2679415690@nixpkgs.nixlore.dev>
-In-Reply-To: <478857.patch.3d9b17a5d7cd@nixpkgs.nixlore.dev>
-References: <478857@nixpkgs.nixlore.dev> <478857.patch.3d9b17a5d7cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-01-04 -> 0-unstable-2026-01-11
+Date: Sun, 11 Jan 2026 10:25:24 +0000
+Message-ID: <478943.c3734365294@nixpkgs.nixlore.dev>
+In-Reply-To: <478943@nixpkgs.nixlore.dev>
+References: <478943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478857#discussion_r2679415690
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478943#issuecomment-3734365294
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1703,6 +1740,20 @@ with haskellLib;
->      (appendPatches [ ./patches/pattern-arrows-add-fix-import.patch ])
->    ];
->  
-> +  # posix-waitpid - Fix CPid constructor import and version bounds
-> +  # Broken since 2011 (GHC 7.4+), marked broken in nixpkgs since 2016
-> +  posix-waitpid = lib.pipe super.posix-waitpid [
+## `nixpkgs-review` result
 
-Is there an upstream issue and or PR that we can link to? If not, can we create one? Would be a shame to just hide a fix like that in Nixpkgs only with no way forward to upstream it, ever.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 478943`
+Commit: [`8fb5d4424828bdd31d4bfdd0aa207d3fd9cfdda4`](https://github.com/NixOS/nixpkgs/commit/8fb5d4424828bdd31d4bfdd0aa207d3fd9cfdda4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fb5d4424828bdd31d4bfdd0aa207d3fd9cfdda4..pull/478943/head))
+Merge: [`af4d0199b3028d03f3c82c0aa9c2ebce7bde3475`](https://github.com/NixOS/nixpkgs/commit/af4d0199b3028d03f3c82c0aa9c2ebce7bde3475)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20893370083
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
