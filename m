@@ -1,19 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djbdns: fix build with gcc15
-Date: Sun, 11 Jan 2026 14:47:28 +0000
-Message-ID: <478924.r3647796311@nixpkgs.nixlore.dev>
-In-Reply-To: <478924@nixpkgs.nixlore.dev>
-References: <478924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
+Date: Sun, 11 Jan 2026 14:47:43 +0000
+Message-ID: <479022.c3734668800@nixpkgs.nixlore.dev>
+In-Reply-To: <479022@nixpkgs.nixlore.dev>
+References: <479022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478924#pullrequestreview-3647796311
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#issuecomment-3734668800
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks, I was just starting to look at this myself yesterday!  :)
-
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+Turns out there was a bigger issue with the module than I first realized; with the latest commit it's again possible to upload attachments/images. Please review.
