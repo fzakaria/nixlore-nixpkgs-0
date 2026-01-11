@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop: 0.101.1 -> 0.101.3
-Date: Sun, 11 Jan 2026 15:14:02 +0000
-Message-ID: <478667.merged.1768144442@nixpkgs.nixlore.dev>
-In-Reply-To: <478667@nixpkgs.nixlore.dev>
-References: <478667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] bilibili-tui: init at 1.0.6
+Date: Sun, 11 Jan 2026 15:14:51 +0000
+Message-ID: <478768.closed.1768144491@nixpkgs.nixlore.dev>
+In-Reply-To: <478768@nixpkgs.nixlore.dev>
+References: <478768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478667
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478768
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4beef0771a003c5f61777f8f3bb103ea003826f.
+Closed without merging.
