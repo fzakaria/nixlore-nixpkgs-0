@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaidan: 0.13.0-unstable-2025-12-25 -> 0.14.0
-Date: Sun, 11 Jan 2026 11:16:26 +0000
-Message-ID: <478807.rc2679451111@nixpkgs.nixlore.dev>
-In-Reply-To: <478807.rc2679318011@nixpkgs.nixlore.dev>
-References: <478807@nixpkgs.nixlore.dev> <478807.rc2679318011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.1 -> 30.2
+Date: Sun, 11 Jan 2026 11:16:57 +0000
+Message-ID: <478769.merged.1768130217@nixpkgs.nixlore.dev>
+In-Reply-To: <478769@nixpkgs.nixlore.dev>
+References: <478769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478807#discussion_r2679451111
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478769
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kaidan/package.nix b/pkgs/by-name/ka/kaidan/package.nix
-> @@ -21,14 +21,14 @@
-> [...]
->  
->    src = fetchFromGitLab {
->      domain = "invent.kde.org";
->      owner = "network";
->      repo = "kaidan";
-> -    rev = "834d89c2115a48188e827089db05a88db5dc1f8f";
-> -    hash = "sha256-o7x6Ib9zL4akzjvz+mSACQHyj2xH6RzoCniumNjK1lw=";
-> +    tag = "v${finalAttrs.version}";
-
-I've dropped `extraArgs = [ "--version=branch" ];` from the script.
+Merged into master as b4262d9cfe384fd40a13954fda8b0a371601b85e.
