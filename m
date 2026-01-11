@@ -1,42 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.gto: modernize
-Date: Sun, 11 Jan 2026 20:23:44 +0000
-Message-ID: <479121.c3735695904@nixpkgs.nixlore.dev>
-In-Reply-To: <479121@nixpkgs.nixlore.dev>
-References: <479121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faugus-launcher: 1.11.8 -> 1.13.9, patch for lsfg-vk
+Date: Sun, 11 Jan 2026 20:27:04 +0000
+Message-ID: <479137.c3735705788@nixpkgs.nixlore.dev>
+In-Reply-To: <479137@nixpkgs.nixlore.dev>
+References: <479137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479121#issuecomment-3735695904
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479137#issuecomment-3735705788
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 479121`
-Commit: `01c728be372df47e981e7d2ab12acedc079c49e6`
+Command: `nixpkgs-review pr 479137`
+Commit: [`dcfb3c0baf4dd9837efa493518dc6932ec7dd90c`](https://github.com/NixOS/nixpkgs/commit/dcfb3c0baf4dd9837efa493518dc6932ec7dd90c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcfb3c0baf4dd9837efa493518dc6932ec7dd90c..pull/479137/head))
+Merge: [`3b6e0cd2393e396699336ce032224e58e2c8a98e`](https://github.com/NixOS/nixpkgs/commit/3b6e0cd2393e396699336ce032224e58e2c8a98e)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/20901309179
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 1 package built:
 
-- dvc (python313Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python313Packages.dvc.dist)
-- python313Packages.dvc-hdfs
-- python313Packages.dvc-hdfs.dist
-- python313Packages.dvclive
-- python313Packages.dvclive.dist
-- python313Packages.gto
-- python313Packages.gto.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python314Packages.gto
-- python314Packages.gto.dist
+- faugus-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
