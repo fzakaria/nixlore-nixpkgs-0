@@ -1,17 +1,29 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renovate: 42.71.0 -> 42.76.4
-Date: Sun, 11 Jan 2026 15:36:18 +0000
-Message-ID: <478736.r3647918791@nixpkgs.nixlore.dev>
-In-Reply-To: <478736@nixpkgs.nixlore.dev>
-References: <478736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twinejs: init at 2.11.1
+Date: Sun, 11 Jan 2026 15:38:30 +0000
+Message-ID: <478865.rc2679750969@nixpkgs.nixlore.dev>
+In-Reply-To: <478865.patch.c73a67fbd468@nixpkgs.nixlore.dev>
+References: <478865@nixpkgs.nixlore.dev> <478865.patch.c73a67fbd468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478736#pullrequestreview-3647918791
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478865#discussion_r2679750969
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tw/twinejs/package.nix b/pkgs/by-name/tw/twinejs/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  autoPatchelfHook,
+> +}:
+> +let
+> +  inherit (stdenv.hostPlatform) system;
+> +  pname = "twinejs";
+> +  version = "2.11.1";
+> +  meta = {
+> +    description = "Twine, a tool for telling interactive, nonlinear stories";
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+```suggestion
+    description = "Tool for telling interactive, nonlinear stories";
+```
