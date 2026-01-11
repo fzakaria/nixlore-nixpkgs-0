@@ -1,15 +1,31 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daemontools: fix build with gcc15
-Date: Sun, 11 Jan 2026 14:27:13 +0000
-Message-ID: <478921.merged.1768141633@nixpkgs.nixlore.dev>
-In-Reply-To: <478921@nixpkgs.nixlore.dev>
-References: <478921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.1.4 -> 26.1.6
+Date: Sun, 11 Jan 2026 14:29:04 +0000
+Message-ID: <479029.c3734640095@nixpkgs.nixlore.dev>
+In-Reply-To: <479029@nixpkgs.nixlore.dev>
+References: <479029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478921
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479029#issuecomment-3734640095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e5556ea7f580feb291a1e46496c9b835ce01f30.
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
