@@ -1,55 +1,89 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sonarr: conditionally provision required directories with StateDirectory
-Date: Sun, 11 Jan 2026 21:09:04 +0000
-Message-ID: <479148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sonarr: conditionally provision required directories with StateDirectory
+Date: Sun, 11 Jan 2026 21:09:05 +0000
+Message-ID: <479148.patch.1636693d94e0@nixpkgs.nixlore.dev>
+In-Reply-To: <479148@nixpkgs.nixlore.dev>
+References: <479148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479148/commits/1636693d94e0fd0cd1b2c4207a308ed33214c631
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently only the `sonarr` user can access anything in `services.sonarr.dataDir`. So even if you give an other user the `sonarr` group they still can't access anything. The reason i want to be able to traverse the directory is so that i can scrape the logs with Grafana Alloy.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../modules/services/misc/servarr/sonarr.nix  | 34 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479148
-base-commit: 1476ed8b4b4730cd8517d9f1576327e9742c1be6
+diff --git a/nixos/modules/services/misc/servarr/sonarr.nix b/nixos/modules/services/misc/servarr/sonarr.nix
+index 9918c9da28f5..94c7c21a4281 100644
+--- a/nixos/modules/services/misc/servarr/sonarr.nix
++++ b/nixos/modules/services/misc/servarr/sonarr.nix
+@@ -17,7 +17,12 @@ in
+       dataDir = lib.mkOption {
+         type = lib.types.str;
+         default = "/var/lib/sonarr/.config/NzbDrone";
+-        description = "The directory where Sonarr stores its data files.";
++        description = ''
++          The Sonarr home directory used to store all data. If left as the default value
++          this directory will automatically be created before the Sonarr server starts, otherwise
++          you are responsible for ensuring the directory exists with appropriate ownership
++          and permissions.
++        '';
+       };
+ 
+       openFirewall = lib.mkOption {
+@@ -35,13 +40,29 @@ in
+       user = lib.mkOption {
+         type = lib.types.str;
+         default = "sonarr";
+-        description = "User account under which Sonaar runs.";
++        description = ''
++          User account under which Sonarr runs.";
++
++          ::: {.note}
++          If left as the default value this user will automatically be created
++          on system activation, otherwise you are responsible for
++          ensuring the user exists before the Sonarr service starts.
++          :::
++        '';
+       };
+ 
+       group = lib.mkOption {
+         type = lib.types.str;
+         default = "sonarr";
+-        description = "Group under which Sonaar runs.";
++        description = ''
++          Group account under which Sonarr runs.
++
++          ::: {.note}
++          If left as the default value this group will automatically be created
++          on system activation, otherwise you are responsible for
++          ensuring the group exists before the Sonarr service starts.
++          :::
++        '';
+       };
+ 
+       package = lib.mkPackageOption pkgs "sonarr" { };
+@@ -49,10 +70,6 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    systemd.tmpfiles.rules = [
+-      "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
+-    ];
+-
+     systemd.services.sonarr = {
+       description = "Sonarr";
+       after = [ "network.target" ];
+@@ -69,6 +86,9 @@ in
+           "-data=${cfg.dataDir}"
+         ];
+         Restart = "on-failure";
++      }
++      // lib.optionalAttrs (cfg.dataDir == "/var/lib/sonarr/.config/NzbDrone") {
++        StateDirectory = "sonarr";
+       };
+     };
+ 
