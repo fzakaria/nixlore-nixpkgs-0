@@ -1,31 +1,29 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Sun, 11 Jan 2026 20:10:59 +0000
-Message-ID: <475836.rc2680195687@nixpkgs.nixlore.dev>
-In-Reply-To: <475836.rc2656252085@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev> <475836.rc2656252085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: init at 0.4.5
+Date: Sun, 11 Jan 2026 20:13:10 +0000
+Message-ID: <475728.rc2680199103@nixpkgs.nixlore.dev>
+In-Reply-To: <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
+References: <475728@nixpkgs.nixlore.dev> <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2680195687
-X-GitHub-Login: eliasvasylenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2680199103
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-> @@ -302,24 +302,11 @@ in
+> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
+> @@ -0,0 +1,164 @@
 > [...]
-> -              else
-> -                {
-> -                  LoadCredential = [ "radicle:${cfg.privateKeyFile}" ];
-> -                  BindReadOnlyPaths = [
-> -                    "/run/credentials/radicle-node.service/radicle:${env.RAD_HOME}/keys/radicle"
-> -                  ];
-> -                };
-> +              (utils.systemdUtils.types.credentialConfig {
+> +  qt6,
+> +  gtk3,
+> +  gobject-introspection,
+> +}:
+> +
+> +let
+> +  libptrscanBinary = fetchzip {
+> +    url = "https://github.com/kekeimiku/PointerSearcher-X/releases/download/v0.7.4-dylib/libptrscan_pince-x86_64-unknown-linux-gnu.tar.gz";
 
-Systemd config for systemd.exec seems to use ID/name almost interchangeably, saying things like "takes a textual ID to use as name" and "If the file system path is omitted it is chosen identical to the credential name"...
+~~It's quite weird to use a binary that's uploaded to a different repository with a different version scheme. That repository is also marked archived, so it doesn't seem like the binaries will be maintained there...~~
 
-Since it describes the syntax as `ID[:PATH],` I thought maybe ID was more appropriate in this context, but honestly I'm not sure if the distinction is meaningful. Happy to just go back to "name".
-
-But sure, I agree that it is nicer to have this as a submodule option rather than trying to parse it out of the string. Since everyone seems to be onboard with breaking backwards compat I'll try it that way round.
+Ah, it's a dependency. Still, it doesn't look very great that upstream handles it like this...
