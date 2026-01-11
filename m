@@ -1,17 +1,15 @@
-From: "danielrolls" <danielrolls@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.posix-waitpid: unbreak
-Date: Sun, 11 Jan 2026 11:02:16 +0000
-Message-ID: <478857.c3734403300@nixpkgs.nixlore.dev>
-In-Reply-To: <478857@nixpkgs.nixlore.dev>
-References: <478857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdncheck: 1.2.17 -> 1.2.18
+Date: Sun, 11 Jan 2026 11:02:37 +0000
+Message-ID: <478894.merged.1768129357@nixpkgs.nixlore.dev>
+In-Reply-To: <478894@nixpkgs.nixlore.dev>
+References: <478894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478857#issuecomment-3734403300
-X-GitHub-Login: danielrolls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther, the original Hackage package has no repo and hasn't been updated since 2010. However, there's a fork at https://github.com/GaloisInc/posix-waitpid which already has this fix.
-
-We could switch to the fork if preferred.
+Merged into master as 73967e675798ae75ff1deffbe70d4dec338e354a.
