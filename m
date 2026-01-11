@@ -1,19 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad-unstable: fix version number
-Date: Sun, 11 Jan 2026 13:16:28 +0000
-Message-ID: <478887.r3647678651@nixpkgs.nixlore.dev>
-In-Reply-To: <478887@nixpkgs.nixlore.dev>
-References: <478887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove secshell team due to external membership
+Date: Sun, 11 Jan 2026 13:16:48 +0000
+Message-ID: <479021.c3734546972@nixpkgs.nixlore.dev>
+In-Reply-To: <479021@nixpkgs.nixlore.dev>
+References: <479021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478887#pullrequestreview-3647678651
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479021#issuecomment-3734546972
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-ok for me, but does this satisfy the nixpkgs convention?
-
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+not sure if we also should revert
+https://github.com/NixOS/nixpkgs/commit/13eec306d95c44436b6ec6099e6395b70a715739
+https://github.com/NixOS/nixpkgs/commit/7b912d4ac18fac5ce4b3a51d6b4960278721131f
