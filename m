@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.garth: 0.5.20 -> 0.5.21
-Date: Sun, 11 Jan 2026 19:30:00 +0000
-Message-ID: <479058.r3648362313@nixpkgs.nixlore.dev>
-In-Reply-To: <479058@nixpkgs.nixlore.dev>
-References: <479058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] direwolf-unstable: 1.8.1-unstable-2026-01-03 -> 1.8.1-unstable-2026-01-08
+Date: Sun, 11 Jan 2026 19:31:03 +0000
+Message-ID: <479116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479058#pullrequestreview-3648362313
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479116
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #479006.
 
-Change looks good to me.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479116
+base-commit: 78b8c93a3654ac362c62afff4f0dfee1e82a0135
