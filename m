@@ -1,15 +1,17 @@
-From: "bwolf" <bwolf@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-gtk: 100% cpu usage and no print-dialog shown
-Date: Sun, 11 Jan 2026 23:05:38 +0000
-Message-ID: <477826.c3736250968@nixpkgs.nixlore.dev>
-In-Reply-To: <477826@nixpkgs.nixlore.dev>
-References: <477826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.smolagents: 1.21.3 -> 1.23.0; fix python3.14 build
+Date: Sun, 11 Jan 2026 23:12:08 +0000
+Message-ID: <477978.c3736271464@nixpkgs.nixlore.dev>
+In-Reply-To: <477978@nixpkgs.nixlore.dev>
+References: <477978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477826#issuecomment-3736250968
-X-GitHub-Login: bwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477978#issuecomment-3736271464
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my side this bug can be closed.
+> Thanks! Looks good, one more minor thing: the first finalAttrs commit is empty after the rebase, could be dropped.
+
+@gepbird done.
