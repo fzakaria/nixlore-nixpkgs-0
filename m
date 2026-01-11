@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accelerate: skip failing test on aarch64-linux
-Date: Sun, 11 Jan 2026 22:01:37 +0000
-Message-ID: <479141.r3648630330@nixpkgs.nixlore.dev>
-In-Reply-To: <479141@nixpkgs.nixlore.dev>
-References: <479141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0s: init at 1.35.2+k0s.0
+Date: Sun, 11 Jan 2026 22:02:50 +0000
+Message-ID: <479140.c3736045281@nixpkgs.nixlore.dev>
+In-Reply-To: <479140@nixpkgs.nixlore.dev>
+References: <479140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479141#pullrequestreview-3648630330
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479140#issuecomment-3736045281
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+@twz123 I see you use binary file on your PR, on my side i can build from source and when i test few commands, it works well. I don't know if another things is required. Otherwise, i can migrate to your implementation with binary file
