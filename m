@@ -1,13 +1,13 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 40.0.0 -> 40.0.1
-Date: Sun, 11 Jan 2026 21:53:44 +0000
-Message-ID: <479157.closed.1768168424@nixpkgs.nixlore.dev>
-In-Reply-To: <479157@nixpkgs.nixlore.dev>
-References: <479157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update flannel rbac
+Date: Sun, 11 Jan 2026 21:54:39 +0000
+Message-ID: <479159.closed.1768168479@nixpkgs.nixlore.dev>
+In-Reply-To: <479159@nixpkgs.nixlore.dev>
+References: <479159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479157
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
