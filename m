@@ -1,27 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: find required deps for a parser
-Date: Sun, 11 Jan 2026 22:16:28 +0000
-Message-ID: <478853.rc2680399510@nixpkgs.nixlore.dev>
-In-Reply-To: <478853.rc2679558537@nixpkgs.nixlore.dev>
-References: <478853@nixpkgs.nixlore.dev> <478853.rc2679558537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pgmpy: 1.0.0-unstable-2025-12-20 -> 1.0.0
+Date: Sun, 11 Jan 2026 22:18:52 +0000
+Message-ID: <478966.c3736092881@nixpkgs.nixlore.dev>
+In-Reply-To: <478966@nixpkgs.nixlore.dev>
+References: <478966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478853#discussion_r2680399510
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478966#issuecomment-3736092881
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -87,6 +87,20 @@ let
-> [...]
-> +          name:
-> +          if lib.hasAttr name builtGrammars then
-> +            # in upstream, grammars and queries are in a single table,
-> +            # so `requires` field points to either parsers or queries
-> +            grammarToPlugin builtGrammars.${name}
-> +          else
-> +            queries.${name}
-> +        ))
-
-Well, not really, I was thinking of doing it in the update script
+@sarahec usually you have to leave open the PR and mark it as draft otherwise the bot will reopen a PR.
