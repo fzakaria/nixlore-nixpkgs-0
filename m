@@ -1,15 +1,18 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] carapace: 1.3.3 -> 1.4.1
-Date: Fri, 02 Jan 2026 21:51:50 +0000
-Message-ID: <433904.closed.1767390710@nixpkgs.nixlore.dev>
-In-Reply-To: <433904@nixpkgs.nixlore.dev>
-References: <433904@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libgda5
+Date: Sun, 11 Jan 2026 02:51:14 +0000
+Message-ID: <433945.c3733867689@nixpkgs.nixlore.dev>
+In-Reply-To: <433945@nixpkgs.nixlore.dev>
+References: <433945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433904
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433945#issuecomment-3733867689
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in these PRs:
+ 
+- unstable: https://nixpk.gs/pr-tracker.html?pr=478754
+- 25.11: https://nixpk.gs/pr-tracker.html?pr=478905
