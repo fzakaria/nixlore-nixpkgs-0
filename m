@@ -1,20 +1,27 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commit-notifier: init at 0-unstable-2026-01-10
-Date: Sun, 11 Jan 2026 09:30:23 +0000
-Message-ID: <478284.c3734299797@nixpkgs.nixlore.dev>
-In-Reply-To: <478284@nixpkgs.nixlore.dev>
-References: <478284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fleet: init module
+Date: Sun, 11 Jan 2026 09:40:09 +0000
+Message-ID: <478440.rc2679386351@nixpkgs.nixlore.dev>
+In-Reply-To: <478440.rc2679021162@nixpkgs.nixlore.dev>
+References: <478440@nixpkgs.nixlore.dev> <478440.rc2679021162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478284#issuecomment-3734299797
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478440#discussion_r2679386351
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure if this falls under: to small and not significant enough, I kinda feel it could
+> diff --git a/nixos/modules/services/misc/fleet.nix b/nixos/modules/services/misc/fleet.nix
+> @@ -0,0 +1,239 @@
+> [...]
+> +    services.fleet.settings = {
+> +      mysql = lib.mkIf cfg.createDatabaseLocally {
+> +        protocol = "unix";
+> +        address = "/run/mysqld/mysqld.sock";
+> +      };
+> +
+> +      redis = lib.mkIf cfg.createRedisLocally {
+> +        address = "localhost:${toString config.services.redis.servers.fleet.port}";
 
-Some people use it.
-https://github.com/search?q=commit-notifier+language%3ANix&type=code
-
-It’s fairly widely used in the ~2,000 member group https://t.me/nixos_zhcn.
+Not as of currently, made an issue upstream for it a few days ago. https://github.com/fleetdm/fleet/issues/37980
