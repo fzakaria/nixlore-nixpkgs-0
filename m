@@ -1,40 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden: 1.35.1 -> 1.35.2
-Date: Sun, 11 Jan 2026 15:21:44 +0000
-Message-ID: <479055.patch.5439e79e3a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vaultwarden.webvault: 2025.12.1.0 -> 2025.12.1.1
+Date: Sun, 11 Jan 2026 15:21:45 +0000
+Message-ID: <479055.patch.34a8281d99dd@nixpkgs.nixlore.dev>
 In-Reply-To: <479055@nixpkgs.nixlore.dev>
 References: <479055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479055/commits/5439e79e3a1eb768ab11e950f0603642e56b24d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479055/commits/34a8281d99dd29276d2495238c9dbe395a5ce74c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.2
-(cherry picked from commit 4606731f037fcaf01461ce0ee5da728bbfe0e512)
+Diff: https://github.com/vaultwarden/vw_web_builds/compare/v2025.12.1.0...v2025.12.1.1
+(cherry picked from commit 8ca7a21571fb4644f3adbbfd3a4272662cbc4353)
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 4 ++--
+ pkgs/by-name/va/vaultwarden/webvault.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index 76dc7a02bfbf..3c208001af04 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -19,13 +19,13 @@ in
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index 4e4d9179bc13..ee9437612353 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -10,13 +10,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.35.1";
-+  version = "1.35.2";
+ buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+-  version = "2025.12.1.0";
++  version = "2025.12.1.1";
  
    src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     tag = version;
--    hash = "sha256-Lp3BDObJItscI1ifx8kFScSCaOajQMycYgGfpjVTL8I=";
-+    hash = "sha256-3/Wpn84QHTQ8yoj4lR2J8iUj39elg9CKP4lkQjDVVT4=";
+     owner = "vaultwarden";
+     repo = "vw_web_builds";
+     tag = "v${version}";
+-    hash = "sha256-s2PTB6ABN2qubwAjqWvO9jXndQxIHlI3qoTFBCRw8iU=";
++    hash = "sha256-/T0UPxGITxmTxl07NYufDnVat6EIC28oD+PEmmGaXXI=";
    };
  
-   cargoHash = "sha256-XqZOy84L6Spzd1NZf4CzZsdhDhrYNoQGToad4giFJR8=";
+   npmDepsHash = "sha256-tM+jAhM+/QB+o6wNJJMSZ/HTcWnPR0DyYItdhlVVyc4=";
