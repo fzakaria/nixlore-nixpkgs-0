@@ -1,154 +1,212 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python313Packages.flowsint-core: init at 1.0.0
-Date: Sun, 11 Jan 2026 21:54:56 +0000
-Message-ID: <479162.patch.4f322a334c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] sherlock: move to pyhon3Packages
+Date: Sun, 11 Jan 2026 21:54:57 +0000
+Message-ID: <479162.patch.f8e12698de74@nixpkgs.nixlore.dev>
 In-Reply-To: <479162@nixpkgs.nixlore.dev>
 References: <479162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/4f322a334c3bee98c5d0b83ec21b30c3e5daf17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/f8e12698de74e3402ebf1752fe40e48dcd8759e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Core utilities and base classes for flowsint modules
-
-https://github.com/reconurge/flowsint/blob/main/flowsint-core
 ---
- .../python-modules/flowsint-core/default.nix  | 112 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 114 insertions(+)
- create mode 100644 pkgs/development/python-modules/flowsint-core/default.nix
+ pkgs/by-name/sh/sherlock/package.nix          | 86 +------------------
+ .../sherlock-project/default.nix              | 81 +++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 84 insertions(+), 85 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sherlock-project/default.nix
 
-diff --git a/pkgs/development/python-modules/flowsint-core/default.nix b/pkgs/development/python-modules/flowsint-core/default.nix
+diff --git a/pkgs/by-name/sh/sherlock/package.nix b/pkgs/by-name/sh/sherlock/package.nix
+index b8a8afc5c921..90fd19733661 100644
+--- a/pkgs/by-name/sh/sherlock/package.nix
++++ b/pkgs/by-name/sh/sherlock/package.nix
+@@ -1,85 +1 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  python3,
+-}:
+-
+-python3.pkgs.buildPythonApplication (finalAttrs: {
+-  pname = "sherlock";
+-  version = "0.16.0-unstable-2026-05-09";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "sherlock-project";
+-    repo = "sherlock";
+-    rev = "206068dc7842665130c87e16e1535572d3d1a907";
+-    hash = "sha256-QM0vHvZ1w9FtM0bGPGvMhhobPKOGQNPacVWB0caoPTw=";
+-  };
+-
+-  patches = [
+-    # Avoid hardcoding sherlock
+-    ./fix-sherlock-bin-test.patch
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace tests/sherlock_interactives.py \
+-      --replace-fail @sherlockBin@ "$out/bin/sherlock"
+-    substituteInPlace sherlock_project/__init__.py \
+-      --replace-fail "__version__     = get_version()" "__version__ = \"${finalAttrs.version}\""
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  dependencies = with python3.pkgs; [
+-    certifi
+-    colorama
+-    openpyxl
+-    pandas
+-    pysocks
+-    requests
+-    requests-futures
+-    stem
+-    torrequest
+-    tomli
+-  ];
+-
+-  build-system = with python3.pkgs; [
+-    poetry-core
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/share
+-    cp -R ./sherlock_project $out/share
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    makeWrapper ${python3.interpreter} $out/bin/sherlock \
+-      --add-flags "-m" \
+-      --add-flags "sherlock_project" \
+-      --prefix PYTHONPATH : "$PYTHONPATH:$out/share"
+-  '';
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    rstr
+-    pytestCheckHook
+-    jsonschema
+-  ];
+-
+-  disabledTestMarks = [
+-    # tests require internet access
+-    "online"
+-  ];
+-
+-  meta = {
+-    homepage = "https://sherlockproject.xyz/";
+-    description = "Hunt down social media accounts by username across social networks";
+-    license = lib.licenses.mit;
+-    mainProgram = "sherlock";
+-    maintainers = with lib.maintainers; [ applePrincess ];
+-  };
+-})
++{ python3Packages }: with python3Packages; toPythonApplication sherlock-project
+diff --git a/pkgs/development/python-modules/sherlock-project/default.nix b/pkgs/development/python-modules/sherlock-project/default.nix
 new file mode 100644
-index 000000000000..f86fa2e9546f
+index 000000000000..e492af333a9c
 --- /dev/null
-+++ b/pkgs/development/python-modules/flowsint-core/default.nix
-@@ -0,0 +1,112 @@
++++ b/pkgs/development/python-modules/sherlock-project/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
-+  alembic,
-+  asyncpg,
-+  bcrypt,
 +  buildPythonPackage,
-+  celery,
-+  cryptography,
-+  docker,
-+  fastapi,
++  certifi,
++  colorama,
 +  fetchFromGitHub,
-+  #flowsint-enrichers,
-+  flowsint,
-+  flowsint-types,
-+  neo4j,
-+  networkx,
++  jsonschema,
++  nix-update-script,
 +  openpyxl,
-+  passlib,
-+  phonenumbers,
++  pandas,
 +  poetry-core,
-+  psycopg2,
-+  pydantic,
-+  pytest-asyncio,
++  pysocks,
 +  pytestCheckHook,
-+  python-dotenv,
-+  python-jose,
-+  python-multipart,
-+  redis,
++  requests-futures,
 +  requests,
-+  sqlalchemy,
-+  sse-starlette,
++  rstr,
++  stem,
++  tomli,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "flowsint-core";
++  pname = "sherlock-project";
++  version = "0.16.0-unstable-2026-05-09";
 +  pyproject = true;
 +
-+  inherit (flowsint) src version;
++  __structuredAttrs = true;
 +
-+  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
++  src = fetchFromGitHub {
++    owner = "sherlock-project";
++    repo = "sherlock";
++    rev = "206068dc7842665130c87e16e1535572d3d1a907";
++    hash = "sha256-QM0vHvZ1w9FtM0bGPGvMhhobPKOGQNPacVWB0caoPTw=";
++  };
 +
-+  pythonRelaxDeps = [
-+    "alembic"
-+    "bcrypt"
-+    "cryptography"
-+    "neo4j"
-+    "networkx"
-+    "redis"
-+    "sse-starlette"
-+  ];
-+
-+  pythonRemoveDeps = [
-+    # Circular dependency
-+    "flowsint-enrichers"
-+    "psycopg2-binary"
-+  ];
++  postPatch = ''
++    substituteInPlace sherlock_project/__init__.py \
++      --replace-fail "__version__     = get_version()" "__version__ = \"${finalAttrs.version}\""
++  '';
 +
 +  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    alembic
-+    asyncpg
-+    bcrypt
-+    celery
-+    cryptography
-+    docker
-+    flowsint-types
-+    neo4j
-+    networkx
++    certifi
++    colorama
 +    openpyxl
-+    passlib
-+    phonenumbers
-+    psycopg2
-+    pydantic
-+    python-dotenv
-+    python-jose
-+    python-multipart
-+    redis
++    pandas
++    pysocks
 +    requests
-+    sqlalchemy
-+    sse-starlette
-+  ]
-+  ++ passlib.optional-dependencies.bcrypt
-+  ++ pydantic.optional-dependencies.email
-+  ++ python-jose.optional-dependencies.cryptography;
++    requests-futures
++    stem
++    tomli
++  ];
 +
 +  nativeCheckInputs = [
-+    fastapi
-+    pytest-asyncio
++    jsonschema
 +    pytestCheckHook
++    rstr
 +  ];
 +
-+  env.AUTH_SECRET = "Test";
-+  env.REDIS_URL = "redis://localhost";
-+
-+  pythonImportsCheck = [ "flowsint_core" ];
-+
-+  disabledTestPaths = [
-+    # Test requires Neo4j
-+    "tests/enrichers/test_enricher_base_simplified_api.py"
-+    "tests/test_enricher_base_simplified_api.py"
-+    "tests/vault/test_enricher_vault_integration.py"
++  disabledTestMarks = [
++    # Tests require internet access
++    "online"
 +  ];
++
++  pythonImportsCheck = [ "sherlock_project" ];
++
++  preCheck = ''
++    export PATH="$PATH:$out/bin";
++  '';
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Core utilities and base classes for flowsint modules";
-+    homepage = "https://github.com/reconurge/flowsint/blob/main/flowsint-core";
-+    changelog = "https://github.com/reconurge/flowsint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
++    description = "Hunt down social media accounts by username across social networks";
++    homepage = "https://github.com/sherlock-project/sherlock";
++    changelog = "https://github.com/sherlock-project/sherlock/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ applePrincess ];
++    mainProgram = "sherlock";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1008f4c3fe83..d5fdb7095b1e 100644
+index d5fdb7095b1e..440f2411303d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5902,6 +5902,8 @@ self: super: with self; {
+@@ -17974,6 +17974,8 @@ self: super: with self; {
  
-   flowmc = callPackage ../development/python-modules/flowmc { };
+   shellingham = callPackage ../development/python-modules/shellingham { };
  
-+  flowsint-core = callPackage ../development/python-modules/flowsint-core { };
++  sherlock-project = callPackage ../development/python-modules/sherlock-project { };
 +
-   flowsint-types = callPackage ../development/python-modules/flowsint-types { };
- 
-   fluent-logger = callPackage ../development/python-modules/fluent-logger { };
+   sherpa-onnx = callPackage ../development/python-modules/sherpa-onnx {
+     sherpa-onnx = pkgs.sherpa-onnx.override {
+       python3Packages = self;
