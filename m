@@ -1,49 +1,52 @@
 From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] waywall: 0-unstable-2025-08-03 -> 0.2025.12.20
-Date: Sun, 11 Jan 2026 16:22:37 +0000
-Message-ID: <479079.patch.f73003595574@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] waywall: add wrapper with xwayland
+Date: Sun, 11 Jan 2026 16:22:38 +0000
+Message-ID: <479079.patch.dfb99f975f79@nixpkgs.nixlore.dev>
 In-Reply-To: <479079@nixpkgs.nixlore.dev>
 References: <479079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479079/commits/f730035955747adb1dc135db723a8e5ead28e5da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479079/commits/dfb99f975f79ed216b2980e818826d8a00e96d1f
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d7798e59a2290c142ad1e070dfe6f147ceb074a)
+this is required for waywall to launch an xwayland instance, for example
+to be able to use Ninjabrain-Bot
+
+(cherry picked from commit 764b73813c5c29f3bd7d438adec204fb9ee54e9d)
 ---
- pkgs/by-name/wa/waywall/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/wa/waywall/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/wa/waywall/package.nix b/pkgs/by-name/wa/waywall/package.nix
-index 516278c5b3ad..597692add9a1 100644
+index 597692add9a1..8eaf30bbfed6 100644
 --- a/pkgs/by-name/wa/waywall/package.nix
 +++ b/pkgs/by-name/wa/waywall/package.nix
-@@ -15,15 +15,15 @@
-   xorg,
-   xwayland,
- }:
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "waywall";
--  version = "0-unstable-2025-08-03";
-+  version = "0.2025.12.20";
- 
-   src = fetchFromGitHub {
-     owner = "tesselslate";
-     repo = "waywall";
--    rev = "d77f51926a203b7ddfe095971e7c6c740dad0ffc";
--    hash = "sha256-ev/A5ksqmWz6hpwUIoxg2k9BwzE4BNCZO4tpXq790zo=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-sGb/dxXBlzXBvv2IWjgwSE8WM5qB04mYATl0uhSozMQ=";
+@@ -6,6 +6,7 @@
+   libspng,
+   libxkbcommon,
+   luajit,
++  makeWrapper,
+   meson,
+   ninja,
+   pkg-config,
+@@ -27,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
    nativeBuildInputs = [
-@@ -68,4 +68,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.linux;
-     mainProgram = "waywall";
-   };
--}
-+})
++    makeWrapper
+     meson
+     ninja
+     pkg-config
+@@ -49,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     install -Dm755 waywall/waywall -t $out/bin
+ 
++    wrapProgram $out/bin/waywall \
++      --prefix PATH : ${lib.makeBinPath [ xwayland ]}
++
+     runHook postInstall
+   '';
+ 
