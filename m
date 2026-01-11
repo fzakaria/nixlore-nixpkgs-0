@@ -1,56 +1,108 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nuitka: 2.8.10 -> 4.1.2
-Date: Sun, 11 Jan 2026 10:17:25 +0000
-Message-ID: <478976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nuitka: 2.8.10 -> 4.1.2
+Date: Sun, 11 Jan 2026 10:17:26 +0000
+Message-ID: <478976.patch.3ec65b00fd09@nixpkgs.nixlore.dev>
+In-Reply-To: <478976@nixpkgs.nixlore.dev>
+References: <478976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478976/commits/3ec65b00fd09cc7d618623212d7ddcd9fd8af9aa
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-## Things done
-
 Diff: https://github.com/Nuitka/Nuitka/compare/2.8.10...4.1.2
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/nuitka/default.nix         | 50 +++++++++++++------
+ 1 file changed, 34 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478976
-base-commit: 944882ea94f15ed0776e2045f94b93aa77d2de85
+diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+index 268e825b5239..d35704c3dfd2 100644
+--- a/pkgs/development/python-modules/nuitka/default.nix
++++ b/pkgs/development/python-modules/nuitka/default.nix
+@@ -1,35 +1,52 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   isPyPy,
+-  ordered-set,
+-  python,
++  pythonAtLeast,
++
++  # build-system
+   setuptools,
++
++  # dependencies
++  appdirs,
++  jinja2,
++  pyyaml,
++  tqdm,
+   zstandard,
+-  wheel,
++
++  # tests
++  python,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "nuitka";
+-  version = "2.8.10";
++  version = "4.1.2";
+   pyproject = true;
++  __structuredAttrs = true;
++
++  disabled =
++    # Requires CPython
++    isPyPy
++    # Test failures
++    || (pythonAtLeast "3.14");
+ 
+   src = fetchFromGitHub {
+     owner = "Nuitka";
+     repo = "Nuitka";
+-    tag = version;
+-    hash = "sha256-+CevWpYvqY3SX3/QE7SPlbsFtXkdlNTg9m91VtZCHvM=";
++    tag = finalAttrs.version;
++    hash = "sha256-vrXunbaSmiQDCG+9+xZuyod03pJAD3kJ2cdV/ac7CyQ=";
+   };
+ 
+   build-system = [
+     setuptools
+-    wheel
+   ];
+ 
+   dependencies = [
+-    ordered-set
++    appdirs
++    jinja2
++    pyyaml
++    tqdm
+     zstandard
+   ];
+ 
+@@ -43,14 +60,15 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "nuitka" ];
+ 
+-  # Requires CPython
+-  disabled = isPyPy;
+-
+   meta = {
+     description = "Python compiler with full language support and CPython compatibility";
+     license = lib.licenses.asl20;
+     homepage = "https://nuitka.net/";
+-    # never built on darwin since first introduction in nixpkgs
+-    broken = stdenv.hostPlatform.isDarwin;
++    downloadPage = "https://github.com/Nuitka/Nuitka";
++    changelog = "https://nuitka.net/changelog/Changelog.html";
++    badPlatforms = [
++      # never built on darwin since first introduction in nixpkgs
++      lib.systems.inspect.patterns.isDarwin
++    ];
+   };
+-}
++})
