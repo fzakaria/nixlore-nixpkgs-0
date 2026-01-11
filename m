@@ -1,27 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Sun, 11 Jan 2026 16:54:42 +0000
-Message-ID: <479022.rc2679888791@nixpkgs.nixlore.dev>
-In-Reply-To: <479022.rc2679832036@nixpkgs.nixlore.dev>
-References: <479022@nixpkgs.nixlore.dev> <479022.rc2679832036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlTestHook: explicitly set encoding to UTF8
+Date: Sun, 11 Jan 2026 17:04:18 +0000
+Message-ID: <479043.c3735056152@nixpkgs.nixlore.dev>
+In-Reply-To: <479043@nixpkgs.nixlore.dev>
+References: <479043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#discussion_r2679888791
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479043#issuecomment-3735056152
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
-> @@ -116,10 +116,20 @@ in
-> [...]
-> +      environment = {
-> +        # Fix this startup issue:
-> +        #
-> +        #   failed to create modcache index dir: mkdir /var/empty/.cache: read-only file system
-> +        HOME = "/var/lib/homebox";
-> +        # Fix uploading/saving attachments/images:
-> +        # [...] rename /tmp/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed.1889b3d16ab36e22.tmp /var/lib/homebox/data/5f42f81b-e9ad-4495-b6a6-9e9f704db30e/documents/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed: invalid cross-device link" [...]
-> +        TMPDIR = "/var/lib/homebox/tmp";
+A lot of them seem build failures looking at the logs, there is still quite some gcc15 fallout on master. I looked quickly at the fails and didn't see any obvious postgres fallout but it's quite hard to tell.
 
-The latest commit wipes TMPDIR in preStart.
+Edit: oh the dist packages. I really have no clue...
+
+Maybe related to https://github.com/Mic92/nixpkgs-review/issues/484?
