@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Smephite" <Smephite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subunit: 1.4.2 -> 1.4.5
-Date: Sun, 11 Jan 2026 02:39:00 +0000
-Message-ID: <465420.merged.1768099140@nixpkgs.nixlore.dev>
-In-Reply-To: <465420@nixpkgs.nixlore.dev>
-References: <465420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: add option to retrieve generated config file
+Date: Sun, 11 Jan 2026 16:28:28 +0000
+Message-ID: <465448.c3734955827@nixpkgs.nixlore.dev>
+In-Reply-To: <465448@nixpkgs.nixlore.dev>
+References: <465448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465448#issuecomment-3734955827
+X-GitHub-Login: Smephite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c50fdc1a43dd710ba62b0f74c3acd0ff8cac7d1.
+Doesn't this change overwrite any settings changed in `services.headscale.settings`?
+I feel the approach in #478692 (which is a duplicate of this) seems more reasonable, setting the configPath to be null or path and overwriting it only if set (which is not by default).
+
+I think the previous comment of changing 661 to `cfg.configFile` is what is breaking this actually. It should remain `configFile`, but I am still not convinced this is the most elegant solution.
