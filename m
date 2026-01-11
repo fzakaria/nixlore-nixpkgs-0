@@ -1,26 +1,55 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-adb-sync: init at 1.4.0
-Date: Sun, 11 Jan 2026 06:03:34 +0000
-Message-ID: <478934.r3647440416@nixpkgs.nixlore.dev>
-In-Reply-To: <478934@nixpkgs.nixlore.dev>
-References: <478934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xray-exporter: init at 0.1.9
+Date: Sun, 11 Jan 2026 06:16:45 +0000
+Message-ID: <478936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478934#pullrequestreview-3647440416
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478936
+X-GitHub-Login: jqqqqqqqqqq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+xray exporter is a prometheus exporter for xray, a proxy app for uncensorship. Previously I have ported [v2ray-exporter](https://github.com/NixOS/nixpkgs/pull/130149), but it has not been updated for years, and it causes bug in latest version of xray. I'm not planning to add myself to maintainers since this package may not be updated at all like v2ray-exporter after I port it in, but I still need to port it because adding it outside nixpkgs takes a lot of effort as prometheus exporters have complex configurations in nixpkgs that is hard to monkeypatch. If there is another version update, I'll consider making myself maintainer of it.
 
-This PR adds a new package `better-adb-sync` version 1.4.0 to nixpkgs, which is an rsync-like tool for synchronizing files between a computer and an Android device via ADB (Android Debug Bridge).
+## Things done
 
-**Changes:**
-- Added new package definition for better-adb-sync at version 1.4.0
-- Configured the package to use setuptools build system
-- Ensured adb binary from android-tools is available in PATH via wrapper
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478936
+base-commit: d0ecf6fe9188b967666a76e64b65401dba82ab88
