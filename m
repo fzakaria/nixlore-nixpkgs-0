@@ -1,52 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cariddi: migrate to finalAttrs
-Date: Sun, 11 Jan 2026 17:12:07 +0000
-Message-ID: <479095.patch.08ba954e7223@nixpkgs.nixlore.dev>
-In-Reply-To: <479095@nixpkgs.nixlore.dev>
-References: <479095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.mayavi: remove superfluous disabled
+Date: Sun, 11 Jan 2026 17:15:23 +0000
+Message-ID: <479096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479095/commits/08ba954e7223d5bd0726150a8ae6af898942c747
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479096
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cariddi/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ca/cariddi/package.nix b/pkgs/by-name/ca/cariddi/package.nix
-index 4612831933bc..518bdc61478c 100644
---- a/pkgs/by-name/ca/cariddi/package.nix
-+++ b/pkgs/by-name/ca/cariddi/package.nix
-@@ -4,14 +4,14 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "cariddi";
-   version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "edoardottt";
-     repo = "cariddi";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ULeG+TmpRbHT+GsEuEsSSCzlOwRzDzUZmPZNN7KZdrA=";
-   };
- 
-@@ -25,9 +25,9 @@ buildGoModule rec {
-   meta = {
-     description = "Crawler for URLs and endpoints";
-     homepage = "https://github.com/edoardottt/cariddi";
--    changelog = "https://github.com/edoardottt/cariddi/releases/tag/v${version}";
--    license = with lib.licenses; [ gpl3Plus ];
-+    changelog = "https://github.com/edoardottt/cariddi/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "cariddi";
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479096
+base-commit: 4d113fe1f7bb454435a5cabae6cd283e64191bb7
