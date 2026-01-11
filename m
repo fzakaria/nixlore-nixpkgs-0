@@ -1,17 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Sun, 11 Jan 2026 16:27:19 +0000
-Message-ID: <479022.r3647999173@nixpkgs.nixlore.dev>
-In-Reply-To: <479022@nixpkgs.nixlore.dev>
-References: <479022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/ctrl-os: handle team with external membership
+Date: Sun, 11 Jan 2026 16:28:56 +0000
+Message-ID: <478793.c3734957016@nixpkgs.nixlore.dev>
+In-Reply-To: <478793@nixpkgs.nixlore.dev>
+References: <478793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#pullrequestreview-3647999173
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478793#issuecomment-3734957016
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think both of these issues have better solutions, however I've not been able to find the actual root causes, to fix them, so maybe this is the currently best solution. I'd love a second opinion @Swarsel
+Made all requested changes, please have a look :)
