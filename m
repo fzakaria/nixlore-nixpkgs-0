@@ -1,56 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "IdaCryze" <IdaCryze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Sun, 11 Jan 2026 13:06:23 +0000
-Message-ID: <479022.patch.db9da66ee4a7@nixpkgs.nixlore.dev>
-In-Reply-To: <479022@nixpkgs.nixlore.dev>
-References: <479022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: Fix Gnome app wrapper
+Date: Sun, 11 Jan 2026 13:06:27 +0000
+Message-ID: <479011.rc2679527125@nixpkgs.nixlore.dev>
+In-Reply-To: <479011.rc2679515634@nixpkgs.nixlore.dev>
+References: <479011@nixpkgs.nixlore.dev> <479011.rc2679515634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022/commits/db9da66ee4a7329af22ed77d2956f9254bc2b648
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479011#discussion_r2679527125
+X-GitHub-Login: IdaCryze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or else we get this error:
+> diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+> @@ -99,6 +99,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix SDL_VULKAN_LIBRARY : "${vulkan-loader}/lib/libvulkan.so"
+> +    )
+> +  '';
+> +
 
-  [...] rename /tmp/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed.1889b3d16ab36e22.tmp /var/lib/homebox/data/5f42f81b-e9ad-4495-b6a6-9e9f704db30e/documents/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed: invalid cross-device link" [...]
-
-(The alternative is to disable many systemd hardening directives...)
----
- nixos/modules/services/web-apps/homebox.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
-index e52ade290d06..570f2ee2a8ba 100644
---- a/nixos/modules/services/web-apps/homebox.nix
-+++ b/nixos/modules/services/web-apps/homebox.nix
-@@ -44,6 +44,7 @@ in
-           HBOX_OPTIONS_CHECK_GITHUB_RELEASE = "false";
-           HBOX_MODE = "production";
-           HOME = "/var/lib/homebox";
-+          TMPDIR = "/var/lib/homebox/tmp";
-         }
-       '';
-       description = ''
-@@ -96,6 +97,9 @@ in
-         # Fix this startup issue:
-         #   failed to create modcache index dir: mkdir /var/empty/.cache: read-only file system
-         HOME = "/var/lib/homebox";
-+        # Fix uploading/saving attachments/images:
-+        # [...] rename /tmp/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed.1889b3d16ab36e22.tmp /var/lib/homebox/data/5f42f81b-e9ad-4495-b6a6-9e9f704db30e/documents/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed: invalid cross-device link" [...]
-+        TMPDIR = "/var/lib/homebox/tmp";
-       })
- 
-       (mkIf cfg.database.createLocally {
-@@ -121,6 +125,10 @@ in
-       requires = lib.optional cfg.database.createLocally "postgresql.target";
-       after = lib.optional cfg.database.createLocally "postgresql.target";
-       environment = lib.filterAttrs (_: v: v != null) cfg.settings;
-+      preStart = ''
-+        "${pkgs.coreutils}/bin/rm" -rf /var/lib/homebox/tmp
-+        "${pkgs.coreutils}/bin/mkdir" -p /var/lib/homebox/tmp
-+      '';
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
+I messed up the commit message, I am working on fixing it.
