@@ -1,31 +1,34 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] xeyes: adopt
-Date: Sun, 11 Jan 2026 18:46:17 +0000
-Message-ID: <479113.patch.c6188474e413@nixpkgs.nixlore.dev>
-In-Reply-To: <479113@nixpkgs.nixlore.dev>
-References: <479113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: 2.2.1.2 -> 2.2.1.3
+Date: Sun, 11 Jan 2026 18:55:30 +0000
+Message-ID: <479076.c3735429297@nixpkgs.nixlore.dev>
+In-Reply-To: <479076@nixpkgs.nixlore.dev>
+References: <479076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479113/commits/c6188474e4134298f40558722d0e98a9953cc4b9
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479076#issuecomment-3735429297
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xeyes/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xe/xeyes/package.nix b/pkgs/by-name/xe/xeyes/package.nix
-index b23c50e764ae..021f1043e942 100644
---- a/pkgs/by-name/xe/xeyes/package.nix
-+++ b/pkgs/by-name/xe/xeyes/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://gitlab.freedesktop.org/xorg/app/xeyes";
-     license = lib.licenses.x11;
-     mainProgram = "xeyes";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ mdaniels5757 ];
-     platforms = lib.platforms.unix;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479076`
+Commit: `17a79bb987f9c55c0f51e0b7c47eb55ead303428`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- librecad
+- meerk40t
+- meerk40t.dist
+- nixpkgs-manual
+- python313Packages.ezdxf
+- python313Packages.ezdxf.dist
+- python314Packages.ezdxf
+- python314Packages.ezdxf.dist
