@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
-Date: Sun, 11 Jan 2026 11:33:49 +0000
-Message-ID: <473403.merged.1768131229@nixpkgs.nixlore.dev>
-In-Reply-To: <473403@nixpkgs.nixlore.dev>
-References: <473403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
+Date: Sun, 11 Jan 2026 15:12:00 +0000
+Message-ID: <473491.c3734769389@nixpkgs.nixlore.dev>
+In-Reply-To: <473491@nixpkgs.nixlore.dev>
+References: <473491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491#issuecomment-3734769389
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3115501280f8cc8aed2f5da9dbe866512b133ab5.
+Landed on stable today: https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/cu/cups/package.nix
