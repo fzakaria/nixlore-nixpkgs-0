@@ -1,27 +1,17 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-init: read required data from boot.json
-Date: Sun, 11 Jan 2026 17:46:57 +0000
-Message-ID: <473273.rc2679969915@nixpkgs.nixlore.dev>
-In-Reply-To: <473273.patch.b5bb5d22da42@nixpkgs.nixlore.dev>
-References: <473273@nixpkgs.nixlore.dev> <473273.patch.b5bb5d22da42@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 17:51:03 +0000
+Message-ID: <473273.r3648169536@nixpkgs.nixlore.dev>
+In-Reply-To: <473273@nixpkgs.nixlore.dev>
+References: <473273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273#discussion_r2679969915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273#pullrequestreview-3648169536
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/find_etc.rs b/pkgs/by-name/ni/nixos-init/src/find_etc.rs
-> @@ -12,20 +13,25 @@ use crate::{SYSROOT_PATH, canonicalize_in_chroot, find_toplevel_in_prefix};
-> [...]
-> -        .context("Failed to link /etc-metadata-image")?;
-> +        unix::fs::symlink(etc_metadata_image, "/etc-metadata-image")
-> +            .context("Failed to link /etc-metadata-image")?;
-> 
-> -    unix::fs::symlink(etc_basedir, "/etc-basedir").context("Failed to link /etc-basedir")?;
-> +        unix::fs::symlink(etc_basedir, "/etc-basedir").context("Failed to link /etc-basedir")?;
-> +    } else {
-> +        log::debug!(
+> we use nixos-init for the find-etc service even if nixos-init isn't explicitly activated, so we need the extra bootspec extension independently of whether nixos-init is enabled.
 
-Now that I'm reading this again, this should probably fail hard, right? Otherwise the user will not be able to mount /etc which is basically as bad as it can get.
+This effectively makes the systemd initrd depend on bootspec now. Since the systemd-boot builder already depends on bootspec, however, this is fine IMO.
