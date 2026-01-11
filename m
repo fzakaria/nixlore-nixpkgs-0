@@ -1,68 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-cstruct: 6.1 -> 6.2
-Date: Sun, 11 Jan 2026 16:51:00 +0000
-Message-ID: <478770.c3735020656@nixpkgs.nixlore.dev>
-In-Reply-To: <478770@nixpkgs.nixlore.dev>
-References: <478770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
+Date: Sun, 11 Jan 2026 16:54:42 +0000
+Message-ID: <479022.rc2679888791@nixpkgs.nixlore.dev>
+In-Reply-To: <479022.rc2679832036@nixpkgs.nixlore.dev>
+References: <479022@nixpkgs.nixlore.dev> <479022.rc2679832036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478770#issuecomment-3735020656
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#discussion_r2679888791
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#478770](https://github.com/NixOS/nixpkgs/pull/478770)
+> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
+> @@ -116,10 +116,20 @@ in
+> [...]
+> +      environment = {
+> +        # Fix this startup issue:
+> +        #
+> +        #   failed to create modcache index dir: mkdir /var/empty/.cache: read-only file system
+> +        HOME = "/var/lib/homebox";
+> +        # Fix uploading/saving attachments/images:
+> +        # [...] rename /tmp/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed.1889b3d16ab36e22.tmp /var/lib/homebox/data/5f42f81b-e9ad-4495-b6a6-9e9f704db30e/documents/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed: invalid cross-device link" [...]
+> +        TMPDIR = "/var/lib/homebox/tmp";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 478770`
-Commit: [`cab53706906a956302428c825c6b4e71af48b7fc`](https://github.com/NixOS/nixpkgs/commit/cab53706906a956302428c825c6b4e71af48b7fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cab53706906a956302428c825c6b4e71af48b7fc..pull/478770/head))
-Merge: [`2df7769cf3e2294783273aa532e17637ee3352d6`](https://github.com/NixOS/nixpkgs/commit/2df7769cf3e2294783273aa532e17637ee3352d6)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/20898468379
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- unblob
-- unblob.dist
-
-  :white_check_mark: 8 packages built:
-
-- binwalk
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- jefferson
-- jefferson.dist
-- python313Packages.cstruct
-- python313Packages.cstruct.dist
-- python314Packages.cstruct
-- python314Packages.cstruct.dist
-
----
-
-Error logs: `aarch64-linux`
-
-unblob
-<pre>=============================== warnings summary ===============================
-tests/test_handlers.py: 1560 warnings
-  /nix/store/y88crn50yx35fiiwcjx6xqwi6ahk7mlq-python3-3.13.11/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=1630) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_handlers.py::test_all_handlers[archive.cpio.cpio_portable_ascii] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[archive.cpio.cpio_portable_ascii_crc] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[archive.cpio.cpio_portable_old_ascii] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[archive.engeniustech.engenius] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[archive.partclone] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[archive.tar] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[executable.elf.elf32] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[executable.elf.elf64] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[filesystem.android.erofs] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[filesystem.iso9660] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[filesystem.ntfs] - Failed:
-FAILED tests/test_handlers.py::test_all_handlers[filesystem.yaffs] - Failed:
-=== 12 failed, 936 passed, 1 skipped, 1 deselected, 1560 warnings in 51.23s ====</pre>
+The latest commit wipes TMPDIR in preStart.
