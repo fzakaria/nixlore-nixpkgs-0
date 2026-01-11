@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-bsblan: 3.1.4 -> 3.1.6
-Date: Sun, 11 Jan 2026 10:08:05 +0000
-Message-ID: <478740.merged.1768126085@nixpkgs.nixlore.dev>
-In-Reply-To: <478740@nixpkgs.nixlore.dev>
-References: <478740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teams/wdz: handle team with external membership
+Date: Sun, 11 Jan 2026 10:08:12 +0000
+Message-ID: <478870.rc2679404546@nixpkgs.nixlore.dev>
+In-Reply-To: <478870.rc2679399465@nixpkgs.nixlore.dev>
+References: <478870@nixpkgs.nixlore.dev> <478870.rc2679399465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478740
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870#discussion_r2679404546
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9fe5905841e64f6f28c8fa0187522188bf14cad.
+> diff --git a/pkgs/by-name/ai/airscan/package.nix b/pkgs/by-name/ai/airscan/package.nix
+> @@ -23,6 +23,5 @@ buildGoModule rec {
+>      homepage = "https://github.com/stapelberg/airscan";
+>      changelog = "https://github.com/stapelberg/airscan/releases/tag/v${version}";
+>      license = lib.licenses.asl20;
+> -    maintainers = with lib.maintainers; [ johannwagner ];
+
+Did that.
