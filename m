@@ -1,26 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: fix hardcoded `/bin/bash` shebangs
-Date: Sun, 11 Jan 2026 21:24:11 +0000
-Message-ID: <478569.rc2680310622@nixpkgs.nixlore.dev>
-In-Reply-To: <478569.rc2678680587@nixpkgs.nixlore.dev>
-References: <478569@nixpkgs.nixlore.dev> <478569.rc2678680587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaidan: 0.13.0-unstable-2025-12-25 -> 0.14.0
+Date: Sun, 11 Jan 2026 21:28:59 +0000
+Message-ID: <478807.merged.1768166939@nixpkgs.nixlore.dev>
+In-Reply-To: <478807@nixpkgs.nixlore.dev>
+References: <478807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478569#discussion_r2680310622
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478807
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -22,6 +22,11 @@ buildNpmPackage (finalAttrs: {
->  
->    postPatch = ''
->      cp ${./package-lock.json} package-lock.json
-> +
-> +    # Replace hardcoded /bin/bash with /usr/bin/env bash for Nix compatibility
-> +    # https://github.com/anthropics/claude-code/issues/15195
-> +    substituteInPlace cli.js \
-> +      --replace-warn '#!/bin/bash' '#!/usr/bin/env bash'
-
-Done
+Merged into master as ca89829c2528b98d0eb364d55c61a9c1135eb117.
