@@ -1,15 +1,30 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 8.1.2 -> 8.2.2
-Date: Sun, 11 Jan 2026 14:58:38 +0000
-Message-ID: <478821.c3734707938@nixpkgs.nixlore.dev>
-In-Reply-To: <478821@nixpkgs.nixlore.dev>
-References: <478821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.5.10 -> 3.6.0
+Date: Sun, 11 Jan 2026 14:59:20 +0000
+Message-ID: <478899.rc2679676118@nixpkgs.nixlore.dev>
+In-Reply-To: <478899.patch.9f30510ec306@nixpkgs.nixlore.dev>
+References: <478899@nixpkgs.nixlore.dev> <478899.patch.9f30510ec306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478821#issuecomment-3734707938
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478899#discussion_r2679676118
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sneaky upstream published another update, so here we go again :D
+> diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+> @@ -25,14 +25,13 @@ python3.pkgs.buildPythonApplication rec {
+>      with python3.pkgs;
+>      [
+>        defusedxml
+> -      passlib
+> +      libpass
+>        vobject
+>        pika
+
+```suggestion
+      vobject
+      packaging
+      pika
+```
+was added as a dependency in this release
