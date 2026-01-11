@@ -1,28 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Brensom" <Brensom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.1.70 -> 0.1.75
-Date: Sun, 11 Jan 2026 10:14:42 +0000
-Message-ID: <478965.c3734355242@nixpkgs.nixlore.dev>
-In-Reply-To: <478965@nixpkgs.nixlore.dev>
-References: <478965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] occt: init at 15.0.13
+Date: Sun, 11 Jan 2026 10:17:13 +0000
+Message-ID: <478975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478965#issuecomment-3734355242
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478975
+X-GitHub-Login: Brensom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chillcicada wants to merge this PR.
+## Description
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chillcicada is a maintainer of all touched packages.
+Adds [OCCT (OverClock Checking Tool)](https://www.ocbase.com/) - a comprehensive stability testing and benchmarking software for PC hardware.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+OCCT is a proprietary but freely usable tool for stress testing CPU, GPU, memory, VRAM, and power supplies. Key features include:
+- Multiple test modes (CPU+RAM combined, per-core CPU, Linpack, memory, 3D/VRAM, power supply)
+- Innovative memory latency & bandwidth benchmarking
+- Portable executable (no installation required)
+- WHEA error tracking and monitoring
+- Error detection for GPU artifacts and system instability
+- Free edition is fully featured for diagnostic use
+
+This is particularly valuable for system builders, overclockers, and stability testing on NixOS systems where traditional Windows tools aren't available.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - [ ] Tested compilation of all packages that depend on this change
+  - [x] Tested basic functionality of binary files (verified `occt --help` executes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+- [ ] Nixpkgs release notes update: N/A (new package)
+- [ ] NixOS release notes update: N/A (new package)
+
+## Testing instructions
+
+To test this package:
+```bash
+nix-build -A occt
+./result/bin/occt --help
+```
+
+Note: Full stress testing requires hardware interaction and appropriate system permissions. The free edition is fully functional for diagnostic purposes.
+
+## Additional context
+
+This packages the proprietary but freely distributable OCCT tool. The derivation downloads the official binary release and wraps it for NixOS compatibility. The package follows the new `pkgs/by-name` structure and includes necessary dependencies (gcc-libs, glibc, zlib, hicolor-icon-theme).
+
+**License**: Proprietary with free edition (LicenseRef-Proprietary)
+
+cc @NixOS/nix-formatting for new package review
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478975
+base-commit: e2602a299d97dae8d25719363910574282bfcb0e
