@@ -1,111 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
-Date: Sun, 11 Jan 2026 20:13:43 +0000
-Message-ID: <476644.c3735667547@nixpkgs.nixlore.dev>
-In-Reply-To: <476644@nixpkgs.nixlore.dev>
-References: <476644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: Fix gnulib test failure on ppc64
+Date: Sun, 11 Jan 2026 20:37:50 +0000
+Message-ID: <476885.r3648476588@nixpkgs.nixlore.dev>
+In-Reply-To: <476885@nixpkgs.nixlore.dev>
+References: <476885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3735667547
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476885#pullrequestreview-3648476588
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I haven't gone far in depth, but since I've seen you working on ppc before I trust your background and knowledge on this.
 
-Command: `nixpkgs-review pr 476644`
-Commit: [`0e216f0f01e0f683188fa69c238360eb3c27f39e`](https://github.com/NixOS/nixpkgs/commit/0e216f0f01e0f683188fa69c238360eb3c27f39e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e216f0f01e0f683188fa69c238360eb3c27f39e..pull/476644/head))
-Merge: [`3a980eb5c049ce142546ccd777098f842df75bb5`](https://github.com/NixOS/nixpkgs/commit/3a980eb5c049ce142546ccd777098f842df75bb5)
+Unfortunate that it doesn't just apply and needs some hacking, but it is what it is.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/20901089142
-
----
-### `x86_64-linux`
-
-  :x: 16 packages failed to build:
-
-- fava (python313Packages.fava)
-- fava-investor (python313Packages.fava-investor)
-- fava-investor.dist (python313Packages.fava-investor.dist)
-- fava.dist (python313Packages.fava.dist)
-- python313Packages.fava-dashboards
-- python313Packages.fava-dashboards.dist
-- python313Packages.fava-portfolio-returns
-- python313Packages.fava-portfolio-returns.dist
-- python314Packages.fava
-- python314Packages.fava-dashboards
-- python314Packages.fava-dashboards.dist
-- python314Packages.fava-investor
-- python314Packages.fava-investor.dist
-- python314Packages.fava-portfolio-returns
-- python314Packages.fava-portfolio-returns.dist
-- python314Packages.fava.dist
-
----
-### `aarch64-linux`
-
-  :x: 16 packages failed to build:
-
-- fava (python313Packages.fava)
-- fava-investor (python313Packages.fava-investor)
-- fava-investor.dist (python313Packages.fava-investor.dist)
-- fava.dist (python313Packages.fava.dist)
-- python313Packages.fava-dashboards
-- python313Packages.fava-dashboards.dist
-- python313Packages.fava-portfolio-returns
-- python313Packages.fava-portfolio-returns.dist
-- python314Packages.fava
-- python314Packages.fava-dashboards
-- python314Packages.fava-dashboards.dist
-- python314Packages.fava-investor
-- python314Packages.fava-investor.dist
-- python314Packages.fava-portfolio-returns
-- python314Packages.fava-portfolio-returns.dist
-- python314Packages.fava.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 16 packages failed to build:
-
-- fava (python313Packages.fava)
-- fava-investor (python313Packages.fava-investor)
-- fava-investor.dist (python313Packages.fava-investor.dist)
-- fava.dist (python313Packages.fava.dist)
-- python313Packages.fava-dashboards
-- python313Packages.fava-dashboards.dist
-- python313Packages.fava-portfolio-returns
-- python313Packages.fava-portfolio-returns.dist
-- python314Packages.fava
-- python314Packages.fava-dashboards
-- python314Packages.fava-dashboards.dist
-- python314Packages.fava-investor
-- python314Packages.fava-investor.dist
-- python314Packages.fava-portfolio-returns
-- python314Packages.fava-portfolio-returns.dist
-- python314Packages.fava.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 16 packages failed to build:
-
-- fava (python313Packages.fava)
-- fava-investor (python313Packages.fava-investor)
-- fava-investor.dist (python313Packages.fava-investor.dist)
-- fava.dist (python313Packages.fava.dist)
-- python313Packages.fava-dashboards
-- python313Packages.fava-dashboards.dist
-- python313Packages.fava-portfolio-returns
-- python313Packages.fava-portfolio-returns.dist
-- python314Packages.fava
-- python314Packages.fava-dashboards
-- python314Packages.fava-dashboards.dist
-- python314Packages.fava-investor
-- python314Packages.fava-investor.dist
-- python314Packages.fava-portfolio-returns
-- python314Packages.fava-portfolio-returns.dist
-- python314Packages.fava.dist
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
