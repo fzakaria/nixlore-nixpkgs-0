@@ -1,28 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: add meta.mainProgram
-Date: Sun, 11 Jan 2026 22:46:40 +0000
-Message-ID: <478896.c3736180867@nixpkgs.nixlore.dev>
-In-Reply-To: <478896@nixpkgs.nixlore.dev>
-References: <478896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mlx: inject absolute path to clang++ instead of $CXX, cleanup
+Date: Sun, 11 Jan 2026 22:48:01 +0000
+Message-ID: <479031.c3736185319@nixpkgs.nixlore.dev>
+In-Reply-To: <479031@nixpkgs.nixlore.dev>
+References: <479031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478896#issuecomment-3736180867
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479031#issuecomment-3736185319
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BridgeSenseDev wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: BridgeSenseDev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: BridgeSenseDev is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 479031`
+Commit: `39c514478819d80962baf8ea26f6cfac6cc2d126`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 18 packages built:
+
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python313Packages.mlx-lm.dist
+- python313Packages.mlx-vlm
+- python313Packages.mlx-vlm.dist
+- python313Packages.mlx.dist
+- python313Packages.xgrammar
+- python313Packages.xgrammar.dist
+- python314Packages.mlx
+- python314Packages.mlx-lm
+- python314Packages.mlx-lm.dist
+- python314Packages.mlx-vlm
+- python314Packages.mlx-vlm.dist
+- python314Packages.mlx.dist
+- python314Packages.xgrammar
+- python314Packages.xgrammar.dist
+- ramalama
+- ramalama.dist
