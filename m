@@ -1,19 +1,17 @@
-From: "johannwagner" <johannwagner@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] teams/wdz: handle team with external membership
-Date: Sun, 11 Jan 2026 10:04:21 +0000
-Message-ID: <478870.c3734344536@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 10:04:54 +0000
+Message-ID: <478870.c3734345020@nixpkgs.nixlore.dev>
 In-Reply-To: <478870@nixpkgs.nixlore.dev>
 References: <478870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870#issuecomment-3734344536
-X-GitHub-Login: johannwagner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870#issuecomment-3734345020
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I overlooked a package, I use this as an individual. This would also mean to keep my personal maintainer entry.
+> Are you thinking "two maintainer entries, same github handle"? I'm curious whether that breaks any of our automation. I assume it should be fine, though.
 
-WDZ - as a company - have still interest in maintaining all of the former associated packages. 
-So, let's wait for @yuyuyureka on how to progress regarding maintainer entities.
-If having a separate entity for company stuff is a good idea, I would go the same route.
+More like a dedicated work github handle, which I might set up later down the line, with notifications going to my work email.
