@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.bubble-card: 3.0.4 -> 3.1.0
-Date: Sun, 11 Jan 2026 13:57:02 +0000
-Message-ID: <479038.patch.bb2865b61ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <479038@nixpkgs.nixlore.dev>
-References: <479038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.3.29 -> 2.3.34
+Date: Sun, 11 Jan 2026 13:58:58 +0000
+Message-ID: <479033.c3734589784@nixpkgs.nixlore.dev>
+In-Reply-To: <479033@nixpkgs.nixlore.dev>
+References: <479033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479038/commits/bb2865b61ed9dc7c0df557ce71f8e991d7a4d043
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479033#issuecomment-3734589784
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/bubble-card/package.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-index 09c6939296f6..a18485f374c7 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "bubble-card";
--  version = "3.0.4";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Clooos";
-     repo = "Bubble-Card";
-     rev = "v${version}";
--    hash = "sha256-444QWl3i1kYkdkUrhDi+BxN9IB6JttHtX8fn23uPcBE=";
-+    hash = "sha256-qtBUsjpWQdWkeh4b6pRxGT3rA8i4QjjYoC+yr18UB0U=";
-   };
- 
--  npmDepsHash = "sha256-NSHsw/+dmdc2+yo4/NgT0YMMrCuL8JjRR6MSJ5xQTiE=";
-+  npmDepsHash = "sha256-zkZfyNeJgk0eQkMVptuH7iN5/J/EicGeYHTAF09gLM4=";
- 
-   preBuild = ''
-     rm -rf dist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479033`
+Commit: [`36af15ad00cc7c9b38d5f280ee46574fd530e598`](https://github.com/NixOS/nixpkgs/commit/36af15ad00cc7c9b38d5f280ee46574fd530e598) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36af15ad00cc7c9b38d5f280ee46574fd530e598..pull/479033/head))
+Merge: [`e75518f2811dfed508248333eb039c7a4c0e8915`](https://github.com/NixOS/nixpkgs/commit/e75518f2811dfed508248333eb039c7a4c0e8915)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/20896145265
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code-cursor
