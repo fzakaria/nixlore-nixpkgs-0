@@ -1,37 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 8.1.2 -> 8.2.2
-Date: Sun, 11 Jan 2026 15:06:27 +0000
-Message-ID: <478821.c3734742833@nixpkgs.nixlore.dev>
-In-Reply-To: <478821@nixpkgs.nixlore.dev>
-References: <478821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: migrate python 3 packages to by-name
+Date: Sun, 11 Jan 2026 15:08:41 +0000
+Message-ID: <478818.rc2679692300@nixpkgs.nixlore.dev>
+In-Reply-To: <478818.patch.5ced646b4799@nixpkgs.nixlore.dev>
+References: <478818@nixpkgs.nixlore.dev> <478818.patch.5ced646b4799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478821#issuecomment-3734742833
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478818#discussion_r2679692300
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/na/namespaced-openvpn/package.nix b/pkgs/by-name/na/namespaced-openvpn/package.nix
+> @@ -1,23 +1,24 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "slingamn";
+> -    repo = pname;
+> +    repo = "namespaced-openvpn";
+>      rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
+> -    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
+> +    hash = "sha256-+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 478821`
-Commit: [`c47e83f817b49b4cab7635470a2c11a762f237f3`](https://github.com/NixOS/nixpkgs/commit/c47e83f817b49b4cab7635470a2c11a762f237f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c47e83f817b49b4cab7635470a2c11a762f237f3..pull/478821/head))
-Merge: [`1eff3b7d67b21c0cc431594473498a01c51d2c92`](https://github.com/NixOS/nixpkgs/commit/1eff3b7d67b21c0cc431594473498a01c51d2c92)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/20897127690
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nzbhydra2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nzbhydra2
+Make this one line again.
