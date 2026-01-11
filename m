@@ -1,19 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Apply patch to fix uninitialised memory & t8020 test on big-endian
-Date: Sun, 11 Jan 2026 16:58:26 +0000
-Message-ID: <477818.c3735040482@nixpkgs.nixlore.dev>
-In-Reply-To: <477818@nixpkgs.nixlore.dev>
-References: <477818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: init at 0.21.8
+Date: Sun, 11 Jan 2026 17:45:33 +0000
+Message-ID: <477892.rc2679967710@nixpkgs.nixlore.dev>
+In-Reply-To: <477892.rc2671560324@nixpkgs.nixlore.dev>
+References: <477892@nixpkgs.nixlore.dev> <477892.rc2671560324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477818#issuecomment-3735040482
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477892#discussion_r2679967710
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, was getting discussed in the staging channel last night.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  # https://github.com/paradedb/paradedb/tree/v0.21.0/pg_search
+> +  cargoPgrxFlags = [
+> +    "--package"
+> +    "pg_search"
+> +  ];
+> +
+> +  # tests don't pass on darwin and not yet tried on Linux
+> +  doCheck = false;
 
-https://matrix.to/#/!UNVBThoJtlIiVwiDjU:nixos.org/$KweB5aV69XgqI3UhFzs29fm3x9K7ndBZetmQ2j5KY1I?via=nixos.org&via=matrix.org&via=tchncs.de
+> Will monitor the results on Linux.
 
-Though I can actually see your message in the replies to the social.kernel.org post, unlike [Grimmauld's](https://chaos.social/@grimmauld/115872388773834502), so it doesn't hurt.
+To actually have ofborg build the package, you will need to prefix the commit message properly. It has `pg_search: ...` right now, but it needs to have the attrpath, so `postgresqlPackages.pg_search: ...` (similar to the PR title) - that's what ofborg operates on.
