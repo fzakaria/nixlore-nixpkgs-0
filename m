@@ -1,28 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-01-02 -> 0-unstable-2026-01-08
+Subject: [PATCH 0/8] [Backport release-25.11] jackett: 0.22.2390 -> 0.24.1066
 Date: Sun, 11 Jan 2026 08:14:15 +0000
-Message-ID: <478779.c3734220573@nixpkgs.nixlore.dev>
-In-Reply-To: <478779@nixpkgs.nixlore.dev>
-References: <478779@nixpkgs.nixlore.dev>
+Message-ID: <478956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478779#issuecomment-3734220573
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478956
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nadiaholmquist wants to merge this PR.
+Manual backport to release-25.11.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nadiaholmquist is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nadiaholmquist is a maintainer of all touched packages.
+- Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+- Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478956
+base-commit: 5e8106cbfd5df6bec802200053756d416a13387e
