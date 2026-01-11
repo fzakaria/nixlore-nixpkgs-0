@@ -1,13 +1,13 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Smephite" <Smephite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon: 1.69 -> 1.0-unstable
-Date: Sun, 11 Jan 2026 15:35:08 +0000
-Message-ID: <477560.c3734827723@nixpkgs.nixlore.dev>
-In-Reply-To: <477560@nixpkgs.nixlore.dev>
-References: <477560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: fix service not starting due to missing nameservers
+Date: Sun, 11 Jan 2026 15:49:42 +0000
+Message-ID: <477843.c3734858313@nixpkgs.nixlore.dev>
+In-Reply-To: <477843@nixpkgs.nixlore.dev>
+References: <477843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477560#issuecomment-3734827723
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477843#issuecomment-3734858313
+X-GitHub-Login: Smephite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 477560`
-Commit: `d4d0c48e4a4f0c793058ba6b9d915ed9bc7d3576`
+Command: `nixpkgs-review pr 477843`
+Commit: `015e6e4c588219cf2485b421c1a2f32bc389bdd8`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- antimony
-- lemon
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
