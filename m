@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud32: notify_push broken with sqlite
-Date: Sat, 10 Jan 2026 23:29:42 +0000
-Message-ID: <476262.c3733678948@nixpkgs.nixlore.dev>
-In-Reply-To: <476262@nixpkgs.nixlore.dev>
-References: <476262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: added schema to build-result
+Date: Sun, 11 Jan 2026 05:06:34 +0000
+Message-ID: <476453.c3734026134@nixpkgs.nixlore.dev>
+In-Reply-To: <476453@nixpkgs.nixlore.dev>
+References: <476453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476262#issuecomment-3733678948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476453#issuecomment-3734026134
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#478869
+> Is that automatically used from there?
+
+No, but I hoping once this pr is merged to use this `passthru.schema` package directly.
