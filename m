@@ -1,97 +1,51 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langchain-mongodb: 0.9.0 -> 0.10.0
-Date: Sun, 11 Jan 2026 01:29:30 +0000
-Message-ID: <478833.c3733800341@nixpkgs.nixlore.dev>
-In-Reply-To: <478833@nixpkgs.nixlore.dev>
-References: <478833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-unstable: fix version number
+Date: Sun, 11 Jan 2026 01:34:19 +0000
+Message-ID: <478887.c3733806340@nixpkgs.nixlore.dev>
+In-Reply-To: <478887@nixpkgs.nixlore.dev>
+References: <478887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478833#issuecomment-3733800341
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478887#issuecomment-3733806340
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`x86_64-darwin` is broken due to some thrift tests failing, i.e., unrelated.
-
-## `nixpkgs-review` result for [#478833](https://github.com/NixOS/nixpkgs/pull/478833)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 478833`
-Commit: [`3d4df2fc15c06eaeb18dabc28bb342bb7cbc474c`](https://github.com/NixOS/nixpkgs/commit/3d4df2fc15c06eaeb18dabc28bb342bb7cbc474c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d4df2fc15c06eaeb18dabc28bb342bb7cbc474c..pull/478833/head))
-Merge: [`cd36ce167d690f075c11d1c51c22943f3d1799b8`](https://github.com/NixOS/nixpkgs/commit/cd36ce167d690f075c11d1c51c22943f3d1799b8)
+Command: `nixpkgs-review pr 478887`
+Commit: [`7fa894b87206fdaf233a4bb47c83600e35e01907`](https://github.com/NixOS/nixpkgs/commit/7fa894b87206fdaf233a4bb47c83600e35e01907) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fa894b87206fdaf233a4bb47c83600e35e01907..pull/478887/head))
+Merge: [`a08ee7752d01e10da9a223824af965c9fd80c931`](https://github.com/NixOS/nixpkgs/commit/a08ee7752d01e10da9a223824af965c9fd80c931)
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/20886638867
+Logs: https://github.com/TheRobot2105/nixpkgs-review-gha/actions/runs/20887080794
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+- openscad-unstable
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+- openscad-unstable
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 12 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+- openscad-unstable
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+- openscad-unstable
