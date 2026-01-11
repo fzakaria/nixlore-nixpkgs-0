@@ -1,19 +1,19 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/cyberus: handle team with external membership
-Date: Sun, 11 Jan 2026 12:39:31 +0000
-Message-ID: <478803.c3734500299@nixpkgs.nixlore.dev>
-In-Reply-To: <478803@nixpkgs.nixlore.dev>
-References: <478803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-10
+Date: Sun, 11 Jan 2026 12:40:38 +0000
+Message-ID: <478858.c3734505179@nixpkgs.nixlore.dev>
+In-Reply-To: <478858@nixpkgs.nixlore.dev>
+References: <478858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478803#issuecomment-3734500299
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478858#issuecomment-3734505179
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of a sustainable maintainership model. We'll discuss within Cyberus how to best redistribute the roles here to conform with the expectations.
+> > It would be nice if we include the comit diff in the [update script](https://github.com/NixOS/nixpkgs/blob/a2f2fec6ff19f82a17ae4d62e2da14f755fc7339/pkgs/by-name/ya/yazi/plugins/update.py) for each plugin
+> 
+> Not sure what you mean with "commit diff", but I suppose you mean the commit range rather than the full diff, right?
 
->  By default, we’ll merge this to drop the team after a week if we don’t hear back from you
-
-I hope this reply is enough to prevent the auto-merge of this draft. We may take a little more than a week to come up with the best approach going forward. Please note, the packages maintained by this team are those the company has a strategic interest in, and therefore provides the resources to do the maintenance. Simply dropping the maintainers isn't going to be helpful. The individuals on this team may also maintain packages out of interest "under another hat". Dropping the team will make this distinction less obvious. Meaning we will want to keep at least the individuals on the package maintainer list, because their employer wants the packages maintained, but they now need to keep track which packages are actually treated as a work responsibility.
+I meant the [diff between the previous and current commits](https://github.com/KKV9/compress.yazi/compare/c9c16d8eb3d8f15bea5d58419229529921c58c94..e6007f7c3f364cdb7146f5b6b282790948fb0bd6) since both are already [available in the script](https://github.com/NixOS/nixpkgs/blob/a2f2fec6ff19f82a17ae4d62e2da14f755fc7339/pkgs/by-name/ya/yazi/plugins/update.py#L286-L287), but I suppose we could have the [commit range](https://github.com/KKV9/compress.yazi/commits/main/?since=2026-01-05&until=2026-01-10) as well since we have the dates.
