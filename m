@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scarab: 2.6.0.0 -> 2.7.0.0
-Date: Sun, 11 Jan 2026 20:00:24 +0000
-Message-ID: <476404.c3735627450@nixpkgs.nixlore.dev>
-In-Reply-To: <476404@nixpkgs.nixlore.dev>
-References: <476404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: fix cygwin build
+Date: Sun, 11 Jan 2026 20:21:57 +0000
+Message-ID: <476288.c3735690741@nixpkgs.nixlore.dev>
+In-Reply-To: <476288@nixpkgs.nixlore.dev>
+References: <476288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476404#issuecomment-3735627450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476288#issuecomment-3735690741
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #479125
+@corngood were you going to update this to match your most recent comment?
