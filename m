@@ -1,46 +1,31 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] brotli: set updateScript
-Date: Sun, 11 Jan 2026 18:46:03 +0000
-Message-ID: <479113.patch.3a8fdc939120@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] ed: adopt
+Date: Sun, 11 Jan 2026 18:46:04 +0000
+Message-ID: <479113.patch.6bd9a52f3776@nixpkgs.nixlore.dev>
 In-Reply-To: <479113@nixpkgs.nixlore.dev>
 References: <479113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479113/commits/3a8fdc939120f8264efb60c6c31594e8b067541f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479113/commits/6bd9a52f37765d0a21adfaea5f60fb9abac77d6d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/brotli/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/ed/ed/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/br/brotli/package.nix b/pkgs/by-name/br/brotli/package.nix
-index 24302b5fa0eb..a28ac9846ec1 100644
---- a/pkgs/by-name/br/brotli/package.nix
-+++ b/pkgs/by-name/br/brotli/package.nix
-@@ -6,6 +6,7 @@
-   python3Packages,
-   staticOnly ? stdenv.hostPlatform.isStatic,
-   testers,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -41,9 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
-     cp ../docs/*.3 $out/share/man/man3/
-   '';
- 
--  passthru.tests = {
--    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--    python = python3Packages.brotli;
-+  passthru = {
-+    tests = {
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+      python = python3Packages.brotli;
-+    };
-+    updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/ed/ed/package.nix b/pkgs/by-name/ed/ed/package.nix
+index 46e352ef2c68..25db42bca9c7 100644
+--- a/pkgs/by-name/ed/ed/package.nix
++++ b/pkgs/by-name/ed/ed/package.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "ed";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ mdaniels5757 ];
+     platforms = lib.platforms.unix;
    };
- 
-   meta = {
+ })
