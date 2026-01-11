@@ -1,24 +1,72 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] rumdl: 0.0.203 -> 0.0.213
-Date: Sun, 11 Jan 2026 04:18:25 +0000
-Message-ID: <478919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rumdl: 0.0.203 -> 0.0.210
+Date: Sun, 11 Jan 2026 04:18:26 +0000
+Message-ID: <478919.patch.42a3390df08a@nixpkgs.nixlore.dev>
+In-Reply-To: <478919@nixpkgs.nixlore.dev>
+References: <478919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478919/commits/42a3390df08aa64fd9992d474e4059bae0e2ecd0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477357.
+Diff: https://github.com/rvben/rumdl/compare/v0.0.203...v0.0.210
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This patch aligns test code and the git dependency.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b8f80f58b88d5231325727f1a04f8d7e06516f0f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/478919
-base-commit: 51825d8e653716967014d526311cf451b1fd8dde
+ pkgs/by-name/ru/rumdl/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index a28dcaca7afc..4b97f8141851 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -3,31 +3,41 @@
+   fetchFromGitHub,
+   rustPlatform,
+   stdenvNoCC,
++  gitMinimal,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.0.203";
++  version = "0.0.210";
+ 
+   src = fetchFromGitHub {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-co+DlgUUxHR77wXCapzCSScImL3NPzFXM5d1YFPZxgk=";
++    hash = "sha256-AxJzCRZCfm8DbybWgYnAb8kQEYXA0FCfvI8OxQwrcgI=";
+   };
+ 
+-  cargoHash = "sha256-gZw1DsKsIh4xeovJYj3lgQ+2cqqy8GfkEhtDfgq7LWs=";
++  cargoHash = "sha256-4PNacVB31uVtyNfQbYpgUmu8RxXbbXvaWS0bzYEAaOI=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace tests/cli_alias_test.rs --replace-fail \
++      'target/debug' "target/${stdenvNoCC.hostPlatform.rust.rustcTargetSpec}/$cargoCheckType"
++  '';
++
+   # Non-specific tests often fail on Darwin (especially aarch64-darwin),
+   # on both Hydra and GitHub-hosted runners, even with __darwinAllowLocalNetworking enabled.
+   doCheck = !stdenvNoCC.hostPlatform.isDarwin;
+ 
++  nativeCheckInputs = [
++    gitMinimal
++  ];
++
+   useNextest = true;
+ 
+   cargoTestFlags = [
