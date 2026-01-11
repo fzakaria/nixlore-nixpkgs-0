@@ -1,72 +1,58 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rumdl: 0.0.203 -> 0.0.210
-Date: Sun, 11 Jan 2026 04:18:26 +0000
-Message-ID: <478919.patch.42a3390df08a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rumdl: 0.0.210 -> 0.0.211
+Date: Sun, 11 Jan 2026 04:18:27 +0000
+Message-ID: <478919.patch.43dcb83716ce@nixpkgs.nixlore.dev>
 In-Reply-To: <478919@nixpkgs.nixlore.dev>
 References: <478919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478919/commits/42a3390df08aa64fd9992d474e4059bae0e2ecd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478919/commits/43dcb83716ce6758f15b98c5c6755663a9dda2a3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rvben/rumdl/compare/v0.0.203...v0.0.210
+Diff: https://github.com/rvben/rumdl/compare/v0.0.210...v0.0.211
 
-This patch aligns test code and the git dependency.
+Remove the target/debug workaround:
+https://github.com/rvben/rumdl/commit/7c94db063f137fc7270a849d0bc01fd447b8eaef
 
-(cherry picked from commit b8f80f58b88d5231325727f1a04f8d7e06516f0f)
+(cherry picked from commit 9457d0593e6f216e4867804e2278728d8d6f21f3)
 ---
- pkgs/by-name/ru/rumdl/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/rumdl/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index a28dcaca7afc..4b97f8141851 100644
+index 4b97f8141851..073a40602d9d 100644
 --- a/pkgs/by-name/ru/rumdl/package.nix
 +++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -3,31 +3,41 @@
-   fetchFromGitHub,
-   rustPlatform,
-   stdenvNoCC,
-+  gitMinimal,
-   versionCheckHook,
-   nix-update-script,
- }:
+@@ -10,26 +10,21 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "rumdl";
--  version = "0.0.203";
-+  version = "0.0.210";
+-  version = "0.0.210";
++  version = "0.0.211";
  
    src = fetchFromGitHub {
      owner = "rvben";
      repo = "rumdl";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-co+DlgUUxHR77wXCapzCSScImL3NPzFXM5d1YFPZxgk=";
-+    hash = "sha256-AxJzCRZCfm8DbybWgYnAb8kQEYXA0FCfvI8OxQwrcgI=";
+-    hash = "sha256-AxJzCRZCfm8DbybWgYnAb8kQEYXA0FCfvI8OxQwrcgI=";
++    hash = "sha256-EW/JQlzve46eKCuDqXmvdeU1X3khtuk/WiUD5XoD+N4=";
    };
  
--  cargoHash = "sha256-gZw1DsKsIh4xeovJYj3lgQ+2cqqy8GfkEhtDfgq7LWs=";
-+  cargoHash = "sha256-4PNacVB31uVtyNfQbYpgUmu8RxXbbXvaWS0bzYEAaOI=";
+-  cargoHash = "sha256-4PNacVB31uVtyNfQbYpgUmu8RxXbbXvaWS0bzYEAaOI=";
++  cargoHash = "sha256-dres1qO4YqmGwnjFDp6alh5+QTQa4liDBv6iMXFBlck=";
  
    cargoBuildFlags = [
      "--bin=rumdl"
    ];
  
-+  postPatch = ''
-+    substituteInPlace tests/cli_alias_test.rs --replace-fail \
-+      'target/debug' "target/${stdenvNoCC.hostPlatform.rust.rustcTargetSpec}/$cargoCheckType"
-+  '';
-+
+-  postPatch = ''
+-    substituteInPlace tests/cli_alias_test.rs --replace-fail \
+-      'target/debug' "target/${stdenvNoCC.hostPlatform.rust.rustcTargetSpec}/$cargoCheckType"
+-  '';
+-
    # Non-specific tests often fail on Darwin (especially aarch64-darwin),
    # on both Hydra and GitHub-hosted runners, even with __darwinAllowLocalNetworking enabled.
    doCheck = !stdenvNoCC.hostPlatform.isDarwin;
- 
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
-+
-   useNextest = true;
- 
-   cargoTestFlags = [
