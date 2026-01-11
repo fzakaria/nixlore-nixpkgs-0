@@ -1,85 +1,51 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: marktext: error margin pdf export
-Date: Sun, 11 Jan 2026 22:57:23 +0000
-Message-ID: <479177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: 0.4.1 -> 0.4.1-take2
+Date: Sun, 11 Jan 2026 23:01:52 +0000
+Message-ID: <479173.c3736236508@nixpkgs.nixlore.dev>
+In-Reply-To: <479173@nixpkgs.nixlore.dev>
+References: <479173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479177
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479173#issuecomment-3736236508
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 479173`
+Commit: [`e799261c5598665e45bd6dd0f5649406865194c4`](https://github.com/NixOS/nixpkgs/commit/e799261c5598665e45bd6dd0f5649406865194c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e799261c5598665e45bd6dd0f5649406865194c4..pull/479173/head))
+Merge: [`7d458d4d6a65919c7ff2ace39f7433a6d15a3edb`](https://github.com/NixOS/nixpkgs/commit/7d458d4d6a65919c7ff2ace39f7433a6d15a3edb)
 
-When I export a PDF using the same theme as if exporting in Debian for example, the result is wrong.
-
-### Steps to reproduce
-
-Export to pdf
-choose the them other people are using with marktext under debian
-
-### Expected behaviour
-
-export should offer thge same result as the debian package
-
-### Screenshots
-
-left is export from debian package, right from NixOS
-
-https://github.com/user-attachments/assets/3be81407-b920-4d76-9a6f-f653c537b242
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
-fetching path input 'path:/nix/store/l04691r5xf6gj386nd8qqigdk29is7yd-source'
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.63, NixOS, 25.11 (Xantusia), 25.11.20260107.d351d06`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.3
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/thatoo/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/thatoo/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/thatoo/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/thatoo/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/thatoo/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/zp4ccr3fvndjx0dznjg7yf49xh68bdzw-lix-2.93.3/share`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/l04691r5xf6gj386nd8qqigdk29is7yd-source`
-
-### Notify maintainers
-
-@nh2 @eduarrrd @Bot-wxt1221
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20903161269
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- systemctl-tui
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/479177
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
