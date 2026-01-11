@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zerofs: 0.22.11 -> 0.23.3
-Date: Sun, 11 Jan 2026 16:16:39 +0000
-Message-ID: <479077.patch.dc83fa29baf6@nixpkgs.nixlore.dev>
-In-Reply-To: <479077@nixpkgs.nixlore.dev>
-References: <479077@nixpkgs.nixlore.dev>
+Subject: Insecure direct object reference
+Date: Sun, 11 Jan 2026 16:17:30 +0000
+Message-ID: <479078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479077/commits/dc83fa29baf66e2a6c70ec8d3597af5a3da8cce8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479078
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zerofs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2025-14881](https://nvd.nist.gov/vuln/detail/CVE-2025-14881)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0008)
 
-diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
-index b99f34beaad3..792b395fabb9 100644
---- a/pkgs/by-name/ze/zerofs/package.nix
-+++ b/pkgs/by-name/ze/zerofs/package.nix
-@@ -11,18 +11,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zerofs";
--  version = "0.22.11";
-+  version = "0.23.3";
- 
-   src = fetchFromGitHub {
-     owner = "Barre";
-     repo = "ZeroFS";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gy3yZEQ7jLOed6ZmXfegd4YN+i20N5D1E2rleA52FDc=";
-+    hash = "sha256-Y7uPewlElVdmoOPuPkxXX6SPnXpxOuYa82BftBz17Jg=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/zerofs";
- 
--  cargoHash = "sha256-IUWzbZG/uHHjkxe/4moZ1mDUC+ROuxBZjQlAZcGutUc=";
-+  cargoHash = "sha256-LmHF6nXfXzd4lQ9ZlZXv37QCej6aFZJmBvFL0XqOK3A=";
- 
-   nativeBuildInputs = [ cmake ];
- 
+## Description
+
+Multiple API endpoints allowed access to sensitive files from other users by knowing the UUID of the file that were not intended to be accessible by UUID only.
+
+Affected packages
+- `pretix` (2025.4.0@nixos-25.05, 2025.9.0@nixos-25.11, 2025.9.0@nixos-unstable)
+
+## Additional comment
+```
+https://github.com/NixOS/nixpkgs/pull/472420 (Unstable)
+https://github.com/NixOS/nixpkgs/pull/472424 (25.11)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/479078
