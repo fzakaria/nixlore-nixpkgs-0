@@ -1,48 +1,32 @@
-From: "AndrielFR" <AndrielFR@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: php-codesniffer
-Date: Sun, 11 Jan 2026 03:23:41 +0000
-Message-ID: <475334.c3733927648@nixpkgs.nixlore.dev>
-In-Reply-To: <475334@nixpkgs.nixlore.dev>
-References: <475334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
+Date: Sun, 11 Jan 2026 03:56:55 +0000
+Message-ID: <475169.c3733968546@nixpkgs.nixlore.dev>
+In-Reply-To: <475169@nixpkgs.nixlore.dev>
+References: <475169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475334#issuecomment-3733927648
-X-GitHub-Login: AndrielFR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475169#issuecomment-3733968546
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's happening here too.
+I wish to remark that [based on statistics](https://github.com/goxray/tun/graphs/contributors), the upstream is not receiving much maintenance and while the PR author is trying to help, it still might not be enough for proxy softwares as they are security-related fast moving targets.
 
-```nix
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/dsvxx3q7ja0sg67vjf2lglrp1hpmpid3-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: composerInstallConfigureHook
-Setting COMPOSER_ROOT_VERSION to 4.0.0
-Finished phase: composerInstallConfigureHook
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: composerInstallBuildHook
-Setting some required environment variables for Composer...
-Restoring Composer vendor directory to 'vendor'...
-Generating optimized autoloader and restoring 'bin' directory...
-No composer.lock file present. Updating dependencies to latest instead of installing from lock file. See https://getcomposer.org/install for more information.
-Loading composer repositories with package information
-Cannot create cache directory /homeless-shelter/.cache/composer/repo/https---repo.packagist.org/, or directory is not writable. Proceeding without cache. See also cache-read-only config if your filesystem is read-only.
+> I don't know what you're implying.
 
-In HttpDownloader.php line 329:
+This is routine questions for adding a new package and it's used as a reference for other people.
 
-  Network disabled, request canceled: https://repo.packagist.org/packages.jso
-  n
+> this is the only CLI TUN client for it.
 
+Not really, there's at least the original `xray` that [supports TUN inbounds](https://github.com/XTLS/Xray-core/pull/5464).
 
-install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT-FORMAT] [-v|vv|vvv|--verbose] [-o|--optimize-aut>
-```
+> this would seem like a software for "a niche of 5 people" only to a person, not originating from these countries.
+
+Then I'd suggest adding this package instead to:
+
+1. the upstream https://github.com/goxray/tun directly
+2. the [Nix User Repository](https://github.com/nix-community/nur) project
+
+Both of these platforms allow users to get faster updates than Nixpkgs as one don't have to wait for channel tests.
