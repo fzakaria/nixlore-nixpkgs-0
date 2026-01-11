@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-sn76489: 1.1.0 -> 1.1.1
-Date: Sun, 11 Jan 2026 10:49:44 +0000
-Message-ID: <478927.merged.1768128584@nixpkgs.nixlore.dev>
-In-Reply-To: <478927@nixpkgs.nixlore.dev>
-References: <478927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.libllvm: disable `getMacOSHostVersion` on LLVM < 21
+Date: Sun, 11 Jan 2026 10:49:55 +0000
+Message-ID: <478778.rc2679433985@nixpkgs.nixlore.dev>
+In-Reply-To: <478778.patch.e44c4915d887@nixpkgs.nixlore.dev>
+References: <478778@nixpkgs.nixlore.dev> <478778.patch.e44c4915d887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478778#discussion_r2679433985
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d914fa8a733070ce7ce38e1c9885987c5459ce30.
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -293,60 +293,34 @@ stdenv.mkDerivation (
+> [...]
+> +          # 88f041f3e05e26617856cc096d2e2864dfaa1c7b, but it’s too
+> +          # painful to backport all the way.
+> +          lib.optionalString
+> +            (
+> +              lib.versionOlder release_version "21"
+> +              ||
+> +                # Rebuild avoidance; TODO: clean up on `staging`.
+> +                stdenv.hostPlatform.isx86
+
+But this is staging!
