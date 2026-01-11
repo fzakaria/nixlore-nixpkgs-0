@@ -1,63 +1,97 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtwebengine: Pin to GCC 14
-Date: Sun, 11 Jan 2026 18:07:57 +0000
-Message-ID: <479108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtwebengine: Pin to GCC 14
+Date: Sun, 11 Jan 2026 18:07:58 +0000
+Message-ID: <479108.patch.6e27bc915b37@nixpkgs.nixlore.dev>
+In-Reply-To: <479108@nixpkgs.nixlore.dev>
+References: <479108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479108/commits/6e27bc915b374bfdc7cabe75018f16b6c623fa91
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No longer receiving fixes, and known-insecure.
-
 ---
+ .../libraries/qt-5/5.15/default.nix           | 40 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 27 insertions(+), 14 deletions(-)
 
-Closes #475938
-
-I noticed that changes to `stdenv` weren't actually reaching into the build cus of the whole `qtModule` thing, so I'm not sure if the existing `llvmPackages_19.stdenv` change actually ever did anything… Should do something now, I guess?
-
-AFAIU, there is a desire to not keep `qt5` around for *too* much longer, so this temporary-permanent pin should hopefully not be an issue…
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479108
-base-commit: b5ed4acb2d2f7108351c679146af240ecad0d101
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 4573e7c8ba40..863684149df2 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -10,6 +10,7 @@
+   generateSplicesForMkScope,
+   lib,
+   stdenv,
++  gcc14Stdenv,
+   fetchurl,
+   fetchgit,
+   fetchpatch,
+@@ -246,12 +247,15 @@ let
+   addPackages =
+     self:
+     let
+-      qtModule = callPackage ../qtModule.nix {
+-        inherit patches;
+-        # Use a variant of mkDerivation that does not include wrapQtApplications
+-        # to avoid cyclic dependencies between Qt modules.
+-        mkDerivation = (callPackage ../mkDerivation.nix { wrapQtAppsHook = null; }) stdenv.mkDerivation;
+-      };
++      qtModuleWithStdenv =
++        stdenv:
++        callPackage ../qtModule.nix {
++          inherit patches;
++          # Use a variant of mkDerivation that does not include wrapQtApplications
++          # to avoid cyclic dependencies between Qt modules.
++          mkDerivation = (callPackage ../mkDerivation.nix { wrapQtAppsHook = null; }) stdenv.mkDerivation;
++        };
++      qtModule = qtModuleWithStdenv stdenv;
+ 
+       callPackage = self.newScope {
+         inherit
+@@ -326,14 +330,22 @@ let
+       qtvirtualkeyboard = callPackage ../modules/qtvirtualkeyboard.nix { };
+       qtwayland = callPackage ../modules/qtwayland.nix { };
+       qtwebchannel = callPackage ../modules/qtwebchannel.nix { };
+-      qtwebengine = callPackage ../modules/qtwebengine.nix {
+-        # Won’t build with Clang 20, as `-Wenum-constexpr-conversion`
+-        # was made a hard error.
+-        stdenv = if stdenv.cc.isClang then llvmPackages_19.stdenv else stdenv;
+-        inherit (srcs.qtwebengine) version;
+-        inherit (darwin) bootstrap_cmds;
+-        python = python3;
+-      };
++      qtwebengine =
++        # Actually propagating stdenv change
++        let
++          # Won’t build with Clang 20, as `-Wenum-constexpr-conversion`
++          # was made a hard error.
++          # qt5webengine no longer maintained, FTBFS with GCC 15
++          stdenv' = if stdenv.cc.isClang then llvmPackages_19.stdenv else gcc14Stdenv;
++          qtModule' = qtModuleWithStdenv stdenv';
++        in
++        callPackage ../modules/qtwebengine.nix {
++          inherit (srcs.qtwebengine) version;
++          inherit (darwin) bootstrap_cmds;
++          stdenv = stdenv';
++          qtModule = qtModule';
++          python = python3;
++        };
+       qtwebglplugin = callPackage ../modules/qtwebglplugin.nix { };
+       qtwebkit = callPackage ../modules/qtwebkit.nix { };
+       qtwebsockets = callPackage ../modules/qtwebsockets.nix { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d34adeb5e130..f2d980f1de04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8032,6 +8032,7 @@ with pkgs;
+         generateSplicesForMkScope
+         lib
+         stdenv
++        gcc14Stdenv
+         fetchurl
+         fetchpatch
+         fetchgit
