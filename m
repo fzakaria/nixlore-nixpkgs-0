@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.github-runners: handle gho_ tokens
-Date: Wed, 07 Jan 2026 12:32:31 +0000
-Message-ID: <427029.merged.1767789151@nixpkgs.nixlore.dev>
-In-Reply-To: <427029@nixpkgs.nixlore.dev>
-References: <427029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo{17,18,}: use pyproject = true, update dependency list
+Date: Sun, 11 Jan 2026 18:45:16 +0000
+Message-ID: <427045.c3735398245@nixpkgs.nixlore.dev>
+In-Reply-To: <427045@nixpkgs.nixlore.dev>
+References: <427045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427029
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427045#issuecomment-3735398245
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc1d2229b96d04562c42c64059f610f740f529e.
+I've merged the odoo 19 update, can you rebase and update this pr?
