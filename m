@@ -1,17 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalonia: fix build failure
-Date: Sun, 11 Jan 2026 19:59:58 +0000
-Message-ID: <479115.r3648412577@nixpkgs.nixlore.dev>
-In-Reply-To: <479115@nixpkgs.nixlore.dev>
-References: <479115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] scarab: 2.6.0.0 -> 2.7.0.0
+Date: Sun, 11 Jan 2026 20:00:24 +0000
+Message-ID: <479125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479115#pullrequestreview-3648412577
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #476404.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479125
+base-commit: f5251038a195b64939035462b52962998780ae4b
