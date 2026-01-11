@@ -1,27 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qui: init
-Date: Sun, 11 Jan 2026 15:12:02 +0000
-Message-ID: <478674.rc2679698476@nixpkgs.nixlore.dev>
-In-Reply-To: <478674.patch.c7724c27befb@nixpkgs.nixlore.dev>
-References: <478674@nixpkgs.nixlore.dev> <478674.patch.c7724c27befb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: find required deps for a parser
+Date: Sun, 11 Jan 2026 15:13:28 +0000
+Message-ID: <478853.rc2679701363@nixpkgs.nixlore.dev>
+In-Reply-To: <478853.rc2679558537@nixpkgs.nixlore.dev>
+References: <478853@nixpkgs.nixlore.dev> <478853.rc2679558537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478674#discussion_r2679698476
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478853#discussion_r2679701363
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qui.nix b/nixos/modules/services/torrent/qui.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -87,6 +87,20 @@ let
 > [...]
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        StateDirectory = "qui";
-> +        ExecStart = "${cfg.package}/bin/qui serve --config-dir ${configFile}";
-> +        Restart = "on-failure";
+> +          name:
+> +          if lib.hasAttr name builtGrammars then
+> +            # in upstream, grammars and queries are in a single table,
+> +            # so `requires` field points to either parsers or queries
+> +            grammarToPlugin builtGrammars.${name}
+> +          else
+> +            queries.${name}
+> +        ))
 
-It wouldn't hurt to do some basic hardening in this systemd configuration.
+So parsers/queries from `requires` should also be installed when using `nvim-treesitter.parsers`, but `nvim-treesitter.parsers.lang` should not install `queries.lang`?
