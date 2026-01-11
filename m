@@ -1,15 +1,31 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/cyberus: handle team with external membership
+Subject: [PATCH 2/2] maintainers: update nadiaholmquist matrix handle
 Date: Sun, 11 Jan 2026 12:43:02 +0000
-Message-ID: <478803.c3734511608@nixpkgs.nixlore.dev>
-In-Reply-To: <478803@nixpkgs.nixlore.dev>
-References: <478803@nixpkgs.nixlore.dev>
+Message-ID: <479010.patch.65b97b45d13a@nixpkgs.nixlore.dev>
+In-Reply-To: <479010@nixpkgs.nixlore.dev>
+References: <479010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478803#issuecomment-3734511608
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479010/commits/65b97b45d13af13171eab88c05cbfd1e5b0b1edf
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is closely related to https://github.com/NixOS/nixpkgs/pull/478793 and we will probably go with the same resolution for both teams. Disbanding the team and making the individuals explicit maintainers of the packages is acceptable.
+---
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0445f3434c0f..b82f9480fcbf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18239,7 +18239,7 @@
+   nadiaholmquist = {
+     name = "Nadia Holmquist Pedersen";
+     email = "nadia@nhp.sh";
+-    matrix = "@nhp:matrix.org";
++    matrix = "@nadia:nhp.sh";
+     github = "nadiaholmquist";
+     githubId = 893884;
+   };
