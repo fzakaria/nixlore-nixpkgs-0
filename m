@@ -1,24 +1,28 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lemon: 1.69 -> 1.0-unstable
-Date: Sun, 11 Jan 2026 15:35:04 +0000
-Message-ID: <477560.c3734827642@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 15:35:08 +0000
+Message-ID: <477560.c3734827723@nixpkgs.nixlore.dev>
 In-Reply-To: <477560@nixpkgs.nixlore.dev>
 References: <477560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477560#issuecomment-3734827642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477560#issuecomment-3734827723
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the contribution.
+## `nixpkgs-review` result
 
-the version can be seen via `-x Print the Lemon version number.` which runs `printf("Lemon version 1.0\n");`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-477560]$ lemon -x
-Lemon version 1.0
-```
+Command: `nixpkgs-review pr 477560`
+Commit: `d4d0c48e4a4f0c793058ba6b9d915ed9bc7d3576`
 
-so i suggest to make it `1.0`. not sure why is was changed here: https://github.com/NixOS/nixpkgs/commit/fe9c463622f45745cfb1532e17e203cf8dffb4b0
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- antimony
+- lemon
