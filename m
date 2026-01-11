@@ -1,21 +1,28 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-cstruct: 6.1 -> 6.2
-Date: Sun, 11 Jan 2026 18:29:55 +0000
-Message-ID: <478770.c3735321474@nixpkgs.nixlore.dev>
-In-Reply-To: <478770@nixpkgs.nixlore.dev>
-References: <478770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway-audio-idle-inhibit: cleanup
+Date: Sun, 11 Jan 2026 18:32:25 +0000
+Message-ID: <478949.c3735335801@nixpkgs.nixlore.dev>
+In-Reply-To: <478949@nixpkgs.nixlore.dev>
+References: <478949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478770#issuecomment-3735321474
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478949#issuecomment-3735335801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `nix build -L .#legacyPackages.aarch64-linux.unblob --rebuild` results in `FAILED tests/test_handlers.py` tests on my `x86_64-linux` machine.
-- `nix build .#unblob --rebuild` works fine on the same `x86_64-linux` machine.
-- `nix build -L .#unblob --rebuild` wrorks fine on a `aarch64-linux` hetzner cloud instance.
+@rafaelrc7 wants to merge this PR.
 
-This happens with *and* without applying this PR's patch. So I assume the issue is unrelated to this PR.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: rafaelrc7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rafaelrc7 is a maintainer of all touched packages.
 
-CC: @vlaci (maybe this is interesting to you)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
