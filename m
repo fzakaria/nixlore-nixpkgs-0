@@ -1,19 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "lvanasse" <lvanasse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 8.1.2 -> 8.2.2
-Date: Sun, 11 Jan 2026 14:49:01 +0000
-Message-ID: <478821.r3647799875@nixpkgs.nixlore.dev>
-In-Reply-To: <478821@nixpkgs.nixlore.dev>
-References: <478821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracecompass: init at 11.2.0
+Date: Sun, 11 Jan 2026 14:49:21 +0000
+Message-ID: <478786.c3734672900@nixpkgs.nixlore.dev>
+In-Reply-To: <478786@nixpkgs.nixlore.dev>
+References: <478786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478821#pullrequestreview-3647799875
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478786#issuecomment-3734672900
+X-GitHub-Login: lvanasse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thank you for your efforts here!!
-
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+@qzylinra I think I'm done with the comments you mention. Thanks again for your review, it's very much appreciated, and let me know if there are other issues.
