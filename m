@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-12-29 -> 1.21.1-unstable-2026-01-10
-Date: Sun, 11 Jan 2026 21:05:08 +0000
-Message-ID: <478957.merged.1768165508@nixpkgs.nixlore.dev>
-In-Reply-To: <478957@nixpkgs.nixlore.dev>
-References: <478957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.1.2 -> 8.2.2
+Date: Sun, 11 Jan 2026 21:08:32 +0000
+Message-ID: <478821.c3735843309@nixpkgs.nixlore.dev>
+In-Reply-To: <478821@nixpkgs.nixlore.dev>
+References: <478821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478957
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478821#issuecomment-3735843309
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae010679122e2d51f0a8f64db91e845732770777.
+Hmm, I'm a little confused about the merge bot eligible label because according to my understanding this PR is not merge bot eligible.
