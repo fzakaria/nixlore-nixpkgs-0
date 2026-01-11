@@ -1,17 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "lucg" <lucg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 25.09 -> 25.12
-Date: Sun, 11 Jan 2026 03:37:14 +0000
-Message-ID: <472840.c3733941938@nixpkgs.nixlore.dev>
-In-Reply-To: <472840@nixpkgs.nixlore.dev>
-References: <472840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys-slang: init at 0-unstable-2025-12-15
+Date: Sun, 11 Jan 2026 08:49:31 +0000
+Message-ID: <472800.rc2679354524@nixpkgs.nixlore.dev>
+In-Reply-To: <472800.rc2679125176@nixpkgs.nixlore.dev>
+References: <472800@nixpkgs.nixlore.dev> <472800.rc2679125176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472840#issuecomment-3733941938
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472800#discussion_r2679354524
+X-GitHub-Login: lucg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why's your stable.nix different from https://github.com/NixOS/nixpkgs/blob/583da9b2860400813f9bab9569e1c708ed610239/pkgs/development/tools/misc/coreboot-toolchain/stable.nix?
+> diff --git a/pkgs/by-name/yo/yosys-slang/package.nix b/pkgs/by-name/yo/yosys-slang/package.nix
 
-That commit doesn't exist in nixos/nixpkgs?
+I think I failed to do a clean rebuild after enabling the `leaveDotGit` flag. updated the hash
