@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/python: document fixed-point arguments (#271387)
-Date: Sun, 11 Jan 2026 01:01:14 +0000
-Message-ID: <477149.rc2679129287@nixpkgs.nixlore.dev>
-In-Reply-To: <477149.rc2661746766@nixpkgs.nixlore.dev>
-References: <477149@nixpkgs.nixlore.dev> <477149.rc2661746766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rumdl: 0.0.203 -> 0.0.213
+Date: Sun, 11 Jan 2026 01:38:22 +0000
+Message-ID: <477357.c3733809472@nixpkgs.nixlore.dev>
+In-Reply-To: <477357@nixpkgs.nixlore.dev>
+References: <477357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#discussion_r2679129287
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477357#issuecomment-3733809472
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -207,6 +207,40 @@ following are specific to `buildPythonPackage`:
-> [...]
-> +
-> +```nix
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "pyspread";
-> +  version = "2.4";
-> +  src = fetchPypi {
-> +    pname = "pyspread";
-> +    inherit (finalAttrs) version;
-
-Yeah, it might be stable, if the library name already is normalized, but uppercase, dashes, etc. will cause flapping every once in a while.
+Upstream has released versions 0.0.212 and 0.0.213, glad to merge this once those updates have been applied to this PR.
