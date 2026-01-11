@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 0.22.11 -> 0.23.3
-Date: Sun, 11 Jan 2026 17:37:46 +0000
-Message-ID: <479077.c3735147172@nixpkgs.nixlore.dev>
-In-Reply-To: <479077@nixpkgs.nixlore.dev>
-References: <479077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.55 -> 1.0.56
+Date: Sun, 11 Jan 2026 17:37:47 +0000
+Message-ID: <479088.c3735147193@nixpkgs.nixlore.dev>
+In-Reply-To: <479088@nixpkgs.nixlore.dev>
+References: <479088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479077#issuecomment-3735147172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479088#issuecomment-3735147193
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lblasc wants to merge this PR.
+@aleclearmind wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lblasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lblasc is a maintainer of all touched packages.
+- :white_check_mark: aleclearmind is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aleclearmind is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
