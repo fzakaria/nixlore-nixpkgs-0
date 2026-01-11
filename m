@@ -1,27 +1,17 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tango-database: 5.25 -> 5.28
-Date: Sun, 11 Jan 2026 17:22:54 +0000
-Message-ID: <465368.c3735104114@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 17:23:04 +0000
+Message-ID: <465368.r3648133916@nixpkgs.nixlore.dev>
 In-Reply-To: <465368@nixpkgs.nixlore.dev>
 References: <465368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465368#issuecomment-3735104114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465368#pullrequestreview-3648133916
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 465368`
-Commit: `035cc18bf25e53d00b676c27405843fd1cf6528e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tango-database
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
