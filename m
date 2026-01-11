@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildLuarocksPackage: enable strictDeps by default
-Date: Sun, 11 Jan 2026 22:14:32 +0000
-Message-ID: <478031.closed.1768169672@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 22:14:33 +0000
+Message-ID: <478031.reopened.1768169673@nixpkgs.nixlore.dev>
 In-Reply-To: <478031@nixpkgs.nixlore.dev>
 References: <478031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
