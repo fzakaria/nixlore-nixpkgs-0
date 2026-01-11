@@ -1,69 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ryoppippi" <ryoppippi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mlx: switch to finalAttrs pattern
-Date: Sun, 11 Jan 2026 13:32:56 +0000
-Message-ID: <479031.patch.39c514478819@nixpkgs.nixlore.dev>
-In-Reply-To: <479031@nixpkgs.nixlore.dev>
-References: <479031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typescript-svelte-plugin: init at 0.3.50
+Date: Sun, 11 Jan 2026 13:33:04 +0000
+Message-ID: <479032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479031/commits/39c514478819d80962baf8ea26f6cfac6cc2d126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479032
+X-GitHub-Login: ryoppippi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mlx/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+TypeScript plugin providing Svelte intellisense. This plugin enhances TypeScript's understanding of Svelte files, enabling better autocompletion, type checking, and refactoring support in editors.
 
-diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
-index fb83c57519ec..95692d73e160 100644
---- a/pkgs/development/python-modules/mlx/default.nix
-+++ b/pkgs/development/python-modules/mlx/default.nix
-@@ -38,7 +38,7 @@ let
-   };
- 
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mlx";
-   version = "0.30.1";
-   pyproject = true;
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ml-explore";
-     repo = "mlx";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Vt0RH+70VBwUjXSfPTsNdRS3g0ookJHhzf2kvgEtgH8=";
-   };
- 
-@@ -128,11 +128,11 @@ buildPythonPackage rec {
-           nativeBuildInputs = [ python ];
-         }
-         ''
--          cp ${src}/examples/python/logistic_regression.py .
-+          cp ${finalAttrs.src}/examples/python/logistic_regression.py .
-           ${python.interpreter} logistic_regression.py
-           rm logistic_regression.py
- 
--          cp ${src}/examples/python/linear_regression.py .
-+          cp ${finalAttrs.src}/examples/python/linear_regression.py .
-           ${python.interpreter} linear_regression.py
-           rm linear_regression.py
- 
-@@ -143,7 +143,7 @@ buildPythonPackage rec {
-   meta = {
-     homepage = "https://github.com/ml-explore/mlx";
-     description = "Array framework for Apple silicon";
--    changelog = "https://github.com/ml-explore/mlx/releases/tag/${src.tag}";
-+    changelog = "https://github.com/ml-explore/mlx/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = [ "aarch64-darwin" ];
-     maintainers = with lib.maintainers; [
-@@ -153,4 +153,4 @@ buildPythonPackage rec {
-       viraptor
-     ];
-   };
--}
-+})
+Homepage: https://github.com/sveltejs/language-tools
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479032
+base-commit: b9a77ef61bddef8f12cc415e190663ab20cef2f0
