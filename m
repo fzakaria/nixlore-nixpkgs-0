@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watcher: 0.14.2 -> 0.14.3
-Date: Sun, 11 Jan 2026 12:01:38 +0000
-Message-ID: <478910.c3734461114@nixpkgs.nixlore.dev>
-In-Reply-To: <478910@nixpkgs.nixlore.dev>
-References: <478910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-tui: Fix gcc15 build
+Date: Sun, 11 Jan 2026 12:01:50 +0000
+Message-ID: <479002.c3734461356@nixpkgs.nixlore.dev>
+In-Reply-To: <479002@nixpkgs.nixlore.dev>
+References: <479002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478910#issuecomment-3734461114
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479002#issuecomment-3734461356
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 479002`
+Commit: `3b3ad6414463d17d621436cf0cc5c72775ffd929`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openapi-tui
