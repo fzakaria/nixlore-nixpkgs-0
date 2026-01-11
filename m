@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kdePackages: Gear 25.08.1 -> 25.08.2
-Date: Sun, 11 Jan 2026 09:49:23 +0000
-Message-ID: <450440.c3734330744@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 10:19:13 +0000
+Message-ID: <450440.c3734358876@nixpkgs.nixlore.dev>
 In-Reply-To: <450440@nixpkgs.nixlore.dev>
 References: <450440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450440#issuecomment-3734330744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450440#issuecomment-3734358876
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can do something like https://github.com/NixOS/nix/blob/160822858a59fd1ec1b75ffd7e2dd58dce4ee1f7/packaging/dependencies.nix#L62-L77 ? Can you try that?
+We have a very limited amount of libphonenumber users and it hard requires boost, so I don't see why this is a problem. You're welcome to try and replace it with a smaller build of boost, I guess.
