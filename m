@@ -1,15 +1,24 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_session-desktop_1.16.10_=E2=86=92_1.17.?= =?utf-8?q?5?=
-Date: Sun, 11 Jan 2026 22:11:14 +0000
-Message-ID: <479152.c3736070055@nixpkgs.nixlore.dev>
-In-Reply-To: <479152@nixpkgs.nixlore.dev>
-References: <479152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] session-desktop: 1.16.10 -> 1.17.5
+Date: Sun, 11 Jan 2026 22:12:22 +0000
+Message-ID: <479166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479152#issuecomment-3736070055
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the issue title to replace the placeholders with actual information.
+Bot-based backport to `release-25.11`, triggered by a label in #471829.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479166
+base-commit: 1b6335c11840e8c805bc4958396997161ee2d4b5
