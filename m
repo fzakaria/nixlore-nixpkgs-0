@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.beaupy: 3.10.2 -> 3.11.0
-Date: Sun, 11 Jan 2026 14:29:35 +0000
-Message-ID: <479040.patch.6d567dad55f2@nixpkgs.nixlore.dev>
-In-Reply-To: <479040@nixpkgs.nixlore.dev>
-References: <479040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: find required deps for a parser
+Date: Sun, 11 Jan 2026 14:30:06 +0000
+Message-ID: <478853.rc2679620832@nixpkgs.nixlore.dev>
+In-Reply-To: <478853.rc2679558537@nixpkgs.nixlore.dev>
+References: <478853@nixpkgs.nixlore.dev> <478853.rc2679558537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479040/commits/6d567dad55f247c4b64ec52ba2a82b6aaa051f3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478853#discussion_r2679620832
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beaupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -87,6 +87,20 @@ let
+> [...]
+> +          name:
+> +          if lib.hasAttr name builtGrammars then
+> +            # in upstream, grammars and queries are in a single table,
+> +            # so `requires` field points to either parsers or queries
+> +            grammarToPlugin builtGrammars.${name}
+> +          else
+> +            queries.${name}
+> +        ))
 
-diff --git a/pkgs/development/python-modules/beaupy/default.nix b/pkgs/development/python-modules/beaupy/default.nix
-index 0f7c2db62dfa..a256721c82e4 100644
---- a/pkgs/development/python-modules/beaupy/default.nix
-+++ b/pkgs/development/python-modules/beaupy/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "beaupy";
--  version = "3.10.2";
-+  version = "3.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "petereon";
-     repo = "beaupy";
-     rev = "v${version}";
--    hash = "sha256-0m0qc/ei8BuU7vHK/4mY7YQvHVTfwsaPH4Kko9wCKvM=";
-+    hash = "sha256-EQekSvjhL2qVQTjbdv4OqYMRUXrS9VzAIWiDjGdy3Rc=";
-   };
- 
-   build-system = [
+> Queries are not installed automatically if you don't use `withPlugins`, this PR touches only `withPlugins`. So using `nvim-treesitter-parsers.typescript` won't install typescript or ecma queries.
+
+Yes, but this shouldn't be like that, we should add these as direct dependencies of each parser/query. Since our idea is to deprecate `withPlugins` and we also want to install required parsers/queries when installing `nvim-treesitter.parsers.<language>` or `nvim-treesitter.queries.<language>`, even when having `withPlugins` around.
