@@ -1,56 +1,31 @@
-From: "IdaCryze" <IdaCryze@users.noreply.github.com>
+From: =?utf-8?q?Nam_Kh=C3=A1nh?= <102988626+IdaCryze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xemu: Fix Gnome app wrapper
-Date: Sun, 11 Jan 2026 12:43:16 +0000
-Message-ID: <479011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xemu: Fix gnome app wrapper
+Date: Sun, 11 Jan 2026 12:43:17 +0000
+Message-ID: <479011.patch.69c5c6cc115a@nixpkgs.nixlore.dev>
+In-Reply-To: <479011@nixpkgs.nixlore.dev>
+References: <479011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479011/commits/69c5c6cc115a0ab793e52962b5990621c6684676
 X-GitHub-Login: IdaCryze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing the Gnome app wrapper by reverting commit 2b052a06865a973b12231740708d7278c133a66f ~~as well as setting the ${SDL_VULKAN_LIBRARY} environment variable in that wrapper to allow the use of the vulkan rendering backend~~. (Vulkan loading patch implemented in #479024)
-Addresses ~~#478908 and~~ #478987 .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xe/xemu/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479011
-base-commit: e4d58ed46fcf965be44b5ca1070b83fab125b05d
+diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+index 2a680f122d99..4115cd17829f 100644
+--- a/pkgs/by-name/xe/xemu/package.nix
++++ b/pkgs/by-name/xe/xemu/package.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+       find subprojects -type d -name .git -prune -execdir rm -r {} +
+     '';
+   };
+-  __structuredAttrs = true;
++  __structuredAttrs = false;
+   nativeBuildInputs = [
+     SDL2
+     meson
