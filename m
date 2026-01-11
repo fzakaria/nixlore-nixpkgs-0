@@ -1,90 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.330.0 -> 2.331.0
-Date: Sun, 11 Jan 2026 21:20:11 +0000
-Message-ID: <479150.patch.690109b2fada@nixpkgs.nixlore.dev>
-In-Reply-To: <479150@nixpkgs.nixlore.dev>
-References: <479150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0s: init at 1.35.2+k0s.0
+Date: Sun, 11 Jan 2026 21:20:30 +0000
+Message-ID: <479140.c3735889970@nixpkgs.nixlore.dev>
+In-Reply-To: <479140@nixpkgs.nixlore.dev>
+References: <479140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479150/commits/690109b2fadae4bdeb7f8bf6bb9f5b59d23dada4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479140#issuecomment-3735889970
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-runner/deps.json   | 20 ++++++++++----------
- pkgs/by-name/gi/github-runner/package.nix |  4 ++--
- 2 files changed, 12 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/by-name/gi/github-runner/deps.json b/pkgs/by-name/gi/github-runner/deps.json
-index af463d3cea13..4c0dc03597f2 100644
---- a/pkgs/by-name/gi/github-runner/deps.json
-+++ b/pkgs/by-name/gi/github-runner/deps.json
-@@ -1,18 +1,18 @@
- [
-   {
-     "pname": "Azure.Core",
--    "version": "1.47.3",
--    "hash": "sha256-fWyfqF1lpnap4cF3l9J0fYtZbxIqm6UFsuJgN+/hwW4="
-+    "version": "1.50.0",
-+    "hash": "sha256-8Pjz0/2wTLK5uY7G5qrxQr4CsmrjiR8gL4g6zJymj5s="
-   },
-   {
-     "pname": "Azure.Storage.Blobs",
--    "version": "12.26.0",
--    "hash": "sha256-J6774WE6xlrsmhkmE1dapkrhK6dFByYxSHLs1OQPk48="
-+    "version": "12.27.0",
-+    "hash": "sha256-Ag8kMe/NBfq+HSchFzm0VAAo9xVnrKHFHUjbQ4KpSh0="
-   },
-   {
-     "pname": "Azure.Storage.Common",
--    "version": "12.25.0",
--    "hash": "sha256-4eMv4oOumO6FFx0VMsuIr6sWtouu4f6AajebTQjhj9Q="
-+    "version": "12.26.0",
-+    "hash": "sha256-GPiEPi/caj5z2cMFP5TUx/Jrj/zXZmA/xqC9CEoI+qQ="
-   },
-   {
-     "pname": "Castle.Core",
-@@ -431,8 +431,8 @@
-   },
-   {
-     "pname": "System.ClientModel",
--    "version": "1.6.1",
--    "hash": "sha256-OMnamkT9Nt5ZSR6xPKFmOQRUjdn0a4nP9jkD2eZxxc0="
-+    "version": "1.8.0",
-+    "hash": "sha256-ZWVhuw3IRk9rZXkXERhesEET2KMMzHjUH/HDI288WK8="
-   },
-   {
-     "pname": "System.Collections",
-@@ -581,8 +581,8 @@
-   },
-   {
-     "pname": "System.IO.Hashing",
--    "version": "8.0.0",
--    "hash": "sha256-szOGt0TNBo6dEdC3gf6H+e9YW3Nw0woa6UnCGGGK5cE="
-+    "version": "10.0.1",
-+    "hash": "sha256-k8EHcxnLitXo0CxoDZAxFmUlJJdKZVsZJ2+9zDMYB94="
-   },
-   {
-     "pname": "System.Linq",
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index 9e16ca80dee6..bba388654e88 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -35,13 +35,13 @@ assert builtins.all (
- 
- buildDotnetModule (finalAttrs: {
-   pname = "github-runner";
--  version = "2.330.0";
-+  version = "2.331.0";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ft6NCgljzMy5SrRwAdixWpPIrbq7WdW8VzXDUVsiuqo=";
-+    hash = "sha256-Qn3sOzZVBf/UfmMEkTPDfAWBtJzZv/xp9kCmiSowgUc=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+@johbo @twz123 Can you confirm it works well on your side
