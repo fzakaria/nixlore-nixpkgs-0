@@ -1,47 +1,48 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] budgie-systemmonitor-applet: Fix build with budgie-desktop 10.10.0
-Date: Sun, 11 Jan 2026 04:29:07 +0000
-Message-ID: <478923.patch.149da5b57be5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] budgie-user-indicator-redux: Fix build with budgie-desktop 10.10.0
+Date: Sun, 11 Jan 2026 04:29:08 +0000
+Message-ID: <478923.patch.7ff9b85f91d8@nixpkgs.nixlore.dev>
 In-Reply-To: <478923@nixpkgs.nixlore.dev>
 References: <478923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478923/commits/149da5b57be50fe138e10fcb4a3edb7b4b6f266c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478923/commits/7ff9b85f91d8b03f41d82427ac5d802e95e3246e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/bu/budgie-user-indicator-redux/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix b/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix
-index 462a6daa5bf8..3c6aefe451c5 100644
---- a/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix
-+++ b/pkgs/by-name/bu/budgie-systemmonitor-applet/package.nix
+diff --git a/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix b/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix
+index 1da60058ec24..b98c03ccff4d 100644
+--- a/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix
++++ b/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix
 @@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   glib,
+   accountsservice,
+   budgie-desktop,
    gtk3,
 +  gtk-layer-shell,
+   intltool,
    libgee,
-   libgtop,
    libpeas2,
-@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -39,11 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
+     accountsservice
      budgie-desktop
-     glib
      gtk3
 +    gtk-layer-shell
      libgee
-     libgtop
      libpeas2
-@@ -53,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://github.com/prateekmedia/budgie-systemmonitor-applet/issues/4
-     substituteInPlace meson.build \
-       --replace-fail "dependency('libpeas-1.0', version: '>= 1.8.0')" "dependency('libpeas-2')" \
--      --replace-fail "dependency('budgie-1.0', version: '>= 2')" "dependency('budgie-2.0')"
-+      --replace-fail "dependency('budgie-1.0', version: '>= 2')" "dependency('budgie-3.0')"
-   '';
+     sassc
+   ];
  
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "dependency('budgie-2.0', version: '>= 3')" "dependency('budgie-3.0')"
++  '';
++
    passthru = {
+     updateScript = nix-update-script { };
+   };
