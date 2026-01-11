@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "juli0604" <juli0604@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkmake: 0.2.2 -> 0.3.1
-Date: Sun, 11 Jan 2026 14:13:42 +0000
-Message-ID: <478628.c3734619078@nixpkgs.nixlore.dev>
-In-Reply-To: <478628@nixpkgs.nixlore.dev>
-References: <478628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove secshell team due to external membership
+Date: Sun, 11 Jan 2026 14:13:51 +0000
+Message-ID: <479021.r3647728183@nixpkgs.nixlore.dev>
+In-Reply-To: <479021@nixpkgs.nixlore.dev>
+References: <479021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478628#issuecomment-3734619078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479021#pullrequestreview-3647728183
+X-GitHub-Login: juli0604
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6261
+Reviewed-by: juli0604 <juli0604@users.noreply.github.com>
