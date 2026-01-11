@@ -1,17 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "jaanonim" <jaanonim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdbus-cpp_2: 2.1.0 -> 2.2.1
-Date: Sun, 11 Jan 2026 17:57:05 +0000
-Message-ID: <463399.r3648189215@nixpkgs.nixlore.dev>
-In-Reply-To: <463399@nixpkgs.nixlore.dev>
-References: <463399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chuffed: init at 0.13.2
+Date: Sun, 11 Jan 2026 18:44:24 +0000
+Message-ID: <463547.c3735395478@nixpkgs.nixlore.dev>
+In-Reply-To: <463547@nixpkgs.nixlore.dev>
+References: <463547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463399#pullrequestreview-3648189215
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463547#issuecomment-3735395478
+X-GitHub-Login: jaanonim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+what about this PR?
