@@ -1,17 +1,20 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: 10.12.0 -> 10.12.2
-Date: Sun, 11 Jan 2026 20:49:23 +0000
-Message-ID: <479035.r3648498762@nixpkgs.nixlore.dev>
-In-Reply-To: <479035@nixpkgs.nixlore.dev>
-References: <479035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: fix wayland ozone flags
+Date: Sun, 11 Jan 2026 20:51:17 +0000
+Message-ID: <478906.r3648502517@nixpkgs.nixlore.dev>
+In-Reply-To: <478906@nixpkgs.nixlore.dev>
+References: <478906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479035#pullrequestreview-3648498762
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478906#pullrequestreview-3648502517
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
+Thank you! Looks good and works fine.
+But why do we set it to wayland now instead of removing the flag and let it default to auto?
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
