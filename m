@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mse63" <mse63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.btest: 1.2 -> 1.3
-Date: Sun, 11 Jan 2026 13:46:25 +0000
-Message-ID: <477876.merged.1768139185@nixpkgs.nixlore.dev>
-In-Reply-To: <477876@nixpkgs.nixlore.dev>
-References: <477876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lichess-bot: add updateScript, 2025.12.23.1 -> 2026.1.11.1
+Date: Sun, 11 Jan 2026 13:58:18 +0000
+Message-ID: <477980.c3734589151@nixpkgs.nixlore.dev>
+In-Reply-To: <477980@nixpkgs.nixlore.dev>
+References: <477980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477876
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980#issuecomment-3734589151
+X-GitHub-Login: mse63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb450694bc7387d1bfac6ea1d4428e6f7e22c706.
+LGTM. Thank you for working on this.
