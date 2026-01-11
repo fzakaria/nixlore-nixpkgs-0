@@ -1,22 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stretchly: 1.19.0 -> 1.22.1
-Date: Sun, 11 Jan 2026 13:02:46 +0000
-Message-ID: <474659.c3734531181@nixpkgs.nixlore.dev>
-In-Reply-To: <474659@nixpkgs.nixlore.dev>
-References: <474659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.18 -> 1.5.2
+Date: Sun, 11 Jan 2026 13:39:04 +0000
+Message-ID: <474726.c3734570280@nixpkgs.nixlore.dev>
+In-Reply-To: <474726@nixpkgs.nixlore.dev>
+References: <474726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474659#issuecomment-3734531181
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474726#issuecomment-3734570280
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built. Doesn't seem to work.
-
-Launching fails with:
-```
-...
-Gtk: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
-...
-```
+Currently broken. Waiting on #476687 to be merged.
