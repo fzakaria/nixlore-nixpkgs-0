@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maigret: 0.4.4 -> 0.5.0
-Date: Sun, 11 Jan 2026 10:09:42 +0000
-Message-ID: <478791.merged.1768126182@nixpkgs.nixlore.dev>
-In-Reply-To: <478791@nixpkgs.nixlore.dev>
-References: <478791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teams/flyingcircus: handle team with external membership
+Date: Sun, 11 Jan 2026 10:10:36 +0000
+Message-ID: <478808.c3734350164@nixpkgs.nixlore.dev>
+In-Reply-To: <478808@nixpkgs.nixlore.dev>
+References: <478808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478808#issuecomment-3734350164
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2602a299d97dae8d25719363910574282bfcb0e.
+Feel free to push to this branch, too, if you like. The one week deadline is only for the case of no response, so no pressure - you already checked that mark :D
