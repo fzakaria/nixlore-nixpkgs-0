@@ -1,55 +1,60 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnotify: 0.8.7 -> 0.8.8
-Date: Sun, 11 Jan 2026 06:30:09 +0000
-Message-ID: <478938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnotify: 0.8.7 -> 0.8.8
+Date: Sun, 11 Jan 2026 06:30:10 +0000
+Message-ID: <478938.patch.4285bb79878d@nixpkgs.nixlore.dev>
+In-Reply-To: <478938@nixpkgs.nixlore.dev>
+References: <478938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478938/commits/4285bb79878db26993a4190edca83772ae3e38b3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://gitlab.gnome.org/GNOME/libnotify/-/blob/0.8.8/NEWS?ref_type=tags
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libnotify/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/478938
-base-commit: 1a97b163bd7738e9062638f1df468bcbd5180673
+diff --git a/pkgs/by-name/li/libnotify/package.nix b/pkgs/by-name/li/libnotify/package.nix
+index 757dcaabdc0d..bc0d5fb55d7a 100644
+--- a/pkgs/by-name/li/libnotify/package.nix
++++ b/pkgs/by-name/li/libnotify/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -20,7 +19,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libnotify";
+-  version = "0.8.7";
++  version = "0.8.8";
+ 
+   outputs = [
+     "out"
+@@ -30,18 +29,9 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-S+FSAuxBhPzhrBWZfs5VMNK+Mv6Vc4da6xDjtXOFh0g=";
++    hash = "sha256-I0IO9hncLLWuutYT9II6L6QcB+Wh0FYo1A9uxLNb/d0=";
+   };
+ 
+-  patches = [
+-    # build: Do not use GDesktopAppInfo if not available
+-    # https://gitlab.gnome.org/GNOME/libnotify/-/issues/62
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/libnotify/-/commit/13de65ad2a76255ffde5d6da91d246cd7226583b.patch";
+-      hash = "sha256-a1wiUQnrncPqL2OTY1sUWyvVcoI54bXPvkIkZAcC6kI=";
+-    })
+-  ];
+-
+   mesonFlags = [
+     # disable tests as we don't need to depend on GTK 4
+     "-Dtests=false"
