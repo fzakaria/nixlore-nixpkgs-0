@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mlx: inject absolute path to clang++ instead of $CXX, cleanup
-Date: Sun, 11 Jan 2026 22:54:09 +0000
-Message-ID: <479031.merged.1768172049@nixpkgs.nixlore.dev>
-In-Reply-To: <479031@nixpkgs.nixlore.dev>
-References: <479031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: remove myself as maintainer
+Date: Sun, 11 Jan 2026 23:01:24 +0000
+Message-ID: <478970.merged.1768172484@nixpkgs.nixlore.dev>
+In-Reply-To: <478970@nixpkgs.nixlore.dev>
+References: <478970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479031
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478970
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b1caaa246d22669e32180ecab8058544036705b.
+Merged into master as bca2d9faff0b1879e2e1e88b4b91aceced4d9ae8.
