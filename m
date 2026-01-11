@@ -1,15 +1,19 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.105 -> 2.0.106
-Date: Sun, 11 Jan 2026 17:36:46 +0000
-Message-ID: <478649.c3735144762@nixpkgs.nixlore.dev>
-In-Reply-To: <478649@nixpkgs.nixlore.dev>
-References: <478649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/cyberus: handle team with external membership
+Date: Sun, 11 Jan 2026 17:44:25 +0000
+Message-ID: <478803.c3735161924@nixpkgs.nixlore.dev>
+In-Reply-To: <478803@nixpkgs.nixlore.dev>
+References: <478803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478649#issuecomment-3735144762
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478803#issuecomment-3735161924
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> > Disbanding the team and making the individuals explicit maintainers of the packages is acceptable.
+> 
+> As in "each of the 3 maintainers for all of the packages / modules" or any kind of distribution with some maintainers for some packages?
+
+Reviewing the rationale for the removal, I think we can come up with a more fine-grained distribution. We will discuss internally and report back.
