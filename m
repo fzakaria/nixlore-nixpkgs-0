@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.netbox-routing: 0.3.1 -> 0.3.2
-Date: Sun, 11 Jan 2026 13:24:41 +0000
-Message-ID: <479028.patch.e73bed973b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <479028@nixpkgs.nixlore.dev>
-References: <479028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gdown: 5.2.0 -> 5.2.1
+Date: Sun, 11 Jan 2026 13:24:42 +0000
+Message-ID: <479012.c3734553842@nixpkgs.nixlore.dev>
+In-Reply-To: <479012@nixpkgs.nixlore.dev>
+References: <479012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479028/commits/e73bed973b4da0f244f1b886ab7c380c1c3ea39a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479012#issuecomment-3734553842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/netbox-routing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/netbox-routing/default.nix b/pkgs/development/python-modules/netbox-routing/default.nix
-index 0849c0946b9f..ffccac2914cd 100644
---- a/pkgs/development/python-modules/netbox-routing/default.nix
-+++ b/pkgs/development/python-modules/netbox-routing/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "netbox-routing";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DanSheps";
-     repo = "netbox-routing";
-     tag = "v${version}";
--    hash = "sha256-qtGzZDRo80pdmt3CbM+HG/S7uLvLS7V6lHNB8sM6bcA=";
-+    hash = "sha256-HB07q6VO/PjbLLzKmHPMK91ZnppFtm9woQwdJIOFs5s=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479012`
+Commit: `02138a25ff2ba30c2522bce7603fb372b863df12`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- gdown (python313Packages.gdown)
+- gdown.dist (python313Packages.gdown.dist)
+- python313Packages.deepface
+- python313Packages.deepface.dist
+- python313Packages.retinaface
+- python313Packages.retinaface.dist
+- python314Packages.gdown
+- python314Packages.gdown.dist
+- tts
+- tts.dist
