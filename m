@@ -1,27 +1,15 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qui: init
-Date: Sun, 11 Jan 2026 17:23:58 +0000
-Message-ID: <478674.rc2679934533@nixpkgs.nixlore.dev>
-In-Reply-To: <478674.rc2679698476@nixpkgs.nixlore.dev>
-References: <478674@nixpkgs.nixlore.dev> <478674.rc2679698476@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_vaultwarden_1.34.3_=E2=86=92_1.35.1?=
+Date: Sun, 11 Jan 2026 17:24:46 +0000
+Message-ID: <478632.c3735110219@nixpkgs.nixlore.dev>
+In-Reply-To: <478632@nixpkgs.nixlore.dev>
+References: <478632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478674#discussion_r2679934533
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478632#issuecomment-3735110219
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qui.nix b/nixos/modules/services/torrent/qui.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        StateDirectory = "qui";
-> +        ExecStart = "${cfg.package}/bin/qui serve --config-dir ${configFile}";
-> +        Restart = "on-failure";
-
-Fair point.
+well im not a maintainer.
