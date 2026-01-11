@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] code-cursor: 2.2.44 -> 2.3.29, auto-update vscodeVersion and save to sources.json
-Date: Sun, 11 Jan 2026 14:10:11 +0000
-Message-ID: <478688.r3647720925@nixpkgs.nixlore.dev>
-In-Reply-To: <478688@nixpkgs.nixlore.dev>
-References: <478688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkmake: 0.2.2 -> 0.3.1
+Date: Sun, 11 Jan 2026 14:13:42 +0000
+Message-ID: <478628.c3734619078@nixpkgs.nixlore.dev>
+In-Reply-To: <478628@nixpkgs.nixlore.dev>
+References: <478628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478688#pullrequestreview-3647720925
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478628#issuecomment-3734619078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6261
