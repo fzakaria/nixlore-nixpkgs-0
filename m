@@ -1,67 +1,60 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "drjgvqzr" <drjgvqzr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-10
-Date: Sun, 11 Jan 2026 07:50:39 +0000
-Message-ID: <478858.r3647493854@nixpkgs.nixlore.dev>
-In-Reply-To: <478858@nixpkgs.nixlore.dev>
-References: <478858@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_webtorrent-mpv-hook_1.4.4_=E2=86=92_1.4.6?=
+Date: Sun, 11 Jan 2026 07:50:47 +0000
+Message-ID: <478951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478858#pullrequestreview-3647493854
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478951
+X-GitHub-Login: drjgvqzr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-## `nixpkgs-review` result for [#478858](https://github.com/NixOS/nixpkgs/pull/478858)
+- Unstable (26.05)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+### Package name
 
-Command: `nixpkgs-review pr 478858`
-Commit: [`2b964241d5f7115ca0a97cdbc842e477ca1ee1a3`](https://github.com/NixOS/nixpkgs/commit/2b964241d5f7115ca0a97cdbc842e477ca1ee1a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b964241d5f7115ca0a97cdbc842e477ca1ee1a3..pull/478858/head))
-Merge: [`caf41f5a52d5b622059956586660c11e10ad3654`](https://github.com/NixOS/nixpkgs/commit/caf41f5a52d5b622059956586660c11e10ad3654)
+webtorrent-mpv-hook
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20891416749
+### Upstream version
 
----
-### `x86_64-linux`
+1.4.6
 
-  :white_check_mark: 4 packages built:
+### Nixpkgs version
 
-- yaziPlugins.compress
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.ouch
+1.4.4
 
----
-### `aarch64-linux`
+### Changelog
 
-  :white_check_mark: 4 packages built:
+_No response_
 
-- yaziPlugins.compress
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.ouch
+### Additional context
+
+Core functionality of playing magnet files is broken on 1.4.4 because of changes to mpv. This was fixed [here](https://github.com/mrxdst/webtorrent-mpv-hook/pull/43). 1.4.6 is [here](https://github.com/mrxdst/webtorrent-mpv-hook/commit/1d55ebd178243a22d653aeea868c2f10886240f3).
+
+### Notify maintainers
+
+@chuangzhu 
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- yaziPlugins.compress
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.ouch
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- yaziPlugins.compress
-- yaziPlugins.mediainfo
-- yaziPlugins.mime-ext
-- yaziPlugins.ouch
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/issues/478951
