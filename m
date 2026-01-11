@@ -1,22 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.smolagents: 1.21.3 -> 1.23.0; fix python3.14 build
-Date: Sun, 11 Jan 2026 21:46:13 +0000
-Message-ID: <477978.rc2680349329@nixpkgs.nixlore.dev>
-In-Reply-To: <477978.rc2679368556@nixpkgs.nixlore.dev>
-References: <477978@nixpkgs.nixlore.dev> <477978.rc2679368556@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal-gtk: 100% cpu usage and no print-dialog shown
+Date: Sun, 11 Jan 2026 21:53:40 +0000
+Message-ID: <477826.c3736018727@nixpkgs.nixlore.dev>
+In-Reply-To: <477826@nixpkgs.nixlore.dev>
+References: <477826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477978#discussion_r2680349329
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477826#issuecomment-3736018727
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
-> @@ -126,6 +127,7 @@ buildPythonPackage (finalAttrs: {
->    nativeCheckInputs = [
->      ipython
->      pytest-datadir
-> +    pytest-timeout
+@antoniocorbi 
+> Anyone else has observed this?
 
-Good plan. Done.
+Same for me. It was a huge update. The FAILURE logging from `xdg-desktop-portal-gnome` seems to be gone too. Printing from Firefox and GNOME applications works too.
