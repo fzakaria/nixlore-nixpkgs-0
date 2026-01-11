@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.smolagents: 1.21.3 -> 1.23.0; fix python3.14 build
-Date: Sun, 11 Jan 2026 23:23:17 +0000
-Message-ID: <477978.merged.1768173797@nixpkgs.nixlore.dev>
-In-Reply-To: <477978@nixpkgs.nixlore.dev>
-References: <477978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: enable strictDeps by default
+Date: Sun, 11 Jan 2026 23:30:51 +0000
+Message-ID: <478031.rc2680506825@nixpkgs.nixlore.dev>
+In-Reply-To: <478031.patch.b81acec35890@nixpkgs.nixlore.dev>
+References: <478031@nixpkgs.nixlore.dev> <478031.patch.b81acec35890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477978
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478031#discussion_r2680506825
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb91fd6650df525625bcf15e7cab3ad50f980c7b.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim-clap/default.nix
+> @@ -33,6 +33,8 @@ let
+>      pname = "maple";
+>      inherit version src meta;
+>  
+> +    strictDeps = false;
+
+question: Do we want to add any notes on all of these "disables" ? Just something along the lines of why we disabled it
