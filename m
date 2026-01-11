@@ -1,19 +1,30 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.20.3 -> 3.21.0
-Date: Sun, 11 Jan 2026 11:42:22 +0000
-Message-ID: <478963.r3647625960@nixpkgs.nixlore.dev>
-In-Reply-To: <478963@nixpkgs.nixlore.dev>
-References: <478963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-10
+Date: Sun, 11 Jan 2026 11:43:04 +0000
+Message-ID: <478858.c3734440663@nixpkgs.nixlore.dev>
+In-Reply-To: <478858@nixpkgs.nixlore.dev>
+References: <478858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478963#pullrequestreview-3647625960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478858#issuecomment-3734440663
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 478858`
+Commit: `2b964241d5f7115ca0a97cdbc842e477ca1ee1a3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.mediainfo
+- yaziPlugins.mime-ext
+- yaziPlugins.ouch
