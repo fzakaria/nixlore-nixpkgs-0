@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regex-tui: 0.2.0 -> 0.6.0
-Date: Sun, 11 Jan 2026 11:05:25 +0000
-Message-ID: <463635.c3734405771@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 11:19:00 +0000
+Message-ID: <463635.c3734415967@nixpkgs.nixlore.dev>
 In-Reply-To: <463635@nixpkgs.nixlore.dev>
 References: <463635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3734405771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3734415967
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
