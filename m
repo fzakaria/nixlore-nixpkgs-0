@@ -1,17 +1,31 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.218.5 -> 0.218.6
-Date: Sun, 11 Jan 2026 14:10:26 +0000
-Message-ID: <478027.c3734605190@nixpkgs.nixlore.dev>
-In-Reply-To: <478027@nixpkgs.nixlore.dev>
-References: <478027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.14 -> 1.12.15
+Date: Sun, 11 Jan 2026 14:37:30 +0000
+Message-ID: <477875.c3734652384@nixpkgs.nixlore.dev>
+In-Reply-To: <477875@nixpkgs.nixlore.dev>
+References: <477875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478027#issuecomment-3734605190
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477875#issuecomment-3734652384
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this a reason why nix(os) tries to build zed on my pc?
+## `nixpkgs-review` result
 
-No, that is because of a test failure that has [already been fixed](https://github.com/NixOS/nixpkgs/pull/478690) and will reach you soon. The fix has already reached nixos-unstable-small and nixos-25.11-small, if you need it sooner.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477875 --package nixosTests.sing-box --package sing-box`
+Commit: `20f7bad3058813812e09368b6db1050862b426a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
