@@ -1,58 +1,24 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.miguelsolorio.fluent-icons: init at 0.0.19
-Date: Sun, 11 Jan 2026 04:16:26 +0000
-Message-ID: <478918.patch.61d8498fd914@nixpkgs.nixlore.dev>
-In-Reply-To: <478918@nixpkgs.nixlore.dev>
-References: <478918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] rumdl: 0.0.203 -> 0.0.213
+Date: Sun, 11 Jan 2026 04:18:25 +0000
+Message-ID: <478919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478918/commits/61d8498fd914461a84e8e86be2f83520556153b0
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../miguelsolorio.fluent-icons/default.nix    | 19 +++++++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/miguelsolorio.fluent-icons/default.nix
+Bot-based backport to `release-25.11`, triggered by a label in #477357.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8e270b905249..0373804d7649 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3040,6 +3040,8 @@ let
-         };
-       };
- 
-+      miguelsolorio.fluent-icons = callPackage ./miguelsolorio.fluent-icons { };
-+
-       miguelsolorio.min-theme = callPackage ./miguelsolorio.min-theme { };
- 
-       mikestead.dotenv = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/miguelsolorio.fluent-icons/default.nix b/pkgs/applications/editors/vscode/extensions/miguelsolorio.fluent-icons/default.nix
-new file mode 100644
-index 000000000000..90e175ffab11
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/miguelsolorio.fluent-icons/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, vscode-utils }:
-+
-+vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-+  mktplcRef = {
-+    name = "fluent-icons";
-+    publisher = "miguelsolorio";
-+    version = "0.0.19";
-+    hash = "sha256-OfPSh0SapT+YOfi0cz3ep8hEhgCTHpjs1FfmgAyjN58=";
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/miguelsolorio/vscode-fluent-icons/releases/tag/${finalAttrs.version}";
-+    description = "Fluent product icons for Visual Studio Code";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=miguelsolorio.fluent-icons";
-+    homepage = "https://github.com/miguelsolorio/vscode-fluent-icons";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.iamanaws ];
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/478919
+base-commit: 51825d8e653716967014d526311cf451b1fd8dde
