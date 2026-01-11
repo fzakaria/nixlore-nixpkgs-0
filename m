@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 6.12.63 -> 6.12.64
-Date: Sun, 11 Jan 2026 11:12:30 +0000
-Message-ID: <478480.closed.1768129950@nixpkgs.nixlore.dev>
-In-Reply-To: <478480@nixpkgs.nixlore.dev>
-References: <478480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code: 0.6.5 -> 0.6.44
+Date: Sun, 11 Jan 2026 12:22:46 +0000
+Message-ID: <478264.c3734481347@nixpkgs.nixlore.dev>
+In-Reply-To: <478264@nixpkgs.nixlore.dev>
+References: <478264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478480
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478264#issuecomment-3734481347
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/475975
