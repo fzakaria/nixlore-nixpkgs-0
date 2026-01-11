@@ -1,31 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python313Packages.reconcrawl: init at 0.1.0-unstable-2025-07-16
-Date: Sun, 11 Jan 2026 21:54:54 +0000
-Message-ID: <479162.patch.ac3c15a247cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python313Packages.reconspread: init at 0.1.0-unstable-2025-07-27
+Date: Sun, 11 Jan 2026 21:54:55 +0000
+Message-ID: <479162.patch.e9438ba72695@nixpkgs.nixlore.dev>
 In-Reply-To: <479162@nixpkgs.nixlore.dev>
 References: <479162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/ac3c15a247cbbf9fc84b7ed5a4d695ae002c2add
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/e9438ba7269527969c545eece862121e368b9ccf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to crawl out emails and phone numbers
+Module to extract links
 
-https://github.com/reconurge/reconcrawl
+https://github.com/reconurge/reconspread
 ---
- .../python-modules/reconcrawl/default.nix     | 43 +++++++++++++++++++
+ .../python-modules/reconspread/default.nix    | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/reconcrawl/default.nix
+ create mode 100644 pkgs/development/python-modules/reconspread/default.nix
 
-diff --git a/pkgs/development/python-modules/reconcrawl/default.nix b/pkgs/development/python-modules/reconcrawl/default.nix
+diff --git a/pkgs/development/python-modules/reconspread/default.nix b/pkgs/development/python-modules/reconspread/default.nix
 new file mode 100644
-index 000000000000..4181f3bf2a65
+index 000000000000..2b49aa67a4a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/reconcrawl/default.nix
++++ b/pkgs/development/python-modules/reconspread/default.nix
 @@ -0,0 +1,43 @@
 +{
 +  lib,
@@ -39,16 +39,16 @@ index 000000000000..4181f3bf2a65
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "reconcrawl";
-+  version = "0.1.0-unstable-2025-07-16";
++  pname = "reconspread";
++  version = "0.1.0-unstable-2025-07-27";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "reconurge";
-+    repo = "reconcrawl";
-+    # https://github.com/reconurge/reconcrawl/issues/1
-+    rev = "7333d1de13711be28eb01aed58e34a89c58f489b";
-+    hash = "sha256-NFCA9fEFnhg+2Edv6AM3e6uWBWBhqrjdroLKu0/g+zg=";
++    repo = "reconspread";
++    # https://github.com/reconurge/reconspread/issues/1
++    rev = "118f8fb7a0d4e6e5ec2d78999f89ce168aa8429a";
++    hash = "sha256-7lsCuSmUwz/PfgWmy2vIyMcjxuRz7Lb0TM1Ax9BJruU=";
 +  };
 +
 +  build-system = [ setuptools ];
@@ -61,25 +61,25 @@ index 000000000000..4181f3bf2a65
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "reconcrawl" ];
++  pythonImportsCheck = [ "reconspread" ];
 +
 +  meta = {
-+    description = "Module to crawl out emails and phone numbers";
-+    homepage = "https://github.com/reconurge/reconcrawl";
++    description = "Module to extract links";
++    homepage = "https://github.com/reconurge/reconspread";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92ea475fce6e..779e8c989f55 100644
+index 779e8c989f55..1008f4c3fe83 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16957,6 +16957,8 @@ self: super: with self; {
+@@ -16961,6 +16961,8 @@ self: super: with self; {
  
-   recommonmark = callPackage ../development/python-modules/recommonmark { };
- 
-+  reconcrawl = callPackage ../development/python-modules/reconcrawl { };
-+
    reconplogger = callPackage ../development/python-modules/reconplogger { };
  
++  reconspread = callPackage ../development/python-modules/reconspread { };
++
    recontrack = callPackage ../development/python-modules/recontrack { };
+ 
+   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
