@@ -1,19 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/nix: clarify relation to Nix team
-Date: Sun, 11 Jan 2026 00:21:00 +0000
-Message-ID: <478834.r3647323310@nixpkgs.nixlore.dev>
-In-Reply-To: <478834@nixpkgs.nixlore.dev>
-References: <478834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.securesystemslib: cleanup
+Date: Sun, 11 Jan 2026 00:22:02 +0000
+Message-ID: <478847.c3733743336@nixpkgs.nixlore.dev>
+In-Reply-To: <478847@nixpkgs.nixlore.dev>
+References: <478847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478834#pullrequestreview-3647323310
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478847#issuecomment-3733743336
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Seems fine to me (I should be clear that I don't know about the policy behind the Eelco inactive maintainer commit, just reviewing the Nix part)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Command: `nixpkgs-review pr 478847`
+Commit: `d416307cd169d7d4990cbedacc3367d7d447ea5f`
