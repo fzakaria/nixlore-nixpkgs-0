@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.18.0_=E2=86=92_0.19.1?=
-Date: Sun, 11 Jan 2026 00:46:13 +0000
-Message-ID: <478390.c3733764775@nixpkgs.nixlore.dev>
-In-Reply-To: <478390@nixpkgs.nixlore.dev>
-References: <478390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/darwin-core: add samasaur
+Date: Sun, 11 Jan 2026 01:24:15 +0000
+Message-ID: <478468.r3647344385@nixpkgs.nixlore.dev>
+In-Reply-To: <478468@nixpkgs.nixlore.dev>
+References: <478468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478390#issuecomment-3733764775
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478468#pullrequestreview-3647344385
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this something we should be including in meta.longDescription and/or a release note?
+Approved.
 
-So the entire purpose/functionality of what the package provides has changed ? I think that warrants a release note, I don't know if it makes sense to be part of the description or not.
+LGTM. I also appreciated your work on updating Swift for the minimum version update.
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
