@@ -1,15 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.18 -> 1.5.2
-Date: Sun, 11 Jan 2026 13:39:04 +0000
-Message-ID: <474726.c3734570280@nixpkgs.nixlore.dev>
-In-Reply-To: <474726@nixpkgs.nixlore.dev>
-References: <474726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.buildFromCabalSdist: respect patches
+Date: Sun, 11 Jan 2026 15:54:34 +0000
+Message-ID: <474754.merged.1768146874@nixpkgs.nixlore.dev>
+In-Reply-To: <474754@nixpkgs.nixlore.dev>
+References: <474754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474726#issuecomment-3734570280
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474754
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently broken. Waiting on #476687 to be merged.
+Merged into master as 7ab1c2b1e354733b4b00e416b688f71728444f8c.
