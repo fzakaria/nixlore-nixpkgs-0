@@ -1,96 +1,64 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mlx-lm: 0.26.3 -> 0.30.2
-Date: Sun, 11 Jan 2026 13:02:25 +0000
-Message-ID: <479019.patch.4df36daccc00@nixpkgs.nixlore.dev>
-In-Reply-To: <479019@nixpkgs.nixlore.dev>
-References: <479019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11] n8n: 1.121.3 -> 1.123.11
+Date: Sun, 11 Jan 2026 13:02:58 +0000
+Message-ID: <479020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479019/commits/4df36daccc0007c3e2bee975de19233c1a9f2370
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479020
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ml-explore/mlx-lm/compare/v0.26.3...v0.30.2
+Release: https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.11
 
-Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.30.2
+> Fixed CVEs:
+> CVE 	Package 	Fixed Version
+> [CVE-2025-66414](https://github.com/advisories/GHSA-w48q-cv73-mx4w) 	@modelcontextprotocol/sdk 	1.25.1
+> [CVE-2025-65945](https://github.com/advisories/GHSA-869p-cjfg-cm3x) 	jws 	3.2.3 / 4.0.1
+> [CVE-2025-68665](https://github.com/advisories/GHSA-r399-636x-v7f6) 	langchain 	1.2.3
+> [CVE-2025-14874](https://github.com/advisories/GHSA-46j5-6fg5-4gv3) 	nodemailer 	7.0.11
+> [CVE-2025-15284](https://github.com/advisories/GHSA-6rw7-vpxm-498p) 	qs 	6.14.1
+> [CVE-2025-64756](https://github.com/advisories/GHSA-5j98-mcp5-4vw2) 	glob 	10.5.0 (already had override)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/mlx-lm/default.nix         | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-index 395c92a70145..b94e090f8063 100644
---- a/pkgs/development/python-modules/mlx-lm/default.nix
-+++ b/pkgs/development/python-modules/mlx-lm/default.nix
-@@ -21,22 +21,25 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mlx-lm";
--  version = "0.26.3";
-+  version = "0.30.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ml-explore";
-     repo = "mlx-lm";
--    tag = "v${version}";
--    hash = "sha256-O4wW7wvIqSeBv01LoUCHm0/CgcRc5RfFHjvwyccp6UM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6WlKAchze5B724XYwzpVHy+17HlMcGSYjJw0aOdm5yw=";
-   };
- 
-   build-system = [
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [
-+    "transformers"
-+  ];
-   dependencies = [
-     jinja2
-     mlx
-@@ -53,9 +56,7 @@ buildPythonPackage rec {
-     writableTmpDirAsHomeHook
-   ];
- 
--  pythonImportsCheck = [
--    "mlx_lm"
--  ];
-+  pythonImportsCheck = [ "mlx_lm" ];
- 
-   disabledTestPaths = [
-     # Requires network access to huggingface.co
-@@ -65,22 +66,26 @@ buildPythonPackage rec {
-     "tests/test_tokenizers.py"
-     "tests/test_utils.py::TestUtils::test_convert"
-     "tests/test_utils.py::TestUtils::test_load"
--    "tests/test_utils_load_model.py"
-     "tests/test_prompt_cache.py::TestPromptCache::test_cache_to_quantized"
-     "tests/test_prompt_cache.py::TestPromptCache::test_cache_with_generate"
-     "tests/test_prompt_cache.py::TestPromptCache::test_trim_cache_with_generate"
-+
-     # RuntimeError: [metal_kernel] No GPU back-end.
-     "tests/test_losses.py"
-     "tests/test_models.py::TestModels::test_bitnet"
-+
-+    # TypeError: 'NoneType' object is not callable
-+    "tests/test_models.py::TestModels::test_gated_delta"
-+    "tests/test_models.py::TestModels::test_gated_delta_masked"
-   ];
- 
-   meta = {
-     description = "Run LLMs with MLX";
-     homepage = "https://github.com/ml-explore/mlx-lm";
--    changelog = "https://github.com/ml-explore/mlx-lm/releases/tag/v${version}";
-+    changelog = "https://github.com/ml-explore/mlx-lm/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = [
-       "aarch64-darwin"
-     ];
-   };
--}
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479020
+base-commit: d23f233f90fe7d041a00525e0e04fd7fd2733ecf
