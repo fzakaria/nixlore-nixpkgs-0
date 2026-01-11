@@ -1,17 +1,17 @@
-From: "mse63" <mse63@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lichess-bot: add updateScript, 2025.12.23.1 -> 2026.1.11.1
-Date: Sun, 11 Jan 2026 13:59:01 +0000
-Message-ID: <477980.r3647702094@nixpkgs.nixlore.dev>
-In-Reply-To: <477980@nixpkgs.nixlore.dev>
-References: <477980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.218.5 -> 0.218.6
+Date: Sun, 11 Jan 2026 14:10:26 +0000
+Message-ID: <478027.c3734605190@nixpkgs.nixlore.dev>
+In-Reply-To: <478027@nixpkgs.nixlore.dev>
+References: <478027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477980#pullrequestreview-3647702094
-X-GitHub-Login: mse63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478027#issuecomment-3734605190
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> is this a reason why nix(os) tries to build zed on my pc?
 
-Reviewed-by: mse63 <mse63@users.noreply.github.com>
+No, that is because of a test failure that has [already been fixed](https://github.com/NixOS/nixpkgs/pull/478690) and will reach you soon. The fix has already reached nixos-unstable-small and nixos-25.11-small, if you need it sooner.
