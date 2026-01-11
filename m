@@ -1,22 +1,18 @@
-From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/headscale: fix service not starting due to missing nameservers
-Date: Sun, 11 Jan 2026 16:44:08 +0000
-Message-ID: <477843.c3735001717@nixpkgs.nixlore.dev>
-In-Reply-To: <477843@nixpkgs.nixlore.dev>
-References: <477843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen-vlsi: init at 1.5.314
+Date: Sun, 11 Jan 2026 16:57:05 +0000
+Message-ID: <477797.c3735036785@nixpkgs.nixlore.dev>
+In-Reply-To: <477797@nixpkgs.nixlore.dev>
+References: <477797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477843#issuecomment-3735001717
-X-GitHub-Login: sysedwinistrator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477797#issuecomment-3735036785
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I got this wrong: I thought that `override_local_dns` was somehow about how the Headscale server itself resolved DNS.
-I will need to update the option description and the commit message.
+> I don't think it's a matter of wrapping. You should try using `patchShebangs` instead: https://nixos.org/manual/nixpkgs/unstable/#patch-shebangs.sh
 
-Regarding the default value, I agree with you (now that I understand the situation):
-- Overriding local DNS isn't required for DNS resolution of other nodes in the Tailnet, which is already provided by MagicDNS (which the NixOS module and the upstream code both enable by default). Just note that this still requires setting a base domain.
-- Use cases for overriding the clients' local DNS servers are rather advanced, like using private nameservers inside the Tailnet.
-
-But I'd still like to get some input from @kradalby, who is both the main contributor to the upstream project as well as a maintainer of the NixOS module.
+I tried various variations of `patchShebangs`; nothing worked. EDA tools are notorious for their _creative_ Makefiles.
+I opted for a sed script instead. Are you ok with that @GaetanLepage?
