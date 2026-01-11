@@ -1,82 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python313Packages.flowsint-types: init at 1.0.0
-Date: Sun, 11 Jan 2026 21:54:52 +0000
-Message-ID: <479162.patch.326bf4b4d510@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python313Packages.recontrack: init at 0.1.0-unstable-2025-07-16
+Date: Sun, 11 Jan 2026 21:54:53 +0000
+Message-ID: <479162.patch.f6db30c1c44b@nixpkgs.nixlore.dev>
 In-Reply-To: <479162@nixpkgs.nixlore.dev>
 References: <479162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/326bf4b4d510f077f741645082f14a57b5b19bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479162/commits/f6db30c1c44b6a8f1585fbe60c763d941f35c190
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pydantic models for flowsint
+Module to sniff out tracking codes from websites by analyzing their
+HTML and embedded scripts
 
-https://github.com/reconurge/flowsint/blob/main/flowsint-types
+https://github.com/reconurge/recontrack
 ---
- .../python-modules/flowsint-types/default.nix | 40 +++++++++++++++++++
+ .../python-modules/recontrack/default.nix     | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/flowsint-types/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/recontrack/default.nix
 
-diff --git a/pkgs/development/python-modules/flowsint-types/default.nix b/pkgs/development/python-modules/flowsint-types/default.nix
+diff --git a/pkgs/development/python-modules/recontrack/default.nix b/pkgs/development/python-modules/recontrack/default.nix
 new file mode 100644
-index 000000000000..2a90f16920cf
+index 000000000000..82343446d287
 --- /dev/null
-+++ b/pkgs/development/python-modules/flowsint-types/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/recontrack/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
++  beautifulsoup4,
 +  buildPythonPackage,
-+  email-validator,
 +  fetchFromGitHub,
-+  flowsint,
-+  phonenumbers,
-+  poetry-core,
-+  pydantic,
++  requests,
 +  pytestCheckHook,
++  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "flowsint-types";
++  pname = "recontrack";
++  version = "0.1.0-unstable-2025-07-16";
 +  pyproject = true;
 +
-+  inherit (flowsint) src version;
++  src = fetchFromGitHub {
++    owner = "reconurge";
++    repo = "recontrack";
++    # https://github.com/reconurge/recontrack/issues/1
++    rev = "07b3e027d3182d2b03a5b638652bbf7e3dd33714";
++    hash = "sha256-MQGbMZc8YgJbVKRzbtz4nfaAztV8mk1k/2CA3ZU2yRM=";
++  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
-+
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    email-validator
-+    phonenumbers
-+    pydantic
++    beautifulsoup4
++    requests
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "flowsint_types" ];
++  pythonImportsCheck = [ "recontrack" ];
 +
 +  meta = {
-+    description = "Pydantic models for flowsint";
-+    homepage = "https://github.com/reconurge/flowsint/blob/main/flowsint-types";
-+    changelog = "https://github.com/reconurge/flowsint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
++    description = "Module to sniff out tracking codes from websites by analyzing their HTML and embedded scripts";
++    homepage = "https://github.com/reconurge/recontrack";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bd369638c47a..b3aa7327b183 100644
+index b3aa7327b183..92ea475fce6e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5902,6 +5902,8 @@ self: super: with self; {
+@@ -16959,6 +16959,8 @@ self: super: with self; {
  
-   flowmc = callPackage ../development/python-modules/flowmc { };
+   reconplogger = callPackage ../development/python-modules/reconplogger { };
  
-+  flowsint-types = callPackage ../development/python-modules/flowsint-types { };
++  recontrack = callPackage ../development/python-modules/recontrack { };
 +
-   fluent-logger = callPackage ../development/python-modules/fluent-logger { };
+   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
  
-   fluent-pygments = callPackage ../development/python-modules/python-fluent/fluent-pygments.nix { };
+   rectangle-packer = callPackage ../development/python-modules/rectangle-packer { };
