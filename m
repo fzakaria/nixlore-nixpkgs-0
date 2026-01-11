@@ -1,19 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Sun, 11 Jan 2026 02:20:44 +0000
-Message-ID: <477868.r3647359409@nixpkgs.nixlore.dev>
-In-Reply-To: <477868@nixpkgs.nixlore.dev>
-References: <477868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.smolagents: 1.21.3 -> 1.23.0; fix python3.14 build
+Date: Sun, 11 Jan 2026 03:10:02 +0000
+Message-ID: <477978.c3733918559@nixpkgs.nixlore.dev>
+In-Reply-To: <477978@nixpkgs.nixlore.dev>
+References: <477978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477868#pullrequestreview-3647359409
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477978#issuecomment-3733918559
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: limwa <limwa@users.noreply.github.com>
+@gepbird done
