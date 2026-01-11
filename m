@@ -1,35 +1,50 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] pkgsMusl.opensp: fix build
-Date: Sun, 11 Jan 2026 23:15:52 +0000
-Message-ID: <479179.patch.b1c88d6f9ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pkgsMusl.nasm: fix build
+Date: Sun, 11 Jan 2026 23:15:53 +0000
+Message-ID: <479179.patch.d7b561b14e25@nixpkgs.nixlore.dev>
 In-Reply-To: <479179@nixpkgs.nixlore.dev>
 References: <479179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479179/commits/b1c88d6f9ae37b67bec238d4c75733d31fa2f457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479179/commits/d7b561b14e2522240a78a3f8b12c4ceedf35820d
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke with gcc15. Upstream is abandoned since 2005, so pick the patch from Gentoo
 ---
- pkgs/by-name/op/opensp/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/na/nasm/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/op/opensp/package.nix b/pkgs/by-name/op/opensp/package.nix
-index 45f5c89e702f..d376fbe329dd 100644
---- a/pkgs/by-name/op/opensp/package.nix
-+++ b/pkgs/by-name/op/opensp/package.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-text/opensp/files/opensp-1.5.2-c11-using.patch?id=688d9675782dfc162d4e6cff04c668f7516118d0";
-       sha256 = "04q14s8qsad0bkjmj067dn831i0r6v7742rafdlnbfm5y249m2q6";
-     })
+diff --git a/pkgs/by-name/na/nasm/package.nix b/pkgs/by-name/na/nasm/package.nix
+index dcda488d7e17..6ed5f105267c 100644
+--- a/pkgs/by-name/na/nasm/package.nix
++++ b/pkgs/by-name/na/nasm/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   perl,
+   gitUpdater,
+ }:
+@@ -15,6 +16,19 @@ stdenv.mkDerivation rec {
+     hash = "sha256-tzJMvobnZ7ZfJvRn7YsSrYDhJOPMuJB2hVyY5Dqe3dQ=";
+   };
+ 
++  patches = [
++    # Backport patches fixing nasm with gcc 15 and musl (and other?) platforms
++    # https://github.com/netwide-assembler/nasm/issues/169
 +    (fetchpatch {
-+      name = "opensp-1.5.2-gcc15-musl.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-text/opensp/files/opensp-1.5.2-gcc15-musl.patch?id=7143f4a01836f8991d6c90b61fa919e88bf9a0fd";
-+      hash = "sha256-6pNsVh3BErAN4lyykhFJqCydplh4cVvxgwc5MuWFd+A=";
++      url = "https://github.com/netwide-assembler/nasm/commit/44e89ba9b650b5e1533bca43682e167f51a3511f.patch";
++      hash = "sha256-zVeMFhoSY/HGYr4meIWBgt5Unq1fA8lM6h1Cl5fpbxo=";
 +    })
-     # Clang 16 defaults to C++17, which does not allow `register` as a storage class specifier.
-     ./fix-register-storage-class.patch
-   ];
++    (fetchpatch {
++      url = "https://github.com/netwide-assembler/nasm/commit/746e7c9efa37cec9a44d84a1e96b8c38f385cc1f.patch";
++      hash = "sha256-aXVS70O/wUkW8xtkwF7uwrQfTgGcNvxHrtGC0sjIPto=";
++    })
++  ];
++
+   nativeBuildInputs = [ perl ];
+ 
+   enableParallelBuilding = true;
