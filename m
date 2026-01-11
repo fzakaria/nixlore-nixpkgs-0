@@ -1,22 +1,29 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: remove by-name overrides
-Date: Sun, 11 Jan 2026 17:42:06 +0000
-Message-ID: <474456.rc2679962346@nixpkgs.nixlore.dev>
-In-Reply-To: <474456.rc2679579000@nixpkgs.nixlore.dev>
-References: <474456@nixpkgs.nixlore.dev> <474456.rc2679579000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
+Date: Sun, 11 Jan 2026 17:50:25 +0000
+Message-ID: <474068.rc2679975594@nixpkgs.nixlore.dev>
+In-Reply-To: <474068.patch.60f96eb34459@nixpkgs.nixlore.dev>
+References: <474068@nixpkgs.nixlore.dev> <474068.patch.60f96eb34459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474456#discussion_r2679962346
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#discussion_r2679975594
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-> @@ -45,6 +45,7 @@
->  assert stdenv.hostPlatform.isLinux -> util-linuxMinimal != null;
->  
->  let
-> +  dbus' = dbus.override { enableSystemd = false; };
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7514,6 +7514,12 @@
+>      githubId = 20847625;
+>      name = "Elizabeth Paź";
+>    };
+> +  ehrenschwan-gh = {
+> +    email = "luca@ehrenschwan.dev";
+> +    github = "ehrenschwan";
 
-fixed it :+1:
+This should be your full GitHub username as seen in the path of your profile URL (`https://github.com/ehrenschwan-gh`).
+
+
+```suggestion
+    github = "ehrenschwan-gh";
+```
