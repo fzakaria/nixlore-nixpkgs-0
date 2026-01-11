@@ -1,35 +1,32 @@
 From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Sun, 11 Jan 2026 19:57:55 +0000
-Message-ID: <475836.rc2680174981@nixpkgs.nixlore.dev>
-In-Reply-To: <475836.rc2679545944@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev> <475836.rc2679545944@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 19:59:29 +0000
+Message-ID: <475836.c3735624262@nixpkgs.nixlore.dev>
+In-Reply-To: <475836@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2680174981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-3735624262
 X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
-> @@ -253,4 +256,61 @@ in
-> [...]
-> +      if !strings.isStringLike credential then
-> +        with lists.findSingle ({ value, ... }: strings.isStringLike value)
-> +          (throw "Credential option must be given")
-> +          (throw "Credential option must be singular")
-> +          (attrsets.mapAttrsToList attrsets.nameValuePair credential);
-> +        {
-> +          id = builtins.head (builtins.split ":" "${value}");
-> +          serviceConfig.${name} = "${value}";
+> Doing this as a utility function that returns something `serviceConfig`-like-shaped feels very unidiomatic to me. Why not use the NixOS module system for this? e.g. we already have examples like `service.script ` extending to `service.ExecStart = pkgs.writeShellApplication ...`. maybe this also should look like this?.
+> 
+> ```
+> systemd.services.my-service = {
+>   credentials.foo = { ..  };
+>    credentials.bar = { ... };
+> };
+> ```
+> 
+> I'm also not fully following what exactly we're abstracting over here tbh. Maybe I need more examples of what you're trying to abstract over as I feel like this is just giving different names as opposed to abstracting some common pattern?
+> 
+> I've found the original code much easier to understand than what it's replaced with. The original code is a bit complicated because of it thinking `%d` isn't supported whilst it is; but if we'd clean that part up it becomes very straightforward.
 
-Yeah looking again the ${name} ${value} thing there is not clear at all. In my haze of throwing this together it looked nice and tidy but it took me a moment on revisiting to see what I was doing and it's only been a week which is a bad sign indeed. (Those vars come from the `with` binding on line 291, which lifts from from the `attrsets.nameValuePair`.)
+What it's trying to abstract over is producing systemd config fragment from nixos module config fragment, because there are 1,000 other places I want to add the capability for using encrypted credentials and it feels like a fair chunk of code. So IIUC using module output like `systemd.services.my-service = { creds config ... }` can't work, since it needs to be applicable more broadly ... unless you mean a parametric module with something like `systemd.services.${my-service} = { creds config ... }`? But this I think is also not idiomatic? Sorry not sure I'm following correctly there.
 
-And the reason things are shuffled around like this vs the existing implementation is that this is a generalisation which allows you to select LoadCredential/LoadCredentialEncrypted/SetCredential/etc. by how you set the option, e.g. `passFile.SetCredentialEncrypted = "name:path"`.
+> I'm also not fully following what exactly we're abstracting over here tbh. Maybe I need more examples of what you're trying to abstract over as I feel like this is just giving different names as opposed to abstracting some common pattern?
 
-> From what I can gather: We're generating a serviceConfig block based on some naming convention that says if there is a string like "a:b` its an encrypted credential and else not? This seems a strange convention to me and idk if it's a useful abstraction. Renaming credentials has nothing to do with encrypted or not encrypted. This seems like a very magic convention to me.
-
-It's not exactly a naming convention, it's the difference between giving `PATH` vs `NAME:PATH`. This part is the legacy behaviour which I've kept from the existing radicle packaging, the bit I've added is what I've described above where you can select a setting key explicitly. Now, as it turns out, Julien who originally added this agrees with you https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2679226342 And radicle is changing upstream soon in a way which would be incompatible with this mechanism, so I think we can just make a breaking change here and do away with this string parsing and checking for colons.
-
-As per https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-3734471720 I will take another crack at this. I think the general approach may sit better with you, and I'll take onboard about making things generally clearer...
+Sure, that's more than fair. I will throw together a few of the follow-up PRs (draft) which I plan to actually use this utility in various other places, then we can have a more concrete discussion about whether it actually pulls its weight in practice. At the very least I'd like to establish a common pattern/idiom for this, but maybe trying to lift it into a lib isn't worthwhile and it'll be an easier sell just to write it and copy-paste it around.
