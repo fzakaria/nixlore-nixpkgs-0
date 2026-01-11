@@ -1,35 +1,24 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: 1.107.1 -> 1.108.0
-Date: Sun, 11 Jan 2026 07:09:27 +0000
-Message-ID: <478946.r3647468431@nixpkgs.nixlore.dev>
-In-Reply-To: <478946@nixpkgs.nixlore.dev>
-References: <478946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nextcloud-notify=5Fpush:_assert_that_not_?= =?utf-8?q?the_sqlite_db_backend_is=E2=80=A6?=
+Date: Sun, 11 Jan 2026 07:12:15 +0000
+Message-ID: <478869.rc2679295276@nixpkgs.nixlore.dev>
+In-Reply-To: <478869.patch.db5efd333de6@nixpkgs.nixlore.dev>
+References: <478869@nixpkgs.nixlore.dev> <478869.patch.db5efd333de6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478946#pullrequestreview-3647468431
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478869#discussion_r2679295276
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+> @@ -72,6 +72,13 @@ in
+>    );
+>  
+>    config = lib.mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = config.services.nextcloud.config.dbtype != "sqlite";
 
-This PR updates VS Code from version 1.107.1 to 1.108.0, including all platform-specific hashes and an improvement to the update script.
-
-**Changes:**
-- Updated VS Code version from 1.107.1 to 1.108.0
-- Updated git revision and all platform-specific hashes (x86_64-linux, x86_64-darwin, aarch64-linux, aarch64-darwin, armv7l-linux)
-- Improved update script to fetch latest version more reliably by filtering all releases instead of relying on GitHub's "latest" endpoint
-
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/applications/editors/vscode/vscode.nix | Updated version number, git revision, and SHA256 hashes for all supported platforms and vscode-server |
-| pkgs/applications/editors/vscode/update-vscode.sh | Improved version detection logic to fetch and filter all releases, ensuring the actual latest non-prerelease version is found |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+This one is backportable, but could you also remove sqlite support in the module itself?
