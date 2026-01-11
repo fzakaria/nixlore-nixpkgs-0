@@ -1,15 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: add dev output
-Date: Sun, 11 Jan 2026 02:48:46 +0000
-Message-ID: <477221.merged.1768099726@nixpkgs.nixlore.dev>
-In-Reply-To: <477221@nixpkgs.nixlore.dev>
-References: <477221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rumdl: 0.0.203 -> 0.0.213
+Date: Sun, 11 Jan 2026 02:56:04 +0000
+Message-ID: <477357.c3733885978@nixpkgs.nixlore.dev>
+In-Reply-To: <477357@nixpkgs.nixlore.dev>
+References: <477357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477357#issuecomment-3733885978
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d0049a687c92f7e8052d32cffefb0e9c24446124.
+Updated to 0.0.213 and the build succeeded.
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477357`
+Commit: `629dde1cb8efbeee16111773b24ada23953e058a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
