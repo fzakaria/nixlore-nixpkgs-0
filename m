@@ -1,15 +1,15 @@
-From: "Shochraos" <Shochraos@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zed-editor
-Date: Sun, 11 Jan 2026 20:25:22 +0000
-Message-ID: <479036.c3735701155@nixpkgs.nixlore.dev>
-In-Reply-To: <479036@nixpkgs.nixlore.dev>
-References: <479036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.posix-waitpid: unbreak
+Date: Sun, 11 Jan 2026 20:27:56 +0000
+Message-ID: <478857.c3735708240@nixpkgs.nixlore.dev>
+In-Reply-To: <478857@nixpkgs.nixlore.dev>
+References: <478857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479036#issuecomment-3735701155
-X-GitHub-Login: Shochraos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478857#issuecomment-3735708240
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, got it, thanks
+I'd be fine with the current approach, if we were to add some of that explanation to the code comment, too.
