@@ -1,17 +1,56 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "headblockhead" <headblockhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remove secshell team due to external membership
-Date: Sun, 11 Jan 2026 13:16:48 +0000
-Message-ID: <479021.c3734546972@nixpkgs.nixlore.dev>
-In-Reply-To: <479021@nixpkgs.nixlore.dev>
-References: <479021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vanilla-wiiu: init at 0-unstable-2026-09-22
+Date: Sun, 11 Jan 2026 13:18:07 +0000
+Message-ID: <479026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479021#issuecomment-3734546972
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026
+X-GitHub-Login: headblockhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if we also should revert
-https://github.com/NixOS/nixpkgs/commit/13eec306d95c44436b6ec6099e6395b70a715739
-https://github.com/NixOS/nixpkgs/commit/7b912d4ac18fac5ce4b3a51d6b4960278721131f
+I have added the WiiU gamepad emulation tool [Vanilla](https://github.com/vanilla-wiiu/vanilla) to the pkgs directory, and added myself as a maintainer.
+I have added it under the name "vanilla-wiiu" because the name "vanilla" is used as a boolean argument in pkg-config, causing errors.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479026
+base-commit: 4975466d324710c576dc11ad614684e6bd8cad8e
