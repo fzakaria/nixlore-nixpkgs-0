@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.posix-waitpid: unbreak
-Date: Sun, 11 Jan 2026 21:14:03 +0000
-Message-ID: <478857.c3735862634@nixpkgs.nixlore.dev>
-In-Reply-To: <478857@nixpkgs.nixlore.dev>
-References: <478857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.lance-namespace-urllib3-client: 0.4.4 -> 0.4.5
+Date: Sun, 11 Jan 2026 21:17:27 +0000
+Message-ID: <478933.merged.1768166247@nixpkgs.nixlore.dev>
+In-Reply-To: <478933@nixpkgs.nixlore.dev>
+References: <478933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478857#issuecomment-3735862634
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478933
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM; I am doing a build, but this will take a while - still need to build GHC on haskell-updates right now. Will look at this tomorrow again.
+Merged into master as f0dd51966aa7381b9ca2b610282d68b0bc458e75.
