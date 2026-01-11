@@ -1,55 +1,55 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avalonia: fix build failure
-Date: Sun, 11 Jan 2026 18:58:56 +0000
-Message-ID: <479115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avalonia: fix build failure
+Date: Sun, 11 Jan 2026 18:58:57 +0000
+Message-ID: <479115.patch.8eefc2b1cc31@nixpkgs.nixlore.dev>
+In-Reply-To: <479115@nixpkgs.nixlore.dev>
+References: <479115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479115/commits/8eefc2b1cc312d5572f98ae7f99a497f3ccb1a29
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: 28520d4f4c54e1dd37edca2ad60accb158f3cbaa
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../av/avalonia/0003-disable-hard-links.patch      | 14 ++++++++++++++
+ pkgs/by-name/av/avalonia/package.nix               |  3 +++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/av/avalonia/0003-disable-hard-links.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479115
-base-commit: 695f4bb17f7818351dcc8f6827349d4808254d74
+diff --git a/pkgs/by-name/av/avalonia/0003-disable-hard-links.patch b/pkgs/by-name/av/avalonia/0003-disable-hard-links.patch
+new file mode 100644
+index 000000000000..0e4a788186fb
+--- /dev/null
++++ b/pkgs/by-name/av/avalonia/0003-disable-hard-links.patch
+@@ -0,0 +1,14 @@
++diff --git a/Directory.Build.props b/Directory.Build.props
++index f124456..117c096 100644
++--- a/Directory.Build.props
+++++ b/Directory.Build.props
++@@ -9,9 +9,5 @@
++       <AddSyntheticProjectReferencesForSolutionDependencies>false</AddSyntheticProjectReferencesForSolutionDependencies>
++       <RunApiCompat>False</RunApiCompat>
++       <LangVersion>12</LangVersion>
++-      <CreateHardLinksForCopyAdditionalFilesIfPossible>true</CreateHardLinksForCopyAdditionalFilesIfPossible>
++-      <CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>true</CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>
++-      <CreateHardLinksForCopyLocalIfPossible>true</CreateHardLinksForCopyLocalIfPossible>
++-      <CreateHardLinksForPublishFilesIfPossible>true</CreateHardLinksForPublishFilesIfPossible>
++   </PropertyGroup>
++ </Project>
+diff --git a/pkgs/by-name/av/avalonia/package.nix b/pkgs/by-name/av/avalonia/package.nix
+index 4b39631b3371..538b29b58c21 100644
+--- a/pkgs/by-name/av/avalonia/package.nix
++++ b/pkgs/by-name/av/avalonia/package.nix
+@@ -62,6 +62,9 @@ stdenvNoCC.mkDerivation (
+         # [ERR] Compile: [...]/Microsoft.NET.Sdk.targets(148,5): error MSB4018: The "GenerateDepsFile" task failed unexpectedly. [/build/source/src/tools/DevAnalyzers/DevAnalyzers.csproj]
+         # [ERR] Compile: [...]/Microsoft.NET.Sdk.targets(148,5): error MSB4018: System.IO.IOException: The process cannot access the file '/build/source/src/tools/DevAnalyzers/bin/Release/netstandard2.0/DevAnalyzers.deps.json' because it is being used by another process. [/build/source/src/tools/DevAnalyzers/DevAnalyzers.csproj]
+         ./0002-disable-parallel-compile.patch
++        # Microsoft.Common.CurrentVersion.targets(5034,5): error MSB3021: Unable to copy file "[...]/JetBrains.Annotations.dll" to "bin/Debug/JetBrains.Annotations.dll". Access to the path '/build/source/nukebuild/bin/Debug/JetBrains.Annotations.dll' is denied. [/build/source/nukebuild/_build.csproj]
++        # This happens because the source packages have symlinks due to linkNuGetPackagesAndSources.
++        ./0003-disable-hard-links.patch
+       ];
+ 
+       # this needs to be match the version being patched above
