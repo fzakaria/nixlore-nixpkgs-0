@@ -1,33 +1,28 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqruff: add pyrox0 to maintainers
-Date: Sun, 11 Jan 2026 04:13:42 +0000
-Message-ID: <478917.patch.0d840148ab03@nixpkgs.nixlore.dev>
-In-Reply-To: <478917@nixpkgs.nixlore.dev>
-References: <478917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.7.1 -> 0.7.2
+Date: Sun, 11 Jan 2026 04:15:46 +0000
+Message-ID: <478916.c3733979400@nixpkgs.nixlore.dev>
+In-Reply-To: <478916@nixpkgs.nixlore.dev>
+References: <478916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478917/commits/0d840148ab03e074dd5548c5d7f72ce55e65f8e2
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478916#issuecomment-3733979400
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqruff/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
-index e8783e40afd9..f35aae3e0537 100644
---- a/pkgs/by-name/sq/sqruff/package.nix
-+++ b/pkgs/by-name/sq/sqruff/package.nix
-@@ -54,6 +54,9 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/quarylabs/sqruff/releases/tag/${version}";
-     license = lib.licenses.asl20;
-     mainProgram = "sqruff";
--    maintainers = with lib.maintainers; [ hasnep ];
-+    maintainers = with lib.maintainers; [
-+      hasnep
-+      pyrox0
-+    ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478916`
+Commit: `45a4ff4922bceed11ccb04fca4ef0feb434a64ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- open-webui
+- open-webui.dist
