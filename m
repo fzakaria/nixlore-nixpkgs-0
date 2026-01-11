@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: longer test timeout
-Date: Sun, 11 Jan 2026 11:00:56 +0000
-Message-ID: <478814.c3734402185@nixpkgs.nixlore.dev>
-In-Reply-To: <478814@nixpkgs.nixlore.dev>
-References: <478814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod_latest: 6.18.2 -> 6.18.4
+Date: Sun, 11 Jan 2026 11:02:09 +0000
+Message-ID: <478795.closed.1768129329@nixpkgs.nixlore.dev>
+In-Reply-To: <478795@nixpkgs.nixlore.dev>
+References: <478795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478814#issuecomment-3734402185
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478795
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6259
+Closed without merging.
