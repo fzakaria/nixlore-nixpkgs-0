@@ -1,53 +1,67 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] pkgsMusl.groff: fix build
-Date: Sun, 11 Jan 2026 15:41:13 +0000
-Message-ID: <479061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.groff: fix build
+Date: Sun, 11 Jan 2026 15:41:14 +0000
+Message-ID: <479061.patch.34dfc1e326d8@nixpkgs.nixlore.dev>
+In-Reply-To: <479061@nixpkgs.nixlore.dev>
+References: <479061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479061/commits/34dfc1e326d847b54f99ca38cb0210e20088673d
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../fix-underspecified-getenv-prototype.patch | 24 +++++++++++++++++++
+ pkgs/by-name/gr/groff/package.nix             |  6 +++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479061
-base-commit: d270bbe48b8a7e08c4366b8e66ebbad57747acb7
+diff --git a/pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch b/pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch
+new file mode 100644
+index 000000000000..663f81f41c93
+--- /dev/null
++++ b/pkgs/by-name/gr/groff/fix-underspecified-getenv-prototype.patch
+@@ -0,0 +1,24 @@
++commit e49b934b77a76443005f92a737dae7370b50e5f7
++Author: G. Branden Robinson <g.branden.robinson@gmail.com>
++Date:   Tue Jan 23 19:39:03 2024 -0600
++
++    [libgroff]: Fix underspecified getenv() prototype.
++
++    * src/libs/libgroff/getopt.c: Do it.  Seen when building groff on a
++      non-glibc-based system (clang 17 complains).
++
++---
++Link: https://lists.libreplanet.org/archive/html/groff-commit/2024-01/msg00103.html
++diff --git a/src/libs/libgroff/getopt.c b/src/libs/libgroff/getopt.c
++index 6d4ee5b3a..77f8da1ed 100644
++--- a/src/libs/libgroff/getopt.c
+++++ b/src/libs/libgroff/getopt.c
++@@ -124,7 +124,7 @@ static struct _getopt_data getopt_data;
++    whose names are inconsistent.  */
++ 
++ #ifndef getenv
++-extern char *getenv ();
+++extern char *getenv (const char *);
++ #endif
++ 
++ #endif /* not __GNU_LIBRARY__ */
+diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
+index 4780697cfe5d..ec203ed3902f 100644
+--- a/pkgs/by-name/gr/groff/package.nix
++++ b/pkgs/by-name/gr/groff/package.nix
+@@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-a5dX9ZK3UYtJAutq9+VFcL3Mujeocf3bLTCuOGNRHBM=";
+   };
+ 
++  patches = [
++    # Backport e49b934 "Fix underspecified `getenv()` prototype." for non-glibc systems with C23
++    # This can be dropped in the next release, when the local getopt implementation in libgroff is removed
++    ./fix-underspecified-getenv-prototype.patch
++  ];
++
+   outputs = [
+     "out"
+     "man"
