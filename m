@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-voc: 1.1.0 -> 1.1.1
-Date: Sun, 11 Jan 2026 10:52:16 +0000
-Message-ID: <478928.merged.1768128736@nixpkgs.nixlore.dev>
-In-Reply-To: <478928@nixpkgs.nixlore.dev>
-References: <478928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod_latest: 6.18.2 -> 6.18.4
+Date: Sun, 11 Jan 2026 10:53:24 +0000
+Message-ID: <478795.c3734396400@nixpkgs.nixlore.dev>
+In-Reply-To: <478795@nixpkgs.nixlore.dev>
+References: <478795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478928
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478795#issuecomment-3734396400
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61b93c3cfc9d5883d19581dc110f6530890c1a5d.
+Both xanmod variants are building successfully in https://github.com/NixOS/nixpkgs/pull/478150, so I believe we should close this in favor of that PR.
