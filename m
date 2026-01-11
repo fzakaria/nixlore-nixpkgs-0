@@ -1,53 +1,55 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "Lukas Werling" <lukas@lwrl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] canon-cups-ufr2: 6.00 -> 6.20
-Date: Sun, 11 Jan 2026 16:39:58 +0000
-Message-ID: <479087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] canon-cups-ufr2: 6.00 -> 6.20
+Date: Sun, 11 Jan 2026 16:39:59 +0000
+Message-ID: <479087.patch.90a2010ef6ad@nixpkgs.nixlore.dev>
+In-Reply-To: <479087@nixpkgs.nixlore.dev>
+References: <479087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479087/commits/90a2010ef6ade85abdc0c3c89bfce04470cdb42f
 X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/canon-cups-ufr2/package.nix               | 8 ++++----
+ .../canon-cups-ufr2/replace_incorrect_int_with_char.patch | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479087
-base-commit: 05f7778bc209d5579d5976cc0e7dc02afa21d1e4
+diff --git a/pkgs/by-name/ca/canon-cups-ufr2/package.nix b/pkgs/by-name/ca/canon-cups-ufr2/package.nix
+index 963a2040d134..740b35f73b52 100644
+--- a/pkgs/by-name/ca/canon-cups-ufr2/package.nix
++++ b/pkgs/by-name/ca/canon-cups-ufr2/package.nix
+@@ -38,15 +38,15 @@ let
+   ld64 = "${stdenv.cc}/nix-support/dynamic-linker";
+   libs = pkgs: lib.makeLibraryPath buildInputs;
+ 
+-  version = "6.00";
+-  dl = "0/0100009240/34";
++  version = "6.20";
++  dl = "8/0100007658/47";
+   suffix1 = "m17n";
+-  suffix2 = "00";
++  suffix2 = "20";
+ 
+   versionNoDots = builtins.replaceStrings [ "." ] [ "" ] version;
+   src_canon = fetchurl {
+     url = "http://gdlp01.c-wss.com/gds/${dl}/linux-UFRII-drv-v${versionNoDots}-${suffix1}-${suffix2}.tar.gz";
+-    hash = "sha256-JQAe/avYG+9TAsH26UGai6u8/upRXwZrGBc/hd4jZe8=";
++    hash = "sha256-6QJaaABubEaERpJxfVGxghB8yIb2pCaQZ6+VoqjmYrk=";
+   };
+ 
+   buildInputs = [
+diff --git a/pkgs/by-name/ca/canon-cups-ufr2/replace_incorrect_int_with_char.patch b/pkgs/by-name/ca/canon-cups-ufr2/replace_incorrect_int_with_char.patch
+index ce21c1d8934b..08593e4b07fc 100644
+--- a/pkgs/by-name/ca/canon-cups-ufr2/replace_incorrect_int_with_char.patch
++++ b/pkgs/by-name/ca/canon-cups-ufr2/replace_incorrect_int_with_char.patch
+@@ -1,5 +1,5 @@
+---- ./cnrdrvcups-lb-6.00/cngplp/cngplpmod/execjob.c	2024-01-08 04:18:42.000000000 +0100
+-+++ ./cnrdrvcups-lb-6.00/cngplp/cngplpmod/execjob.c	2024-08-06 17:13:52.234522912 +0200
++--- ./cnrdrvcups-lb-6.20/cngplp/cngplpmod/execjob.c	2024-01-08 04:18:42.000000000 +0100
+++++ ./cnrdrvcups-lb-6.20/cngplp/cngplpmod/execjob.c	2024-08-06 17:13:52.234522912 +0200
+ @@ -1161,7 +1161,7 @@
+  			ptr_param += num;
+  			list_num += num;
