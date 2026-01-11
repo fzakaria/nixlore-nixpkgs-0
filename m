@@ -1,19 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlTestHook: explicitly set encoding to UTF8
-Date: Sun, 11 Jan 2026 16:32:24 +0000
-Message-ID: <479043.c3734967727@nixpkgs.nixlore.dev>
-In-Reply-To: <479043@nixpkgs.nixlore.dev>
-References: <479043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.paddlepaddle: mark as broken for unsupported cuda versions
+Date: Sun, 11 Jan 2026 16:37:59 +0000
+Message-ID: <478801.rc2679861212@nixpkgs.nixlore.dev>
+In-Reply-To: <478801.rc2678968555@nixpkgs.nixlore.dev>
+References: <478801@nixpkgs.nixlore.dev> <478801.rc2678968555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479043#issuecomment-3734967727
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478801#discussion_r2679861212
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A bit in doubt whether this should go to staging or not. It's under 1000 rebuilds but it is over 500, so a bit in between what the guidelines suggest.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+> @@ -39,8 +39,9 @@ let
+>    throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+>    systemSources = sources."${stdenv.hostPlatform.system}" or throwSystem;
+>  
+> -  supportedCudaVersions = lib.concatStringsSep ", " (builtins.attrNames systemSources.gpu);
+> -  throwCuda = throw "Unsupported CUDA version: ${cudaVersion}. Supported versions: ${supportedCudaVersions}";
+> +  supportedCudaVersions = builtins.attrNames systemSources.gpu;
+> +  supportedCudaVersionsString = lib.concatStringsSep ", " supportedCudaVersions;
+> +  throwCuda = throw "Unsupported CUDA version: ${cudaVersion}. Supported versions: ${supportedCudaVersionsString}";
 
-It's actually 494 rebuilds according to CI. nixpkgs-review just shows all the `.dist` packages as rebuilds as well, I don't quite understand that part. I don't think they count, actually.
-
-That being said... why are failing so many of them? Is this expected / are they failing on master, too?
+`{ src = null; meta.badPlatforms = [ ... ];`, until an implementation of https://github.com/NixOS/rfcs/blob/master/rfcs/0127-issues-warnings.md is merged; Connor also recently started using `traceVerbose` in `cuda-modules`, in addition to `broken/badPlatforms`
