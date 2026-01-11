@@ -1,19 +1,28 @@
-From: "chrisheib" <chrisheib@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kurve: 2.2.0 -> 3.4.0
-Date: Sun, 11 Jan 2026 10:28:59 +0000
-Message-ID: <461187.c3734368744@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 10:31:26 +0000
+Message-ID: <461187.c3734374527@nixpkgs.nixlore.dev>
 In-Reply-To: <461187@nixpkgs.nixlore.dev>
 References: <461187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461187#issuecomment-3734368744
-X-GitHub-Login: chrisheib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461187#issuecomment-3734374527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/8d8e1020-a3d6-4945-adc1-5c4c7f739258
+@chrisheib wants to merge this PR.
 
-Looks good!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chrisheib is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chrisheib is a maintainer of all touched packages.
 
-@NixOS/nixpkgs-merge-bot merge
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
