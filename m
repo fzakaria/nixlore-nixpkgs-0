@@ -1,22 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.smolagents: 1.21.3 -> 1.23.0; fix python3.14 build
-Date: Sun, 11 Jan 2026 17:54:56 +0000
-Message-ID: <477978.rc2679982410@nixpkgs.nixlore.dev>
-In-Reply-To: <477978.rc2679368556@nixpkgs.nixlore.dev>
-References: <477978@nixpkgs.nixlore.dev> <477978.rc2679368556@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal-gtk: 100% cpu usage and no print-dialog shown
+Date: Sun, 11 Jan 2026 17:56:49 +0000
+Message-ID: <477826.c3735194143@nixpkgs.nixlore.dev>
+In-Reply-To: <477826@nixpkgs.nixlore.dev>
+References: <477826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477978#discussion_r2679982410
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477826#issuecomment-3735194143
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
-> @@ -126,6 +127,7 @@ buildPythonPackage (finalAttrs: {
->    nativeCheckInputs = [
->      ipython
->      pytest-datadir
-> +    pytest-timeout
+Hi!
+This is only to say that after updating my machine today (nixos-rebuild switch ...) the problem described in my bug report has vanished :)
 
-The way their tests are written is that any of them could hang if the timeout isn't enforced. They all have `@pytest.mark.timeout`. So I can't just disable a single test but have to add the `pytest-timeout`. I've only seen this be an issue on Darwin.
+Print dialog appears showing my printer and I can print from it.
+
+Anyone else has observed this?
