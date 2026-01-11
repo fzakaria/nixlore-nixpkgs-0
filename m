@@ -1,19 +1,17 @@
-From: "snowflake-hd" <david.patrick.gonska@gmail.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix: commit history
-Date: Sun, 11 Jan 2026 00:33:28 +0000
-Message-ID: <478879.patch.258b3c118d71@nixpkgs.nixlore.dev>
-In-Reply-To: <478879@nixpkgs.nixlore.dev>
-References: <478879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uutils-{tar,login,hostname}: init
+Date: Sun, 11 Jan 2026 00:34:58 +0000
+Message-ID: <478872.r3647329205@nixpkgs.nixlore.dev>
+In-Reply-To: <478872@nixpkgs.nixlore.dev>
+References: <478872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478879/commits/258b3c118d7103ef6a20433e065a805a6ade4484
-X-GitHub-Login: snowflake-hd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872#pullrequestreview-3647329205
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 45694 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/258b3c118d7103ef6a20433e065a805a6ade4484.patch
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
