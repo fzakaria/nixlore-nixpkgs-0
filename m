@@ -1,56 +1,40 @@
-From: "headblockhead" <headblockhead@users.noreply.github.com>
+From: "Edward Hesketh" <inbox@edwardh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vanilla-wiiu: init at 0-unstable-2026-09-22
-Date: Sun, 11 Jan 2026 13:18:07 +0000
-Message-ID: <479026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add headblockhead
+Date: Sun, 11 Jan 2026 13:18:08 +0000
+Message-ID: <479026.patch.2a3f458301e7@nixpkgs.nixlore.dev>
+In-Reply-To: <479026@nixpkgs.nixlore.dev>
+References: <479026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026/commits/2a3f458301e7feac2a4dd4817af34bba72277803
 X-GitHub-Login: headblockhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added the WiiU gamepad emulation tool [Vanilla](https://github.com/vanilla-wiiu/vanilla) to the pkgs directory, and added myself as a maintainer.
-I have added it under the name "vanilla-wiiu" because the name "vanilla" is used as a boolean argument in pkg-config, causing errors.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479026
-base-commit: 4975466d324710c576dc11ad614684e6bd8cad8e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8702379d3f11..c3680f85b6ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11265,6 +11265,17 @@
+     githubId = 386666;
+     keys = [ { fingerprint = "A25F 6321 AAB4 4151 4085  9924 952E ACB7 6703 BA63"; } ];
+   };
++  headblockhead = {
++    email = "nixpkgs@edwardh.dev";
++    github = "headblockhead";
++    githubId = 26520767;
++    name = "Edward Hesketh";
++    keys = [
++      { fingerprint = "B02A E7D7 F9C1 5C02 0643 C349 8E97 2E26 D6D4 8C46"; }
++      { fingerprint = "8D13 B80A A22C C7B2 3FCA 1D49 672F FB8B 28B1 7E09"; }
++      { fingerprint = "76C6 E96B 6A56 1DBE 8F92 B2E1 AE25 B4F5 B634 6CCF"; }
++    ];
++  };
+   hectorj = {
+     email = "hector.jusforgues+nixos@gmail.com";
+     github = "hectorj";
