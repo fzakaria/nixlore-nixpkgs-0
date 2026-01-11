@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelli-shell: 3.3.1 -> 3.4.0
-Date: Sun, 11 Jan 2026 20:14:06 +0000
-Message-ID: <479129.c3735668801@nixpkgs.nixlore.dev>
-In-Reply-To: <479129@nixpkgs.nixlore.dev>
-References: <479129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalonia: fix build failure
+Date: Sun, 11 Jan 2026 20:14:22 +0000
+Message-ID: <479115.c3735669597@nixpkgs.nixlore.dev>
+In-Reply-To: <479115@nixpkgs.nixlore.dev>
+References: <479115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479129#issuecomment-3735668801
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479115#issuecomment-3735669597
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lasantosr wants to merge this PR.
+> Any upstreaming plans?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lasantosr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lasantosr is a maintainer of all touched packages.
+Unfortunately this is a nixpkgs specific problem.  They enabled hardlinking upstream, but `linkNuGetPackagesAndSources` uses a deep tree of symlinks in $NUGET_PACKAGES, so it ends up hardlinking to a symlink, which then can't be overwritten like a hardlink to a file...
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I have a couple of ideas for improving this, but nothing I could put together quickly.  `linkNuGetPackagesAndSources` is there to work around other package problems, which will come back if it's removed, and changing how it works may have consequences in other packages.
+
+I think my best idea is to remove `linkNuGetPackagesAndSources` and link only the problematic packages into $NUGET_PACKAGES.  That would be at least `ApiCompat.Tool` and the other similar tools. 
+
+Edit: also worth noting that all of these linking hacks are to deal with packages that don't properly handle being installed in $NUGET_FALLBACK_PACKAGES.
