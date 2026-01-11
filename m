@@ -1,19 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mlx: inject absolute path to clang++ instead of $CXX, cleanup
-Date: Sun, 11 Jan 2026 22:12:51 +0000
-Message-ID: <479031.r3648643023@nixpkgs.nixlore.dev>
-In-Reply-To: <479031@nixpkgs.nixlore.dev>
-References: <479031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: find required deps for a parser
+Date: Sun, 11 Jan 2026 22:16:28 +0000
+Message-ID: <478853.rc2680399510@nixpkgs.nixlore.dev>
+In-Reply-To: <478853.rc2679558537@nixpkgs.nixlore.dev>
+References: <478853@nixpkgs.nixlore.dev> <478853.rc2679558537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479031#pullrequestreview-3648643023
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478853#discussion_r2680399510
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -87,6 +87,20 @@ let
+> [...]
+> +          name:
+> +          if lib.hasAttr name builtGrammars then
+> +            # in upstream, grammars and queries are in a single table,
+> +            # so `requires` field points to either parsers or queries
+> +            grammarToPlugin builtGrammars.${name}
+> +          else
+> +            queries.${name}
+> +        ))
 
-Thank you.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Well, not really, I was thinking of doing it in the update script
