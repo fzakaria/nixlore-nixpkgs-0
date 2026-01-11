@@ -1,17 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scspell: enable tests, fix license
-Date: Sun, 11 Jan 2026 20:44:13 +0000
-Message-ID: <478873.r3648144103@nixpkgs.nixlore.dev>
-In-Reply-To: <478873@nixpkgs.nixlore.dev>
-References: <478873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/secshell: handle team with external membership
+Date: Sun, 11 Jan 2026 20:44:20 +0000
+Message-ID: <478851.c3735762073@nixpkgs.nixlore.dev>
+In-Reply-To: <478851@nixpkgs.nixlore.dev>
+References: <478851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478873#pullrequestreview-3648144103
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478851#issuecomment-3735762073
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Superseded by #479021.
 
-Why `gpl2Only`?
+Thanks for the quick response! :)
