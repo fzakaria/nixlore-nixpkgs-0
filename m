@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] parseable: 2.5.1 -> 2.5.10
-Date: Sun, 04 Jan 2026 17:59:48 +0000
-Message-ID: <435049.c3708294190@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 02:41:33 +0000
+Message-ID: <435049.c3733853085@nixpkgs.nixlore.dev>
 In-Reply-To: <435049@nixpkgs.nixlore.dev>
 References: <435049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435049#issuecomment-3708294190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435049#issuecomment-3733853085
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for parseable is: Disk less, cloud native database for logs, ob
 
 meta.homepage for parseable is: https://www.parseable.com
 
-meta.changelog for parseable is: https://github.com/parseablehq/parseable/releases/tag/v2.5.5
+meta.changelog for parseable is: https://github.com/parseablehq/parseable/releases/tag/v2.5.8
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for parseable is: https://github.com/parseablehq/parseable/releas
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.5.5 with grep in /nix/store/vni9m3v06xvqighcpj1cnggfhkrq70wc-parseable-2.5.5
-- found 2.5.5 in filename of file in /nix/store/vni9m3v06xvqighcpj1cnggfhkrq70wc-parseable-2.5.5
+- found 2.5.8 with grep in /nix/store/ac1p66rbrajblpcg7fns95kzjfqpvx8f-parseable-2.5.8
+- found 2.5.8 in filename of file in /nix/store/ac1p66rbrajblpcg7fns95kzjfqpvx8f-parseable-2.5.8
 
 ---
 
@@ -53,7 +53,7 @@ parseable
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/vni9m3v06xvqighcpj1cnggfhkrq70wc-parseable-2.5.5 \
+nix-store -r /nix/store/ac1p66rbrajblpcg7fns95kzjfqpvx8f-parseable-2.5.8 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A parseable https://github.com/r-ryantm/nixpkgs/archive/f9c7db8a754546da98208bf4c24288b30c77259e.tar.gz
+nix-build -A parseable https://github.com/r-ryantm/nixpkgs/archive/a9af7f5f996b0286196645e669fcc022a4c43085.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/f9c7db8a754546da98208bf4c24288b30c77259e#parseable
+nix build github:r-ryantm/nixpkgs/a9af7f5f996b0286196645e669fcc022a4c43085#parseable
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/vni9m3v06xvqighcpj1cnggfhkrq70wc-parseable-2.5.5
-ls -la /nix/store/vni9m3v06xvqighcpj1cnggfhkrq70wc-parseable-2.5.5/bin
+ls -la /nix/store/ac1p66rbrajblpcg7fns95kzjfqpvx8f-parseable-2.5.8
+ls -la /nix/store/ac1p66rbrajblpcg7fns95kzjfqpvx8f-parseable-2.5.8/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `f9c7db8a754546da98208bf4c24288b30c77259e`
+Commit: `a9af7f5f996b0286196645e669fcc022a4c43085`
 
 ---
 ### `x86_64-linux`
