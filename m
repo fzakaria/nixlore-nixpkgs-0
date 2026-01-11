@@ -1,19 +1,22 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-endwise: remove unused dependency
-Date: Sun, 11 Jan 2026 13:14:12 +0000
-Message-ID: <479005.r3647676932@nixpkgs.nixlore.dev>
-In-Reply-To: <479005@nixpkgs.nixlore.dev>
-References: <479005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/cachix: handle team with external membership
+Date: Sun, 11 Jan 2026 13:15:30 +0000
+Message-ID: <478788.rc2679533476@nixpkgs.nixlore.dev>
+In-Reply-To: <478788.rc2679235747@nixpkgs.nixlore.dev>
+References: <478788@nixpkgs.nixlore.dev> <478788.rc2679235747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479005#pullrequestreview-3647676932
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478788#discussion_r2679533476
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
+> @@ -8,8 +8,6 @@ let
+>    cfg = config.services.cachix-agent;
+>  in
+>  {
+> -  meta.maintainers = lib.teams.cachix.members;
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Same for other packages where cachix team was removed.
