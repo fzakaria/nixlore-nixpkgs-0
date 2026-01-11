@@ -1,15 +1,17 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.1 -> 0.5.2
-Date: Sun, 11 Jan 2026 02:43:10 +0000
-Message-ID: <478759.closed.1768099390@nixpkgs.nixlore.dev>
-In-Reply-To: <478759@nixpkgs.nixlore.dev>
-References: <478759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja-dup: fix fusermount permission error
+Date: Sun, 11 Jan 2026 02:43:40 +0000
+Message-ID: <478621.c3733854250@nixpkgs.nixlore.dev>
+In-Reply-To: <478621@nixpkgs.nixlore.dev>
+References: <478621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478759
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478621#issuecomment-3733854250
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> No, I don't think so.
+
+If it doesn't please remove it from `buildInputs`. It does nothing.
