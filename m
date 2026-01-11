@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 317.251217.0 -> 319.260107.1
-Date: Sun, 11 Jan 2026 14:00:18 +0000
-Message-ID: <478856.c3734590970@nixpkgs.nixlore.dev>
-In-Reply-To: <478856@nixpkgs.nixlore.dev>
-References: <478856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.libllvm: disable `getMacOSHostVersion` on LLVM < 21
+Date: Sun, 11 Jan 2026 14:00:24 +0000
+Message-ID: <478778.rc2679567190@nixpkgs.nixlore.dev>
+In-Reply-To: <478778.rc2679433985@nixpkgs.nixlore.dev>
+References: <478778@nixpkgs.nixlore.dev> <478778.rc2679433985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478856#issuecomment-3734590970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478778#discussion_r2679567190
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s0ssh wants to merge this PR.
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -293,60 +293,34 @@ stdenv.mkDerivation (
+> [...]
+> +          # 88f041f3e05e26617856cc096d2e2864dfaa1c7b, but it’s too
+> +          # painful to backport all the way.
+> +          lib.optionalString
+> +            (
+> +              lib.versionOlder release_version "21"
+> +              ||
+> +                # Rebuild avoidance; TODO: clean up on `staging`.
+> +                stdenv.hostPlatform.isx86
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: s0ssh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: s0ssh is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I will clean up on `staging` and backport to `staging-25.11`. This is getting backported to a release branch.
