@@ -1,12 +1,12 @@
 From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Sun, 11 Jan 2026 20:15:14 +0000
-Message-ID: <475836.rc2680202375@nixpkgs.nixlore.dev>
-In-Reply-To: <475836.rc2656247629@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev> <475836.rc2656247629@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 20:16:35 +0000
+Message-ID: <475836.rc2680204247@nixpkgs.nixlore.dev>
+In-Reply-To: <475836.rc2658861863@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev> <475836.rc2658861863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2680202375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2680204247
 X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
 > @@ -253,4 +256,61 @@ in
 > [...]
-> +      credential,
-> +      defaultId,
-> +      bindPath ? null,
-> +      nullable ? false,
-> +      conditional ? false,
-> +      asserted ? false,
-> +    }:
-> +    with (
+> +          };
+> +        in
+> +        {
+> +          LoadCredential = optionalStr;
+> +          LoadCredentialEncrypted = optionalStr;
+> +          SetCredential = optionalStr;
+> +          SetCredentialEncrypted = optionalStr;
+> +          ImportCredential = optionalStr;
 
-Given other comments about clarity, I will take these out.
+Brilliant thanks for the new example to draw from, yeah I think this makes sense.
