@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-credential-env: init at 1.6.0
-Date: Sun, 11 Jan 2026 09:16:31 +0000
-Message-ID: <478596.merged.1768122991@nixpkgs.nixlore.dev>
-In-Reply-To: <478596@nixpkgs.nixlore.dev>
-References: <478596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/amazon: move nvme_core.io_timeout to runtime module
+Date: Sun, 11 Jan 2026 09:17:03 +0000
+Message-ID: <478875.r3647544596@nixpkgs.nixlore.dev>
+In-Reply-To: <478875@nixpkgs.nixlore.dev>
+References: <478875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478596
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478875#pullrequestreview-3647544596
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a7b80f8bc4db54fafadb6f1aa7c200d6d675a0f.
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
