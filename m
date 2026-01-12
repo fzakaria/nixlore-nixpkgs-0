@@ -1,15 +1,48 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmp-async-path: 0-unstable-2026-01-05 -> 0-unstable-2026-01-09
-Date: Mon, 12 Jan 2026 09:10:14 +0000
-Message-ID: <479256.merged.1768209014@nixpkgs.nixlore.dev>
-In-Reply-To: <479256@nixpkgs.nixlore.dev>
-References: <479256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-colors-paramount: init at 0-unstable-2018-10-02
+Date: Mon, 12 Jan 2026 09:10:46 +0000
+Message-ID: <479192.c3737539110@nixpkgs.nixlore.dev>
+In-Reply-To: <479192@nixpkgs.nixlore.dev>
+References: <479192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479192#issuecomment-3737539110
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b5731bb772f440bc88e7acae95555f4424479d3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479192 --package vimPlugins.vim-colors-paramount`
+Commit: `b6a41ac1a7ca5a89a7b3a004b1bb889a320f447a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-colors-paramount
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-colors-paramount
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-colors-paramount
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-colors-paramount
