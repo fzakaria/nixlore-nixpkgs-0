@@ -1,32 +1,21 @@
-From: "mourogurt" <maxis1191@gmail.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxcrypt: fix build/host platform cross-compilation
-Date: Mon, 12 Jan 2026 11:58:26 +0000
-Message-ID: <479317.patch.34dc3cc6e9f7@nixpkgs.nixlore.dev>
-In-Reply-To: <479317@nixpkgs.nixlore.dev>
-References: <479317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swt: fix build with gcc15 and add darwin support
+Date: Mon, 12 Jan 2026 12:00:02 +0000
+Message-ID: <479303.c3738218714@nixpkgs.nixlore.dev>
+In-Reply-To: <479303@nixpkgs.nixlore.dev>
+References: <479303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479317/commits/34dc3cc6e9f7b283feec93c6eaa17903c13cc913
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479303#issuecomment-3738218714
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable tests if the build platform can't run host's executables.
----
- pkgs/development/libraries/libxcrypt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Try to run `DataExplorer` binary there.
+```
+❯ ./result/bin/DataExplorer 
+```
+it also launchs
 
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index 4387d24a61e4..152dac449dff 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = true;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   passthru = {
-     tests = {
+https://github.com/user-attachments/assets/7b0bfed4-6016-4c5c-b65e-30a46f5f979f
