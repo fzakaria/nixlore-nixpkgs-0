@@ -1,285 +1,234 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/32] draco: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:33 +0000
-Message-ID: <479415.patch.fff893fe6325@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/32] eccodes: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:34 +0000
+Message-ID: <479415.patch.8b085e094cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/fff893fe6325d0320cc9abbcfe0ea50d838b550c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/8b085e094cb2d434a2b41bf5f49060d873bf27dc
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
----
- pkgs/by-name/dr/draco/package.nix             | 79 +++++++++++++++++++
- pkgs/by-name/dr/draco/tinygltf.nix            | 31 ++++++++
- pkgs/development/libraries/draco/default.nix  | 78 ------------------
- pkgs/development/libraries/draco/tinygltf.nix | 31 --------
- pkgs/top-level/all-packages.nix               |  4 -
- 5 files changed, 110 insertions(+), 113 deletions(-)
- create mode 100644 pkgs/by-name/dr/draco/package.nix
- create mode 100644 pkgs/by-name/dr/draco/tinygltf.nix
- delete mode 100644 pkgs/development/libraries/draco/default.nix
- delete mode 100644 pkgs/development/libraries/draco/tinygltf.nix
 
-diff --git a/pkgs/by-name/dr/draco/package.nix b/pkgs/by-name/dr/draco/package.nix
+gccStdenv is the same as stdenv on linux, platforms other than darwin
+and linux may get a rebuild, however i don't think they were even
+cosidered when doing this stdenv override
+---
+ pkgs/by-name/ec/eccodes/package.nix           | 82 ++++++++++++++++++
+ .../development/libraries/eccodes/default.nix | 83 -------------------
+ pkgs/top-level/all-packages.nix               |  5 --
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 83 insertions(+), 89 deletions(-)
+ create mode 100644 pkgs/by-name/ec/eccodes/package.nix
+ delete mode 100644 pkgs/development/libraries/eccodes/default.nix
+
+diff --git a/pkgs/by-name/ec/eccodes/package.nix b/pkgs/by-name/ec/eccodes/package.nix
 new file mode 100644
-index 000000000000..24352556e86a
+index 000000000000..5ea1a9d7df36
 --- /dev/null
-+++ b/pkgs/by-name/dr/draco/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/ec/eccodes/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
-+  callPackage,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
++  gccStdenv,
++  fetchurl,
 +  cmake,
-+  python3,
-+  gtest,
-+  withAnimation ? true,
-+  withTranscoder ? true,
-+  eigen,
-+  ghc_filesystem,
++  netcdf,
++  openjpeg,
++  libaec,
++  libpng,
++  gfortran,
++  perl,
++  ctestCheckHook,
++  enablePython ? false,
++  python3Packages ? null,
++  enablePosixThreads ? false,
++  enableOpenMPThreads ? false,
 +}:
++gccStdenv.mkDerivation rec {
++  pname = "eccodes";
++  version = "2.44.0";
 +
-+let
-+  cmakeBool = b: if b then "ON" else "OFF";
-+  tinygltf = callPackage ./tinygltf.nix { };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "1.5.7";
-+  pname = "draco";
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "draco";
-+    rev = finalAttrs.version;
-+    hash = "sha256-p0Mn4kGeBBKL7Hoz4IBgb6Go6MdkgE7WZgxAnt1tE/0=";
-+    fetchSubmodules = true;
++  src = fetchurl {
++    url = "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
++    hash = "sha256-x1+x+Rt2W2uLR3RjKopvvOyWk02wFftjwq0lYK7dRDs=";
 +  };
 +
-+  # ld: unknown option: --start-group
 +  postPatch = ''
-+    substituteInPlace cmake/draco_targets.cmake \
-+      --replace "^Clang" "^AppleClang"
-+  '';
++    substituteInPlace cmake/FindOpenJPEG.cmake --replace openjpeg-2.1 ${openjpeg.incDir}
 +
-+  buildInputs = [
-+    gtest
-+  ]
-+  ++ lib.optionals withTranscoder [
-+    eigen
-+    ghc_filesystem
-+    tinygltf
-+  ];
++    # https://github.com/ecmwf/ecbuild/issues/40
++    substituteInPlace cmake/ecbuild_config.h.in \
++      --replace @CMAKE_INSTALL_PREFIX@/@INSTALL_LIB_DIR@ @eccodes_FULL_INSTALL_LIB_DIR@ \
++      --replace @CMAKE_INSTALL_PREFIX@/@INSTALL_BIN_DIR@ @eccodes_FULL_INSTALL_BIN_DIR@
++    substituteInPlace cmake/pkg-config.pc.in \
++      --replace '$'{prefix}/@INSTALL_LIB_DIR@ @eccodes_FULL_INSTALL_LIB_DIR@ \
++      --replace '$'{prefix}/@INSTALL_INCLUDE_DIR@ @eccodes_FULL_INSTALL_INCLUDE_DIR@ \
++      --replace '$'{prefix}/@INSTALL_BIN_DIR@ @eccodes_FULL_INSTALL_BIN_DIR@
++    substituteInPlace cmake/ecbuild_install_project.cmake \
++      --replace '$'{CMAKE_INSTALL_PREFIX}/'$'{INSTALL_INCLUDE_DIR} '$'{'$'{PROJECT_NAME}_FULL_INSTALL_INCLUDE_DIR}
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
-+    python3
++    gfortran
++    perl
++  ];
++
++  buildInputs = [
++    netcdf
++    openjpeg
++    libaec
++    libpng
++  ];
++
++  propagatedBuildInputs = lib.optionals enablePython [
++    python3Packages.python
++    python3Packages.numpy
 +  ];
 +
 +  cmakeFlags = [
-+    "-DDRACO_ANIMATION_ENCODING=${cmakeBool withAnimation}"
-+    "-DDRACO_GOOGLETEST_PATH=${gtest}"
-+    "-DBUILD_SHARED_LIBS=${cmakeBool true}"
-+    "-DDRACO_TRANSCODER_SUPPORTED=${cmakeBool withTranscoder}"
-+  ]
-+  ++ lib.optionals withTranscoder [
-+    "-DDRACO_EIGEN_PATH=${eigen}/include/eigen3"
-+    "-DDRACO_FILESYSTEM_PATH=${ghc_filesystem}"
-+    "-DDRACO_TINYGLTF_PATH=${tinygltf}"
++    "-DENABLE_PYTHON=${if enablePython then "ON" else "OFF"}"
++    "-DENABLE_PNG=ON"
++    "-DENABLE_ECCODES_THREADS=${if enablePosixThreads then "ON" else "OFF"}"
++    "-DENABLE_ECCODES_OMP_THREADS=${if enableOpenMPThreads then "ON" else "OFF"}"
 +  ];
 +
-+  CXXFLAGS = [
-+    # error: expected ')' before 'value' in 'explicit GltfValue(uint8_t value)'
-+    "-include cstdint"
++  doCheck = true;
++  nativeCheckInputs = [ ctestCheckHook ];
++  checkFlags = [
++    "-R"
++    # Only do tests that don't require downloading 120MB of testdata
++    "eccodes_t_(definitions|calendar|unit_tests|md5|uerra|grib_2nd_order_numValues|julian)"
 +  ];
-+
-+  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Library for compressing and decompressing 3D geometric meshes and point clouds";
-+    homepage = "https://google.github.io/draco/";
-+    changelog = "https://github.com/google/draco/releases/tag/${finalAttrs.version}";
++    homepage = "https://confluence.ecmwf.int/display/ECC/";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ jansol ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/by-name/dr/draco/tinygltf.nix b/pkgs/by-name/dr/draco/tinygltf.nix
-new file mode 100644
-index 000000000000..85433ff963ad
---- /dev/null
-+++ b/pkgs/by-name/dr/draco/tinygltf.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  version = "2.8.7";
-+  pname = "tinygltf";
-+
-+  src = fetchFromGitHub {
-+    owner = "syoyo";
-+    repo = "tinygltf";
-+    rev = "v${version}";
-+    hash = "sha256-uQlv+mUWnqUJIXnPf2pVuRg1akcXAfqyBIzPPmm4Np4=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Header only C++11 tiny glTF 2.0 library";
-+    homepage = "https://github.com/syoyo/tinygltf";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jansol ];
-+    platforms = lib.platforms.all;
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++    description = "ECMWF library for reading and writing GRIB, BUFR and GTS abbreviated header";
 +  };
 +}
-diff --git a/pkgs/development/libraries/draco/default.nix b/pkgs/development/libraries/draco/default.nix
+diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
 deleted file mode 100644
-index d165b96ea1e3..000000000000
---- a/pkgs/development/libraries/draco/default.nix
+index 84ee929e0d1c..000000000000
+--- a/pkgs/development/libraries/eccodes/default.nix
 +++ /dev/null
-@@ -1,78 +0,0 @@
+@@ -1,83 +0,0 @@
 -{
+-  fetchurl,
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  nix-update-script,
 -  cmake,
--  python3,
--  gtest,
--  withAnimation ? true,
--  withTranscoder ? true,
--  eigen,
--  ghc_filesystem,
--  tinygltf,
--}:
--
--let
--  cmakeBool = b: if b then "ON" else "OFF";
--in
--stdenv.mkDerivation (finalAttrs: {
--  version = "1.5.7";
--  pname = "draco";
--
--  src = fetchFromGitHub {
--    owner = "google";
--    repo = "draco";
--    rev = finalAttrs.version;
--    hash = "sha256-p0Mn4kGeBBKL7Hoz4IBgb6Go6MdkgE7WZgxAnt1tE/0=";
--    fetchSubmodules = true;
--  };
--
--  # ld: unknown option: --start-group
--  postPatch = ''
--    substituteInPlace cmake/draco_targets.cmake \
--      --replace "^Clang" "^AppleClang"
--  '';
--
--  buildInputs = [
--    gtest
--  ]
--  ++ lib.optionals withTranscoder [
--    eigen
--    ghc_filesystem
--    tinygltf
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    python3
--  ];
--
--  cmakeFlags = [
--    "-DDRACO_ANIMATION_ENCODING=${cmakeBool withAnimation}"
--    "-DDRACO_GOOGLETEST_PATH=${gtest}"
--    "-DBUILD_SHARED_LIBS=${cmakeBool true}"
--    "-DDRACO_TRANSCODER_SUPPORTED=${cmakeBool withTranscoder}"
--  ]
--  ++ lib.optionals withTranscoder [
--    "-DDRACO_EIGEN_PATH=${eigen}/include/eigen3"
--    "-DDRACO_FILESYSTEM_PATH=${ghc_filesystem}"
--    "-DDRACO_TINYGLTF_PATH=${tinygltf}"
--  ];
--
--  CXXFLAGS = [
--    # error: expected ')' before 'value' in 'explicit GltfValue(uint8_t value)'
--    "-include cstdint"
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Library for compressing and decompressing 3D geometric meshes and point clouds";
--    homepage = "https://google.github.io/draco/";
--    changelog = "https://github.com/google/draco/releases/tag/${finalAttrs.version}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ jansol ];
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/development/libraries/draco/tinygltf.nix b/pkgs/development/libraries/draco/tinygltf.nix
-deleted file mode 100644
-index 85433ff963ad..000000000000
---- a/pkgs/development/libraries/draco/tinygltf.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  nix-update-script,
--  cmake,
+-  netcdf,
+-  openjpeg,
+-  libaec,
+-  libpng,
+-  gfortran,
+-  perl,
+-  ctestCheckHook,
+-  enablePython ? false,
+-  pythonPackages,
+-  enablePosixThreads ? false,
+-  enableOpenMPThreads ? false,
 -}:
 -
 -stdenv.mkDerivation rec {
--  version = "2.8.7";
--  pname = "tinygltf";
+-  pname = "eccodes";
+-  version = "2.44.0";
 -
--  src = fetchFromGitHub {
--    owner = "syoyo";
--    repo = "tinygltf";
--    rev = "v${version}";
--    hash = "sha256-uQlv+mUWnqUJIXnPf2pVuRg1akcXAfqyBIzPPmm4Np4=";
+-  src = fetchurl {
+-    url = "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
+-    hash = "sha256-x1+x+Rt2W2uLR3RjKopvvOyWk02wFftjwq0lYK7dRDs=";
 -  };
 -
--  nativeBuildInputs = [ cmake ];
+-  postPatch = ''
+-    substituteInPlace cmake/FindOpenJPEG.cmake --replace openjpeg-2.1 ${openjpeg.incDir}
 -
--  passthru.updateScript = nix-update-script { };
+-    # https://github.com/ecmwf/ecbuild/issues/40
+-    substituteInPlace cmake/ecbuild_config.h.in \
+-      --replace @CMAKE_INSTALL_PREFIX@/@INSTALL_LIB_DIR@ @eccodes_FULL_INSTALL_LIB_DIR@ \
+-      --replace @CMAKE_INSTALL_PREFIX@/@INSTALL_BIN_DIR@ @eccodes_FULL_INSTALL_BIN_DIR@
+-    substituteInPlace cmake/pkg-config.pc.in \
+-      --replace '$'{prefix}/@INSTALL_LIB_DIR@ @eccodes_FULL_INSTALL_LIB_DIR@ \
+-      --replace '$'{prefix}/@INSTALL_INCLUDE_DIR@ @eccodes_FULL_INSTALL_INCLUDE_DIR@ \
+-      --replace '$'{prefix}/@INSTALL_BIN_DIR@ @eccodes_FULL_INSTALL_BIN_DIR@
+-    substituteInPlace cmake/ecbuild_install_project.cmake \
+-      --replace '$'{CMAKE_INSTALL_PREFIX}/'$'{INSTALL_INCLUDE_DIR} '$'{'$'{PROJECT_NAME}_FULL_INSTALL_INCLUDE_DIR}
+-  '';
+-
+-  nativeBuildInputs = [
+-    cmake
+-    gfortran
+-    perl
+-  ];
+-
+-  buildInputs = [
+-    netcdf
+-    openjpeg
+-    libaec
+-    libpng
+-  ];
+-
+-  propagatedBuildInputs = lib.optionals enablePython [
+-    pythonPackages.python
+-    pythonPackages.numpy
+-  ];
+-
+-  cmakeFlags = [
+-    "-DENABLE_PYTHON=${if enablePython then "ON" else "OFF"}"
+-    "-DENABLE_PNG=ON"
+-    "-DENABLE_ECCODES_THREADS=${if enablePosixThreads then "ON" else "OFF"}"
+-    "-DENABLE_ECCODES_OMP_THREADS=${if enableOpenMPThreads then "ON" else "OFF"}"
+-  ];
+-
+-  doCheck = true;
+-  nativeCheckInputs = [ ctestCheckHook ];
+-  checkFlags = [
+-    "-R"
+-    # Only do tests that don't require downloading 120MB of testdata
+-    "eccodes_t_(definitions|calendar|unit_tests|md5|uerra|grib_2nd_order_numValues|julian)"
+-  ];
 -
 -  meta = {
--    description = "Header only C++11 tiny glTF 2.0 library";
--    homepage = "https://github.com/syoyo/tinygltf";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jansol ];
--    platforms = lib.platforms.all;
+-    homepage = "https://confluence.ecmwf.int/display/ECC/";
+-    license = lib.licenses.asl20;
+-    maintainers = [ ];
+-    platforms = lib.platforms.unix;
+-    description = "ECMWF library for reading and writing GRIB, BUFR and GTS abbreviated header";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0614a500516..bf52a865aea1 100644
+index bf52a865aea1..14c67ff594c0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6682,10 +6682,6 @@ with pkgs;
-   db60 = callPackage ../development/libraries/db/db-6.0.nix { };
-   db62 = callPackage ../development/libraries/db/db-6.2.nix { };
+@@ -6695,11 +6695,6 @@ with pkgs;
+       ;
+   };
  
--  draco = callPackage ../development/libraries/draco {
--    tinygltf = callPackage ../development/libraries/draco/tinygltf.nix { };
+-  eccodes = callPackage ../development/libraries/eccodes {
+-    pythonPackages = python3Packages;
+-    stdenv = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
 -  };
 -
-   # Multi-arch "drivers" which we want to build for i686.
-   driversi686Linux = recurseIntoAttrs {
-     inherit (pkgsi686Linux)
+   vapoursynth-editor = libsForQt5.callPackage ../by-name/va/vapoursynth/editor.nix { };
+ 
+   enchant2 = callPackage ../development/libraries/enchant/2.x.nix { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1cb29e0e88c8..a32ba6995988 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4769,7 +4769,7 @@ self: super: with self; {
+   eccodes = toPythonModule (
+     pkgs.eccodes.override {
+       enablePython = true;
+-      pythonPackages = self;
++      python3Packages = self;
+     }
+   );
+ 
