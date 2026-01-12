@@ -1,27 +1,19 @@
-From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tribler: init module
-Date: Mon, 12 Jan 2026 14:24:39 +0000
-Message-ID: <472113.rc2682501032@nixpkgs.nixlore.dev>
-In-Reply-To: <472113.rc2669802090@nixpkgs.nixlore.dev>
-References: <472113@nixpkgs.nixlore.dev> <472113.rc2669802090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add an disableApps option
+Date: Mon, 12 Jan 2026 16:50:28 +0000
+Message-ID: <472499.c3739512880@nixpkgs.nixlore.dev>
+In-Reply-To: <472499@nixpkgs.nixlore.dev>
+References: <472499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472113#discussion_r2682501032
-X-GitHub-Login: JollyDevelopment
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472499#issuecomment-3739512880
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tribler.nix b/nixos/modules/services/web-apps/tribler.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        StateDirectory = mkIf (cfg.dataDir == "/var/lib/tribler") "tribler";
-> +        WorkingDirectory = cfg.dataDir;
-> +        ReadWritePaths = cfg.dataDir;
+@Ma27 I read through all arguments and I agree with all the points. I myself have been maintaining also other installation methods for Nextcloud over the years including [NextCloudPI](https://github.com/nextcloud/nextcloudpi) and [ansible-collection-nextcloud-admin](https://github.com/nextcloud/ansible-collection-nextcloud-admin). How Nextcloud handles state vs config is through legacy `occ` commands making it a hell for sysadmins trying to have Configuration-as-Code / declarative config.
 
-can you expand on what you mean by 'none configurable'? Like do not make them able to be configured? or some variation of setting them to `none`?
+This got even worse after latest major version 32. Since you cannot have a fresh install using Nix options without `Security & setup warnings` from the pre-installed `app_api` and have to click to disable it. When we think about the end-users that not all the times are experts, this extra option could really help them achieve it with lower effort. This is mainly the reason I decided to propose the inverse of `enableApps`. I would like you to take this in consideration and also would like to hear the opinion of other maintainers (maybe @dotlambda and @provokateurin that are more active here).
+
+I also understand adding this option makes the nix code harder to maintain, and to minimize that, all I could do is offer to help maintain Nextcloud also on Nixpkgs.
