@@ -1,55 +1,52 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hello: re-enable fortify and patch gnulib to fix compile
-Date: Mon, 12 Jan 2026 15:38:51 +0000
-Message-ID: <479392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hello: re-enable fortify and patch gnulib to fix compile
+Date: Mon, 12 Jan 2026 15:38:52 +0000
+Message-ID: <479392.patch.de1053724db5@nixpkgs.nixlore.dev>
+In-Reply-To: <479392@nixpkgs.nixlore.dev>
+References: <479392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479392/commits/de1053724db5708a852af9d04b997102d7839982
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a better fix IMO because fortify will stay enabled, and when gnulib is updated in hello, we'll get a conflict.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/he/hello/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479392
-base-commit: 39e6e79bc936bfc32c7fa81db448e2a5214d1fc8
+diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
+index a789c0a75583..05977b803724 100644
+--- a/pkgs/by-name/he/hello/package.nix
++++ b/pkgs/by-name/he/hello/package.nix
+@@ -7,6 +7,7 @@
+   testers,
+   versionCheckHook,
+   hello,
++  gnulib,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -18,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-WpqZbcKSzCTc9BHO6H6S9qrluNE72caBm0x6nc4IGKs=";
+   };
+ 
++  patches = lib.optional stdenv.hostPlatform.isCygwin gnulib.patches.memcpy-fix-backport-250512;
++
+   # The GNU Hello `configure` script detects how to link libiconv but fails to actually make use of that.
+   # Unfortunately, this cannot be a patch to `Makefile.am` because `autoreconfHook` causes a gettext
+   # infrastructure mismatch error when trying to build `hello`.
+@@ -25,12 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_LDFLAGS = "-liconv";
+   };
+ 
+-  # lib/string.h:754:20: error: expected declaration specifiers or '...' before numeric constant
+-  # The embedded gnulib is currently broken on cygwin when fortify is enabled.
+-  # This can be removed when gnulib is updated with the fix:
+-  # https://gitweb.git.savannah.gnu.org/gitweb/?p=gnulib.git;a=commitdiff_plain;h=c44fe03b72687c9e913727724c29bdb49c1f86e3
+-  hardeningDisable = lib.optional stdenv.hostPlatform.isCygwin "fortify";
+-
+   doCheck = true;
+ 
+   doInstallCheck = true;
