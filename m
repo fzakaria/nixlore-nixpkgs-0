@@ -1,30 +1,28 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyotb: add geospatial team to maintainers
-Date: Mon, 12 Jan 2026 05:14:25 +0000
-Message-ID: <479240.patch.9a210a62d5f3@nixpkgs.nixlore.dev>
-In-Reply-To: <479240@nixpkgs.nixlore.dev>
-References: <479240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: 1.1.407 -> 1.1.408
+Date: Mon, 12 Jan 2026 05:20:03 +0000
+Message-ID: <479168.c3736929719@nixpkgs.nixlore.dev>
+In-Reply-To: <479168@nixpkgs.nixlore.dev>
+References: <479168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479240/commits/9a210a62d5f34e3498c738a0885a69ba313498ea
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479168#issuecomment-3736929719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyotb/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@kalekseev wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyotb/default.nix b/pkgs/development/python-modules/pyotb/default.nix
-index 9276da826826..0728317d4338 100644
---- a/pkgs/development/python-modules/pyotb/default.nix
-+++ b/pkgs/development/python-modules/pyotb/default.nix
-@@ -95,6 +95,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/orfeotoolbox/pyotb";
-     changelog = "https://github.com/orfeotoolbox/pyotb/releases/tag/${version}";
-     license = lib.licenses.asl20;
-+    teams = [ lib.teams.geospatial ];
-     maintainers = with lib.maintainers; [ daspk04 ];
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kalekseev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kalekseev is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
