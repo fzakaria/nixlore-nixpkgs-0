@@ -1,37 +1,36 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlmmj: 1.5.0 -> 1.8.0
-Date: Mon, 12 Jan 2026 20:59:09 +0000
-Message-ID: <479444.c3740464529@nixpkgs.nixlore.dev>
-In-Reply-To: <479444@nixpkgs.nixlore.dev>
-References: <479444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Mon, 12 Jan 2026 21:01:30 +0000
+Message-ID: <479368.rc2683896823@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479444#issuecomment-3740464529
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2683896823
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    runHook preInstall
+> +  ''
+> +  + lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    mkdir -p "$out/lib/hytale-launcher" "$out/bin"
+> +
+> +    install -Dm755 "hytale-launcher" "$out/lib/hytale-launcher/hytale-launcher"
+> +
+> +    makeWrapper "$out/lib/hytale-launcher/hytale-launcher" "$out/bin/hytale-launcher" \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+It's not necessary to move it into lib when creating a wrapper for it, `wrapProgram` does this automatically by moving the the original file into `$out/bin/.hytale-launcher-wrapped` (confusingly, as this is the unwrapped variant) and the final wrapped binary will be in `$out/bin/hytale-launcher`.
+```suggestion
+    mkdir -p "$out/bin"
 
-Command: `nixpkgs-review pr 479444`
-Commit: [`10f4e16f22b024587c4f72cc527fadb9d158c6dc`](https://github.com/NixOS/nixpkgs/commit/10f4e16f22b024587c4f72cc527fadb9d158c6dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10f4e16f22b024587c4f72cc527fadb9d158c6dc..pull/479444/head))
-Merge: [`1286f0d51f95d8e1465796bb278c059c13e46a0a`](https://github.com/NixOS/nixpkgs/commit/1286f0d51f95d8e1465796bb278c059c13e46a0a)
+    install -Dm755 "hytale-launcher" "$out/bin/hytale-launcher"
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20934713477
+    wrapProgram "$out/bin/hytale-launcher" \
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mlmmj
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mlmmj
+I'm not sure what's the convention on darwin, but probably you can use it there too.
