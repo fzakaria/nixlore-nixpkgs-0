@@ -1,45 +1,47 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tipp10: migrate to by-name, switch to finalAttrs & tag
-Date: Mon, 12 Jan 2026 22:49:55 +0000
-Message-ID: <479513.patch.de3a28fbae49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] backintime-common: migrate to finalAttrs
+Date: Mon, 12 Jan 2026 22:49:56 +0000
+Message-ID: <479513.patch.551863839b79@nixpkgs.nixlore.dev>
 In-Reply-To: <479513@nixpkgs.nixlore.dev>
 References: <479513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479513/commits/de3a28fbae492c4eed25cef98dd1d5e91e2d31e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479513/commits/551863839b799f9c72b70525416c6619c3fd38ac
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tipp10/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/backintime-common/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tipp10/package.nix b/pkgs/by-name/ti/tipp10/package.nix
-index 258fd9aa992f..34649a5b843f 100644
---- a/pkgs/by-name/ti/tipp10/package.nix
-+++ b/pkgs/by-name/ti/tipp10/package.nix
-@@ -6,14 +6,14 @@
-   qt6,
- }:
- 
+diff --git a/pkgs/by-name/ba/backintime-common/package.nix b/pkgs/by-name/ba/backintime-common/package.nix
+index bff2db1cff81..dbed8d92e538 100644
+--- a/pkgs/by-name/ba/backintime-common/package.nix
++++ b/pkgs/by-name/ba/backintime-common/package.nix
+@@ -30,15 +30,15 @@ let
+     encfs
+   ];
+ in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "tipp10";
-   version = "3.3.4";
+   pname = "backintime-common";
+   version = "1.5.6";
  
-   src = fetchFromGitLab {
-     owner = "tipp10";
-     repo = "tipp10";
+   src = fetchFromGitHub {
+     owner = "bit-team";
+     repo = "backintime";
 -    rev = "v${version}";
+-    sha256 = "sha256-y9uo/6R9OXK9hqUD0pCLJXF2B80lr2gXf6v8+Ca6u5M=";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-q5D+8Z9dNpCXgRQtVC+0RBHK2szv7M+dwlmW4H7j2qg=";
++    hash = "sha256-y9uo/6R9OXK9hqUD0pCLJXF2B80lr2gXf6v8+Ca6u5M=";
    };
  
-@@ -35,4 +35,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ sigmanificient ];
-     platforms = lib.platforms.all;
+   nativeBuildInputs = [
+@@ -81,4 +81,4 @@ stdenv.mkDerivation rec {
+       done by taking snapshots of a specified set of directories.
+     '';
    };
 -}
 +})
