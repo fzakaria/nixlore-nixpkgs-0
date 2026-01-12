@@ -1,15 +1,23 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.23.2 -> 5.24.0
-Date: Mon, 12 Jan 2026 16:21:53 +0000
-Message-ID: <478824.c3739394200@nixpkgs.nixlore.dev>
-In-Reply-To: <478824@nixpkgs.nixlore.dev>
-References: <478824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
+Date: Mon, 12 Jan 2026 16:22:45 +0000
+Message-ID: <478676.rc2682993990@nixpkgs.nixlore.dev>
+In-Reply-To: <478676.rc2682672738@nixpkgs.nixlore.dev>
+References: <478676@nixpkgs.nixlore.dev> <478676.rc2682672738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478824#issuecomment-3739394200
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#discussion_r2682993990
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -23,6 +26,8 @@ buildNpmPackage (finalAttrs: {
+>  
+>    strictDeps = true;
+>  
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+
+Remove this line also works
