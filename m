@@ -1,45 +1,27 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plugdata: 0.9.1 -> 0.9.2, fix build on gcc15+
-Date: Mon, 12 Jan 2026 06:27:59 +0000
-Message-ID: <477825.c3737063407@nixpkgs.nixlore.dev>
-In-Reply-To: <477825@nixpkgs.nixlore.dev>
-References: <477825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen-vlsi: init at 1.5.314
+Date: Mon, 12 Jan 2026 06:35:11 +0000
+Message-ID: <477797.rc2681021097@nixpkgs.nixlore.dev>
+In-Reply-To: <477797.rc2675771863@nixpkgs.nixlore.dev>
+References: <477797@nixpkgs.nixlore.dev> <477797.rc2675771863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477825#issuecomment-3737063407
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477797#discussion_r2681021097
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/netgen-vlsi/package.nix b/pkgs/by-name/ne/netgen-vlsi/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +          libX11
+> +        ]
+> +      }:$out/lib/netgen/tcl"
+> +  '';
+> +
+> +  meta = {
+> +    description = "LVS tool for VLSI circuit netlists";
+> +    homepage = "http://opencircuitdesign.com/netgen/";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 477825`
-Commit: [`f08fe96812f9630d5cbb65d618f684be184d5bf3`](https://github.com/NixOS/nixpkgs/commit/f08fe96812f9630d5cbb65d618f684be184d5bf3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f08fe96812f9630d5cbb65d618f684be184d5bf3..pull/477825/head))
-Merge: [`78e5a6c80b1ec4d5cb4f6ad3605e66b893c5e7bc`](https://github.com/NixOS/nixpkgs/commit/78e5a6c80b1ec4d5cb4f6ad3605e66b893c5e7bc)
-
-Logs: https://github.com/PowerUser64/nixpkgs-review-gha/actions/runs/20909527837
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plugdata
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plugdata
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The connection to this page seems to be flaky. I changed this to point to the Github page. It seems to be the main development page nowadays anyway.
