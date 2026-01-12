@@ -1,39 +1,40 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] diffnav: 0.4.0 -> 0.5.0
-Date: Mon, 12 Jan 2026 14:28:29 +0000
-Message-ID: <479367.patch.47015d05d3d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] rusthound-ce: 2.4.5 -> 2.4.7
+Date: Mon, 12 Jan 2026 14:28:30 +0000
+Message-ID: <479367.patch.af951263d745@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/47015d05d3d091f43e7c1c90b20cff097c3c1147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/af951263d7457eff3057f74311ecbbd2cb1050b5
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/di/diffnav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rusthound-ce/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/di/diffnav/package.nix b/pkgs/by-name/di/diffnav/package.nix
-index a1164095862b..36ba8ee60758 100644
---- a/pkgs/by-name/di/diffnav/package.nix
-+++ b/pkgs/by-name/di/diffnav/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/ru/rusthound-ce/package.nix b/pkgs/by-name/ru/rusthound-ce/package.nix
+index 3f298490e3f0..b90c3feca21e 100644
+--- a/pkgs/by-name/ru/rusthound-ce/package.nix
++++ b/pkgs/by-name/ru/rusthound-ce/package.nix
+@@ -9,14 +9,14 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rusthound-ce";
+-  version = "2.4.5";
++  version = "2.4.7";
  
- buildGoModule rec {
-   pname = "diffnav";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "diffnav";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uaEqnlA34EagOjmnK2U9+vOIIRupSDrSd4hrM1jaNlM=";
-+    hash = "sha256-QDPH7vBoA4YCmC+CLmeBdspwOhFEV3iSiyBYX6lwOLA=";
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-KqcBhag1NOkZxcuS+J48kwJpCoZ1PZv2S10XXwuIoWc=";
++    hash = "sha256-GxkrTXlCVPEZvsu6wck1BbXinFSdnTmnWHy9LH1ymdQ=";
    };
  
-   vendorHash = "sha256-cDA5qstTRApt4DXcakNLR5nsyh9i7z2Qrvp6q/OoYhY=";
+-  cargoHash = "sha256-4+iqFmpTzoL/sn/Fxji3czcX3XthHDv1Az+5IVMN3gI=";
++  cargoHash = "sha256-mvsGi5M4Ut0BnX2204AX2nBIdZ8Gtap8wf9pWc6RlpU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
