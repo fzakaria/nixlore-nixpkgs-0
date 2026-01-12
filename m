@@ -1,62 +1,59 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] odamex: 11.2.0 -> 12.1.0
-Date: Mon, 12 Jan 2026 13:36:33 +0000
-Message-ID: <479349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] odamex: 11.2.0 -> 12.1.0
+Date: Mon, 12 Jan 2026 13:36:34 +0000
+Message-ID: <479349.patch.b45912b3d9d8@nixpkgs.nixlore.dev>
+In-Reply-To: <479349@nixpkgs.nixlore.dev>
+References: <479349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479349/commits/b45912b3d9d80ef269628ed6101135b174fcad21
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bump to 12.1.0
-- Remove now unneeded patch (did not test. compilation fails otherwise.)
-- Change meta information
-
-Changelog: https://github.com/odamex/odamex/releases/tag/12.0.0 https://github.com/odamex/odamex/releases/tag/12.1.0
-Diff: https://github.com/odamex/odamex/compare/11.2.0...12.1.0
-
-~Known issue: portmidi is not playing any music. It also happens on 11.2.0, so it's not an issue introduced with this change. (Did it ever work on the nix package?)~ User error.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/od/odamex/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479349
-base-commit: 6706597589e8c23bd246c2deae4e4aca5bffe361
+diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
+index 2e32151b459e..fcda5bf69749 100644
+--- a/pkgs/by-name/od/odamex/package.nix
++++ b/pkgs/by-name/od/odamex/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+ 
+   cmake,
+   copyDesktopItems,
+@@ -52,26 +51,16 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "odamex";
+-  version = "11.2.0";
++  version = "12.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "odamex";
+     repo = "odamex";
+     tag = finalAttrs.version;
+-    hash = "sha256-f9st852Sqmdmb/qNP1ioBY9MApt9Ruw8dBjkkyGM5Qs=";
++    hash = "sha256-kLI1gdGH5NXJ8YI1tR0N5W6yvGZ+7302z0QLl2j+b0k=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # fix file-open panel on Darwin
+-    # https://github.com/odamex/odamex/pull/1402
+-    # TODO: remove on next release
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/odamex/odamex/pull/1402.patch";
+-      hash = "sha256-JrcQ0rYkaFP5aKNWeXbrY2TN4r8nHpue19qajNXJXg4=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     copyDesktopItems
