@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] freifunk-meshviewer: 12.8.0 -> 13.0.0
-Date: Mon, 12 Jan 2026 14:27:44 +0000
-Message-ID: <479367.patch.4ef19cdd55cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] kubergrunt: 0.18.5 -> 0.19.0
+Date: Mon, 12 Jan 2026 14:27:45 +0000
+Message-ID: <479367.patch.d58d84b3b462@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/4ef19cdd55ccf503853595619be124a2d581f660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/d58d84b3b4624590ae0428b56511cef1589ec4b1
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freifunk-meshviewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ku/kubergrunt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freifunk-meshviewer/package.nix b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-index 2214353fe409..f4658e61c76a 100644
---- a/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-+++ b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-@@ -7,16 +7,16 @@
- buildNpmPackage (finalAttrs: {
-   pname = "freifunk-meshviewer";
+diff --git a/pkgs/by-name/ku/kubergrunt/package.nix b/pkgs/by-name/ku/kubergrunt/package.nix
+index e9f3c8ee45f2..dfb792195e56 100644
+--- a/pkgs/by-name/ku/kubergrunt/package.nix
++++ b/pkgs/by-name/ku/kubergrunt/package.nix
+@@ -6,13 +6,13 @@
  
--  version = "12.8.0";
-+  version = "13.0.0";
+ buildGoModule rec {
+   pname = "kubergrunt";
+-  version = "0.18.5";
++  version = "0.19.0";
  
    src = fetchFromGitHub {
-     owner = "freifunk";
-     repo = "meshviewer";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-M0ZTGH6MW8admkHvbFTgCHbRIlpDkgvSzaIfv7rDiyA=";
-+    sha256 = "sha256-KMI2pKzGSsSOB1XzAd8Jv1YLJWK/RUiZJv/kOs+Mpbo=";
+     owner = "gruntwork-io";
+     repo = "kubergrunt";
+     rev = "v${version}";
+-    sha256 = "sha256-aze/Cq5hFTRRGE1F3LLcZpWPTjpBlc2RHVkoBiP4RaU=";
++    sha256 = "sha256-cLy+KpnDCGw1YpKrx5SCYh1eUjehAHTzAL9Y+a43+KM=";
    };
  
--  npmDepsHash = "sha256-zrXhdR2k8HHvPBid004WtyZYPDWuRggSIkKcLVdb8Lc=";
-+  npmDepsHash = "sha256-EI0A4s86moYerWvZHPLnyy2O87ZskiP/tr8rAGO8MbE=";
- 
-   installPhase = ''
-     mkdir -p $out/share/freifunk-meshviewer/
+   vendorHash = "sha256-CNvYn/d26V0fqmPh2BbkzMgv3jWwWpGtOqowrND+igk=";
