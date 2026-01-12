@@ -1,57 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad-testing: 9.0-2025-02-21 -> 9.0-2026-01-10
-Date: Mon, 12 Jan 2026 14:28:23 +0000
-Message-ID: <479370.patch.3ee6c6d46058@nixpkgs.nixlore.dev>
-In-Reply-To: <479370@nixpkgs.nixlore.dev>
-References: <479370@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] dnsdiag: 2.9.1 -> 2.9.2
+Date: Mon, 12 Jan 2026 14:28:24 +0000
+Message-ID: <479367.patch.a71639e38b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479370/commits/3ee6c6d460587510861aeecd14ba7bb3f145e424
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/a71639e38b2af05506f721800a90ceca6a393972
+X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicad/versions.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Diff: https://github.com/farrokhi/dnsdiag/compare/v2.9.1...v2.9.2
 
-diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
-index cba6c1d4dbcc..1db754067278 100644
---- a/pkgs/by-name/ki/kicad/versions.nix
-+++ b/pkgs/by-name/ki/kicad/versions.nix
-@@ -25,23 +25,23 @@
+Changelog: https://github.com/farrokhi/dnsdiag/releases/tag/v2.9.2
+---
+ pkgs/by-name/dn/dnsdiag/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dn/dnsdiag/package.nix b/pkgs/by-name/dn/dnsdiag/package.nix
+index c182a89d86a7..1a7a326e13ae 100644
+--- a/pkgs/by-name/dn/dnsdiag/package.nix
++++ b/pkgs/by-name/dn/dnsdiag/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnsdiag";
+-  version = "2.9.1";
++  version = "2.9.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "farrokhi";
+     repo = "dnsdiag";
+     tag = "v${version}";
+-    hash = "sha256-2sFOjWjPzIT1ot0G60KvMrvlS6anHxCf/Cbh1cAXypo=";
++    hash = "sha256-AWMtdx70FW6L3JVQH5DNbzJGJ7kfw7THQNlTiyZ16c0=";
    };
-   "kicad-testing" = {
-     kicadVersion = {
--      version = "9.0-2025-02-21";
-+      version = "9.0-2026-01-10";
-       src = {
--        rev = "c4c32aa7bbadd3862fb720457b71e7a19420604c";
--        sha256 = "01zbvg6n8kajilj3q1sp0zpaqz94bq28wrxjax1968wvwv05g0dp";
-+        rev = "f6fb40f1108f3a7f9c78ad9d8d1f0fda1cf0069b";
-+        sha256 = "1lg7jjl80x8apy98fxs6fjxqdkdji7kw195qwjhrwl1vlxlmd3y0";
-       };
-     };
-     libVersion = {
--      version = "9.0-2025-02-21";
-+      version = "9.0-2026-01-10";
-       libSources = {
--        symbols.rev = "e1c3371228f97b36c6fd61b66d056184930f078e";
--        symbols.sha256 = "0l8da2ix917jlsj6v5zclc1cb5pvjaxwmys0gjdv55ic31hhfyyw";
--        templates.rev = "3ed4538b0f965d821df63a5fffc4441e723cfe7f";
-+        symbols.rev = "65d897cc92950ff2af888eb67e527ba7a2b99fe8";
-+        symbols.sha256 = "08qb4rqxsyhrcvj1k200m2c06jjy7jwjmf9n1qkcm0biqqc5dba4";
-+        templates.rev = "cdf507d0373b5bfd8161b45f6fb86a49b56c4694";
-         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
--        footprints.rev = "ef91963f57028aa095f2d0c4239ba994ea822f73";
--        footprints.sha256 = "16zslgvjg4swgkkvnd9fmiks3wzg63364d03hixiyzcpjlgk2bbk";
--        packages3d.rev = "b40831fd7ea2ca8f9c7282143dbb7d2f5015cd69";
--        packages3d.sha256 = "0bg54lg1iw01gw06ajg34y7x4y36wm6ls3jnpjy13i18d4ik77g4";
-+        footprints.rev = "084757e0326f98c10943b8ffe5be284fe912a160";
-+        footprints.sha256 = "1w7dkb93s84ymi1syxpzacbmkxlnlh0k4z1c62nabspb901nn524";
-+        packages3d.rev = "123ddef066ce40e20443e678c5baf6a7d4a04399";
-+        packages3d.sha256 = "1bv1k8i01x7gyayrlkzl3d2nsf7mcdmzx8gjwx1i2va9557rgli9";
-       };
-     };
-   };
+ 
+   pythonRelaxDeps = [ "cryptography" ];
