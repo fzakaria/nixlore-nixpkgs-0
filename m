@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.vba-m: 0-unstable-2026-01-04 -> 0-unstable-2024-10-21
-Date: Mon, 12 Jan 2026 03:04:21 +0000
-Message-ID: <479052.r3649042988@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 03:09:32 +0000
+Message-ID: <479052.merged.1768187372@nixpkgs.nixlore.dev>
 In-Reply-To: <479052@nixpkgs.nixlore.dev>
 References: <479052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479052#pullrequestreview-3649042988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479052
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as a3607ea798db8f9dd3f41832a608d293d214275f.
