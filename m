@@ -1,18 +1,15 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clash-verge: TUN is blocked by nftables by default
-Date: Mon, 12 Jan 2026 08:43:51 +0000
-Message-ID: <477636.c3737429898@nixpkgs.nixlore.dev>
-In-Reply-To: <477636@nixpkgs.nixlore.dev>
-References: <477636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
+Date: Mon, 12 Jan 2026 10:24:31 +0000
+Message-ID: <477868.merged.1768213471@nixpkgs.nixlore.dev>
+In-Reply-To: <477868@nixpkgs.nixlore.dev>
+References: <477868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477636#issuecomment-3737429898
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477868
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please select gvisor and **restart the app**, system/mixed just won't work out of the box.
-https://github.com/clash-verge-rev/clash-verge-rev/issues/5414
-
-Also, clash-verge-rev 2.4.4 is in #472644 , you could try that out and leave a comment, thanks.
+Merged into staging-25.11 as d9e8f1921ba56b5990ec0e5a2dfab00443eb9505.
