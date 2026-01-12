@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/32] cctag: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:27 +0000
-Message-ID: <479415.patch.3e1214876010@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/32] ceres-solver: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:28 +0000
+Message-ID: <479415.patch.1653c4100c05@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/3e1214876010df660d7f0e5c3500bd42fe344589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/1653c4100c056b19e369437e1377810f13f4ac9f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,297 +14,171 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../cc/cctag/cmake-install-include-dir.patch  | 11 +++
- .../cc/cctag/cmake-no-apple-rpath.patch       | 26 +++++++
- pkgs/by-name/cc/cctag/package.nix             | 78 +++++++++++++++++++
- .../cctag/cmake-install-include-dir.patch     | 11 ---
- .../cctag/cmake-no-apple-rpath.patch          | 26 -------
- pkgs/development/libraries/cctag/default.nix  | 76 ------------------
- pkgs/top-level/all-packages.nix               |  4 -
- 7 files changed, 115 insertions(+), 117 deletions(-)
- create mode 100644 pkgs/by-name/cc/cctag/cmake-install-include-dir.patch
- create mode 100644 pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch
- create mode 100644 pkgs/by-name/cc/cctag/package.nix
- delete mode 100644 pkgs/development/libraries/cctag/cmake-install-include-dir.patch
- delete mode 100644 pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch
- delete mode 100644 pkgs/development/libraries/cctag/default.nix
+ pkgs/by-name/ce/ceres-solver/package.nix      | 67 +++++++++++++++++++
+ .../libraries/ceres-solver/default.nix        | 67 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 67 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/ce/ceres-solver/package.nix
+ delete mode 100644 pkgs/development/libraries/ceres-solver/default.nix
 
-diff --git a/pkgs/by-name/cc/cctag/cmake-install-include-dir.patch b/pkgs/by-name/cc/cctag/cmake-install-include-dir.patch
+diff --git a/pkgs/by-name/ce/ceres-solver/package.nix b/pkgs/by-name/ce/ceres-solver/package.nix
 new file mode 100644
-index 000000000000..ae708e55d3e7
+index 000000000000..e00412b5022a
 --- /dev/null
-+++ b/pkgs/by-name/cc/cctag/cmake-install-include-dir.patch
-@@ -0,0 +1,11 @@
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -209,7 +209,7 @@
-+   target_include_directories(CCTag
-+                            PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>"
-+                                   "$<BUILD_INTERFACE:${generated_dir}>"
-+-                                  "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}>"
-++                                  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
-+                            PUBLIC ${Boost_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS})
-+ 
-+   # just for testing
-diff --git a/pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch b/pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch
-new file mode 100644
-index 000000000000..5884e39ad651
---- /dev/null
-+++ b/pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch
-@@ -0,0 +1,26 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index d0e35b6..fc19477 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -96,20 +96,6 @@ endif()
-+ # set the path where we can find the findXXX.cmake
-+ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${PROJECT_SOURCE_DIR}/cmake")
-+ 
-+-if(APPLE)
-+-
-+-  # avoid the cmake policy warning about @rpath in MacOSX
-+-  cmake_policy(SET CMP0042 NEW)
-+-
-+-  SET(CMAKE_MACOSX_RPATH TRUE) # initialize the MACOSX_RPATH property on all targets
-+-  SET(CMAKE_SKIP_BUILD_RPATH  FALSE) # don't skip the full RPATH for the build tree
-+-  # SET(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE) # when building, don't use the install RPATH already
-+-  SET(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE) # when building, use the install RPATH already
-+-                                           # probably not needed
-+-  # SET(CMAKE_INSTALL_RPATH "") # the RPATH to be used when installing
-+-  SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE) # LC_RPATH for CUDA and OpenCV etc written into executable
-+-endif(APPLE)
-+-
-+ # FIND BOOST
-+ set(BOOST_REQUIRED_COMPONENTS "atomic;chrono;date_time;filesystem;program_options;serialization;system;thread;timer;math_c99")
-+ if(WIN32)
-+
-diff --git a/pkgs/by-name/cc/cctag/package.nix b/pkgs/by-name/cc/cctag/package.nix
-new file mode 100644
-index 000000000000..37cb19617b65
---- /dev/null
-+++ b/pkgs/by-name/cc/cctag/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/ce/ceres-solver/package.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
-+  clangStdenv,
-+  fetchFromGitHub,
-+
++  stdenv,
++  fetchurl,
++  blas,
 +  cmake,
-+  boost,
 +  eigen,
-+  opencv,
-+  onetbb,
-+
-+  avx2Support ? clangStdenv.hostPlatform.avx2Support,
++  gflags,
++  glog,
++  suitesparse,
++  metis,
++  runTests ? false,
++  enableStatic ? stdenv.hostPlatform.isStatic,
++  withBlas ? true,
 +}:
-+let
-+  stdenv = clangStdenv;
-+in
++
++# gflags is required to run tests
++assert runTests -> gflags != null;
++
 +stdenv.mkDerivation rec {
-+  pname = "cctag";
-+  version = "1.0.4";
++  pname = "ceres-solver";
++  version = "2.1.0";
++
++  src = fetchurl {
++    url = "http://ceres-solver.org/ceres-solver-${version}.tar.gz";
++    sha256 = "sha256-99dO7N4K7XW/xR7EjJHQH+Fqa/FrzhmHpwcyhnAeL8Y=";
++  };
 +
 +  outputs = [
 +    "out"
 +    "dev"
 +  ];
 +
-+  src = fetchFromGitHub {
-+    owner = "alicevision";
-+    repo = "CCTag";
-+    rev = "v${version}";
-+    hash = "sha256-M35KGTTmwGwXefsFWB2UKAKveUQyZBW7V8ejgOAJpXk=";
-+  };
++  nativeBuildInputs = [ cmake ];
++  buildInputs = lib.optional runTests gflags;
++  propagatedBuildInputs = [
++    eigen
++    glog
++  ]
++  ++ lib.optionals withBlas [
++    blas
++    suitesparse
++    metis
++  ];
 +
 +  cmakeFlags = [
-+    # Feel free to create a PR to add CUDA support
-+    "-DCCTAG_WITH_CUDA=OFF"
-+
-+    "-DCCTAG_ENABLE_SIMD_AVX2=${if avx2Support then "ON" else "OFF"}"
-+
-+    "-DCCTAG_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
-+    "-DCCTAG_BUILD_APPS=OFF"
++    "-DBUILD_SHARED_LIBS=${if enableStatic then "OFF" else "ON"}"
 +  ];
 +
-+  patches = [
-+    ./cmake-install-include-dir.patch
-+    ./cmake-no-apple-rpath.patch
-+  ];
-+
-+  # darwin boost doesn't have math_c99 libraries
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace CMakeLists.txt --replace-warn ";math_c99" ""
-+    substituteInPlace src/CMakeLists.txt --replace-warn "Boost::math_c99" ""
++  # The Basel BUILD file conflicts with the cmake build directory on
++  # case-insensitive filesystems, eg. darwin.
++  preConfigure = ''
++    rm BUILD
 +  '';
 +
-+  nativeBuildInputs = [
-+    cmake
-+  ];
++  doCheck = runTests;
 +
-+  propagatedBuildInputs = [
-+    onetbb
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    eigen
-+    opencv.cxxdev
-+  ];
-+
-+  doCheck = true;
++  checkTarget = "test";
 +
 +  meta = {
-+    description = "Detection of CCTag markers made up of concentric circles";
-+    homepage = "https://cctag.readthedocs.io";
-+    downloadPage = "https://github.com/alicevision/CCTag";
-+    license = lib.licenses.mpl20;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ tmarkus ];
++    description = "C++ library for modeling and solving large, complicated optimization problems";
++    license = lib.licenses.bsd3;
++    homepage = "http://ceres-solver.org";
++    maintainers = with lib.maintainers; [ giogadi ];
++    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/libraries/cctag/cmake-install-include-dir.patch b/pkgs/development/libraries/cctag/cmake-install-include-dir.patch
+diff --git a/pkgs/development/libraries/ceres-solver/default.nix b/pkgs/development/libraries/ceres-solver/default.nix
 deleted file mode 100644
-index ae708e55d3e7..000000000000
---- a/pkgs/development/libraries/cctag/cmake-install-include-dir.patch
+index e00412b5022a..000000000000
+--- a/pkgs/development/libraries/ceres-solver/default.nix
 +++ /dev/null
-@@ -1,11 +0,0 @@
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -209,7 +209,7 @@
--   target_include_directories(CCTag
--                            PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>"
--                                   "$<BUILD_INTERFACE:${generated_dir}>"
---                                  "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}>"
--+                                  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
--                            PUBLIC ${Boost_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS})
-- 
--   # just for testing
-diff --git a/pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch b/pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch
-deleted file mode 100644
-index 5884e39ad651..000000000000
---- a/pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index d0e35b6..fc19477 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -96,20 +96,6 @@ endif()
-- # set the path where we can find the findXXX.cmake
-- set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${PROJECT_SOURCE_DIR}/cmake")
-- 
---if(APPLE)
---
---  # avoid the cmake policy warning about @rpath in MacOSX
---  cmake_policy(SET CMP0042 NEW)
---
---  SET(CMAKE_MACOSX_RPATH TRUE) # initialize the MACOSX_RPATH property on all targets
---  SET(CMAKE_SKIP_BUILD_RPATH  FALSE) # don't skip the full RPATH for the build tree
---  # SET(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE) # when building, don't use the install RPATH already
---  SET(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE) # when building, use the install RPATH already
---                                           # probably not needed
---  # SET(CMAKE_INSTALL_RPATH "") # the RPATH to be used when installing
---  SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE) # LC_RPATH for CUDA and OpenCV etc written into executable
---endif(APPLE)
---
-- # FIND BOOST
-- set(BOOST_REQUIRED_COMPONENTS "atomic;chrono;date_time;filesystem;program_options;serialization;system;thread;timer;math_c99")
-- if(WIN32)
--
-diff --git a/pkgs/development/libraries/cctag/default.nix b/pkgs/development/libraries/cctag/default.nix
-deleted file mode 100644
-index 60de365c149e..000000000000
---- a/pkgs/development/libraries/cctag/default.nix
-+++ /dev/null
-@@ -1,76 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--
+-  fetchurl,
+-  blas,
 -  cmake,
--  boost,
 -  eigen,
--  opencv,
--  onetbb,
--
--  avx2Support ? stdenv.hostPlatform.avx2Support,
+-  gflags,
+-  glog,
+-  suitesparse,
+-  metis,
+-  runTests ? false,
+-  enableStatic ? stdenv.hostPlatform.isStatic,
+-  withBlas ? true,
 -}:
 -
+-# gflags is required to run tests
+-assert runTests -> gflags != null;
+-
 -stdenv.mkDerivation rec {
--  pname = "cctag";
--  version = "1.0.4";
+-  pname = "ceres-solver";
+-  version = "2.1.0";
+-
+-  src = fetchurl {
+-    url = "http://ceres-solver.org/ceres-solver-${version}.tar.gz";
+-    sha256 = "sha256-99dO7N4K7XW/xR7EjJHQH+Fqa/FrzhmHpwcyhnAeL8Y=";
+-  };
 -
 -  outputs = [
 -    "out"
 -    "dev"
 -  ];
 -
--  src = fetchFromGitHub {
--    owner = "alicevision";
--    repo = "CCTag";
--    rev = "v${version}";
--    hash = "sha256-M35KGTTmwGwXefsFWB2UKAKveUQyZBW7V8ejgOAJpXk=";
--  };
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = lib.optional runTests gflags;
+-  propagatedBuildInputs = [
+-    eigen
+-    glog
+-  ]
+-  ++ lib.optionals withBlas [
+-    blas
+-    suitesparse
+-    metis
+-  ];
 -
 -  cmakeFlags = [
--    # Feel free to create a PR to add CUDA support
--    "-DCCTAG_WITH_CUDA=OFF"
--
--    "-DCCTAG_ENABLE_SIMD_AVX2=${if avx2Support then "ON" else "OFF"}"
--
--    "-DCCTAG_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
--    "-DCCTAG_BUILD_APPS=OFF"
+-    "-DBUILD_SHARED_LIBS=${if enableStatic then "OFF" else "ON"}"
 -  ];
 -
--  patches = [
--    ./cmake-install-include-dir.patch
--    ./cmake-no-apple-rpath.patch
--  ];
--
--  # darwin boost doesn't have math_c99 libraries
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace CMakeLists.txt --replace-warn ";math_c99" ""
--    substituteInPlace src/CMakeLists.txt --replace-warn "Boost::math_c99" ""
+-  # The Basel BUILD file conflicts with the cmake build directory on
+-  # case-insensitive filesystems, eg. darwin.
+-  preConfigure = ''
+-    rm BUILD
 -  '';
 -
--  nativeBuildInputs = [
--    cmake
--  ];
+-  doCheck = runTests;
 -
--  propagatedBuildInputs = [
--    onetbb
--  ];
--
--  buildInputs = [
--    boost
--    eigen
--    opencv.cxxdev
--  ];
--
--  doCheck = true;
+-  checkTarget = "test";
 -
 -  meta = {
--    description = "Detection of CCTag markers made up of concentric circles";
--    homepage = "https://cctag.readthedocs.io";
--    downloadPage = "https://github.com/alicevision/CCTag";
--    license = lib.licenses.mpl20;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ tmarkus ];
+-    description = "C++ library for modeling and solving large, complicated optimization problems";
+-    license = lib.licenses.bsd3;
+-    homepage = "http://ceres-solver.org";
+-    maintainers = with lib.maintainers; [ giogadi ];
+-    platforms = lib.platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2227666ee75..f922de41f537 100644
+index f922de41f537..9f527f092abb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6645,10 +6645,6 @@ with pkgs;
+@@ -1717,10 +1717,6 @@ with pkgs;
+       '';
+     });
  
-   ormolu = lib.getBin (haskell.lib.compose.justStaticExecutables haskellPackages.ormolu);
- 
--  cctag = callPackage ../development/libraries/cctag {
--    stdenv = clangStdenv;
+-  ceres-solver = callPackage ../development/libraries/ceres-solver {
+-    gflags = null; # only required for examples/tests
 -  };
 -
-   ceedling = callPackage ../development/tools/ceedling { };
- 
-   celt = callPackage ../development/libraries/celt { };
+   cedille = callPackage ../applications/science/logic/cedille {
+     inherit (haskellPackages)
+       alex
