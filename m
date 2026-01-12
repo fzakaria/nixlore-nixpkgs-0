@@ -1,69 +1,80 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] everest: 6088->6192
-Date: Mon, 12 Jan 2026 07:11:48 +0000
-Message-ID: <479262.patch.c90758219614@nixpkgs.nixlore.dev>
-In-Reply-To: <479262@nixpkgs.nixlore.dev>
-References: <479262@nixpkgs.nixlore.dev>
+Subject: xlife: Can't load font
+Date: Mon, 12 Jan 2026 07:11:53 +0000
+Message-ID: <479263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479262/commits/c90758219614c9fe293698506bd932d2d3dc90c8
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479263
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/everest-bin/package.nix | 6 +++---
- pkgs/by-name/ev/everest/package.nix     | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ev/everest-bin/package.nix b/pkgs/by-name/ev/everest-bin/package.nix
-index 820d35b4c046..7981f9df002d 100644
---- a/pkgs/by-name/ev/everest-bin/package.nix
-+++ b/pkgs/by-name/ev/everest-bin/package.nix
-@@ -8,15 +8,15 @@
- 
- let
-   pname = "everest";
--  version = "6088";
-+  version = "6129";
-   phome = "$out/lib/Celeste";
- in
- stdenvNoCC.mkDerivation {
-   inherit pname version;
-   src = fetchzip {
--    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6088.0/main.zip";
-+    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6129.0/main.zip";
-     extension = "zip";
--    hash = "sha256-npcjx7KOCe8T4MyK1d8Z485+XlvkMgjJ5m0PN5TbpgU=";
-+    hash = "sha256-6Pvnvt7ZVQRIKpyBZt18rcqy8DL42WGhR7IF2O9zFLc=";
-   };
-   buildInputs = [
-     icu
-diff --git a/pkgs/by-name/ev/everest/package.nix b/pkgs/by-name/ev/everest/package.nix
-index da5570875879..d33b7a1d7dd7 100644
---- a/pkgs/by-name/ev/everest/package.nix
-+++ b/pkgs/by-name/ev/everest/package.nix
-@@ -11,7 +11,7 @@
- 
- let
-   pname = "everest";
--  version = "6088";
-+  version = "6129";
-   phome = "$out/lib/Celeste";
- in
- buildDotnetModule {
-@@ -20,11 +20,11 @@ buildDotnetModule {
-   src = fetchFromGitHub {
-     owner = "EverestAPI";
-     repo = "Everest";
--    rev = "d7bc4c2716b747d243fa4347b98422766b3d8b5a";
-+    rev = "04aa4228786ba8448455f1962f9714c08ad28383";
-     fetchSubmodules = true;
-     # TODO: use leaveDotGit = true and modify external/MonoMod in postFetch to please SourceLink
-     # Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty.
--    hash = "sha256-aCeqEqSxpLZjO8xskjcBjrKOFFGun1TxK88P2VO6BEg=";
-+    hash = "sha256-p/zcqqKOwqumEY6RRH26FV3j7VQ3q2uFWm6IBEtLrgA=";
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook ];
+- Unstable (26.05)
+
+### Describe the bug
+
+```
+❯ nix run nixpkgs#xlife                       
+Can't load font
+
+```
+
+### Steps to reproduce
+
+Launch plasma wayland session with xwayland
+
+### Expected behaviour
+
+no error
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.4-cachyos, NixOS, 26.05 (Yarara), 26.05.20260111.ffbc9f8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+2`
+ - nixpkgs: `/nix/store/ln4j1iqnnzs2ynx2cr88bdh65fmds2aq-source`
+
+
+### Notify maintainers
+
+@djanatyn
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/479263
