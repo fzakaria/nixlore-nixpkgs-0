@@ -1,15 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmenu-wpctl: init at 0.1.0
-Date: Sat, 10 Jan 2026 21:06:01 +0000
-Message-ID: <459986.closed.1768079161@nixpkgs.nixlore.dev>
-In-Reply-To: <459986@nixpkgs.nixlore.dev>
-References: <459986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] assorted UI applications: add man output
+Date: Mon, 12 Jan 2026 10:47:41 +0000
+Message-ID: <459890.c3737927421@nixpkgs.nixlore.dev>
+In-Reply-To: <459890@nixpkgs.nixlore.dev>
+References: <459890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459986
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459890#issuecomment-3737927421
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+How come I wasn't pinged by CI for the GnuRadio changes here? Could it be because one of the `prepare` steps in CI failed? This is annoying and @basbebe is completely accurate. @SuperSandro2000 the fact that you haven't created a PR right away reverting the changes to Gnuradio, is very worrying. Also, even if the PR changes are justified, they should have been split to separate PRs per package. The minimum was to at least split the changes that need to go through `staging` and those that don't.
+
+BTW, what does `assorted UI applications` mean? Such an obscure PR title, mixing changes to seemingly unrelated packages, should definitely get a review - this is not a trivial package version bump PR.
