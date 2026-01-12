@@ -1,55 +1,69 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] everest: 6088->6192
-Date: Mon, 12 Jan 2026 07:11:47 +0000
-Message-ID: <479262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] everest: 6088->6192
+Date: Mon, 12 Jan 2026 07:11:48 +0000
+Message-ID: <479262.patch.c90758219614@nixpkgs.nixlore.dev>
+In-Reply-To: <479262@nixpkgs.nixlore.dev>
+References: <479262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479262/commits/c90758219614c9fe293698506bd932d2d3dc90c8
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updates that you make frantically 5min before a speedrun match because your mods stopped loading when they updated because they require a newer version of the modloader
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ev/everest-bin/package.nix | 6 +++---
+ pkgs/by-name/ev/everest/package.nix     | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479262
-base-commit: bfe4f06747d7d2215481862b2975d39559ae90e5
+diff --git a/pkgs/by-name/ev/everest-bin/package.nix b/pkgs/by-name/ev/everest-bin/package.nix
+index 820d35b4c046..7981f9df002d 100644
+--- a/pkgs/by-name/ev/everest-bin/package.nix
++++ b/pkgs/by-name/ev/everest-bin/package.nix
+@@ -8,15 +8,15 @@
+ 
+ let
+   pname = "everest";
+-  version = "6088";
++  version = "6129";
+   phome = "$out/lib/Celeste";
+ in
+ stdenvNoCC.mkDerivation {
+   inherit pname version;
+   src = fetchzip {
+-    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6088.0/main.zip";
++    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6129.0/main.zip";
+     extension = "zip";
+-    hash = "sha256-npcjx7KOCe8T4MyK1d8Z485+XlvkMgjJ5m0PN5TbpgU=";
++    hash = "sha256-6Pvnvt7ZVQRIKpyBZt18rcqy8DL42WGhR7IF2O9zFLc=";
+   };
+   buildInputs = [
+     icu
+diff --git a/pkgs/by-name/ev/everest/package.nix b/pkgs/by-name/ev/everest/package.nix
+index da5570875879..d33b7a1d7dd7 100644
+--- a/pkgs/by-name/ev/everest/package.nix
++++ b/pkgs/by-name/ev/everest/package.nix
+@@ -11,7 +11,7 @@
+ 
+ let
+   pname = "everest";
+-  version = "6088";
++  version = "6129";
+   phome = "$out/lib/Celeste";
+ in
+ buildDotnetModule {
+@@ -20,11 +20,11 @@ buildDotnetModule {
+   src = fetchFromGitHub {
+     owner = "EverestAPI";
+     repo = "Everest";
+-    rev = "d7bc4c2716b747d243fa4347b98422766b3d8b5a";
++    rev = "04aa4228786ba8448455f1962f9714c08ad28383";
+     fetchSubmodules = true;
+     # TODO: use leaveDotGit = true and modify external/MonoMod in postFetch to please SourceLink
+     # Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty.
+-    hash = "sha256-aCeqEqSxpLZjO8xskjcBjrKOFFGun1TxK88P2VO6BEg=";
++    hash = "sha256-p/zcqqKOwqumEY6RRH26FV3j7VQ3q2uFWm6IBEtLrgA=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
