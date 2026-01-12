@@ -1,28 +1,19 @@
 From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gqlgen: 0.17.85 -> 0.17.86
-Date: Mon, 12 Jan 2026 08:22:16 +0000
-Message-ID: <479268.c3737363772@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 08:22:17 +0000
+Message-ID: <479268.r3649588136@nixpkgs.nixlore.dev>
 In-Reply-To: <479268@nixpkgs.nixlore.dev>
 References: <479268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479268#issuecomment-3737363772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479268#pullrequestreview-3649588136
 X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 479268`
-Commit: `1a9def28db6ad4b2aee8095067c43378262d679e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gqlgen
-- nixpkgs-manual
+Reviewed-by: skowalak <skowalak@users.noreply.github.com>
