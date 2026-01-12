@@ -1,27 +1,28 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
-Date: Mon, 12 Jan 2026 16:27:11 +0000
-Message-ID: <478676.rc2683010028@nixpkgs.nixlore.dev>
-In-Reply-To: <478676.rc2678540457@nixpkgs.nixlore.dev>
-References: <478676@nixpkgs.nixlore.dev> <478676.rc2678540457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laravel: 5.23.2 -> 5.24.0
+Date: Mon, 12 Jan 2026 16:27:33 +0000
+Message-ID: <478824.c3739418635@nixpkgs.nixlore.dev>
+In-Reply-To: <478824@nixpkgs.nixlore.dev>
+References: <478824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#discussion_r2683010028
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478824#issuecomment-3739418635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -34,7 +39,14 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> -      --unset DEV
-> +      --unset DEV \
-> +      --unset DEV \
-> +      --prefix PATH : ${
-> +        lib.makeBinPath [
-> +          socat
-> +          bubblewrap
-> +        ]
+@heisfer wants to merge this PR.
 
-where is this code from?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: heisfer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: heisfer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
