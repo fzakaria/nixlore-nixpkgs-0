@@ -1,38 +1,27 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: 8.4.6 -> 8.4.8, mysql-shell-innovation: 9.4.0 -> 9.6.0
-Date: Mon, 12 Jan 2026 05:21:27 +0000
-Message-ID: <465893.c3736931911@nixpkgs.nixlore.dev>
-In-Reply-To: <465893@nixpkgs.nixlore.dev>
-References: <465893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
+Date: Mon, 12 Jan 2026 10:49:17 +0000
+Message-ID: <465906.rc2681734342@nixpkgs.nixlore.dev>
+In-Reply-To: <465906.rc2596598419@nixpkgs.nixlore.dev>
+References: <465906@nixpkgs.nixlore.dev> <465906.rc2596598419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465893#issuecomment-3736931911
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2681734342
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some context here.
+> diff --git a/nixos/tests/userborn-static.nix b/nixos/tests/userborn-static.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +in
+> +
+> +{
+> +
+> +  name = "userborn-static";
+> +
+> +  meta.maintainers = with lib.maintainers; [ nikstur ];
 
-> -- CURL_VERSION (system) is 8.16
-> -- RAPIDJSON_INCLUDE_DIR /nix/var/nix/builds/nix-86204-377643222/mysql/extra/rapidjson/include
-> -- RAPIDJSON_MAJOR_VERSION is 1
-> -- RAPIDJSON_MINOR_VERSION is 1
-> -- Looking for fido.h
-> -- Looking for fido.h - found
-> -- FIDO_VERSION (system) is 1.16.0
-> CMake Error at CMakeLists.txt:2043 (MESSAGE):
->   WITH_ICU=system is not compatible with Homebrew boost
-> MySQL depends on boost_1_84_0 with a set of patches.
-> 
-> 
-> Including headers from /opt/homebrew/include will break the build.
-> 
-> 
-> Please use WITH_ICU=bundled
-> 
-> 
-> or do 'brew uninstall boost' or 'brew unlink boost'
-> 
-> 
-> -- Configuring incomplete, errors occurred!
+Feel free to add my handle to this test, we need this feature for our project
