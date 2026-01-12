@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-concurrency: 7.2.0 -> 7.3.0
-Date: Mon, 12 Jan 2026 17:18:21 +0000
-Message-ID: <479133.merged.1768238301@nixpkgs.nixlore.dev>
-In-Reply-To: <479133@nixpkgs.nixlore.dev>
-References: <479133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing: 9.0-2025-02-21 -> 9.0-2026-01-10
+Date: Mon, 12 Jan 2026 17:18:24 +0000
+Message-ID: <479370.c3739628790@nixpkgs.nixlore.dev>
+In-Reply-To: <479370@nixpkgs.nixlore.dev>
+References: <479370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479370#issuecomment-3739628790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 882485ceb1b3d688909960808e7710c9d0b2e274.
+@korken89 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: korken89 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: korken89 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
