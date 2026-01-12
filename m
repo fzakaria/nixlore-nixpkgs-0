@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependency-track: fix mvnHash
-Date: Mon, 12 Jan 2026 12:20:00 +0000
-Message-ID: <478175.c3738291418@nixpkgs.nixlore.dev>
-In-Reply-To: <478175@nixpkgs.nixlore.dev>
-References: <478175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytibber: 0.34.1 -> 0.34.4
+Date: Mon, 12 Jan 2026 12:53:36 +0000
+Message-ID: <478470.merged.1768222416@nixpkgs.nixlore.dev>
+In-Reply-To: <478470@nixpkgs.nixlore.dev>
+References: <478470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478175#issuecomment-3738291418
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478470
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio @felschr  do you happen to have a store-path from the same version with the old hash? I'd be kinda interested in running diffoscope over it, then we'd identify the source of the changes.
+Merged into master as a430bbf5b635a122d258d07ecbfb0e91f6965a49.
