@@ -1,52 +1,42 @@
-From: "Martin Fischer" <martin@push-f.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nixos/cgit: make checkExportOkFiles not nullable again
-Date: Mon, 12 Jan 2026 14:27:25 +0000
-Message-ID: <479367.patch.fb4c20bc8552@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] hatchet: 0.8.8 -> 0.8.10
+Date: Mon, 12 Jan 2026 14:27:26 +0000
+Message-ID: <479367.patch.1be17ef02240@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/fb4c20bc85520460f2d6c47797e10f9ef455191a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/1be17ef02240cc35841c6cd17e45521d5d102c3e
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I introduced the checkExportOkFiles option in
-a722a999d1af37d9f3760680dc50fc598fce01a6 I missed `(cfg.settings ? strict-export)`
-in the assertions. This was fixed in bf9ccd1a685070e5532191e34858e870d3543aa1
-but that also made the option nullable (which is confusing for a required option)
-and introduced a small type error. This now makes the option not nullable again
-and also fixes the type error.
-
-Fixes #478320.
 ---
- nixos/modules/services/networking/cgit.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/by-name/ha/hatchet/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-index db0fa913cde4..49cbbfe2c9c8 100644
---- a/nixos/modules/services/networking/cgit.nix
-+++ b/nixos/modules/services/networking/cgit.nix
-@@ -217,8 +217,7 @@ in
-                   When enabled you must also configure `strict-export = "git-daemon-export-ok"`
-                   in `settings` to make cgit check for the same files.
-                 '';
--                type = lib.types.nullOr lib.types.bool;
--                default = null;
-+                type = lib.types.bool;
-               };
-             };
-           }
-@@ -234,11 +233,6 @@ in
-           assertion = !cfg.enable || (cfg.scanPath == null) != (cfg.repos == { });
-           message = "Misconfigured services.cgit.${vhost}: Exactly one of scanPath or repos must be set.";
-         }
--        {
--          assertion =
--            cfg.enable -> cfg.gitHttpBackend.enable -> cfg.gitHttpBackend.checkExportOkFiles != null;
--          message = "Misconfigured services.cgit.${vhost}: When gitHttpBackend.enable is true then gitHttpBackend.checkExportOkFiles must be set, see the documentation for the option for further information.";
--        }
-         {
-           assertion =
-             cfg.enable
+diff --git a/pkgs/by-name/ha/hatchet/package.nix b/pkgs/by-name/ha/hatchet/package.nix
+index bfc75f53be96..82142a3faccb 100644
+--- a/pkgs/by-name/ha/hatchet/package.nix
++++ b/pkgs/by-name/ha/hatchet/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "hatchet";
+-  version = "0.8.8";
++  version = "0.8.10";
+ 
+   src = fetchFromGitHub {
+     owner = "simagix";
+     repo = "hatchet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KoDiioIimktbA3SWHbLM+WAKdEb60cmkuqLw5WNgVRI=";
++    hash = "sha256-TdZ8yKDpphPQnjMHKVICV0vj8FSWlHsAAa6X1p1gqH0=";
+   };
+ 
+-  vendorHash = "sha256-qZH6+zXcyHg7+KkQjtsZWHpIr0n22R4gH9uzGuFU5CY=";
++  vendorHash = "sha256-NUGNvyXw07erw6MqJm/VbwCvW59WCeKdMJ1Dq0z5viI=";
+ 
+   ldflags = [
+     "-s"
