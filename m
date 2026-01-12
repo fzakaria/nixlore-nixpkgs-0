@@ -1,17 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-relay: 0.62.1 -> 0.63.0
-Date: Mon, 12 Jan 2026 07:43:26 +0000
-Message-ID: <467920.r3649481326@nixpkgs.nixlore.dev>
-In-Reply-To: <467920@nixpkgs.nixlore.dev>
-References: <467920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makejinja: 2.8.1 -> 2.8.2
+Date: Mon, 12 Jan 2026 15:08:08 +0000
+Message-ID: <468035.c3739028160@nixpkgs.nixlore.dev>
+In-Reply-To: <468035@nixpkgs.nixlore.dev>
+References: <468035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467920#pullrequestreview-3649481326
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468035#issuecomment-3739028160
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nazarewk <nazarewk@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
