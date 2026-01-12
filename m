@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heynote: 2.7.0 -> 2.7.1
-Date: Mon, 12 Jan 2026 13:47:46 +0000
-Message-ID: <479350.patch.edd36e89979a@nixpkgs.nixlore.dev>
-In-Reply-To: <479350@nixpkgs.nixlore.dev>
-References: <479350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-01-02 -> 0-unstable-2026-01-09
+Date: Mon, 12 Jan 2026 13:53:30 +0000
+Message-ID: <479257.c3738666524@nixpkgs.nixlore.dev>
+In-Reply-To: <479257@nixpkgs.nixlore.dev>
+References: <479257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479350/commits/edd36e89979a3997cdcbd56f740b015ef51dad9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479257#issuecomment-3738666524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heynote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@AndrewBastin wants to merge this PR.
 
-diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
-index 776100374831..0d98130d7048 100644
---- a/pkgs/by-name/he/heynote/package.nix
-+++ b/pkgs/by-name/he/heynote/package.nix
-@@ -7,11 +7,11 @@
- }:
- let
-   pname = "heynote";
--  version = "2.7.0";
-+  version = "2.7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/heyman/heynote/releases/download/v${version}/Heynote_${version}_x86_64.AppImage";
--    sha256 = "sha256-g96Vs9fCYRQc3vmQZd3N2jJSU4TQanLUa/Grb+71eW4=";
-+    sha256 = "sha256-Hb9hcfdHJNqeRyl5p053qmqv/3Yzz+32iVu1PCj+6nY=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: AndrewBastin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AndrewBastin is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
