@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] uptime-kuma: 1.23.16 -> 1.23.17
-Date: Sun, 11 Jan 2026 23:34:10 +0000
-Message-ID: <477000.c3736341286@nixpkgs.nixlore.dev>
-In-Reply-To: <477000@nixpkgs.nixlore.dev>
-References: <477000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oculante: Fix build failure due to transitive dependency `libaom-sys` build failure
+Date: Mon, 12 Jan 2026 05:23:53 +0000
+Message-ID: <476565.merged.1768195433@nixpkgs.nixlore.dev>
+In-Reply-To: <476565@nixpkgs.nixlore.dev>
+References: <476565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477000#issuecomment-3736341286
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476565
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6263
+Merged into master as 8932c3d27458f38764e4bac330af52bab1f18f85.
