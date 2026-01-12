@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.228.0 -> 2.229.0
-Date: Mon, 12 Jan 2026 22:51:09 +0000
-Message-ID: <479515.patch.209814a49a2e@nixpkgs.nixlore.dev>
-In-Reply-To: <479515@nixpkgs.nixlore.dev>
-References: <479515@nixpkgs.nixlore.dev>
+Subject: Re: simplex-chat-desktop: should require libnotify as a dependency for notifications
+Date: Mon, 12 Jan 2026 22:51:31 +0000
+Message-ID: <479493.c3740870777@nixpkgs.nixlore.dev>
+In-Reply-To: <479493@nixpkgs.nixlore.dev>
+References: <479493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479515/commits/209814a49a2e7de361721f74f12ee9c899947fca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479493#issuecomment-3740870777
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index eb0ba62a61d0..ec05377e9384 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.228.0";
-+  version = "2.229.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-/SCZ/dv/yVA+0meDLO70hcjOLIdk2MA+Qjd5WbuU0nM=";
-+    hash = "sha256-hzweYMIn4BUuEv2fH9AofeE1GTc1J4Yrnzs8zN2nr0o=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-IEE6HPWqzes+LiQlSr8OaGjVkKoetASCK2SRchFnnVE=";
-+  npmDepsHash = "sha256-9HdYw/OKGmqrVPFUqd0f4jW7aHBNAW2S5f2rDRbPR4c=";
- 
-   nativeBuildInputs = [
-     prisma_6
+After some thought, I see why you are asking to include the libnotify package as a dependency, but it doesn't seem right to me to add that package as a dependency because the user may not want to install that package, perhaps they like the default behavior or have some other alternative. So, I would say that this is not a bug and is probably better if the user manually specifies within their configuration that they want the libnotify package to be installed than I add it as a dependency to this package.
