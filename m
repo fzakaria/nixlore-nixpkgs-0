@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regex-tui: 0.2.0 -> 0.6.0
-Date: Mon, 12 Jan 2026 22:29:53 +0000
-Message-ID: <463635.c3740811827@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 22:31:35 +0000
+Message-ID: <463635.r3652991603@nixpkgs.nixlore.dev>
 In-Reply-To: <463635@nixpkgs.nixlore.dev>
 References: <463635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3740811827
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#pullrequestreview-3652991603
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yzhou216 is a maintainer of all touched packages.
-
-:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
