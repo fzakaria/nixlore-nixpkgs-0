@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-01-12
-Date: Mon, 12 Jan 2026 10:33:56 +0000
-Message-ID: <479279.c3737872359@nixpkgs.nixlore.dev>
-In-Reply-To: <479279@nixpkgs.nixlore.dev>
-References: <479279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3.pkgs.virtualenv: 20.35.4 -> 20.36.1
+Date: Mon, 12 Jan 2026 10:34:20 +0000
+Message-ID: <479188.r3650102069@nixpkgs.nixlore.dev>
+In-Reply-To: <479188@nixpkgs.nixlore.dev>
+References: <479188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279#issuecomment-3737872359
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479188#pullrequestreview-3650102069
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the cmocka things might still be needed, maybe? https://github.com/NixOS/nixpkgs/pull/467954
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
