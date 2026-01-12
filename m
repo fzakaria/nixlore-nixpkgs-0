@@ -1,38 +1,108 @@
-From: "Ai-Ya-Ya" <spg2500@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.dataframe-persistent: jailbreak
-Date: Mon, 12 Jan 2026 21:50:26 +0000
-Message-ID: <479504.patch.ade72069e8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <479504@nixpkgs.nixlore.dev>
-References: <479504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.3.1 -> 0.3.2
+Date: Mon, 12 Jan 2026 21:53:32 +0000
+Message-ID: <479495.c3740667466@nixpkgs.nixlore.dev>
+In-Reply-To: <479495@nixpkgs.nixlore.dev>
+References: <479495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479504/commits/ade72069e8cbb7db28078ba164722027a0d038eb
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479495#issuecomment-3740667466
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- jailbreak: too strict bounds on dataframe >= 0.4
-- dontCheck: test uses function in dataframe not exposed on 0.3.3.6
-(likely a function later exposed on 0.4)
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fbcf6ae3f11c..e19a6dfe00be 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2034,6 +2034,12 @@ with haskellLib;
-   # https://github.com/obsidiansystems/database-id/issues/1
-   database-id-class = doJailbreak super.database-id-class;
- 
-+  # TODO: when (likely in 25.x) Stackage bumps random to 1.3, review
-+  dataframe-persistent = lib.pipe super.dataframe-persistent [
-+    doJailbreak # 2026-01-23: too strict bounds on dataframe >= 0.4
-+    dontCheck # 2026-01-23: test uses dataframe function not exported in 0.3.3.6
-+  ];
-+
-   # 2026-01-23: too strict bounds on random >= 1.3
-   # TODO: when (likely in 25.x) Stackage bumps random to 1.3, unpin
-   ihaskell-dataframe = doJailbreak super.ihaskell-dataframe;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479495`
+Commit: `d04200939cf672e04de81e632e9cc568bcd34bf7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 82 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- pentestgpt
+- pentestgpt.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-sdk.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph.dist
