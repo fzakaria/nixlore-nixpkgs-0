@@ -1,23 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
-Date: Mon, 12 Jan 2026 16:22:45 +0000
-Message-ID: <478676.rc2682993990@nixpkgs.nixlore.dev>
-In-Reply-To: <478676.rc2682672738@nixpkgs.nixlore.dev>
-References: <478676@nixpkgs.nixlore.dev> <478676.rc2682672738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-routing: 0.3.1 -> 0.3.2
+Date: Mon, 12 Jan 2026 16:25:46 +0000
+Message-ID: <479028.r3651644714@nixpkgs.nixlore.dev>
+In-Reply-To: <479028@nixpkgs.nixlore.dev>
+References: <479028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#discussion_r2682993990
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479028#pullrequestreview-3651644714
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -23,6 +26,8 @@ buildNpmPackage (finalAttrs: {
->  
->    strictDeps = true;
->  
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
+Approved.
 
-Remove this line also works
+Reviewed-by: benley <benley@users.noreply.github.com>
