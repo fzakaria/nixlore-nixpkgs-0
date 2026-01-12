@@ -1,60 +1,31 @@
-From: "jezcope" <jezcope@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_bcachefs-tools_1.34.0_=E2=86=92_1.35.0?=
-Date: Mon, 12 Jan 2026 15:52:01 +0000
-Message-ID: <479400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: add updateScript
+Date: Mon, 12 Jan 2026 15:52:27 +0000
+Message-ID: <479289.rc2682870945@nixpkgs.nixlore.dev>
+In-Reply-To: <479289.rc2682752981@nixpkgs.nixlore.dev>
+References: <479289@nixpkgs.nixlore.dev> <479289.rc2682752981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479400
-X-GitHub-Login: jezcope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2682870945
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
+> @@ -1,54 +1,64 @@
+> [...]
+>      (lib.getLib stdenv.cc.cc)
+>    ];
+> +
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    unzip $src
+> +    upx -d snell-server
 
-- Unstable (26.05)
+The upstream binary is compressed with upx.
 
-### Package name
+On normal Linux system, it runs successfully because /lib64/ld-linux-x86-64.so.2 is present.
 
-bcachefs-tools
-
-### Upstream version
-
-1.35.0
-
-### Nixpkgs version
-
-1.34.0
-
-### Changelog
-
-https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
-
-### Additional context
-
-Some key improvements and bugfixes to reconciliation, amongst other things.
-
-### Notify maintainers
-
-@davidak @johnrtitor
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/479400
+On NixOS, this path does not exist by default, so the binary should be unpacked with UPX and patched using autoPatchelfHook to fix the ELF interpreter path.
