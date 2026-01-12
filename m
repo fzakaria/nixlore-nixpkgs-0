@@ -1,59 +1,56 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "ljxfstorm" <ljxf.storm@live.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gemini-cli-bin: 0.22.5 -> 0.24.4 and use `ripgrep` from nixpkgs
-Date: Mon, 12 Jan 2026 11:30:33 +0000
-Message-ID: <479314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gemini-cli-bin: use `ripgrep` from nixpkgs
+Date: Mon, 12 Jan 2026 11:30:34 +0000
+Message-ID: <479314.patch.3ef7239ed393@nixpkgs.nixlore.dev>
+In-Reply-To: <479314@nixpkgs.nixlore.dev>
+References: <479314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314/commits/3ef7239ed3932cb16b3554b0897cce46adefa5d2
 X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Changelog for update:
-    - https://github.com/google-gemini/gemini-cli/releases/tag/v0.23.0
-    - https://github.com/google-gemini/gemini-cli/releases/tag/v0.24.0
-    - https://github.com/google-gemini/gemini-cli/releases/tag/v0.24.4
-2. Use `ripgrep` from nixpkgs to prevent downloading incompatible binary on NixOS, credit to @stdclair (I chose a different implement though), see also #478302.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sinclair Mosley <sinclairjmosley@outlook.com>
 ---
+ pkgs/by-name/ge/gemini-cli-bin/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479314
-base-commit: 0ef1c5b62bec8b182affa76ff079d80a2ba026ba
+diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+index f3e8edabf114..be2df516208d 100644
+--- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
++++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+@@ -6,6 +6,7 @@
+   sysctl,
+   writableTmpDirAsHomeHook,
+   nix-update-script,
++  ripgrep,
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gemini-cli-bin";
+@@ -20,7 +21,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
+-  buildInputs = [ nodejs ];
++  buildInputs = [
++    nodejs
++    ripgrep
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -37,6 +41,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       --replace-fail "settings.merged.general?.disableAutoUpdate ?? false" "settings.merged.general?.disableAutoUpdate ?? true" \
+       --replace-fail "settings.merged.general?.disableAutoUpdate" "(settings.merged.general?.disableAutoUpdate ?? true)"
+ 
++    # use `ripgrep` from `nixpkgs`, more dependencies but prevent downloading incompatible binary on NixOS
++    # this workaround can be removed once the following upstream issue is resolved:
++    # https://github.com/google-gemini/gemini-cli/issues/11438
++    substituteInPlace $out/bin/gemini \
++      --replace-fail 'const existingPath = await resolveExistingRgPath();' 'const existingPath = "${lib.getExe ripgrep}";'
++
+     runHook postInstall
+   '';
+ 
