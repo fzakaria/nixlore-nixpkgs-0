@@ -1,15 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 7.1.0 -> 7.2.0
-Date: Mon, 12 Jan 2026 22:22:55 +0000
-Message-ID: <463660.merged.1768256575@nixpkgs.nixlore.dev>
-In-Reply-To: <463660@nixpkgs.nixlore.dev>
-References: <463660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regex-tui: 0.2.0 -> 0.6.0
+Date: Mon, 12 Jan 2026 22:29:53 +0000
+Message-ID: <463635.c3740811827@nixpkgs.nixlore.dev>
+In-Reply-To: <463635@nixpkgs.nixlore.dev>
+References: <463635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3740811827
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 142442733500b43ec06efbf164c796a90723cacb.
+@yzhou216 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzhou216 is a maintainer of all touched packages.
+
+:x: Merge failed with: Error: Pull request Pull request is a draft (#371492)
