@@ -1,15 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: add HIP RT support; improve HIP support; rocmPackages.hiprt: fix wrong lib paths
-Date: Sun, 11 Jan 2026 20:07:56 +0000
-Message-ID: <441511.c3735650901@nixpkgs.nixlore.dev>
-In-Reply-To: <441511@nixpkgs.nixlore.dev>
-References: <441511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abra: init at 0.11.0-beta
+Date: Mon, 12 Jan 2026 20:45:35 +0000
+Message-ID: <441439.rc2683854586@nixpkgs.nixlore.dev>
+In-Reply-To: <441439.rc2658710233@nixpkgs.nixlore.dev>
+References: <441439@nixpkgs.nixlore.dev> <441439.rc2658710233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441511#issuecomment-3735650901
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441439#discussion_r2683854586
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@5310 I believe it unfortunately was broken in some recent change, but I haven’t had time to look into it yet. Feel free to open an issue.
+> diff --git a/pkgs/by-name/ab/abra/package.nix b/pkgs/by-name/ab/abra/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  writeScript,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "abra";
+> +  version = "0.11.0-beta";
+> +
+> +  src = fetchgit {
+
+Updated, but there appear to be issues with upstreams Gitea instance so I could not test the changes.
