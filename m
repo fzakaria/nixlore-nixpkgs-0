@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: add procps to prevent process crashes when call tree-kill
-Date: Mon, 12 Jan 2026 09:30:46 +0000
-Message-ID: <478697.merged.1768210246@nixpkgs.nixlore.dev>
-In-Reply-To: <478697@nixpkgs.nixlore.dev>
-References: <478697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macmon: modernize, add meta.mainProgram
+Date: Mon, 12 Jan 2026 09:34:06 +0000
+Message-ID: <479013.merged.1768210446@nixpkgs.nixlore.dev>
+In-Reply-To: <479013@nixpkgs.nixlore.dev>
+References: <479013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478697
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479013
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ced1b0ba6c1fe740fd5a346a1b80c44de1f11c21.
+Merged into master as a3da10342cb4c87875d2b8f721397b82aa7bf2d3.
