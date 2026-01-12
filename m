@@ -1,40 +1,36 @@
-From: "Panakotta00" <Panakotta00@users.noreply.github.com>
+From: "Panakotta00" <panakotta00@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] magicq: init at 1.9.7.3
-Date: Mon, 12 Jan 2026 01:31:00 +0000
-Message-ID: <479203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add panakotta00
+Date: Mon, 12 Jan 2026 01:31:01 +0000
+Message-ID: <479203.patch.7c4161744682@nixpkgs.nixlore.dev>
+In-Reply-To: <479203@nixpkgs.nixlore.dev>
+References: <479203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479203/commits/7c41617446828fa232699bec630ff5a831f1efc8
 X-GitHub-Login: Panakotta00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Adds MagicQ by ChamSys Ltd. to nixpkgs.
-
-Repackages the from the developer provided .deb file.
-
-MagicQ Homepage: https://chamsyslighting.com/product/magicq-software/
-
-The licensing scheme is unclear but probably full copyright by ChamSys Ltd. and all rights reserved for ChamSys Ltd.
-
-I'm unsure about the Qt5 setup. I don't know how to fix the Qt Platform Plugin issue. I only got it working using a wrapper that configures the necessary environment variables.
-
-The wrapper also specifies a certain working directory. This is required by MagicQ to function properly.
-I have also manually overwritten a .desktop file as the in the .deb file provided ones appear to not work properly (tested with ulauncher).
-
-I'm also unsure about any ChamSys specific drivers, I've used and tested it as pure PC application (on laptop using touchscreen) and with Art-Net output.
-
-# Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479203
-base-commit: e76049af8d47ae26ad53d1068d1caa5f8ab2cf79
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 19acdb48878e..9ed48b2bc3db 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20118,6 +20118,13 @@
+     githubId = 686076;
+     name = "Vitalii Voloshyn";
+   };
++  panakotta00 = {
++    name = "Panakotta00";
++    github = "Panakotta00";
++    githubId = 16022267;
++    email = "panakotta00@gmail.com";
++    keys = [ { fingerprint = "ABF8 D539 0F8C F623 8F49  7338 BA6C E8AC 4B73 53B9"; } ];
++  };
+   pancaek = {
+     github = "pancaek";
+     githubId = 20342389;
