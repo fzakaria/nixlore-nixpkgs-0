@@ -1,45 +1,15 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buffer: 0.10.1 -> 0.10.2
-Date: Mon, 12 Jan 2026 15:28:59 +0000
-Message-ID: <479389.patch.0fffd9981ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <479389@nixpkgs.nixlore.dev>
-References: <479389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.elevenlabs_tts: drop
+Date: Mon, 12 Jan 2026 15:32:47 +0000
+Message-ID: <479378.merged.1768231967@nixpkgs.nixlore.dev>
+In-Reply-To: <479378@nixpkgs.nixlore.dev>
+References: <479378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479389/commits/0fffd9981ac36d74caab41f26644c81a4e7cf157
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479378
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buffer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buffer/package.nix b/pkgs/by-name/bu/buffer/package.nix
-index 2e91c32e236c..149891b0a97e 100644
---- a/pkgs/by-name/bu/buffer/package.nix
-+++ b/pkgs/by-name/bu/buffer/package.nix
-@@ -18,19 +18,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buffer";
--  version = "0.10.1";
-+  version = "0.10.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "cheywood";
-     repo = "buffer";
-     tag = finalAttrs.version;
--    hash = "sha256-AkgmKMMy3tBgJudJ2Mm8LFV+aE0QbviKxgAJEZ9A3cg=";
-+    hash = "sha256-JO/ZvsTWNneyniXm5+0ZTE41zpvMtayxWGdOxYXxxxQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-fwXeXaoC/Uh9eMEkRjhpAouxOrlRWX2n2r4pgIe83S0=";
-+    hash = "sha256-odCUktrdV66Gyq7gKhrOhlcNNXkgpl4tLCsNgmlG27I=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as dbc684da413d60b609706adf55b2a8e95567d284.
