@@ -1,37 +1,36 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] maintainers: add liquidnya
-Date: Mon, 12 Jan 2026 14:27:53 +0000
-Message-ID: <479368.patch.5b2b13e50fab@nixpkgs.nixlore.dev>
-In-Reply-To: <479368@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] minimal-bootstrap.python: 3.13.7 -> 3.14.2
+Date: Mon, 12 Jan 2026 14:27:54 +0000
+Message-ID: <479367.patch.dd2c42edb667@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368/commits/5b2b13e50fab23eca62f911335c2d805a307bed0
-X-GitHub-Login: karol-broda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/dd2c42edb6672a51bc278621193774d60a8a86fc
+X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/os-specific/linux/minimal-bootstrap/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7ea8e49d04ae..7c40cdc82f63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15455,6 +15455,14 @@
-     githubId = 591860;
-     name = "Lionello Lunesu";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
+index 68c55142e525..76e328889177 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
+@@ -20,11 +20,11 @@
+ }:
+ let
+   pname = "python";
+-  version = "3.13.7";
++  version = "3.14.2";
+ 
+   src = fetchurl {
+     url = "https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz";
+-    hash = "sha256-VGL5CZ39MOI43vg8cdkYl9jKpf9uvHpQ8U1IAs2qp5o=";
++    hash = "sha256-zlQ6uFS8JWthtx6bJ/gx/9G/1gpHnWOfi+f5dXz1c+k=";
    };
-+  liquidnya = {
-+    name = "Alice ✨🌙 Luna";
-+    github = "liquidnya";
-+    githubId = 7364785;
-+    email = "alice@liquidnya.dev";
-+    matrix = "@liquidnya:matrix.org";
-+    keys = [ { fingerprint = "7C2D E075 FA93 D61C C9A7  876F 7966 C19E 32F9 EF06"; } ];
-+  };
-   lisanna-dettwyler = {
-     email = "lisanna.dettwyler@gmail.com";
-     github = "lisanna-dettwyler";
+ 
+   patches = [
