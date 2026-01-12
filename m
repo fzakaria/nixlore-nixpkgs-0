@@ -1,28 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcb-util-cursor-HEAD: drop and alias to libxcb-cursor
-Date: Mon, 12 Jan 2026 15:07:16 +0000
-Message-ID: <479377.c3739024334@nixpkgs.nixlore.dev>
-In-Reply-To: <479377@nixpkgs.nixlore.dev>
-References: <479377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tzdata: 2025.2 -> 2025.3
+Date: Mon, 12 Jan 2026 15:08:07 +0000
+Message-ID: <479214.rc2682681749@nixpkgs.nixlore.dev>
+In-Reply-To: <479214.patch.f5d161248b32@nixpkgs.nixlore.dev>
+References: <479214@nixpkgs.nixlore.dev> <479214.patch.f5d161248b32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479377#issuecomment-3739024334
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479214#discussion_r2682681749
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+> @@ -11,12 +11,12 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "tzdata";
+> -  version = "2025.2";
+> +  version = "2025.3";
+>    format = "pyproject";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479377`
-Commit: `670841ec54ebbcd7d30b83b4d5031849f7d8726f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- i3
-- i3-rounded
+```suggestion
+  pyproject = true;
+```
+maybe we can update this in this PR, too? 🙈
