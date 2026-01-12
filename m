@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Mon, 12 Jan 2026 10:24:31 +0000
-Message-ID: <477868.merged.1768213471@nixpkgs.nixlore.dev>
-In-Reply-To: <477868@nixpkgs.nixlore.dev>
-References: <477868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen-vlsi: init at 1.5.314
+Date: Mon, 12 Jan 2026 11:16:02 +0000
+Message-ID: <477797.c3738045536@nixpkgs.nixlore.dev>
+In-Reply-To: <477797@nixpkgs.nixlore.dev>
+References: <477797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477868
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477797#issuecomment-3738045536
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as d9e8f1921ba56b5990ec0e5a2dfab00443eb9505.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 477797`
+Commit: `2becf50c5f400895de3d6316847d75e9db26bd08`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netgen-vlsi
