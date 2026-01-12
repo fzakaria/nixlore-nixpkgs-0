@@ -1,21 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
-Date: Mon, 12 Jan 2026 23:10:54 +0000
-Message-ID: <479126.rc2684203227@nixpkgs.nixlore.dev>
-In-Reply-To: <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev> <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dvc-data: 3.17.0 -> 3.18.2
+Date: Mon, 12 Jan 2026 23:11:40 +0000
+Message-ID: <479216.r3653080080@nixpkgs.nixlore.dev>
+In-Reply-To: <479216@nixpkgs.nixlore.dev>
+References: <479216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#discussion_r2684203227
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479216#pullrequestreview-3653080080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+Approved.
 
-Oh, and also
+Change looks good to me.
 
-```suggestion
-              update-source-version "${packageAttribute}.unwrapped "$latestVersion" --ignore-same-version --file="$versionFile" --version-key=buildVersion --source-key="sources.$platform"
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
