@@ -1,15 +1,28 @@
-From: "farberbrodsky" <farberbrodsky@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-plus-icons: add light theme
-Date: Mon, 12 Jan 2026 18:33:28 +0000
-Message-ID: <479432.c3739930184@nixpkgs.nixlore.dev>
-In-Reply-To: <479432@nixpkgs.nixlore.dev>
-References: <479432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 317.251217.0 -> 319.260107.1
+Date: Mon, 12 Jan 2026 18:34:23 +0000
+Message-ID: <479435.c3739934325@nixpkgs.nixlore.dev>
+In-Reply-To: <479435@nixpkgs.nixlore.dev>
+References: <479435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479432#issuecomment-3739930184
-X-GitHub-Login: farberbrodsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479435#issuecomment-3739934325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a relatively clear-cut PR except for the weirdness that Gruvbox-Plus-Light symlinks to Gruvbox-Plus-Dark. But it works in my desktop, which admittedly I did not test all that deeply. Willing to do more to get this merged.
+@0xda157 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: 0xda157 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xda157 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
