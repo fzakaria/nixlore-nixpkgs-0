@@ -1,15 +1,17 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqlgen: Fix Package Description
-Date: Mon, 12 Jan 2026 09:24:20 +0000
-Message-ID: <479286.c3737597462@nixpkgs.nixlore.dev>
-In-Reply-To: <479286@nixpkgs.nixlore.dev>
-References: <479286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.2 -> 2.1.5
+Date: Mon, 12 Jan 2026 09:25:59 +0000
+Message-ID: <479269.r3649836570@nixpkgs.nixlore.dev>
+In-Reply-To: <479269@nixpkgs.nixlore.dev>
+References: <479269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479286#issuecomment-3737597462
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479269#pullrequestreview-3649836570
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
