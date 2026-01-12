@@ -1,61 +1,121 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swt: fix build with gcc15 and add darwin support
-Date: Mon, 12 Jan 2026 10:55:46 +0000
-Message-ID: <479303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swt: fix build with gcc15 and add darwin support
+Date: Mon, 12 Jan 2026 10:55:47 +0000
+Message-ID: <479303.patch.c26fd684d13e@nixpkgs.nixlore.dev>
+In-Reply-To: <479303@nixpkgs.nixlore.dev>
+References: <479303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479303/commits/c26fd684d13ef9df85b059c47f9c1f2883211db8
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://github.com/NixOS/nixpkgs/issues/459322
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/461645
-
-@eclairevoyant @doronbehar @RasmusRendal
-
-Future work: update to 4.38M3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sw/swt/package.nix | 55 ++++++++++++++++++++++++---------
+ 1 file changed, 40 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479303
-base-commit: 60d6d6a1259b7bd45bd9fe45403a1eebf56e0d2e
+diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+index da7139ae86b1..309ddba5a0e6 100644
+--- a/pkgs/by-name/sw/swt/package.nix
++++ b/pkgs/by-name/sw/swt/package.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     x86_64-darwin.platform = "cocoa-macosx-x86_64";
+     x86_64-darwin.hash = "sha256-Uns3fMoetbZAIrL/N0eVd42/3uygXakDdxpaxf5SWDI=";
+     aarch64-darwin.platform = "cocoa-macosx-aarch64";
+-    aarch64-darwin.hash = "sha256-Uns3fMoetbZAIrL/N0eVd42/3uygXakDdxpaxf5SWDI";
++    aarch64-darwin.hash = "sha256-jvxmoRFGquYClPgMqWi2ylw26YiGSG5bONnM1PcjlTM=";
+   };
+   passthru.srcMetadata =
+     finalAttrs.passthru.srcMetadataByPlatform.${stdenv.hostPlatform.system} or null;
+@@ -47,25 +47,29 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://archive.eclipse.org/eclipse/downloads/drops4/R-${finalAttrs.fullVersion}/swt-${finalAttrs.version}-${srcMetadata.platform}.zip";
+       inherit (srcMetadata) hash;
+       stripRoot = false;
+-      postFetch = ''
+-        mkdir "$unpackDir"
+-        cd "$unpackDir"
++      postFetch =
++        # On Linux, extract and use only the sources from src.zip
++        lib.optionalString stdenv.hostPlatform.isLinux ''
++          mkdir "$unpackDir"
++          cd "$unpackDir"
+ 
+-        renamed="$TMPDIR/src.zip"
+-        mv -- "$out/src.zip" "$renamed"
+-        unpackFile "$renamed"
+-        rm -r -- "$out"
++          renamed="$TMPDIR/src.zip"
++          mv -- "$out/src.zip" "$renamed"
++          unpackFile "$renamed"
++          rm -r -- "$out"
+ 
+-        mv -- "$unpackDir" "$out"
+-      '';
++          mv -- "$unpackDir" "$out"
++        '';
+     };
+ 
+   nativeBuildInputs = [
+     jdk
+     stripJavaArchivesHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     pkg-config
+   ];
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     gtk3
+     libGLU
+   ];
+@@ -76,14 +80,17 @@ stdenv.mkDerivation (finalAttrs: {
+   OUTPUT_DIR = "${placeholder "out"}/lib";
+   # GTK4 is not supported yet. See:
+   # https://github.com/eclipse-platform/eclipse.platform.swt/issues/652
+-  makeFlags = "gtk3";
+-  preBuild = ''
++  makeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "gtk3" ];
++
++  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux "-std=gnu17";
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux "substituteInPlace library/make_linux.mak --replace-fail 'CFLAGS += -Werror' ''";
++  preBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
+     cd library
+     mkdir -p ${finalAttrs.OUTPUT_DIR}
+   '';
+ 
+-  # Build the jar
+-  postBuild = ''
++  # Build the jar (Linux only, Darwin uses prebuilt)
++  postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
+     cd ../
+     mkdir out
+     find org/ -name '*.java' -type f -exec javac -encoding utf8 -d out/ {} +
+@@ -97,9 +104,27 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     install -d -- "$out/jars"
++
++  ''
++  # On Darwin, use the prebuilt swt.jar which includes native libraries
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Remove signature files to avoid validation errors after stripJavaArchivesHook modifies the jar
++    mkdir -p jar-temp
++    cd jar-temp
++    ${jdk}/bin/jar -xf ../swt.jar
++    rm -f META-INF/*.SF META-INF/*.RSA META-INF/*.DSA
++    ${jdk}/bin/jar -cf "$out/jars/swt.jar" *
++    cd ..
++    rm -rf jar-temp
++
++  ''
++  # On Linux, build from source
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
+     install -m 644 -t out -- version.txt
+     (cd out && jar -c *) > "$out/jars/swt.jar"
+ 
++  ''
++  + ''
+     runHook postInstall
+   '';
+ 
