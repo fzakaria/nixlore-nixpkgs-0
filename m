@@ -1,17 +1,27 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gancio: fix build by pinning nodejs
-Date: Mon, 12 Jan 2026 15:26:17 +0000
-Message-ID: <479380.r3651352002@nixpkgs.nixlore.dev>
-In-Reply-To: <479380@nixpkgs.nixlore.dev>
-References: <479380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0s: init at 1.35.2+k0s.0
+Date: Mon, 12 Jan 2026 15:26:44 +0000
+Message-ID: <479140.rc2682763775@nixpkgs.nixlore.dev>
+In-Reply-To: <479140.patch.1eef3b288da2@nixpkgs.nixlore.dev>
+References: <479140@nixpkgs.nixlore.dev> <479140.patch.1eef3b288da2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479380#pullrequestreview-3651352002
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479140#discussion_r2682763775
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/k0/k0s/package.nix b/pkgs/by-name/k0/k0s/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  inherit (stdenv.hostPlatform) system;
+> +  throwSystem = throw "k0s has not been packaged for ${system} yet.";
+> +
+> +  platforms = [
+> +    "aarch64-linux"
+> +    "armv7l-linux"
+> +    "x86_64-linux"
+> +  ];
 
-thank-you for the fix. 2 comments above.
+Please generate those from plat.
