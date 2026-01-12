@@ -1,70 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: 1.1.5 -> 1.1.8
-Date: Mon, 12 Jan 2026 16:38:47 +0000
-Message-ID: <475356.r3651695273@nixpkgs.nixlore.dev>
-In-Reply-To: <475356@nixpkgs.nixlore.dev>
-References: <475356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redlib: Make into modular service
+Date: Mon, 12 Jan 2026 20:33:18 +0000
+Message-ID: <475372.rc2683822204@nixpkgs.nixlore.dev>
+In-Reply-To: <475372.patch.b45307bdcf55@nixpkgs.nixlore.dev>
+References: <475372@nixpkgs.nixlore.dev> <475372.patch.b45307bdcf55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475356#pullrequestreview-3651695273
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475372#discussion_r2683822204
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/redlib.nix b/nixos/modules/services/misc/redlib.nix
+> @@ -39,121 +29,47 @@ in
+> [...]
+>      )
+> -  ];
+> +  ]
+> +  ++
+> +    map
+> +      (
+> +        opt:
+> +        mkAliasOptionModule
 
-Chanes LGTM and work well :)
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 475356`
-Commit: [`8cbbb07d014822e6e0144cb9cfdfd257abe2e19b`](https://github.com/NixOS/nixpkgs/commit/8cbbb07d014822e6e0144cb9cfdfd257abe2e19b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cbbb07d014822e6e0144cb9cfdfd257abe2e19b..pull/475356/head))
-Merge: [`8542e170c227837eb811e42657ae6a51efc663cc`](https://github.com/NixOS/nixpkgs/commit/8542e170c227837eb811e42657ae6a51efc663cc)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20927019736
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelorama
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelorama
-
-0s
-Run systems=(x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin)
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 475356`
-Commit: [`8cbbb07d014822e6e0144cb9cfdfd257abe2e19b`](https://github.com/NixOS/nixpkgs/commit/8cbbb07d014822e6e0144cb9cfdfd257abe2e19b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cbbb07d014822e6e0144cb9cfdfd257abe2e19b..pull/475356/head))
-Merge: [`8542e170c227837eb811e42657ae6a51efc663cc`](https://github.com/NixOS/nixpkgs/commit/8542e170c227837eb811e42657ae6a51efc663cc)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20927019736
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelorama
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelorama
-
-1s
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Do these generated decls copy the docs? We should keep normal docs for the traditional style service.
