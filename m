@@ -1,30 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Sat, 10 Jan 2026 03:01:51 +0000
-Message-ID: <458881.rc2678263501@nixpkgs.nixlore.dev>
-In-Reply-To: <458881.patch.815d4e1f457e@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev> <458881.patch.815d4e1f457e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove most usages of `allowSubstitutes = false` and `preferLocalBuild = true` from the tree
+Date: Mon, 12 Jan 2026 07:13:37 +0000
+Message-ID: <458878.c3737171912@nixpkgs.nixlore.dev>
+In-Reply-To: <458878@nixpkgs.nixlore.dev>
+References: <458878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2678263501
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458878#issuecomment-3737171912
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-audit-hook.sh b/pkgs/build-support/rust/hooks/cargo-audit-hook.sh
-> @@ -0,0 +1,53 @@
-> [...]
-> +      "--no-fetch"
-> +      # Output a json report
-> +      "--json"
-> +      # Only look at the OS and CPU arch we are building for
-> +      "--target-os" "@os@"
-> +      "--target-arch" "@arch@"
-> +      # Use the Nixpkgs database
-> +      "--db" "@auditDatabase"
+> @emilazy and I chatted out-of-band about this, and I'll do the same for `preferLocalBuild` here for completeness.
 
-```suggestion
-      "--db" "@auditDatabase@"
-```
-I don't fully understand this machinery, but it looks like this should have another `@`?
+Could you document the reasons to mostly eliminate `preferLocalBuild = true`? I assume there is a good reason, but I cannot think of it right now.
