@@ -1,103 +1,60 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] odamex: 11.2.0 -> 12.1.0
-Date: Mon, 12 Jan 2026 14:00:34 +0000
-Message-ID: <479349.c3738702036@nixpkgs.nixlore.dev>
-In-Reply-To: <479349@nixpkgs.nixlore.dev>
-References: <479349@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gg-jj_0.29.0_=E2=86=92_0.37.1?=
+Date: Mon, 12 Jan 2026 14:03:49 +0000
+Message-ID: <479356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479349#issuecomment-3738702036
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479356
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure on the Darwin error at first glance.
+### Nixpkgs version
 
-## `nixpkgs-review` result
+- Unstable (26.05)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+### Package name
 
-Command: `nixpkgs-review pr 479349`
-Commit: [`c7a2a363dbe3846c771a181f922fdc5e5eb18eed`](https://github.com/NixOS/nixpkgs/commit/c7a2a363dbe3846c771a181f922fdc5e5eb18eed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7a2a363dbe3846c771a181f922fdc5e5eb18eed..pull/479349/head))
-Merge: [`6344152c2da607f5e095f4b303a57cd953d7b5b0`](https://github.com/NixOS/nixpkgs/commit/6344152c2da607f5e095f4b303a57cd953d7b5b0)
+gg-jj
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/20921355794
+### Upstream version
 
----
-### `x86_64-linux`
+0.37.1
 
-  :white_check_mark: 1 package built:
+### Nixpkgs version
 
-- odamex
+0.29.0
 
----
-### `aarch64-linux`
+### Changelog
 
-  :white_check_mark: 1 package built:
+https://github.com/gulbanana/gg/blob/v0.37.1/CHANGELOG.md
 
-- odamex
+### Additional context
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+_No response_
 
-  :x: 1 package failed to build:
+### Notify maintainers
 
-- odamex
+@pluiedev
 
 ---
 
-Error logs: `x86_64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-odamex
-<pre>-- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/include/FL/Fl_Pack.H
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/include/FL/Fl_Radio_Light_Button.H
--- Up-to-date: /nix/build/nix-12931-1583218687/source/build/libraries/local/include/FL
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/include/FL/fl_config.h
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/fltk/FLTK-Targets.cmake
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/fltk/FLTK-Targets-release.cmake
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/fltk/FLTKConfig.cmake
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/fltk/FLTK-Functions.cmake
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/bin/fltk-config
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/man/man1/fluid.1
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/man/man1/fltk-options.1
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/man/man1/fltk-config.1
--- Installing: /nix/build/nix-12931-1583218687/source/build/libraries/local/share/man/man3/fltk.3
-CMake Error at libraries/fltk-lib.cmake:37 (message):
-  FLTK target not found.
-Call Stack (most recent call first):
-  libraries/CMakeLists.txt:143 (include)
 
--- Configuring incomplete, errors occurred!</pre>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- odamex
-
----
-
-Error logs: `aarch64-darwin`
-
-odamex
-<pre>-- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/include/FL/Fl_Pack.H
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/include/FL/Fl_Radio_Light_Button.H
--- Up-to-date: /nix/build/nix-5454-3542546843/source/build/libraries/local/include/FL
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/include/FL/fl_config.h
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/fltk/FLTK-Targets.cmake
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/fltk/FLTK-Targets-release.cmake
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/fltk/FLTKConfig.cmake
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/fltk/FLTK-Functions.cmake
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/bin/fltk-config
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/man/man1/fluid.1
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/man/man1/fltk-options.1
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/man/man1/fltk-config.1
--- Installing: /nix/build/nix-5454-3542546843/source/build/libraries/local/share/man/man3/fltk.3
-CMake Error at libraries/fltk-lib.cmake:37 (message):
-  FLTK target not found.
-Call Stack (most recent call first):
-  libraries/CMakeLists.txt:143 (include)
-
--- Configuring incomplete, errors occurred!</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/479356
