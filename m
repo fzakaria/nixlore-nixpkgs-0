@@ -1,130 +1,135 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] minimal-bootstrap.xz-static: init at 5.4.3
-Date: Mon, 12 Jan 2026 12:18:40 +0000
-Message-ID: <479322.patch.32d0401736c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] minimal-bootstrap.musl-static: init at 1.2.5
+Date: Mon, 12 Jan 2026 12:18:41 +0000
+Message-ID: <479322.patch.bb79e972f980@nixpkgs.nixlore.dev>
 In-Reply-To: <479322@nixpkgs.nixlore.dev>
 References: <479322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322/commits/32d0401736c7fea20c98126b9dc6283877d12439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322/commits/bb79e972f980d08421d0d34ae5e71efa387df177
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  6 ++
- .../linux/minimal-bootstrap/xz/static.nix     | 87 +++++++++++++++++++
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
+ .../linux/minimal-bootstrap/default.nix       |  5 +
+ .../linux/minimal-bootstrap/musl/static.nix   | 93 +++++++++++++++++++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 25cedd7548b4..30087044872f 100644
+index 30087044872f..fee4073efee7 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -355,6 +355,12 @@ lib.makeScope
-         gnutar = gnutar-musl;
+@@ -301,6 +301,11 @@ lib.makeScope
+         gnumake = gnumake-musl;
        };
  
-+      xz-static = callPackage ./xz/static.nix {
++      musl-static = callPackage ./musl/static.nix {
 +        gcc = gcc-latest;
 +        gnumake = gnumake-musl;
-+        gnutar = gnutar-latest;
 +      };
 +
-       zlib = callPackage ./zlib {
+       patchelf-static = callPackage ./patchelf/static.nix {
          gcc = gcc-latest;
          gnumake = gnumake-musl;
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
 new file mode 100644
-index 000000000000..459722161829
+index 000000000000..452a4256f483
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
+@@ -0,0 +1,93 @@
 +{
 +  lib,
 +  buildPlatform,
 +  hostPlatform,
 +  fetchurl,
 +  bash,
-+  binutils,
 +  gcc,
++  binutils,
 +  gnumake,
-+  gnused,
 +  gnugrep,
-+  gawk,
++  gnused,
 +  gnutar,
 +  gzip,
-+  musl,
++  linux-headers,
 +}:
 +let
-+  pname = "xz";
-+  version = "5.8.2";
++  inherit (import ./common.nix { inherit lib; }) pname meta;
++  version = "1.2.5";
 +
 +  src = fetchurl {
-+    url = "https://tukaani.org/xz/xz-${version}.tar.gz";
-+    hash = "sha256-zgnFCllieGuD5do4nJDdLBXs0JgKJY3QH3D5585YqPE=";
++    url = "https://musl.libc.org/releases/musl-${version}.tar.gz";
++    hash = "sha256-qaEYu+hNh2TaDqDSizqz+uhHf8fkCF2QECuFlvx8deQ=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
 +  {
-+    inherit pname version;
++    inherit pname version meta;
 +
 +    nativeBuildInputs = [
-+      binutils
 +      gcc
-+      musl
++      binutils
 +      gnumake
 +      gnused
 +      gnugrep
-+      gawk
 +      gnutar
 +      gzip
 +    ];
 +
-+    passthru.tests.get-version =
++    passthru.tests.hello-world =
 +      result:
-+      bash.runCommand "${pname}-get-version-${version}" { } ''
-+        ${lib.getExe result} --version
-+        mkdir $out
-+      '';
-+
-+    meta = {
-+      description = "General-purpose data compression software, successor of LZMA";
-+      homepage = "https://tukaani.org/xz";
-+      license = with lib.licenses; [
-+        gpl2Plus
-+        lgpl21Plus
-+      ];
-+      teams = [ lib.teams.minimal-bootstrap ];
-+      platforms = lib.platforms.unix;
-+      mainProgram = "xz";
-+    };
++      bash.runCommand "${pname}-simple-program-${version}"
++        {
++          nativeBuildInputs = [
++            gcc
++            binutils
++            result
++          ];
++        }
++        ''
++          cat <<EOF >> test.c
++          #include <stdio.h>
++          int main() {
++            printf("Hello World!\n");
++            return 0;
++          }
++          EOF
++          musl-gcc -o test test.c
++          ./test
++          mkdir $out
++        '';
 +  }
 +  ''
 +    # Unpack
 +    tar xzf ${src}
-+    cd xz-${version}
++    cd musl-${version}
++
++    # Patch
++    # https://github.com/ZilchOS/bootstrap-from-tcc/blob/2e0c68c36b3437386f786d619bc9a16177f2e149/using-nix/2a3-intermediate-musl.nix
++    sed -i 's|/bin/sh|${lib.getExe bash}|' \
++      tools/*.sh
++    # patch popen/system to search in PATH instead of hardcoding /bin/sh
++    sed -i 's|posix_spawn(&pid, "/bin/sh",|posix_spawnp(\&pid, "sh",|' \
++      src/stdio/popen.c src/process/system.c
++    sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
++      src/misc/wordexp.c
 +
 +    # Configure
-+    export CC=musl-gcc
-+    export CFLAGS=-static
-+    export CXXFLAGS=-static
-+    export LDFLAGS=-static
 +    bash ./configure \
 +      --prefix=$out \
 +      --build=${buildPlatform.config} \
 +      --host=${hostPlatform.config} \
-+      --disable-debug \
-+      --disable-dependency-tracking \
-+      --disable-silent-rules \
-+      --disable-nls \
-+      --disable-shared \
-+      --disable-assembler
++      --syslibdir=$out/lib \
++      --enable-wrapper
 +
 +    # Build
 +    make -j $NIX_BUILD_CORES
 +
 +    # Install
 +    make -j $NIX_BUILD_CORES install
++    sed -i 's|/bin/sh|${lib.getExe bash}|' $out/bin/*
++    ln -s ../lib/libc.so $out/bin/ldd
++    ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
 +  ''
