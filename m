@@ -1,53 +1,89 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pbzx: modernize and adopt
-Date: Mon, 12 Jan 2026 06:19:55 +0000
-Message-ID: <479250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pbzx: modernize and adopt
+Date: Mon, 12 Jan 2026 06:19:56 +0000
+Message-ID: <479250.patch.335bba783256@nixpkgs.nixlore.dev>
+In-Reply-To: <479250@nixpkgs.nixlore.dev>
+References: <479250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479250/commits/335bba783256927c48d63c0743e0f9675d75f1c7
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pb/pbzx/package.nix | 42 ++++++++++++++++++++++----------
+ 1 file changed, 29 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479250
-base-commit: 3ecd092853394d4380654f5e0a835a06c2002d0c
+diff --git a/pkgs/by-name/pb/pbzx/package.nix b/pkgs/by-name/pb/pbzx/package.nix
+index 5076244d2e4e..cb980c5bfae0 100644
+--- a/pkgs/by-name/pb/pbzx/package.nix
++++ b/pkgs/by-name/pb/pbzx/package.nix
+@@ -1,37 +1,53 @@
+ {
+-  stdenv,
+   lib,
+   fetchFromGitHub,
+-  xz,
++  stdenv,
+   xar,
++  xz,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pbzx";
+   version = "1.0.2";
++
+   src = fetchFromGitHub {
+     owner = "NiklasRosenstein";
+     repo = "pbzx";
+-    rev = "v${version}";
+-    sha256 = "0bwd7wmnhpz1n5p39mh6asfyccj4cm06hwigslcwbb3pdwmvxc90";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ILG+K293rMUZ1S9yaEBlRDLmnVYG1jRuseFfaCs/jS8=";
+   };
++
+   patches = [ ./stdin.patch ];
++
+   buildInputs = [
+-    xz
+     xar
++    xz
+   ];
++
+   buildPhase = ''
+-    ${stdenv.cc.targetPrefix}cc pbzx.c -llzma -lxar -o pbzx
++    runHook preBuild
++
++    $CC pbzx.c -llzma -lxar -o pbzx
++
++    runHook postBuild
+   '';
++
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp pbzx $out/bin
++    runHook preInstall
++
++    install -Dm755 -t $out/bin pbzx
++
++    runHook postInstall
+   '';
++
+   meta = {
+     description = "Stream parser of Apple's pbzx compression format";
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl3;
+-    maintainers = [ ];
++    homepage = "https://github.com/NiklasRosenstein/pbzx";
++    downloadPage = "https://github.com/NiklasRosenstein/pbzx/releases";
++    changelog = "https://github.com/NiklasRosenstein/pbzx/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ prince213 ];
+     mainProgram = "pbzx";
++    platforms = lib.platforms.unix;
+   };
+-}
++})
