@@ -1,36 +1,37 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] minimal-bootstrap.gzip-static: 1.13 -> 1.14
+Subject: [PATCH 2/7] maintainers: add liquidnya
 Date: Mon, 12 Jan 2026 14:27:53 +0000
-Message-ID: <479367.patch.6ef67f5b0fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <479367@nixpkgs.nixlore.dev>
-References: <479367@nixpkgs.nixlore.dev>
+Message-ID: <479368.patch.5b2b13e50fab@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/6ef67f5b0fa7d55669ef28aeeadcbf310e67f541
-X-GitHub-Login: pblgomez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368/commits/5b2b13e50fab23eca62f911335c2d805a307bed0
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-index c3d266748670..f6e16414b417 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-@@ -18,11 +18,11 @@
- }:
- let
-   pname = "gzip-static";
--  version = "1.13";
-+  version = "1.14";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gzip/gzip-${version}.tar.xz";
--    hash = "sha256-dFTraTXbF8ZlVXbC4bD6vv04tNCTbg+H9IzQYs6RoFc=";
-+    hash = "sha256-Aae4gb0iC/32Ffl7hxj4C9/T9q3ThbmT3Pbv0U6MCsY=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7ea8e49d04ae..7c40cdc82f63 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15455,6 +15455,14 @@
+     githubId = 591860;
+     name = "Lionello Lunesu";
    };
- in
- bash.runCommand "${pname}-${version}"
++  liquidnya = {
++    name = "Alice ✨🌙 Luna";
++    github = "liquidnya";
++    githubId = 7364785;
++    email = "alice@liquidnya.dev";
++    matrix = "@liquidnya:matrix.org";
++    keys = [ { fingerprint = "7C2D E075 FA93 D61C C9A7  876F 7966 C19E 32F9 EF06"; } ];
++  };
+   lisanna-dettwyler = {
+     email = "lisanna.dettwyler@gmail.com";
+     github = "lisanna-dettwyler";
