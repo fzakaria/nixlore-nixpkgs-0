@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sigstore-models: 0.0.5 -> 0.0.6
-Date: Mon, 12 Jan 2026 22:07:15 +0000
-Message-ID: <478988.r3652932032@nixpkgs.nixlore.dev>
-In-Reply-To: <478988@nixpkgs.nixlore.dev>
-References: <478988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 9.3.9 -> 9.3.14
+Date: Mon, 12 Jan 2026 22:08:12 +0000
+Message-ID: <479000.r3652934725@nixpkgs.nixlore.dev>
+In-Reply-To: <479000@nixpkgs.nixlore.dev>
+References: <479000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478988#pullrequestreview-3652932032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479000#pullrequestreview-3652934725
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
