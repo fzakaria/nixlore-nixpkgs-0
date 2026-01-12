@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] nautilus-open-any-terminal: 0.7.0 -> 0.8.0
-Date: Mon, 12 Jan 2026 14:28:08 +0000
-Message-ID: <479367.patch.a7fbbf80a56f@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.pylance: 1.0.1 -> 1.0.2
+Date: Mon, 12 Jan 2026 14:28:09 +0000
+Message-ID: <479367.patch.e1d629c00881@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/a7fbbf80a56f1234e8e0265576b6e4aba2b86457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/e1d629c008813a094d13ae07758ed44412edd4fb
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nautilus-open-any-terminal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/lancedb/lance/compare/v1.0.1...v1.0.2
 
-diff --git a/pkgs/by-name/na/nautilus-open-any-terminal/package.nix b/pkgs/by-name/na/nautilus-open-any-terminal/package.nix
-index 70a7baadc360..e092b6a134c4 100644
---- a/pkgs/by-name/na/nautilus-open-any-terminal/package.nix
-+++ b/pkgs/by-name/na/nautilus-open-any-terminal/package.nix
-@@ -16,14 +16,14 @@
+Changelog: https://github.com/lancedb/lance/releases/tag/v1.0.2
+---
+ pkgs/development/python-modules/pylance/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index d7f296181967..b37d5cd7e8b8 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -34,14 +34,14 @@
  
- python3.pkgs.buildPythonPackage rec {
-   pname = "nautilus-open-any-terminal";
--  version = "0.7.0";
-+  version = "0.8.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pylance";
+-  version = "1.0.1";
++  version = "1.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Stunkymonkey";
-     repo = "nautilus-open-any-terminal";
-     tag = version;
--    hash = "sha256-+qBgTjVJ6gMFtkbqaF9bDYgoJYpM570Vpg+DLRBaFX0=";
-+    hash = "sha256-D67mp+ha1xdRxkWeNxyKW3ZIyD40LoqBrNjoBqw+9rE=";
+     owner = "lancedb";
+     repo = "lance";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-S/zVpsfoQG9NYnJyAJm+a0LllVE/lfaCua+NA9DGIsw=";
++    hash = "sha256-yhEM+1Rr0nEVj5XGQOjaZXlRQKnvPagvlNBhDfNUItw=";
    };
  
-   patches = [ ./hardcode-gsettings.patch ];
+   sourceRoot = "${finalAttrs.src.name}/python";
+@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-5ngkyjzxQ2NVxst3t7U18hdZ5zHNo0gjv0dif9HlyhU=";
++    hash = "sha256-aMgy20urjm5gRX2fOh/vAoGUpXvnG3oY8u/D8rfSbHw=";
+   };
+ 
+   nativeBuildInputs = [
