@@ -1,15 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 317.251217.0 -> 319.260107.1
-Date: Mon, 12 Jan 2026 18:39:53 +0000
-Message-ID: <479435.merged.1768243193@nixpkgs.nixlore.dev>
-In-Reply-To: <479435@nixpkgs.nixlore.dev>
-References: <479435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystac: 1.14.2 -> 1.14.3
+Date: Mon, 12 Jan 2026 18:41:42 +0000
+Message-ID: <479430.c3739971504@nixpkgs.nixlore.dev>
+In-Reply-To: <479430@nixpkgs.nixlore.dev>
+References: <479430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479435
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479430#issuecomment-3739971504
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1327e798cb055f96f92685df444e9a2c326ab5ed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479430`
+Commit: `9c1da860dc0d9de5310824147ce505bb19e94211`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.odc-stac
+- python313Packages.odc-stac.dist
+- python314Packages.odc-stac
+- python314Packages.odc-stac.dist
+
+  :white_check_mark: 16 packages built:
+
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+- python313Packages.pystac
+- python313Packages.pystac-client
+- python313Packages.pystac-client.dist
+- python313Packages.pystac.dist
+- python313Packages.rio-stac
+- python313Packages.rio-stac.dist
+- python314Packages.planetary-computer
+- python314Packages.planetary-computer.dist
+- python314Packages.pystac
+- python314Packages.pystac-client
+- python314Packages.pystac-client.dist
+- python314Packages.pystac.dist
+- python314Packages.rio-stac
+- python314Packages.rio-stac.dist
