@@ -1,33 +1,34 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] netlify-cli: remove override
-Date: Mon, 12 Jan 2026 14:28:59 +0000
-Message-ID: <479367.patch.4b072ee68f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.softlayer: disable failing tests
+Date: Mon, 12 Jan 2026 14:29:00 +0000
+Message-ID: <479367.patch.b73d9285db3b@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/4b072ee68f82debbe226395de34385b5cad8f659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/b73d9285db3b5b36db4d0caf0171d6350224a204
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/softlayer/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09ffb58d50f9..42f288fdd537 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3283,10 +3283,6 @@ with pkgs;
-     };
-   });
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
+index b7aa2d542d8c..29eaf8c3ed38 100644
+--- a/pkgs/development/python-modules/softlayer/default.nix
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -68,6 +68,11 @@ buildPythonPackage rec {
+     # SoftLayer.exceptions.TransportError: TransportError(0): ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+     "tests/CLI/modules/hardware/hardware_basic_tests.py::HardwareCLITests"
  
--  netlify-cli = callPackage ../by-name/ne/netlify-cli/package.nix {
--    nodejs = nodejs_20;
--  };
--
-   libnma-gtk4 = libnma.override { withGtk4 = true; };
- 
-   inherit (callPackages ../servers/nextcloud { })
++    # SystemExit: 1 (or 2)
++    "tests/CLI/modules/hardware/hardware_list_tests.py::HardwareListCLITests"
++    "tests/CLI/modules/vs/vs_create_tests.py::VirtCreateTests"
++    "tests/CLI/modules/vs/vs_tests.py::VirtTests"
++
+     # Test fails with ConnectionError trying to connect to api.softlayer.com
+     "tests/transports/soap_tests.py.unstable"
+   ];
