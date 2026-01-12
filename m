@@ -1,35 +1,34 @@
-From: "DPDmancul" <davide.peressoni@tuta.io>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karlyriceditor: apply patch to fix include
-Date: Mon, 12 Jan 2026 21:07:17 +0000
-Message-ID: <479489.patch.320fe51b1a77@nixpkgs.nixlore.dev>
-In-Reply-To: <479489@nixpkgs.nixlore.dev>
-References: <479489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20260108-2 -> 20260112
+Date: Mon, 12 Jan 2026 21:07:28 +0000
+Message-ID: <479337.c3740491970@nixpkgs.nixlore.dev>
+In-Reply-To: <479337@nixpkgs.nixlore.dev>
+References: <479337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479489/commits/320fe51b1a77d589b7c3c7d413210b63feebf540
-X-GitHub-Login: DPDmancul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479337#issuecomment-3740491970
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solves #479462
----
- pkgs/by-name/ka/karlyriceditor/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/karlyriceditor/package.nix b/pkgs/by-name/ka/karlyriceditor/package.nix
-index 84cfbc99a28e..7bc0030bfd46 100644
---- a/pkgs/by-name/ka/karlyriceditor/package.nix
-+++ b/pkgs/by-name/ka/karlyriceditor/package.nix
-@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qtmultimedia
-   ];
- 
-+  postPatch = ''
-+    # https://github.com/gyunaev/karlyriceditor/pull/38
-+    sed -ie "24i #include <QElapsedTimer>" src/videogenerator.h
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479337`
+Commit: `07edae4a32be7532470d4fd2ba04c8d120db4943`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
