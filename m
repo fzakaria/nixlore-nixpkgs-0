@@ -1,34 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-beancount: 2.4.2 -> 2.5.0
-Date: Mon, 12 Jan 2026 22:54:55 +0000
-Message-ID: <479517.patch.82b1ed155647@nixpkgs.nixlore.dev>
-In-Reply-To: <479517@nixpkgs.nixlore.dev>
-References: <479517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: Fix Package Description
+Date: Mon, 12 Jan 2026 22:57:14 +0000
+Message-ID: <479286.r3653049128@nixpkgs.nixlore.dev>
+In-Reply-To: <479286@nixpkgs.nixlore.dev>
+References: <479286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479517/commits/82b1ed1556473cc9c2d44a9daccb9357fcaf862e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479286#pullrequestreview-3653049128
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index e43fb4b8ccb5..048621e7d083 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -11,9 +11,9 @@
-   };
- 
-   beancount = {
--    version = "2.4.2";
-+    version = "2.5.0";
-     url = "github:polarmutex/tree-sitter-beancount";
--    hash = "sha256-YMIFnx4N9EtdzCxrzQv3xQbLHfDMnbXN+OP5KkMT7+s=";
-+    hash = "sha256-eJ1XAPrVCoGQtrRJdcB/V4ULUmYXemUAE3FQijpH8q8=";
-     meta = {
-       license = lib.licenses.mit;
-     };
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
