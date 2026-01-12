@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_viking:_1.10_=E2=86=92_1.11?=
-Date: Mon, 12 Jan 2026 20:18:22 +0000
-Message-ID: <478993.c3740332331@nixpkgs.nixlore.dev>
-In-Reply-To: <478993@nixpkgs.nixlore.dev>
-References: <478993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlTestHook: explicitly set encoding to UTF8
+Date: Mon, 12 Jan 2026 20:29:33 +0000
+Message-ID: <479043.c3740367227@nixpkgs.nixlore.dev>
+In-Reply-To: <479043@nixpkgs.nixlore.dev>
+References: <479043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478993#issuecomment-3740332331
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479043#issuecomment-3740367227
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6269
+Thanks for double-checking my strange results. Still not sure why that happened but presumably it was machine load and flaky tests.
