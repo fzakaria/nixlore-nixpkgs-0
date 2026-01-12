@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "zivarah" <zivarah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_polkit_126_=E2=86=92_127?=
-Date: Sun, 11 Jan 2026 20:30:18 +0000
-Message-ID: <472582.closed.1768163418@nixpkgs.nixlore.dev>
-In-Reply-To: <472582@nixpkgs.nixlore.dev>
-References: <472582@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] Build failure: dfu-programmer
+Date: Mon, 12 Jan 2026 04:08:05 +0000
+Message-ID: <472891.c3736813121@nixpkgs.nixlore.dev>
+In-Reply-To: <472891@nixpkgs.nixlore.dev>
+References: <472891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472582
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472891#issuecomment-3736813121
+X-GitHub-Login: zivarah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as resolved by #476376
