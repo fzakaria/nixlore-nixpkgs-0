@@ -1,33 +1,35 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hostapd: set ieee80211w to 2 for wpa3-sae
-Date: Mon, 12 Jan 2026 03:13:50 +0000
-Message-ID: <478616.rc2680746301@nixpkgs.nixlore.dev>
-In-Reply-To: <478616.rc2678561718@nixpkgs.nixlore.dev>
-References: <478616@nixpkgs.nixlore.dev> <478616.rc2678561718@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 03:19:13 +0000
+Message-ID: <478616.c3736747765@nixpkgs.nixlore.dev>
+In-Reply-To: <478616@nixpkgs.nixlore.dev>
+References: <478616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478616#discussion_r2680746301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478616#issuecomment-3736747765
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1079,18 +1074,27 @@ in
-> [...]
-> +                          # Per WPA3 spec, MFP is required.
-> +                          ieee80211w = 2;
->                          }
->                          // optionalAttrs (bssCfg.authentication.mode == "wpa3-sae-transition") {
->                            wpa = 2;
->                            wpa_key_mgmt = "WPA-PSK-SHA256 SAE";
-> +
-> +                          ieee80211w = mkDefault 1;
+> Is it intended that `sae_require_mfp` is 0 in all of these configurations? I don't think I have the full picture of what the spec says here, but it sounds like something that should be enabled for `wpa3-sae-transition` to force mfp for SAE capable devices.
 
-I left this to allow a user to opt into setting `2` in case they wanted to raise security but not switch to full WPA3, whereas for WPA3 it doesn't make sense to want to opt-into `1`, since ~everything will break.
+Prior to https://github.com/NixOS/nixpkgs/commit/9e7c877de75835018551bbd3029ac4d83f3e31cc, sae_require_mfp wasn't set at all.
 
-More broadly, I'm not sure how much hand-holding the hostapd module should do. I'm a fan of lightweight RFC42 modules, but I think hostapd is too complex to justify a hands-off approach, so I had figured keeping things flexible where that was plausibly valid.
+My interpretation of the docs for sae_require_mfp suggests it's for the limited usecase of when an AP admin is confident that non-SAE stations support MFP.
 
-For ieee80211w, I opted for mkDefault rather than a new option, to avoid some of the issues resulting from too many options (as listed in https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-2-balancing-module-option-count ).
+```
+# Require MFP for all associations using SAE
+# This parameter can be used to enforce negotiation of MFP for all associations
+# that negotiate use of SAE. This is used in cases where SAE-capable devices are
+# known to be MFP-capable and the BSS is configured with optional MFP
+# (ieee80211w=1) for legacy support. The non-SAE stations can connect without
+# MFP while SAE stations are required to negotiate MFP if sae_require_mfp=1.
+#sae_require_mfp=0
+```
 
-I will remove `lib.mkDefault`, since it overriding it would be spec-noncompliant, and "spec compliant" feels like a decent abstraction that `services.hostapd` can aim for.
+https://git.w1.fi/cgit/hostap/tree/hostapd/hostapd.conf#n2184
+
+My wifi-fu is weak, so my interpretation of all this could be mistaken.
+
+I will try to get more confidence of this.
