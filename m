@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regex-tui: 0.2.0 -> 0.6.0
-Date: Mon, 12 Jan 2026 22:32:05 +0000
-Message-ID: <463635.c3740817616@nixpkgs.nixlore.dev>
-In-Reply-To: <463635@nixpkgs.nixlore.dev>
-References: <463635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pytest-postgresql: 6.0.0 -> 7.0.2
+Date: Mon, 12 Jan 2026 22:39:48 +0000
+Message-ID: <464037.c3740839801@nixpkgs.nixlore.dev>
+In-Reply-To: <464037@nixpkgs.nixlore.dev>
+References: <464037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3740817616
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464037#issuecomment-3740839801
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works now!
-
-https://github.com/vitor-mariano/regex-tui/issues/7 can be closed?
+Rebased due to merge conflict.
