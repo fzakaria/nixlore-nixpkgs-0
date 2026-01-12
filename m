@@ -1,58 +1,123 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins: remove duplicate vscode-diff definition
-Date: Mon, 12 Jan 2026 21:39:53 +0000
-Message-ID: <479502.patch.9656e6dc48de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.codediff-nvim: rename from vscode-diff-nvim
+Date: Mon, 12 Jan 2026 21:39:54 +0000
+Message-ID: <479502.patch.8c95f0d91d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <479502@nixpkgs.nixlore.dev>
 References: <479502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479502/commits/9656e6dc48de59da8166b36ef502a845ca75f192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479502/commits/8c95f0d91d8ed637cb84f513d137bcfe437f2b44
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved to non-generated in https://github.com/NixOS/nixpkgs/pull/467493
-
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 13 -------------
- .../editors/vim/plugins/vim-plugin-names            |  1 -
- 2 files changed, 14 deletions(-)
+ .../editors/vim/plugins/aliases.nix           |  1 +
+ .../non-generated/codediff-nvim/default.nix   | 38 +++++++++++++++++++
+ .../vscode-diff-nvim/default.nix              | 38 -------------------
+ 3 files changed, 39 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
+ delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vscode-diff-nvim/default.nix
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 019d530e0096..a3fa360b46b1 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -22598,19 +22598,6 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
--  vscode-diff-nvim = buildVimPlugin {
--    pname = "vscode-diff.nvim";
--    version = "2.8.0-unstable-2026-01-10";
--    src = fetchFromGitHub {
--      owner = "esmuellert";
--      repo = "codediff.nvim";
--      rev = "5c52cdd4d007e72062cb0fd2fb398197b6d51040";
--      hash = "sha256-pGDjzwjz3OOpMOAJGR5oHAv/LBlUlbMbYGenvB8SNiU=";
--    };
--    meta.homepage = "https://github.com/esmuellert/codediff.nvim/";
--    meta.hydraPlatforms = [ ];
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index 1438014b4023..29a08524fedf 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -163,6 +163,7 @@ mapAliases (
+     vimproc = vimproc-vim;
+     vimshell = vimshell-vim;
+     vinegar = vim-vinegar;
++    vscode-diff-nvim = codediff-nvim; # Added 2026-01-12
+     watchdogs = vim-watchdogs;
+     WebAPI = webapi-vim;
+     wombat256 = wombat256-vim; # backwards compat, added 2015-7-8
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
+new file mode 100644
+index 000000000000..6433da6ef1e1
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/codediff-nvim/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  nix-update-script,
++  vimUtils,
++  vimPlugins,
++}:
++vimUtils.buildVimPlugin rec {
++  pname = "codediff.nvim";
++  version = "2.9.1";
++
++  src = fetchFromGitHub {
++    owner = "esmuellert";
++    repo = "codediff.nvim";
++    tag = "v${version}";
++    hash = "sha256-xIm3/Dxn77rRtUwaKE+3xed8Yyrfnte/aroRcgqiuXM=";
++  };
++
++  dependencies = [ vimPlugins.nui-nvim ];
++
++  nativeBuildInputs = [ cmake ];
++  dontUseCmakeConfigure = true;
++  buildPhase = ''
++    runHook preBuild
++    make
++    runHook postBuild
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "VSCode-style side-by-side diff rendering with two-tier highlighting (line + character level)";
++    homepage = "https://github.com/esmuellert/vscode-diff.nvim/";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vscode-diff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vscode-diff-nvim/default.nix
+deleted file mode 100644
+index 0cfedc682a49..000000000000
+--- a/pkgs/applications/editors/vim/plugins/non-generated/vscode-diff-nvim/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  cmake,
+-  fetchFromGitHub,
+-  nix-update-script,
+-  vimUtils,
+-  vimPlugins,
+-}:
+-vimUtils.buildVimPlugin rec {
+-  pname = "vscode-diff.nvim";
+-  version = "1.6.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "esmuellert";
+-    repo = "vscode-diff.nvim";
+-    tag = "v${version}";
+-    hash = "sha256-FyfVmxX40hAk1ch1PWtNi3FszAKfDk7XKEpnZfBw4I4=";
 -  };
 -
-   vscode-nvim = buildVimPlugin {
-     pname = "vscode.nvim";
-     version = "0-unstable-2025-12-03";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index d2e8b21a98f3..5f769dfd235c 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -246,7 +246,6 @@ https://github.com/ravitemer/codecompanion-history.nvim/,HEAD,
- https://github.com/franco-ruggeri/codecompanion-lualine.nvim/,HEAD,
- https://github.com/franco-ruggeri/codecompanion-spinner.nvim/,HEAD,
- https://github.com/olimorris/codecompanion.nvim/,HEAD,
--https://github.com/esmuellert/codediff.nvim/,HEAD,
- https://github.com/mrjones2014/codesettings.nvim/,HEAD,
- https://github.com/gorbit99/codewindow.nvim/,HEAD,
- https://github.com/metakirby5/codi.vim/,,
+-  dependencies = [ vimPlugins.nui-nvim ];
+-
+-  nativeBuildInputs = [ cmake ];
+-  dontUseCmakeConfigure = true;
+-  buildPhase = ''
+-    runHook preBuild
+-    make
+-    runHook postBuild
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "VSCode-style side-by-side diff rendering with two-tier highlighting (line + character level)";
+-    homepage = "https://github.com/esmuellert/vscode-diff.nvim/";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.all;
+-  };
+-}
