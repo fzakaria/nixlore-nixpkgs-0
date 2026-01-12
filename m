@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.auth0_auth0: 1.37.0 -> 1.38.0
-Date: Mon, 12 Jan 2026 11:17:50 +0000
-Message-ID: <479310.patch.f9aa979652e1@nixpkgs.nixlore.dev>
-In-Reply-To: <479310@nixpkgs.nixlore.dev>
-References: <479310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sea-orm-cli: 1.1.17 -> 1.1.19
+Date: Mon, 12 Jan 2026 11:18:48 +0000
+Message-ID: <479308.c3738058387@nixpkgs.nixlore.dev>
+In-Reply-To: <479308@nixpkgs.nixlore.dev>
+References: <479308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479310/commits/f9aa979652e1f2b572b70899ac6f62756fc0f462
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479308#issuecomment-3738058387
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 231b0df827de..46035acde341 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -73,11 +73,11 @@
-     "vendorHash": "sha256-gVzj5x95MNgCbxwqiqakrUnhF/x+vXnAurv4pUt8kV4="
-   },
-   "auth0_auth0": {
--    "hash": "sha256-NB8MRaj3O7Fb2xBYzYEEQ6+ZcibF4JHUQQz51ynUzlc=",
-+    "hash": "sha256-vk4GoCnXJ8Ep5/Y91npXogNcKqnchw+u0qH958+pCBw=",
-     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
-     "owner": "auth0",
-     "repo": "terraform-provider-auth0",
--    "rev": "v1.37.0",
-+    "rev": "v1.38.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-6GejDtQg8CJqyDPsB2dS8dtBZha/5TNH3XNECuCgJAw="
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479308`
+Commit: `a3806d5a9e8287910f54787ef5cd3d5a1a8a56fb`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sea-orm-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sea-orm-cli
