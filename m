@@ -1,15 +1,24 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.7.3851.66 -> 7.7.3851.67
-Date: Mon, 12 Jan 2026 14:46:56 +0000
-Message-ID: <479372.merged.1768229216@nixpkgs.nixlore.dev>
-In-Reply-To: <479372@nixpkgs.nixlore.dev>
-References: <479372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.7.3851.66 -> 7.7.3851.67
+Date: Mon, 12 Jan 2026 14:47:35 +0000
+Message-ID: <479375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479372
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d60081f8815c0766229d8adcc7afd8ec83e1dca.
+Bot-based backport to `release-25.11`, triggered by a label in #479372.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479375
+base-commit: 21909535a53b4173e59ee9d659f7b5c2935d5671
