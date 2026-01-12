@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] goperf: 0-unstable-2025-12-08 -> 0-unstable-2026-01-12
-Date: Mon, 12 Jan 2026 14:28:48 +0000
-Message-ID: <479367.patch.17b56b85b564@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.m2crypto: apply finalAttrs fix
+Date: Mon, 12 Jan 2026 14:28:49 +0000
+Message-ID: <479367.patch.478c84a529ce@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/17b56b85b564db8fa7a98427511550e5adf55c58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/478c84a529ce137cb1a3c5e137b02736b4a6096d
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goperf/package.nix | 8 ++++----
+ pkgs/development/python-modules/m2crypto/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
-index 70826ecf2f38..6f68a88fe2e5 100644
---- a/pkgs/by-name/go/goperf/package.nix
-+++ b/pkgs/by-name/go/goperf/package.nix
-@@ -9,15 +9,15 @@
+diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
+index 6adbd2e3e048..a00ef09608df 100644
+--- a/pkgs/development/python-modules/m2crypto/default.nix
++++ b/pkgs/development/python-modules/m2crypto/default.nix
+@@ -10,13 +10,13 @@
+   swig,
+ }:
  
- buildGoModule rec {
-   pname = "goperf";
--  version = "0-unstable-2025-12-08";
-+  version = "0-unstable-2026-01-12";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "m2crypto";
+   version = "0.45.1";
+   pyproject = true;
  
-   src = fetchgit {
-     url = "https://go.googlesource.com/perf";
--    rev = "04cf7a2dca90064b204731fae32fa4e221671c9a";
--    hash = "sha256-7xr7B+vTrOzhqGzi7EnAu+jUQcW2UGTBSmjSmGXYMyc=";
-+    rev = "5abaabe9f1bd66f90f8a5c17cb71183db0d81820";
-+    hash = "sha256-76fYE6cr2L9nTW9QA79GtHmuDy3bM85glVcy4gN94qk=";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-0PyBqIKO2/QwhDKzBAvwa7JrrZWruefUaQthGFUeduw=";
    };
  
--  vendorHash = "sha256-SUpRmnXbhXcrmQx08jaVIGNfoQUVCrusw7lJPv79wSU=";
-+  vendorHash = "sha256-bBL9YUwhnUWBnEykFoSoc7d8wOnEtfiF0aW5cqYzm5U=";
- 
-   passthru.updateScript = writeShellScript "update-goperf" ''
-     export UPDATE_NIX_ATTR_PATH=goperf
+@@ -47,8 +47,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python crypto and SSL toolkit";
+     homepage = "https://gitlab.com/m2crypto/m2crypto";
+-    changelog = "https://gitlab.com/m2crypto/m2crypto/-/blob/${version}/CHANGES";
++    changelog = "https://gitlab.com/m2crypto/m2crypto/-/blob/${finalAttrs.version}/CHANGES";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
