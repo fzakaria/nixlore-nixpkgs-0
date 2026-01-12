@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] c-ares: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:30 +0000
-Message-ID: <479415.patch.c029052d0355@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] c-blosc{,2}: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:31 +0000
+Message-ID: <479415.patch.4efd088a49d5@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/c029052d03554d4f859430bc3b006e1233cbba33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/4efd088a49d5657065bee2da3bfccd56b2dd4e76
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,291 +14,383 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../c-ares/fix-link-local-dns-servers.patch   | 50 ++++++++++++++
- pkgs/by-name/c-/c-ares/package.nix            | 67 +++++++++++++++++++
- pkgs/development/libraries/c-ares/default.nix | 67 -------------------
- .../c-ares/fix-link-local-dns-servers.patch   | 50 --------------
- pkgs/top-level/all-packages.nix               |  6 +-
- 5 files changed, 118 insertions(+), 122 deletions(-)
- create mode 100644 pkgs/by-name/c-/c-ares/fix-link-local-dns-servers.patch
- create mode 100644 pkgs/by-name/c-/c-ares/package.nix
- delete mode 100644 pkgs/development/libraries/c-ares/default.nix
- delete mode 100644 pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch
+ pkgs/by-name/c-/c-blosc/package.nix           | 82 +++++++++++++++++++
+ pkgs/by-name/c-/c-blosc2/package.nix          | 76 +++++++++++++++++
+ pkgs/development/libraries/c-blosc/1.nix      | 82 -------------------
+ pkgs/development/libraries/c-blosc/2.nix      | 76 -----------------
+ .../development/libraries/c-blosc/default.nix |  5 --
+ pkgs/top-level/all-packages.nix               |  5 --
+ 6 files changed, 158 insertions(+), 168 deletions(-)
+ create mode 100644 pkgs/by-name/c-/c-blosc/package.nix
+ create mode 100644 pkgs/by-name/c-/c-blosc2/package.nix
+ delete mode 100644 pkgs/development/libraries/c-blosc/1.nix
+ delete mode 100644 pkgs/development/libraries/c-blosc/2.nix
+ delete mode 100644 pkgs/development/libraries/c-blosc/default.nix
 
-diff --git a/pkgs/by-name/c-/c-ares/fix-link-local-dns-servers.patch b/pkgs/by-name/c-/c-ares/fix-link-local-dns-servers.patch
+diff --git a/pkgs/by-name/c-/c-blosc/package.nix b/pkgs/by-name/c-/c-blosc/package.nix
 new file mode 100644
-index 000000000000..07a5b5f2084c
+index 000000000000..a84969e2a80b
 --- /dev/null
-+++ b/pkgs/by-name/c-/c-ares/fix-link-local-dns-servers.patch
-@@ -0,0 +1,50 @@
-+From 0fbeb87f65ad9e9e6cead10d778291db71489f34 Mon Sep 17 00:00:00 2001
-+From: iucoen <68678186+iucoen@users.noreply.github.com>
-+Date: Thu, 5 Jun 2025 20:08:43 -0700
-+Subject: [PATCH] Fix IPv6 link-local nameservers in /etc/resolv.conf (#997)
-+
-+There are two issues that broke link-local nameservers in resolv.conf
-+1. channel->sock_funcs needs to be initialized before
-+ares_init_by_sysconfig()
-+2. The aif_nametoindex and aif_indextoname function pointers were not
-+initlized at all.
-+---
-+ src/lib/ares_init.c                 | 4 ++--
-+ src/lib/ares_set_socket_functions.c | 2 ++
-+ 2 files changed, 4 insertions(+), 2 deletions(-)
-+
-+diff --git a/src/lib/ares_init.c b/src/lib/ares_init.c
-+index ae78262a11..ce6181833c 100644
-+--- a/src/lib/ares_init.c
-++++ b/src/lib/ares_init.c
-+@@ -271,6 +271,8 @@ int ares_init_options(ares_channel_t           **channelptr,
-+     goto done;
-+   }
-+ 
-++  ares_set_socket_functions_def(channel);
-++
-+   /* Initialize Server List */
-+   channel->servers =
-+     ares_slist_create(channel->rand_state, server_sort_cb, server_destroy_cb);
-+@@ -346,8 +348,6 @@ int ares_init_options(ares_channel_t           **channelptr,
-+     goto done;
-+   }
-+ 
-+-  ares_set_socket_functions_def(channel);
-+-
-+   /* Initialize the event thread */
-+   if (channel->optmask & ARES_OPT_EVENT_THREAD) {
-+     ares_event_thread_t *e = NULL;
-+diff --git a/src/lib/ares_set_socket_functions.c b/src/lib/ares_set_socket_functions.c
-+index cfe434327d..9994e81df5 100644
-+--- a/src/lib/ares_set_socket_functions.c
-++++ b/src/lib/ares_set_socket_functions.c
-+@@ -127,6 +127,8 @@ ares_status_t
-+     channel->sock_funcs.asendto      = funcs->asendto;
-+     channel->sock_funcs.agetsockname = funcs->agetsockname;
-+     channel->sock_funcs.abind        = funcs->abind;
-++    channel->sock_funcs.aif_nametoindex = funcs->aif_nametoindex;
-++    channel->sock_funcs.aif_indextoname = funcs->aif_indextoname;
-+   }
-+ 
-+   /* Implement newer versions here ...*/
-\ No newline at end of file
-diff --git a/pkgs/by-name/c-/c-ares/package.nix b/pkgs/by-name/c-/c-ares/package.nix
-new file mode 100644
-index 000000000000..46c34d0db20a
---- /dev/null
-+++ b/pkgs/by-name/c-/c-ares/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/c-/c-blosc/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
-+  updateAutotoolsGnuConfigScriptsHook,
-+  withCMake ? true,
++  fetchFromGitHub,
++  fetchpatch,
 +  cmake,
++  testers,
 +
-+  # sensitive downstream packages
-+  curl,
-+  grpc, # consumes cmake config
++  static ? stdenv.hostPlatform.isStatic,
++
++  lz4,
++  zlib,
++  zstd,
 +}:
 +
-+# Note: this package is used for bootstrapping fetchurl, and thus
-+# cannot use fetchpatch! All mutable patches (generated by GitHub or
-+# cgit) that are needed here should be included directly in Nixpkgs as
-+# files.
++stdenv.mkDerivation (finalAttrs: {
++  pname = "c-blosc";
++  version = "1.21.6";
 +
-+stdenv.mkDerivation rec {
-+  pname = "c-ares";
-+  version = "1.34.5";
-+
-+  src = fetchurl {
-+    # Note: tag name varies in some versions, e.g. v1.30.0, c-ares-1_17_0.
-+    url = "https://github.com/c-ares/c-ares/releases/download/v${version}/c-ares-${version}.tar.gz";
-+    hash = "sha256-fZNXkOmvCBwlxJX9E8LPzaR5KYNBjpY1jvbnMg7gY0Y=";
++  src = fetchFromGitHub {
++    owner = "Blosc";
++    repo = "c-blosc";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-YelKkEXAh27J0Mq1BExGuKNCYBgJCc3nwmmWLr4ZfVI=";
 +  };
 +
 +  patches = [
-+    # Fix being unable to use Ipv6 link-local DNS servers. See: https://github.com/c-ares/c-ares/pull/997.
-+    ./fix-link-local-dns-servers.patch
++    # backport patch for cmake 4 compatibility
++    (fetchpatch {
++      url = "https://github.com/Blosc/c-blosc/commit/051b9d2cb9437e375dead8574f66d80ebce47bee.patch?full_index=1";
++      hash = "sha256-90dUd8KQqq+uVbngfoKF45rmFxbLVVgZjg0Xfc/vpcc=";
++    })
++    # backport patch for gcc 15 compatibility
++    (fetchpatch {
++      url = "https://github.com/Blosc/c-blosc/commit/774f6a0ebaa0c617f7f13ccf6bc89d17eba04654.patch?full_index=1";
++      hash = "sha256-C5nwMXjmlxkBvN1/4fuGTgFANqTD/+ikxYPLo1fwm6Q=";
++    })
 +  ];
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ];
-+
-+  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ] ++ lib.optionals withCMake [ cmake ];
-+
-+  cmakeFlags =
-+    [ ]
-+    ++ lib.optionals stdenv.hostPlatform.isStatic [
-+      "-DCARES_SHARED=OFF"
-+      "-DCARES_STATIC=ON"
-+    ];
-+
-+  enableParallelBuilding = true;
-+
-+  passthru.tests = {
-+    inherit grpc;
-+    curl = (curl.override { c-aresSupport = true; }).tests.withCheck;
-+  };
-+
-+  preFixup = lib.optionalString withCMake ''
-+    substituteInPlace $out/lib/pkgconfig/libcares.pc --replace-fail \''${prefix}/ ""
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  postPatch = ''
++    sed -i -E \
++      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
++      blosc.pc.in
 +  '';
 +
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    lz4
++    zlib
++    zstd
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
++    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
++
++    "-DPREFER_EXTERNAL_LZ4=ON"
++    "-DPREFER_EXTERNAL_ZLIB=ON"
++    "-DPREFER_EXTERNAL_ZSTD=ON"
++
++    "-DBUILD_EXAMPLES=OFF"
++    "-DBUILD_BENCHMARKS=OFF"
++    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
++  ];
++
++  doCheck = !static;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
 +  meta = {
-+    description = "C library for asynchronous DNS requests";
-+    homepage = "https://c-ares.haxx.se";
-+    changelog = "https://c-ares.org/changelog.html#${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    license = lib.licenses.mit;
++    description = "Blocking, shuffling and loss-less compression library";
++    homepage = "https://www.blosc.org";
++    changelog = "https://github.com/Blosc/c-blosc/releases/tag/v${finalAttrs.version}";
++    pkgConfigModules = [ "blosc" ];
++    license = lib.licenses.bsd3;
 +    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ris ];
 +  };
-+}
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
++})
+diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
+new file mode 100644
+index 000000000000..71c9e37e8b17
+--- /dev/null
++++ b/pkgs/by-name/c-/c-blosc2/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  testers,
++
++  static ? stdenv.hostPlatform.isStatic,
++
++  lz4,
++  zlib-ng,
++  zstd,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "c-blosc2";
++  version = "2.22.0";
++
++  src = fetchFromGitHub {
++    owner = "Blosc";
++    repo = "c-blosc2";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-0eB+8zSlKCuHK1J2HlBUmWEJumAXSV2xnYMvnFud75A=";
++  };
++
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  postPatch = ''
++    sed -i -E \
++      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
++      blosc2.pc.in
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  propagatedBuildInputs = [
++    lz4
++    zlib-ng
++    zstd
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
++    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
++
++    "-DPREFER_EXTERNAL_LZ4=ON"
++    "-DPREFER_EXTERNAL_ZLIB=ON"
++    "-DPREFER_EXTERNAL_ZSTD=ON"
++
++    "-DBUILD_EXAMPLES=OFF"
++    "-DBUILD_BENCHMARKS=OFF"
++    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
++  ];
++
++  doCheck = !static;
++  # possibly https://github.com/Blosc/c-blosc2/issues/432
++  enableParallelChecking = false;
++
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "Blosc2" ];
++      package = finalAttrs.finalPackage;
++    };
++  };
++
++  meta = {
++    description = "Fast, compressed, persistent binary data store library for C";
++    homepage = "https://www.blosc.org";
++    changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${finalAttrs.version}";
++    pkgConfigModules = [ "blosc2" ];
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ris ];
++  };
++})
+diff --git a/pkgs/development/libraries/c-blosc/1.nix b/pkgs/development/libraries/c-blosc/1.nix
 deleted file mode 100644
-index 46c34d0db20a..000000000000
---- a/pkgs/development/libraries/c-ares/default.nix
+index a84969e2a80b..000000000000
+--- a/pkgs/development/libraries/c-blosc/1.nix
 +++ /dev/null
-@@ -1,67 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
--  updateAutotoolsGnuConfigScriptsHook,
--  withCMake ? true,
+-  fetchFromGitHub,
+-  fetchpatch,
 -  cmake,
+-  testers,
 -
--  # sensitive downstream packages
--  curl,
--  grpc, # consumes cmake config
+-  static ? stdenv.hostPlatform.isStatic,
+-
+-  lz4,
+-  zlib,
+-  zstd,
 -}:
 -
--# Note: this package is used for bootstrapping fetchurl, and thus
--# cannot use fetchpatch! All mutable patches (generated by GitHub or
--# cgit) that are needed here should be included directly in Nixpkgs as
--# files.
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "c-blosc";
+-  version = "1.21.6";
 -
--stdenv.mkDerivation rec {
--  pname = "c-ares";
--  version = "1.34.5";
--
--  src = fetchurl {
--    # Note: tag name varies in some versions, e.g. v1.30.0, c-ares-1_17_0.
--    url = "https://github.com/c-ares/c-ares/releases/download/v${version}/c-ares-${version}.tar.gz";
--    hash = "sha256-fZNXkOmvCBwlxJX9E8LPzaR5KYNBjpY1jvbnMg7gY0Y=";
+-  src = fetchFromGitHub {
+-    owner = "Blosc";
+-    repo = "c-blosc";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-YelKkEXAh27J0Mq1BExGuKNCYBgJCc3nwmmWLr4ZfVI=";
 -  };
 -
 -  patches = [
--    # Fix being unable to use Ipv6 link-local DNS servers. See: https://github.com/c-ares/c-ares/pull/997.
--    ./fix-link-local-dns-servers.patch
+-    # backport patch for cmake 4 compatibility
+-    (fetchpatch {
+-      url = "https://github.com/Blosc/c-blosc/commit/051b9d2cb9437e375dead8574f66d80ebce47bee.patch?full_index=1";
+-      hash = "sha256-90dUd8KQqq+uVbngfoKF45rmFxbLVVgZjg0Xfc/vpcc=";
+-    })
+-    # backport patch for gcc 15 compatibility
+-    (fetchpatch {
+-      url = "https://github.com/Blosc/c-blosc/commit/774f6a0ebaa0c617f7f13ccf6bc89d17eba04654.patch?full_index=1";
+-      hash = "sha256-C5nwMXjmlxkBvN1/4fuGTgFANqTD/+ikxYPLo1fwm6Q=";
+-    })
 -  ];
 -
--  outputs = [
--    "out"
--    "dev"
--    "man"
--  ];
--
--  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ] ++ lib.optionals withCMake [ cmake ];
--
--  cmakeFlags =
--    [ ]
--    ++ lib.optionals stdenv.hostPlatform.isStatic [
--      "-DCARES_SHARED=OFF"
--      "-DCARES_STATIC=ON"
--    ];
--
--  enableParallelBuilding = true;
--
--  passthru.tests = {
--    inherit grpc;
--    curl = (curl.override { c-aresSupport = true; }).tests.withCheck;
--  };
--
--  preFixup = lib.optionalString withCMake ''
--    substituteInPlace $out/lib/pkgconfig/libcares.pc --replace-fail \''${prefix}/ ""
+-  # https://github.com/NixOS/nixpkgs/issues/144170
+-  postPatch = ''
+-    sed -i -E \
+-      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
+-      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
+-      blosc.pc.in
 -  '';
 -
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [
+-    lz4
+-    zlib
+-    zstd
+-  ];
+-
+-  cmakeFlags = [
+-    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
+-    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
+-
+-    "-DPREFER_EXTERNAL_LZ4=ON"
+-    "-DPREFER_EXTERNAL_ZLIB=ON"
+-    "-DPREFER_EXTERNAL_ZSTD=ON"
+-
+-    "-DBUILD_EXAMPLES=OFF"
+-    "-DBUILD_BENCHMARKS=OFF"
+-    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+-  ];
+-
+-  doCheck = !static;
+-
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-
 -  meta = {
--    description = "C library for asynchronous DNS requests";
--    homepage = "https://c-ares.haxx.se";
--    changelog = "https://c-ares.org/changelog.html#${lib.replaceStrings [ "." ] [ "_" ] version}";
--    license = lib.licenses.mit;
+-    description = "Blocking, shuffling and loss-less compression library";
+-    homepage = "https://www.blosc.org";
+-    changelog = "https://github.com/Blosc/c-blosc/releases/tag/v${finalAttrs.version}";
+-    pkgConfigModules = [ "blosc" ];
+-    license = lib.licenses.bsd3;
 -    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ ris ];
 -  };
--}
-diff --git a/pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch b/pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch
+-})
+diff --git a/pkgs/development/libraries/c-blosc/2.nix b/pkgs/development/libraries/c-blosc/2.nix
 deleted file mode 100644
-index 07a5b5f2084c..000000000000
---- a/pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch
+index 71c9e37e8b17..000000000000
+--- a/pkgs/development/libraries/c-blosc/2.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
--From 0fbeb87f65ad9e9e6cead10d778291db71489f34 Mon Sep 17 00:00:00 2001
--From: iucoen <68678186+iucoen@users.noreply.github.com>
--Date: Thu, 5 Jun 2025 20:08:43 -0700
--Subject: [PATCH] Fix IPv6 link-local nameservers in /etc/resolv.conf (#997)
+@@ -1,76 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  testers,
 -
--There are two issues that broke link-local nameservers in resolv.conf
--1. channel->sock_funcs needs to be initialized before
--ares_init_by_sysconfig()
--2. The aif_nametoindex and aif_indextoname function pointers were not
--initlized at all.
-----
-- src/lib/ares_init.c                 | 4 ++--
-- src/lib/ares_set_socket_functions.c | 2 ++
-- 2 files changed, 4 insertions(+), 2 deletions(-)
+-  static ? stdenv.hostPlatform.isStatic,
 -
--diff --git a/src/lib/ares_init.c b/src/lib/ares_init.c
--index ae78262a11..ce6181833c 100644
----- a/src/lib/ares_init.c
--+++ b/src/lib/ares_init.c
--@@ -271,6 +271,8 @@ int ares_init_options(ares_channel_t           **channelptr,
--     goto done;
--   }
-- 
--+  ares_set_socket_functions_def(channel);
--+
--   /* Initialize Server List */
--   channel->servers =
--     ares_slist_create(channel->rand_state, server_sort_cb, server_destroy_cb);
--@@ -346,8 +348,6 @@ int ares_init_options(ares_channel_t           **channelptr,
--     goto done;
--   }
-- 
---  ares_set_socket_functions_def(channel);
---
--   /* Initialize the event thread */
--   if (channel->optmask & ARES_OPT_EVENT_THREAD) {
--     ares_event_thread_t *e = NULL;
--diff --git a/src/lib/ares_set_socket_functions.c b/src/lib/ares_set_socket_functions.c
--index cfe434327d..9994e81df5 100644
----- a/src/lib/ares_set_socket_functions.c
--+++ b/src/lib/ares_set_socket_functions.c
--@@ -127,6 +127,8 @@ ares_status_t
--     channel->sock_funcs.asendto      = funcs->asendto;
--     channel->sock_funcs.agetsockname = funcs->agetsockname;
--     channel->sock_funcs.abind        = funcs->abind;
--+    channel->sock_funcs.aif_nametoindex = funcs->aif_nametoindex;
--+    channel->sock_funcs.aif_indextoname = funcs->aif_indextoname;
--   }
-- 
--   /* Implement newer versions here ...*/
-\ No newline at end of file
+-  lz4,
+-  zlib-ng,
+-  zstd,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "c-blosc2";
+-  version = "2.22.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Blosc";
+-    repo = "c-blosc2";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-0eB+8zSlKCuHK1J2HlBUmWEJumAXSV2xnYMvnFud75A=";
+-  };
+-
+-  # https://github.com/NixOS/nixpkgs/issues/144170
+-  postPatch = ''
+-    sed -i -E \
+-      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
+-      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
+-      blosc2.pc.in
+-  '';
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  propagatedBuildInputs = [
+-    lz4
+-    zlib-ng
+-    zstd
+-  ];
+-
+-  cmakeFlags = [
+-    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
+-    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
+-
+-    "-DPREFER_EXTERNAL_LZ4=ON"
+-    "-DPREFER_EXTERNAL_ZLIB=ON"
+-    "-DPREFER_EXTERNAL_ZSTD=ON"
+-
+-    "-DBUILD_EXAMPLES=OFF"
+-    "-DBUILD_BENCHMARKS=OFF"
+-    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+-  ];
+-
+-  doCheck = !static;
+-  # possibly https://github.com/Blosc/c-blosc2/issues/432
+-  enableParallelChecking = false;
+-
+-  passthru.tests = {
+-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-    cmake-config = testers.hasCmakeConfigModules {
+-      moduleNames = [ "Blosc2" ];
+-      package = finalAttrs.finalPackage;
+-    };
+-  };
+-
+-  meta = {
+-    description = "Fast, compressed, persistent binary data store library for C";
+-    homepage = "https://www.blosc.org";
+-    changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${finalAttrs.version}";
+-    pkgConfigModules = [ "blosc2" ];
+-    license = lib.licenses.bsd3;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ ris ];
+-  };
+-})
+diff --git a/pkgs/development/libraries/c-blosc/default.nix b/pkgs/development/libraries/c-blosc/default.nix
+deleted file mode 100644
+index f5281cf832ab..000000000000
+--- a/pkgs/development/libraries/c-blosc/default.nix
++++ /dev/null
+@@ -1,5 +0,0 @@
+-{ callPackage }:
+-{
+-  c-blosc = callPackage ./1.nix { };
+-  c-blosc2 = callPackage ./2.nix { };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d634d335cf54..c58d7808fb60 100644
+index c58d7808fb60..2ee0cd31a74e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6626,11 +6626,7 @@ with pkgs;
+@@ -6628,11 +6628,6 @@ with pkgs;
  
-   botanEsdm = botan3.override { withEsdm = true; };
+   c-aresMinimal = callPackage ../by-name/c-/c-ares/package.nix { withCMake = false; };
  
--  c-ares = callPackage ../development/libraries/c-ares { };
+-  inherit (callPackages ../development/libraries/c-blosc { })
+-    c-blosc
+-    c-blosc2
+-    ;
 -
--  c-aresMinimal = callPackage ../development/libraries/c-ares {
--    withCMake = false;
--  };
-+  c-aresMinimal = callPackage ../by-name/c-/c-ares/package.nix { withCMake = false; };
+   niv = lib.getBin (haskell.lib.compose.justStaticExecutables haskellPackages.niv);
  
-   inherit (callPackages ../development/libraries/c-blosc { })
-     c-blosc
+   ormolu = lib.getBin (haskell.lib.compose.justStaticExecutables haskellPackages.ormolu);
