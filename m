@@ -1,39 +1,27 @@
-From: "Pui Yong Qing" <puiyongqing@gmail.com>
+From: "flowerysong" <flowerysong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bilibili-tui: add update script
-Date: Mon, 12 Jan 2026 17:01:13 +0000
-Message-ID: <479422.patch.87263f34a8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <479422@nixpkgs.nixlore.dev>
-References: <479422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
+Date: Mon, 12 Jan 2026 17:02:30 +0000
+Message-ID: <479404.rc2683132546@nixpkgs.nixlore.dev>
+In-Reply-To: <479404.patch.95f3d6da26f2@nixpkgs.nixlore.dev>
+References: <479404@nixpkgs.nixlore.dev> <479404.patch.95f3d6da26f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479422/commits/87263f34a8c3978b12e9c74e9ad9800209af425c
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#discussion_r2683132546
+X-GitHub-Login: flowerysong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bilibili-tui/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/op/openarc/package.nix b/pkgs/by-name/op/openarc/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +      }
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/flowerysong/OpenARC";
+> +    description = "Open source library and filter for adding Authenticated Received Chain (ARC) support (RFC 8617) to email messages";
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +    license = lib.licenses.bsd2;
 
-diff --git a/pkgs/by-name/bi/bilibili-tui/package.nix b/pkgs/by-name/bi/bilibili-tui/package.nix
-index 053bd78bf1ff..c582a809336d 100644
---- a/pkgs/by-name/bi/bilibili-tui/package.nix
-+++ b/pkgs/by-name/bi/bilibili-tui/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  nix-update-script,
-   stdenv,
-   pkg-config,
-   makeWrapper,
-@@ -41,6 +42,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       }
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Terminal user interface (TUI) client for Bilibili";
-     homepage = "https://maredevi.moe/projects/bilibili-tui/";
+I don't know how pedantic nixpkgs is about license metadata, but because of the history of the software significant portions of the code are under the Sendmail Open Source License.
