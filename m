@@ -1,32 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ipython: 9.7.0 -> 9.9.0
-Date: Mon, 12 Jan 2026 17:06:18 +0000
-Message-ID: <477880.c3739576559@nixpkgs.nixlore.dev>
-In-Reply-To: <477880@nixpkgs.nixlore.dev>
-References: <477880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: enable strictDeps by default
+Date: Mon, 12 Jan 2026 17:07:38 +0000
+Message-ID: <478031.rc2683149548@nixpkgs.nixlore.dev>
+In-Reply-To: <478031.rc2680506825@nixpkgs.nixlore.dev>
+References: <478031@nixpkgs.nixlore.dev> <478031.rc2680506825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477880#issuecomment-3739576559
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478031#discussion_r2683149548
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim-clap/default.nix
+> @@ -33,6 +33,8 @@ let
+>      pname = "maple";
+>      inherit version src meta;
+>  
+> +    strictDeps = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 477880 --package python314Packages.ipython --package python3Packages.ipython`
-Commit: `6711f54cecb9d2aae31d2ecd3b858b9f9ffd6668`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python314Packages.ipython
-- python314Packages.ipython.dist (python314Packages.ipython.dist.dist, python314Packages.ipython.dist.man)
-- python314Packages.ipython.man (python314Packages.ipython.man.dist, python314Packages.ipython.man.man)
-- python3Packages.ipython
-- python3Packages.ipython.dist (python3Packages.ipython.dist.dist, python3Packages.ipython.dist.man)
-- python3Packages.ipython.man (python3Packages.ipython.man.dist, python3Packages.ipython.man.man)
+I think those are self-explanatory: without the flag it wouldnt build. I could ping the maintainers of d-seams and olympus but when they care about cross they shall realize the issue .
+I've removed the strictDeps I had initally added to pacakges broken on master. Most of the added strictDeps = false are for lua/vim packages, for which I think the team is aware. I plan to fix some of these myself (rest-nvim ).
