@@ -1,37 +1,17 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 1.1.11 -> 1.1.14
-Date: Mon, 12 Jan 2026 09:29:30 +0000
-Message-ID: <479291.patch.e8d701f410c1@nixpkgs.nixlore.dev>
-In-Reply-To: <479291@nixpkgs.nixlore.dev>
-References: <479291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] harfbuzz: apply patch for CVE-2026-22693
+Date: Mon, 12 Jan 2026 09:31:22 +0000
+Message-ID: <479287.c3737624978@nixpkgs.nixlore.dev>
+In-Reply-To: <479287@nixpkgs.nixlore.dev>
+References: <479287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479291/commits/e8d701f410c1e02096c0adf3137a77052f28361d
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479287#issuecomment-3737624978
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Building this PR at the moment causes a rebuild of python on my host, it will take a while to verify it. It can be merged though, as the patch itself does not seem to be version specific (25.11 is on 12.1.0 and the original PR was against 12.3.0).
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index d88772d19622..fe31e9ff9243 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -14,12 +14,12 @@
- }:
- let
-   pname = "opencode";
--  version = "1.1.11";
-+  version = "1.1.14";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${version}";
--    hash = "sha256-PZB9XsuUr8EzXDhlzM3tKANFAXc19RheIyxSXjLuZrM=";
-+    hash = "sha256-B0NkJ4HSxgdjBuydvjcNcoaW5WIYcuKV8qHYapAaDmU=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+Edit: build failed as an intermediate dependency did not want to build. I will wait on hydra to build this
