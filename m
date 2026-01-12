@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stel Clementine" <dev@stelclementine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tlp: add missing runtime dependency usbutils (#423866)
-Date: Mon, 12 Jan 2026 15:42:40 +0000
-Message-ID: <479395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlp: add missing runtime dependency usbutils (#423866)
+Date: Mon, 12 Jan 2026 15:42:41 +0000
+Message-ID: <479395.patch.10813d98359c@nixpkgs.nixlore.dev>
+In-Reply-To: <479395@nixpkgs.nixlore.dev>
+References: <479395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479395/commits/10813d98359c6659ce106b36aeecc240b833504c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #423868.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dfb143ed84e029c8300e586c412f9bfb4f9659de)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479395
-base-commit: c94b6362858b1806c0b6fca7f58f366d2d7aca9b
+ pkgs/tools/misc/tlp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index d89d12f1b735..0b84d03b2a4f 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -19,6 +19,7 @@
+   smartmontools,
+   systemd,
+   udevCheckHook,
++  usbutils,
+   util-linux,
+   x86_energy_perf_policy,
+   # RDW only works with NetworkManager, and thus is optional with default off
+@@ -103,6 +104,7 @@ stdenv.mkDerivation rec {
+           perl
+           smartmontools
+           systemd
++          usbutils
+           util-linux
+         ]
+         ++ lib.optional enableRDW networkmanager
