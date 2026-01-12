@@ -1,17 +1,16 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: fix build/host platform cross-compilation
-Date: Mon, 12 Jan 2026 12:02:42 +0000
-Message-ID: <479317.c3738229549@nixpkgs.nixlore.dev>
-In-Reply-To: <479317@nixpkgs.nixlore.dev>
-References: <479317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.22.5 -> 0.24.4 and use `ripgrep` from nixpkgs
+Date: Mon, 12 Jan 2026 12:03:36 +0000
+Message-ID: <479314.c3738232861@nixpkgs.nixlore.dev>
+In-Reply-To: <479314@nixpkgs.nixlore.dev>
+References: <479314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479317#issuecomment-3738229549
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314#issuecomment-3738232861
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting "illegal instruction" errors while trying to build for "zen2" host on "x86_64-v1" build platform.
-
-[out.log](https://github.com/user-attachments/files/24563235/out.log)
+The install check for `gemini-cli-bin` on `x86_64-darwin` has been failing in `nixpkgs-review` since 2025-11-23 due to a `sysctl` invocation error.
+I will proceed with this PR for now and would appreciate any help in identifying a fix for this issue.
