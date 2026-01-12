@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Panakotta00" <Panakotta00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2026-01-04 -> 0-unstable-2026-01-10
-Date: Mon, 12 Jan 2026 01:26:11 +0000
-Message-ID: <479202.patch.7c079a49620c@nixpkgs.nixlore.dev>
-In-Reply-To: <479202@nixpkgs.nixlore.dev>
-References: <479202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] magicq: init at 1.9.7.3
+Date: Mon, 12 Jan 2026 01:31:00 +0000
+Message-ID: <479203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479202/commits/7c079a49620c1d183a8e2e2c8d4f049378f19cb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479203
+X-GitHub-Login: Panakotta00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# Description
+Adds MagicQ by ChamSys Ltd. to nixpkgs.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index 5d7c6373ae21..a0eb9af8c041 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2026-01-04";
-+  version = "0-unstable-2026-01-10";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "6c0aff3a28b8c1ee97e1346d0b2404179ce5e5c0";
--    hash = "sha256-X/d3qGpdTJx7r6qtW2P/l7COMsv4oJ1nqjZC0QRLYiQ=";
-+    rev = "3f3b353350aae4f9584070c793bf19983886d910";
-+    hash = "sha256-VFAs6bmMWRn737nfRd98vcFJkVQ6Z580COUmgl2aOY0=";
-     fetchSubmodules = true;
-   };
- 
+Repackages the from the developer provided .deb file.
+
+MagicQ Homepage: https://chamsyslighting.com/product/magicq-software/
+
+The licensing scheme is unclear but probably full copyright by ChamSys Ltd. and all rights reserved for ChamSys Ltd.
+
+I'm unsure about the Qt5 setup. I don't know how to fix the Qt Platform Plugin issue. I only got it working using a wrapper that configures the necessary environment variables.
+
+The wrapper also specifies a certain working directory. This is required by MagicQ to function properly.
+I have also manually overwritten a .desktop file as the in the .deb file provided ones appear to not work properly (tested with ulauncher).
+
+I'm also unsure about any ChamSys specific drivers, I've used and tested it as pure PC application (on laptop using touchscreen) and with Art-Net output.
+
+# Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479203
+base-commit: e76049af8d47ae26ad53d1068d1caa5f8ab2cf79
