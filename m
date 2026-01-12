@@ -1,37 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiance-vj: init at 0.7.1
-Date: Mon, 12 Jan 2026 00:58:34 +0000
-Message-ID: <478461.c3736569724@nixpkgs.nixlore.dev>
-In-Reply-To: <478461@nixpkgs.nixlore.dev>
-References: <478461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vinegar: 1.8.1 -> 1.9.3
+Date: Mon, 12 Jan 2026 01:12:58 +0000
+Message-ID: <478101.c3736587256@nixpkgs.nixlore.dev>
+In-Reply-To: <478101@nixpkgs.nixlore.dev>
+References: <478101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478461#issuecomment-3736569724
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478101#issuecomment-3736587256
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 478461`
-Commit: [`6a7bd4c25269e0844e7edbea9939392f8ea3f286`](https://github.com/NixOS/nixpkgs/commit/6a7bd4c25269e0844e7edbea9939392f8ea3f286) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a7bd4c25269e0844e7edbea9939392f8ea3f286..pull/478461/head))
-Merge: [`bcfdfa38939213924898505ea770034ad8d673e2`](https://github.com/NixOS/nixpkgs/commit/bcfdfa38939213924898505ea770034ad8d673e2)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20904751669
+Command: `nixpkgs-review pr 478101`
+Commit: `2826676309a0411e4b7f1591cd16a9d3cc6e554b`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- radiance-vj
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- radiance-vj
+- vinegar
