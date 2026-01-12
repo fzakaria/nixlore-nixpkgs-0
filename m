@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqlgen: Fix Package Description
-Date: Mon, 12 Jan 2026 09:03:59 +0000
-Message-ID: <479286.c3737503854@nixpkgs.nixlore.dev>
-In-Reply-To: <479286@nixpkgs.nixlore.dev>
-References: <479286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-async-path: 0-unstable-2026-01-05 -> 0-unstable-2026-01-09
+Date: Mon, 12 Jan 2026 09:05:04 +0000
+Message-ID: <479256.r3649749182@nixpkgs.nixlore.dev>
+In-Reply-To: <479256@nixpkgs.nixlore.dev>
+References: <479256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479286#issuecomment-3737503854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479256#pullrequestreview-3649749182
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skowalak wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: skowalak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: skowalak is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
