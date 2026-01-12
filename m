@@ -1,17 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "karol-broda" <karol-broda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlmmj: 1.5.0 -> 1.8.0
-Date: Mon, 12 Jan 2026 21:02:38 +0000
-Message-ID: <479444.r3652732298@nixpkgs.nixlore.dev>
-In-Reply-To: <479444@nixpkgs.nixlore.dev>
-References: <479444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Mon, 12 Jan 2026 21:03:30 +0000
+Message-ID: <479368.rc2683901895@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.rc2683859810@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.rc2683859810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479444#pullrequestreview-3652732298
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2683901895
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  glib,
+> +  webkitgtk_4_1,
+> +  xdg-utils,
+> +}:
+> +
+> +let
+> +  version = "2026.01.12.e43ec47";
+> +  versionHyphenated = "2026.01.12-e43ec47";
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+wouldnt that replace all dots? resulting in 2026-01-12-e43ec47 instead of 2026.01.12-e43ec47? keeping them as two explicit strings is cleaner i think
