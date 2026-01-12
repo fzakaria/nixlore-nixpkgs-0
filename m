@@ -1,38 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] firefox-esr-140-unwrapped: 140.6.0esr -> 140.7.0esr
-Date: Mon, 12 Jan 2026 18:30:26 +0000
-Message-ID: <479443.patch.ff569056c94a@nixpkgs.nixlore.dev>
-In-Reply-To: <479443@nixpkgs.nixlore.dev>
-References: <479443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] assetripper: 1.3.0 -> 1.3.9
+Date: Mon, 12 Jan 2026 18:32:08 +0000
+Message-ID: <479399.c3739924580@nixpkgs.nixlore.dev>
+In-Reply-To: <479399@nixpkgs.nixlore.dev>
+References: <479399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479443/commits/ff569056c94aa76d8d1f88cffe9a0213539f078e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479399#issuecomment-3739924580
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.7.0/releasenotes/
-(cherry picked from commit 7b844ac9ea96edc89f344acd281f4060e285c0be)
----
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index dc3272612321..3f0dcb615d4e 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.6.0esr";
-+  version = "140.7.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "ed66657bd4b2d94791892261d7c0c0d950b4f630d12ab28a777d93393427451a9aa125e5a01ee15f2ac0ff378d0be074a08583dcffd35609112ba4e6f9ada798";
-+    sha512 = "7781b1e203130c1cdf2a0c2ecb05a9cfa824c75d467e7faca78b66bd5568c821324112aecb774883d9f447af7fa4ade36488ff1017255af5510c8f641990e472";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479399`
+Commit: [`a5596aeb7ab60fbb326c5bddd225296c4aa34584`](https://github.com/NixOS/nixpkgs/commit/a5596aeb7ab60fbb326c5bddd225296c4aa34584) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5596aeb7ab60fbb326c5bddd225296c4aa34584..pull/479399/head))
+Merge: [`c1d30677a79564228c2f4107de61f9c945445b4b`](https://github.com/NixOS/nixpkgs/commit/c1d30677a79564228c2f4107de61f9c945445b4b)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/20930091794
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- assetripper
