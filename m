@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hier-config: 3.3.0 -> 3.4.0
-Date: Mon, 12 Jan 2026 22:34:29 +0000
-Message-ID: <479511.patch.4e22c1cc9990@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.hier-config: migrate to finalAttrs
+Date: Mon, 12 Jan 2026 22:34:30 +0000
+Message-ID: <479511.patch.7f270a4e74c5@nixpkgs.nixlore.dev>
 In-Reply-To: <479511@nixpkgs.nixlore.dev>
 References: <479511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479511/commits/4e22c1cc99907cce679dbc983eea4c8c54b7dca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479511/commits/7f270a4e74c5847704afd77a571a705618c95eeb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hier-config/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hier-config/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hier-config/default.nix b/pkgs/development/python-modules/hier-config/default.nix
-index 196dbda6b7e2..032dd53adfe5 100644
+index 032dd53adfe5..2f0af23cf0df 100644
 --- a/pkgs/development/python-modules/hier-config/default.nix
 +++ b/pkgs/development/python-modules/hier-config/default.nix
-@@ -10,14 +10,14 @@
+@@ -8,7 +8,7 @@
+   pyyaml,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "hier-config";
--  version = "3.3.0";
-+  version = "3.4.0";
+   version = "3.4.0";
    pyproject = true;
- 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "netdevops";
      repo = "hier_config";
-     tag = "v${version}";
--    hash = "sha256-rIZ87jzpvSluDo+g3a2aHSmD7JXbZFHa7tvHePUwboI=";
-+    hash = "sha256-Q360VBd7r0URu3zTgnrPL9NaasJQnKaIGDc9KjLJMyI=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Q360VBd7r0URu3zTgnrPL9NaasJQnKaIGDc9KjLJMyI=";
    };
  
-   build-system = [ poetry-core ];
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to handle hierarchical configurations";
+     homepage = "https://github.com/netdevops/hier_config";
+-    changelog = "https://github.com/netdevops/hier_config/releases/tag/v${src.tag}";
++    changelog = "https://github.com/netdevops/hier_config/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
