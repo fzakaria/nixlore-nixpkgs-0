@@ -1,15 +1,15 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: 0.6.0 -> 0.7.2
-Date: Mon, 12 Jan 2026 23:34:13 +0000
-Message-ID: <479201.closed.1768260853@nixpkgs.nixlore.dev>
-In-Reply-To: <479201@nixpkgs.nixlore.dev>
-References: <479201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.50.16 -> 0.50.18
+Date: Mon, 12 Jan 2026 23:34:27 +0000
+Message-ID: <479353.c3740982941@nixpkgs.nixlore.dev>
+In-Reply-To: <479353@nixpkgs.nixlore.dev>
+References: <479353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479201
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479353#issuecomment-3740982941
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
