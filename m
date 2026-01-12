@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libpqxx: enable tests, enable structuredAttrs
-Date: Mon, 12 Jan 2026 13:21:01 +0000
-Message-ID: <476936.rc2682252307@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 13:28:08 +0000
+Message-ID: <476936.rc2682279628@nixpkgs.nixlore.dev>
 In-Reply-To: <476936.patch.e22ded9d9fb3@nixpkgs.nixlore.dev>
 References: <476936@nixpkgs.nixlore.dev> <476936.patch.e22ded9d9fb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476936#discussion_r2682252307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476936#discussion_r2682279628
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,9 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
 > @@ -23,22 +29,48 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      "--enable-shared"
 >    ];
 >  
->    nativeBuildInputs = [
-> +    # Needed because Makefile.am is patched to disable the tools/lint test.
+> +  doCheck = true;
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  __structuredAttrs = true;
 
-Actually, updating those is not a bad idea, but they "often" break things hence it cannot be done per default everywhere.
+I mean it probably doesn't hurt but I don't think we need it here, or do we? Maybe strictDeps would be more important.
