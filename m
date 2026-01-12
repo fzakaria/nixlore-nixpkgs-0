@@ -1,51 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.pylance: 1.0.1 -> 1.0.2
-Date: Mon, 12 Jan 2026 14:28:09 +0000
-Message-ID: <479367.patch.e1d629c00881@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.pbs-installer: 2025.12.17 -> 2026.01.13
+Date: Mon, 12 Jan 2026 14:28:10 +0000
+Message-ID: <479367.patch.81374dc03c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/e1d629c008813a094d13ae07758ed44412edd4fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/81374dc03c3c9f6c4ae57d77b5c4d0e7abc309d5
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/v1.0.1...v1.0.2
-
-Changelog: https://github.com/lancedb/lance/releases/tag/v1.0.2
 ---
- pkgs/development/python-modules/pylance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pbs-installer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index d7f296181967..b37d5cd7e8b8 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/pbs-installer/default.nix b/pkgs/development/python-modules/pbs-installer/default.nix
+index e9777249ca6d..ccb782c23b7c 100644
+--- a/pkgs/development/python-modules/pbs-installer/default.nix
++++ b/pkgs/development/python-modules/pbs-installer/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "1.0.1";
-+  version = "1.0.2";
+ buildPythonPackage rec {
+   pname = "pbs-installer";
+-  version = "2025.12.17";
++  version = "2026.01.13";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S/zVpsfoQG9NYnJyAJm+a0LllVE/lfaCua+NA9DGIsw=";
-+    hash = "sha256-yhEM+1Rr0nEVj5XGQOjaZXlRQKnvPagvlNBhDfNUItw=";
+     owner = "frostming";
+     repo = "pbs-installer";
+     tag = version;
+-    hash = "sha256-lHKzKBtc0b8abMHPNe1hdHnMbC7W1/EEIXXj7Prg40k=";
++    hash = "sha256-wyO5Knjo/FmWl/SMC6K2wPwQI2tVz7bfyD7Pl1yeFkk=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-5ngkyjzxQ2NVxst3t7U18hdZ5zHNo0gjv0dif9HlyhU=";
-+    hash = "sha256-aMgy20urjm5gRX2fOh/vAoGUpXvnG3oY8u/D8rfSbHw=";
-   };
- 
-   nativeBuildInputs = [
+   build-system = [ pdm-backend ];
