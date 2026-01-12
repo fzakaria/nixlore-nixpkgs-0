@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20260108-2 -> 20260112
-Date: Mon, 12 Jan 2026 21:46:26 +0000
-Message-ID: <479337.c3740638377@nixpkgs.nixlore.dev>
-In-Reply-To: <479337@nixpkgs.nixlore.dev>
-References: <479337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: 1.1.5.2 -> 1.1.5.3
+Date: Mon, 12 Jan 2026 21:46:27 +0000
+Message-ID: <479494.c3740638483@nixpkgs.nixlore.dev>
+In-Reply-To: <479494@nixpkgs.nixlore.dev>
+References: <479494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479337#issuecomment-3740638377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479494#issuecomment-3740638483
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob wants to merge this PR.
+@UlyssesZh wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: malob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: malob is a maintainer of all touched packages.
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
