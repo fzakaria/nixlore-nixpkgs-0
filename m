@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/determinatesystems: handle team with external membership
-Date: Mon, 12 Jan 2026 15:54:52 +0000
-Message-ID: <478805.r3651444139@nixpkgs.nixlore.dev>
-In-Reply-To: <478805@nixpkgs.nixlore.dev>
-References: <478805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.extract-msg: cleanup, fix
+Date: Mon, 12 Jan 2026 15:55:38 +0000
+Message-ID: <479025.r3651499986@nixpkgs.nixlore.dev>
+In-Reply-To: <479025@nixpkgs.nixlore.dev>
+References: <479025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478805#pullrequestreview-3651444139
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479025#pullrequestreview-3651499986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to see these two packages go unmaintained in Nixpkgs, since they are still maintained as necessary :)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
