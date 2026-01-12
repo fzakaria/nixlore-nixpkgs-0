@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvapich: 2.3.7 -> 4.1
-Date: Mon, 12 Jan 2026 16:07:00 +0000
-Message-ID: <474418.merged.1768234020@nixpkgs.nixlore.dev>
-In-Reply-To: <474418@nixpkgs.nixlore.dev>
-References: <474418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isabelle: 2025 -> 2025-1
+Date: Mon, 12 Jan 2026 17:56:16 +0000
+Message-ID: <474227.rc2683305998@nixpkgs.nixlore.dev>
+In-Reply-To: <474227.patch.82fdfb5692c1@nixpkgs.nixlore.dev>
+References: <474227@nixpkgs.nixlore.dev> <474227.patch.82fdfb5692c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474418
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474227#discussion_r2683305998
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac14983643d413787860164df9055199ae9a1f4f.
+> diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+> @@ -21,13 +22,39 @@
+> [...]
+> +      "--enable-intinf-as-int"
+> +      "--with-gmp"
+> +      "--disable-shared"
+> +    ];
+> +    buildFlags = [ "compiler" ];
+> +  };
+> +
+> +  vampire' = (vampire.override { stdenv = gcc14Stdenv; }).overrideAttrs (_: {
+
+What's the reason for pinning this to 4.8? It builds without any overrides using 5.0. A short comment would be nice if it's required for e.g. some runtime functionality or because we want to stick to upstream.
