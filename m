@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
-Date: Mon, 12 Jan 2026 12:03:22 +0000
-Message-ID: <460052.c3738231974@nixpkgs.nixlore.dev>
-In-Reply-To: <460052@nixpkgs.nixlore.dev>
-References: <460052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: build with OpenShadingLanguage support; openimageio: build with python; openshadinglanguage: improve; openusd: improve
+Date: Mon, 12 Jan 2026 20:24:40 +0000
+Message-ID: <459786.r3652620569@nixpkgs.nixlore.dev>
+In-Reply-To: <459786@nixpkgs.nixlore.dev>
+References: <459786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#issuecomment-3738231974
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459786#pullrequestreview-3652620569
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6265
+Lots of work. Thanks! LGTM!
+
+Reviewed-by: gador <gador@users.noreply.github.com>
