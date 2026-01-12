@@ -1,17 +1,29 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitrise: 2.36.0 -> 2.36.1
-Date: Mon, 12 Jan 2026 20:46:47 +0000
-Message-ID: <479437.r3652688544@nixpkgs.nixlore.dev>
-In-Reply-To: <479437@nixpkgs.nixlore.dev>
-References: <479437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Mon, 12 Jan 2026 20:47:25 +0000
+Message-ID: <479368.rc2683859810@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479437#pullrequestreview-3652688544
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2683859810
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  glib,
+> +  webkitgtk_4_1,
+> +  xdg-utils,
+> +}:
+> +
+> +let
+> +  version = "2026.01.12.e43ec47";
+> +  versionHyphenated = "2026.01.12-e43ec47";
 
-Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
+```suggestion
+  versionHyphenated = lib.replaceString "." "-" version;
+```
