@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hawkeye: 6.3.0 -> 6.4.0
-Date: Mon, 12 Jan 2026 16:33:04 +0000
-Message-ID: <479360.merged.1768235584@nixpkgs.nixlore.dev>
-In-Reply-To: <479360@nixpkgs.nixlore.dev>
-References: <479360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: 1.10.6 -> 1.11.5
+Date: Mon, 12 Jan 2026 16:33:23 +0000
+Message-ID: <479409.r3651674236@nixpkgs.nixlore.dev>
+In-Reply-To: <479409@nixpkgs.nixlore.dev>
+References: <479409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479360
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479409#pullrequestreview-3651674236
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7ca3b81f898af9fcf16d2bf7db0926091390667.
+Approved.
+
+diff lgtm, can't test it rn unfortunately
+
+Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
