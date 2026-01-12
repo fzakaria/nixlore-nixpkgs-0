@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.awswrangler: 3.14.0 -> 3.15.0
-Date: Mon, 12 Jan 2026 14:28:26 +0000
-Message-ID: <479367.patch.c995b089f09d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] cargo-zigbuild: 0.20.1 -> 0.21.1
+Date: Mon, 12 Jan 2026 14:28:27 +0000
+Message-ID: <479367.patch.b318b72a89da@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/c995b089f09d7e02af363d066407e866ceaf354c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/b318b72a89daa3dfa2896fe93909066f53648af8
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awswrangler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-zigbuild/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awswrangler/default.nix b/pkgs/development/python-modules/awswrangler/default.nix
-index bc98786f4093..59b099224c0e 100644
---- a/pkgs/development/python-modules/awswrangler/default.nix
-+++ b/pkgs/development/python-modules/awswrangler/default.nix
-@@ -25,14 +25,14 @@
+diff --git a/pkgs/by-name/ca/cargo-zigbuild/package.nix b/pkgs/by-name/ca/cargo-zigbuild/package.nix
+index 876d4cce48d1..c0ba93a21e62 100644
+--- a/pkgs/by-name/ca/cargo-zigbuild/package.nix
++++ b/pkgs/by-name/ca/cargo-zigbuild/package.nix
+@@ -10,16 +10,16 @@
  
- buildPythonPackage rec {
-   pname = "awswrangler";
--  version = "3.14.0";
-+  version = "3.15.0";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-zigbuild";
+-  version = "0.20.1";
++  version = "0.21.1";
  
    src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sdk-pandas";
-     tag = version;
--    hash = "sha256-n2NJskgNzYPSwhy8ATYc8t6t2qRB9wh+7foegQG2GZs=";
-+    hash = "sha256-y/sVpg5ch7B2EPXNOwCB0BHjkgEe8Nkfu4gXahrLdNI=";
+     owner = "messense";
+     repo = "cargo-zigbuild";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xJiYtVrvWEBsyTbcHKsbnTpbcTryX+ZP/OjD7GP6gQU=";
++    hash = "sha256-1SzwJlYLuOuu1cZgPMjVF0ibgXI7Mcnmj/aaqi83U9s=";
    };
  
-   pythonRelaxDeps = [
+-  cargoHash = "sha256-oByCrAUkDq+UxoAiKjKX86ETHW3yIs8oYVCgwgr8ngA=";
++  cargoHash = "sha256-6HOls1aoAWDqE6+YyXyIldkck2AXqpIfZKfyhmAtZ4M=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
