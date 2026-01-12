@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1767672851-gfc2f63 -> 0.0.1768219292-g8af118
-Date: Mon, 12 Jan 2026 15:46:19 +0000
-Message-ID: <479343.merged.1768232779@nixpkgs.nixlore.dev>
-In-Reply-To: <479343@nixpkgs.nixlore.dev>
-References: <479343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wayqt: 0.3.0 -> 0.3.0-unstable-2026-01-05
+Date: Mon, 12 Jan 2026 15:48:03 +0000
+Message-ID: <479388.r3651462230@nixpkgs.nixlore.dev>
+In-Reply-To: <479388@nixpkgs.nixlore.dev>
+References: <479388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479343
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479388#pullrequestreview-3651462230
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed067b56cacfde2fa7b736d4cc0f4854701c9266.
+Approved.
+
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
