@@ -1,58 +1,25 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.2 -> 2.1.5
-Date: Mon, 12 Jan 2026 07:39:26 +0000
-Message-ID: <479269.c3737235495@nixpkgs.nixlore.dev>
-In-Reply-To: <479269@nixpkgs.nixlore.dev>
-References: <479269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termcap: fix build
+Date: Mon, 12 Jan 2026 07:40:35 +0000
+Message-ID: <479265.rc2681152924@nixpkgs.nixlore.dev>
+In-Reply-To: <479265.rc2681139105@nixpkgs.nixlore.dev>
+References: <479265@nixpkgs.nixlore.dev> <479265.rc2681139105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479269#issuecomment-3737235495
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479265#discussion_r2681152924
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/te/termcap/package.nix b/pkgs/by-name/te/termcap/package.nix
+> @@ -40,7 +42,7 @@ stdenv.mkDerivation rec {
+>      "AR=${stdenv.cc.targetPrefix}ar"
+>    ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = toString (
+> +  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Kindly refer to previous discussion at https://github.com/NixOS/nixpkgs/pull/404723#discussion_r2443416212.
 
-Command: `nixpkgs-review pr 479269`
-Commit: [`6ce47a397a01b074a1f7f8e798ab59c7206deaef`](https://github.com/NixOS/nixpkgs/commit/6ce47a397a01b074a1f7f8e798ab59c7206deaef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ce47a397a01b074a1f7f8e798ab59c7206deaef..pull/479269/head))
-Merge: [`1c83e1092c0487ba9b6f41180f1500679894d0c2`](https://github.com/NixOS/nixpkgs/commit/1c83e1092c0487ba9b6f41180f1500679894d0c2)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/20911316180
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+On the other hand this can also count as unnecessary changes so it could be reverted if wanted.
