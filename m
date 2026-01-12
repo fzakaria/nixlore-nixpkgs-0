@@ -1,56 +1,37 @@
 From: "ljxfstorm" <ljxf.storm@live.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gemini-cli-bin: use `ripgrep` from nixpkgs
-Date: Mon, 12 Jan 2026 11:30:34 +0000
-Message-ID: <479314.patch.3ef7239ed393@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gemini-cli-bin: 0.22.5 -> 0.24.4
+Date: Mon, 12 Jan 2026 11:30:35 +0000
+Message-ID: <479314.patch.b5a387f3505e@nixpkgs.nixlore.dev>
 In-Reply-To: <479314@nixpkgs.nixlore.dev>
 References: <479314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314/commits/3ef7239ed3932cb16b3554b0897cce46adefa5d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314/commits/b5a387f3505eedc6e16b7f445b85f609064403d3
 X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sinclair Mosley <sinclairjmosley@outlook.com>
+https://github.com/google-gemini/gemini-cli/releases/tag/v0.24.4
 ---
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index f3e8edabf114..be2df516208d 100644
+index be2df516208d..976a8ed25215 100644
 --- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
 +++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -6,6 +6,7 @@
-   sysctl,
-   writableTmpDirAsHomeHook,
-   nix-update-script,
-+  ripgrep,
+@@ -10,11 +10,11 @@
  }:
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "gemini-cli-bin";
-@@ -20,7 +21,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+-  version = "0.22.5";
++  version = "0.24.4";
  
-   strictDeps = true;
+   src = fetchurl {
+     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
+-    hash = "sha256-g6b45+EWBiZ6Ij0nXp0L5jBW8wv1y0KK5CgiThk8Y7U=";
++    hash = "sha256-xteIV43P5qPOamxsGjCXeCkd1zQmNNbMhvzSWc26DQU=";
+   };
  
--  buildInputs = [ nodejs ];
-+  buildInputs = [
-+    nodejs
-+    ripgrep
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -37,6 +41,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --replace-fail "settings.merged.general?.disableAutoUpdate ?? false" "settings.merged.general?.disableAutoUpdate ?? true" \
-       --replace-fail "settings.merged.general?.disableAutoUpdate" "(settings.merged.general?.disableAutoUpdate ?? true)"
- 
-+    # use `ripgrep` from `nixpkgs`, more dependencies but prevent downloading incompatible binary on NixOS
-+    # this workaround can be removed once the following upstream issue is resolved:
-+    # https://github.com/google-gemini/gemini-cli/issues/11438
-+    substituteInPlace $out/bin/gemini \
-+      --replace-fail 'const existingPath = await resolveExistingRgPath();' 'const existingPath = "${lib.getExe ripgrep}";'
-+
-     runHook postInstall
-   '';
- 
+   dontUnpack = true;
