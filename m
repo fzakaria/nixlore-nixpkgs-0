@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
-Date: Mon, 12 Jan 2026 23:14:30 +0000
-Message-ID: <479126.rc2684209854@nixpkgs.nixlore.dev>
-In-Reply-To: <479126.rc2683509616@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev> <479126.rc2683509616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dvc-data: 3.17.0 -> 3.18.2
+Date: Mon, 12 Jan 2026 23:16:59 +0000
+Message-ID: <479216.merged.1768259819@nixpkgs.nixlore.dev>
+In-Reply-To: <479216@nixpkgs.nixlore.dev>
+References: <479216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#discussion_r2684209854
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
-> @@ -144,16 +144,14 @@ stdenv.mkDerivation rec {
-> [...]
->      makeWrapper
->    ];
->  
->    installPhase = ''
->      runHook preInstall
->      mkdir -p "$out/bin"
-> -    makeWrapper "''$${primaryBinary}/${primaryBinary}" "$out/bin/${primaryBinary}"
-> +    makeWrapper "${binaryPackage}/${primaryBinary}" "$out/bin/${primaryBinary}"
-
-Yeah, it was the environment variable set by `${primaryBinary} = binaryPackage;` passed to `mkDerivation`.
+Merged into master as 4c499834b3976e25e71a3f173dcbab04931b4264.
