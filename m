@@ -1,15 +1,16 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: remove /nix/store paths in macro file
-Date: Mon, 12 Jan 2026 17:57:18 +0000
-Message-ID: <478948.c3739783236@nixpkgs.nixlore.dev>
-In-Reply-To: <478948@nixpkgs.nixlore.dev>
-References: <478948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 317.251217.0 -> 319.260107.1
+Date: Mon, 12 Jan 2026 18:05:00 +0000
+Message-ID: <478856.c3739810259@nixpkgs.nixlore.dev>
+In-Reply-To: <478856@nixpkgs.nixlore.dev>
+References: <478856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478948#issuecomment-3739783236
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478856#issuecomment-3739810259
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those hardcoded paths looks so weird to me so I thought it's a bug. :)) So I thought we should have a bin output or something to only have rpm cli.
+Successfully created backport PR for `release-25.11`:
+- #479435
