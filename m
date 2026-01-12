@@ -1,53 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.elevenlabs_tts: drop
-Date: Mon, 12 Jan 2026 14:52:24 +0000
-Message-ID: <479378.patch.ee8a02dd63cb@nixpkgs.nixlore.dev>
-In-Reply-To: <479378@nixpkgs.nixlore.dev>
-References: <479378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] swt: fix build with gcc15 and add darwin support
+Date: Mon, 12 Jan 2026 14:52:36 +0000
+Message-ID: <479379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479378/commits/ee8a02dd63cb29645cc78b51d54a9a2343269b0e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was deprecated in favor of the official integration available
-directly in Home Assistant.
----
- .../elevenlabs_tts/package.nix                | 26 -------------------
- 1 file changed, 26 deletions(-)
- delete mode 100644 pkgs/servers/home-assistant/custom-components/elevenlabs_tts/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #479303.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/elevenlabs_tts/package.nix b/pkgs/servers/home-assistant/custom-components/elevenlabs_tts/package.nix
-deleted file mode 100644
-index 087c5bd5b149..000000000000
---- a/pkgs/servers/home-assistant/custom-components/elevenlabs_tts/package.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  buildHomeAssistantComponent,
--}:
--
--buildHomeAssistantComponent rec {
--  owner = "carleeno";
--  domain = "elevenlabs_tts";
--  version = "2.4.0";
--
--  src = fetchFromGitHub {
--    owner = "carleeno";
--    repo = "elevenlabs_tts";
--    tag = version;
--    hash = "sha256-/hszK5J1iGB46WfmCCK9/F0JOR405gplMwVC4niAqig=";
--  };
--
--  meta = {
--    changelog = "https://github.com/carleeno/elevenlabs_tts/releases/tag/${version}";
--    description = "Home Assistant Eleven Labs TTS Integration";
--    homepage = "https://github.com/carleeno/elevenlabs_tts";
--    maintainers = with lib.maintainers; [ mindstorms6 ];
--    license = lib.licenses.asl20;
--  };
--}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479379
+base-commit: 21909535a53b4173e59ee9d659f7b5c2935d5671
