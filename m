@@ -1,89 +1,68 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "byteforge38" <byteforge38@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: famistudio: crash on trying to open a file
-Date: Mon, 12 Jan 2026 04:56:13 +0000
-Message-ID: <479233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] config: add replaceStdenv, cudaCapabilities, cudaForwardCompat options
+Date: Mon, 12 Jan 2026 04:57:33 +0000
+Message-ID: <479234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479233
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479234
+X-GitHub-Login: byteforge38
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes #479220
 
-- Unstable (26.05)
+Users with config.warnUndeclaredOptions = true were getting warnings for replaceStdenv, cudaCapabilities, and cudaForwardCompat because these options were used but not declared in pkgs/top-level/config.nix.
 
-### Describe the bug
+This PR adds proper option declarations for:
+- `cudaCapabilities`: A list of CUDA capabilities to build for (default: `[]`)
+- `cudaForwardCompat`: Whether to enable PTX support for future hardware (default: `true`)
+- `replaceStdenv`: A function to replace the standard environment globally (default: `null`)
 
-When you try to open a file in famistudio, it crashes because it can't find GSettings schemas.
+Also updates pkgs/stdenv/default.nix to check (config.replaceStdenv or null) != null instead of config ? replaceStdenv, since the option now always exists but may be null.
 
-### Steps to reproduce
+## Things done
 
-1. Open FamiStudio
-2. Click a folder icon on the toolbar
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at passthru.tests.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran nixpkgs-review on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in ./result/bin/.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-FamiStudio should not crash
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Default OpenAL audio device is 'OpenAL Soft'
-Gtk-Message: 07:47:26.301: Failed to load module "colorreload-gtk-module"
-
-(FamiStudio:56109): GLib-GIO-ERROR **: 07:47:26.354: No GSettings schemas are installed on the system
-Error: nu::shell::core_dumped
-
-  × External command core dumped
-   ╭─[entry #2:1:1]
- 1 │ FamiStudio
-   · ─────┬────
-   ·      ╰── core dumped with SIGABRT (6)
-   ╰────
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20251224.f9f2c15`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos"`
- - channels(suhr): `""`
- - nixpkgs: `/nix/store/7qyp1pr8zr84545kljxrkfv18g5f37ns-source`
-
-### Notify maintainers
-
-@OPNA2608 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a 👍 [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/479233
+
+Contribution by Gittensor, see my contribution statistics at https://gittensor.io/miners/details?githubId=4217675
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479234
+base-commit: 84d58060efa590d37b7f866b7bc27c30a762e63d
