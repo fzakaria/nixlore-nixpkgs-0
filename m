@@ -1,55 +1,55 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "onnxruntime,python3.pkgs.onnxruntime: fix runtime w/ glibc-2.42"
-Date: Mon, 12 Jan 2026 00:39:37 +0000
-Message-ID: <479191.patch.a2f23245d9a8@nixpkgs.nixlore.dev>
-In-Reply-To: <479191@nixpkgs.nixlore.dev>
-References: <479191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-colors-paramount: init at 0-unstable-2018-10-02
+Date: Mon, 12 Jan 2026 00:48:28 +0000
+Message-ID: <479192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479191/commits/a2f23245d9a8c03cfcd0be1754fd94db922a3db0
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479192
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The proper fix is included in 1.23.1, which will land in master with
-https://github.com/NixOS/nixpkgs/pull/450587, causing conflicts unless
-this is reverted.
+https://github.com/owickstrom/vim-colors-paramount
 
-This reverts commit b706c583d0fb3e6fc86e37d49db06d09488cf55e.
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/on/onnxruntime/package.nix                 | 5 +----
- pkgs/development/python-modules/onnxruntime/default.nix | 4 ----
- 2 files changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index fc0ed95f7865..f376bd903847 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -264,10 +264,7 @@ effectiveStdenv.mkDerivation rec {
-     (lib.cmakeBool "onnxruntime_USE_COMPOSABLE_KERNEL_CK_TILE" false)
-   ];
- 
--  env = {
--    NIX_LDFLAGS = "-z,noexecstack";
--  }
--  // lib.optionalAttrs rocmSupport {
-+  env = lib.optionalAttrs rocmSupport {
-     MIOPEN_PATH = rocmPackages.miopen;
-     # HIP steps fail to find ROCm libs when not in HIPFLAGS, causing
-     # fatal error: 'rocrand/rocrand.h' file not found
-diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-index 9647657c0077..4d2ed826d456 100644
---- a/pkgs/development/python-modules/onnxruntime/default.nix
-+++ b/pkgs/development/python-modules/onnxruntime/default.nix
-@@ -38,10 +38,6 @@ buildPythonPackage {
-     chmod +w dist
-   '';
- 
--  env = {
--    NIX_LDFLAGS = "-z,noexecstack";
--  };
--
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
- 
-   # This project requires fairly large dependencies such as sympy which we really don't always need.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479192
+base-commit: 3fbab70c6e69c87ea2b6e48aa6629da2aa6a23b0
