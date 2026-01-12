@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jd-diff-patch: 2.3.1 -> 2.4.0
+Subject: Re: [PATCH 0/1] subfinder: 2.11.0 -> 2.12.0
 Date: Mon, 12 Jan 2026 16:07:51 +0000
-Message-ID: <479272.c3739332771@nixpkgs.nixlore.dev>
-In-Reply-To: <479272@nixpkgs.nixlore.dev>
-References: <479272@nixpkgs.nixlore.dev>
+Message-ID: <479330.c3739332862@nixpkgs.nixlore.dev>
+In-Reply-To: <479330@nixpkgs.nixlore.dev>
+References: <479330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479272#issuecomment-3739332771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479330#issuecomment-3739332862
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JuliusFreudenberger wants to merge this PR.
+@Misaka13514 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: JuliusFreudenberger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JuliusFreudenberger is a maintainer of all touched packages.
+- :white_check_mark: Misaka13514 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Misaka13514 is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
