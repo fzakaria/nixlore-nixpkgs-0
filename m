@@ -1,33 +1,36 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hytale-launcher: 2026.03.03-a4f6003 -> 2026.03.05-dea483c
-Date: Mon, 12 Jan 2026 14:27:55 +0000
-Message-ID: <479368.patch.22260857a416@nixpkgs.nixlore.dev>
-In-Reply-To: <479368@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] minimal-bootstrap.glibc: 2.38 -> 2.42
+Date: Mon, 12 Jan 2026 14:27:56 +0000
+Message-ID: <479367.patch.fabaa3892cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368/commits/22260857a41665551f998157ed6c2c18616ab31d
-X-GitHub-Login: karol-broda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/fabaa3892cd6c63df260104b4a88369ca412b51a
+X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hytale-launcher/pin.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hytale-launcher/pin.json b/pkgs/by-name/hy/hytale-launcher/pin.json
-index 48eeb81ff7bd..10146a432bec 100644
---- a/pkgs/by-name/hy/hytale-launcher/pin.json
-+++ b/pkgs/by-name/hy/hytale-launcher/pin.json
-@@ -1,7 +1,7 @@
- {
--  "version": "2026.03.03-a4f6003",
-+  "version": "2026.03.05-dea483c",
-   "hashes": {
--    "x86_64-linux": "sha256-AiNtOekw3LxhIX4WLlmO3lTvC0RWkueQ1+aWhugX3Aw=",
--    "aarch64-darwin": "sha256-nhSraSCxuXyI29+ge9biwoUZiiWn6eHMBnQVIwkXWXU="
-+    "x86_64-linux": "sha256-LViFlYnelktFUzKhz4qHQeG1zPV/Ud3ZHIeWbCzjQTA=",
-+    "aarch64-darwin": "sha256-/YDYZr2PwnkUcYsLK6djNWa2F1D3luph3zxFE/uTGoY="
-   }
- }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+index 7d4ca6e75e13..d85ef5f65f65 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+@@ -20,11 +20,11 @@
+ }:
+ let
+   pname = "glibc";
+-  version = "2.38";
++  version = "2.42";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libc/glibc-${version}.tar.xz";
+-    hash = "sha256-+4KZiZiyspllRnvBtp0VLpwwfSzzAcnq+0VVt3DvP9I=";
++    hash = "sha256-0XdeMuRijmTvkw9DW2e7Y691may2viszW58Z8WUJ8X8=";
+   };
+ 
+   linkerFile =
