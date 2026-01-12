@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.aiopulsegrow: init at 25.12.6
-Date: Mon, 12 Jan 2026 07:16:50 +0000
-Message-ID: <479171.merged.1768202210@nixpkgs.nixlore.dev>
-In-Reply-To: <479171@nixpkgs.nixlore.dev>
-References: <479171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.40.4 -> 0.40.5
+Date: Mon, 12 Jan 2026 07:17:58 +0000
+Message-ID: <479167.c3737182011@nixpkgs.nixlore.dev>
+In-Reply-To: <479167@nixpkgs.nixlore.dev>
+References: <479167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479171
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479167#issuecomment-3737182011
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12b72cbb0878c59637e8899ea66b59eb1ce9ce87.
+@NixOS/nixpkgs-merge-bot merge
