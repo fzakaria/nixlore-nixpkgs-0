@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] art: 1.25.12 -> 1.26.1
-Date: Mon, 12 Jan 2026 14:27:41 +0000
-Message-ID: <479367.patch.0ed8559729a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] triton: 7.17.0 -> 7.18.0
+Date: Mon, 12 Jan 2026 14:27:42 +0000
+Message-ID: <479367.patch.2662c4ff01d6@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/0ed8559729a7561335f2cc60829655b483610e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/2662c4ff01d6bd4f6071f304dd55c3974e2e391b
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/art/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/triton/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
-index 403a4619c1a4..0ff6e83dd84c 100644
---- a/pkgs/by-name/ar/art/package.nix
-+++ b/pkgs/by-name/ar/art/package.nix
-@@ -40,13 +40,13 @@
+diff --git a/pkgs/by-name/tr/triton/package.nix b/pkgs/by-name/tr/triton/package.nix
+index 8a06f443d5b6..a37e5fcc6ac9 100644
+--- a/pkgs/by-name/tr/triton/package.nix
++++ b/pkgs/by-name/tr/triton/package.nix
+@@ -9,16 +9,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "art";
--  version = "1.25.12";
-+  version = "1.26.1";
+ buildNpmPackage rec {
+   pname = "triton";
+-  version = "7.17.0";
++  version = "7.18.0";
  
    src = fetchFromGitHub {
-     owner = "artpixls";
-     repo = "ART";
-     tag = version;
--    hash = "sha256-iF409zromKDliFRjGWYHBeK38UsxUCH70dgSsHLHhhw=";
-+    hash = "sha256-Abh3Hj3wKdWNN7rdU61MgkZHmoa7ufYzZGKsrxplkj0=";
+     owner = "TritonDataCenter";
+     repo = "node-triton";
+     rev = version;
+-    hash = "sha256-udS5CnaaeaY+owOrbC3R2jrNBpuTBKOkHrIS2AlHWAE=";
++    hash = "sha256-65GfN8nqr2hDz+QiBgIM/Jp5poITPUvHQYECjZMtBM4=";
    };
  
-   # Fix the build with CMake 4.
+-  npmDepsHash = "sha256-w33awTkj+YxBoPlmP0JBlZlrMmaWhMC03/5a+LB0RZ8=";
++  npmDepsHash = "sha256-oCtS2OG3fGit54ChiVwL2Y/S4XtBVjpGumKbZgn8f00=";
+ 
+   dontBuild = true;
+ 
