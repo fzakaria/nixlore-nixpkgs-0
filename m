@@ -1,21 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
-Date: Mon, 12 Jan 2026 23:18:42 +0000
-Message-ID: <479126.rc2684217265@nixpkgs.nixlore.dev>
-In-Reply-To: <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev> <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 23:19:18 +0000
+Message-ID: <479126.c3740941502@nixpkgs.nixlore.dev>
+In-Reply-To: <479126@nixpkgs.nixlore.dev>
+References: <479126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#discussion_r2684217265
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#issuecomment-3740941502
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ada-modules/gnatcoll/db.nix b/pkgs/development/ada-modules/gnatcoll/db.nix
+> The motivating incidents are [NixOS/nix#14642 (comment)](https://github.com/NixOS/nix/issues/14642#issuecomment-3577290380) and [NixOS/nix#11268 (comment)](https://github.com/NixOS/nix/issues/11268#issuecomment-2287015639)
 
-If you use the `finalAttrs` pattern, it will be easier to use `overrideAttrs` to override the version.
+Thanks!  That's very interesting.
 
-```suggestion
-    rev = "v${finalAttrs.version}";
-```
+The dotnet changes all look good to me.
