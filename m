@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] linux_6_1: 6.1.159 -> 6.1.160
-Date: Mon, 12 Jan 2026 05:11:12 +0000
-Message-ID: <479239.patch.b7673c7b5f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] linux_testing: 6.19-rc4 -> 6.19-rc5
+Date: Mon, 12 Jan 2026 05:11:13 +0000
+Message-ID: <479239.patch.710c7c3c6fc5@nixpkgs.nixlore.dev>
 In-Reply-To: <479239@nixpkgs.nixlore.dev>
 References: <479239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479239/commits/b7673c7b5f8a7f50893a129b6a552a8a03cc9256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479239/commits/710c7c3c6fc54971f360c04dedeefeac1b97c73a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 6d34903b4146..e36e8df15968 100644
+index e36e8df15968..9d8494c2be6d 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.19-rc4",
+-        "hash": "sha256:1ivkpgmmpy7my1vcly82pnnz3ynmdjz62n4q251j970zk8m42r9s",
++        "version": "6.19-rc5",
++        "hash": "sha256:1kwyxmykzy7z7kp80c85b17wrgqn7jjjvbpic9jgk5ps27zbzvdk",
          "lts": false
      },
      "6.1": {
--        "version": "6.1.159",
--        "hash": "sha256:17ib6ila2s8rclqpfxlkk1g72azj2r46k2x1q3n2j24qjfz7w80z",
-+        "version": "6.1.160",
-+        "hash": "sha256:15l4s87vyv4rnf5yagl6x7kz4yrlalh191ssxwbvwn3m8fl4d18f",
-         "lts": true
-     },
-     "5.15": {
