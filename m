@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goat: 0.5.0 -> 0.5.1
-Date: Mon, 12 Jan 2026 09:42:49 +0000
-Message-ID: <479105.r3649900157@nixpkgs.nixlore.dev>
-In-Reply-To: <479105@nixpkgs.nixlore.dev>
-References: <479105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3.pkgs.virtualenv: 20.35.4 -> 20.36.1
+Date: Mon, 12 Jan 2026 09:45:56 +0000
+Message-ID: <479188.closed.1768211156@nixpkgs.nixlore.dev>
+In-Reply-To: <479188@nixpkgs.nixlore.dev>
+References: <479188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479105#pullrequestreview-3649900157
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Closed without merging.
