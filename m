@@ -1,107 +1,33 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] minimal-bootstrap.gcc-{latest,glibc}: 13.2.0 -> 15.2.0
+Subject: [PATCH 7/7] hytale-launcher: 2026.03.09-9a5ec66 -> 2026.03.24-a65f18c
 Date: Mon, 12 Jan 2026 14:27:58 +0000
-Message-ID: <479367.patch.34483c1bb66f@nixpkgs.nixlore.dev>
-In-Reply-To: <479367@nixpkgs.nixlore.dev>
-References: <479367@nixpkgs.nixlore.dev>
+Message-ID: <479368.patch.295d057a91b9@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/34483c1bb66f99bd26279856c37011cfcf047eec
-X-GitHub-Login: pblgomez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368/commits/295d057a91b95e48aa85d90d4e8d8312b3e2785b
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix    | 8 ++++----
- pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix   | 8 ++++----
- .../linux/minimal-bootstrap/gnumake/static.nix            | 5 ++++-
- 3 files changed, 12 insertions(+), 9 deletions(-)
+ pkgs/by-name/hy/hytale-launcher/pin.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-index e701b4c9e710..b91f1af133d5 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-@@ -22,7 +22,7 @@
- }:
- let
-   pname = "gcc";
--  version = "13.2.0";
-+  version = "15.2.0";
-   linkerName =
-     {
-       i686-linux = "ld-linux.so.2";
-@@ -32,7 +32,7 @@ let
- 
-   src = fetchurl {
-     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
--    hash = "sha256-4nXnZEKmBnNBon8Exca4PYYTFEAEwEE1KIY9xrXHQ9o=";
-+    hash = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
-   };
- 
-   gmpVersion = "6.3.0";
-@@ -41,10 +41,10 @@ let
-     hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
-   };
- 
--  mpfrVersion = "4.2.1";
-+  mpfrVersion = "4.2.2";
-   mpfr = fetchurl {
-     url = "mirror://gnu/mpfr/mpfr-${mpfrVersion}.tar.xz";
--    hash = "sha256-J3gHNTpnJpeJlpRa8T5Sgp46vXqaW3+yeTiU4Y8fy7I=";
-+    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
-   };
- 
-   mpcVersion = "1.3.1";
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-index f028819e8190..d217354f44be 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-@@ -21,11 +21,11 @@
- }:
- let
-   pname = "gcc";
--  version = "13.2.0";
-+  version = "15.2.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
--    hash = "sha256-4nXnZEKmBnNBon8Exca4PYYTFEAEwEE1KIY9xrXHQ9o=";
-+    hash = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
-   };
- 
-   gmpVersion = "6.3.0";
-@@ -34,10 +34,10 @@ let
-     hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
-   };
- 
--  mpfrVersion = "4.2.1";
-+  mpfrVersion = "4.2.2";
-   mpfr = fetchurl {
-     url = "mirror://gnu/mpfr/mpfr-${mpfrVersion}.tar.xz";
--    hash = "sha256-J3gHNTpnJpeJlpRa8T5Sgp46vXqaW3+yeTiU4Y8fy7I=";
-+    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
-   };
- 
-   mpcVersion = "1.3.1";
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
-index 1a641352f2e0..71ba606e2b45 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
-@@ -71,12 +71,15 @@ bash.runCommand "${pname}-${version}"
-     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
- 
-     # Configure
-+    #
-+    # Use std=gnu17 to avoid issue GCC 15.2.0 incompatibility.
-+    # There is no newer release of gnumake available right now.
-     bash ./configure \
-       --prefix=$out \
-       --build=${buildPlatform.config} \
-       --host=${hostPlatform.config} \
-       CC=musl-gcc \
--      CFLAGS=-static
-+      CFLAGS="-static -std=gnu17"
- 
-     # Build
-     make -j $NIX_BUILD_CORES
+diff --git a/pkgs/by-name/hy/hytale-launcher/pin.json b/pkgs/by-name/hy/hytale-launcher/pin.json
+index 3dc235a16b04..c9d0a0f95f1a 100644
+--- a/pkgs/by-name/hy/hytale-launcher/pin.json
++++ b/pkgs/by-name/hy/hytale-launcher/pin.json
+@@ -1,7 +1,7 @@
+ {
+-  "version": "2026.03.09-9a5ec66",
++  "version": "2026.03.24-a65f18c",
+   "hashes": {
+-    "x86_64-linux": "sha256-84tEF15HFQwOKJW4MtuBTv2D0TEMWqOr9fK5jB/BeNc=",
+-    "aarch64-darwin": "sha256-jmHmwwNe3Ur6uX3sONTsGjJU0nOdQIC15X5A139dzs8="
++    "x86_64-linux": "sha256-pABTyxhUZe0pvrAnyYw5GCVBfr1xgJYc3uplZb3k8hk=",
++    "aarch64-darwin": "sha256-XacE+msmzwI3k7VLHnSk+2sujw1GKNFjdUx6eLzGJFU="
+   }
+ }
