@@ -1,45 +1,57 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackage: seperate pname and version
-Date: Mon, 12 Jan 2026 19:28:38 +0000
-Message-ID: <479452.patch.bac6a4428e73@nixpkgs.nixlore.dev>
-In-Reply-To: <479452@nixpkgs.nixlore.dev>
-References: <479452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
+Date: Mon, 12 Jan 2026 19:34:21 +0000
+Message-ID: <479126.c3740175322@nixpkgs.nixlore.dev>
+In-Reply-To: <479126@nixpkgs.nixlore.dev>
+References: <479126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479452/commits/bac6a4428e73fa7f59acc4495fa9bb17a7ca5997
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#issuecomment-3740175322
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it possible to query version and pname of ruby packages,
-making it to the standard level of nixpkgs
----
- pkgs/development/ruby-modules/gem/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-index 10ea06c415bd..a3bace939814 100644
---- a/pkgs/development/ruby-modules/gem/default.nix
-+++ b/pkgs/development/ruby-modules/gem/default.nix
-@@ -113,7 +113,10 @@ lib.makeOverridable (
-       inherit dontBuild;
-       inherit dontStrip;
-       inherit suffix;
-+      inherit version;
-       gemType = type;
-+      pname = gemName;
-+      name = attrs.name or "${namePrefix}${gemName}-${suffix}";
- 
-       nativeBuildInputs = [
-         ruby
-@@ -128,9 +131,6 @@ lib.makeOverridable (
-       ]
-       ++ buildInputs;
- 
--      #name = builtins.trace (attrs.name or "no attr.name" ) "${namePrefix}${gemName}-${version}";
--      name = attrs.name or "${namePrefix}${gemName}-${suffix}";
--
-       inherit src;
- 
-       unpackPhase =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479126`
+Commit: [`ccd040d0d6465866ccfee06c7639e5d8e29a94fa`](https://github.com/NixOS/nixpkgs/commit/ccd040d0d6465866ccfee06c7639e5d8e29a94fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ccd040d0d6465866ccfee06c7639e5d8e29a94fa..pull/479126/head))
+Merge: [`c4480681e6cc797744d0b4a0f1d6575d7e713d86`](https://github.com/NixOS/nixpkgs/commit/c4480681e6cc797744d0b4a0f1d6575d7e713d86)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/20931987914
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- sublime4
+- sublime4-dev
+
+  :white_check_mark: 2 packages built:
+
+- sublime-merge
+- sublime-merge-dev
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- sublime4
+- sublime4-dev
+
+  :white_check_mark: 2 packages built:
+
+- sublime-merge
+- sublime-merge-dev
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
