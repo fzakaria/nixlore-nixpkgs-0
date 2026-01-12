@@ -1,28 +1,27 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages: separate pname and version
-Date: Mon, 12 Jan 2026 19:07:07 +0000
-Message-ID: <479434.rc2683532868@nixpkgs.nixlore.dev>
-In-Reply-To: <479434.patch.4aa7e6a971d4@nixpkgs.nixlore.dev>
-References: <479434@nixpkgs.nixlore.dev> <479434.patch.4aa7e6a971d4@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 19:07:22 +0000
+Message-ID: <479434.r3652269544@nixpkgs.nixlore.dev>
+In-Reply-To: <479434@nixpkgs.nixlore.dev>
+References: <479434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479434#discussion_r2683532868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479434#pullrequestreview-3652269544
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-> @@ -78,6 +80,6 @@ stdenv.mkDerivation (
->    }
->    // attrs
->    // {
-> -    name = "r-" + name;
-> +    name = "r-${pname}-${version}";
+Changes requested.
 
-Some packages still might want to specify `name` only, in those cases, I think the best option is:
-`attrs.name or "${attrs.pname}-${attrs.version}"`
+Even if very rarely, buildRPackage is used in other places as well (maybe out of tree even)
 
-This way we can choose between the two options.
+See:
+https://github.com/NixOS/nixpkgs/blob/6ff5710ca2ad0df28ff237ee07432f6744038774/pkgs/by-name/ja/jasp-desktop/modules.nix#L10
 
-Also, this way you can take out the required `pname` and `version` args from the function args above.
+Here, inside nixpkgs, I patched `buildRPackage` to handle the pname&version combo.
+
+So if we want to merge this, that should probably be just removed.
+
+But for other places, we shouldn't break backwards compatibility of `buildRPackage` by requiring the usage of `pname` and `version`.
+See my review below for a solution.
