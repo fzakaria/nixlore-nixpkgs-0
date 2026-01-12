@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-nu: 0.5.0 -> 0.9.0
-Date: Mon, 12 Jan 2026 17:23:15 +0000
-Message-ID: <478224.merged.1768238595@nixpkgs.nixlore.dev>
-In-Reply-To: <478224@nixpkgs.nixlore.dev>
-References: <478224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caio: 0.9.22 -> 0.9.25 (python 3.14 support)
+Date: Mon, 12 Jan 2026 17:33:31 +0000
+Message-ID: <478233.rc2683234865@nixpkgs.nixlore.dev>
+In-Reply-To: <478233.rc2679894860@nixpkgs.nixlore.dev>
+References: <478233@nixpkgs.nixlore.dev> <478233.rc2679894860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478224
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478233#discussion_r2683234865
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cb79ad709fa3086221d56e15d2b9415cb1cdf8b.
+> diff --git a/pkgs/development/python-modules/caio/default.nix b/pkgs/development/python-modules/caio/default.nix
+> @@ -1,36 +1,32 @@
+> [...]
+>  
+>    nativeCheckInputs = [
+> -    aiomisc
+> -    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
+> -    pytest8_3CheckHook
+> +    aiomisc-pytest
+> +    # (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
+> +    pytestCheckHook
+
+Got it. Thank you.
