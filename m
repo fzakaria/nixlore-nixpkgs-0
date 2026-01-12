@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: apply patch for CVE-2026-22693
-Date: Mon, 12 Jan 2026 08:46:01 +0000
-Message-ID: <479165.c3737436779@nixpkgs.nixlore.dev>
-In-Reply-To: <479165@nixpkgs.nixlore.dev>
-References: <479165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipu7: init
+Date: Mon, 12 Jan 2026 08:47:09 +0000
+Message-ID: <479283.c3737440317@nixpkgs.nixlore.dev>
+In-Reply-To: <479283@nixpkgs.nixlore.dev>
+References: <479283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479165#issuecomment-3737436779
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479283#issuecomment-3737440317
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, this still has to be reviewed? `gtk3` and `gtk4` are fine at least. But I'm still working on verifying that the reproduction tests will not pass with the patch on our derivation anymore.
+Do we really need to ship the out-of-tree kernel module for this, if 6.18 has it included, and we're about to bump our default kernel?
