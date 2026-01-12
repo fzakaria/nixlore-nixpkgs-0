@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: factor-lang: Vocabulary Index is broken
-Date: Sat, 10 Jan 2026 22:56:10 +0000
-Message-ID: <474869.closed.1768085770@nixpkgs.nixlore.dev>
-In-Reply-To: <474869@nixpkgs.nixlore.dev>
-References: <474869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lappverk: init at 0.1.0
+Date: Mon, 12 Jan 2026 14:40:08 +0000
+Message-ID: <474975.c3738880677@nixpkgs.nixlore.dev>
+In-Reply-To: <474975@nixpkgs.nixlore.dev>
+References: <474975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975#issuecomment-3738880677
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Friendly ping @qzylinra
