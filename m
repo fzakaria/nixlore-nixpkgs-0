@@ -1,44 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.msoffcrypto-tool: 5.4.2 -> 6.0.0
-Date: Mon, 12 Jan 2026 22:40:10 +0000
-Message-ID: <479331.c3740840746@nixpkgs.nixlore.dev>
-In-Reply-To: <479331@nixpkgs.nixlore.dev>
-References: <479331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Mon, 12 Jan 2026 22:40:22 +0000
+Message-ID: <479368.rc2684142930@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479331#issuecomment-3740840746
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2684142930
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    mkdir -p "$out/Applications" "$out/bin"
+> +    cp -r hytale-launcher.app "$out/Applications/"
+> +    makeWrapper "$out/Applications/hytale-launcher.app/Contents/MacOS/hytale-launcher" "$out/bin/hytale-launcher"
+> +  ''
+> +  + ''
+> +    runHook postInstall
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+By adding an update script it's easier for us to update, either by running `nix-update -u hytale-launcher` or [using nixpkgs tooling](https://github.com/NixOS/nixpkgs/blob/383121c4d816a9e95bdac3beaba1eb46989293dc/pkgs/README.md#how-are-update-scripts-executed) and it also allows [automatic updates](https://github.com/NixOS/nixpkgs/blob/383121c4d816a9e95bdac3beaba1eb46989293dc/pkgs/README.md#automatic-package-updates).
 
-Command: `nixpkgs-review pr 479331`
-Commit: `4e10e0c937203b85421e9c1c501e4c3c2ac01f3d`
+This also requires other changes in my next comments.
+If you want to test it, change the version to something else (doesn't have to be valid), change the hashes (replace a character after `sha256-` for example) then run the update script. 
+```suggestion
+  passthru.updateScript =
+    writeScript "update-hytale-launcer" # sh
+      ''
+        #!/usr/bin/env nix-shell
+        #!nix-shell --pure -i bash -p bash curl cacert jq nix common-updater-scripts
+        set -euo pipefail
+        set -x
 
----
-### `x86_64-linux`
+        launcherJson=$(curl https://launcher.hytale.com/version/release/launcher.json)
+        launcherJq() {
+          echo "$launcherJson" | jq --raw-output "$1"
+        }
 
-  :white_check_mark: 18 packages built:
+        latestVersion="$(launcherJq '.version')"
+        currentVersion="$(NIXPKGS_ALLOW_UNFREE=1 nix eval --impure --raw -f . ${finalAttrs.pname}.version)"
+        if [[ "$latestVersion" == "$currentVersion" ]]; then
+            echo "package is up-to-date"
+            exit 0
+        fi
 
-- msoffcrypto-tool (python313Packages.msoffcrypto-tool)
-- msoffcrypto-tool.dist (python313Packages.msoffcrypto-tool.dist)
-- oletools (python313Packages.oletools)
-- oletools.dist (python313Packages.oletools.dist)
-- open-webui
-- open-webui.dist
-- python313Packages.extract-msg
-- python313Packages.extract-msg.dist
-- python313Packages.rtfde
-- python313Packages.rtfde.dist
-- python314Packages.extract-msg
-- python314Packages.extract-msg.dist
-- python314Packages.msoffcrypto-tool
-- python314Packages.msoffcrypto-tool.dist
-- python314Packages.oletools
-- python314Packages.oletools.dist
-- python314Packages.rtfde
-- python314Packages.rtfde.dist
+        update() {
+          system="$1"
+          url="$2"
+
+          prefetched="$(nix-prefetch-url "$url")"
+          hash="$(nix-hash --type sha256 --to-sri "$prefetched")"
+
+          update-source-version --system="$system" --ignore-same-version ${finalAttrs.pname} "$latestVersion" "$hash"
+        }
+
+        update "x86_64-linux" "$(launcherJq ".download_url.linux.amd64.url")"
+        update "aarch64-darwin" "$(launcherJq ".download_url.darwin.arm64.url")"
+      '';
+      
+```
