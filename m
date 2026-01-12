@@ -1,17 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-routing: 0.3.1 -> 0.3.2
-Date: Mon, 12 Jan 2026 16:25:46 +0000
-Message-ID: <479028.r3651644714@nixpkgs.nixlore.dev>
-In-Reply-To: <479028@nixpkgs.nixlore.dev>
-References: <479028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/regreet: Disable client side decorations by default
+Date: Mon, 12 Jan 2026 16:25:57 +0000
+Message-ID: <478883.c3739411686@nixpkgs.nixlore.dev>
+In-Reply-To: <478883@nixpkgs.nixlore.dev>
+References: <478883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479028#pullrequestreview-3651644714
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478883#issuecomment-3739411686
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: benley <benley@users.noreply.github.com>
+My only Regreet commit wasn't related to its functionality, sorry, can't help :saluting_face:
