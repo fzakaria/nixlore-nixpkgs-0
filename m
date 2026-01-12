@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.extract-msg: relax dependency to beautifulsoup4
-Date: Mon, 12 Jan 2026 08:19:41 +0000
-Message-ID: <479278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.extract-msg: relax dependency to beautifulsoup4
+Date: Mon, 12 Jan 2026 08:19:42 +0000
+Message-ID: <479278.patch.6ef3d6bd2347@nixpkgs.nixlore.dev>
+In-Reply-To: <479278@nixpkgs.nixlore.dev>
+References: <479278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479278/commits/6ef3d6bd23479ebf614b267360e417e518f0ecbc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475772.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b1ffda6174189c15bb85db7ef003bff5904da7b0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479278
-base-commit: fc275e001d82cdf73c79f7ac3dd923f53c130f25
+ pkgs/development/python-modules/extract-msg/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
+index 89f5e3ed885b..9e0c70b6f3ba 100644
+--- a/pkgs/development/python-modules/extract-msg/default.nix
++++ b/pkgs/development/python-modules/extract-msg/default.nix
+@@ -29,6 +29,7 @@ buildPythonPackage rec {
+   };
+ 
+   pythonRelaxDeps = [
++    "beautifulsoup4"
+     "olefile"
+     "red-black-tree-mod"
+   ];
