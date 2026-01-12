@@ -1,34 +1,25 @@
-From: "rinx" <rinx@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.37.0 -> 0.38.1
-Date: Mon, 12 Jan 2026 00:55:59 +0000
-Message-ID: <479041.r3648902277@nixpkgs.nixlore.dev>
-In-Reply-To: <479041@nixpkgs.nixlore.dev>
-References: <479041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] better-adb-sync: init at 1.4.0
+Date: Mon, 12 Jan 2026 01:39:39 +0000
+Message-ID: <478934.c3736619445@nixpkgs.nixlore.dev>
+In-Reply-To: <478934@nixpkgs.nixlore.dev>
+References: <478934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479041#pullrequestreview-3648902277
-X-GitHub-Login: rinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478934#issuecomment-3736619445
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+After opening this PR, I discovered that PR https://github.com/NixOS/nixpkgs/pull/458377 also packages `better-adb-sync`.
 
-LGTM
+I believe this version should be preferred for a few key reasons:
 
-I tested it on aarch64-darwin.
+1.  Handles Runtime Dependency: This package is a wrapper around the `adb` command-line tool. My implementation uses `makeWrapperArgs` to add `android-tools` to the executable's `PATH`. Without this, the application fails at runtime.
+2.  Source Fetching: This PR uses `fetchPypi`, which is the standard for packages available on PyPI. https://nixos.org/manual/nixpkgs/stable/#building-packages-and-applications
+3.  Correct Metadata: The `mainProgram` attribute is set to `adbsync`, which matches the actual executable name.
 
-```bash
-❯ nix build 'github:r-ryantm/nixpkgs/fcfee495fb6196c4f56217e4bb431b03a6eabdfd#regal'
+I think this PR provides a more complete and correct solution.
 
-❯ ./result/bin/regal version         
-Version:       0.38.0
-Go Version:    go1.25.5
-OPA Version:   1.12.2
-Platform:      darwin/arm64
-Commit:        0.38.0
-Timestamp:     unknown
-Installed via: unknown
-```
-
-Reviewed-by: rinx <rinx@users.noreply.github.com>
+I've commented on the other PR to link our efforts and, given their work, I've invited @lucc to be a co-maintainer.
