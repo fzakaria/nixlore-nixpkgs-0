@@ -1,15 +1,15 @@
-From: "PigeonF" <PigeonF@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] committed: 1.1.8 -> 1.1.10
-Date: Mon, 12 Jan 2026 18:11:50 +0000
-Message-ID: <479298.c3739836040@nixpkgs.nixlore.dev>
-In-Reply-To: <479298@nixpkgs.nixlore.dev>
-References: <479298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] assetripper: 1.3.0 -> 1.3.9
+Date: Mon, 12 Jan 2026 18:13:30 +0000
+Message-ID: <479399.c3739842290@nixpkgs.nixlore.dev>
+In-Reply-To: <479399@nixpkgs.nixlore.dev>
+References: <479399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479298#issuecomment-3739836040
-X-GitHub-Login: PigeonF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479399#issuecomment-3739842290
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+dont mind that failure, thats just darwin sandbox stuff
