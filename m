@@ -1,41 +1,28 @@
-From: "Artem Pelenitsyn" <a.pelenitsyn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.liquidhaskell: turn off Haddock as it clashes with LiquidHaskell
-Date: Mon, 12 Jan 2026 20:51:39 +0000
-Message-ID: <479484.patch.23fcc8720a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <479484@nixpkgs.nixlore.dev>
-References: <479484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.36.0 -> 2.36.1
+Date: Mon, 12 Jan 2026 20:52:49 +0000
+Message-ID: <479437.c3740441525@nixpkgs.nixlore.dev>
+In-Reply-To: <479437@nixpkgs.nixlore.dev>
+References: <479437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479484/commits/23fcc8720a9ef66e64b47d851d2abd68e1650f57
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479437#issuecomment-3740441525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+@ofalvai wants to merge this PR.
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ab4dd9a16f82..2fb9f0680e1b 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -936,13 +936,17 @@ builtins.intersectAttrs super {
-     ];
-   }) super.liquid-fixpoint;
- 
--  # overrideCabal because the tests need to execute the built executable "liquid"
-+  # overrideCabal because
-+  # - tests need to execute the built executable "liquid"
-+  # - LiquidHaskell needs an SMT solver. We use Z3.
-+  # - LiquidHaskell clash with Haddock as of now, see https://github.com/ucsd-progsys/liquidhaskell/issues/2188
-   liquidhaskell = overrideCabal (drv: {
-     preCheck = ''
-       export PATH=$PWD/dist/build/liquid:$PATH
-     ''
-     + (drv.preCheck or "");
-     libraryToolDepends = (drv.libraryToolDepends or [ ]) ++ [ pkgs.z3 ];
-+    doHaddock = false;
-   }) super.liquidhaskell;
- 
-   # Break cyclic reference that results in an infinite recursion.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ofalvai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ofalvai is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
