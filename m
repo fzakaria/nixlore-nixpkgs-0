@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] avahi: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:23 +0000
-Message-ID: <479415.patch.117015d37322@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] cairomm{,_1_16}: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:24 +0000
+Message-ID: <479415.patch.944e6f4b2b70@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/117015d37322857df67a2821ef9349283ad6e774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/944e6f4b2b705b135ea5a1759f70ea587693c2b7
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,529 +14,293 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/av/avahi/package.nix            | 246 +++++++++++++++++++
- pkgs/development/libraries/avahi/default.nix | 246 -------------------
- pkgs/top-level/all-packages.nix              |   4 +-
- 3 files changed, 247 insertions(+), 249 deletions(-)
- create mode 100644 pkgs/by-name/av/avahi/package.nix
- delete mode 100644 pkgs/development/libraries/avahi/default.nix
+ pkgs/by-name/ca/cairomm/package.nix           | 59 ++++++++++++++++++
+ pkgs/by-name/ca/cairomm_1_16/package.nix      | 61 +++++++++++++++++++
+ pkgs/development/libraries/cairomm/1.16.nix   | 61 -------------------
+ .../development/libraries/cairomm/default.nix | 59 ------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 5 files changed, 120 insertions(+), 124 deletions(-)
+ create mode 100644 pkgs/by-name/ca/cairomm/package.nix
+ create mode 100644 pkgs/by-name/ca/cairomm_1_16/package.nix
+ delete mode 100644 pkgs/development/libraries/cairomm/1.16.nix
+ delete mode 100644 pkgs/development/libraries/cairomm/default.nix
 
-diff --git a/pkgs/by-name/av/avahi/package.nix b/pkgs/by-name/av/avahi/package.nix
+diff --git a/pkgs/by-name/ca/cairomm/package.nix b/pkgs/by-name/ca/cairomm/package.nix
 new file mode 100644
-index 000000000000..bff96b955396
+index 000000000000..8c761ef204f9
 --- /dev/null
-+++ b/pkgs/by-name/av/avahi/package.nix
-@@ -0,0 +1,246 @@
++++ b/pkgs/by-name/ca/cairomm/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  fetchurl,
-+  fetchpatch,
-+  lib,
-+  config,
 +  stdenv,
++  lib,
 +  pkg-config,
-+  libdaemon,
-+  dbus,
-+  libpcap,
-+  expat,
-+  gettext,
-+  glib,
-+  autoreconfHook,
-+  libiconv,
-+  libevent,
-+  nixosTests,
-+  gtk3Support ? false,
-+  gtk3,
-+  qt5,
-+  qt5Support ? false,
-+  withLibdnssdCompat ? false,
-+  python ? null,
-+  withPython ? false,
++  boost,
++  cairo,
++  fontconfig,
++  libsigcxx,
++  meson,
++  ninja,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
-+  version = "0.8";
-+
-+  src = fetchurl {
-+    url = "https://github.com/lathiat/avahi/releases/download/v${version}/avahi-${version}.tar.gz";
-+    sha256 = "1npdixwxxn3s9q1f365x9n9rc5xgfz39hxf23faqvlrklgbhj0q6";
-+  };
++  pname = "cairomm";
++  version = "1.14.5";
 +
 +  outputs = [
 +    "out"
 +    "dev"
-+    "man"
 +  ];
 +
-+  patches = [
-+    # CVE-2021-36217 / CVE-2021-3502
-+    (fetchpatch {
-+      name = "CVE-2021-3502.patch";
-+      url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
-+      sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
-+    })
-+    # CVE-2021-3468
-+    (fetchpatch {
-+      name = "CVE-2021-3468.patch";
-+      url = "https://github.com/lathiat/avahi/commit/447affe29991ee99c6b9732fc5f2c1048a611d3b.patch";
-+      sha256 = "sha256-qWaCU1ZkCg2PmijNto7t8E3pYRN/36/9FrG8okd6Gu8=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-1981.patch";
-+      url = "https://github.com/lathiat/avahi/commit/a2696da2f2c50ac43b6c4903f72290d5c3fa9f6f.patch";
-+      sha256 = "sha256-BEYFGCnQngp+OpiKIY/oaKygX7isAnxJpUPCUvg+efc=";
-+    })
-+    # CVE-2023-38470
-+    # https://github.com/lathiat/avahi/pull/457 merged Sep 19
-+    (fetchpatch {
-+      name = "CVE-2023-38470.patch";
-+      url = "https://github.com/lathiat/avahi/commit/94cb6489114636940ac683515417990b55b5d66c.patch";
-+      sha256 = "sha256-Fanh9bvz+uknr5pAmltqijuUAZIG39JR2Lyq5zGKJ58=";
-+    })
-+    # https://github.com/avahi/avahi/pull/480 merged Sept 19
-+    (fetchpatch {
-+      name = "bail-out-unless-escaped-labels-fit.patch";
-+      url = "https://github.com/avahi/avahi/commit/20dec84b2480821704258bc908e7b2bd2e883b24.patch";
-+      sha256 = "sha256-p/dOuQ/GInIcUwuFhQR3mGc5YBL5J8ho+1gvzcqEN0c=";
-+    })
-+    # CVE-2023-38473
-+    # https://github.com/lathiat/avahi/pull/486 merged Oct 18
-+    (fetchpatch {
-+      name = "CVE-2023-38473.patch";
-+      url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
-+      sha256 = "sha256-/ZVhsBkf70vjDWWG5KXxvGXIpLOZUXdRkn3413iSlnI=";
-+    })
-+    # CVE-2023-38472
-+    # https://github.com/lathiat/avahi/pull/490 merged Oct 19
-+    (fetchpatch {
-+      name = "CVE-2023-38472.patch";
-+      url = "https://github.com/lathiat/avahi/commit/b024ae5749f4aeba03478e6391687c3c9c8dee40.patch";
-+      sha256 = "sha256-FjR8fmhevgdxR9JQ5iBLFXK0ILp2OZQ8Oo9IKjefCqk=";
-+    })
-+    # CVE-2023-38471
-+    # https://github.com/lathiat/avahi/pull/494 merged Oct 24
-+    (fetchpatch {
-+      name = "CVE-2023-38471.patch";
-+      url = "https://github.com/lathiat/avahi/commit/894f085f402e023a98cbb6f5a3d117bd88d93b09.patch";
-+      sha256 = "sha256-4dG+5ZHDa+A4/CszYS8uXWlpmA89m7/jhbZ7rheMs7U=";
-+    })
-+    # https://github.com/lathiat/avahi/pull/499 merged Oct 25
-+    (fetchpatch {
-+      name = "CVE-2023-38471-2.patch";
-+      url = "https://github.com/avahi/avahi/commit/b675f70739f404342f7f78635d6e2dcd85a13460.patch";
-+      sha256 = "sha256-uDtMPWuz1lsu7n0Co/Gpyh369miQ6GWGyC0UPQB/yI8=";
-+    })
-+    # CVE-2023-38469
-+    # https://github.com/lathiat/avahi/pull/500 merged Oct 25
-+    (fetchpatch {
-+      name = "CVE-2023-38469.patch";
-+      url = "https://github.com/avahi/avahi/commit/61b9874ff91dd20a12483db07df29fe7f35db77f.patch";
-+      sha256 = "sha256-qR7scfQqhRGxg2n4HQsxVxCLkXbwZi+PlYxrOSEPsL0=";
-+      excludes = [ ".github/workflows/smoke-tests.sh" ];
-+    })
-+    # https://github.com/avahi/avahi/pull/515 merged Nov 3
-+    (fetchpatch {
-+      name = "fix-compare-rrs-with-zero-length-rdata.patch";
-+      url = "https://github.com/avahi/avahi/commit/177d75e8c43be45a8383d794ce4084dd5d600a9e.patch";
-+      sha256 = "sha256-uwIyruAWgiWt0yakRrvMdYjjhEhUk5cIGKt6twyXbHw=";
-+    })
-+    # https://github.com/avahi/avahi/pull/519 merged Nov 8
-+    (fetchpatch {
-+      name = "reject-non-utf-8-service-names.patch";
-+      url = "https://github.com/avahi/avahi/commit/2b6d3e99579e3b6e9619708fad8ad8e07ada8218.patch";
-+      sha256 = "sha256-lwSA3eEQgH0g51r0i9/HJMJPRXrhQnTIEDxcYqUuLdI=";
-+      excludes = [ "fuzz/fuzz-domain.c" ];
-+    })
-+    # https://github.com/avahi/avahi/pull/523 merged Nov 12
-+    (fetchpatch {
-+      name = "core-no-longer-supply-bogus-services-to-callbacks.patch";
-+      url = "https://github.com/avahi/avahi/commit/93b14365c1c1e04efd1a890e8caa01a2a514bfd8.patch";
-+      sha256 = "sha256-VBm8vsBZkTbbWAK8FI71SL89lZuYd1yFNoB5o+FvlEU=";
-+      excludes = [
-+        ".github/workflows/smoke-tests.sh"
-+        "fuzz/fuzz-packet.c"
-+      ];
-+    })
-+    # https://github.com/avahi/avahi/pull/659 merged Nov 19
-+    (fetchpatch {
-+      name = "CVE-2024-52616.patch";
-+      url = "https://github.com/avahi/avahi/commit/f8710bdc8b29ee1176fe3bfaeabebbda1b7a79f7.patch";
-+      hash = "sha256-BUQOQ4evKLBzV5UV8xW8XL38qk1rg6MJ/vcT5NBckfA=";
-+    })
-+    # https://github.com/avahi/avahi/pull/265 merged Mar 3, 2020
-+    (fetchpatch {
-+      name = "fix-requires-in-pc-file.patch";
-+      url = "https://github.com/avahi/avahi/commit/366e3798bdbd6b7bf24e59379f4a9a51af575ce9.patch";
-+      hash = "sha256-9AdhtzrimmcpMmeyiFcjmDfG5nqr/S8cxWTaM1mzCWA=";
-+    })
-+  ];
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
++  src = fetchurl {
++    url = "https://www.cairographics.org/releases/cairomm-${version}.tar.xz";
++    sha256 = "cBNiA1QMiE6Jzhye37Y2m5lTk39s1ZbZfHjJdYpdSNs=";
++  };
 +
 +  nativeBuildInputs = [
++    meson
++    ninja
 +    pkg-config
-+    gettext
-+    glib
-+    autoreconfHook
 +  ];
 +
 +  buildInputs = [
-+    libdaemon
-+    dbus
-+    glib
-+    expat
-+    libiconv
-+    libevent
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+    libpcap
-+  ]
-+  ++ lib.optionals gtk3Support [
-+    gtk3
-+  ]
-+  ++ lib.optionals qt5Support [
-+    qt5
++    boost # for tests
++    fontconfig
 +  ];
 +
-+  propagatedBuildInputs = lib.optionals withPython (
-+    with python.pkgs;
-+    [
-+      python
-+      pygobject3
-+      dbus-python
-+    ]
-+  );
-+
-+  configureFlags = [
-+    "--disable-gdbm"
-+    "--disable-mono"
-+    # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
-+    "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
-+    (lib.enableFeature gtk3Support "gtk3")
-+    (lib.enableFeature qt5Support "qt5")
-+    (lib.enableFeature withPython "python")
-+    "--localstatedir=/var"
-+    "--runstatedir=/run"
-+    "--sysconfdir=/etc"
-+    "--with-distro=${with stdenv.hostPlatform; if isBSD then parsed.kernel.name else "none"}"
-+    # A systemd unit is provided by the avahi-daemon NixOS module
-+    "--with-systemdsystemunitdir=no"
-+  ]
-+  ++ lib.optionals withLibdnssdCompat [
-+    "--enable-compat-libdns_sd"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # autoipd won't build on darwin
-+    "--disable-autoipd"
++  propagatedBuildInputs = [
++    cairo
++    libsigcxx
 +  ];
 +
-+  installFlags = [
-+    # Override directories to install into the package.
-+    # Replace with runstatedir once is merged https://github.com/lathiat/avahi/pull/377
-+    "avahi_runtime_dir=${placeholder "out"}/run"
-+    "sysconfdir=${placeholder "out"}/etc"
++  mesonFlags = [
++    "-Dbuild-tests=true"
 +  ];
 +
-+  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    sed -i '20 i\
-+    #define __APPLE_USE_RFC_2292' \
-+    avahi-core/socket.c
-+  '';
-+
-+  postInstall =
-+    # Maintain compat for mdnsresponder
-+    lib.optionalString withLibdnssdCompat ''
-+      ln -s avahi-compat-libdns_sd/dns_sd.h "$dev/include/dns_sd.h"
-+    '';
-+
-+  passthru.tests = {
-+    smoke-test = nixosTests.avahi;
-+    smoke-test-resolved = nixosTests.avahi-with-resolved;
-+  };
++  doCheck = !stdenv.hostPlatform.isDarwin;
 +
 +  meta = {
-+    description = "mDNS/DNS-SD implementation";
-+    homepage = "http://avahi.org";
-+    license = lib.licenses.lgpl2Plus;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      lovek323
++    description = "C++ bindings for the Cairo vector graphics library";
++    homepage = "https://www.cairographics.org/";
++    license = with lib.licenses; [
++      lgpl2Plus
++      mpl10
 +    ];
-+
-+    longDescription = ''
-+      Avahi is a system which facilitates service discovery on a local
-+      network.  It is an implementation of the mDNS (for "Multicast
-+      DNS") and DNS-SD (for "DNS-Based Service Discovery")
-+      protocols.
-+    '';
++    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+diff --git a/pkgs/by-name/ca/cairomm_1_16/package.nix b/pkgs/by-name/ca/cairomm_1_16/package.nix
+new file mode 100644
+index 000000000000..263f2bf3b5e5
+--- /dev/null
++++ b/pkgs/by-name/ca/cairomm_1_16/package.nix
+@@ -0,0 +1,61 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  boost,
++  meson,
++  ninja,
++  pkg-config,
++  cairo,
++  fontconfig,
++  libsigcxx30,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cairomm";
++  version = "1.18.0";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchurl {
++    url = "https://www.cairographics.org/releases/cairomm-${version}.tar.xz";
++    sha256 = "uBJVOU4+qOiqiHJ20ir6iYX8ja72BpLrJAfSMEnwPPs=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost # for tests
++    fontconfig
++  ];
++
++  propagatedBuildInputs = [
++    cairo
++    libsigcxx30
++  ];
++
++  mesonFlags = [
++    "-Dbuild-tests=true"
++  ];
++
++  # Tests fail on Darwin, possibly because of sandboxing.
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  meta = {
++    description = "C++ bindings for the Cairo vector graphics library";
++    homepage = "https://www.cairographics.org/";
++    license = with lib.licenses; [
++      lgpl2Plus
++      mpl10
++    ];
++    teams = [ lib.teams.gnome ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/cairomm/1.16.nix b/pkgs/development/libraries/cairomm/1.16.nix
 deleted file mode 100644
-index bff96b955396..000000000000
---- a/pkgs/development/libraries/avahi/default.nix
+index 263f2bf3b5e5..000000000000
+--- a/pkgs/development/libraries/cairomm/1.16.nix
 +++ /dev/null
-@@ -1,246 +0,0 @@
+@@ -1,61 +0,0 @@
 -{
--  fetchurl,
--  fetchpatch,
--  lib,
--  config,
 -  stdenv,
+-  lib,
+-  fetchurl,
+-  boost,
+-  meson,
+-  ninja,
 -  pkg-config,
--  libdaemon,
--  dbus,
--  libpcap,
--  expat,
--  gettext,
--  glib,
--  autoreconfHook,
--  libiconv,
--  libevent,
--  nixosTests,
--  gtk3Support ? false,
--  gtk3,
--  qt5,
--  qt5Support ? false,
--  withLibdnssdCompat ? false,
--  python ? null,
--  withPython ? false,
+-  cairo,
+-  fontconfig,
+-  libsigcxx30,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
--  version = "0.8";
--
--  src = fetchurl {
--    url = "https://github.com/lathiat/avahi/releases/download/v${version}/avahi-${version}.tar.gz";
--    sha256 = "1npdixwxxn3s9q1f365x9n9rc5xgfz39hxf23faqvlrklgbhj0q6";
--  };
+-  pname = "cairomm";
+-  version = "1.18.0";
 -
 -  outputs = [
 -    "out"
 -    "dev"
--    "man"
 -  ];
 -
--  patches = [
--    # CVE-2021-36217 / CVE-2021-3502
--    (fetchpatch {
--      name = "CVE-2021-3502.patch";
--      url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
--      sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
--    })
--    # CVE-2021-3468
--    (fetchpatch {
--      name = "CVE-2021-3468.patch";
--      url = "https://github.com/lathiat/avahi/commit/447affe29991ee99c6b9732fc5f2c1048a611d3b.patch";
--      sha256 = "sha256-qWaCU1ZkCg2PmijNto7t8E3pYRN/36/9FrG8okd6Gu8=";
--    })
--    (fetchpatch {
--      name = "CVE-2023-1981.patch";
--      url = "https://github.com/lathiat/avahi/commit/a2696da2f2c50ac43b6c4903f72290d5c3fa9f6f.patch";
--      sha256 = "sha256-BEYFGCnQngp+OpiKIY/oaKygX7isAnxJpUPCUvg+efc=";
--    })
--    # CVE-2023-38470
--    # https://github.com/lathiat/avahi/pull/457 merged Sep 19
--    (fetchpatch {
--      name = "CVE-2023-38470.patch";
--      url = "https://github.com/lathiat/avahi/commit/94cb6489114636940ac683515417990b55b5d66c.patch";
--      sha256 = "sha256-Fanh9bvz+uknr5pAmltqijuUAZIG39JR2Lyq5zGKJ58=";
--    })
--    # https://github.com/avahi/avahi/pull/480 merged Sept 19
--    (fetchpatch {
--      name = "bail-out-unless-escaped-labels-fit.patch";
--      url = "https://github.com/avahi/avahi/commit/20dec84b2480821704258bc908e7b2bd2e883b24.patch";
--      sha256 = "sha256-p/dOuQ/GInIcUwuFhQR3mGc5YBL5J8ho+1gvzcqEN0c=";
--    })
--    # CVE-2023-38473
--    # https://github.com/lathiat/avahi/pull/486 merged Oct 18
--    (fetchpatch {
--      name = "CVE-2023-38473.patch";
--      url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
--      sha256 = "sha256-/ZVhsBkf70vjDWWG5KXxvGXIpLOZUXdRkn3413iSlnI=";
--    })
--    # CVE-2023-38472
--    # https://github.com/lathiat/avahi/pull/490 merged Oct 19
--    (fetchpatch {
--      name = "CVE-2023-38472.patch";
--      url = "https://github.com/lathiat/avahi/commit/b024ae5749f4aeba03478e6391687c3c9c8dee40.patch";
--      sha256 = "sha256-FjR8fmhevgdxR9JQ5iBLFXK0ILp2OZQ8Oo9IKjefCqk=";
--    })
--    # CVE-2023-38471
--    # https://github.com/lathiat/avahi/pull/494 merged Oct 24
--    (fetchpatch {
--      name = "CVE-2023-38471.patch";
--      url = "https://github.com/lathiat/avahi/commit/894f085f402e023a98cbb6f5a3d117bd88d93b09.patch";
--      sha256 = "sha256-4dG+5ZHDa+A4/CszYS8uXWlpmA89m7/jhbZ7rheMs7U=";
--    })
--    # https://github.com/lathiat/avahi/pull/499 merged Oct 25
--    (fetchpatch {
--      name = "CVE-2023-38471-2.patch";
--      url = "https://github.com/avahi/avahi/commit/b675f70739f404342f7f78635d6e2dcd85a13460.patch";
--      sha256 = "sha256-uDtMPWuz1lsu7n0Co/Gpyh369miQ6GWGyC0UPQB/yI8=";
--    })
--    # CVE-2023-38469
--    # https://github.com/lathiat/avahi/pull/500 merged Oct 25
--    (fetchpatch {
--      name = "CVE-2023-38469.patch";
--      url = "https://github.com/avahi/avahi/commit/61b9874ff91dd20a12483db07df29fe7f35db77f.patch";
--      sha256 = "sha256-qR7scfQqhRGxg2n4HQsxVxCLkXbwZi+PlYxrOSEPsL0=";
--      excludes = [ ".github/workflows/smoke-tests.sh" ];
--    })
--    # https://github.com/avahi/avahi/pull/515 merged Nov 3
--    (fetchpatch {
--      name = "fix-compare-rrs-with-zero-length-rdata.patch";
--      url = "https://github.com/avahi/avahi/commit/177d75e8c43be45a8383d794ce4084dd5d600a9e.patch";
--      sha256 = "sha256-uwIyruAWgiWt0yakRrvMdYjjhEhUk5cIGKt6twyXbHw=";
--    })
--    # https://github.com/avahi/avahi/pull/519 merged Nov 8
--    (fetchpatch {
--      name = "reject-non-utf-8-service-names.patch";
--      url = "https://github.com/avahi/avahi/commit/2b6d3e99579e3b6e9619708fad8ad8e07ada8218.patch";
--      sha256 = "sha256-lwSA3eEQgH0g51r0i9/HJMJPRXrhQnTIEDxcYqUuLdI=";
--      excludes = [ "fuzz/fuzz-domain.c" ];
--    })
--    # https://github.com/avahi/avahi/pull/523 merged Nov 12
--    (fetchpatch {
--      name = "core-no-longer-supply-bogus-services-to-callbacks.patch";
--      url = "https://github.com/avahi/avahi/commit/93b14365c1c1e04efd1a890e8caa01a2a514bfd8.patch";
--      sha256 = "sha256-VBm8vsBZkTbbWAK8FI71SL89lZuYd1yFNoB5o+FvlEU=";
--      excludes = [
--        ".github/workflows/smoke-tests.sh"
--        "fuzz/fuzz-packet.c"
--      ];
--    })
--    # https://github.com/avahi/avahi/pull/659 merged Nov 19
--    (fetchpatch {
--      name = "CVE-2024-52616.patch";
--      url = "https://github.com/avahi/avahi/commit/f8710bdc8b29ee1176fe3bfaeabebbda1b7a79f7.patch";
--      hash = "sha256-BUQOQ4evKLBzV5UV8xW8XL38qk1rg6MJ/vcT5NBckfA=";
--    })
--    # https://github.com/avahi/avahi/pull/265 merged Mar 3, 2020
--    (fetchpatch {
--      name = "fix-requires-in-pc-file.patch";
--      url = "https://github.com/avahi/avahi/commit/366e3798bdbd6b7bf24e59379f4a9a51af575ce9.patch";
--      hash = "sha256-9AdhtzrimmcpMmeyiFcjmDfG5nqr/S8cxWTaM1mzCWA=";
--    })
--  ];
--
--  depsBuildBuild = [
--    pkg-config
--  ];
+-  src = fetchurl {
+-    url = "https://www.cairographics.org/releases/cairomm-${version}.tar.xz";
+-    sha256 = "uBJVOU4+qOiqiHJ20ir6iYX8ja72BpLrJAfSMEnwPPs=";
+-  };
 -
 -  nativeBuildInputs = [
+-    meson
+-    ninja
 -    pkg-config
--    gettext
--    glib
--    autoreconfHook
 -  ];
 -
 -  buildInputs = [
--    libdaemon
--    dbus
--    glib
--    expat
--    libiconv
--    libevent
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
--    libpcap
--  ]
--  ++ lib.optionals gtk3Support [
--    gtk3
--  ]
--  ++ lib.optionals qt5Support [
--    qt5
+-    boost # for tests
+-    fontconfig
 -  ];
 -
--  propagatedBuildInputs = lib.optionals withPython (
--    with python.pkgs;
--    [
--      python
--      pygobject3
--      dbus-python
--    ]
--  );
--
--  configureFlags = [
--    "--disable-gdbm"
--    "--disable-mono"
--    # Use non-deprecated path https://github.com/lathiat/avahi/pull/376
--    "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
--    (lib.enableFeature gtk3Support "gtk3")
--    (lib.enableFeature qt5Support "qt5")
--    (lib.enableFeature withPython "python")
--    "--localstatedir=/var"
--    "--runstatedir=/run"
--    "--sysconfdir=/etc"
--    "--with-distro=${with stdenv.hostPlatform; if isBSD then parsed.kernel.name else "none"}"
--    # A systemd unit is provided by the avahi-daemon NixOS module
--    "--with-systemdsystemunitdir=no"
--  ]
--  ++ lib.optionals withLibdnssdCompat [
--    "--enable-compat-libdns_sd"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # autoipd won't build on darwin
--    "--disable-autoipd"
+-  propagatedBuildInputs = [
+-    cairo
+-    libsigcxx30
 -  ];
 -
--  installFlags = [
--    # Override directories to install into the package.
--    # Replace with runstatedir once is merged https://github.com/lathiat/avahi/pull/377
--    "avahi_runtime_dir=${placeholder "out"}/run"
--    "sysconfdir=${placeholder "out"}/etc"
+-  mesonFlags = [
+-    "-Dbuild-tests=true"
 -  ];
 -
--  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    sed -i '20 i\
--    #define __APPLE_USE_RFC_2292' \
--    avahi-core/socket.c
--  '';
--
--  postInstall =
--    # Maintain compat for mdnsresponder
--    lib.optionalString withLibdnssdCompat ''
--      ln -s avahi-compat-libdns_sd/dns_sd.h "$dev/include/dns_sd.h"
--    '';
--
--  passthru.tests = {
--    smoke-test = nixosTests.avahi;
--    smoke-test-resolved = nixosTests.avahi-with-resolved;
--  };
+-  # Tests fail on Darwin, possibly because of sandboxing.
+-  doCheck = !stdenv.hostPlatform.isDarwin;
 -
 -  meta = {
--    description = "mDNS/DNS-SD implementation";
--    homepage = "http://avahi.org";
--    license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [
--      lovek323
+-    description = "C++ bindings for the Cairo vector graphics library";
+-    homepage = "https://www.cairographics.org/";
+-    license = with lib.licenses; [
+-      lgpl2Plus
+-      mpl10
 -    ];
+-    teams = [ lib.teams.gnome ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/libraries/cairomm/default.nix b/pkgs/development/libraries/cairomm/default.nix
+deleted file mode 100644
+index 8c761ef204f9..000000000000
+--- a/pkgs/development/libraries/cairomm/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{
+-  fetchurl,
+-  stdenv,
+-  lib,
+-  pkg-config,
+-  boost,
+-  cairo,
+-  fontconfig,
+-  libsigcxx,
+-  meson,
+-  ninja,
+-}:
 -
--    longDescription = ''
--      Avahi is a system which facilitates service discovery on a local
--      network.  It is an implementation of the mDNS (for "Multicast
--      DNS") and DNS-SD (for "DNS-Based Service Discovery")
--      protocols.
--    '';
+-stdenv.mkDerivation rec {
+-  pname = "cairomm";
+-  version = "1.14.5";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  src = fetchurl {
+-    url = "https://www.cairographics.org/releases/cairomm-${version}.tar.xz";
+-    sha256 = "cBNiA1QMiE6Jzhye37Y2m5lTk39s1ZbZfHjJdYpdSNs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    boost # for tests
+-    fontconfig
+-  ];
+-
+-  propagatedBuildInputs = [
+-    cairo
+-    libsigcxx
+-  ];
+-
+-  mesonFlags = [
+-    "-Dbuild-tests=true"
+-  ];
+-
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  meta = {
+-    description = "C++ bindings for the Cairo vector graphics library";
+-    homepage = "https://www.cairographics.org/";
+-    license = with lib.licenses; [
+-      lgpl2Plus
+-      mpl10
+-    ];
+-    platforms = lib.platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5090427f2048..935f81d2f5e0 100644
+index 935f81d2f5e0..6ec6d5412716 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1632,9 +1632,7 @@ with pkgs;
+@@ -7081,10 +7081,6 @@ with pkgs;
+   # Not moved to aliases while we decide if we should split the package again.
+   atk = at-spi2-core;
  
-   asmrepl = callPackage ../development/interpreters/asmrepl { };
- 
--  avahi = callPackage ../development/libraries/avahi { };
+-  cairomm = callPackage ../development/libraries/cairomm { };
 -
--  avahi-compat = callPackage ../development/libraries/avahi {
-+  avahi-compat = callPackage ../by-name/av/avahi/package.nix {
-     withLibdnssdCompat = true;
-   };
+-  cairomm_1_16 = callPackage ../development/libraries/cairomm/1.16.nix { };
+-
+   pangomm = callPackage ../development/libraries/pangomm { };
  
+   pangomm_2_48 = callPackage ../development/libraries/pangomm/2.48.nix { };
