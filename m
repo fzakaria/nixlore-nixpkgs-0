@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vinegar: 1.8.1 -> 1.9.3
-Date: Sun, 11 Jan 2026 23:40:11 +0000
-Message-ID: <478101.c3736363918@nixpkgs.nixlore.dev>
-In-Reply-To: <478101@nixpkgs.nixlore.dev>
-References: <478101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.9.8 -> 0.9.9
+Date: Mon, 12 Jan 2026 00:22:50 +0000
+Message-ID: <478365.merged.1768177370@nixpkgs.nixlore.dev>
+In-Reply-To: <478365@nixpkgs.nixlore.dev>
+References: <478365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478101#issuecomment-3736363918
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478365
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be bumped to 1.9.3?
+Merged into master as 4c22da0bbf8128b0fe314ec7a16e826f3708dfc7.
