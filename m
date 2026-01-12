@@ -1,13 +1,13 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.2 -> 2.1.5
-Date: Mon, 12 Jan 2026 09:22:27 +0000
-Message-ID: <479269.c3737589463@nixpkgs.nixlore.dev>
-In-Reply-To: <479269@nixpkgs.nixlore.dev>
-References: <479269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: Fix Package Description
+Date: Mon, 12 Jan 2026 09:23:44 +0000
+Message-ID: <479286.c3737594441@nixpkgs.nixlore.dev>
+In-Reply-To: <479286@nixpkgs.nixlore.dev>
+References: <479286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479269#issuecomment-3737589463
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479286#issuecomment-3737594441
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 479269`
-Commit: `6ce47a397a01b074a1f7f8e798ab59c7206deaef`
+Command: `nixpkgs-review pr 479286`
+Commit: `bb2c7e15f5fae95fbb980b543357a7e8dac0c9d6`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- nixpkgs-manual
