@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildVscode: init
-Date: Mon, 12 Jan 2026 04:17:43 +0000
-Message-ID: <474458.r3649130125@nixpkgs.nixlore.dev>
-In-Reply-To: <474458@nixpkgs.nixlore.dev>
-References: <474458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: remove by-name overrides
+Date: Mon, 12 Jan 2026 09:01:19 +0000
+Message-ID: <474456.c3737490657@nixpkgs.nixlore.dev>
+In-Reply-To: <474456@nixpkgs.nixlore.dev>
+References: <474456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474458#pullrequestreview-3649130125
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474456#issuecomment-3737490657
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good for Windsurf
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+isabelle is failing previously because of vampire, tlaps depeds on isabelle. I think its good to merge
