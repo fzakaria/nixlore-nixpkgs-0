@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tantivy-go: 1.0.5 -> 1.0.6
-Date: Mon, 12 Jan 2026 22:19:21 +0000
-Message-ID: <479223.r3652963673@nixpkgs.nixlore.dev>
-In-Reply-To: <479223@nixpkgs.nixlore.dev>
-References: <479223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raffi: 0.10.0 -> 0.11.0
+Date: Mon, 12 Jan 2026 22:19:57 +0000
+Message-ID: <479226.r3652964938@nixpkgs.nixlore.dev>
+In-Reply-To: <479226@nixpkgs.nixlore.dev>
+References: <479226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479223#pullrequestreview-3652963673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479226#pullrequestreview-3652964938
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
