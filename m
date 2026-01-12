@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] triton: 7.17.0 -> 7.18.0
-Date: Mon, 12 Jan 2026 14:27:42 +0000
-Message-ID: <479367.patch.2662c4ff01d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.manim-slides: 5.5.2 -> 5.5.3
+Date: Mon, 12 Jan 2026 14:27:43 +0000
+Message-ID: <479367.patch.0e57740ac3db@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/2662c4ff01d6bd4f6071f304dd55c3974e2e391b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/0e57740ac3db9a8f47fba36903976ca04e865778
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/triton/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/manim-slides/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tr/triton/package.nix b/pkgs/by-name/tr/triton/package.nix
-index 8a06f443d5b6..a37e5fcc6ac9 100644
---- a/pkgs/by-name/tr/triton/package.nix
-+++ b/pkgs/by-name/tr/triton/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "triton";
--  version = "7.17.0";
-+  version = "7.18.0";
+diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
+index c5f468af446e..5fa81d6f87a4 100644
+--- a/pkgs/development/python-modules/manim-slides/default.nix
++++ b/pkgs/development/python-modules/manim-slides/default.nix
+@@ -36,14 +36,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "manim-slides";
+-  version = "5.5.2";
++  version = "5.5.3";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "TritonDataCenter";
-     repo = "node-triton";
-     rev = version;
--    hash = "sha256-udS5CnaaeaY+owOrbC3R2jrNBpuTBKOkHrIS2AlHWAE=";
-+    hash = "sha256-65GfN8nqr2hDz+QiBgIM/Jp5poITPUvHQYECjZMtBM4=";
+     owner = "jeertmans";
+     repo = "manim-slides";
+     tag = "v${version}";
+-    hash = "sha256-eCtV3xo6PxB6Nha4XuQmmlkAscmeN0O9tgUZ5L4ZroU=";
++    hash = "sha256-BZyvnjRjWSgfbnLPgZbaTp0auDBXZawDlrr9jZfWohA=";
    };
  
--  npmDepsHash = "sha256-w33awTkj+YxBoPlmP0JBlZlrMmaWhMC03/5a+LB0RZ8=";
-+  npmDepsHash = "sha256-oCtS2OG3fGit54ChiVwL2Y/S4XtBVjpGumKbZgn8f00=";
- 
-   dontBuild = true;
- 
+   build-system = [
