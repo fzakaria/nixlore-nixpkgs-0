@@ -1,27 +1,29 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k0s: init at 1.35.2+k0s.0
-Date: Mon, 12 Jan 2026 16:02:31 +0000
-Message-ID: <479140.rc2682918565@nixpkgs.nixlore.dev>
-In-Reply-To: <479140.rc2682763775@nixpkgs.nixlore.dev>
-References: <479140@nixpkgs.nixlore.dev> <479140.rc2682763775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprdynamicmonitors: init at 1.4.0
+Date: Mon, 12 Jan 2026 16:02:34 +0000
+Message-ID: <479383.rc2682918846@nixpkgs.nixlore.dev>
+In-Reply-To: <479383.patch.fffb803b6aa7@nixpkgs.nixlore.dev>
+References: <479383@nixpkgs.nixlore.dev> <479383.patch.fffb803b6aa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479140#discussion_r2682918565
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479383#discussion_r2682918846
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/k0/k0s/package.nix b/pkgs/by-name/k0/k0s/package.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/by-name/hy/hyprdynamicmonitors/package.nix b/pkgs/by-name/hy/hyprdynamicmonitors/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  inherit (stdenv.hostPlatform) system;
-> +  throwSystem = throw "k0s has not been packaged for ${system} yet.";
+> +      --bash <($out/bin/hyprdynamicmonitors completion bash) \
+> +      --fish <($out/bin/hyprdynamicmonitors completion fish) \
+> +      --zsh <($out/bin/hyprdynamicmonitors completion zsh)
+> +  '';
 > +
-> +  platforms = [
-> +    "aarch64-linux"
-> +    "armv7l-linux"
-> +    "x86_64-linux"
-> +  ];
+> +  meta = {
+> +    description = "Dynamic monitor configuration for Hyprland";
+> +    homepage = "https://fiffeek/hyprdynamicmonitors";
 
-Done
+```suggestion
+    homepage = "https://github.com/fiffeek/hyprdynamicmonitors";
+```
