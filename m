@@ -1,32 +1,31 @@
-From: "N4CH72HR3R" <n4ch7@n3831.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: fix wayland ozone flags
-Date: Mon, 12 Jan 2026 03:41:03 +0000
-Message-ID: <479225.patch.7e60d841a2b8@nixpkgs.nixlore.dev>
-In-Reply-To: <479225@nixpkgs.nixlore.dev>
-References: <479225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 6.0.0 -> 6.0.1
+Date: Mon, 12 Jan 2026 03:43:46 +0000
+Message-ID: <479215.c3736779291@nixpkgs.nixlore.dev>
+In-Reply-To: <479215@nixpkgs.nixlore.dev>
+References: <479215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479225/commits/7e60d841a2b800a8f6ca3ffcce569fb061b71723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479215#issuecomment-3736779291
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit facf00cfd964beaf94f0b11a56c02422ed08b212)
----
- pkgs/by-name/fr/freetube/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@Gerg-L wants to merge this PR.
 
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index b0a0fa1519ef..8d084497a755 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -70,7 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     makeWrapper ${lib.getExe electron} $out/bin/freetube \
-       --add-flags "$out/share/freetube/resources/app.asar" \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
- 
-     install -D _icons/icon.svg $out/share/icons/hicolor/scalable/apps/freetube.svg
-   ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Gerg-L is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gerg-L is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
