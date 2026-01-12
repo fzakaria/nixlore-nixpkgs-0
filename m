@@ -1,31 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.python-homewizard-energy: 10.0.0 -> 10.0.1
-Date: Mon, 12 Jan 2026 20:34:04 +0000
-Message-ID: <479411.c3740383126@nixpkgs.nixlore.dev>
-In-Reply-To: <479411@nixpkgs.nixlore.dev>
-References: <479411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
+Date: Mon, 12 Jan 2026 20:34:28 +0000
+Message-ID: <479126.rc2683825485@nixpkgs.nixlore.dev>
+In-Reply-To: <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
+References: <479126@nixpkgs.nixlore.dev> <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479411#issuecomment-3740383126
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#discussion_r2683825485
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -159,14 +157,14 @@ stdenv.mkDerivation rec {
+> [...]
+>        --replace-fail "/opt/${primaryBinary}/${primaryBinary}" "${primaryBinary}"
+>  
+> -    for directory in ''$${primaryBinary}/Icon/*; do
+> +    for directory in ''$${binaryPackage}/Icon/*; do
+>        size=$(basename $directory)
+>        mkdir -p "$out/share/icons/hicolor/$size/apps"
+> -      ln -s ''$${primaryBinary}/Icon/$size/* $out/share/icons/hicolor/$size/apps
+> +      ln -s ''$${binaryPackage}/Icon/$size/* $out/share/icons/hicolor/$size/apps
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479411`
-Commit: `51b16b8a3f2f8382c6bd7a34050960e729dace99`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.homewizard
-- python313Packages.python-homewizard-energy
-- python313Packages.python-homewizard-energy.dist
-- python314Packages.python-homewizard-energy
-- python314Packages.python-homewizard-energy.dist
+Shouldn't these also become single `$`?
