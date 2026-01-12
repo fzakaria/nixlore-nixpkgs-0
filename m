@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/32] atkmm{,_2_36}: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:20 +0000
-Message-ID: <479415.patch.947ef6660f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/32] rtaudio: move to pkgs/by-name and rename to rtaudio_5
+Date: Mon, 12 Jan 2026 16:31:21 +0000
+Message-ID: <479415.patch.9c5997eddc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/947ef6660f3bd7ebe0291b921dd4657886c5a14e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/9c5997eddc5de46d55924d46367b2aa9fb7ca76d
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,277 +14,143 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/at/atkmm/package.nix            | 56 ++++++++++++++++++++
- pkgs/by-name/at/atkmm_2_36/package.nix       | 56 ++++++++++++++++++++
- pkgs/development/libraries/atkmm/2.36.nix    | 56 --------------------
- pkgs/development/libraries/atkmm/default.nix | 56 --------------------
- pkgs/top-level/all-packages.nix              |  4 --
- 5 files changed, 112 insertions(+), 116 deletions(-)
- create mode 100644 pkgs/by-name/at/atkmm/package.nix
- create mode 100644 pkgs/by-name/at/atkmm_2_36/package.nix
- delete mode 100644 pkgs/development/libraries/atkmm/2.36.nix
- delete mode 100644 pkgs/development/libraries/atkmm/default.nix
+ pkgs/by-name/rt/rtaudio_5/package.nix         | 53 +++++++++++++++++++
+ .../libraries/audio/rtaudio/default.nix       | 53 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 54 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/rt/rtaudio_5/package.nix
+ delete mode 100644 pkgs/development/libraries/audio/rtaudio/default.nix
 
-diff --git a/pkgs/by-name/at/atkmm/package.nix b/pkgs/by-name/at/atkmm/package.nix
+diff --git a/pkgs/by-name/rt/rtaudio_5/package.nix b/pkgs/by-name/rt/rtaudio_5/package.nix
 new file mode 100644
-index 000000000000..336c885f2637
+index 000000000000..dd142e55f2d1
 --- /dev/null
-+++ b/pkgs/by-name/at/atkmm/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/rt/rtaudio_5/package.nix
+@@ -0,0 +1,53 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
-+  atk,
-+  glibmm,
++  lib,
++  config,
++  fetchFromGitHub,
++  cmake,
 +  pkg-config,
-+  gnome,
-+  meson,
-+  ninja,
-+  python3,
++  alsaSupport ? stdenv.hostPlatform.isLinux,
++  alsa-lib,
++  pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
++  libpulseaudio,
++  jackSupport ? true,
++  libjack2,
++  coreaudioSupport ? stdenv.hostPlatform.isDarwin,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "atkmm";
-+  version = "2.28.4";
++  pname = "rtaudio";
++  version = "5.2.0";
 +
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/atkmm/${lib.versions.majorMinor version}/atkmm-${version}.tar.xz";
-+    sha256 = "sha256-ChQqgSj4PAAe+4AU7kY+mnZgVO+EaGr5UxNeBNKP2rM=";
++  # nixpkgs-update: no auto update
++  src = fetchFromGitHub {
++    owner = "thestk";
++    repo = "rtaudio";
++    rev = version;
++    sha256 = "0xvahlfj3ysgsjsp53q81hayzw7f99n1g214gh7dwdr52kv2l987";
 +  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    atk
-+    glibmm
-+  ];
 +
 +  nativeBuildInputs = [
++    cmake
 +    pkg-config
-+    meson
-+    python3
-+    ninja
 +  ];
 +
-+  doCheck = true;
++  buildInputs =
++    lib.optional alsaSupport alsa-lib
++    ++ lib.optional pulseaudioSupport libpulseaudio
++    ++ lib.optional jackSupport libjack2;
 +
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = "atkmm";
-+      versionPolicy = "odd-unstable";
-+      freeze = true;
-+    };
-+  };
++  cmakeFlags = [
++    "-DRTAUDIO_API_ALSA=${if alsaSupport then "ON" else "OFF"}"
++    "-DRTAUDIO_API_PULSE=${if pulseaudioSupport then "ON" else "OFF"}"
++    "-DRTAUDIO_API_JACK=${if jackSupport then "ON" else "OFF"}"
++    "-DRTAUDIO_API_CORE=${if coreaudioSupport then "ON" else "OFF"}"
++  ];
 +
 +  meta = {
-+    description = "C++ wrappers for ATK accessibility toolkit";
-+    license = lib.licenses.lgpl21Plus;
-+    homepage = "https://gtkmm.org";
++    description = "Set of C++ classes that provide a cross platform API for realtime audio input/output";
++    homepage = "https://www.music.mcgill.ca/~gary/rtaudio/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ magnetophon ];
 +    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/by-name/at/atkmm_2_36/package.nix b/pkgs/by-name/at/atkmm_2_36/package.nix
-new file mode 100644
-index 000000000000..e6bdd135d324
---- /dev/null
-+++ b/pkgs/by-name/at/atkmm_2_36/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  atk,
-+  glibmm_2_68,
-+  pkg-config,
-+  gnome,
-+  meson,
-+  ninja,
-+  python3,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "atkmm";
-+  version = "2.36.3";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/atkmm/${lib.versions.majorMinor version}/atkmm-${version}.tar.xz";
-+    sha256 = "sha256-bsJk6qDE3grbcgLGABcL3pp/vk1Ga/vpQOr3+qpsWXQ=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    atk
-+    glibmm_2_68
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    ninja
-+    python3
-+  ];
-+
-+  doCheck = true;
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      attrPath = "atkmm_2_36";
-+      packageName = "atkmm";
-+      versionPolicy = "odd-unstable";
-+    };
-+  };
-+
-+  meta = {
-+    description = "C++ wrappers for ATK accessibility toolkit";
-+    license = lib.licenses.lgpl21Plus;
-+    homepage = "https://gtkmm.org";
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/libraries/atkmm/2.36.nix b/pkgs/development/libraries/atkmm/2.36.nix
+diff --git a/pkgs/development/libraries/audio/rtaudio/default.nix b/pkgs/development/libraries/audio/rtaudio/default.nix
 deleted file mode 100644
-index e6bdd135d324..000000000000
---- a/pkgs/development/libraries/atkmm/2.36.nix
+index 843788a86357..000000000000
+--- a/pkgs/development/libraries/audio/rtaudio/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
--  atk,
--  glibmm_2_68,
+-  lib,
+-  config,
+-  fetchFromGitHub,
+-  cmake,
 -  pkg-config,
--  gnome,
--  meson,
--  ninja,
--  python3,
+-  alsaSupport ? stdenv.hostPlatform.isLinux,
+-  alsa-lib,
+-  pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
+-  libpulseaudio,
+-  jackSupport ? true,
+-  jack,
+-  coreaudioSupport ? stdenv.hostPlatform.isDarwin,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "atkmm";
--  version = "2.36.3";
+-  pname = "rtaudio";
+-  version = "5.2.0";
 -
--  src = fetchurl {
--    url = "mirror://gnome/sources/atkmm/${lib.versions.majorMinor version}/atkmm-${version}.tar.xz";
--    sha256 = "sha256-bsJk6qDE3grbcgLGABcL3pp/vk1Ga/vpQOr3+qpsWXQ=";
+-  # nixpkgs-update: no auto update
+-  src = fetchFromGitHub {
+-    owner = "thestk";
+-    repo = "rtaudio";
+-    rev = version;
+-    sha256 = "0xvahlfj3ysgsjsp53q81hayzw7f99n1g214gh7dwdr52kv2l987";
 -  };
--
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  propagatedBuildInputs = [
--    atk
--    glibmm_2_68
--  ];
 -
 -  nativeBuildInputs = [
+-    cmake
 -    pkg-config
--    meson
--    ninja
--    python3
 -  ];
 -
--  doCheck = true;
+-  buildInputs =
+-    lib.optional alsaSupport alsa-lib
+-    ++ lib.optional pulseaudioSupport libpulseaudio
+-    ++ lib.optional jackSupport jack;
 -
--  passthru = {
--    updateScript = gnome.updateScript {
--      attrPath = "atkmm_2_36";
--      packageName = "atkmm";
--      versionPolicy = "odd-unstable";
--    };
--  };
+-  cmakeFlags = [
+-    "-DRTAUDIO_API_ALSA=${if alsaSupport then "ON" else "OFF"}"
+-    "-DRTAUDIO_API_PULSE=${if pulseaudioSupport then "ON" else "OFF"}"
+-    "-DRTAUDIO_API_JACK=${if jackSupport then "ON" else "OFF"}"
+-    "-DRTAUDIO_API_CORE=${if coreaudioSupport then "ON" else "OFF"}"
+-  ];
 -
 -  meta = {
--    description = "C++ wrappers for ATK accessibility toolkit";
--    license = lib.licenses.lgpl21Plus;
--    homepage = "https://gtkmm.org";
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/libraries/atkmm/default.nix b/pkgs/development/libraries/atkmm/default.nix
-deleted file mode 100644
-index 336c885f2637..000000000000
---- a/pkgs/development/libraries/atkmm/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  atk,
--  glibmm,
--  pkg-config,
--  gnome,
--  meson,
--  ninja,
--  python3,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "atkmm";
--  version = "2.28.4";
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/atkmm/${lib.versions.majorMinor version}/atkmm-${version}.tar.xz";
--    sha256 = "sha256-ChQqgSj4PAAe+4AU7kY+mnZgVO+EaGr5UxNeBNKP2rM=";
--  };
--
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  propagatedBuildInputs = [
--    atk
--    glibmm
--  ];
--
--  nativeBuildInputs = [
--    pkg-config
--    meson
--    python3
--    ninja
--  ];
--
--  doCheck = true;
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "atkmm";
--      versionPolicy = "odd-unstable";
--      freeze = true;
--    };
--  };
--
--  meta = {
--    description = "C++ wrappers for ATK accessibility toolkit";
--    license = lib.licenses.lgpl21Plus;
--    homepage = "https://gtkmm.org";
+-    description = "Set of C++ classes that provide a cross platform API for realtime audio input/output";
+-    homepage = "https://www.music.mcgill.ca/~gary/rtaudio/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ magnetophon ];
 -    platforms = lib.platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0fb85e97afb..e8950f965911 100644
+index e8950f965911..e17a5507401e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7089,10 +7089,6 @@ with pkgs;
-   # Not moved to aliases while we decide if we should split the package again.
-   atk = at-spi2-core;
+@@ -3597,9 +3597,7 @@ with pkgs;
  
--  atkmm = callPackage ../development/libraries/atkmm { };
--
--  atkmm_2_36 = callPackage ../development/libraries/atkmm/2.36.nix { };
--
-   cairomm = callPackage ../development/libraries/cairomm { };
+   rocket = libsForQt5.callPackage ../tools/graphics/rocket { };
  
-   cairomm_1_16 = callPackage ../development/libraries/cairomm/1.16.nix { };
+-  rtaudio = callPackage ../development/libraries/audio/rtaudio {
+-    jack = libjack2;
+-  };
++  rtaudio = rtaudio_5;
+ 
+   rtmidi = callPackage ../development/libraries/audio/rtmidi {
+     jack = libjack2;
