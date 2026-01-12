@@ -1,35 +1,42 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
-Date: Mon, 12 Jan 2026 17:48:29 +0000
-Message-ID: <479132.rc2683282605@nixpkgs.nixlore.dev>
-In-Reply-To: <479132.patch.b962807d0c2a@nixpkgs.nixlore.dev>
-References: <479132@nixpkgs.nixlore.dev> <479132.patch.b962807d0c2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sssd: fix pac support
+Date: Mon, 12 Jan 2026 17:49:39 +0000
+Message-ID: <479424.c3739754686@nixpkgs.nixlore.dev>
+In-Reply-To: <479424@nixpkgs.nixlore.dev>
+References: <479424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2683282605
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479424#issuecomment-3739754686
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    description = "OpenCode Desktop App";
-> +    homepage = "https://opencode.ai";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [
-> +      xiaoxiangmoe
-> +    ];
-> +    mainProgram = "opencode-desktop";
-> +    platforms = platforms.linux ++ platforms.darwin;
+## `nixpkgs-review` result
 
-`i686-linux` is not supported (at least not by `opencode`).
-```suggestion
-    platforms = [
-      "aarch64-linux"
-      "x86_64-linux"
-      "aarch64-darwin"
-      "x86_64-darwin"
-    ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479424`
+Commit: `d2b6eb717c85dc950d566c4440be304f1146b315`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- autofs5
+- freeipa
+- python312Packages.sss
+- python313Packages.sss
+- sssd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- autofs5
+- freeipa
+- python312Packages.sss
+- python313Packages.sss
+- sssd
