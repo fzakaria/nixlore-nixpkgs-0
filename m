@@ -1,57 +1,76 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop sargon
-Date: Mon, 12 Jan 2026 00:57:45 +0000
-Message-ID: <479194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop sargon
+Date: Mon, 12 Jan 2026 00:57:46 +0000
+Message-ID: <479194.patch.dce1a64b8567@nixpkgs.nixlore.dev>
+In-Reply-To: <479194@nixpkgs.nixlore.dev>
+References: <479194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479194/commits/dce1a64b856700f4d6c8fdb0e878df2e98584a4c
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [pull requests](https://github.com/NixOS/nixpkgs/pulls?q=author%3Asargon) since 2018, no [comments](https://github.com/NixOS/nixpkgs/pulls?q=commenter%3Asargon) since 2019 with one exception in Feb 2025. Has [not responded to maintainer pings](https://github.com/NixOS/nixpkgs/pulls?q=involves%3Asargon+-commenter%3Asargon+-author%3Asargon+-reviewed-by%3Asargon) for years. Thus dropping per [maintainers/README.md]
-
-@sargon  if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix          | 6 ------
+ pkgs/by-name/ra/radsecproxy/package.nix  | 2 +-
+ pkgs/by-name/ss/sshguard/package.nix     | 2 +-
+ pkgs/servers/mail/nullmailer/default.nix | 2 +-
+ 4 files changed, 3 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479194
-base-commit: 3fbab70c6e69c87ea2b6e48aa6629da2aa6a23b0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2824b32dccf9..18003a822bb6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23440,12 +23440,6 @@
+     githubId = 30531572;
+     name = "Robert James Hernandez";
+   };
+-  sargon = {
+-    email = "danielehlers@mindeye.net";
+-    github = "sargon";
+-    githubId = 178904;
+-    name = "Daniel Ehlers";
+-  };
+   sarunint = {
+     email = "nixpkgs@sarunint.com";
+     github = "sarunint";
+diff --git a/pkgs/by-name/ra/radsecproxy/package.nix b/pkgs/by-name/ra/radsecproxy/package.nix
+index 737cb9891a53..5b32115c3fc5 100644
+--- a/pkgs/by-name/ra/radsecproxy/package.nix
++++ b/pkgs/by-name/ra/radsecproxy/package.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://radsecproxy.github.io/";
+     description = "Generic RADIUS proxy that supports both UDP and TLS (RadSec) RADIUS transports";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ sargon ];
++    maintainers = [ ];
+     platforms = with lib.platforms; linux;
+   };
+ }
+diff --git a/pkgs/by-name/ss/sshguard/package.nix b/pkgs/by-name/ss/sshguard/package.nix
+index 8c0a62b123d2..bb8f4a7a3f03 100644
+--- a/pkgs/by-name/ss/sshguard/package.nix
++++ b/pkgs/by-name/ss/sshguard/package.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://sshguard.net";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ sargon ];
++    maintainers = [ ];
+     platforms = with lib.platforms; linux ++ darwin ++ freebsd ++ netbsd ++ openbsd;
+   };
+ }
+diff --git a/pkgs/servers/mail/nullmailer/default.nix b/pkgs/servers/mail/nullmailer/default.nix
+index 6276035dc3e0..bd5a7ae90918 100644
+--- a/pkgs/servers/mail/nullmailer/default.nix
++++ b/pkgs/servers/mail/nullmailer/default.nix
+@@ -53,6 +53,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ sargon ];
++    maintainers = [ ];
+   };
+ }
