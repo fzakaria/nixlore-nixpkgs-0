@@ -1,40 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] awsebcli: 3.25.3 -> 3.26
-Date: Mon, 12 Jan 2026 14:27:31 +0000
-Message-ID: <479367.patch.af014f6a2103@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] zwave-js-ui: 11.9.1 -> 11.10.0
+Date: Mon, 12 Jan 2026 14:27:32 +0000
+Message-ID: <479367.patch.8a0588e64716@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/af014f6a2103fc69a7b76f39cb931949d9e4d227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/8a0588e647162d7e81c01020c1246ca369a828c4
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awsebcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
-index 64311c3f5310..661edcb5556b 100644
---- a/pkgs/by-name/aw/awsebcli/package.nix
-+++ b/pkgs/by-name/aw/awsebcli/package.nix
-@@ -26,7 +26,7 @@ in
+diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
+index d0a8256cdca2..2b39f29ff859 100644
+--- a/pkgs/by-name/zw/zwave-js-ui/package.nix
++++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
+@@ -7,15 +7,15 @@
  
- python.pkgs.buildPythonApplication rec {
-   pname = "awsebcli";
--  version = "3.25.3";
-+  version = "3.26";
-   pyproject = true;
-   doInstallCheck = true;
+ buildNpmPackage rec {
+   pname = "zwave-js-ui";
+-  version = "11.9.1";
++  version = "11.10.0";
  
-@@ -34,7 +34,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "aws";
-     repo = "aws-elastic-beanstalk-cli";
-     tag = version;
--    hash = "sha256-PFyLVpmye+WIiF9xR37ydjLy0OvlIMDSIMaN4y0WM/E=";
-+    hash = "sha256-HiVRlXND1ErZhmQow+VV4HkY4Auhbcq1afR1Lf8ITPI=";
+   src = fetchFromGitHub {
+     owner = "zwave-js";
+     repo = "zwave-js-ui";
+     tag = "v${version}";
+-    hash = "sha256-skDNRBOffNKa6ZXSIfP8Oip1/dp35a2rtm44D5Q8HS0=";
++    hash = "sha256-zp7G1oYhalGrIvR8BPs0HuoHgw4jjU1ruLxa2aqFric=";
    };
+-  npmDepsHash = "sha256-oTJKh+mpwB9m8KXF0CJcPkfdcNTQOEozUEH+/zGs+ZI=";
++  npmDepsHash = "sha256-VAUnOcE+C5KIkDyz9sO3PVgJFOIpQgbwLEC6oQQNvGA=";
  
-   pythonRelaxDeps = [
+   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
+ 
