@@ -1,27 +1,98 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
-Date: Mon, 12 Jan 2026 17:52:10 +0000
-Message-ID: <479132.rc2683293851@nixpkgs.nixlore.dev>
-In-Reply-To: <479132.r3651952994@nixpkgs.nixlore.dev>
-References: <479132@nixpkgs.nixlore.dev> <479132.r3651952994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.fastmcp: update, fix
+Date: Mon, 12 Jan 2026 17:55:13 +0000
+Message-ID: <479412.c3739775045@nixpkgs.nixlore.dev>
+In-Reply-To: <479412@nixpkgs.nixlore.dev>
+References: <479412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2683293851
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479412#issuecomment-3739775045
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -4,27 +4,28 @@
-> [...]
->    writableTmpDirAsHomeHook,
-> +  versionCheckHook,
->  }:
-> -let
-> +stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "opencode";
-> -  version = "1.1.11";
-> +  version = "1.1.13";
+## `nixpkgs-review` result
 
-Please make a separate PR for the version bump.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479412`
+Commit: `91eba1b10b8442d2cc26239c95cf9523138f41c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.py-key-value-aio
+- python313Packages.py-key-value-aio.dist
+- python313Packages.py-key-value-shared
+- python313Packages.py-key-value-shared-test
+- python313Packages.py-key-value-shared-test.dist
+- python313Packages.py-key-value-shared.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+- python313Packages.rocksdict
+- python313Packages.rocksdict.dist
+- python314Packages.py-key-value-shared-test
+- python314Packages.py-key-value-shared-test.dist
+- python314Packages.rocksdict
+- python314Packages.rocksdict.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.py-key-value-aio
+- python313Packages.py-key-value-aio.dist
+- python313Packages.py-key-value-shared
+- python313Packages.py-key-value-shared-test
+- python313Packages.py-key-value-shared-test.dist
+- python313Packages.py-key-value-shared.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+- python313Packages.rocksdict
+- python313Packages.rocksdict.dist
+- python314Packages.py-key-value-shared-test
+- python314Packages.py-key-value-shared-test.dist
+- python314Packages.rocksdict
+- python314Packages.rocksdict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.py-key-value-aio
+- python313Packages.py-key-value-aio.dist
+- python313Packages.py-key-value-shared
+- python313Packages.py-key-value-shared-test
+- python313Packages.py-key-value-shared-test.dist
+- python313Packages.py-key-value-shared.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+- python313Packages.rocksdict
+- python313Packages.rocksdict.dist
+- python314Packages.py-key-value-shared-test
+- python314Packages.py-key-value-shared-test.dist
+- python314Packages.rocksdict
+- python314Packages.rocksdict.dist
