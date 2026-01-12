@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
-Date: Mon, 12 Jan 2026 10:49:17 +0000
-Message-ID: <465906.rc2681734342@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 10:52:41 +0000
+Message-ID: <465906.rc2681745846@nixpkgs.nixlore.dev>
 In-Reply-To: <465906.rc2596598419@nixpkgs.nixlore.dev>
 References: <465906@nixpkgs.nixlore.dev> <465906.rc2596598419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2681734342
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2681745846
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta.maintainers = with lib.maintainers; [ nikstur ];
 
-Feel free to add my handle to this test, we need this feature for our project
+mm, right. I could also add myself but I haven't ever been a maintainer here before so I'm not even in the big file with the handles…
