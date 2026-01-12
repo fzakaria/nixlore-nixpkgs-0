@@ -1,43 +1,58 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.backports-zstd: 1.2.0 -> 1.3.0
-Date: Mon, 12 Jan 2026 08:28:39 +0000
-Message-ID: <479279.patch.cc9d8b8cc109@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Revert "gpgme: use finalAttrs"
+Date: Mon, 12 Jan 2026 08:28:40 +0000
+Message-ID: <479279.patch.cd64cca35b93@nixpkgs.nixlore.dev>
 In-Reply-To: <479279@nixpkgs.nixlore.dev>
 References: <479279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279/commits/cc9d8b8cc109e1aa40a9896366e0510654f89267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279/commits/cd64cca35b935d9484b7bffe7dd330b4fe7c59fb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rogdham/backports.zstd/compare/v1.2.0...v1.3.0
+This reverts commit cb5227dfef9e79eb22da534d3404ae95b22e02b4.
 
-Changelog: https://github.com/rogdham/backports.zstd/blob/v1.3.0/CHANGELOG.md
+Reason for revert: Already implemented as part of #475048.
 ---
- pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gp/gpgme/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
-index 8d29cfcf48bd..e8567cb41465 100644
---- a/pkgs/development/python-modules/backports-zstd/default.nix
-+++ b/pkgs/development/python-modules/backports-zstd/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/gp/gpgme/package.nix b/pkgs/by-name/gp/gpgme/package.nix
+index 06fad4f632ac..de01b2703dba 100644
+--- a/pkgs/by-name/gp/gpgme/package.nix
++++ b/pkgs/by-name/gp/gpgme/package.nix
+@@ -20,7 +20,7 @@
+   testers,
+ }:
  
- buildPythonPackage rec {
-   pname = "backports-zstd";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation rec {
+   pname = "gpgme";
+   version = "2.0.1";
  
-   src = fetchFromGitHub {
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm -r "$out/src/c/zstd"
-     '';
--    hash = "sha256-qKobd0TSdZhaBJlitWkRF4zj3Td8fk97GhXp2gZM1Ic=";
-+    hash = "sha256-AF2Id4U2++RMCFICxz0E3DrgEVgGNsph4sIZ9YC87fE=";
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputBin = "dev"; # gpgme-config; not so sure about gpgme-tool
+ 
+   src = fetchurl {
+-    url = "mirror://gnupg/gpgme/gpgme-${finalAttrs.version}.tar.bz2";
++    url = "mirror://gnupg/gpgme/gpgme-${version}.tar.bz2";
+     hash = "sha256-ghqwaVyELqtRdSqBmAySsEEMfq3QQQP3kdXSpSZ4SWY=";
    };
  
-   postPatch = ''
+@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://gnupg.org/software/gpgme/index.html";
+-    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;f=NEWS;hb=gpgme-${finalAttrs.version}";
++    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;f=NEWS;hb=gpgme-${version}";
+     description = "Library for making GnuPG easier to use";
+     longDescription = ''
+       GnuPG Made Easy (GPGME) is a library designed to make access to GnuPG
+@@ -122,4 +122,4 @@ stdenv.mkDerivation (finalAttrs: {
+       "gpgme"
+     ];
+   };
+-})
++}
