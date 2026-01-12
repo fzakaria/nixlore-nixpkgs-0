@@ -1,27 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
+Subject: Re: [PATCH 0/1] lazygit: 0.58.0 -> 0.58.1
 Date: Mon, 12 Jan 2026 20:34:28 +0000
-Message-ID: <479126.rc2683825485@nixpkgs.nixlore.dev>
-In-Reply-To: <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev> <479126.patch.a7b37ea693a4@nixpkgs.nixlore.dev>
+Message-ID: <479472.r3652651809@nixpkgs.nixlore.dev>
+In-Reply-To: <479472@nixpkgs.nixlore.dev>
+References: <479472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#discussion_r2683825485
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479472#pullrequestreview-3652651809
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
-> @@ -159,14 +157,14 @@ stdenv.mkDerivation rec {
-> [...]
->        --replace-fail "/opt/${primaryBinary}/${primaryBinary}" "${primaryBinary}"
->  
-> -    for directory in ''$${primaryBinary}/Icon/*; do
-> +    for directory in ''$${binaryPackage}/Icon/*; do
->        size=$(basename $directory)
->        mkdir -p "$out/share/icons/hicolor/$size/apps"
-> -      ln -s ''$${primaryBinary}/Icon/$size/* $out/share/icons/hicolor/$size/apps
-> +      ln -s ''$${binaryPackage}/Icon/$size/* $out/share/icons/hicolor/$size/apps
+Approved.
 
-Shouldn't these also become single `$`?
+Bugfix release, LGTM.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
