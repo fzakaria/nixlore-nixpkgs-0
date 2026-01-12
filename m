@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel_8: 8.5.0 -> 8.6.0
-Date: Mon, 12 Jan 2026 21:01:49 +0000
-Message-ID: <479486.patch.5357d7ecce0c@nixpkgs.nixlore.dev>
-In-Reply-To: <479486@nixpkgs.nixlore.dev>
-References: <479486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlmmj: 1.5.0 -> 1.8.0
+Date: Mon, 12 Jan 2026 21:02:38 +0000
+Message-ID: <479444.r3652732298@nixpkgs.nixlore.dev>
+In-Reply-To: <479444@nixpkgs.nixlore.dev>
+References: <479444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479486/commits/5357d7ecce0cbcc76621ddec1a887c0347a2b179
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479444#pullrequestreview-3652732298
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazel_8/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ba/bazel_8/package.nix b/pkgs/by-name/ba/bazel_8/package.nix
-index cbed15eafdf0..56fbd1d8e729 100644
---- a/pkgs/by-name/ba/bazel_8/package.nix
-+++ b/pkgs/by-name/ba/bazel_8/package.nix
-@@ -31,7 +31,7 @@
-   cctools,
-   # Allow to independently override the jdks used to build and run respectively
-   jdk_headless,
--  version ? "8.5.0",
-+  version ? "8.6.0",
- }:
- 
- let
-@@ -45,7 +45,7 @@ let
- 
-   src = fetchzip {
-     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
--    hash = "sha256-L8gnWpQAeHMUbydrrEtZ6WGIzhunDBWCNWMA+3dAKT0=";
-+    hash = "sha256-W22eB0IzHNZe3xaF8AZOkUTDCic3NXkypdqSDY61Su0=";
-     stripRoot = false;
-   };
- 
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
