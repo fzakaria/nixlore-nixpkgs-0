@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.streamlit-folium: 0.25.3 -> 0.26.1
+Subject: Re: [PATCH 0/1] vscode-extensions.mesonbuild.mesonbuild: 1.28.0 -> 1.28.1
 Date: Mon, 12 Jan 2026 22:39:30 +0000
-Message-ID: <479193.merged.1768257570@nixpkgs.nixlore.dev>
-In-Reply-To: <479193@nixpkgs.nixlore.dev>
-References: <479193@nixpkgs.nixlore.dev>
+Message-ID: <479205.merged.1768257570@nixpkgs.nixlore.dev>
+In-Reply-To: <479205@nixpkgs.nixlore.dev>
+References: <479205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479205
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3722c908d27bddf816fda9c34e8dd8e6c6f7584.
+Merged into master as 33f9339b9e9aad1a915c6fda277bf80e35321b09.
