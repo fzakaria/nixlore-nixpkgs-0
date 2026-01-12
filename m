@@ -1,55 +1,73 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.scim2-models: fix doc test; build from source
-Date: Mon, 12 Jan 2026 13:18:15 +0000
-Message-ID: <479342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scim2-models: fix doc test; build from source
+Date: Mon, 12 Jan 2026 13:18:16 +0000
+Message-ID: <479342.patch.2cd5fc1525e1@nixpkgs.nixlore.dev>
+In-Reply-To: <479342@nixpkgs.nixlore.dev>
+References: <479342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479342/commits/2cd5fc1525e157f625b713c85e2ce598b6bd1ded
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently [broken on hydra](https://hydra.nixos.org/build/317913745).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/scim2-models/default.nix   | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479342
-base-commit: a430bbf5b635a122d258d07ecbfb0e91f6965a49
+diff --git a/pkgs/development/python-modules/scim2-models/default.nix b/pkgs/development/python-modules/scim2-models/default.nix
+index 3f2491c591fe..3bf220fd9227 100644
+--- a/pkgs/development/python-modules/scim2-models/default.nix
++++ b/pkgs/development/python-modules/scim2-models/default.nix
+@@ -1,22 +1,23 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   hatchling,
+   pydantic,
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "scim2-models";
+   version = "0.4.1";
+ 
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "scim2_models";
+-    hash = "sha256-SRUPO67otfZsrdjGQyTul5vIrYRU2WFaL0fvAtVd/1c=";
++  src = fetchFromGitHub {
++    owner = "python-scim";
++    repo = "scim2-models";
++    tag = finalAttrs.version;
++    hash = "sha256-cc9nSqED+gfBHC3QpeHnQ6lBnmvdHa6edp/WGiuiDfc=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -25,13 +26,18 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  preCheck = ''
++    substituteInPlace doc/tutorial.rst \
++      --replace-fail "TzInfo(UTC)" "TzInfo(0)"
++  '';
++
+   pythonImportsCheck = [ "scim2_models" ];
+ 
+   meta = {
+     description = "SCIM2 models serialization and validation with pydantic";
+     homepage = "https://github.com/python-scim/scim2-models";
+-    changelog = "https://github.com/python-scim/scim2-models/releases/tag/${version}";
++    changelog = "https://github.com/python-scim/scim2-models/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ erictapen ];
+   };
+-}
++})
