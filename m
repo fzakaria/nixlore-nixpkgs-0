@@ -1,55 +1,31 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwchem: ensure gcc15 compatibility
-Date: Mon, 12 Jan 2026 13:58:36 +0000
-Message-ID: <479352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwchem: ensure gcc15 compatibility
+Date: Mon, 12 Jan 2026 13:58:37 +0000
+Message-ID: <479352.patch.24cbf25d5fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <479352@nixpkgs.nixlore.dev>
+References: <479352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479352/commits/24cbf25d5fe2e381130b4e1f5408500ed6759f1e
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure GCC 15 compatibility.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/science/chemistry/nwchem/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479352
-base-commit: f7eaf19df27e3af8be269c815b7491d8dd1d8e24
+diff --git a/pkgs/applications/science/chemistry/nwchem/default.nix b/pkgs/applications/science/chemistry/nwchem/default.nix
+index 910c3f19acec..9b082276f676 100644
+--- a/pkgs/applications/science/chemistry/nwchem/default.nix
++++ b/pkgs/applications/science/chemistry/nwchem/default.nix
+@@ -158,7 +158,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   # Required for build with gcc-14
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int";
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int -std=gnu17";
+ 
+   enableParallelBuilding = true;
+ 
