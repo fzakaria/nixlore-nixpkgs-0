@@ -1,47 +1,31 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] direwolf-unstable: drop unneccesary fixes
-Date: Mon, 12 Jan 2026 18:14:09 +0000
-Message-ID: <479439.patch.b98da5e73a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <479439@nixpkgs.nixlore.dev>
-References: <479439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] committed: 1.1.8 -> 1.1.10
+Date: Mon, 12 Jan 2026 18:15:18 +0000
+Message-ID: <479298.c3739850275@nixpkgs.nixlore.dev>
+In-Reply-To: <479298@nixpkgs.nixlore.dev>
+References: <479298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479439/commits/b98da5e73a8d6ed867eefccb2b5fd9bbfb34c2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479298#issuecomment-3739850275
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3abe0de4c47b222b46f88c66e2cb931da1a283fa)
----
- pkgs/by-name/di/direwolf-unstable/package.nix | 17 -----------------
- 1 file changed, 17 deletions(-)
+@PigeonF wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/direwolf-unstable/package.nix b/pkgs/by-name/di/direwolf-unstable/package.nix
-index 87eaf85d5105..a16fd9c53f1c 100644
---- a/pkgs/by-name/di/direwolf-unstable/package.nix
-+++ b/pkgs/by-name/di/direwolf-unstable/package.nix
-@@ -21,23 +21,6 @@
-       hash = "sha256-W0MTS4UgbtIybhEHXm2ie50TnkvRLc23WB0FR0FGT2s=";
-     };
- 
--    # drop upstreamed cmake-4 patch
--    patches = [ ];
--
--    postPatch =
--      builtins.replaceStrings
--        [
--          "decode_aprs.c"
--          "tocalls.txt"
--          "--replace-fail /etc/udev/rules.d/"
--        ]
--        [
--          "deviceid.c"
--          "tocalls.yaml"
--          "--replace-fail /usr/lib/udev/rules.d/ $out/lib/udev/rules.d/ --replace-fail /etc/udev/rules.d/"
--        ]
--        oldAttrs.postPatch;
--
-     dontVersionCheck = true;
- 
-     passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=dev" ]; };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: PigeonF is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: PigeonF is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
