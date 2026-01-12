@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commit-notifier: init at 0-unstable-2026-01-10
-Date: Mon, 12 Jan 2026 13:36:02 +0000
-Message-ID: <478284.c3738588228@nixpkgs.nixlore.dev>
-In-Reply-To: <478284@nixpkgs.nixlore.dev>
-References: <478284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backports-zstd: 1.2.0 -> 1.3.0
+Date: Mon, 12 Jan 2026 13:37:33 +0000
+Message-ID: <478463.merged.1768225053@nixpkgs.nixlore.dev>
+In-Reply-To: <478463@nixpkgs.nixlore.dev>
+References: <478463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478284#issuecomment-3738588228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478463
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without counting them properly there are some duplicates, so maybe 10 people already solved their problems. Don't get me wrong, it is great that people use the software but flakes or other methods are exactly a great use case for this.
-
-Isn't that tool needed per group? 😅 so if 2k people are in a group, it is only needed once or do I misunderstand things here?
+Merged into staging-next as b83d25ab9f3552669d82115e88258087996ec60a.
