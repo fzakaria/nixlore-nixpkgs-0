@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librashader: 0.9.2 -> 0.10.1
-Date: Mon, 12 Jan 2026 03:39:18 +0000
-Message-ID: <479224.patch.44094c4ae29b@nixpkgs.nixlore.dev>
-In-Reply-To: <479224@nixpkgs.nixlore.dev>
-References: <479224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] freetube: fix wayland ozone flags
+Date: Mon, 12 Jan 2026 03:41:02 +0000
+Message-ID: <479225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479224/commits/44094c4ae29bb122abed79a6799e09091586f8ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librashader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478906.
 
-diff --git a/pkgs/by-name/li/librashader/package.nix b/pkgs/by-name/li/librashader/package.nix
-index 336db2a24f46..fad26c37245a 100644
---- a/pkgs/by-name/li/librashader/package.nix
-+++ b/pkgs/by-name/li/librashader/package.nix
-@@ -8,20 +8,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "librashader";
--  version = "0.9.2";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "SnowflakePowered";
-     repo = "librashader";
-     tag = "librashader-v${finalAttrs.version}";
--    hash = "sha256-Jv7orDUusmI+CHPFXO7ILZ2vH11OwdSMBQfJuMBrlvI=";
-+    hash = "sha256-02ZWu5kllTmQsFqQFbT8ckzhWgWkjH5YsD6mf4j0ySg=";
-   };
- 
-   patches = [
-     ./patches/fix-optional-dep-syntax.patch
-   ];
- 
--  cargoHash = "sha256-BS4290tih96NWhcpmQeFUjYfM6NKlQP070jCIkyxTuE=";
-+  cargoHash = "sha256-8F7Rl1sC3UW01HFGVp9nu83sUXrigB2URyOFSiQ6Fqs=";
- 
-   buildPhase = ''
-     runHook preBuild
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479225
+base-commit: 2aaff160012b71d6b5a0798c314f444333d671ab
