@@ -1,25 +1,51 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termcap: fix build
-Date: Mon, 12 Jan 2026 07:40:35 +0000
-Message-ID: <479265.rc2681152924@nixpkgs.nixlore.dev>
-In-Reply-To: <479265.rc2681139105@nixpkgs.nixlore.dev>
-References: <479265@nixpkgs.nixlore.dev> <479265.rc2681139105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.3.2 -> 1.3.3
+Date: Mon, 12 Jan 2026 07:41:09 +0000
+Message-ID: <479153.c3737240043@nixpkgs.nixlore.dev>
+In-Reply-To: <479153@nixpkgs.nixlore.dev>
+References: <479153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479265#discussion_r2681152924
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479153#issuecomment-3737240043
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termcap/package.nix b/pkgs/by-name/te/termcap/package.nix
-> @@ -40,7 +42,7 @@ stdenv.mkDerivation rec {
->      "AR=${stdenv.cc.targetPrefix}ar"
->    ];
->  
-> -  env.NIX_CFLAGS_COMPILE = toString (
-> +  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
+## `nixpkgs-review` result
 
-Kindly refer to previous discussion at https://github.com/NixOS/nixpkgs/pull/404723#discussion_r2443416212.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-On the other hand this can also count as unnecessary changes so it could be reverted if wanted.
+Command: `nixpkgs-review pr 479153`
+Commit: [`2fd2062f0bac4bef639a66cdea379adc902165bb`](https://github.com/NixOS/nixpkgs/commit/2fd2062f0bac4bef639a66cdea379adc902165bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fd2062f0bac4bef639a66cdea379adc902165bb..pull/479153/head))
+Merge: [`20b94d5b409fb281a44c5a444795808c783cdc0e`](https://github.com/NixOS/nixpkgs/commit/20b94d5b409fb281a44c5a444795808c783cdc0e)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20911222338
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
