@@ -1,76 +1,121 @@
 From: "Lucas Bergman" <lucas@bergmans.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miltertest: init at 1.0.0
-Date: Mon, 12 Jan 2026 16:01:21 +0000
-Message-ID: <479404.patch.81e5327feea3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openarc: init at 1.3.0
+Date: Mon, 12 Jan 2026 16:01:22 +0000
+Message-ID: <479404.patch.95f3d6da26f2@nixpkgs.nixlore.dev>
 In-Reply-To: <479404@nixpkgs.nixlore.dev>
 References: <479404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404/commits/81e5327feea3939e088f967cdf41fb8f34cf82db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404/commits/95f3d6da26f281fa6dd14f14c82ec6452780bdaf
 X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a pure Python implementation of the milter protocol based originally
-on siebenmann/python-milter-tools. It is primarily (only?) used for the test
-suite for flowerysong/OpenARC.
----
- .../python-modules/miltertest/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/miltertest/default.nix
+OpenARC is an implementation of RFC 8617, a protocol for attaching a
+digitally signed chain of custody to mail messages. This is especially
+useful when a host wants to forward mail for that host's users to another
+provider. For example, Gmail recommends[1] that forwarding hosts attach an
+ARC seal to messages.
 
-diff --git a/pkgs/development/python-modules/miltertest/default.nix b/pkgs/development/python-modules/miltertest/default.nix
+The original implementation[2] from the Trusted Domain Project has not been
+touched in about eight years, so this packages the @flowerysong repo. That
+is the same version packaged by Arch Linux[3].
+
+1. https://support.google.com/a/answer/81126
+2. https://github.com/trusteddomainproject/OpenARC
+3. https://wiki.archlinux.org/title/OpenARC
+---
+ pkgs/by-name/op/openarc/package.nix | 83 +++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/op/openarc/package.nix
+
+diff --git a/pkgs/by-name/op/openarc/package.nix b/pkgs/by-name/op/openarc/package.nix
 new file mode 100644
-index 000000000000..029f3eca1f6f
+index 000000000000..b099b562de14
 --- /dev/null
-+++ b/pkgs/development/python-modules/miltertest/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/op/openarc/package.nix
+@@ -0,0 +1,83 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  autoreconfHook,
 +  fetchFromGitHub,
-+  hatchling,
-+  pytestCheckHook,
-+}:
++  makeWrapper,
++  stdenv,
 +
-+buildPythonPackage rec {
-+  pname = "miltertest";
-+  version = "1.0.0";
-+  pyproject = true;
++  jansson,
++  libidn2,
++  libmilter,
++  openssl,
++  pkg-config,
++  python3,
++  python3Packages,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openarc";
++  version = "1.3.0";
++
 +  __structuredAttrs = true;
++  strictDeps = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "flowerysong";
-+    repo = "miltertest";
-+    tag = "v${version}";
-+    hash = "sha256-8KpuIR+UxRcJbb2pwKDOkSmyXovlyOa4DpeUDn1oK0Y=";
++    repo = "OpenARC";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eEQ0iiAt/RCxHJPpEiZY1TNgjGJjg+kMsVWI7vNaWlc=";
 +  };
 +
-+  build-system = [ hatchling ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    makeWrapper
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  buildInputs = [
++    jansson
++    libidn2
++    libmilter
++    openssl
++  ];
 +
-+  pythonImportsCheck = [ "miltertest" ];
++  enableParallelBuilding = true;
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-DBIND_8_COMPAT";
++
++  postInstall = ''
++    wrapProgram $out/bin/openarc-keygen \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          openssl
++          python3
++        ]
++      }
++  '';
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    openssl
++    python3Packages.miltertest
++    python3Packages.pytest
++  ];
++
++  # The build sandbox breaks these file permission tests
++  preCheck = ''
++    substituteInPlace test/test_config.py \
++      --replace-fail "def test_config_requiresafekeys" "def disabled_test_config_requiresafekeys"
++  '';
 +
 +  meta = {
-+    description = "Pure python implementation of the milter protocol";
-+    homepage = "https://github.com/flowerysong/miltertest";
-+    license = lib.licenses.gpl3Only;
++    homepage = "https://github.com/flowerysong/OpenARC";
++    description = "Open source library and filter for adding Authenticated Received Chain (ARC) support (RFC 8617) to email messages";
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    license = with lib.licenses; [
++      bsd2
++      sendmail
++    ];
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ lucasbergman ];
++    mainProgram = "openarc";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 115f30770f75..c327f46069b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10465,6 +10465,8 @@ self: super: with self; {
- 
-   millheater = callPackage ../development/python-modules/millheater { };
- 
-+  miltertest = callPackage ../development/python-modules/miltertest { };
-+
-   mim-solvers = callPackage ../development/python-modules/mim-solvers { inherit (pkgs) mim-solvers; };
- 
-   minari = callPackage ../development/python-modules/minari { };
++})
