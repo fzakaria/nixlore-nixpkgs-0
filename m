@@ -1,46 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-good: Request assembly optimisations, exclude nasm on non-x86_64
-Date: Mon, 12 Jan 2026 14:28:20 +0000
-Message-ID: <479369.patch.2de5406ecd35@nixpkgs.nixlore.dev>
-In-Reply-To: <479369@nixpkgs.nixlore.dev>
-References: <479369@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python313Packges.pyenphase: migrate to finalAttrs
+Date: Mon, 12 Jan 2026 14:28:21 +0000
+Message-ID: <479367.patch.85bd947d575a@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479369/commits/2de5406ecd3552306bee8dc4d87430d9c4cd4fd8
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/85bd947d575ab242558d54e51a39ad579cf97327
+X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/good/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyenphase/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 1089c7e8a9cc..82ecc65d3494 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -103,11 +103,14 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     gettext
--    nasm
-     orc
-     libshout
-     glib
-   ]
-+  # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/blob/bb7069bd6fff80e8599d6e79f3f000b83dbce4d6/subprojects/gst-plugins-good/meson.build#L435-443
-+  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-+    nasm
-+  ]
-   ++ lib.optionals enableDocumentation [
-     hotdoc
-   ]
-@@ -208,6 +211,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-     "-Dglib_debug=disabled" # cast checks should be disabled on stable releases
-     (lib.mesonEnable "doc" enableDocumentation)
-+    (lib.mesonEnable "asm" true)
-   ]
-   ++ lib.optionals (!qt5Support) [
-     "-Dqt5=disabled"
+diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
+index fe5eccc988e5..d8e6b4cb297f 100644
+--- a/pkgs/development/python-modules/pyenphase/default.nix
++++ b/pkgs/development/python-modules/pyenphase/default.nix
+@@ -20,7 +20,7 @@
+   tenacity,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyenphase";
+   version = "2.4.3";
+   pyproject = true;
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pyenphase";
+     repo = "pyenphase";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-JJtkfN3udslcNYMXGGRXjyPqP3hjix9bg7GcGNOoMbM=";
+   };
+ 
+@@ -67,8 +67,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to control enphase envoy";
+     homepage = "https://github.com/pyenphase/pyenphase";
+-    changelog = "https://github.com/pyenphase/pyenphase/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/pyenphase/pyenphase/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
