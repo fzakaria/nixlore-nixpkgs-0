@@ -1,51 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python313Packges.pyenphase: migrate to finalAttrs
-Date: Mon, 12 Jan 2026 14:28:21 +0000
-Message-ID: <479367.patch.85bd947d575a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python313Packages.pyexploitdb: 0.3.8 -> 0.3.9
+Date: Mon, 12 Jan 2026 14:28:22 +0000
+Message-ID: <479367.patch.565e1e85f46a@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/85bd947d575ab242558d54e51a39ad579cf97327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/565e1e85f46ae4bee46e4b4512b136df60d9fa95
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
 ---
- pkgs/development/python-modules/pyenphase/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
-index fe5eccc988e5..d8e6b4cb297f 100644
---- a/pkgs/development/python-modules/pyenphase/default.nix
-+++ b/pkgs/development/python-modules/pyenphase/default.nix
-@@ -20,7 +20,7 @@
-   tenacity,
- }:
+diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
+index 81771c923b99..01fd72e8cca4 100644
+--- a/pkgs/development/python-modules/pyexploitdb/default.nix
++++ b/pkgs/development/python-modules/pyexploitdb/default.nix
+@@ -9,12 +9,12 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyenphase";
-   version = "2.4.3";
+ buildPythonPackage rec {
+   pname = "pyexploitdb";
+-  version = "0.3.8";
++  version = "0.3.9";
    pyproject = true;
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pyenphase";
-     repo = "pyenphase";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-JJtkfN3udslcNYMXGGRXjyPqP3hjix9bg7GcGNOoMbM=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-e75D6QukP7uvxySj3dMkWhTlM0wooHkSzIzlX2S2n8I=";
++    hash = "sha256-ef4+I0xjYLfe4QPgfZNWLQB+0WAA4WUEn1W6uTSGkjU=";
    };
  
-@@ -67,8 +67,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library to control enphase envoy";
-     homepage = "https://github.com/pyenphase/pyenphase";
--    changelog = "https://github.com/pyenphase/pyenphase/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/pyenphase/pyenphase/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ setuptools ];
