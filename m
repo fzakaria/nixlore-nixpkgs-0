@@ -1,27 +1,29 @@
-From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livekit-libwebrtc: 125-unstable-2025-07-25 -> 137-unstable-2026-03-12, enable x11 and pipewire, zed-editor: 0.226.5 -> 0.228.0
-Date: Mon, 12 Jan 2026 14:54:50 +0000
-Message-ID: <478907.rc2682627257@nixpkgs.nixlore.dev>
-In-Reply-To: <478907.rc2680200486@nixpkgs.nixlore.dev>
-References: <478907@nixpkgs.nixlore.dev> <478907.rc2680200486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
+Date: Mon, 12 Jan 2026 14:57:15 +0000
+Message-ID: <478676.c3738972337@nixpkgs.nixlore.dev>
+In-Reply-To: <478676@nixpkgs.nixlore.dev>
+References: <478676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478907#discussion_r2682627257
-X-GitHub-Login: jrobsonchase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#issuecomment-3738972337
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
-> @@ -251,14 +291,15 @@ stdenv.mkDerivation {
-> [...]
->  
->      pushd ../..
->      find . -name "*.h" -print | cpio -pd $dev/include
->      popd
->    ''
->    + lib.optionalString stdenv.hostPlatform.isLinux ''
-> -    install -m0644 libwebrtc.so libthird_party_boringssl.so $out/lib
-> +    install -m0644 libwebrtc.so $out/lib
+Please don't add bubblewrap and socat into macos. This should only added in linux.
 
-I think I had changed an option that I didn't need to, and this reappeared when I reverted it.
+```js
+  if (((R3 = A), !SVB())) {
+    let G = RR(),
+      Z = "Sandbox dependencies are not available on this system.";
+    if (G === "linux")
+      Z += " Required: ripgrep (rg), bubblewrap (bwrap), and socat.";
+    else if (G === "macos") Z += " Required: ripgrep (rg).";
+    else Z += ` Platform '${G}' is not supported.`;
+    throw Error(Z);
+  }
+```
+
+Also change commit message to `claude-code: add socat and bubblewrap to enable sandboxing in linux`
