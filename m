@@ -1,19 +1,26 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: fix building src FOD
-Date: Mon, 12 Jan 2026 13:11:59 +0000
-Message-ID: <478900.r3650703795@nixpkgs.nixlore.dev>
-In-Reply-To: <478900@nixpkgs.nixlore.dev>
-References: <478900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.paddlepaddle: mark as broken for unsupported cuda versions
+Date: Mon, 12 Jan 2026 13:13:59 +0000
+Message-ID: <478801.rc2682226621@nixpkgs.nixlore.dev>
+In-Reply-To: <478801.rc2678968555@nixpkgs.nixlore.dev>
+References: <478801@nixpkgs.nixlore.dev> <478801.rc2678968555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478900#pullrequestreview-3650703795
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478801#discussion_r2682226621
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+> @@ -39,8 +39,9 @@ let
+>    throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+>    systemSources = sources."${stdenv.hostPlatform.system}" or throwSystem;
+>  
+> -  supportedCudaVersions = lib.concatStringsSep ", " (builtins.attrNames systemSources.gpu);
+> -  throwCuda = throw "Unsupported CUDA version: ${cudaVersion}. Supported versions: ${supportedCudaVersions}";
+> +  supportedCudaVersions = builtins.attrNames systemSources.gpu;
+> +  supportedCudaVersionsString = lib.concatStringsSep ", " supportedCudaVersions;
+> +  throwCuda = throw "Unsupported CUDA version: ${cudaVersion}. Supported versions: ${supportedCudaVersionsString}";
 
-Approved. Haswell, Ivy Bridge and Sky/Kaby Lake works.
-
-Reviewed-by: hustlerone <hustlerone@users.noreply.github.com>
+You mean setting `src = null` unconditionally?
