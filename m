@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.checkdmarc: 5.13.1 -> 5.13.2
-Date: Mon, 12 Jan 2026 08:01:48 +0000
-Message-ID: <479236.r3649533937@nixpkgs.nixlore.dev>
-In-Reply-To: <479236@nixpkgs.nixlore.dev>
-References: <479236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith-nvidia: 0.14.2 -> 0.14.3
+Date: Mon, 12 Jan 2026 08:04:53 +0000
+Message-ID: <479252.c3737313140@nixpkgs.nixlore.dev>
+In-Reply-To: <479252@nixpkgs.nixlore.dev>
+References: <479252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479236#pullrequestreview-3649533937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479252#issuecomment-3737313140
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Duplicate of #478829.
