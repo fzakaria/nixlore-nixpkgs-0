@@ -1,15 +1,24 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: Skip failing test on Darwin
-Date: Mon, 12 Jan 2026 15:53:08 +0000
-Message-ID: <479323.merged.1768233188@nixpkgs.nixlore.dev>
-In-Reply-To: <479323@nixpkgs.nixlore.dev>
-References: <479323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vrcx: 2025.12.06 -> 2026.01.04
+Date: Mon, 12 Jan 2026 15:53:48 +0000
+Message-ID: <479402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479323
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b38e027b5b5c39e1937afe2fff7487d97525b0.
+Bot-based backport to `release-25.11`, triggered by a label in #477227.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479402
+base-commit: af12abf71a6c790b6e90a82c6bb4f9981cad9695
