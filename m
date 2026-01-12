@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dissolve c3d2 team
-Date: Mon, 12 Jan 2026 07:59:36 +0000
-Message-ID: <478809.merged.1768204776@nixpkgs.nixlore.dev>
-In-Reply-To: <478809@nixpkgs.nixlore.dev>
-References: <478809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nestedtext: modernize
+Date: Mon, 12 Jan 2026 08:00:03 +0000
+Message-ID: <478985.c3737296481@nixpkgs.nixlore.dev>
+In-Reply-To: <478985@nixpkgs.nixlore.dev>
+References: <478985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478809
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478985#issuecomment-3737296481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9891d43911b951a37d0d5544d896107f03524491.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478985`
+Commit: `896bf2c4114221720905a4cd7c5d6f5514edf6e6`
