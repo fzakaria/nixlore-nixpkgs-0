@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-colors-paramount: init at 0-unstable-2018-10-02
-Date: Mon, 12 Jan 2026 10:35:33 +0000
-Message-ID: <479192.merged.1768214133@nixpkgs.nixlore.dev>
-In-Reply-To: <479192@nixpkgs.nixlore.dev>
-References: <479192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pkgsMusl.nasm: fix build
+Date: Mon, 12 Jan 2026 10:36:18 +0000
+Message-ID: <479294.r3650109323@nixpkgs.nixlore.dev>
+In-Reply-To: <479294@nixpkgs.nixlore.dev>
+References: <479294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479192
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479294#pullrequestreview-3650109323
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ebf2839ccd22c42c73457098a1ddc3616fd3c2.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
