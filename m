@@ -1,15 +1,30 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "basbebe" <basbebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqlgen: Fix Package Description
-Date: Mon, 12 Jan 2026 10:04:03 +0000
-Message-ID: <479286.c3737751845@nixpkgs.nixlore.dev>
-In-Reply-To: <479286@nixpkgs.nixlore.dev>
-References: <479286@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnuradio
+Date: Mon, 12 Jan 2026 10:04:10 +0000
+Message-ID: <479296.c3737752336@nixpkgs.nixlore.dev>
+In-Reply-To: <479296@nixpkgs.nixlore.dev>
+References: <479296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479286#issuecomment-3737751845
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479296#issuecomment-3737752336
+X-GitHub-Login: basbebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a committer, so my approval won't help the merge bot, you'll just have to wait for a committer to take a look at this
+Workaround:
+
+```nix
+(gnuradio.overrideAttrs (
+  _: _: {
+    outputs = [ "out" ];
+    extraPackages = with gnuradioPackages; [
+        osmosdr
+        limesdr
+    ];
+    # extraPythonPackages = with gnuradio.python.pkgs; [
+    #   numpy
+    # ];
+  }
+))
+```
