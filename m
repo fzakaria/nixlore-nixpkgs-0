@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: change `format = "pyproject"/"other";` to `pyproject = true/false;`
-Date: Mon, 12 Jan 2026 23:00:27 +0000
-Message-ID: <479499.merged.1768258827@nixpkgs.nixlore.dev>
-In-Reply-To: <479499@nixpkgs.nixlore.dev>
-References: <479499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2025.3.1 -> 2025.3.1.1
+Date: Mon, 12 Jan 2026 23:01:35 +0000
+Message-ID: <479506.c3740896592@nixpkgs.nixlore.dev>
+In-Reply-To: <479506@nixpkgs.nixlore.dev>
+References: <479506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479499
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479506#issuecomment-3740896592
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f4b80d5979922876dc652142c82e204bba28eb2.
+Cool. That is done. I'm just getting used to the new updater.
