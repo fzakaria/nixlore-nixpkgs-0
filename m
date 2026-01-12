@@ -1,70 +1,107 @@
-From: "Karol Broda" <karol.broda@titanom.com>
+From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] hytale-launcher: add launcher run script, remove temurin-bin-25
-Date: Mon, 12 Jan 2026 14:27:57 +0000
-Message-ID: <479368.patch.c2232b19a969@nixpkgs.nixlore.dev>
-In-Reply-To: <479368@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] minimal-bootstrap.gcc-{latest,glibc}: 13.2.0 -> 15.2.0
+Date: Mon, 12 Jan 2026 14:27:58 +0000
+Message-ID: <479367.patch.34483c1bb66f@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368/commits/c2232b19a96921021e63107787e8f912ba5520a7
-X-GitHub-Login: karol-broda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/34483c1bb66f99bd26279856c37011cfcf047eec
+X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hytale-launcher/package.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix    | 8 ++++----
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix   | 8 ++++----
+ .../linux/minimal-bootstrap/gnumake/static.nix            | 5 ++++-
+ 3 files changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
-index 23846db7aa44..9437de44f663 100644
---- a/pkgs/by-name/hy/hytale-launcher/package.nix
-+++ b/pkgs/by-name/hy/hytale-launcher/package.nix
-@@ -14,7 +14,6 @@
-   glib,
-   webkitgtk_4_1,
-   xdg-utils,
--  temurin-bin-25,
-   libGL,
-   alsa-lib,
-   udev,
-@@ -56,6 +55,22 @@ let
-     stripRoot = false;
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
+index e701b4c9e710..b91f1af133d5 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
+@@ -22,7 +22,7 @@
+ }:
+ let
+   pname = "gcc";
+-  version = "13.2.0";
++  version = "15.2.0";
+   linkerName =
+     {
+       i686-linux = "ld-linux.so.2";
+@@ -32,7 +32,7 @@ let
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-    hash = "sha256-4nXnZEKmBnNBon8Exca4PYYTFEAEwEE1KIY9xrXHQ9o=";
++    hash = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
    };
  
-+  launcherRunScript = writeScript "hytale-launcher-run" ''
-+    #!/bin/bash
-+    LAUNCHER_DIR="$HOME/.local/share/Hytale/bin"
-+    LAUNCHER_BIN="$LAUNCHER_DIR/hytale-launcher"
-+    NIX_BIN="${src}/hytale-launcher"
-+    NIX_STORE_PATH_FILE="$LAUNCHER_DIR/.nix-store-path"
-+
-+    if [[ ! -f "$LAUNCHER_BIN" ]] || [[ "$(cat "$NIX_STORE_PATH_FILE" 2>/dev/null)" != "$NIX_BIN" ]]; then
-+      mkdir -p "$LAUNCHER_DIR"
-+      cp "$NIX_BIN" "$LAUNCHER_BIN"
-+      echo "$NIX_BIN" > "$NIX_STORE_PATH_FILE"
-+    fi
-+
-+    exec "$LAUNCHER_BIN" "$@"
-+  '';
-+
-   fhsEnv = buildFHSEnv {
-     pname = "hytale-launcher";
-     version = finalVersion;
-@@ -87,7 +102,7 @@ let
-       stdenv.cc.cc.lib
-     ];
+   gmpVersion = "6.3.0";
+@@ -41,10 +41,10 @@ let
+     hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
+   };
  
--    runScript = "${src}/hytale-launcher";
-+    runScript = "${launcherRunScript}";
+-  mpfrVersion = "4.2.1";
++  mpfrVersion = "4.2.2";
+   mpfr = fetchurl {
+     url = "mirror://gnu/mpfr/mpfr-${mpfrVersion}.tar.xz";
+-    hash = "sha256-J3gHNTpnJpeJlpRa8T5Sgp46vXqaW3+yeTiU4Y8fy7I=";
++    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
+   };
  
-     extraBwrapArgs = [
-       "--setenv __NV_DISABLE_EXPLICIT_SYNC 1"
-@@ -95,7 +110,6 @@ let
-       # taken from the flatpak at https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak
-       "--setenv WEBKIT_DISABLE_COMPOSITING_MODE 1"
-       "--setenv DESKTOP_STARTUP_ID com.hypixel.HytaleLauncher"
--      "--setenv JAVA_HOME ${temurin-bin-25}"
-     ];
+   mpcVersion = "1.3.1";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+index f028819e8190..d217354f44be 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+@@ -21,11 +21,11 @@
+ }:
+ let
+   pname = "gcc";
+-  version = "13.2.0";
++  version = "15.2.0";
  
-     extraInstallCommands = ''
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-    hash = "sha256-4nXnZEKmBnNBon8Exca4PYYTFEAEwEE1KIY9xrXHQ9o=";
++    hash = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
+   };
+ 
+   gmpVersion = "6.3.0";
+@@ -34,10 +34,10 @@ let
+     hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
+   };
+ 
+-  mpfrVersion = "4.2.1";
++  mpfrVersion = "4.2.2";
+   mpfr = fetchurl {
+     url = "mirror://gnu/mpfr/mpfr-${mpfrVersion}.tar.xz";
+-    hash = "sha256-J3gHNTpnJpeJlpRa8T5Sgp46vXqaW3+yeTiU4Y8fy7I=";
++    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
+   };
+ 
+   mpcVersion = "1.3.1";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
+index 1a641352f2e0..71ba606e2b45 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
+@@ -71,12 +71,15 @@ bash.runCommand "${pname}-${version}"
+     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
+ 
+     # Configure
++    #
++    # Use std=gnu17 to avoid issue GCC 15.2.0 incompatibility.
++    # There is no newer release of gnumake available right now.
+     bash ./configure \
+       --prefix=$out \
+       --build=${buildPlatform.config} \
+       --host=${hostPlatform.config} \
+       CC=musl-gcc \
+-      CFLAGS=-static
++      CFLAGS="-static -std=gnu17"
+ 
+     # Build
+     make -j $NIX_BUILD_CORES
