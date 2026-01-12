@@ -1,20 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Thu, 01 Jan 2026 17:55:28 +0000
-Message-ID: <427528.c3703947765@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 13:16:06 +0000
+Message-ID: <427528.c3738503521@nixpkgs.nixlore.dev>
 In-Reply-To: <427528@nixpkgs.nixlore.dev>
 References: <427528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3703947765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3738503521
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [quote="rnhmjoj, post:116, topic:17574"]
-**Note for NetworkManager users**: before this changes NetworkManager spawned its own `wpa_supplicant` daemon, but now it uses `networking.wireless`. So, if you have a `networking.wireless.enable = false` in your configuration, you should remove that line.
-[/quote]
-
-
-Ah, that explains it! Thanks
+Anybody else running into issues like
+```
+янв 12 15:57:48 khamovnik systemd[1]: Started Network Manager.
+янв 12 15:57:48 khamovnik NetworkManager[2033]: <error> [1768222668.1949] device (wlp0s20f3): Couldn't initialize supplicant interface: GDBus.Error:fi.w1.wpa_supplicant1.UnknownError: wpa_supplicant couldn't grab this interface.
+янв 12 15:57:58 khamovnik NetworkManager[2033]: <warn>  [1768222678.1351] device (wlp0s20f3): re-acquiring supplicant interface (#1).
+```
+after this change?
