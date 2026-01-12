@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.specfile: 0.37.1 -> 0.38.0
-Date: Mon, 12 Jan 2026 18:20:24 +0000
-Message-ID: <479441.patch.42ae460752f7@nixpkgs.nixlore.dev>
-In-Reply-To: <479441@nixpkgs.nixlore.dev>
-References: <479441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 317.251217.0 -> 319.260107.1
+Date: Mon, 12 Jan 2026 18:20:25 +0000
+Message-ID: <479435.c3739873402@nixpkgs.nixlore.dev>
+In-Reply-To: <479435@nixpkgs.nixlore.dev>
+References: <479435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479441/commits/42ae460752f7579c5dc6de6d47c9c7d27544b7f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479435#issuecomment-3739873402
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/specfile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/specfile/default.nix b/pkgs/development/python-modules/specfile/default.nix
-index ce46f03eea0f..505b98fb5b8d 100644
---- a/pkgs/development/python-modules/specfile/default.nix
-+++ b/pkgs/development/python-modules/specfile/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "specfile";
--  version = "0.37.1";
-+  version = "0.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "packit";
-     repo = "specfile";
-     tag = version;
--    hash = "sha256-phzvQs49AC9SbmcQHWprfjHssF0ughDJ9KKVnUEB/gg=";
-+    hash = "sha256-cqHQIzgxfWHSDIIx72RIwt0o3MEJHXRzMNSgQ0VCWms=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479435`
+Commit: `de1272b41d77698c0ec60a9f9092ca75db9feeab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tutanota-desktop
