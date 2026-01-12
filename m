@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_fastfetch_2.56.1_=E2=86=92_2.57.0?=
-Date: Mon, 12 Jan 2026 08:12:21 +0000
-Message-ID: <479255.closed.1768205541@nixpkgs.nixlore.dev>
-In-Reply-To: <479255@nixpkgs.nixlore.dev>
-References: <479255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.2 -> 2.1.5
+Date: Mon, 12 Jan 2026 08:14:44 +0000
+Message-ID: <479269.c3737342648@nixpkgs.nixlore.dev>
+In-Reply-To: <479269@nixpkgs.nixlore.dev>
+References: <479269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479255
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479269#issuecomment-3737342648
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Weird, darwin failed again with a hash mismatch, retrying
