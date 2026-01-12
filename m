@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sssd: fix pac support
-Date: Mon, 12 Jan 2026 21:13:25 +0000
-Message-ID: <479424.merged.1768252405@nixpkgs.nixlore.dev>
-In-Reply-To: <479424@nixpkgs.nixlore.dev>
-References: <479424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_latest.bstr: 0.0.2 -> 0.0.3
+Date: Mon, 12 Jan 2026 21:13:58 +0000
+Message-ID: <479460.r3652767093@nixpkgs.nixlore.dev>
+In-Reply-To: <479460@nixpkgs.nixlore.dev>
+References: <479460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479424
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479460#pullrequestreview-3652767093
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1dc529f4e5b50df4a644254c52577f0a0eadc6fd.
+Changes requested.
+
+Duplicate of #463544
