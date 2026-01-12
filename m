@@ -1,60 +1,19 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_fastfetch_2.56.1_=E2=86=92_2.57.0?=
-Date: Mon, 12 Jan 2026 06:33:29 +0000
-Message-ID: <479255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] readest: 0.9.96 -> 0.9.97
+Date: Mon, 12 Jan 2026 06:38:38 +0000
+Message-ID: <479170.r3649336426@nixpkgs.nixlore.dev>
+In-Reply-To: <479170@nixpkgs.nixlore.dev>
+References: <479170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479255
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479170#pullrequestreview-3649336426
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.05)
+@NixOS/nixpkgs-merge-bot merge
 
-### Package name
-
-fastfetch(Minimal)
-
-### Upstream version
-
-2.57.0
-
-### Nixpkgs version
-
-2.56.1
-
-### Changelog
-
-https://github.com/fastfetch-cli/fastfetch/releases/tag/2.57.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@luftmensch-luftmensch @khaneliman @Defelo
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/479255
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
