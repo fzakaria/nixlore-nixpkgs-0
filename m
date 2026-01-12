@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statik: 0.1.7 -> 0.1.8
+Subject: Re: [PATCH 0/1] gh-classroom: 0.1.15 -> 0.1.17
 Date: Mon, 12 Jan 2026 21:57:59 +0000
-Message-ID: <478926.merged.1768255079@nixpkgs.nixlore.dev>
-In-Reply-To: <478926@nixpkgs.nixlore.dev>
-References: <478926@nixpkgs.nixlore.dev>
+Message-ID: <478947.merged.1768255079@nixpkgs.nixlore.dev>
+In-Reply-To: <478947@nixpkgs.nixlore.dev>
+References: <478947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478947
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29cd6df726944fa0322a1cb4c2da9a371a82b1c9.
+Merged into master as fd78318c5b7d228bcc12b7e9218fc388e069afb0.
