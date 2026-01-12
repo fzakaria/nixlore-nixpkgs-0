@@ -1,17 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext: fix cygwin build
-Date: Sun, 11 Jan 2026 22:58:54 +0000
-Message-ID: <476288.c3736224576@nixpkgs.nixlore.dev>
-In-Reply-To: <476288@nixpkgs.nixlore.dev>
-References: <476288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.52.2 -> 0.53.1
+Date: Mon, 12 Jan 2026 00:21:10 +0000
+Message-ID: <476470.r3648878013@nixpkgs.nixlore.dev>
+In-Reply-To: <476470@nixpkgs.nixlore.dev>
+References: <476470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476288#issuecomment-3736224576
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476470#pullrequestreview-3648878013
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh I understand now, they build off this.
+Approved.
 
-Yeah, exactly.  I could post them all using the gnulib change as a common ancestor, but I figured that would be more confusing to review.
+https://github.com/shezdy/hyprsplit/compare/v0.52.2...v0.53.1
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
