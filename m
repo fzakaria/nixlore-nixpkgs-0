@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyinstrument: 5.1.1 -> 5.1.2
-Date: Mon, 12 Jan 2026 22:02:13 +0000
-Message-ID: <478775.merged.1768255333@nixpkgs.nixlore.dev>
-In-Reply-To: <478775@nixpkgs.nixlore.dev>
-References: <478775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.julialang.language-julia: 1.170.2 -> 1.171.2
+Date: Mon, 12 Jan 2026 22:02:37 +0000
+Message-ID: <478826.merged.1768255357@nixpkgs.nixlore.dev>
+In-Reply-To: <478826@nixpkgs.nixlore.dev>
+References: <478826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478826
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c8a742ac314afeb336e56e36cebf7cf7f026c4f.
+Merged into master as 02db7bd88772e028ea9d2a1b58b221d0a3938e15.
