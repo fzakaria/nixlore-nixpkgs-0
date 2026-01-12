@@ -1,42 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] cargo-zigbuild: 0.20.1 -> 0.21.1
-Date: Mon, 12 Jan 2026 14:28:27 +0000
-Message-ID: <479367.patch.b318b72a89da@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] vscode-extensions.astro-build.astro-vscode: 2.16.5 -> 2.16.8
+Date: Mon, 12 Jan 2026 14:28:28 +0000
+Message-ID: <479367.patch.116abd7c33b2@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/b318b72a89daa3dfa2896fe93909066f53648af8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/116abd7c33b209c97fd367777be776d4cf12c15c
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-zigbuild/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-zigbuild/package.nix b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-index 876d4cce48d1..c0ba93a21e62 100644
---- a/pkgs/by-name/ca/cargo-zigbuild/package.nix
-+++ b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-zigbuild";
--  version = "0.20.1";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = "cargo-zigbuild";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xJiYtVrvWEBsyTbcHKsbnTpbcTryX+ZP/OjD7GP6gQU=";
-+    hash = "sha256-1SzwJlYLuOuu1cZgPMjVF0ibgXI7Mcnmj/aaqi83U9s=";
-   };
- 
--  cargoHash = "sha256-oByCrAUkDq+UxoAiKjKX86ETHW3yIs8oYVCgwgr8ngA=";
-+  cargoHash = "sha256-6HOls1aoAWDqE6+YyXyIldkck2AXqpIfZKfyhmAtZ4M=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 8d516c899e75..536c1baf99be 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -396,8 +396,8 @@ let
+         mktplcRef = {
+           name = "astro-vscode";
+           publisher = "astro-build";
+-          version = "2.16.5";
+-          hash = "sha256-sJMIlAZz9zKri2F5py5hY43MghOTDlvd5wUBO645Jhk=";
++          version = "2.16.8";
++          hash = "sha256-hNEGLJMBPPb5J5jg0lJwBGaD6z0rtb2xAqU9bchWTA8=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/astro-build.astro-vscode/changelog";
