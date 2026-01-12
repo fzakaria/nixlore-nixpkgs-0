@@ -1,51 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.extract-msg: remove disabled
-Date: Mon, 12 Jan 2026 08:19:43 +0000
-Message-ID: <479278.patch.06026924f8d6@nixpkgs.nixlore.dev>
-In-Reply-To: <479278@nixpkgs.nixlore.dev>
-References: <479278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.2 -> 2.1.5
+Date: Mon, 12 Jan 2026 08:21:56 +0000
+Message-ID: <479269.c3737362865@nixpkgs.nixlore.dev>
+In-Reply-To: <479269@nixpkgs.nixlore.dev>
+References: <479269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479278/commits/06026924f8d6a1f522724aee3dc3e0aa202d52d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479269#issuecomment-3737362865
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86d35ac42d6bece459cce66946c8872a7011aa28)
----
- pkgs/development/python-modules/extract-msg/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
-index 9e0c70b6f3ba..171ee9acbd11 100644
---- a/pkgs/development/python-modules/extract-msg/default.nix
-+++ b/pkgs/development/python-modules/extract-msg/default.nix
-@@ -7,7 +7,6 @@
-   fetchFromGitHub,
-   olefile,
-   pytestCheckHook,
--  pythonOlder,
-   red-black-tree-mod,
-   rtfde,
-   setuptools,
-@@ -19,8 +18,6 @@ buildPythonPackage rec {
-   version = "0.55.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "TeamMsgExtractor";
-     repo = "msg-extractor";
-@@ -34,9 +31,7 @@ buildPythonPackage rec {
-     "red-black-tree-mod"
-   ];
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     beautifulsoup4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479269`
+Commit: [`6ce47a397a01b074a1f7f8e798ab59c7206deaef`](https://github.com/NixOS/nixpkgs/commit/6ce47a397a01b074a1f7f8e798ab59c7206deaef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ce47a397a01b074a1f7f8e798ab59c7206deaef..pull/479269/head))
+Merge: [`32b320439962243b7c7c6c2552a780ac5ef6de14`](https://github.com/NixOS/nixpkgs/commit/32b320439962243b7c7c6c2552a780ac5ef6de14)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/20912314895
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
