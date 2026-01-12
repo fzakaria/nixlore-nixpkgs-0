@@ -1,19 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayqt: 0.3.0 -> 0.3.0-unstable-2026-01-05
-Date: Mon, 12 Jan 2026 15:15:04 +0000
-Message-ID: <479054.r3651287930@nixpkgs.nixlore.dev>
-In-Reply-To: <479054@nixpkgs.nixlore.dev>
-References: <479054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit-libwebrtc: 125-unstable-2025-07-25 -> 137-unstable-2026-03-12, enable x11 and pipewire, zed-editor: 0.226.5 -> 0.228.0
+Date: Mon, 12 Jan 2026 15:27:47 +0000
+Message-ID: <478907.rc2682767970@nixpkgs.nixlore.dev>
+In-Reply-To: <478907.patch.6a6b02f3c1bf@nixpkgs.nixlore.dev>
+References: <478907@nixpkgs.nixlore.dev> <478907.patch.6a6b02f3c1bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479054#pullrequestreview-3651287930
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478907#discussion_r2682767970
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
+> @@ -131,13 +147,23 @@ stdenv.mkDerivation {
+> [...]
+>    + lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    mkdir -p buildtools/linux64
+>      ln -sf ${lib.getExe gn} buildtools/linux64/gn
+>      substituteInPlace build/toolchain/linux/BUILD.gn \
+>        --replace 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
+>    ''
+>    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    mkdir -p buildtools/linux64
 
-Thanks
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Is this required for darwin builds too?
