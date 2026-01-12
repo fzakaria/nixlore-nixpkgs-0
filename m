@@ -1,27 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caio: 0.9.22 -> 0.9.25 (python 3.14 support)
-Date: Mon, 12 Jan 2026 17:33:31 +0000
-Message-ID: <478233.rc2683234865@nixpkgs.nixlore.dev>
-In-Reply-To: <478233.rc2679894860@nixpkgs.nixlore.dev>
-References: <478233@nixpkgs.nixlore.dev> <478233.rc2679894860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 2.0.0 -> 2.3.0
+Date: Mon, 12 Jan 2026 17:36:45 +0000
+Message-ID: <478518.c3739704468@nixpkgs.nixlore.dev>
+In-Reply-To: <478518@nixpkgs.nixlore.dev>
+References: <478518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478233#discussion_r2683234865
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478518#issuecomment-3739704468
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/caio/default.nix b/pkgs/development/python-modules/caio/default.nix
-> @@ -1,36 +1,32 @@
-> [...]
->  
->    nativeCheckInputs = [
-> -    aiomisc
-> -    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
-> -    pytest8_3CheckHook
-> +    aiomisc-pytest
-> +    # (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
-> +    pytestCheckHook
+## `nixpkgs-review` result
 
-Got it. Thank you.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478518`
+Commit: `06b34b54953de7613682f06373419d7e8af17072`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- silverbullet
