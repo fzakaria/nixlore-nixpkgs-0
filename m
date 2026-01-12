@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fetchPypi: stop inheriting format from the main package
-Date: Mon, 12 Jan 2026 06:01:47 +0000
-Message-ID: <477595.c3737004391@nixpkgs.nixlore.dev>
-In-Reply-To: <477595@nixpkgs.nixlore.dev>
-References: <477595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plugdata: 0.9.1 -> 0.9.2, fix build on gcc15+
+Date: Mon, 12 Jan 2026 06:27:59 +0000
+Message-ID: <477825.c3737063407@nixpkgs.nixlore.dev>
+In-Reply-To: <477825@nixpkgs.nixlore.dev>
+References: <477825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477595#issuecomment-3737004391
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477825#issuecomment-3737063407
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-477595-to-release-25.11 origin/release-25.11
-cd .worktree/backport-477595-to-release-25.11
-git switch --create backport-477595-to-release-25.11
-git cherry-pick -x c184bc4561f0587d64569d8c2b20407aabd17623
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 477825`
+Commit: [`f08fe96812f9630d5cbb65d618f684be184d5bf3`](https://github.com/NixOS/nixpkgs/commit/f08fe96812f9630d5cbb65d618f684be184d5bf3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f08fe96812f9630d5cbb65d618f684be184d5bf3..pull/477825/head))
+Merge: [`78e5a6c80b1ec4d5cb4f6ad3605e66b893c5e7bc`](https://github.com/NixOS/nixpkgs/commit/78e5a6c80b1ec4d5cb4f6ad3605e66b893c5e7bc)
+
+Logs: https://github.com/PowerUser64/nixpkgs-review-gha/actions/runs/20909527837
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plugdata
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plugdata
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
