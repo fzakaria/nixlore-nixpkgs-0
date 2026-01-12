@@ -1,27 +1,32 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: add missing `in` keyword in for loop
-Date: Mon, 12 Jan 2026 13:38:17 +0000
-Message-ID: <479336.c3738597332@nixpkgs.nixlore.dev>
-In-Reply-To: <479336@nixpkgs.nixlore.dev>
-References: <479336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.4.0 -> 12.5.0
+Date: Mon, 12 Jan 2026 13:41:22 +0000
+Message-ID: <479182.r3650824856@nixpkgs.nixlore.dev>
+In-Reply-To: <479182@nixpkgs.nixlore.dev>
+References: <479182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479336#issuecomment-3738597332
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479182#pullrequestreview-3650824856
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `x86_64-linux`
-> ❌ 1 package failed to build:
-> 
->     * ghidra-extensions.gnudisassembler
+Approved.
 
-This was [already broken](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.ghidra-extensions.gnudisassembler.x86_64-linux), before.
+## `nixpkgs-review` result
 
-> ### `aarch64-darwin` (sandbox = relaxed)
-> ❌ 12 packages failed to build:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Not sure why, but the build [fails to connect to the gradle daemon](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20921075767/job/60106494908#step:4:1340).
+Command: `nixpkgs-review pr 479182 --additional-package forgejo-runner.tests`
+Commit: `c11f47d9dc5ea6bf6aa6330824f9d80e28909419`
 
-As far this PR goes, I think we can merge this since it fixes the build for Linux. The other failures can be fixed in followups.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- forgejo-runner
+- forgejo-runner.tests.sqlite3
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
