@@ -1,103 +1,52 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Martin Fischer" <martin@push-f.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] wallrizz: init at 1.4.0
-Date: Mon, 12 Jan 2026 14:27:24 +0000
-Message-ID: <479367.patch.c6532004f6da@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nixos/cgit: make checkExportOkFiles not nullable again
+Date: Mon, 12 Jan 2026 14:27:25 +0000
+Message-ID: <479367.patch.fb4c20bc8552@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/c6532004f6da3fe234be2c47ffac070b6ea6729d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/fb4c20bc85520460f2d6c47797e10f9ef455191a
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wallrizz/package.nix | 78 ++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/wa/wallrizz/package.nix
+When I introduced the checkExportOkFiles option in
+a722a999d1af37d9f3760680dc50fc598fce01a6 I missed `(cfg.settings ? strict-export)`
+in the assertions. This was fixed in bf9ccd1a685070e5532191e34858e870d3543aa1
+but that also made the option nullable (which is confusing for a required option)
+and introduced a small type error. This now makes the option not nullable again
+and also fixes the type error.
 
-diff --git a/pkgs/by-name/wa/wallrizz/package.nix b/pkgs/by-name/wa/wallrizz/package.nix
-new file mode 100644
-index 000000000000..d8e75735a140
---- /dev/null
-+++ b/pkgs/by-name/wa/wallrizz/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  quickjs,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+let
-+  qjsExtLib = fetchFromGitHub {
-+    owner = "ctn-malone";
-+    repo = "qjs-ext-lib";
-+    tag = "0.16.1";
-+    hash = "sha256-oq8MFXo2grwz11Tv7HMetwYKOpbgMmeqxd1caFBi57U=";
-+  };
-+  justjs-scripts = fetchFromGitHub {
-+    owner = "5hubham5ingh";
-+    repo = "justjs";
-+    rev = "10b0c16e5d01ff0d1560d412cd1c19146d45a984";
-+    hash = "sha256-FWIS6f16wIvTgpEUxhCeYL94Jp8b19X4Nx6oww7sbU0=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wallrizz";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "5hubham5ingh";
-+    repo = "WallRizz";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-v3dulDrbvAvwgeDlDt7um2qmZOkBkd5alaq8hyfgGfQ=";
-+  };
-+
-+  sourceRoot = "source/src";
-+
-+  nativeBuildInputs = [
-+    quickjs
-+  ];
-+
-+  preConfigure = ''
-+    cp -r ${qjsExtLib} ../../qjs-ext-lib
-+    cp -r ${justjs-scripts} ../../justjs
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    qjsc -flto -D extensionHandlerWorker.js -o WallRizz main.js
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 WallRizz $out/bin/wallrizz
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal based wallpaper and system theme manager";
-+    longDescription = "A terminal-based wallpaper manager that displays wallpapers in a grid, allowing users to select and set wallpapers while automatically customizing application color themes based on the chosen wallpaper. It also enables browsing and downloading wallpapers from a GitHub repository.";
-+    mainProgram = "wallrizz";
-+    homepage = "https://github.com/5hubham5ingh/wallrizz";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ qweered ];
-+  };
-+})
+Fixes #478320.
+---
+ nixos/modules/services/networking/cgit.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+index db0fa913cde4..49cbbfe2c9c8 100644
+--- a/nixos/modules/services/networking/cgit.nix
++++ b/nixos/modules/services/networking/cgit.nix
+@@ -217,8 +217,7 @@ in
+                   When enabled you must also configure `strict-export = "git-daemon-export-ok"`
+                   in `settings` to make cgit check for the same files.
+                 '';
+-                type = lib.types.nullOr lib.types.bool;
+-                default = null;
++                type = lib.types.bool;
+               };
+             };
+           }
+@@ -234,11 +233,6 @@ in
+           assertion = !cfg.enable || (cfg.scanPath == null) != (cfg.repos == { });
+           message = "Misconfigured services.cgit.${vhost}: Exactly one of scanPath or repos must be set.";
+         }
+-        {
+-          assertion =
+-            cfg.enable -> cfg.gitHttpBackend.enable -> cfg.gitHttpBackend.checkExportOkFiles != null;
+-          message = "Misconfigured services.cgit.${vhost}: When gitHttpBackend.enable is true then gitHttpBackend.checkExportOkFiles must be set, see the documentation for the option for further information.";
+-        }
+         {
+           assertion =
+             cfg.enable
