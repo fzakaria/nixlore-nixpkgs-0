@@ -1,17 +1,19 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: remove /nix/store paths in macro file
-Date: Mon, 12 Jan 2026 17:10:57 +0000
-Message-ID: <478948.c3739595058@nixpkgs.nixlore.dev>
-In-Reply-To: <478948@nixpkgs.nixlore.dev>
-References: <478948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
+Date: Mon, 12 Jan 2026 17:11:51 +0000
+Message-ID: <478575.c3739598519@nixpkgs.nixlore.dev>
+In-Reply-To: <478575@nixpkgs.nixlore.dev>
+References: <478575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478948#issuecomment-3739595058
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575#issuecomment-3739598519
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are legitimate use of GCC in RPM, when you build them.
+Thanks! I will test later, this may get rid of all rebuilds.
 
-I guess we could make some build parameter/flavor of rpm to limit those extra nodes in the graph, but this commit is clearly not the correct solution.
+If it does, I'll add additional commits to reduce the list of excluded attrs again, we'll have to see what makes sense there. This will cause rebuilds again, but we'll know why. 
+
+Everything else would then go in follow-up PRs.
