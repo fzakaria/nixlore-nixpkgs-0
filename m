@@ -1,17 +1,29 @@
-From: "Jackaed" <Jackaed@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rocmPackages: 6.4.3 -> 7.0.2
-Date: Mon, 12 Jan 2026 14:43:21 +0000
-Message-ID: <469378.c3738896618@nixpkgs.nixlore.dev>
-In-Reply-To: <469378@nixpkgs.nixlore.dev>
-References: <469378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: init at 0.8.3
+Date: Mon, 12 Jan 2026 15:05:52 +0000
+Message-ID: <469257.rc2682672851@nixpkgs.nixlore.dev>
+In-Reply-To: <469257.patch.43d995beccc9@nixpkgs.nixlore.dev>
+References: <469257@nixpkgs.nixlore.dev> <469257.patch.43d995beccc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378#issuecomment-3738896618
-X-GitHub-Login: Jackaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469257#discussion_r2682672851
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> any way to test rocm 7.0.2 out? ;p
+> diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  vendorHash = "sha256-9jhlshLzS+fNri8eax8SrX1X0KqzQ4clgSyVgXqcx04=";
+> +
+> +  env.CGO_ENABLED = 0;
+> +
+> +  ldflags = [
+> +    "-s -w"
+> +    "-X main.Version=${version}"
 
-You can use this PR as a patch on your nix flake, however I tried to use this PR to get zluda 6 on my system and the compilation process didn't finish even when ran overnight, and used 100gb of (in my case, 75% virtual) memory. Probably better just wait for this to get merged, unfortunately (unless you happen to have a supercomputer to hand).
+```suggestion
+    "-X main.Version=${finalAttrs.version}"
+```
