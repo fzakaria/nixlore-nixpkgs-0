@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2025-12-26 -> 0-unstable-2026-01-12
-Date: Mon, 12 Jan 2026 22:37:26 +0000
-Message-ID: <479276.merged.1768257446@nixpkgs.nixlore.dev>
-In-Reply-To: <479276@nixpkgs.nixlore.dev>
-References: <479276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.streamlit-folium: 0.25.3 -> 0.26.1
+Date: Mon, 12 Jan 2026 22:39:30 +0000
+Message-ID: <479193.merged.1768257570@nixpkgs.nixlore.dev>
+In-Reply-To: <479193@nixpkgs.nixlore.dev>
+References: <479193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479193
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 156548cf5caf9a1a5e90bd8eecb82783d799aa05.
+Merged into master as c3722c908d27bddf816fda9c34e8dd8e6c6f7584.
