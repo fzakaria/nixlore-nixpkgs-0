@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dvc-data: 3.17.0 -> 3.18.2
-Date: Mon, 12 Jan 2026 23:11:40 +0000
-Message-ID: <479216.r3653080080@nixpkgs.nixlore.dev>
-In-Reply-To: <479216@nixpkgs.nixlore.dev>
-References: <479216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
+Date: Mon, 12 Jan 2026 23:12:10 +0000
+Message-ID: <479126.rc2684205848@nixpkgs.nixlore.dev>
+In-Reply-To: <479126.rc2684127952@nixpkgs.nixlore.dev>
+References: <479126@nixpkgs.nixlore.dev> <479126.rc2684127952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479216#pullrequestreview-3653080080
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#discussion_r2684205848
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -159,18 +157,20 @@ stdenv.mkDerivation rec {
+> [...]
+>        mkdir -p "$out/share/icons/hicolor/$size/apps"
+> -      ln -s ''$${primaryBinary}/Icon/$size/* $out/share/icons/hicolor/$size/apps
+> +      ln -s ${binaryPackage}/Icon/$size/* $out/share/icons/hicolor/$size/apps
+>      done
+>    '';
+>  
+>    passthru = {
+> +    unwrapped = binaryPackage;
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Thanks. Will also need to do the same for sublime-merge.
