@@ -1,30 +1,27 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] odamex: mark broken on Darwin
-Date: Mon, 12 Jan 2026 13:36:36 +0000
-Message-ID: <479349.patch.d919d30c4c62@nixpkgs.nixlore.dev>
-In-Reply-To: <479349@nixpkgs.nixlore.dev>
-References: <479349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: add missing `in` keyword in for loop
+Date: Mon, 12 Jan 2026 13:38:17 +0000
+Message-ID: <479336.c3738597332@nixpkgs.nixlore.dev>
+In-Reply-To: <479336@nixpkgs.nixlore.dev>
+References: <479336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479349/commits/d919d30c4c62442cc69710a53e429bea02b4f555
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479336#issuecomment-3738597332
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odamex/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> ### `x86_64-linux`
+> ❌ 1 package failed to build:
+> 
+>     * ghidra-extensions.gnudisassembler
 
-diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
-index bcd30a4b8795..83ceb829e46e 100644
---- a/pkgs/by-name/od/odamex/package.nix
-+++ b/pkgs/by-name/od/odamex/package.nix
-@@ -202,6 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/odamex/odamex/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.unix;
-+    broken = stdenv.hostPlatform.isDarwin;
-     maintainers = with lib.maintainers; [ eljamm ];
-     mainProgram = "odalaunch";
-   };
+This was [already broken](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.ghidra-extensions.gnudisassembler.x86_64-linux), before.
+
+> ### `aarch64-darwin` (sandbox = relaxed)
+> ❌ 12 packages failed to build:
+
+Not sure why, but the build [fails to connect to the gradle daemon](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20921075767/job/60106494908#step:4:1340).
+
+As far this PR goes, I think we can merge this since it fixes the build for Linux. The other failures can be fixed in followups.
