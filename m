@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] rke2: update all packages
-Date: Mon, 12 Jan 2026 10:45:55 +0000
-Message-ID: <479301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-01-12
+Date: Mon, 12 Jan 2026 10:45:56 +0000
+Message-ID: <479279.c3737919959@nixpkgs.nixlore.dev>
+In-Reply-To: <479279@nixpkgs.nixlore.dev>
+References: <479279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479301
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279#issuecomment-3737919959
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478739.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479301
-base-commit: 2e0c6ad2462bd38e02d5b27bf621e4a25817ab4e
+Yes, I know about the cmocka stuff.  I have looking at them in my queue, but feel free to beat me to it, anyone.  They're no large rebuilds, fortunately, and perhaps having binaries for this `staging-next` will make it easier to review them anyway...
