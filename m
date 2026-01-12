@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxfce4windowing: Build VAPI
-Date: Mon, 12 Jan 2026 15:35:55 +0000
-Message-ID: <478925.merged.1768232155@nixpkgs.nixlore.dev>
-In-Reply-To: <478925@nixpkgs.nixlore.dev>
-References: <478925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
+Date: Mon, 12 Jan 2026 15:38:17 +0000
+Message-ID: <478676.r3646698846@nixpkgs.nixlore.dev>
+In-Reply-To: <478676@nixpkgs.nixlore.dev>
+References: <478676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478925
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#pullrequestreview-3646698846
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02811b188f708412856471673e8e9e7a5c3f2ed7.
+Changes requested.
