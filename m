@@ -1,15 +1,27 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-testing: 9.0-2025-02-21 -> 9.0-2026-01-10
-Date: Mon, 12 Jan 2026 17:07:29 +0000
-Message-ID: <479370.c3739581417@nixpkgs.nixlore.dev>
-In-Reply-To: <479370@nixpkgs.nixlore.dev>
-References: <479370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
+Date: Mon, 12 Jan 2026 17:08:05 +0000
+Message-ID: <479404.rc2683150895@nixpkgs.nixlore.dev>
+In-Reply-To: <479404.rc2683113435@nixpkgs.nixlore.dev>
+References: <479404@nixpkgs.nixlore.dev> <479404.rc2683113435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479370#issuecomment-3739581417
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#discussion_r2683150895
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/op/openarc/package.nix b/pkgs/by-name/op/openarc/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  buildInputs = [
+> +    jansson
+> +    libidn2
+> +    libmilter
+> +    openssl
+> +  ];
+> +
+> +  configureFlags = [ "--with-libjansson" ];
+
+Thanks, removed. Huh, I wonder how that got in there in the first place? 🤷‍♂️
