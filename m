@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages_latest.uuuu: 0.3.0 -> 0.4.0
-Date: Mon, 12 Jan 2026 19:13:14 +0000
-Message-ID: <479449.patch.26182cb5d593@nixpkgs.nixlore.dev>
-In-Reply-To: <479449@nixpkgs.nixlore.dev>
-References: <479449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: add light theme
+Date: Mon, 12 Jan 2026 19:15:02 +0000
+Message-ID: <479432.c3740104243@nixpkgs.nixlore.dev>
+In-Reply-To: <479432@nixpkgs.nixlore.dev>
+References: <479432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479449/commits/26182cb5d5933f12e9e5b9e63c883284a4374705
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479432#issuecomment-3740104243
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uuuu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I think this is a relatively clear-cut PR except for the weirdness that Gruvbox-Plus-Light symlinks to Gruvbox-Plus-Dark. But it works in my desktop, which admittedly I did not test all that deeply. Willing to do more to get this merged.
 
-diff --git a/pkgs/development/ocaml-modules/uuuu/default.nix b/pkgs/development/ocaml-modules/uuuu/default.nix
-index 8965114543e7..9ce27cbf603a 100644
---- a/pkgs/development/ocaml-modules/uuuu/default.nix
-+++ b/pkgs/development/ocaml-modules/uuuu/default.nix
-@@ -10,11 +10,11 @@
- 
- buildDunePackage rec {
-   pname = "uuuu";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/uuuu/releases/download/v${version}/uuuu-${version}.tbz";
--    sha256 = "sha256:19n39yc7spgzpk9i70r0nhkwsb0bfbvbgpf8d863p0a3wgryhzkb";
-+    sha256 = "sha256:sha256-5+GNk9s36ZocrAjuvlDIiQTq6WF9q0M8j3h/TakrGSg=";
-   };
- 
-   postPatch = ''
+The changes look fine to me, but what did you mean by this?
