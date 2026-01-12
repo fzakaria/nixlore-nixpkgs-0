@@ -1,27 +1,27 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Mon, 12 Jan 2026 21:36:00 +0000
-Message-ID: <475836.rc2683984813@nixpkgs.nixlore.dev>
-In-Reply-To: <475836.rc2656252085@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev> <475836.rc2656252085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: init at 0.4.5
+Date: Mon, 12 Jan 2026 21:42:22 +0000
+Message-ID: <475728.c3740616023@nixpkgs.nixlore.dev>
+In-Reply-To: <475728@nixpkgs.nixlore.dev>
+References: <475728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2683984813
-X-GitHub-Login: eliasvasylenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#issuecomment-3740616023
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-> @@ -302,24 +302,11 @@ in
-> [...]
-> -              else
-> -                {
-> -                  LoadCredential = [ "radicle:${cfg.privateKeyFile}" ];
-> -                  BindReadOnlyPaths = [
-> -                    "/run/credentials/radicle-node.service/radicle:${env.RAD_HOME}/keys/radicle"
-> -                  ];
-> -                };
-> +              (utils.systemdUtils.types.credentialConfig {
+## `nixpkgs-review` result
 
-OK it's now given as a more conventional submodule option, with a default, and optionally non-overridable (since some systemd services expect you to stick to well-known credential names).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475728`
+Commit: `db0fa36e096934173e06414a1ef14c2241c3f300`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pince
