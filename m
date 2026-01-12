@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] pkgsMusl.libmpeg2: fix build
-Date: Mon, 12 Jan 2026 09:34:23 +0000
-Message-ID: <479183.closed.1768210463@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 09:34:24 +0000
+Message-ID: <479183.reopened.1768210464@nixpkgs.nixlore.dev>
 In-Reply-To: <479183@nixpkgs.nixlore.dev>
 References: <479183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
