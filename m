@@ -1,29 +1,55 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnetCorePackages.dotnet_10.vmr
-Date: Mon, 12 Jan 2026 14:18:16 +0000
-Message-ID: <479348.c3738781317@nixpkgs.nixlore.dev>
-In-Reply-To: <479348@nixpkgs.nixlore.dev>
-References: <479348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.labltk: clean & fix
+Date: Mon, 12 Jan 2026 14:19:22 +0000
+Message-ID: <479362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479348#issuecomment-3738781317
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479362
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here on **aarch64-darwin** (nix-darwin) while building helix editor which depends on marksman (dotnet-based Markdown LSP).
+Current version has build & evaluation issues
 
-```
-dotnet-stage0-vmr> error CS7035: The specified version string '7.1.2.70112' does not conform to the recommended format - major.minor.build.revision
-dotnet-stage0-vmr> [.../azure-activedirectory-identitymodel-extensions-for-dotnet/src/Microsoft.IdentityModel.Abstractions/Microsoft.IdentityModel.Abstractions.csproj::TargetFramework=netstandard2.0]
-dotnet-stage0-vmr> Build FAILED.
-```
+## Things done
 
-This is the **Y2026 bug** - the version string includes a date-based component that exceeds UInt16 max (65535) starting January 2026.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-**Root cause**: https://github.com/dotnet/dotnet/issues/4037
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-**Upstream fix**: https://github.com/dotnet/dotnet/pull/4043 (hardcodes the version instead of dynamic date calculation)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-This affects all dotnet source builds (dotnet 8, 10, etc.) and any packages depending on dotnet runtime (marksman, fsautocomplete, etc.).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479362
+base-commit: ce6991855c25bfd07d240f30780192a0aaa495e9
