@@ -1,27 +1,15 @@
-From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zelbar: init at 1.2.0
-Date: Mon, 12 Jan 2026 19:55:07 +0000
-Message-ID: <472969.rc2683705995@nixpkgs.nixlore.dev>
-In-Reply-To: <472969.rc2649337970@nixpkgs.nixlore.dev>
-References: <472969@nixpkgs.nixlore.dev> <472969.rc2649337970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osc-lib: 4.2.0 -> 4.3.0
+Date: Mon, 12 Jan 2026 21:12:45 +0000
+Message-ID: <472627.merged.1768252365@nixpkgs.nixlore.dev>
+In-Reply-To: <472627@nixpkgs.nixlore.dev>
+References: <472627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472969#discussion_r2683705995
-X-GitHub-Login: GeoffreyFrogeye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472627
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zelbar/package.nix b/pkgs/by-name/ze/zelbar/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  };
-> +
-> +  deps = callPackage ./build.zig.zon.nix { };
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    wayland-scanner
-> +    zig_0_15.hook
-
-Also applied.
+Merged into master as d36ca97f741be1052b139a2673e909b3ff680e08.
