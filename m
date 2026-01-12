@@ -1,28 +1,27 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snell: add updateScript
-Date: Mon, 12 Jan 2026 15:58:26 +0000
-Message-ID: <479289.rc2682893882@nixpkgs.nixlore.dev>
-In-Reply-To: <479289.rc2682753705@nixpkgs.nixlore.dev>
-References: <479289@nixpkgs.nixlore.dev> <479289.rc2682753705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hawkeye: 6.3.0 -> 6.4.0
+Date: Mon, 12 Jan 2026 15:59:10 +0000
+Message-ID: <479360.c3739289082@nixpkgs.nixlore.dev>
+In-Reply-To: <479360@nixpkgs.nixlore.dev>
+References: <479360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2682893882
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479360#issuecomment-3739289082
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
-> @@ -1,54 +1,64 @@
-> [...]
->      homepage = "https://kb.nssurge.com/surge-knowledge-base/release-notes/snell";
->      license = lib.licenses.unfree;
->      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> -    platforms = lib.attrNames platformMap;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+## `nixpkgs-review` result
 
-The version is currently generated into sources.nix by update.sh.
-I think it would be simpler to specify the platform directly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479360`
+Commit: `01d26fac81c962fd5ecbc3a9a4f65f5b9d2279d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hawkeye
