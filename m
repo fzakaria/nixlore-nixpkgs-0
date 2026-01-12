@@ -1,98 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.fastmcp: update, fix
-Date: Mon, 12 Jan 2026 17:55:13 +0000
-Message-ID: <479412.c3739775045@nixpkgs.nixlore.dev>
-In-Reply-To: <479412@nixpkgs.nixlore.dev>
-References: <479412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 1.10.0 -> 1.11.3
+Date: Mon, 12 Jan 2026 17:55:16 +0000
+Message-ID: <479421.c3739775219@nixpkgs.nixlore.dev>
+In-Reply-To: <479421@nixpkgs.nixlore.dev>
+References: <479421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479412#issuecomment-3739775045
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479421#issuecomment-3739775219
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 479412`
-Commit: `91eba1b10b8442d2cc26239c95cf9523138f41c8`
+Command: `nixpkgs-review pr 479421`
+Commit: [`79ac75de4301bab0970546ec9d53a15b2d01e3cb`](https://github.com/NixOS/nixpkgs/commit/79ac75de4301bab0970546ec9d53a15b2d01e3cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79ac75de4301bab0970546ec9d53a15b2d01e3cb..pull/479421/head))
+Merge: [`593bbace308595b3cc2bde9f43e750b41f80fb51`](https://github.com/NixOS/nixpkgs/commit/593bbace308595b3cc2bde9f43e750b41f80fb51)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/20927993401
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 1 package built:
 
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.py-key-value-aio
-- python313Packages.py-key-value-aio.dist
-- python313Packages.py-key-value-shared
-- python313Packages.py-key-value-shared-test
-- python313Packages.py-key-value-shared-test.dist
-- python313Packages.py-key-value-shared.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.rocksdict
-- python313Packages.rocksdict.dist
-- python314Packages.py-key-value-shared-test
-- python314Packages.py-key-value-shared-test.dist
-- python314Packages.rocksdict
-- python314Packages.rocksdict.dist
+- spacetimedb
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 1 package built:
 
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.py-key-value-aio
-- python313Packages.py-key-value-aio.dist
-- python313Packages.py-key-value-shared
-- python313Packages.py-key-value-shared-test
-- python313Packages.py-key-value-shared-test.dist
-- python313Packages.py-key-value-shared.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.rocksdict
-- python313Packages.rocksdict.dist
-- python314Packages.py-key-value-shared-test
-- python314Packages.py-key-value-shared-test.dist
-- python314Packages.rocksdict
-- python314Packages.rocksdict.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 20 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.py-key-value-aio
-- python313Packages.py-key-value-aio.dist
-- python313Packages.py-key-value-shared
-- python313Packages.py-key-value-shared-test
-- python313Packages.py-key-value-shared-test.dist
-- python313Packages.py-key-value-shared.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.rocksdict
-- python313Packages.rocksdict.dist
-- python314Packages.py-key-value-shared-test
-- python314Packages.py-key-value-shared-test.dist
-- python314Packages.rocksdict
-- python314Packages.rocksdict.dist
+- spacetimedb
