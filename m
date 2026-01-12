@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] numix-icon-theme-square: 25.12.27 -> 26.01.11
-Date: Mon, 12 Jan 2026 14:28:42 +0000
-Message-ID: <479367.patch.31f7395ccc19@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] voxinput: 0.8.0 -> 0.9.0
+Date: Mon, 12 Jan 2026 14:28:43 +0000
+Message-ID: <479367.patch.a14e597492af@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/31f7395ccc1913d1cdc84195456e3e2f35f270bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/a14e597492aff861115af24fec185e84935f479b
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/numix-icon-theme-square/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vo/voxinput/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nu/numix-icon-theme-square/package.nix b/pkgs/by-name/nu/numix-icon-theme-square/package.nix
-index 80418717a368..d615722dc8b9 100644
---- a/pkgs/by-name/nu/numix-icon-theme-square/package.nix
-+++ b/pkgs/by-name/nu/numix-icon-theme-square/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/vo/voxinput/package.nix b/pkgs/by-name/vo/voxinput/package.nix
+index bd519cc33993..59fa986aad54 100644
+--- a/pkgs/by-name/vo/voxinput/package.nix
++++ b/pkgs/by-name/vo/voxinput/package.nix
+@@ -17,16 +17,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-square";
--  version = "25.12.27";
-+  version = "26.01.11";
+ buildGoModule (finalAttrs: {
+   pname = "voxinput";
+-  version = "0.8.0";
++  version = "0.9.0";
  
    src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = "numix-icon-theme-square";
-     rev = version;
--    sha256 = "sha256-D4Tclt0GQ70Ka4tmMPhOPVSHL/42hAB2D0PLe9iyN+U=";
-+    sha256 = "sha256-fj7CaEUms7w+apaXW+6zMwqCwaLWlU2RJalGzFIaDNg=";
+     owner = "richiejp";
+     repo = "VoxInput";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-225gpCOYjtMuYhmOG4umNiBjTL8ihY97qsLNK3cxxvY=";
++    hash = "sha256-0fdzL8J84XNpriuIUfMUzYpopyDqNMwCYAlzw68pMN4=";
    };
  
-   nativeBuildInputs = [ gtk3 ];
+-  vendorHash = "sha256-+67Ajh+Jy5+mpYQCiUXDG5EKg72YtW0v9IUuswkmUXM=";
++  vendorHash = "sha256-Ngb5fXHeQLDhCFHICH7Uj57GOQcMPxF2eIJaDIhl7S0=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
