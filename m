@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "N4CH72HR3R" <n4ch7@n3831.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] freetube: fix wayland ozone flags
-Date: Mon, 12 Jan 2026 03:41:02 +0000
-Message-ID: <479225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: fix wayland ozone flags
+Date: Mon, 12 Jan 2026 03:41:03 +0000
+Message-ID: <479225.patch.7e60d841a2b8@nixpkgs.nixlore.dev>
+In-Reply-To: <479225@nixpkgs.nixlore.dev>
+References: <479225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479225/commits/7e60d841a2b800a8f6ca3ffcce569fb061b71723
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478906.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit facf00cfd964beaf94f0b11a56c02422ed08b212)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479225
-base-commit: 2aaff160012b71d6b5a0798c314f444333d671ab
+ pkgs/by-name/fr/freetube/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index b0a0fa1519ef..8d084497a755 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -70,7 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     makeWrapper ${lib.getExe electron} $out/bin/freetube \
+       --add-flags "$out/share/freetube/resources/app.asar" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+ 
+     install -D _icons/icon.svg $out/share/icons/hicolor/scalable/apps/freetube.svg
+   ''
