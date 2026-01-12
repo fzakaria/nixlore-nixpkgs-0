@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inputplumber: 0.70.2 -> 0.72.0
-Date: Mon, 12 Jan 2026 04:40:56 +0000
-Message-ID: <479231.patch.deaab1f2791e@nixpkgs.nixlore.dev>
-In-Reply-To: <479231@nixpkgs.nixlore.dev>
-References: <479231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: 4.12.0 -> 4.13.0
+Date: Mon, 12 Jan 2026 04:45:45 +0000
+Message-ID: <479136.c3736866332@nixpkgs.nixlore.dev>
+In-Reply-To: <479136@nixpkgs.nixlore.dev>
+References: <479136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479231/commits/deaab1f2791e0396e4b0b72a379a20c6a437c561
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479136#issuecomment-3736866332
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inputplumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Builds with CUDA. I was also able to run the GPU tests with
 
-diff --git a/pkgs/by-name/in/inputplumber/package.nix b/pkgs/by-name/in/inputplumber/package.nix
-index b76f86ddcbd9..321ba140a1d3 100644
---- a/pkgs/by-name/in/inputplumber/package.nix
-+++ b/pkgs/by-name/in/inputplumber/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "inputplumber";
--  version = "0.70.2";
-+  version = "0.72.0";
- 
-   src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "InputPlumber";
-     tag = "v${version}";
--    hash = "sha256-D79muCj4L4bhnDwTDkD5Ovr8AWpdcAGznBtvtFX/ktA=";
-+    hash = "sha256-bzIrP6bUxEEgQ+lCKV3jpdyBNMAanCYXiMCr8ypUkUY=";
-   };
- 
--  cargoHash = "sha256-1ej1CNvlB6WtRB5BYaaSMSHWKJ3anvJVpJqEL2feQuA=";
-+  cargoHash = "sha256-DP4Qe9bzDkuE36RldYPYNeGrQWVqBewU5GUt8zw3GAA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```console
+NIXPKGS_CONFIG=/home/connorbaker/.config/nixpkgs/config-sm89.nix nix build --impure -L github:NixOS/nixpkgs/pull/479136/merge#opencv.passthru.tests.opencv4-tests
+```
