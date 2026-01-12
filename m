@@ -1,15 +1,15 @@
-From: "flooryyyy" <flooryyyy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rocmPackages: 6.4.3 -> 7.0.2
-Date: Mon, 12 Jan 2026 21:58:04 +0000
-Message-ID: <469378.c3740693710@nixpkgs.nixlore.dev>
-In-Reply-To: <469378@nixpkgs.nixlore.dev>
-References: <469378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: init at 0.8.3
+Date: Mon, 12 Jan 2026 23:58:14 +0000
+Message-ID: <469257.merged.1768262294@nixpkgs.nixlore.dev>
+In-Reply-To: <469257@nixpkgs.nixlore.dev>
+References: <469257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378#issuecomment-3740693710
-X-GitHub-Login: flooryyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469257
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah i had to compile it once because upstream broke it on my end and i had no cache; never again, i have no clue how my poor 32gb system recovered
+Merged into master as 6c1a443d51521649d2600b907f5d5d6918b22a64.
