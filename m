@@ -1,30 +1,22 @@
-From: "byteforge38" <stormcraft318@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] stdenv: add comment explaining replaceStdenv fallback
-Date: Mon, 12 Jan 2026 04:57:37 +0000
-Message-ID: <479234.patch.d4e55d835ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <479234@nixpkgs.nixlore.dev>
-References: <479234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: add compat for IP SANs to minica fallback
+Date: Mon, 12 Jan 2026 04:59:42 +0000
+Message-ID: <479212.rc2680875246@nixpkgs.nixlore.dev>
+In-Reply-To: <479212.patch.51d1c22f8512@nixpkgs.nixlore.dev>
+References: <479212@nixpkgs.nixlore.dev> <479212.patch.51d1c22f8512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479234/commits/d4e55d835ee3e7f62c4c670128e9eaa574c141cc
-X-GitHub-Login: byteforge38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479212#discussion_r2680875246
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/tests/acme/http01-builtin.nix b/nixos/tests/acme/http01-builtin.nix
+> @@ -300,6 +305,7 @@ in
+>            builtin.wait_for_unit("renew-triggered.target")
+>  
+>            check_issuer(builtin, cert, "pebble")
+> +          check_ip(builtin, cert, ip)
 
-diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
-index 53f63245c919..3cbe274a2f0e 100644
---- a/pkgs/stdenv/default.nix
-+++ b/pkgs/stdenv/default.nix
-@@ -43,6 +43,7 @@ in
- # Select the appropriate stages for the platform `system'.
- if crossSystem != localSystem || crossOverlays != [ ] then
-   stagesCross
-+# The `or null` fallback is needed for contexts that don't use the module system (e.g. tarball builds).
- else if (config.replaceStdenv or null) != null then
-   stagesCustom
- else if localSystem.isLinux then
+This works, but I want to check the IP SAN down one subtest down with the minica issuer. Not sure why the domain down there does not have the IP SAN, but only the cert attrname.
