@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.webtorrent-mpv-hook: 1.4.4 -> 1.4.6
-Date: Mon, 12 Jan 2026 22:05:30 +0000
-Message-ID: <478972.r3652927914@nixpkgs.nixlore.dev>
-In-Reply-To: <478972@nixpkgs.nixlore.dev>
-References: <478972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coqpit: 0.2.2 -> 0.2.3
+Date: Mon, 12 Jan 2026 22:06:19 +0000
+Message-ID: <478979.r3652929796@nixpkgs.nixlore.dev>
+In-Reply-To: <478979@nixpkgs.nixlore.dev>
+References: <478979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478972#pullrequestreview-3652927914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478979#pullrequestreview-3652929796
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
