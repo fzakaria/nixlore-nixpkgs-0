@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk-server: 1.1.14 -> 1.1.16
-Date: Mon, 12 Jan 2026 13:09:38 +0000
-Message-ID: <479340.patch.4c359c4daf13@nixpkgs.nixlore.dev>
-In-Reply-To: <479340@nixpkgs.nixlore.dev>
-References: <479340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalr-cli: 0.17.5 -> 0.17.6
+Date: Mon, 12 Jan 2026 13:11:15 +0000
+Message-ID: <479339.r3650701315@nixpkgs.nixlore.dev>
+In-Reply-To: <479339@nixpkgs.nixlore.dev>
+References: <479339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479340/commits/4c359c4daf1314378d5d7a017a1552c84415ca00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479339#pullrequestreview-3650701315
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustdesk-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/rustdesk-server/package.nix b/pkgs/by-name/ru/rustdesk-server/package.nix
-index 61c4b67912bf..9ce7b5bf7414 100644
---- a/pkgs/by-name/ru/rustdesk-server/package.nix
-+++ b/pkgs/by-name/ru/rustdesk-server/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustdesk-server";
--  version = "1.1.14";
-+  version = "1.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "rustdesk";
-     repo = "rustdesk-server";
-     tag = finalAttrs.version;
--    hash = "sha256-5LRMey1cxmjLg1s9RtVwgPjHjwYLSQHa6Tyv7r/XEQs=";
-+    hash = "sha256-BUXds+MSlOUzH5X0K3RDEoTVU4gmE5vKtQrp/c1gMfQ=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-U1LTnqi2iEsm2U7t0Fr4VJWLo1MdQmeTKrPsNqRWap0=";
-+  cargoHash = "sha256-mC4Ca8h87CZOiHdQPb9+Z+GoY3hXILvGcBABT7kgz40=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>
