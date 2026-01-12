@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: init at 0.13.0
-Date: Sun, 11 Jan 2026 20:01:45 +0000
-Message-ID: <474652.merged.1768161705@nixpkgs.nixlore.dev>
-In-Reply-To: <474652@nixpkgs.nixlore.dev>
-References: <474652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.18 -> 1.5.2
+Date: Mon, 12 Jan 2026 22:31:49 +0000
+Message-ID: <474726.c3740816918@nixpkgs.nixlore.dev>
+In-Reply-To: <474726@nixpkgs.nixlore.dev>
+References: <474726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474652
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474726#issuecomment-3740816918
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86a53578442f77bb18cd101acb125a3ee2349a7.
+For the record, the package currenty on unstable gives me a 422 error as well :)
