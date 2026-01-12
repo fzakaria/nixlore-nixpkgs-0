@@ -1,21 +1,15 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commit-notifier: init at 0-unstable-2026-01-10
-Date: Mon, 12 Jan 2026 16:07:52 +0000
-Message-ID: <478284.c3739332961@nixpkgs.nixlore.dev>
-In-Reply-To: <478284@nixpkgs.nixlore.dev>
-References: <478284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vinegar: 1.8.1 -> 1.9.3
+Date: Mon, 12 Jan 2026 16:34:23 +0000
+Message-ID: <478101.merged.1768235663@nixpkgs.nixlore.dev>
+In-Reply-To: <478101@nixpkgs.nixlore.dev>
+References: <478101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478284#issuecomment-3739332961
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478101
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Without counting them properly there are some duplicates, so maybe 10 people already solved their problems. Don't get me wrong, it is great that people use the software but flakes or other methods are exactly a great use case for this.
-> 
-> Isn't that tool needed per group? 😅 so if 2k people are in a group, it is only needed once or do I misunderstand things here?
-
-Yes, one bot is enough for entire public group.  Only a few people run it in their own server for privacy. 
-
-If more people use it in the future, I’ll reopen this pr.
+Merged into master as 25aeabae73306d30fe247de9f4f61bec9776bf92.
