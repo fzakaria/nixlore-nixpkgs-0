@@ -1,55 +1,100 @@
-From: "FlorianSchwarzl" <FlorianSchwarzl@users.noreply.github.com>
+From: "FlorianSchwarzl" <florian.schwarzl@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cage: add option to restart service if changed
-Date: Mon, 12 Jan 2026 14:57:57 +0000
-Message-ID: <479381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cage: group options into a single attrset
+Date: Mon, 12 Jan 2026 14:57:58 +0000
+Message-ID: <479381.patch.4c88819c881f@nixpkgs.nixlore.dev>
+In-Reply-To: <479381@nixpkgs.nixlore.dev>
+References: <479381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479381/commits/4c88819c881fe2d9c8cf281d4381ada39aa0bccd
 X-GitHub-Login: FlorianSchwarzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an option to restart the Cage service if the configuration changes. Since Cage is primarily a kiosk compositor made for running one app at a time, it is often necessary to restart Cage if the app changes, contrary to other general-purpose compositors where keeping them alive is often desired.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/wayland/cage.nix | 64 +++++++++++++------------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479381
-base-commit: ce09e3c280082458ccb28f862f636f7fd3fde601
+diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
+index e39e31ef6272..a5093b8061ad 100644
+--- a/nixos/modules/services/wayland/cage.nix
++++ b/nixos/modules/services/wayland/cage.nix
+@@ -11,44 +11,46 @@ let
+   cfg = config.services.cage;
+ in
+ {
+-  options.services.cage.enable = mkEnableOption "cage kiosk service";
++  options.services.cage = {
++    enable = mkEnableOption "cage kiosk service";
++
++    user = mkOption {
++      type = types.str;
++      default = "demo";
++      description = ''
++        User to log-in as.
++      '';
++    };
+ 
+-  options.services.cage.user = mkOption {
+-    type = types.str;
+-    default = "demo";
+-    description = ''
+-      User to log-in as.
+-    '';
+-  };
++    extraArguments = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      defaultText = literalExpression "[]";
++      description = "Additional command line arguments to pass to Cage.";
++      example = [ "-d" ];
++    };
+ 
+-  options.services.cage.extraArguments = mkOption {
+-    type = types.listOf types.str;
+-    default = [ ];
+-    defaultText = literalExpression "[]";
+-    description = "Additional command line arguments to pass to Cage.";
+-    example = [ "-d" ];
+-  };
++    environment = mkOption {
++      type = types.attrsOf types.str;
++      default = { };
++      example = {
++        WLR_LIBINPUT_NO_DEVICES = "1";
++      };
++      description = "Additional environment variables to pass to Cage.";
++    };
+ 
+-  options.services.cage.environment = mkOption {
+-    type = types.attrsOf types.str;
+-    default = { };
+-    example = {
+-      WLR_LIBINPUT_NO_DEVICES = "1";
++    program = mkOption {
++      type = types.path;
++      default = "${pkgs.xterm}/bin/xterm";
++      defaultText = literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
++      description = ''
++        Program to run in cage.
++      '';
+     };
+-    description = "Additional environment variables to pass to Cage.";
+-  };
+ 
+-  options.services.cage.program = mkOption {
+-    type = types.path;
+-    default = "${pkgs.xterm}/bin/xterm";
+-    defaultText = literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
+-    description = ''
+-      Program to run in cage.
+-    '';
++    package = mkPackageOption pkgs "cage" { };
+   };
+ 
+-  options.services.cage.package = mkPackageOption pkgs "cage" { };
+-
+   config = mkIf cfg.enable {
+ 
+     # The service is partially based off of the one provided in the
