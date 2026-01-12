@@ -1,60 +1,51 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ly_1.2.0_=E2=86=92_1.3.1?=
-Date: Mon, 12 Jan 2026 17:30:50 +0000
-Message-ID: <479431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili-tui: 1.0.6 -> 1.0.9
+Date: Mon, 12 Jan 2026 17:33:58 +0000
+Message-ID: <479422.c3739694853@nixpkgs.nixlore.dev>
+In-Reply-To: <479422@nixpkgs.nixlore.dev>
+References: <479422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479431
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479422#issuecomment-3739694853
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 479422`
+Commit: [`cf0179915bebf8c75105af0937be069e47d58df1`](https://github.com/NixOS/nixpkgs/commit/cf0179915bebf8c75105af0937be069e47d58df1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf0179915bebf8c75105af0937be069e47d58df1..pull/479422/head))
+Merge: [`132793aa6f6f0042635bec621a4956a23cf1490c`](https://github.com/NixOS/nixpkgs/commit/132793aa6f6f0042635bec621a4956a23cf1490c)
 
-ly
-
-### Upstream version
-
-1.3.1
-
-### Nixpkgs version
-
-1.2.0
-
-### Changelog
-
-https://codeberg.org/fairyglade/ly/releases/tag/v1.3.1
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-There are no maintainers at the moment.
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/20927955325
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- bilibili-tui
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/479431
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bilibili-tui
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bilibili-tui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bilibili-tui
