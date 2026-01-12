@@ -1,15 +1,15 @@
-From: "Swarsel" <Swarsel@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Mon, 12 Jan 2026 21:39:41 +0000
-Message-ID: <479022.r3652802091@nixpkgs.nixlore.dev>
-In-Reply-To: <479022@nixpkgs.nixlore.dev>
-References: <479022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gilknocker: 0.4.2 -> 0.4.2-post3
+Date: Mon, 12 Jan 2026 21:39:50 +0000
+Message-ID: <478622.merged.1768253990@nixpkgs.nixlore.dev>
+In-Reply-To: <478622@nixpkgs.nixlore.dev>
+References: <478622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#pullrequestreview-3652802091
-X-GitHub-Login: Swarsel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478622
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a few more minor things. Other than that I would be fine with this for the time being, if @PatrickDaG agrees.
+Merged into master as 198d7a7c8efbbe5416e5a40bb9e4d16c30eeb0c5.
