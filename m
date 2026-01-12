@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.manim-slides: 5.5.2 -> 5.5.3
-Date: Mon, 12 Jan 2026 14:27:43 +0000
-Message-ID: <479367.patch.0e57740ac3db@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] freifunk-meshviewer: 12.8.0 -> 13.0.0
+Date: Mon, 12 Jan 2026 14:27:44 +0000
+Message-ID: <479367.patch.4ef19cdd55cc@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/0e57740ac3db9a8f47fba36903976ca04e865778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/4ef19cdd55ccf503853595619be124a2d581f660
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/manim-slides/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fr/freifunk-meshviewer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
-index c5f468af446e..5fa81d6f87a4 100644
---- a/pkgs/development/python-modules/manim-slides/default.nix
-+++ b/pkgs/development/python-modules/manim-slides/default.nix
-@@ -36,14 +36,14 @@
- }:
- buildPythonPackage rec {
-   pname = "manim-slides";
--  version = "5.5.2";
-+  version = "5.5.3";
-   pyproject = true;
+diff --git a/pkgs/by-name/fr/freifunk-meshviewer/package.nix b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
+index 2214353fe409..f4658e61c76a 100644
+--- a/pkgs/by-name/fr/freifunk-meshviewer/package.nix
++++ b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
+@@ -7,16 +7,16 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "freifunk-meshviewer";
+ 
+-  version = "12.8.0";
++  version = "13.0.0";
  
    src = fetchFromGitHub {
-     owner = "jeertmans";
-     repo = "manim-slides";
-     tag = "v${version}";
--    hash = "sha256-eCtV3xo6PxB6Nha4XuQmmlkAscmeN0O9tgUZ5L4ZroU=";
-+    hash = "sha256-BZyvnjRjWSgfbnLPgZbaTp0auDBXZawDlrr9jZfWohA=";
+     owner = "freifunk";
+     repo = "meshviewer";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-M0ZTGH6MW8admkHvbFTgCHbRIlpDkgvSzaIfv7rDiyA=";
++    sha256 = "sha256-KMI2pKzGSsSOB1XzAd8Jv1YLJWK/RUiZJv/kOs+Mpbo=";
    };
  
-   build-system = [
+-  npmDepsHash = "sha256-zrXhdR2k8HHvPBid004WtyZYPDWuRggSIkKcLVdb8Lc=";
++  npmDepsHash = "sha256-EI0A4s86moYerWvZHPLnyy2O87ZskiP/tr8rAGO8MbE=";
+ 
+   installPhase = ''
+     mkdir -p $out/share/freifunk-meshviewer/
