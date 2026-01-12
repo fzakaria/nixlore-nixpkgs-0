@@ -1,51 +1,44 @@
-From: "Miroslav Valov" <91765698+mivalov@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] google-chrome: 143.0.7499.192 -> 144.0.7559.59
-Date: Mon, 12 Jan 2026 14:28:45 +0000
-Message-ID: <479367.patch.47d5161a633c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] clever-tools: 4.4.1 -> 4.5.1
+Date: Mon, 12 Jan 2026 14:28:46 +0000
+Message-ID: <479367.patch.ca64aa33ec8b@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/47d5161a633c4d9b4e8477ba364b655b4607f9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/ca64aa33ec8bac78542bd13244489ce8630b1058
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/cl/clever-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index d7def217a10e..df6108eed7bc 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -170,11 +170,11 @@ let
+diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
+index 58e0e956b33d..d04728861fd8 100644
+--- a/pkgs/by-name/cl/clever-tools/package.nix
++++ b/pkgs/by-name/cl/clever-tools/package.nix
+@@ -11,7 +11,7 @@
+ buildNpmPackage rec {
+   pname = "clever-tools";
  
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "143.0.7499.192";
-+    version = "144.0.7559.59";
+-  version = "4.4.1";
++  version = "4.5.1";
  
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-ZITChtyAifDrQdEkuW4+9MTLD/KJ3A+GmOHxuFH7yDQ=";
-+      hash = "sha256-N2y+St4UuUWOqc9O40p+sBV4Bx8Ivloq7GGUICp6dSY=";
-     };
+   nodejs = nodejs_22;
  
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -272,11 +272,11 @@ let
+@@ -19,10 +19,10 @@ buildNpmPackage rec {
+     owner = "CleverCloud";
+     repo = "clever-tools";
+     rev = version;
+-    hash = "sha256-ssbm2XevvB1zzVVeOUTxUUKcD8smlsOjy9efnFLw03M=";
++    hash = "sha256-VzFcIcrE4pl3YZDDwlzkbd/FR1L/70fpFKg1kYjBGvo=";
+   };
  
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "143.0.7499.193";
-+    version = "144.0.7559.60";
+-  npmDepsHash = "sha256-VxFxMvbkEnjooSq1Ats4tC8Dcqr3EVffccxOXNha4MY=";
++  npmDepsHash = "sha256-lduZIevR+ZvHYD4xr4K+6OtY38Mik7mcxA5iasaftv4=";
  
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/negywdvxiridhsd2tz7neakcju_143.0.7499.193/GoogleChrome-143.0.7499.193.dmg";
--      hash = "sha256-Sl32kUBXkiQzhw7rga8+nGp9WDddxD3NuZBwMTfYZFo=";
-+      url = "http://dl.google.com/release2/chrome/aceqfoiuzjbxhz6xooajrcqohsoa_144.0.7559.60/GoogleChrome-144.0.7559.60.dmg";
-+      hash = "sha256-ZyQWHmduNSPFARCroQBG2GfU+FwiAJ0RJIWzJoBcbrk=";
-     };
- 
-     dontPatch = true;
+   nativeBuildInputs = [
+     installShellFiles
