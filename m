@@ -1,15 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] assetripper: 1.3.0 -> 1.3.9
-Date: Mon, 12 Jan 2026 17:57:31 +0000
-Message-ID: <479399.c3739784028@nixpkgs.nixlore.dev>
-In-Reply-To: <479399@nixpkgs.nixlore.dev>
-References: <479399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: Request assembly optimisations, exclude nasm on non-x86_64
+Date: Mon, 12 Jan 2026 17:59:02 +0000
+Message-ID: <479369.r3652005123@nixpkgs.nixlore.dev>
+In-Reply-To: <479369@nixpkgs.nixlore.dev>
+References: <479369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479399#issuecomment-3739784028
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479369#pullrequestreview-3652005123
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, if you ever want a backup maintainer for this package, feel free to add me to the list of maintainers. I already maintain a few other things, and this thing i care about enough to also take care of if needed.
+Approved.
+
+LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
