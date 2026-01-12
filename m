@@ -1,31 +1,15 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxsmm: ensure gcc15 compatibility
-Date: Mon, 12 Jan 2026 14:05:39 +0000
-Message-ID: <479357.patch.3263c13a8bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <479357@nixpkgs.nixlore.dev>
-References: <479357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gg-jj_0.29.0_=E2=86=92_0.37.1?=
+Date: Mon, 12 Jan 2026 14:05:41 +0000
+Message-ID: <479356.c3738724494@nixpkgs.nixlore.dev>
+In-Reply-To: <479356@nixpkgs.nixlore.dev>
+References: <479356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479357/commits/3263c13a8bf8bd568ebbb9a6ace399d95027c821
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479356#issuecomment-3738724494
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxsmm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/li/libxsmm/package.nix b/pkgs/by-name/li/libxsmm/package.nix
-index ebcdfb6ee79b..6382c5fda724 100644
---- a/pkgs/by-name/li/libxsmm/package.nix
-+++ b/pkgs/by-name/li/libxsmm/package.nix
-@@ -51,6 +51,8 @@ stdenv.mkDerivation rec {
-       "STATIC=${static}"
-     ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int -std=gnu17";
-+
-   postInstall = ''
-     mkdir -p $dev/lib/pkgconfig
-     mv $out/lib/*.pc $dev/lib/pkgconfig
+The directory layout has changed, there no longer is a `src-tauri` directory that the https://nixos.org/manual/nixpkgs/unstable/#tauri-hook documentation expects.
