@@ -1,15 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.py-key-value-shared: init at 0.3.0; python3Packages.py-key-value-aio: init at 0.3.0; python3Packages.pydocket: init at 0.16.3; python3Packages.fastmcp: 2.12.5 -> 2.14.2
-Date: Mon, 12 Jan 2026 17:08:57 +0000
-Message-ID: <477688.closed.1768237737@nixpkgs.nixlore.dev>
-In-Reply-To: <477688@nixpkgs.nixlore.dev>
-References: <477688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: enable strictDeps by default
+Date: Mon, 12 Jan 2026 17:12:55 +0000
+Message-ID: <478031.r3651830540@nixpkgs.nixlore.dev>
+In-Reply-To: <478031@nixpkgs.nixlore.dev>
+References: <478031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477688
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478031#pullrequestreview-3651830540
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
