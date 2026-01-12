@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] cassandra-cpp-driver: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:26 +0000
-Message-ID: <479415.patch.87e1503fc950@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] cctag: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:27 +0000
+Message-ID: <479415.patch.3e1214876010@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/87e1503fc9509e0199b570d1e6695a1520457890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/3e1214876010df660d7f0e5c3500bd42fe344589
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,163 +14,297 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../ca/cassandra-cpp-driver/package.nix       | 64 +++++++++++++++++++
- .../cassandra-cpp-driver/default.nix          | 64 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 64 insertions(+), 66 deletions(-)
- create mode 100644 pkgs/by-name/ca/cassandra-cpp-driver/package.nix
- delete mode 100644 pkgs/development/libraries/cassandra-cpp-driver/default.nix
+ .../cc/cctag/cmake-install-include-dir.patch  | 11 +++
+ .../cc/cctag/cmake-no-apple-rpath.patch       | 26 +++++++
+ pkgs/by-name/cc/cctag/package.nix             | 78 +++++++++++++++++++
+ .../cctag/cmake-install-include-dir.patch     | 11 ---
+ .../cctag/cmake-no-apple-rpath.patch          | 26 -------
+ pkgs/development/libraries/cctag/default.nix  | 76 ------------------
+ pkgs/top-level/all-packages.nix               |  4 -
+ 7 files changed, 115 insertions(+), 117 deletions(-)
+ create mode 100644 pkgs/by-name/cc/cctag/cmake-install-include-dir.patch
+ create mode 100644 pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch
+ create mode 100644 pkgs/by-name/cc/cctag/package.nix
+ delete mode 100644 pkgs/development/libraries/cctag/cmake-install-include-dir.patch
+ delete mode 100644 pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch
+ delete mode 100644 pkgs/development/libraries/cctag/default.nix
 
-diff --git a/pkgs/by-name/ca/cassandra-cpp-driver/package.nix b/pkgs/by-name/ca/cassandra-cpp-driver/package.nix
+diff --git a/pkgs/by-name/cc/cctag/cmake-install-include-dir.patch b/pkgs/by-name/cc/cctag/cmake-install-include-dir.patch
 new file mode 100644
-index 000000000000..66e868fe9692
+index 000000000000..ae708e55d3e7
 --- /dev/null
-+++ b/pkgs/by-name/ca/cassandra-cpp-driver/package.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/by-name/cc/cctag/cmake-install-include-dir.patch
+@@ -0,0 +1,11 @@
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -209,7 +209,7 @@
++   target_include_directories(CCTag
++                            PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>"
++                                   "$<BUILD_INTERFACE:${generated_dir}>"
++-                                  "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}>"
+++                                  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
++                            PUBLIC ${Boost_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS})
++ 
++   # just for testing
+diff --git a/pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch b/pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch
+new file mode 100644
+index 000000000000..5884e39ad651
+--- /dev/null
++++ b/pkgs/by-name/cc/cctag/cmake-no-apple-rpath.patch
+@@ -0,0 +1,26 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index d0e35b6..fc19477 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -96,20 +96,6 @@ endif()
++ # set the path where we can find the findXXX.cmake
++ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${PROJECT_SOURCE_DIR}/cmake")
++ 
++-if(APPLE)
++-
++-  # avoid the cmake policy warning about @rpath in MacOSX
++-  cmake_policy(SET CMP0042 NEW)
++-
++-  SET(CMAKE_MACOSX_RPATH TRUE) # initialize the MACOSX_RPATH property on all targets
++-  SET(CMAKE_SKIP_BUILD_RPATH  FALSE) # don't skip the full RPATH for the build tree
++-  # SET(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE) # when building, don't use the install RPATH already
++-  SET(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE) # when building, use the install RPATH already
++-                                           # probably not needed
++-  # SET(CMAKE_INSTALL_RPATH "") # the RPATH to be used when installing
++-  SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE) # LC_RPATH for CUDA and OpenCV etc written into executable
++-endif(APPLE)
++-
++ # FIND BOOST
++ set(BOOST_REQUIRED_COMPONENTS "atomic;chrono;date_time;filesystem;program_options;serialization;system;thread;timer;math_c99")
++ if(WIN32)
++
+diff --git a/pkgs/by-name/cc/cctag/package.nix b/pkgs/by-name/cc/cctag/package.nix
+new file mode 100644
+index 000000000000..37cb19617b65
+--- /dev/null
++++ b/pkgs/by-name/cc/cctag/package.nix
+@@ -0,0 +1,78 @@
 +{
-+  fetchFromGitHub,
-+  fetchpatch,
 +  lib,
-+  stdenv,
++  clangStdenv,
++  fetchFromGitHub,
++
 +  cmake,
-+  zlib,
-+  libuv,
-+  openssl,
-+  pkg-config,
-+  examples ? false,
++  boost,
++  eigen,
++  opencv,
++  onetbb,
++
++  avx2Support ? clangStdenv.hostPlatform.avx2Support,
 +}:
++let
++  stdenv = clangStdenv;
++in
 +stdenv.mkDerivation rec {
-+  pname = "cassandra-cpp-driver";
-+  version = "2.17.1";
++  pname = "cctag";
++  version = "1.0.4";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "datastax";
-+    repo = "cpp-driver";
-+    tag = version;
-+    sha256 = "sha256-GuvmKHJknudyn7ahrn/8+kKUA4NW5UjCfkYoX3aTE+Q=";
++    owner = "alicevision";
++    repo = "CCTag";
++    rev = "v${version}";
++    hash = "sha256-M35KGTTmwGwXefsFWB2UKAKveUQyZBW7V8ejgOAJpXk=";
 +  };
 +
-+  patches = [
-+    # https://github.com/apache/cassandra-cpp-driver/pull/580
-+    (fetchpatch {
-+      name = "fix-cmake-version.patch";
-+      url = "https://github.com/apache/cassandra-cpp-driver/commit/a4061051bcdfa0a67117b546897552c38493d545.patch?full_index=1";
-+      hash = "sha256-hQhm2SYLd8uPC85/iOH3sEM2KvoIGwV+9NGIJFnZJhc=";
-+    })
++  cmakeFlags = [
++    # Feel free to create a PR to add CUDA support
++    "-DCCTAG_WITH_CUDA=OFF"
++
++    "-DCCTAG_ENABLE_SIMD_AVX2=${if avx2Support then "ON" else "OFF"}"
++
++    "-DCCTAG_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
++    "-DCCTAG_BUILD_APPS=OFF"
 +  ];
++
++  patches = [
++    ./cmake-install-include-dir.patch
++    ./cmake-no-apple-rpath.patch
++  ];
++
++  # darwin boost doesn't have math_c99 libraries
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace CMakeLists.txt --replace-warn ";math_c99" ""
++    substituteInPlace src/CMakeLists.txt --replace-warn "Boost::math_c99" ""
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    zlib
-+    libuv
-+    openssl.dev
 +  ];
 +
-+  cmakeFlags =
-+    (lib.attrsets.mapAttrsToList
-+      (name: value: "-DCASS_BUILD_${name}:BOOL=${if value then "ON" else "OFF"}")
-+      {
-+        EXAMPLES = examples;
-+      }
-+    )
-+    ++ [ "-DLIBUV_INCLUDE_DIR=${lib.getDev libuv}/include" ];
++  propagatedBuildInputs = [
++    onetbb
++  ];
++
++  buildInputs = [
++    boost
++    eigen
++    opencv.cxxdev
++  ];
++
++  doCheck = true;
 +
 +  meta = {
-+    description = "DataStax CPP cassandra driver";
-+    longDescription = ''
-+      A modern, feature-rich and highly tunable C/C++ client
-+      library for Apache Cassandra 2.1+ using exclusively Cassandra’s
-+      binary protocol and Cassandra Query Language v3.
-+    '';
-+    license = with lib.licenses; [ asl20 ];
-+    platforms = lib.platforms.x86_64;
-+    homepage = "https://docs.datastax.com/en/developer/cpp-driver/";
-+    maintainers = [ lib.maintainers.npatsakula ];
++    description = "Detection of CCTag markers made up of concentric circles";
++    homepage = "https://cctag.readthedocs.io";
++    downloadPage = "https://github.com/alicevision/CCTag";
++    license = lib.licenses.mpl20;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ tmarkus ];
 +  };
 +}
-diff --git a/pkgs/development/libraries/cassandra-cpp-driver/default.nix b/pkgs/development/libraries/cassandra-cpp-driver/default.nix
+diff --git a/pkgs/development/libraries/cctag/cmake-install-include-dir.patch b/pkgs/development/libraries/cctag/cmake-install-include-dir.patch
 deleted file mode 100644
-index 66e868fe9692..000000000000
---- a/pkgs/development/libraries/cassandra-cpp-driver/default.nix
+index ae708e55d3e7..000000000000
+--- a/pkgs/development/libraries/cctag/cmake-install-include-dir.patch
 +++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,11 +0,0 @@
+---- a/src/CMakeLists.txt
+-+++ b/src/CMakeLists.txt
+-@@ -209,7 +209,7 @@
+-   target_include_directories(CCTag
+-                            PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>"
+-                                   "$<BUILD_INTERFACE:${generated_dir}>"
+--                                  "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}>"
+-+                                  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
+-                            PUBLIC ${Boost_INCLUDE_DIRS} ${OpenCV_INCLUDE_DIRS})
+- 
+-   # just for testing
+diff --git a/pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch b/pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch
+deleted file mode 100644
+index 5884e39ad651..000000000000
+--- a/pkgs/development/libraries/cctag/cmake-no-apple-rpath.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index d0e35b6..fc19477 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -96,20 +96,6 @@ endif()
+- # set the path where we can find the findXXX.cmake
+- set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${PROJECT_SOURCE_DIR}/cmake")
+- 
+--if(APPLE)
+--
+--  # avoid the cmake policy warning about @rpath in MacOSX
+--  cmake_policy(SET CMP0042 NEW)
+--
+--  SET(CMAKE_MACOSX_RPATH TRUE) # initialize the MACOSX_RPATH property on all targets
+--  SET(CMAKE_SKIP_BUILD_RPATH  FALSE) # don't skip the full RPATH for the build tree
+--  # SET(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE) # when building, don't use the install RPATH already
+--  SET(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE) # when building, use the install RPATH already
+--                                           # probably not needed
+--  # SET(CMAKE_INSTALL_RPATH "") # the RPATH to be used when installing
+--  SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE) # LC_RPATH for CUDA and OpenCV etc written into executable
+--endif(APPLE)
+--
+- # FIND BOOST
+- set(BOOST_REQUIRED_COMPONENTS "atomic;chrono;date_time;filesystem;program_options;serialization;system;thread;timer;math_c99")
+- if(WIN32)
+-
+diff --git a/pkgs/development/libraries/cctag/default.nix b/pkgs/development/libraries/cctag/default.nix
+deleted file mode 100644
+index 60de365c149e..000000000000
+--- a/pkgs/development/libraries/cctag/default.nix
++++ /dev/null
+@@ -1,76 +0,0 @@
 -{
--  fetchFromGitHub,
--  fetchpatch,
 -  lib,
 -  stdenv,
+-  fetchFromGitHub,
+-
 -  cmake,
--  zlib,
--  libuv,
--  openssl,
--  pkg-config,
--  examples ? false,
+-  boost,
+-  eigen,
+-  opencv,
+-  onetbb,
+-
+-  avx2Support ? stdenv.hostPlatform.avx2Support,
 -}:
+-
 -stdenv.mkDerivation rec {
--  pname = "cassandra-cpp-driver";
--  version = "2.17.1";
+-  pname = "cctag";
+-  version = "1.0.4";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
 -
 -  src = fetchFromGitHub {
--    owner = "datastax";
--    repo = "cpp-driver";
--    tag = version;
--    sha256 = "sha256-GuvmKHJknudyn7ahrn/8+kKUA4NW5UjCfkYoX3aTE+Q=";
+-    owner = "alicevision";
+-    repo = "CCTag";
+-    rev = "v${version}";
+-    hash = "sha256-M35KGTTmwGwXefsFWB2UKAKveUQyZBW7V8ejgOAJpXk=";
 -  };
 -
--  patches = [
--    # https://github.com/apache/cassandra-cpp-driver/pull/580
--    (fetchpatch {
--      name = "fix-cmake-version.patch";
--      url = "https://github.com/apache/cassandra-cpp-driver/commit/a4061051bcdfa0a67117b546897552c38493d545.patch?full_index=1";
--      hash = "sha256-hQhm2SYLd8uPC85/iOH3sEM2KvoIGwV+9NGIJFnZJhc=";
--    })
+-  cmakeFlags = [
+-    # Feel free to create a PR to add CUDA support
+-    "-DCCTAG_WITH_CUDA=OFF"
+-
+-    "-DCCTAG_ENABLE_SIMD_AVX2=${if avx2Support then "ON" else "OFF"}"
+-
+-    "-DCCTAG_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+-    "-DCCTAG_BUILD_APPS=OFF"
 -  ];
+-
+-  patches = [
+-    ./cmake-install-include-dir.patch
+-    ./cmake-no-apple-rpath.patch
+-  ];
+-
+-  # darwin boost doesn't have math_c99 libraries
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace CMakeLists.txt --replace-warn ";math_c99" ""
+-    substituteInPlace src/CMakeLists.txt --replace-warn "Boost::math_c99" ""
+-  '';
 -
 -  nativeBuildInputs = [
 -    cmake
--    pkg-config
--  ];
--  buildInputs = [
--    zlib
--    libuv
--    openssl.dev
 -  ];
 -
--  cmakeFlags =
--    (lib.attrsets.mapAttrsToList
--      (name: value: "-DCASS_BUILD_${name}:BOOL=${if value then "ON" else "OFF"}")
--      {
--        EXAMPLES = examples;
--      }
--    )
--    ++ [ "-DLIBUV_INCLUDE_DIR=${lib.getDev libuv}/include" ];
+-  propagatedBuildInputs = [
+-    onetbb
+-  ];
+-
+-  buildInputs = [
+-    boost
+-    eigen
+-    opencv.cxxdev
+-  ];
+-
+-  doCheck = true;
 -
 -  meta = {
--    description = "DataStax CPP cassandra driver";
--    longDescription = ''
--      A modern, feature-rich and highly tunable C/C++ client
--      library for Apache Cassandra 2.1+ using exclusively Cassandra’s
--      binary protocol and Cassandra Query Language v3.
--    '';
--    license = with lib.licenses; [ asl20 ];
--    platforms = lib.platforms.x86_64;
--    homepage = "https://docs.datastax.com/en/developer/cpp-driver/";
--    maintainers = [ lib.maintainers.npatsakula ];
+-    description = "Detection of CCTag markers made up of concentric circles";
+-    homepage = "https://cctag.readthedocs.io";
+-    downloadPage = "https://github.com/alicevision/CCTag";
+-    license = lib.licenses.mpl20;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ tmarkus ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14054db131b2..c2227666ee75 100644
+index c2227666ee75..f922de41f537 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8793,8 +8793,6 @@ with pkgs;
-   };
-   cassandra = cassandra_4;
+@@ -6645,10 +6645,6 @@ with pkgs;
  
--  cassandra-cpp-driver = callPackage ../development/libraries/cassandra-cpp-driver/default.nix { };
+   ormolu = lib.getBin (haskell.lib.compose.justStaticExecutables haskellPackages.ormolu);
+ 
+-  cctag = callPackage ../development/libraries/cctag {
+-    stdenv = clangStdenv;
+-  };
 -
-   apache-jena = callPackage ../servers/nosql/apache-jena/binary.nix {
-     java = jre;
-   };
+   ceedling = callPackage ../development/tools/ceedling { };
+ 
+   celt = callPackage ../development/libraries/celt { };
