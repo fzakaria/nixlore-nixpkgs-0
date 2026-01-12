@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/32] glfw2: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:48 +0000
-Message-ID: <479415.patch.4504089807c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/32] glibmm{,_2_68}: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:49 +0000
+Message-ID: <479415.patch.ce8540ed6b9f@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/4504089807c614384e602fef5be78b393d75540f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/ce8540ed6b9f4e8852e4a4de8f20787169b7e34f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,124 +14,291 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/gl/glfw2/package.nix       | 45 +++++++++++++++++++++++++
- pkgs/development/libraries/glfw/2.x.nix | 45 -------------------------
- pkgs/top-level/all-packages.nix         |  1 -
- 3 files changed, 45 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/gl/glfw2/package.nix
- delete mode 100644 pkgs/development/libraries/glfw/2.x.nix
+ pkgs/by-name/gl/glibmm/package.nix            | 60 +++++++++++++++++++
+ pkgs/by-name/gl/glibmm_2_68/package.nix       | 59 ++++++++++++++++++
+ pkgs/development/libraries/glibmm/2.68.nix    | 59 ------------------
+ pkgs/development/libraries/glibmm/default.nix | 60 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 5 files changed, 119 insertions(+), 123 deletions(-)
+ create mode 100644 pkgs/by-name/gl/glibmm/package.nix
+ create mode 100644 pkgs/by-name/gl/glibmm_2_68/package.nix
+ delete mode 100644 pkgs/development/libraries/glibmm/2.68.nix
+ delete mode 100644 pkgs/development/libraries/glibmm/default.nix
 
-diff --git a/pkgs/by-name/gl/glfw2/package.nix b/pkgs/by-name/gl/glfw2/package.nix
+diff --git a/pkgs/by-name/gl/glibmm/package.nix b/pkgs/by-name/gl/glibmm/package.nix
 new file mode 100644
-index 000000000000..3b96505771c5
+index 000000000000..4528a6ba4444
 --- /dev/null
-+++ b/pkgs/by-name/gl/glfw2/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/gl/glibmm/package.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  libGLU,
-+  libGL,
-+  libX11,
-+  libXext,
++  pkg-config,
++  gnum4,
++  glib,
++  libsigcxx,
++  gnome,
++  meson,
++  ninja,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "glfw";
-+  version = "2.7.9";
++  pname = "glibmm";
++  version = "2.66.8";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/glfw/glfw-${version}.tar.bz2";
-+    sha256 = "17c2msdcb7pn3p8f83805h1c216bmdqnbn9hgzr1j8wnwjcpxx6i";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    hash = "sha256-ZPEdO5WiTiqNQWbs/1GHMPeezCciLvQfr3x+A0D8kyk=";
 +  };
 +
-+  buildInputs = [
-+    libGLU
-+    libGL
-+    libX11
-+    libXext
++  outputs = [
++    "out"
++    "dev"
 +  ];
 +
-+  buildPhase = ''
-+    make x11
-+  '';
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++    gnum4
++    glib # for glib-compile-schemas
++  ];
++  propagatedBuildInputs = [
++    glib
++    libsigcxx
++  ];
 +
-+  installPhase = ''
-+    mkdir -p $out
-+    make x11-dist-install PREFIX=$out
-+    mv $out/lib/libglfw.so $out/lib/libglfw.so.2
-+    ln -s libglfw.so.2 $out/lib/libglfw.so
-+  '';
++  doCheck = false; # fails. one test needs the net, another /etc/fstab
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = "glibmm";
++      versionPolicy = "odd-unstable";
++      freeze = true;
++    };
++  };
 +
 +  meta = {
-+    description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
-+    homepage = "https://glfw.sourceforge.net/";
-+    license = lib.licenses.zlib;
-+    maintainers = [ lib.maintainers.marcweber ];
-+    platforms = lib.platforms.linux;
++    description = "C++ interface to the GLib library";
++
++    homepage = "https://gtkmm.org/";
++
++    license = lib.licenses.lgpl2Plus;
++
++    maintainers = with lib.maintainers; [ raskin ];
++    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/libraries/glfw/2.x.nix b/pkgs/development/libraries/glfw/2.x.nix
+diff --git a/pkgs/by-name/gl/glibmm_2_68/package.nix b/pkgs/by-name/gl/glibmm_2_68/package.nix
+new file mode 100644
+index 000000000000..0e4215207ac0
+--- /dev/null
++++ b/pkgs/by-name/gl/glibmm_2_68/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  gnum4,
++  glib,
++  libsigcxx30,
++  gnome,
++  meson,
++  ninja,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "glibmm";
++  version = "2.86.0";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/glibmm/${lib.versions.majorMinor version}/glibmm-${version}.tar.xz";
++    hash = "sha256-OcDp9toEbWeTkHdO/bmtVkQ2I2c23C94JeYUstQIeCY=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++    gnum4
++    glib # for glib-compile-schemas
++  ];
++
++  propagatedBuildInputs = [
++    glib
++    libsigcxx30
++  ];
++
++  doCheck = false; # fails. one test needs the net, another /etc/fstab
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = "glibmm";
++      attrPath = "glibmm_2_68";
++      versionPolicy = "odd-unstable";
++    };
++  };
++
++  meta = {
++    description = "C++ interface to the GLib library";
++    homepage = "https://gtkmm.org/";
++    license = lib.licenses.lgpl2Plus;
++    maintainers = with lib.maintainers; [ raskin ];
++    teams = [ lib.teams.gnome ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/glibmm/2.68.nix b/pkgs/development/libraries/glibmm/2.68.nix
 deleted file mode 100644
-index 3b96505771c5..000000000000
---- a/pkgs/development/libraries/glfw/2.x.nix
+index 0e4215207ac0..000000000000
+--- a/pkgs/development/libraries/glibmm/2.68.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,59 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  libGLU,
--  libGL,
--  libX11,
--  libXext,
+-  pkg-config,
+-  gnum4,
+-  glib,
+-  libsigcxx30,
+-  gnome,
+-  meson,
+-  ninja,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "glfw";
--  version = "2.7.9";
+-  pname = "glibmm";
+-  version = "2.86.0";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/glfw/glfw-${version}.tar.bz2";
--    sha256 = "17c2msdcb7pn3p8f83805h1c216bmdqnbn9hgzr1j8wnwjcpxx6i";
--  };
--
--  buildInputs = [
--    libGLU
--    libGL
--    libX11
--    libXext
+-  outputs = [
+-    "out"
+-    "dev"
 -  ];
 -
--  buildPhase = ''
--    make x11
--  '';
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/glibmm/${lib.versions.majorMinor version}/glibmm-${version}.tar.xz";
+-    hash = "sha256-OcDp9toEbWeTkHdO/bmtVkQ2I2c23C94JeYUstQIeCY=";
+-  };
 -
--  installPhase = ''
--    mkdir -p $out
--    make x11-dist-install PREFIX=$out
--    mv $out/lib/libglfw.so $out/lib/libglfw.so.2
--    ln -s libglfw.so.2 $out/lib/libglfw.so
--  '';
+-  nativeBuildInputs = [
+-    meson
+-    pkg-config
+-    ninja
+-    gnum4
+-    glib # for glib-compile-schemas
+-  ];
+-
+-  propagatedBuildInputs = [
+-    glib
+-    libsigcxx30
+-  ];
+-
+-  doCheck = false; # fails. one test needs the net, another /etc/fstab
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "glibmm";
+-      attrPath = "glibmm_2_68";
+-      versionPolicy = "odd-unstable";
+-    };
+-  };
 -
 -  meta = {
--    description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
--    homepage = "https://glfw.sourceforge.net/";
--    license = lib.licenses.zlib;
--    maintainers = [ lib.maintainers.marcweber ];
--    platforms = lib.platforms.linux;
+-    description = "C++ interface to the GLib library";
+-    homepage = "https://gtkmm.org/";
+-    license = lib.licenses.lgpl2Plus;
+-    maintainers = with lib.maintainers; [ raskin ];
+-    teams = [ lib.teams.gnome ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
+deleted file mode 100644
+index 4528a6ba4444..000000000000
+--- a/pkgs/development/libraries/glibmm/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  gnum4,
+-  glib,
+-  libsigcxx,
+-  gnome,
+-  meson,
+-  ninja,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "glibmm";
+-  version = "2.66.8";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-ZPEdO5WiTiqNQWbs/1GHMPeezCciLvQfr3x+A0D8kyk=";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    pkg-config
+-    ninja
+-    gnum4
+-    glib # for glib-compile-schemas
+-  ];
+-  propagatedBuildInputs = [
+-    glib
+-    libsigcxx
+-  ];
+-
+-  doCheck = false; # fails. one test needs the net, another /etc/fstab
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "glibmm";
+-      versionPolicy = "odd-unstable";
+-      freeze = true;
+-    };
+-  };
+-
+-  meta = {
+-    description = "C++ interface to the GLib library";
+-
+-    homepage = "https://gtkmm.org/";
+-
+-    license = lib.licenses.lgpl2Plus;
+-
+-    maintainers = with lib.maintainers; [ raskin ];
+-    platforms = lib.platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eee72a7c99e3..99bc8fb952d8 100644
+index 99bc8fb952d8..8521c594c318 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6811,7 +6811,6 @@ with pkgs;
-   graphia = qt6Packages.callPackage ../applications/science/misc/graphia { };
+@@ -6995,10 +6995,6 @@ with pkgs;
+     }
+   );
  
-   glfw = glfw3;
--  glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
+-  glibmm = callPackage ../development/libraries/glibmm { };
+-
+-  glibmm_2_68 = callPackage ../development/libraries/glibmm/2.68.nix { };
+-
+   glirc = haskell.lib.compose.justStaticExecutables haskellPackages.glirc;
  
-   glfw3-minecraft = callPackage ../by-name/gl/glfw3/package.nix {
-     withMinecraftPatch = true;
+   # Not moved to aliases while we decide if we should split the package again.
