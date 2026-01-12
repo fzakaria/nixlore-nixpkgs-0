@@ -1,58 +1,28 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: xorg namespace cleanup
-Date: Mon, 12 Jan 2026 14:14:15 +0000
-Message-ID: <478832.c3738763340@nixpkgs.nixlore.dev>
-In-Reply-To: <478832@nixpkgs.nixlore.dev>
-References: <478832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.35.0 -> 1.35.2
+Date: Mon, 12 Jan 2026 14:27:08 +0000
+Message-ID: <479034.c3738819449@nixpkgs.nixlore.dev>
+In-Reply-To: <479034@nixpkgs.nixlore.dev>
+References: <479034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478832#issuecomment-3738763340
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479034#issuecomment-3738819449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nevivurn wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nevivurn is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 478832`
-Commit: `6b8c4d333e02abf836789dfa98d9eee1f0cdfb1c`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 1 package failed to build:
-
-- nixpkgs-manual
-
----
-
-Error logs: `x86_64-linux`
-
-nixpkgs-manual
-<pre>        $ redirects add-content &lt;identifier&gt; &lt;path&gt;
-    often:
-        $ redirects add-content &lt;identifier&gt; index.html
-
-    Moved existing content to a different output path?
-        $ redirects move-content &lt;identifier&gt; &lt;path&gt;
-
-    Renamed existing identifiers?
-        $ redirects rename-identifier &lt;old-identifier&gt; &lt;new-identifier&gt;
-
-    Removed content? Redirect to alternatives or relevant release notes.
-        $ redirects remove-and-redirect &lt;identifier&gt; &lt;target-identifier&gt;
-
-    NOTE: Run the right nix-shell to make this command available.
-        Nixpkgs:
-        $ nix-shell doc
-        NixOS:
-        $ nix-shell nixos/doc/manual
-
-NOTE: If your build passes locally and you see this message in CI, you probably need a rebase.</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
