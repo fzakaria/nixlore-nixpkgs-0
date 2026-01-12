@@ -1,38 +1,40 @@
-From: "LuckShiba" <luckshiba@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] dms-shell: 1.2.0 -> 1.2.2
-Date: Mon, 12 Jan 2026 14:27:30 +0000
-Message-ID: <479367.patch.ac9bdbe419e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] awsebcli: 3.25.3 -> 3.26
+Date: Mon, 12 Jan 2026 14:27:31 +0000
+Message-ID: <479367.patch.af014f6a2103@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/ac9bdbe419e32d1adb0864b8b2eb6d00b7beee4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/af014f6a2103fc69a7b76f39cb931949d9e4d227
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dm/dms-shell/package.nix | 4 ++--
+ pkgs/by-name/aw/awsebcli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
-index a68e81158e29..a919c04c453a 100644
---- a/pkgs/by-name/dm/dms-shell/package.nix
-+++ b/pkgs/by-name/dm/dms-shell/package.nix
-@@ -26,13 +26,13 @@ buildGoModule (
-   in
-   {
-     pname = "dms-shell";
--    version = "1.2.0";
-+    version = "1.2.2";
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index 64311c3f5310..661edcb5556b 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -26,7 +26,7 @@ in
  
-     src = fetchFromGitHub {
-       owner = "AvengeMedia";
-       repo = "DankMaterialShell";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-LNKeqhYWpx688ytSW//H+kdaupWf0pStPhfFLxAFV8k=";
-+      hash = "sha256-OUduJ6EcH91C8A5Jt2ZHgJiZg9k5ZKipKPbuHzbQGaI=";
-     };
+ python.pkgs.buildPythonApplication rec {
+   pname = "awsebcli";
+-  version = "3.25.3";
++  version = "3.26";
+   pyproject = true;
+   doInstallCheck = true;
  
-     sourceRoot = "${finalAttrs.src.name}/core";
+@@ -34,7 +34,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "aws";
+     repo = "aws-elastic-beanstalk-cli";
+     tag = version;
+-    hash = "sha256-PFyLVpmye+WIiF9xR37ydjLy0OvlIMDSIMaN4y0WM/E=";
++    hash = "sha256-HiVRlXND1ErZhmQow+VV4HkY4Auhbcq1afR1Lf8ITPI=";
+   };
+ 
+   pythonRelaxDeps = [
