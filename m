@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sea-orm-cli: 1.1.17 -> 1.1.19
-Date: Mon, 12 Jan 2026 11:08:17 +0000
-Message-ID: <479308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sea-orm-cli: 1.1.17 -> 1.1.19
+Date: Mon, 12 Jan 2026 11:08:18 +0000
+Message-ID: <479308.patch.a3806d5a9e82@nixpkgs.nixlore.dev>
+In-Reply-To: <479308@nixpkgs.nixlore.dev>
+References: <479308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479308/commits/a3806d5a9e8287910f54787ef5cd3d5a1a8a56fb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #461917.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 85037616cdd23327995ece1b21d54352621bd221)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479308
-base-commit: 2e0c6ad2462bd38e02d5b27bf621e4a25817ab4e
+ pkgs/by-name/se/sea-orm-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/sea-orm-cli/package.nix b/pkgs/by-name/se/sea-orm-cli/package.nix
+index 18d89bda4ff6..72ef0b337104 100644
+--- a/pkgs/by-name/se/sea-orm-cli/package.nix
++++ b/pkgs/by-name/se/sea-orm-cli/package.nix
+@@ -9,18 +9,18 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "sea-orm-cli";
+-  version = "1.1.17";
++  version = "1.1.19";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-qf0SPFOfp180j6IHds6aQ2y0oYcwQWq7VrO8iyi7LXo=";
++    hash = "sha256-dsise5MDhR4pcD3ZWDUzTG0Q4Fg/VdKw2Q59/g6BabA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ];
+ 
+-  cargoHash = "sha256-AqrS+5y3bKuqAVvbmWDO3V0OBVSkW6212WQeY1hixsk=";
++  cargoHash = "sha256-38KIJYwRvVmChGSJwaRRWbb/HPuuTp/qnvXpo3xjRpE=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
