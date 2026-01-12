@@ -1,13 +1,13 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 11 Jan 2026 22:03:11 +0000
-Message-ID: <446307.rc2680380098@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 02:08:56 +0000
+Message-ID: <446307.rc2680681854@nixpkgs.nixlore.dev>
+In-Reply-To: <446307.rc2680380098@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev> <446307.rc2680380098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2680380098
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2680681854
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          common = {
 >            daemonize = false;
 
-running `sudo cscli notifications test http_default --debug`, I got `DEBUG the option 'daemonize' is deprecated and ignored` so I think this line can be removed
+Can you remove this in your PR?
