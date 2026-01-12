@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regex-tui: 0.2.0 -> 0.6.0
-Date: Mon, 12 Jan 2026 22:31:35 +0000
-Message-ID: <463635.r3652991603@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 22:32:05 +0000
+Message-ID: <463635.c3740817616@nixpkgs.nixlore.dev>
 In-Reply-To: <463635@nixpkgs.nixlore.dev>
 References: <463635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#pullrequestreview-3652991603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463635#issuecomment-3740817616
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Works now!
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+https://github.com/vitor-mariano/regex-tui/issues/7 can be closed?
