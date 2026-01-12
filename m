@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coqpit: 0.2.2 -> 0.2.3
-Date: Mon, 12 Jan 2026 22:06:19 +0000
-Message-ID: <478979.r3652929796@nixpkgs.nixlore.dev>
-In-Reply-To: <478979@nixpkgs.nixlore.dev>
-References: <478979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.sigstore-models: 0.0.5 -> 0.0.6
+Date: Mon, 12 Jan 2026 22:07:15 +0000
+Message-ID: <478988.r3652932032@nixpkgs.nixlore.dev>
+In-Reply-To: <478988@nixpkgs.nixlore.dev>
+References: <478988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478979#pullrequestreview-3652929796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478988#pullrequestreview-3652932032
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
