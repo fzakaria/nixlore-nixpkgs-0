@@ -1,36 +1,35 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: "Karol Broda" <karol.broda@titanom.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] minimal-bootstrap.gnugrep-static: 3.11 -> 3.12
+Subject: [PATCH 1/7] maintainers: add karol-broda
 Date: Mon, 12 Jan 2026 14:27:52 +0000
-Message-ID: <479367.patch.5bb2d7afc7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <479367@nixpkgs.nixlore.dev>
-References: <479367@nixpkgs.nixlore.dev>
+Message-ID: <479368.patch.eaf0dbb64d9d@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/5bb2d7afc7e20af6721dcb90df16cccf2dd8fc39
-X-GitHub-Login: pblgomez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368/commits/eaf0dbb64d9dcfda78bfacc3590beddcbc882cdf
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-index 696a70a3faff..cf6b9d9e246e 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-@@ -18,11 +18,11 @@
- }:
- let
-   pname = "gnugrep-static";
--  version = "3.11";
-+  version = "3.12";
- 
-   src = fetchurl {
-     url = "mirror://gnu/grep/grep-${version}.tar.xz";
--    hash = "sha256-HbKu3eidDepCsW2VKPiUyNFdrk4ZC1muzHj1qVEnbqs=";
-+    hash = "sha256-JkmyfA6Q5jLq3NdXvgbG6aT0jZQd5R58D4P/dkCKB7k=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 79912e3c2ab9..7ea8e49d04ae 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13725,6 +13725,12 @@
+     githubId = 34152449;
+     name = "Karl Hallsby";
    };
- in
- bash.runCommand "${pname}-${version}"
++  karol-broda = {
++    email = "nix@karolbroda.com";
++    github = "karol-broda";
++    githubId = 122811026;
++    name = "Karol Broda";
++  };
+   karpfediem = {
+     name = "Karpfen";
+     github = "karpfediem";
