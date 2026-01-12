@@ -1,52 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] dnsdiag: migrate to finalAttrs
-Date: Mon, 12 Jan 2026 14:28:25 +0000
-Message-ID: <479367.patch.675890ad6f89@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.awswrangler: 3.14.0 -> 3.15.0
+Date: Mon, 12 Jan 2026 14:28:26 +0000
+Message-ID: <479367.patch.c995b089f09d@nixpkgs.nixlore.dev>
 In-Reply-To: <479367@nixpkgs.nixlore.dev>
 References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/675890ad6f896466de0a1fe1fddc6dd448f95a8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367/commits/c995b089f09d7e02af363d066407e866ceaf354c
 X-GitHub-Login: pblgomez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dn/dnsdiag/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/awswrangler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dn/dnsdiag/package.nix b/pkgs/by-name/dn/dnsdiag/package.nix
-index 1a7a326e13ae..fd01412f36bc 100644
---- a/pkgs/by-name/dn/dnsdiag/package.nix
-+++ b/pkgs/by-name/dn/dnsdiag/package.nix
-@@ -4,7 +4,7 @@
-   python3,
- }:
+diff --git a/pkgs/development/python-modules/awswrangler/default.nix b/pkgs/development/python-modules/awswrangler/default.nix
+index bc98786f4093..59b099224c0e 100644
+--- a/pkgs/development/python-modules/awswrangler/default.nix
++++ b/pkgs/development/python-modules/awswrangler/default.nix
+@@ -25,14 +25,14 @@
  
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "dnsdiag";
-   version = "2.9.2";
+ buildPythonPackage rec {
+   pname = "awswrangler";
+-  version = "3.14.0";
++  version = "3.15.0";
    pyproject = true;
-@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
    src = fetchFromGitHub {
-     owner = "farrokhi";
-     repo = "dnsdiag";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-AWMtdx70FW6L3JVQH5DNbzJGJ7kfw7THQNlTiyZ16c0=";
+     owner = "aws";
+     repo = "aws-sdk-pandas";
+     tag = version;
+-    hash = "sha256-n2NJskgNzYPSwhy8ATYc8t6t2qRB9wh+7foegQG2GZs=";
++    hash = "sha256-y/sVpg5ch7B2EPXNOwCB0BHjkgEe8Nkfu4gXahrLdNI=";
    };
  
-@@ -35,9 +35,9 @@ python3.pkgs.buildPythonApplication rec {
-   meta = {
-     description = "DNS Measurement, Troubleshooting and Security Auditing Toolset";
-     homepage = "https://github.com/farrokhi/dnsdiag";
--    changelog = "https://github.com/farrokhi/dnsdiag/releases/tag/${src.tag}";
-+    changelog = "https://github.com/farrokhi/dnsdiag/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "dnsdiag";
-   };
--}
-+})
+   pythonRelaxDeps = [
