@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.libapparmor: 4.1.2 -> 4.1.3
-Date: Mon, 12 Jan 2026 08:28:54 +0000
-Message-ID: <479279.patch.929d40a173c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] coreutils.passthru.binlore: fix chcon/runcon
+Date: Mon, 12 Jan 2026 08:28:55 +0000
+Message-ID: <479279.patch.213240c7e482@nixpkgs.nixlore.dev>
 In-Reply-To: <479279@nixpkgs.nixlore.dev>
 References: <479279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279/commits/929d40a173c9a7e65845f2ea0dce6d04a0251653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279/commits/213240c7e48251dfa7716c197617c668f4c24da9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+coreutils 9.9 stopped building these by default if SELinux support is not present.
 ---
- pkgs/by-name/li/libapparmor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
-index d549f7a83074..b7f0df5cbed0 100644
---- a/pkgs/by-name/li/libapparmor/package.nix
-+++ b/pkgs/by-name/li/libapparmor/package.nix
-@@ -32,13 +32,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libapparmor";
--  version = "4.1.2";
-+  version = "4.1.3";
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index d8ef264a0c92..998050399cda 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -229,19 +229,27 @@ stdenv.mkDerivation (finalAttrs: {
+       #
+       # binlore only spots exec in runcon on some platforms (i.e., not
+       # darwin; see comment on inverse case below)
+-      binlore.out = binlore.synthesize finalAttrs.finalPackage ''
+-        execer can bin/{chroot,env,install,nice,nohup,runcon,sort,split,stdbuf,timeout}
+-        execer cannot bin/{[,b2sum,base32,base64,basename,basenc,cat,chcon,chgrp,chmod,chown,cksum,comm,cp,csplit,cut,date,dd,df,dir,dircolors,dirname,du,echo,expand,expr,factor,false,fmt,fold,groups,head,hostid,id,join,kill,link,ln,logname,ls,md5sum,mkdir,mkfifo,mknod,mktemp,mv,nl,nproc,numfmt,od,paste,pathchk,pinky,pr,printenv,printf,ptx,pwd,readlink,realpath,rm,rmdir,seq,sha1sum,sha224sum,sha256sum,sha384sum,sha512sum,shred,shuf,sleep,stat,stty,sum,sync,tac,tail,tee,test,touch,tr,true,truncate,tsort,tty,uname,unexpand,uniq,unlink,uptime,users,vdir,wc,who,whoami,yes}
+-      '';
++      binlore.out = binlore.synthesize finalAttrs.finalPackage (
++        ''
++          execer can bin/{chroot,env,install,nice,nohup,sort,split,stdbuf,timeout}
++          execer cannot bin/{[,b2sum,base32,base64,basename,basenc,cat,chgrp,chmod,chown,cksum,comm,cp,csplit,cut,date,dd,df,dir,dircolors,dirname,du,echo,expand,expr,factor,false,fmt,fold,groups,head,hostid,id,join,kill,link,ln,logname,ls,md5sum,mkdir,mkfifo,mknod,mktemp,mv,nl,nproc,numfmt,od,paste,pathchk,pinky,pr,printenv,printf,ptx,pwd,readlink,realpath,rm,rmdir,seq,sha1sum,sha224sum,sha256sum,sha384sum,sha512sum,shred,shuf,sleep,stat,stty,sum,sync,tac,tail,tee,test,touch,tr,true,truncate,tsort,tty,uname,unexpand,uniq,unlink,uptime,users,vdir,wc,who,whoami,yes}
++        ''
++        + optionalString selinuxSupport ''
++          execer can bin/runcon
++          execer cannot bin/chcon
++        ''
++      );
+     }
+     // optionalAttrs (singleBinary == false) {
+       # binlore only spots exec in runcon on some platforms (i.e., not
+       # darwin; I have a note that the behavior may need selinux?).
+       # hard-set it so people working on macOS don't miss cases of
+       # runcon until ofBorg fails.
+-      binlore.out = binlore.synthesize finalAttrs.finalPackage ''
+-        execer can bin/runcon
+-      '';
++      binlore.out = binlore.synthesize finalAttrs.finalPackage (
++        optionalString selinuxSupport ''
++          execer can bin/runcon
++        ''
++      );
+     };
  
-   src = fetchFromGitLab {
-     owner = "apparmor";
-     repo = "apparmor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CwWNfH2Ykv4e+8ONytdM7J+aItAMVrq0yYrYzRXAe1w=";
-+    hash = "sha256-8L4skun873OMZISpGm25Ana4RzTzCmKhhK5tfyEmbd8=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/libraries/libapparmor";
- 
+   meta = {
