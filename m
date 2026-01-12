@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/32] gdcm: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:43 +0000
-Message-ID: <479415.patch.cc1fb0558da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/32] gdk-pixbuf{,-xlib}: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:44 +0000
+Message-ID: <479415.patch.2b1321344f68@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/cc1fb0558da8942e4c0ebe8f6ab3cd05a814fde7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/2b1321344f68faa2c7e14779440d89d597dd9662
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,745 +14,623 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- ...ylosslessarray-in-TestTransferSyntax.patch |  14 ++
- .../gd/gdcm/fix-vtk-deprecated-api.patch      | 184 ++++++++++++++++++
- pkgs/by-name/gd/gdcm/package.nix              | 127 ++++++++++++
- pkgs/by-name/gd/gdcm/python_gdcm.egg-info     |   5 +
- ...ylosslessarray-in-TestTransferSyntax.patch |  14 --
- pkgs/development/libraries/gdcm/default.nix   | 127 ------------
- .../gdcm/fix-vtk-deprecated-api.patch         | 184 ------------------
- .../libraries/gdcm/python_gdcm.egg-info       |   5 -
+ pkgs/by-name/gd/gdk-pixbuf-xlib/package.nix   |  58 ++++++
+ .../gd/gdk-pixbuf/installed-tests-path.patch  |  13 ++
+ pkgs/by-name/gd/gdk-pixbuf/package.nix        | 181 ++++++++++++++++++
+ pkgs/by-name/gd/gdk-pixbuf/setup-hook.sh      |  17 ++
+ .../libraries/gdk-pixbuf/default.nix          | 181 ------------------
+ .../gdk-pixbuf/installed-tests-path.patch     |  13 --
+ .../libraries/gdk-pixbuf/setup-hook.sh        |  17 --
+ .../development/libraries/gdk-pixbuf/xlib.nix |  58 ------
  pkgs/top-level/all-packages.nix               |   4 -
- 9 files changed, 330 insertions(+), 334 deletions(-)
- create mode 100644 pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
- create mode 100644 pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch
- create mode 100644 pkgs/by-name/gd/gdcm/package.nix
- create mode 100644 pkgs/by-name/gd/gdcm/python_gdcm.egg-info
- delete mode 100644 pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
- delete mode 100644 pkgs/development/libraries/gdcm/default.nix
- delete mode 100644 pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch
- delete mode 100644 pkgs/development/libraries/gdcm/python_gdcm.egg-info
+ 9 files changed, 269 insertions(+), 273 deletions(-)
+ create mode 100644 pkgs/by-name/gd/gdk-pixbuf-xlib/package.nix
+ create mode 100644 pkgs/by-name/gd/gdk-pixbuf/installed-tests-path.patch
+ create mode 100644 pkgs/by-name/gd/gdk-pixbuf/package.nix
+ create mode 100644 pkgs/by-name/gd/gdk-pixbuf/setup-hook.sh
+ delete mode 100644 pkgs/development/libraries/gdk-pixbuf/default.nix
+ delete mode 100644 pkgs/development/libraries/gdk-pixbuf/installed-tests-path.patch
+ delete mode 100644 pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
+ delete mode 100644 pkgs/development/libraries/gdk-pixbuf/xlib.nix
 
-diff --git a/pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch b/pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+diff --git a/pkgs/by-name/gd/gdk-pixbuf-xlib/package.nix b/pkgs/by-name/gd/gdk-pixbuf-xlib/package.nix
 new file mode 100644
-index 000000000000..a3701135c510
+index 000000000000..3046f380a410
 --- /dev/null
-+++ b/pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
-@@ -0,0 +1,14 @@
-+diff --git a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
-+index 7ad350d..6f962ce 100644
-+--- a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
-++++ b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
-+@@ -43,6 +43,9 @@ static const int losslylosslessarray[][3] = {
-+     { 1, 0, 1 }, //    MPEG2MainProfileHighLevel
-+     { 1, 0, 1 }, //    MPEG4AVCH264HighProfileLevel4_1
-+     { 1, 0, 1 }, //    MPEG4AVCH264BDcompatibleHighProfileLevel4_1
-++    { 0, 1, 1 }, //    HTJ2KLossless
-++    { 0, 1, 1 }, //    HTJ2KRPCLLossless
-++    { 1, 0, 1 }, //    HTJ2K
-+ };
-+ 
-+ static int TestTransferSyntaxAll()
-diff --git a/pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch b/pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch
-new file mode 100644
-index 000000000000..211226895054
---- /dev/null
-+++ b/pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch
-@@ -0,0 +1,184 @@
-+diff --git a/Utilities/VTK/Applications/gdcm2vtk.cxx b/Utilities/VTK/Applications/gdcm2vtk.cxx
-+index 344aec0df..c1cd4b43d 100644
-+--- a/Utilities/VTK/Applications/gdcm2vtk.cxx
-++++ b/Utilities/VTK/Applications/gdcm2vtk.cxx
-+@@ -498,7 +498,7 @@ int main(int argc, char *argv[])
-+     {
-+     imgreader->SetFileLowerLeft( lowerleft );
-+     if( names->GetNumberOfValues() == 1 )
-+-      imgreader->SetFileName( names->GetValue(0) );
-++      imgreader->SetFileName( names->GetValue(0).c_str() );
-+     else
-+       imgreader->SetFileNames(names);
-+     imgreader->Update();
-+diff --git a/Utilities/VTK/Applications/gdcmviewer.cxx b/Utilities/VTK/Applications/gdcmviewer.cxx
-+index 3ed4778f8..58236a6a5 100644
-+--- a/Utilities/VTK/Applications/gdcmviewer.cxx
-++++ b/Utilities/VTK/Applications/gdcmviewer.cxx
-+@@ -321,7 +321,7 @@ void ExecuteViewer(TViewer *viewer, vtkStringArray *filenames)
-+   vtkGDCMImageReader *reader = vtkGDCMImageReader::New();
-+   if( filenames->GetSize() == 1 ) // Backward compatible...
-+     {
-+-    reader->SetFileName( filenames->GetValue(0) );
-++    reader->SetFileName( filenames->GetValue(0).c_str() );
-+     }
-+   else
-+     {
-+diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
-+index fa1d7d895..00d9f3845 100644
-+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
-++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
-+@@ -113,7 +113,7 @@ int TestvtkGDCMImageWrite2(const char *filename, bool verbose = false)
-+     // Need to check we can still read those files back:
-+     for(int file=0; file<filenames->GetNumberOfValues(); ++file)
-+       {
-+-      const char *fname = filenames->GetValue(file);
-++      const char *fname = filenames->GetValue(file).c_str();
-+       gdcm::ImageReader r;
-+       //r.SetFileName( gdcmfile.c_str() );
-+       r.SetFileName( fname );
-+diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
-+index 8b253ec83..1c83ed417 100644
-+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
-++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
-+@@ -170,7 +170,7 @@ int TestvtkGDCMThreadedImageRead(const char *filename, bool verbose = false)
-+     assert( sarray->GetNumberOfValues() == (int)nfiles );
-+     reader->SetFileNames( sarray );
-+     sarray->Delete();
-+-    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
-++    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
-+     }
-+   else
-+     {
-+diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
-+index 5151893e8..22dd4fd57 100644
-+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
-++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
-+@@ -160,7 +160,7 @@ int TestvtkGDCMThreadedImageRead2(const char *filename, bool verbose = false)
-+     assert( sarray->GetNumberOfValues() == (int)nfiles );
-+     reader->SetFileNames( sarray );
-+     sarray->Delete();
-+-    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
-++    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
-+     }
-+   else
-+     {
-+diff --git a/Utilities/VTK/vtkGDCMImageReader.cxx b/Utilities/VTK/vtkGDCMImageReader.cxx
-+index c62034300..463c3879b 100644
-+--- a/Utilities/VTK/vtkGDCMImageReader.cxx
-++++ b/Utilities/VTK/vtkGDCMImageReader.cxx
-+@@ -608,7 +608,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
-+     // FIXME a gdcm::Scanner would be much faster here:
-+     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
-+       {
-+-      const char *filename = filenames->GetValue( i );
-++      const char *filename = filenames->GetValue( i ).c_str();
-+       gdcm::ImageReader reader;
-+       reader.SetFileName( filename );
-+       if( !reader.Read() )
-+@@ -703,7 +703,7 @@ int vtkGDCMImageReader::RequestInformationCompat()
-+     }
-+   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
-+     {
-+-    filename = this->FileNames->GetValue( 0 );
-++    filename = this->FileNames->GetValue( 0 ).c_str();
-+     }
-+   else
-+     {
-+@@ -1459,7 +1459,7 @@ int vtkGDCMImageReader::RequestDataCompat()
-+     for(int j = dext[4]; !this->AbortExecute && j <= dext[5]; ++j)
-+       {
-+       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
-+-      const char *filename = this->FileNames->GetValue( j );
-++      const char *filename = this->FileNames->GetValue( j ).c_str();
-+       int load = this->LoadSingleFile( filename, pointer, len );
-+       if( !load )
-+         {
-+diff --git a/Utilities/VTK/vtkGDCMImageReader2.cxx b/Utilities/VTK/vtkGDCMImageReader2.cxx
-+index 266c1270a..4976f0190 100644
-+--- a/Utilities/VTK/vtkGDCMImageReader2.cxx
-++++ b/Utilities/VTK/vtkGDCMImageReader2.cxx
-+@@ -388,7 +388,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
-+     // FIXME a gdcm::Scanner would be much faster here:
-+     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
-+       {
-+-      const char *filename = filenames->GetValue( i );
-++      const char *filename = filenames->GetValue( i ).c_str();
-+       gdcm::ImageReader reader;
-+       reader.SetFileName( filename );
-+       if( !reader.Read() )
-+@@ -480,7 +480,7 @@ int vtkGDCMImageReader2::RequestInformationCompat()
-+     }
-+   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
-+     {
-+-    filename = this->FileNames->GetValue( 0 );
-++    filename = this->FileNames->GetValue( 0 ).c_str();
-+     }
-+   else
-+     {
-+@@ -1177,7 +1177,7 @@ int vtkGDCMImageReader2::RequestDataCompat()
-+     for(int j = outExt[4]; !this->AbortExecute && j <= outExt[5]; ++j)
-+       {
-+       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
-+-      const char *filename = this->FileNames->GetValue( j );
-++      const char *filename = this->FileNames->GetValue( j ).c_str();
-+       int load = this->LoadSingleFile( filename, pointer, len );
-+       vtkDebugMacro( "LoadSingleFile: " << filename );
-+       if( !load )
-+diff --git a/Utilities/VTK/vtkGDCMImageWriter.cxx b/Utilities/VTK/vtkGDCMImageWriter.cxx
-+index 37e1245a5..e723d15b7 100644
-+--- a/Utilities/VTK/vtkGDCMImageWriter.cxx
-++++ b/Utilities/VTK/vtkGDCMImageWriter.cxx
-+@@ -255,7 +255,7 @@ int vtkGDCMImageWriter::RequestData(
-+ {
-+   if( this->FileNames->GetNumberOfValues() )
-+     {
-+-    const char *filename = this->FileNames->GetValue(0);
-++    const char *filename = this->FileNames->GetValue(0).c_str();
-+     return const_cast<char*>(filename);
-+     }
-+   return this->Superclass::GetFileName();
-+@@ -1148,7 +1148,7 @@ int vtkGDCMImageWriter::WriteGDCMData(vtkImageData *data, int timeStep)
-+   if( this->FileNames->GetNumberOfValues() )
-+     {
-+     //int n = this->FileNames->GetNumberOfValues();
-+-    filename = this->FileNames->GetValue(k);
-++    filename = this->FileNames->GetValue(k).c_str();
-+     }
-+   else
-+     {
-+diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
-+index d50a3fee2..c531b8854 100644
-+--- a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
-++++ b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
-+@@ -592,7 +592,7 @@ void vtkGDCMThreadedImageReader::RequestDataCompat()
-+     const char **filenames = new const char* [ nfiles ];
-+     for(unsigned int i = 0; i < nfiles; ++i)
-+       {
-+-      filenames[i] = this->FileNames->GetValue( i );
-++      filenames[i] = this->FileNames->GetValue( i ).c_str();
-+       //std::cerr << filenames[i] << std::endl;
-+       }
-+     ReadFiles((unsigned int)nfiles, filenames);
-+diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
-+index 2e6a2e932..72ce6453c 100644
-+--- a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
-++++ b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
-+@@ -71,7 +71,7 @@ vtkGDCMThreadedImageReader2::~vtkGDCMThreadedImageReader2()
-+ //----------------------------------------------------------------------------
-+ const char *vtkGDCMThreadedImageReader2::GetFileName(int i)
-+ {
-+-  return this->FileNames->GetValue( i );
-++  return this->FileNames->GetValue( i ).c_str();
-+ }
-+ 
-+ //----------------------------------------------------------------------------
-+@@ -106,7 +106,7 @@ void vtkGDCMThreadedImageReader2Execute(vtkGDCMThreadedImageReader2 *self,
-+   for( int i = outExt[4]; i <= outExt[5] && i < maxfiles; ++i )
-+     {
-+     assert( i < maxfiles );
-+-    const char *filename = self->GetFileNames()->GetValue( i );
-++    const char *filename = self->GetFileNames()->GetValue( i ).c_str();
-+     //ReadOneFile( filename );
-+     //outData->GetPointData()->GetScalars()->SetName("GDCMImage");
-+ 
-diff --git a/pkgs/by-name/gd/gdcm/package.nix b/pkgs/by-name/gd/gdcm/package.nix
-new file mode 100644
-index 000000000000..e2241dfa9340
---- /dev/null
-+++ b/pkgs/by-name/gd/gdcm/package.nix
-@@ -0,0 +1,127 @@
++++ b/pkgs/by-name/gd/gdk-pixbuf-xlib/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch2,
-+  cmake,
-+  enableVTK ? true,
-+  vtk,
-+  darwin, # sw_vers
-+  enablePython ? false,
-+  python ? null,
-+  swig,
-+  expat,
-+  libuuid,
-+  openjpeg,
-+  zlib,
++  fetchFromGitLab,
++  meson,
++  ninja,
 +  pkg-config,
-+  ctestCheckHook,
++  docbook-xsl-nons,
++  docbook_xml_dtd_43,
++  gtk-doc,
++  gdk-pixbuf,
++  libX11,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gdk-pixbuf-xlib";
++  version = "2.40.2";
++
++  outputs = [
++    "out"
++    "dev"
++    "devdoc"
++  ];
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "Archive";
++    repo = "gdk-pixbuf-xlib";
++    rev = version;
++    hash = "sha256-b4EUaYzg2NlBMU90dGQivOvkv9KKSzES/ymPqzrelu8=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    docbook-xsl-nons
++    docbook_xml_dtd_43
++    gtk-doc
++  ];
++
++  propagatedBuildInputs = [
++    gdk-pixbuf
++    libX11
++  ];
++
++  mesonFlags = [
++    "-Dgtk_doc=true"
++  ];
++
++  meta = {
++    description = "Deprecated API for integrating GdkPixbuf with Xlib data types";
++    homepage = "https://gitlab.gnome.org/Archive/gdk-pixbuf-xlib";
++    maintainers = [ ];
++    license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/installed-tests-path.patch b/pkgs/by-name/gd/gdk-pixbuf/installed-tests-path.patch
+new file mode 100644
+index 000000000000..1da2b0a10dcd
+--- /dev/null
++++ b/pkgs/by-name/gd/gdk-pixbuf/installed-tests-path.patch
+@@ -0,0 +1,13 @@
++--- a/tests/meson.build
+++++ b/tests/meson.build
++@@ -85,8 +85,8 @@
++   'aero.gif',
++ ]
++ 
++-installed_test_bindir = join_paths(gdk_pixbuf_libexecdir, 'installed-tests', meson.project_name())
++-installed_test_datadir = join_paths(gdk_pixbuf_datadir, 'installed-tests', meson.project_name())
+++installed_test_bindir = join_paths('@installedtestsprefix@', 'libexec', 'installed-tests', meson.project_name())
+++installed_test_datadir = join_paths('@installedtestsprefix@', 'share', 'installed-tests', meson.project_name())
++ 
++ install_data(test_data, install_dir: installed_test_bindir)
++ install_subdir('test-images', install_dir: installed_test_bindir)
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/package.nix b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+new file mode 100644
+index 000000000000..d91e3971a6f6
+--- /dev/null
++++ b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+@@ -0,0 +1,181 @@
++{
++  stdenv,
++  fetchurl,
++  nixosTests,
++  fixDarwinDylibNames,
++  meson,
++  ninja,
++  pkg-config,
++  gettext,
++  python3,
++  docutils,
++  gi-docgen,
++  glib,
++  libtiff,
++  libjpeg,
++  libpng,
++  gnome,
++  doCheck ? false,
++  makeWrapper,
++  lib,
++  testers,
++  buildPackages,
++  withIntrospection ?
++    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
++    && stdenv.hostPlatform.emulatorAvailable buildPackages,
++  gobject-introspection,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = if enablePython then "python-gdcm" else "gdcm";
-+  version = "3.2.2";
++  pname = "gdk-pixbuf";
++  version = "2.44.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "malaterre";
-+    repo = "GDCM";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iUJrXcVHdCmL5atm6in4KvgPXbYmAYFxM6TGoZeY9EE=";
-+  };
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ]
++  ++ lib.optional withIntrospection "devdoc"
++  ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "installedTests";
++
++  src =
++    let
++      inherit (finalAttrs) pname version;
++    in
++    fetchurl {
++      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++      hash = "sha256-k6Gqw/FCeuc0Vzl1gqLDjQSWOKgBeIzL1fSMpge9vRc=";
++    };
 +
 +  patches = [
-+    ./add-missing-losslylosslessarray-in-TestTransferSyntax.patch
-+    # Fix vtk deprecated api, See https://docs.vtk.org/en/latest/release_details/9.3.html#id13.
-+    # Upstream mailing list: https://sourceforge.net/p/gdcm/mailman/message/59197515.
-+    ./fix-vtk-deprecated-api.patch
++    # Move installed tests to a separate output
++    ./installed-tests-path.patch
 +  ];
 +
-+  cmakeFlags = [
-+    "-DGDCM_BUILD_APPLICATIONS=ON"
-+    "-DGDCM_BUILD_SHARED_LIBS=ON"
-+    "-DGDCM_BUILD_TESTING=ON"
-+    "-DGDCM_USE_SYSTEM_EXPAT=ON"
-+    "-DGDCM_USE_SYSTEM_ZLIB=ON"
-+    "-DGDCM_USE_SYSTEM_UUID=ON"
-+    "-DGDCM_USE_SYSTEM_OPENJPEG=ON"
-+    # hack around usual "`RUNTIME_DESTINATION` must not be an absolute path" issue:
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optionals enableVTK [
-+    "-DGDCM_USE_VTK=ON"
-+  ]
-+  ++ lib.optionals enablePython [
-+    "-DGDCM_WRAP_PYTHON:BOOL=ON"
-+    "-DGDCM_INSTALL_PYTHONMODULE_DIR=${placeholder "out"}/${python.sitePackages}/python_gdcm"
++  # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
++  strictDeps = true;
++
++  depsBuildBuild = [
++    pkg-config
 +  ];
 +
 +  nativeBuildInputs = [
-+    cmake
++    meson
++    ninja
 +    pkg-config
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin darwin.DarwinTools;
++    gettext
++    python3
++    makeWrapper
++    glib
 +
-+  buildInputs = [
-+    expat
-+    libuuid
-+    openjpeg
-+    zlib
++    # for man pages
++    docutils
 +  ]
-+  ++ lib.optionals enableVTK [
-+    vtk
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    fixDarwinDylibNames
 +  ]
-+  ++ lib.optionals enablePython [
-+    swig
-+    python
++  ++ lib.optionals withIntrospection [
++    gi-docgen
++    gobject-introspection
 +  ];
 +
-+  postInstall = lib.optionalString enablePython ''
-+    substitute \
-+      ${./python_gdcm.egg-info} \
-+      $out/${python.sitePackages}/python_gdcm-${finalAttrs.version}.egg-info \
-+      --subst-var-by GDCM_VER "${finalAttrs.version}"
++  propagatedBuildInputs = [
++    glib
++    libtiff
++    libjpeg
++    libpng
++  ];
++
++  mesonFlags = [
++    "-Dgio_sniffing=false"
++    "-Dandroid=disabled"
++    "-Dglycin=disabled"
++    (lib.mesonBool "documentation" withIntrospection)
++    (lib.mesonEnable "introspection" withIntrospection)
++    (lib.mesonEnable "others" true)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isStatic [
++    "-Dbuiltin_loaders=all"
++  ];
++
++  postPatch = ''
++    chmod +x build-aux/* # patchShebangs only applies to executables
++    patchShebangs build-aux
++
++    substituteInPlace tests/meson.build --subst-var-by installedtestsprefix "$installedTests"
++
++    # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
++    # it should be a build-time dep for build
++    # TODO: send upstream
++    substituteInPlace docs/meson.build \
++      --replace-fail "dependency('gi-docgen'," "dependency('gi-docgen', native:true," \
++      --replace-fail "'gi-docgen', req" "'gi-docgen', native:true, req"
++
++    # Remove 'ani' loader until proper fix for CVE-2022-48622
++    substituteInPlace meson.build --replace-fail "'ani'," ""
 +  '';
 +
-+  disabledTests = [
-+    # require networking:
-+    "TestEcho"
-+    "TestFind"
-+    "gdcmscu-echo-dicomserver"
-+    "gdcmscu-find-dicomserver"
-+    # seemingly ought to be disabled when the test data submodule is not present:
-+    "TestvtkGDCMImageReader2_3"
-+    "TestSCUValidation"
-+    # errors because 3 classes not wrapped:
-+    "TestWrapPython"
-+    # AttributeError: module 'gdcm' has no attribute 'UIDGenerator_SetRoot'; maybe a wrapping regression:
-+    "TestUIDGeneratorPython"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
-+    "TestRescaler2"
-+  ];
++  postInstall = ''
++    # All except one utility seem to be only useful during building.
++    moveToOutput "bin" "$dev"
++    moveToOutput "bin/gdk-pixbuf-thumbnailer" "$out"
 +
-+  nativeCheckInputs = [
-+    ctestCheckHook
-+  ];
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # meson erroneously installs loaders with .dylib extension on Darwin.
++    # Their @rpath has to be replaced before gdk-pixbuf-query-loaders looks at them.
++    for f in $out/${finalAttrs.passthru.moduleDir}/*.dylib; do
++        install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
++        mv $f ''${f%.dylib}.so
++    done
++  ''
++  + lib.optionalString withIntrospection ''
++    # We need to install 'loaders.cache' in lib/gdk-pixbuf-2.0/2.10.0/
++    ${stdenv.hostPlatform.emulator buildPackages} $dev/bin/gdk-pixbuf-query-loaders --update-cache
++  '';
 +
-+  doCheck = true;
-+  # note that when the test data is available to the build via `fetchSubmodules = true`,
-+  # a number of additional but much slower tests are enabled
++  # The fixDarwinDylibNames hook doesn't patch binaries.
++  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    for f in $out/bin/* $dev/bin/*; do
++        install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
++    done
++  '';
++
++  postFixup = lib.optionalString withIntrospection ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
++
++  # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
++  inherit doCheck;
++
++  setupHook = ./setup-hook.sh;
++
++  separateDebugInfo = stdenv.hostPlatform.isLinux;
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = finalAttrs.pname;
++      versionPolicy = "odd-unstable";
++    };
++
++    tests = {
++      installedTests = nixosTests.installed-tests.gdk-pixbuf;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    };
++
++    # gdk_pixbuf_binarydir and gdk_pixbuf_moduledir variables from gdk-pixbuf-2.0.pc
++    binaryDir = "lib/gdk-pixbuf-2.0/2.10.0";
++    moduleDir = "${finalAttrs.passthru.binaryDir}/loaders";
++  };
 +
 +  meta = {
-+    description = "Grassroots cross-platform DICOM implementation";
-+    longDescription = ''
-+      Grassroots DICOM (GDCM) is an implementation of the DICOM standard designed to be open source so that researchers may access clinical data directly.
-+      GDCM includes a file format definition and a network communications protocol, both of which should be extended to provide a full set of tools for a researcher or small medical imaging vendor to interface with an existing medical database.
-+    '';
-+    homepage = "https://gdcm.sourceforge.net";
-+    license = with lib.licenses; [
-+      bsd3
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+    platforms = lib.platforms.all;
++    description = "Library for image loading and manipulation";
++    homepage = "https://gitlab.gnome.org/GNOME/gdk-pixbuf";
++    license = lib.licenses.lgpl21Plus;
++    teams = [ lib.teams.gnome ];
++    mainProgram = "gdk-pixbuf-thumbnailer";
++    pkgConfigModules = [ "gdk-pixbuf-2.0" ];
++    platforms = lib.platforms.unix;
 +  };
 +})
-diff --git a/pkgs/by-name/gd/gdcm/python_gdcm.egg-info b/pkgs/by-name/gd/gdcm/python_gdcm.egg-info
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/setup-hook.sh b/pkgs/by-name/gd/gdk-pixbuf/setup-hook.sh
 new file mode 100644
-index 000000000000..d0b2e21f091d
+index 000000000000..ecf9793b91f6
 --- /dev/null
-+++ b/pkgs/by-name/gd/gdcm/python_gdcm.egg-info
-@@ -0,0 +1,5 @@
-+Metadata-Version: 2.1
-+Name: python-gdcm
-+Version: @GDCM_VER@
-+Summary: C++ library for DICOM medical files wrapped for Python using SWIG
-+Platform: UNKNOWN
-diff --git a/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch b/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
++++ b/pkgs/by-name/gd/gdk-pixbuf/setup-hook.sh
+@@ -0,0 +1,17 @@
++findGdkPixbufLoaders() {
++
++    # choose the longest loaders.cache
++    local loadersCache="$1/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
++    if [[ -f "$loadersCache" ]]; then
++        if [[ -f "${GDK_PIXBUF_MODULE_FILE-}" ]]; then
++            if (( "$(cat "$loadersCache" | wc -l)" > "$(cat "$GDK_PIXBUF_MODULE_FILE" | wc -l)" )); then
++                export GDK_PIXBUF_MODULE_FILE="$loadersCache"
++            fi
++        else
++            export GDK_PIXBUF_MODULE_FILE="$loadersCache"
++        fi
++    fi
++
++}
++
++addEnvHooks "$targetOffset" findGdkPixbufLoaders
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
 deleted file mode 100644
-index a3701135c510..000000000000
---- a/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+index d91e3971a6f6..000000000000
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
 +++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
--index 7ad350d..6f962ce 100644
----- a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
--+++ b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
--@@ -43,6 +43,9 @@ static const int losslylosslessarray[][3] = {
--     { 1, 0, 1 }, //    MPEG2MainProfileHighLevel
--     { 1, 0, 1 }, //    MPEG4AVCH264HighProfileLevel4_1
--     { 1, 0, 1 }, //    MPEG4AVCH264BDcompatibleHighProfileLevel4_1
--+    { 0, 1, 1 }, //    HTJ2KLossless
--+    { 0, 1, 1 }, //    HTJ2KRPCLLossless
--+    { 1, 0, 1 }, //    HTJ2K
-- };
-- 
-- static int TestTransferSyntaxAll()
-diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
-deleted file mode 100644
-index ecd613650b38..000000000000
---- a/pkgs/development/libraries/gdcm/default.nix
-+++ /dev/null
-@@ -1,127 +0,0 @@
+@@ -1,181 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
--  fetchpatch2,
--  cmake,
--  enableVTK ? true,
--  vtk,
--  DarwinTools, # sw_vers
--  enablePython ? false,
--  python ? null,
--  swig,
--  expat,
--  libuuid,
--  openjpeg,
--  zlib,
+-  fetchurl,
+-  nixosTests,
+-  fixDarwinDylibNames,
+-  meson,
+-  ninja,
 -  pkg-config,
--  ctestCheckHook,
+-  gettext,
+-  python3,
+-  docutils,
+-  gi-docgen,
+-  glib,
+-  libtiff,
+-  libjpeg,
+-  libpng,
+-  gnome,
+-  doCheck ? false,
+-  makeWrapper,
+-  lib,
+-  testers,
+-  buildPackages,
+-  withIntrospection ?
+-    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+-    && stdenv.hostPlatform.emulatorAvailable buildPackages,
+-  gobject-introspection,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = if enablePython then "python-gdcm" else "gdcm";
--  version = "3.2.2";
+-  pname = "gdk-pixbuf";
+-  version = "2.44.4";
 -
--  src = fetchFromGitHub {
--    owner = "malaterre";
--    repo = "GDCM";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-iUJrXcVHdCmL5atm6in4KvgPXbYmAYFxM6TGoZeY9EE=";
--  };
+-  outputs = [
+-    "out"
+-    "dev"
+-    "man"
+-  ]
+-  ++ lib.optional withIntrospection "devdoc"
+-  ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "installedTests";
+-
+-  src =
+-    let
+-      inherit (finalAttrs) pname version;
+-    in
+-    fetchurl {
+-      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-      hash = "sha256-k6Gqw/FCeuc0Vzl1gqLDjQSWOKgBeIzL1fSMpge9vRc=";
+-    };
 -
 -  patches = [
--    ./add-missing-losslylosslessarray-in-TestTransferSyntax.patch
--    # Fix vtk deprecated api, See https://docs.vtk.org/en/latest/release_details/9.3.html#id13.
--    # Upstream mailing list: https://sourceforge.net/p/gdcm/mailman/message/59197515.
--    ./fix-vtk-deprecated-api.patch
+-    # Move installed tests to a separate output
+-    ./installed-tests-path.patch
 -  ];
 -
--  cmakeFlags = [
--    "-DGDCM_BUILD_APPLICATIONS=ON"
--    "-DGDCM_BUILD_SHARED_LIBS=ON"
--    "-DGDCM_BUILD_TESTING=ON"
--    "-DGDCM_USE_SYSTEM_EXPAT=ON"
--    "-DGDCM_USE_SYSTEM_ZLIB=ON"
--    "-DGDCM_USE_SYSTEM_UUID=ON"
--    "-DGDCM_USE_SYSTEM_OPENJPEG=ON"
--    # hack around usual "`RUNTIME_DESTINATION` must not be an absolute path" issue:
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--    "-DCMAKE_INSTALL_BINDIR=bin"
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--  ]
--  ++ lib.optionals enableVTK [
--    "-DGDCM_USE_VTK=ON"
--  ]
--  ++ lib.optionals enablePython [
--    "-DGDCM_WRAP_PYTHON:BOOL=ON"
--    "-DGDCM_INSTALL_PYTHONMODULE_DIR=${placeholder "out"}/${python.sitePackages}/python_gdcm"
+-  # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
+-  strictDeps = true;
+-
+-  depsBuildBuild = [
+-    pkg-config
 -  ];
 -
 -  nativeBuildInputs = [
--    cmake
+-    meson
+-    ninja
 -    pkg-config
--  ]
--  ++ lib.optional stdenv.hostPlatform.isDarwin DarwinTools;
+-    gettext
+-    python3
+-    makeWrapper
+-    glib
 -
--  buildInputs = [
--    expat
--    libuuid
--    openjpeg
--    zlib
+-    # for man pages
+-    docutils
 -  ]
--  ++ lib.optionals enableVTK [
--    vtk
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    fixDarwinDylibNames
 -  ]
--  ++ lib.optionals enablePython [
--    swig
--    python
+-  ++ lib.optionals withIntrospection [
+-    gi-docgen
+-    gobject-introspection
 -  ];
 -
--  postInstall = lib.optionalString enablePython ''
--    substitute \
--      ${./python_gdcm.egg-info} \
--      $out/${python.sitePackages}/python_gdcm-${finalAttrs.version}.egg-info \
--      --subst-var-by GDCM_VER "${finalAttrs.version}"
+-  propagatedBuildInputs = [
+-    glib
+-    libtiff
+-    libjpeg
+-    libpng
+-  ];
+-
+-  mesonFlags = [
+-    "-Dgio_sniffing=false"
+-    "-Dandroid=disabled"
+-    "-Dglycin=disabled"
+-    (lib.mesonBool "documentation" withIntrospection)
+-    (lib.mesonEnable "introspection" withIntrospection)
+-    (lib.mesonEnable "others" true)
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isStatic [
+-    "-Dbuiltin_loaders=all"
+-  ];
+-
+-  postPatch = ''
+-    chmod +x build-aux/* # patchShebangs only applies to executables
+-    patchShebangs build-aux
+-
+-    substituteInPlace tests/meson.build --subst-var-by installedtestsprefix "$installedTests"
+-
+-    # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
+-    # it should be a build-time dep for build
+-    # TODO: send upstream
+-    substituteInPlace docs/meson.build \
+-      --replace-fail "dependency('gi-docgen'," "dependency('gi-docgen', native:true," \
+-      --replace-fail "'gi-docgen', req" "'gi-docgen', native:true, req"
+-
+-    # Remove 'ani' loader until proper fix for CVE-2022-48622
+-    substituteInPlace meson.build --replace-fail "'ani'," ""
 -  '';
 -
--  disabledTests = [
--    # require networking:
--    "TestEcho"
--    "TestFind"
--    "gdcmscu-echo-dicomserver"
--    "gdcmscu-find-dicomserver"
--    # seemingly ought to be disabled when the test data submodule is not present:
--    "TestvtkGDCMImageReader2_3"
--    "TestSCUValidation"
--    # errors because 3 classes not wrapped:
--    "TestWrapPython"
--    # AttributeError: module 'gdcm' has no attribute 'UIDGenerator_SetRoot'; maybe a wrapping regression:
--    "TestUIDGeneratorPython"
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
--    "TestRescaler2"
--  ];
+-  postInstall = ''
+-    # All except one utility seem to be only useful during building.
+-    moveToOutput "bin" "$dev"
+-    moveToOutput "bin/gdk-pixbuf-thumbnailer" "$out"
 -
--  nativeCheckInputs = [
--    ctestCheckHook
--  ];
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # meson erroneously installs loaders with .dylib extension on Darwin.
+-    # Their @rpath has to be replaced before gdk-pixbuf-query-loaders looks at them.
+-    for f in $out/${finalAttrs.passthru.moduleDir}/*.dylib; do
+-        install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
+-        mv $f ''${f%.dylib}.so
+-    done
+-  ''
+-  + lib.optionalString withIntrospection ''
+-    # We need to install 'loaders.cache' in lib/gdk-pixbuf-2.0/2.10.0/
+-    ${stdenv.hostPlatform.emulator buildPackages} $dev/bin/gdk-pixbuf-query-loaders --update-cache
+-  '';
 -
--  doCheck = true;
--  # note that when the test data is available to the build via `fetchSubmodules = true`,
--  # a number of additional but much slower tests are enabled
+-  # The fixDarwinDylibNames hook doesn't patch binaries.
+-  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    for f in $out/bin/* $dev/bin/*; do
+-        install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
+-    done
+-  '';
+-
+-  postFixup = lib.optionalString withIntrospection ''
+-    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+-    moveToOutput "share/doc" "$devdoc"
+-  '';
+-
+-  # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
+-  inherit doCheck;
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  separateDebugInfo = stdenv.hostPlatform.isLinux;
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = finalAttrs.pname;
+-      versionPolicy = "odd-unstable";
+-    };
+-
+-    tests = {
+-      installedTests = nixosTests.installed-tests.gdk-pixbuf;
+-      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-    };
+-
+-    # gdk_pixbuf_binarydir and gdk_pixbuf_moduledir variables from gdk-pixbuf-2.0.pc
+-    binaryDir = "lib/gdk-pixbuf-2.0/2.10.0";
+-    moduleDir = "${finalAttrs.passthru.binaryDir}/loaders";
+-  };
 -
 -  meta = {
--    description = "Grassroots cross-platform DICOM implementation";
--    longDescription = ''
--      Grassroots DICOM (GDCM) is an implementation of the DICOM standard designed to be open source so that researchers may access clinical data directly.
--      GDCM includes a file format definition and a network communications protocol, both of which should be extended to provide a full set of tools for a researcher or small medical imaging vendor to interface with an existing medical database.
--    '';
--    homepage = "https://gdcm.sourceforge.net";
--    license = with lib.licenses; [
--      bsd3
--      asl20
--    ];
--    maintainers = with lib.maintainers; [ bcdarwin ];
--    platforms = lib.platforms.all;
+-    description = "Library for image loading and manipulation";
+-    homepage = "https://gitlab.gnome.org/GNOME/gdk-pixbuf";
+-    license = lib.licenses.lgpl21Plus;
+-    teams = [ lib.teams.gnome ];
+-    mainProgram = "gdk-pixbuf-thumbnailer";
+-    pkgConfigModules = [ "gdk-pixbuf-2.0" ];
+-    platforms = lib.platforms.unix;
 -  };
 -})
-diff --git a/pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch b/pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch
+diff --git a/pkgs/development/libraries/gdk-pixbuf/installed-tests-path.patch b/pkgs/development/libraries/gdk-pixbuf/installed-tests-path.patch
 deleted file mode 100644
-index 211226895054..000000000000
---- a/pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch
+index 1da2b0a10dcd..000000000000
+--- a/pkgs/development/libraries/gdk-pixbuf/installed-tests-path.patch
 +++ /dev/null
-@@ -1,184 +0,0 @@
--diff --git a/Utilities/VTK/Applications/gdcm2vtk.cxx b/Utilities/VTK/Applications/gdcm2vtk.cxx
--index 344aec0df..c1cd4b43d 100644
----- a/Utilities/VTK/Applications/gdcm2vtk.cxx
--+++ b/Utilities/VTK/Applications/gdcm2vtk.cxx
--@@ -498,7 +498,7 @@ int main(int argc, char *argv[])
--     {
--     imgreader->SetFileLowerLeft( lowerleft );
--     if( names->GetNumberOfValues() == 1 )
---      imgreader->SetFileName( names->GetValue(0) );
--+      imgreader->SetFileName( names->GetValue(0).c_str() );
--     else
--       imgreader->SetFileNames(names);
--     imgreader->Update();
--diff --git a/Utilities/VTK/Applications/gdcmviewer.cxx b/Utilities/VTK/Applications/gdcmviewer.cxx
--index 3ed4778f8..58236a6a5 100644
----- a/Utilities/VTK/Applications/gdcmviewer.cxx
--+++ b/Utilities/VTK/Applications/gdcmviewer.cxx
--@@ -321,7 +321,7 @@ void ExecuteViewer(TViewer *viewer, vtkStringArray *filenames)
--   vtkGDCMImageReader *reader = vtkGDCMImageReader::New();
--   if( filenames->GetSize() == 1 ) // Backward compatible...
--     {
---    reader->SetFileName( filenames->GetValue(0) );
--+    reader->SetFileName( filenames->GetValue(0).c_str() );
--     }
--   else
--     {
--diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
--index fa1d7d895..00d9f3845 100644
----- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
--+++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
--@@ -113,7 +113,7 @@ int TestvtkGDCMImageWrite2(const char *filename, bool verbose = false)
--     // Need to check we can still read those files back:
--     for(int file=0; file<filenames->GetNumberOfValues(); ++file)
--       {
---      const char *fname = filenames->GetValue(file);
--+      const char *fname = filenames->GetValue(file).c_str();
--       gdcm::ImageReader r;
--       //r.SetFileName( gdcmfile.c_str() );
--       r.SetFileName( fname );
--diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
--index 8b253ec83..1c83ed417 100644
----- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
--+++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
--@@ -170,7 +170,7 @@ int TestvtkGDCMThreadedImageRead(const char *filename, bool verbose = false)
--     assert( sarray->GetNumberOfValues() == (int)nfiles );
--     reader->SetFileNames( sarray );
--     sarray->Delete();
---    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
--+    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
--     }
--   else
--     {
--diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
--index 5151893e8..22dd4fd57 100644
----- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
--+++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
--@@ -160,7 +160,7 @@ int TestvtkGDCMThreadedImageRead2(const char *filename, bool verbose = false)
--     assert( sarray->GetNumberOfValues() == (int)nfiles );
--     reader->SetFileNames( sarray );
--     sarray->Delete();
---    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
--+    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
--     }
--   else
--     {
--diff --git a/Utilities/VTK/vtkGDCMImageReader.cxx b/Utilities/VTK/vtkGDCMImageReader.cxx
--index c62034300..463c3879b 100644
----- a/Utilities/VTK/vtkGDCMImageReader.cxx
--+++ b/Utilities/VTK/vtkGDCMImageReader.cxx
--@@ -608,7 +608,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
--     // FIXME a gdcm::Scanner would be much faster here:
--     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
--       {
---      const char *filename = filenames->GetValue( i );
--+      const char *filename = filenames->GetValue( i ).c_str();
--       gdcm::ImageReader reader;
--       reader.SetFileName( filename );
--       if( !reader.Read() )
--@@ -703,7 +703,7 @@ int vtkGDCMImageReader::RequestInformationCompat()
--     }
--   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
--     {
---    filename = this->FileNames->GetValue( 0 );
--+    filename = this->FileNames->GetValue( 0 ).c_str();
--     }
--   else
--     {
--@@ -1459,7 +1459,7 @@ int vtkGDCMImageReader::RequestDataCompat()
--     for(int j = dext[4]; !this->AbortExecute && j <= dext[5]; ++j)
--       {
--       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
---      const char *filename = this->FileNames->GetValue( j );
--+      const char *filename = this->FileNames->GetValue( j ).c_str();
--       int load = this->LoadSingleFile( filename, pointer, len );
--       if( !load )
--         {
--diff --git a/Utilities/VTK/vtkGDCMImageReader2.cxx b/Utilities/VTK/vtkGDCMImageReader2.cxx
--index 266c1270a..4976f0190 100644
----- a/Utilities/VTK/vtkGDCMImageReader2.cxx
--+++ b/Utilities/VTK/vtkGDCMImageReader2.cxx
--@@ -388,7 +388,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
--     // FIXME a gdcm::Scanner would be much faster here:
--     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
--       {
---      const char *filename = filenames->GetValue( i );
--+      const char *filename = filenames->GetValue( i ).c_str();
--       gdcm::ImageReader reader;
--       reader.SetFileName( filename );
--       if( !reader.Read() )
--@@ -480,7 +480,7 @@ int vtkGDCMImageReader2::RequestInformationCompat()
--     }
--   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
--     {
---    filename = this->FileNames->GetValue( 0 );
--+    filename = this->FileNames->GetValue( 0 ).c_str();
--     }
--   else
--     {
--@@ -1177,7 +1177,7 @@ int vtkGDCMImageReader2::RequestDataCompat()
--     for(int j = outExt[4]; !this->AbortExecute && j <= outExt[5]; ++j)
--       {
--       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
---      const char *filename = this->FileNames->GetValue( j );
--+      const char *filename = this->FileNames->GetValue( j ).c_str();
--       int load = this->LoadSingleFile( filename, pointer, len );
--       vtkDebugMacro( "LoadSingleFile: " << filename );
--       if( !load )
--diff --git a/Utilities/VTK/vtkGDCMImageWriter.cxx b/Utilities/VTK/vtkGDCMImageWriter.cxx
--index 37e1245a5..e723d15b7 100644
----- a/Utilities/VTK/vtkGDCMImageWriter.cxx
--+++ b/Utilities/VTK/vtkGDCMImageWriter.cxx
--@@ -255,7 +255,7 @@ int vtkGDCMImageWriter::RequestData(
-- {
--   if( this->FileNames->GetNumberOfValues() )
--     {
---    const char *filename = this->FileNames->GetValue(0);
--+    const char *filename = this->FileNames->GetValue(0).c_str();
--     return const_cast<char*>(filename);
--     }
--   return this->Superclass::GetFileName();
--@@ -1148,7 +1148,7 @@ int vtkGDCMImageWriter::WriteGDCMData(vtkImageData *data, int timeStep)
--   if( this->FileNames->GetNumberOfValues() )
--     {
--     //int n = this->FileNames->GetNumberOfValues();
---    filename = this->FileNames->GetValue(k);
--+    filename = this->FileNames->GetValue(k).c_str();
--     }
--   else
--     {
--diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
--index d50a3fee2..c531b8854 100644
----- a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
--+++ b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
--@@ -592,7 +592,7 @@ void vtkGDCMThreadedImageReader::RequestDataCompat()
--     const char **filenames = new const char* [ nfiles ];
--     for(unsigned int i = 0; i < nfiles; ++i)
--       {
---      filenames[i] = this->FileNames->GetValue( i );
--+      filenames[i] = this->FileNames->GetValue( i ).c_str();
--       //std::cerr << filenames[i] << std::endl;
--       }
--     ReadFiles((unsigned int)nfiles, filenames);
--diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
--index 2e6a2e932..72ce6453c 100644
----- a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
--+++ b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
--@@ -71,7 +71,7 @@ vtkGDCMThreadedImageReader2::~vtkGDCMThreadedImageReader2()
-- //----------------------------------------------------------------------------
-- const char *vtkGDCMThreadedImageReader2::GetFileName(int i)
-- {
---  return this->FileNames->GetValue( i );
--+  return this->FileNames->GetValue( i ).c_str();
-- }
+@@ -1,13 +0,0 @@
+---- a/tests/meson.build
+-+++ b/tests/meson.build
+-@@ -85,8 +85,8 @@
+-   'aero.gif',
+- ]
 - 
-- //----------------------------------------------------------------------------
--@@ -106,7 +106,7 @@ void vtkGDCMThreadedImageReader2Execute(vtkGDCMThreadedImageReader2 *self,
--   for( int i = outExt[4]; i <= outExt[5] && i < maxfiles; ++i )
--     {
--     assert( i < maxfiles );
---    const char *filename = self->GetFileNames()->GetValue( i );
--+    const char *filename = self->GetFileNames()->GetValue( i ).c_str();
--     //ReadOneFile( filename );
--     //outData->GetPointData()->GetScalars()->SetName("GDCMImage");
+--installed_test_bindir = join_paths(gdk_pixbuf_libexecdir, 'installed-tests', meson.project_name())
+--installed_test_datadir = join_paths(gdk_pixbuf_datadir, 'installed-tests', meson.project_name())
+-+installed_test_bindir = join_paths('@installedtestsprefix@', 'libexec', 'installed-tests', meson.project_name())
+-+installed_test_datadir = join_paths('@installedtestsprefix@', 'share', 'installed-tests', meson.project_name())
 - 
-diff --git a/pkgs/development/libraries/gdcm/python_gdcm.egg-info b/pkgs/development/libraries/gdcm/python_gdcm.egg-info
+- install_data(test_data, install_dir: installed_test_bindir)
+- install_subdir('test-images', install_dir: installed_test_bindir)
+diff --git a/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh b/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
 deleted file mode 100644
-index d0b2e21f091d..000000000000
---- a/pkgs/development/libraries/gdcm/python_gdcm.egg-info
+index ecf9793b91f6..000000000000
+--- a/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
 +++ /dev/null
-@@ -1,5 +0,0 @@
--Metadata-Version: 2.1
--Name: python-gdcm
--Version: @GDCM_VER@
--Summary: C++ library for DICOM medical files wrapped for Python using SWIG
--Platform: UNKNOWN
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 426738d42c11..5257d93b3764 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6810,10 +6810,6 @@ with pkgs;
-     useMinimalFeatures = true;
-   };
- 
--  gdcm = callPackage ../development/libraries/gdcm {
--    inherit (darwin) DarwinTools;
+@@ -1,17 +0,0 @@
+-findGdkPixbufLoaders() {
+-
+-    # choose the longest loaders.cache
+-    local loadersCache="$1/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+-    if [[ -f "$loadersCache" ]]; then
+-        if [[ -f "${GDK_PIXBUF_MODULE_FILE-}" ]]; then
+-            if (( "$(cat "$loadersCache" | wc -l)" > "$(cat "$GDK_PIXBUF_MODULE_FILE" | wc -l)" )); then
+-                export GDK_PIXBUF_MODULE_FILE="$loadersCache"
+-            fi
+-        else
+-            export GDK_PIXBUF_MODULE_FILE="$loadersCache"
+-        fi
+-    fi
+-
+-}
+-
+-addEnvHooks "$targetOffset" findGdkPixbufLoaders
+diff --git a/pkgs/development/libraries/gdk-pixbuf/xlib.nix b/pkgs/development/libraries/gdk-pixbuf/xlib.nix
+deleted file mode 100644
+index 3046f380a410..000000000000
+--- a/pkgs/development/libraries/gdk-pixbuf/xlib.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  docbook-xsl-nons,
+-  docbook_xml_dtd_43,
+-  gtk-doc,
+-  gdk-pixbuf,
+-  libX11,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gdk-pixbuf-xlib";
+-  version = "2.40.2";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "devdoc"
+-  ];
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "Archive";
+-    repo = "gdk-pixbuf-xlib";
+-    rev = version;
+-    hash = "sha256-b4EUaYzg2NlBMU90dGQivOvkv9KKSzES/ymPqzrelu8=";
 -  };
 -
-   ghp-import = with python3Packages; toPythonApplication ghp-import;
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    docbook-xsl-nons
+-    docbook_xml_dtd_43
+-    gtk-doc
+-  ];
+-
+-  propagatedBuildInputs = [
+-    gdk-pixbuf
+-    libX11
+-  ];
+-
+-  mesonFlags = [
+-    "-Dgtk_doc=true"
+-  ];
+-
+-  meta = {
+-    description = "Deprecated API for integrating GdkPixbuf with Xlib data types";
+-    homepage = "https://gitlab.gnome.org/Archive/gdk-pixbuf-xlib";
+-    maintainers = [ ];
+-    license = lib.licenses.lgpl21Plus;
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5257d93b3764..0d65151eddc0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7019,10 +7019,6 @@ with pkgs;
  
-   ghcid = haskellPackages.ghcid.bin;
+   pangomm_2_42 = callPackage ../development/libraries/pangomm/2.42.nix { };
+ 
+-  gdk-pixbuf = callPackage ../development/libraries/gdk-pixbuf { };
+-
+-  gdk-pixbuf-xlib = callPackage ../development/libraries/gdk-pixbuf/xlib.nix { };
+-
+   gtk2 = callPackage ../development/libraries/gtk/2.x.nix { };
+ 
+   gtk2-x11 = gtk2.override {
