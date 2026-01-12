@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.237 -> 1.238
-Date: Mon, 12 Jan 2026 22:31:51 +0000
-Message-ID: <479315.merged.1768257111@nixpkgs.nixlore.dev>
-In-Reply-To: <479315@nixpkgs.nixlore.dev>
-References: <479315@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs.kdeconnect: bluetooth configuration incomplete
+Date: Mon, 12 Jan 2026 22:31:54 +0000
+Message-ID: <479507.c3740817119@nixpkgs.nixlore.dev>
+In-Reply-To: <479507@nixpkgs.nixlore.dev>
+References: <479507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479315
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479507#issuecomment-3740817119
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef078e3ee9eb431ff983ec5e16a3281b28bb043b.
+Hey :). Sorry for missing that in my report.
+
+* Desktop environment: niriwm
+* Login Manager: gdm (so standard accountservice I suppose?)
+* `dbus-broker`
+
+Regular `bluetoothctl` and `blueman-applet` are working without this additional dbus config.
