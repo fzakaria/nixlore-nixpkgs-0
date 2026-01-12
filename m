@@ -1,55 +1,42 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "Pui Yong Qing" <puiyongqing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bilibili-tui: 1.0.6 -> 1.0.9
-Date: Mon, 12 Jan 2026 17:01:11 +0000
-Message-ID: <479422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bilibili-tui: 1.0.6 -> 1.0.9
+Date: Mon, 12 Jan 2026 17:01:12 +0000
+Message-ID: <479422.patch.2f4901d46e11@nixpkgs.nixlore.dev>
+In-Reply-To: <479422@nixpkgs.nixlore.dev>
+References: <479422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479422/commits/2f4901d46e1119c51ef0c1c37cb6ebddc8d64ea8
 X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MareDevi/bilibili-tui/blob/main/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bilibili-tui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479422
-base-commit: 47cbf58ba8082dfb1a5faf5d3650b552ef41307e
+diff --git a/pkgs/by-name/bi/bilibili-tui/package.nix b/pkgs/by-name/bi/bilibili-tui/package.nix
+index 8cefe05b3c67..053bd78bf1ff 100644
+--- a/pkgs/by-name/bi/bilibili-tui/package.nix
++++ b/pkgs/by-name/bi/bilibili-tui/package.nix
+@@ -13,16 +13,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bilibili-tui";
+-  version = "1.0.6";
++  version = "1.0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "MareDevi";
+     repo = "bilibili-tui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nWUFcKQgUNaiVU0zgSB8LTdvUruc8fovCAembQz5w3I=";
++    hash = "sha256-LACNDpVhlYEgT3fN+Ff2MVipblUqPlqwOUpTLaXSCbk=";
+   };
+ 
+-  cargoHash = "sha256-KvJpMQuvZM/s3b4/Pzmeucb95KeuuUx4bz3sJsKyLc8=";
++  cargoHash = "sha256-q3jRjmzQA64sZjVShoEmu1x2CFOAgBGgZYyTq7Lg4is=";
+ 
+   nativeBuildInputs = [ makeWrapper ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
+ 
