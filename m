@@ -1,42 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sssd: fix pac support
-Date: Mon, 12 Jan 2026 17:49:39 +0000
-Message-ID: <479424.c3739754686@nixpkgs.nixlore.dev>
-In-Reply-To: <479424@nixpkgs.nixlore.dev>
-References: <479424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Mon, 12 Jan 2026 17:50:11 +0000
+Message-ID: <479132.rc2683287796@nixpkgs.nixlore.dev>
+In-Reply-To: <479132.r3651952994@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev> <479132.r3651952994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479424#issuecomment-3739754686
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2683287796
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I would prefer if you could make a separate PR for those changes. So, most of the comments about this file are just info.
 
-Command: `nixpkgs-review pr 479424`
-Commit: `d2b6eb717c85dc950d566c4440be304f1146b315`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- autofs5
-- freeipa
-- python312Packages.sss
-- python313Packages.sss
-- sssd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- autofs5
-- freeipa
-- python312Packages.sss
-- python313Packages.sss
-- sssd
+Generally, I'm still looking for a solution to build a compiled binary (use the normal build script instead of the bundle script, see https://github.com/oven-sh/bun/issues/24645). However, I'm not sure if that would work with this package.
