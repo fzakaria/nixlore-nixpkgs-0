@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/32] gcr{,_4}: move to pkgs/by-name
-Date: Mon, 12 Jan 2026 16:31:42 +0000
-Message-ID: <479415.patch.10faacd9e53d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/32] gdcm: move to pkgs/by-name
+Date: Mon, 12 Jan 2026 16:31:43 +0000
+Message-ID: <479415.patch.cc1fb0558da8@nixpkgs.nixlore.dev>
 In-Reply-To: <479415@nixpkgs.nixlore.dev>
 References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/10faacd9e53d5cfb7800acf0bcd80fdb240d7421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415/commits/cc1fb0558da8942e4c0ebe8f6ab3cd05a814fde7
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,593 +14,745 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/gc/gcr/package.nix            | 132 ++++++++++++++++++++
- pkgs/by-name/gc/gcr_4/package.nix          | 138 +++++++++++++++++++++
- pkgs/development/libraries/gcr/4.nix       | 138 ---------------------
- pkgs/development/libraries/gcr/default.nix | 132 --------------------
- pkgs/top-level/all-packages.nix            |   4 -
- 5 files changed, 270 insertions(+), 274 deletions(-)
- create mode 100644 pkgs/by-name/gc/gcr/package.nix
- create mode 100644 pkgs/by-name/gc/gcr_4/package.nix
- delete mode 100644 pkgs/development/libraries/gcr/4.nix
- delete mode 100644 pkgs/development/libraries/gcr/default.nix
+ ...ylosslessarray-in-TestTransferSyntax.patch |  14 ++
+ .../gd/gdcm/fix-vtk-deprecated-api.patch      | 184 ++++++++++++++++++
+ pkgs/by-name/gd/gdcm/package.nix              | 127 ++++++++++++
+ pkgs/by-name/gd/gdcm/python_gdcm.egg-info     |   5 +
+ ...ylosslessarray-in-TestTransferSyntax.patch |  14 --
+ pkgs/development/libraries/gdcm/default.nix   | 127 ------------
+ .../gdcm/fix-vtk-deprecated-api.patch         | 184 ------------------
+ .../libraries/gdcm/python_gdcm.egg-info       |   5 -
+ pkgs/top-level/all-packages.nix               |   4 -
+ 9 files changed, 330 insertions(+), 334 deletions(-)
+ create mode 100644 pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+ create mode 100644 pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch
+ create mode 100644 pkgs/by-name/gd/gdcm/package.nix
+ create mode 100644 pkgs/by-name/gd/gdcm/python_gdcm.egg-info
+ delete mode 100644 pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+ delete mode 100644 pkgs/development/libraries/gdcm/default.nix
+ delete mode 100644 pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch
+ delete mode 100644 pkgs/development/libraries/gdcm/python_gdcm.egg-info
 
-diff --git a/pkgs/by-name/gc/gcr/package.nix b/pkgs/by-name/gc/gcr/package.nix
+diff --git a/pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch b/pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
 new file mode 100644
-index 000000000000..49f11feb1e48
+index 000000000000..a3701135c510
 --- /dev/null
-+++ b/pkgs/by-name/gc/gcr/package.nix
-@@ -0,0 +1,132 @@
++++ b/pkgs/by-name/gd/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+@@ -0,0 +1,14 @@
++diff --git a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
++index 7ad350d..6f962ce 100644
++--- a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
+++++ b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
++@@ -43,6 +43,9 @@ static const int losslylosslessarray[][3] = {
++     { 1, 0, 1 }, //    MPEG2MainProfileHighLevel
++     { 1, 0, 1 }, //    MPEG4AVCH264HighProfileLevel4_1
++     { 1, 0, 1 }, //    MPEG4AVCH264BDcompatibleHighProfileLevel4_1
+++    { 0, 1, 1 }, //    HTJ2KLossless
+++    { 0, 1, 1 }, //    HTJ2KRPCLLossless
+++    { 1, 0, 1 }, //    HTJ2K
++ };
++ 
++ static int TestTransferSyntaxAll()
+diff --git a/pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch b/pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch
+new file mode 100644
+index 000000000000..211226895054
+--- /dev/null
++++ b/pkgs/by-name/gd/gdcm/fix-vtk-deprecated-api.patch
+@@ -0,0 +1,184 @@
++diff --git a/Utilities/VTK/Applications/gdcm2vtk.cxx b/Utilities/VTK/Applications/gdcm2vtk.cxx
++index 344aec0df..c1cd4b43d 100644
++--- a/Utilities/VTK/Applications/gdcm2vtk.cxx
+++++ b/Utilities/VTK/Applications/gdcm2vtk.cxx
++@@ -498,7 +498,7 @@ int main(int argc, char *argv[])
++     {
++     imgreader->SetFileLowerLeft( lowerleft );
++     if( names->GetNumberOfValues() == 1 )
++-      imgreader->SetFileName( names->GetValue(0) );
+++      imgreader->SetFileName( names->GetValue(0).c_str() );
++     else
++       imgreader->SetFileNames(names);
++     imgreader->Update();
++diff --git a/Utilities/VTK/Applications/gdcmviewer.cxx b/Utilities/VTK/Applications/gdcmviewer.cxx
++index 3ed4778f8..58236a6a5 100644
++--- a/Utilities/VTK/Applications/gdcmviewer.cxx
+++++ b/Utilities/VTK/Applications/gdcmviewer.cxx
++@@ -321,7 +321,7 @@ void ExecuteViewer(TViewer *viewer, vtkStringArray *filenames)
++   vtkGDCMImageReader *reader = vtkGDCMImageReader::New();
++   if( filenames->GetSize() == 1 ) // Backward compatible...
++     {
++-    reader->SetFileName( filenames->GetValue(0) );
+++    reader->SetFileName( filenames->GetValue(0).c_str() );
++     }
++   else
++     {
++diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
++index fa1d7d895..00d9f3845 100644
++--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
+++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
++@@ -113,7 +113,7 @@ int TestvtkGDCMImageWrite2(const char *filename, bool verbose = false)
++     // Need to check we can still read those files back:
++     for(int file=0; file<filenames->GetNumberOfValues(); ++file)
++       {
++-      const char *fname = filenames->GetValue(file);
+++      const char *fname = filenames->GetValue(file).c_str();
++       gdcm::ImageReader r;
++       //r.SetFileName( gdcmfile.c_str() );
++       r.SetFileName( fname );
++diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
++index 8b253ec83..1c83ed417 100644
++--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
+++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
++@@ -170,7 +170,7 @@ int TestvtkGDCMThreadedImageRead(const char *filename, bool verbose = false)
++     assert( sarray->GetNumberOfValues() == (int)nfiles );
++     reader->SetFileNames( sarray );
++     sarray->Delete();
++-    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
+++    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
++     }
++   else
++     {
++diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
++index 5151893e8..22dd4fd57 100644
++--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
+++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
++@@ -160,7 +160,7 @@ int TestvtkGDCMThreadedImageRead2(const char *filename, bool verbose = false)
++     assert( sarray->GetNumberOfValues() == (int)nfiles );
++     reader->SetFileNames( sarray );
++     sarray->Delete();
++-    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
+++    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
++     }
++   else
++     {
++diff --git a/Utilities/VTK/vtkGDCMImageReader.cxx b/Utilities/VTK/vtkGDCMImageReader.cxx
++index c62034300..463c3879b 100644
++--- a/Utilities/VTK/vtkGDCMImageReader.cxx
+++++ b/Utilities/VTK/vtkGDCMImageReader.cxx
++@@ -608,7 +608,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
++     // FIXME a gdcm::Scanner would be much faster here:
++     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
++       {
++-      const char *filename = filenames->GetValue( i );
+++      const char *filename = filenames->GetValue( i ).c_str();
++       gdcm::ImageReader reader;
++       reader.SetFileName( filename );
++       if( !reader.Read() )
++@@ -703,7 +703,7 @@ int vtkGDCMImageReader::RequestInformationCompat()
++     }
++   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
++     {
++-    filename = this->FileNames->GetValue( 0 );
+++    filename = this->FileNames->GetValue( 0 ).c_str();
++     }
++   else
++     {
++@@ -1459,7 +1459,7 @@ int vtkGDCMImageReader::RequestDataCompat()
++     for(int j = dext[4]; !this->AbortExecute && j <= dext[5]; ++j)
++       {
++       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
++-      const char *filename = this->FileNames->GetValue( j );
+++      const char *filename = this->FileNames->GetValue( j ).c_str();
++       int load = this->LoadSingleFile( filename, pointer, len );
++       if( !load )
++         {
++diff --git a/Utilities/VTK/vtkGDCMImageReader2.cxx b/Utilities/VTK/vtkGDCMImageReader2.cxx
++index 266c1270a..4976f0190 100644
++--- a/Utilities/VTK/vtkGDCMImageReader2.cxx
+++++ b/Utilities/VTK/vtkGDCMImageReader2.cxx
++@@ -388,7 +388,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
++     // FIXME a gdcm::Scanner would be much faster here:
++     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
++       {
++-      const char *filename = filenames->GetValue( i );
+++      const char *filename = filenames->GetValue( i ).c_str();
++       gdcm::ImageReader reader;
++       reader.SetFileName( filename );
++       if( !reader.Read() )
++@@ -480,7 +480,7 @@ int vtkGDCMImageReader2::RequestInformationCompat()
++     }
++   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
++     {
++-    filename = this->FileNames->GetValue( 0 );
+++    filename = this->FileNames->GetValue( 0 ).c_str();
++     }
++   else
++     {
++@@ -1177,7 +1177,7 @@ int vtkGDCMImageReader2::RequestDataCompat()
++     for(int j = outExt[4]; !this->AbortExecute && j <= outExt[5]; ++j)
++       {
++       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
++-      const char *filename = this->FileNames->GetValue( j );
+++      const char *filename = this->FileNames->GetValue( j ).c_str();
++       int load = this->LoadSingleFile( filename, pointer, len );
++       vtkDebugMacro( "LoadSingleFile: " << filename );
++       if( !load )
++diff --git a/Utilities/VTK/vtkGDCMImageWriter.cxx b/Utilities/VTK/vtkGDCMImageWriter.cxx
++index 37e1245a5..e723d15b7 100644
++--- a/Utilities/VTK/vtkGDCMImageWriter.cxx
+++++ b/Utilities/VTK/vtkGDCMImageWriter.cxx
++@@ -255,7 +255,7 @@ int vtkGDCMImageWriter::RequestData(
++ {
++   if( this->FileNames->GetNumberOfValues() )
++     {
++-    const char *filename = this->FileNames->GetValue(0);
+++    const char *filename = this->FileNames->GetValue(0).c_str();
++     return const_cast<char*>(filename);
++     }
++   return this->Superclass::GetFileName();
++@@ -1148,7 +1148,7 @@ int vtkGDCMImageWriter::WriteGDCMData(vtkImageData *data, int timeStep)
++   if( this->FileNames->GetNumberOfValues() )
++     {
++     //int n = this->FileNames->GetNumberOfValues();
++-    filename = this->FileNames->GetValue(k);
+++    filename = this->FileNames->GetValue(k).c_str();
++     }
++   else
++     {
++diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
++index d50a3fee2..c531b8854 100644
++--- a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
+++++ b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
++@@ -592,7 +592,7 @@ void vtkGDCMThreadedImageReader::RequestDataCompat()
++     const char **filenames = new const char* [ nfiles ];
++     for(unsigned int i = 0; i < nfiles; ++i)
++       {
++-      filenames[i] = this->FileNames->GetValue( i );
+++      filenames[i] = this->FileNames->GetValue( i ).c_str();
++       //std::cerr << filenames[i] << std::endl;
++       }
++     ReadFiles((unsigned int)nfiles, filenames);
++diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
++index 2e6a2e932..72ce6453c 100644
++--- a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
+++++ b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
++@@ -71,7 +71,7 @@ vtkGDCMThreadedImageReader2::~vtkGDCMThreadedImageReader2()
++ //----------------------------------------------------------------------------
++ const char *vtkGDCMThreadedImageReader2::GetFileName(int i)
++ {
++-  return this->FileNames->GetValue( i );
+++  return this->FileNames->GetValue( i ).c_str();
++ }
++ 
++ //----------------------------------------------------------------------------
++@@ -106,7 +106,7 @@ void vtkGDCMThreadedImageReader2Execute(vtkGDCMThreadedImageReader2 *self,
++   for( int i = outExt[4]; i <= outExt[5] && i < maxfiles; ++i )
++     {
++     assert( i < maxfiles );
++-    const char *filename = self->GetFileNames()->GetValue( i );
+++    const char *filename = self->GetFileNames()->GetValue( i ).c_str();
++     //ReadOneFile( filename );
++     //outData->GetPointData()->GetScalars()->SetName("GDCMImage");
++ 
+diff --git a/pkgs/by-name/gd/gdcm/package.nix b/pkgs/by-name/gd/gdcm/package.nix
+new file mode 100644
+index 000000000000..e2241dfa9340
+--- /dev/null
++++ b/pkgs/by-name/gd/gdcm/package.nix
+@@ -0,0 +1,127 @@
 +{
-+  stdenv,
 +  lib,
-+  fetchurl,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch2,
++  cmake,
++  enableVTK ? true,
++  vtk,
++  darwin, # sw_vers
++  enablePython ? false,
++  python ? null,
++  swig,
++  expat,
++  libuuid,
++  openjpeg,
++  zlib,
 +  pkg-config,
-+  meson,
-+  ninja,
-+  gettext,
-+  gnupg,
-+  p11-kit,
-+  glib,
-+  libgcrypt,
-+  libtasn1,
-+  gtk3,
-+  pango,
-+  libsecret,
-+  openssh,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  systemd,
-+  gobject-introspection,
-+  wrapGAppsHook3,
-+  gi-docgen,
-+  vala,
-+  gnome,
-+  python3,
-+  shared-mime-info,
++  ctestCheckHook,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "gcr";
-+  version = "3.41.2";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "devdoc"
-+  ];
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor version}/gcr-${version}.tar.xz";
-+    sha256 = "utEPPFU6DhhUZJq1nFskNNoiyhpUrmE48fU5YVZ+Grc=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    python3
-+    ninja
-+    gettext
-+    gobject-introspection
-+    gi-docgen
-+    wrapGAppsHook3
-+    vala
-+    shared-mime-info
-+    openssh
-+  ];
-+
-+  buildInputs = [
-+    libgcrypt
-+    libtasn1
-+    pango
-+    libsecret
-+    openssh
-+  ]
-+  ++ lib.optionals systemdSupport [
-+    systemd
-+  ];
-+
-+  propagatedBuildInputs = [
-+    glib
-+    gtk3
-+    p11-kit
-+  ];
-+
-+  nativeCheckInputs = [
-+    python3
-+  ];
-+
-+  mesonFlags = [
-+    # We are still using ssh-agent from gnome-keyring.
-+    # https://github.com/NixOS/nixpkgs/issues/140824
-+    "-Dssh_agent=false"
-+    "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
-+  ]
-+  ++ lib.optionals (!systemdSupport) [
-+    "-Dsystemd=disabled"
-+  ];
-+
-+  doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
-+
-+  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
-+
-+  postPatch = ''
-+    patchShebangs gcr/fixtures/
-+
-+    chmod +x meson_post_install.py
-+    patchShebangs meson_post_install.py
-+    substituteInPlace meson_post_install.py --replace ".so" "${stdenv.hostPlatform.extensions.sharedLibrary}"
-+  '';
-+
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = "gcr";
-+      freeze = true;
-+    };
-+  };
-+
-+  meta = {
-+    platforms = lib.platforms.unix;
-+    teams = [ lib.teams.gnome ];
-+    description = "GNOME crypto services (daemon and tools)";
-+    mainProgram = "gcr-viewer";
-+    homepage = "https://gitlab.gnome.org/GNOME/gcr";
-+    license = lib.licenses.lgpl2Plus;
-+
-+    longDescription = ''
-+      GCR is a library for displaying certificates, and crypto UI, accessing
-+      key stores. It also provides the viewer for crypto files on the GNOME
-+      desktop.
-+
-+      GCK is a library for accessing PKCS#11 modules like smart cards, in a
-+      (G)object oriented way.
-+    '';
-+  };
-+}
-diff --git a/pkgs/by-name/gc/gcr_4/package.nix b/pkgs/by-name/gc/gcr_4/package.nix
-new file mode 100644
-index 000000000000..9527d9837cb0
---- /dev/null
-+++ b/pkgs/by-name/gc/gcr_4/package.nix
-@@ -0,0 +1,138 @@
-+{
-+  pkgs,
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  pkg-config,
-+  meson,
-+  ninja,
-+  gettext,
-+  gnupg,
-+  p11-kit,
-+  glib,
-+  libgcrypt,
-+  libtasn1,
-+  gtk4,
-+  pango,
-+  libsecret,
-+  openssh,
-+  systemd,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  vala,
-+  gi-docgen,
-+  gnome,
-+  python3,
-+  shared-mime-info,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+}:
-+let
-+  ini = pkgs.formats.ini { };
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gcr";
-+  version = "4.4.0.1";
++  pname = if enablePython then "python-gdcm" else "gdcm";
++  version = "3.2.2";
 +
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+    "devdoc"
-+  ];
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor finalAttrs.version}/gcr-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-DDw0Hkn59PJTKkiEUJgEGQoMJmPmEgNguymMXRdKgJg=";
++  src = fetchFromGitHub {
++    owner = "malaterre";
++    repo = "GDCM";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iUJrXcVHdCmL5atm6in4KvgPXbYmAYFxM6TGoZeY9EE=";
 +  };
 +
-+  strictDeps = true;
++  patches = [
++    ./add-missing-losslylosslessarray-in-TestTransferSyntax.patch
++    # Fix vtk deprecated api, See https://docs.vtk.org/en/latest/release_details/9.3.html#id13.
++    # Upstream mailing list: https://sourceforge.net/p/gdcm/mailman/message/59197515.
++    ./fix-vtk-deprecated-api.patch
++  ];
++
++  cmakeFlags = [
++    "-DGDCM_BUILD_APPLICATIONS=ON"
++    "-DGDCM_BUILD_SHARED_LIBS=ON"
++    "-DGDCM_BUILD_TESTING=ON"
++    "-DGDCM_USE_SYSTEM_EXPAT=ON"
++    "-DGDCM_USE_SYSTEM_ZLIB=ON"
++    "-DGDCM_USE_SYSTEM_UUID=ON"
++    "-DGDCM_USE_SYSTEM_OPENJPEG=ON"
++    # hack around usual "`RUNTIME_DESTINATION` must not be an absolute path" issue:
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ]
++  ++ lib.optionals enableVTK [
++    "-DGDCM_USE_VTK=ON"
++  ]
++  ++ lib.optionals enablePython [
++    "-DGDCM_WRAP_PYTHON:BOOL=ON"
++    "-DGDCM_INSTALL_PYTHONMODULE_DIR=${placeholder "out"}/${python.sitePackages}/python_gdcm"
++  ];
 +
 +  nativeBuildInputs = [
++    cmake
 +    pkg-config
-+    meson
-+    ninja
-+    gettext
-+    gobject-introspection
-+    gi-docgen
-+    wrapGAppsHook4
-+    vala
-+    gi-docgen
-+    shared-mime-info
-+  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.isDarwin darwin.DarwinTools;
 +
 +  buildInputs = [
-+    libgcrypt
-+    libtasn1
-+    pango
-+    libsecret
-+    openssh
-+    gtk4
++    expat
++    libuuid
++    openjpeg
++    zlib
 +  ]
-+  ++ lib.optionals systemdSupport [
-+    systemd
++  ++ lib.optionals enableVTK [
++    vtk
++  ]
++  ++ lib.optionals enablePython [
++    swig
++    python
 +  ];
 +
-+  propagatedBuildInputs = [
-+    glib
-+    p11-kit
++  postInstall = lib.optionalString enablePython ''
++    substitute \
++      ${./python_gdcm.egg-info} \
++      $out/${python.sitePackages}/python_gdcm-${finalAttrs.version}.egg-info \
++      --subst-var-by GDCM_VER "${finalAttrs.version}"
++  '';
++
++  disabledTests = [
++    # require networking:
++    "TestEcho"
++    "TestFind"
++    "gdcmscu-echo-dicomserver"
++    "gdcmscu-find-dicomserver"
++    # seemingly ought to be disabled when the test data submodule is not present:
++    "TestvtkGDCMImageReader2_3"
++    "TestSCUValidation"
++    # errors because 3 classes not wrapped:
++    "TestWrapPython"
++    # AttributeError: module 'gdcm' has no attribute 'UIDGenerator_SetRoot'; maybe a wrapping regression:
++    "TestUIDGeneratorPython"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
++    "TestRescaler2"
 +  ];
 +
 +  nativeCheckInputs = [
-+    python3
++    ctestCheckHook
 +  ];
 +
-+  mesonFlags = [
-+    "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
-+    (lib.mesonEnable "systemd" systemdSupport)
-+    "--cross-file=${
-+      ini.generate "cross-file.conf" {
-+        binaries = {
-+          ssh-add = "'${lib.getExe' openssh "ssh-add"}'";
-+          ssh-agent = "'${lib.getExe' openssh "ssh-agent"}'";
-+        }
-+        // lib.optionalAttrs systemdSupport {
-+          systemctl = "'${lib.getExe' systemd "systemctl"}'";
-+        };
-+      }
-+    }"
-+  ];
-+
-+  doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
-+
-+  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
-+
-+  postPatch = ''
-+    patchShebangs gcr/fixtures/
-+  '';
-+
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      attrPath = "gcr_4";
-+      packageName = "gcr";
-+      versionPolicy = "ninety-micro-unstable";
-+    };
-+  };
++  doCheck = true;
++  # note that when the test data is available to the build via `fetchSubmodules = true`,
++  # a number of additional but much slower tests are enabled
 +
 +  meta = {
-+    platforms = lib.platforms.unix;
-+    teams = [ lib.teams.gnome ];
-+    description = "GNOME crypto services (daemon and tools)";
-+    mainProgram = "gcr-viewer-gtk4";
-+    homepage = "https://gitlab.gnome.org/GNOME/gcr";
-+    license = lib.licenses.lgpl2Plus;
-+
++    description = "Grassroots cross-platform DICOM implementation";
 +    longDescription = ''
-+      GCR is a library for displaying certificates, and crypto UI, accessing
-+      key stores. It also provides the viewer for crypto files on the GNOME
-+      desktop.
-+
-+      GCK is a library for accessing PKCS#11 modules like smart cards, in a
-+      (G)object oriented way.
++      Grassroots DICOM (GDCM) is an implementation of the DICOM standard designed to be open source so that researchers may access clinical data directly.
++      GDCM includes a file format definition and a network communications protocol, both of which should be extended to provide a full set of tools for a researcher or small medical imaging vendor to interface with an existing medical database.
 +    '';
++    homepage = "https://gdcm.sourceforge.net";
++    license = with lib.licenses; [
++      bsd3
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ bcdarwin ];
++    platforms = lib.platforms.all;
 +  };
 +})
-diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
+diff --git a/pkgs/by-name/gd/gdcm/python_gdcm.egg-info b/pkgs/by-name/gd/gdcm/python_gdcm.egg-info
+new file mode 100644
+index 000000000000..d0b2e21f091d
+--- /dev/null
++++ b/pkgs/by-name/gd/gdcm/python_gdcm.egg-info
+@@ -0,0 +1,5 @@
++Metadata-Version: 2.1
++Name: python-gdcm
++Version: @GDCM_VER@
++Summary: C++ library for DICOM medical files wrapped for Python using SWIG
++Platform: UNKNOWN
+diff --git a/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch b/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
 deleted file mode 100644
-index 9527d9837cb0..000000000000
---- a/pkgs/development/libraries/gcr/4.nix
+index a3701135c510..000000000000
+--- a/pkgs/development/libraries/gdcm/add-missing-losslylosslessarray-in-TestTransferSyntax.patch
 +++ /dev/null
-@@ -1,138 +0,0 @@
+@@ -1,14 +0,0 @@
+-diff --git a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
+-index 7ad350d..6f962ce 100644
+---- a/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
+-+++ b/Testing/Source/DataStructureAndEncodingDefinition/Cxx/TestTransferSyntax.cxx
+-@@ -43,6 +43,9 @@ static const int losslylosslessarray[][3] = {
+-     { 1, 0, 1 }, //    MPEG2MainProfileHighLevel
+-     { 1, 0, 1 }, //    MPEG4AVCH264HighProfileLevel4_1
+-     { 1, 0, 1 }, //    MPEG4AVCH264BDcompatibleHighProfileLevel4_1
+-+    { 0, 1, 1 }, //    HTJ2KLossless
+-+    { 0, 1, 1 }, //    HTJ2KRPCLLossless
+-+    { 1, 0, 1 }, //    HTJ2K
+- };
+- 
+- static int TestTransferSyntaxAll()
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+deleted file mode 100644
+index ecd613650b38..000000000000
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ /dev/null
+@@ -1,127 +0,0 @@
 -{
--  pkgs,
--  stdenv,
 -  lib,
--  fetchurl,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch2,
+-  cmake,
+-  enableVTK ? true,
+-  vtk,
+-  DarwinTools, # sw_vers
+-  enablePython ? false,
+-  python ? null,
+-  swig,
+-  expat,
+-  libuuid,
+-  openjpeg,
+-  zlib,
 -  pkg-config,
--  meson,
--  ninja,
--  gettext,
--  gnupg,
--  p11-kit,
--  glib,
--  libgcrypt,
--  libtasn1,
--  gtk4,
--  pango,
--  libsecret,
--  openssh,
--  systemd,
--  gobject-introspection,
--  wrapGAppsHook4,
--  vala,
--  gi-docgen,
--  gnome,
--  python3,
--  shared-mime-info,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  ctestCheckHook,
 -}:
--let
--  ini = pkgs.formats.ini { };
--in
+-
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "gcr";
--  version = "4.4.0.1";
+-  pname = if enablePython then "python-gdcm" else "gdcm";
+-  version = "3.2.2";
 -
--  outputs = [
--    "out"
--    "bin"
--    "dev"
--    "devdoc"
--  ];
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor finalAttrs.version}/gcr-${finalAttrs.version}.tar.xz";
--    hash = "sha256-DDw0Hkn59PJTKkiEUJgEGQoMJmPmEgNguymMXRdKgJg=";
+-  src = fetchFromGitHub {
+-    owner = "malaterre";
+-    repo = "GDCM";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-iUJrXcVHdCmL5atm6in4KvgPXbYmAYFxM6TGoZeY9EE=";
 -  };
 -
--  strictDeps = true;
+-  patches = [
+-    ./add-missing-losslylosslessarray-in-TestTransferSyntax.patch
+-    # Fix vtk deprecated api, See https://docs.vtk.org/en/latest/release_details/9.3.html#id13.
+-    # Upstream mailing list: https://sourceforge.net/p/gdcm/mailman/message/59197515.
+-    ./fix-vtk-deprecated-api.patch
+-  ];
+-
+-  cmakeFlags = [
+-    "-DGDCM_BUILD_APPLICATIONS=ON"
+-    "-DGDCM_BUILD_SHARED_LIBS=ON"
+-    "-DGDCM_BUILD_TESTING=ON"
+-    "-DGDCM_USE_SYSTEM_EXPAT=ON"
+-    "-DGDCM_USE_SYSTEM_ZLIB=ON"
+-    "-DGDCM_USE_SYSTEM_UUID=ON"
+-    "-DGDCM_USE_SYSTEM_OPENJPEG=ON"
+-    # hack around usual "`RUNTIME_DESTINATION` must not be an absolute path" issue:
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
+-    "-DCMAKE_INSTALL_BINDIR=bin"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-  ]
+-  ++ lib.optionals enableVTK [
+-    "-DGDCM_USE_VTK=ON"
+-  ]
+-  ++ lib.optionals enablePython [
+-    "-DGDCM_WRAP_PYTHON:BOOL=ON"
+-    "-DGDCM_INSTALL_PYTHONMODULE_DIR=${placeholder "out"}/${python.sitePackages}/python_gdcm"
+-  ];
 -
 -  nativeBuildInputs = [
+-    cmake
 -    pkg-config
--    meson
--    ninja
--    gettext
--    gobject-introspection
--    gi-docgen
--    wrapGAppsHook4
--    vala
--    gi-docgen
--    shared-mime-info
--  ];
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin DarwinTools;
 -
 -  buildInputs = [
--    libgcrypt
--    libtasn1
--    pango
--    libsecret
--    openssh
--    gtk4
+-    expat
+-    libuuid
+-    openjpeg
+-    zlib
 -  ]
--  ++ lib.optionals systemdSupport [
--    systemd
+-  ++ lib.optionals enableVTK [
+-    vtk
+-  ]
+-  ++ lib.optionals enablePython [
+-    swig
+-    python
 -  ];
 -
--  propagatedBuildInputs = [
--    glib
--    p11-kit
+-  postInstall = lib.optionalString enablePython ''
+-    substitute \
+-      ${./python_gdcm.egg-info} \
+-      $out/${python.sitePackages}/python_gdcm-${finalAttrs.version}.egg-info \
+-      --subst-var-by GDCM_VER "${finalAttrs.version}"
+-  '';
+-
+-  disabledTests = [
+-    # require networking:
+-    "TestEcho"
+-    "TestFind"
+-    "gdcmscu-echo-dicomserver"
+-    "gdcmscu-find-dicomserver"
+-    # seemingly ought to be disabled when the test data submodule is not present:
+-    "TestvtkGDCMImageReader2_3"
+-    "TestSCUValidation"
+-    # errors because 3 classes not wrapped:
+-    "TestWrapPython"
+-    # AttributeError: module 'gdcm' has no attribute 'UIDGenerator_SetRoot'; maybe a wrapping regression:
+-    "TestUIDGeneratorPython"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
+-    "TestRescaler2"
 -  ];
 -
 -  nativeCheckInputs = [
--    python3
+-    ctestCheckHook
 -  ];
 -
--  mesonFlags = [
--    "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
--    (lib.mesonEnable "systemd" systemdSupport)
--    "--cross-file=${
--      ini.generate "cross-file.conf" {
--        binaries = {
--          ssh-add = "'${lib.getExe' openssh "ssh-add"}'";
--          ssh-agent = "'${lib.getExe' openssh "ssh-agent"}'";
--        }
--        // lib.optionalAttrs systemdSupport {
--          systemctl = "'${lib.getExe' systemd "systemctl"}'";
--        };
--      }
--    }"
--  ];
--
--  doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
--
--  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
--
--  postPatch = ''
--    patchShebangs gcr/fixtures/
--  '';
--
--  postFixup = ''
--    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
--    moveToOutput "share/doc" "$devdoc"
--  '';
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      attrPath = "gcr_4";
--      packageName = "gcr";
--      versionPolicy = "ninety-micro-unstable";
--    };
--  };
+-  doCheck = true;
+-  # note that when the test data is available to the build via `fetchSubmodules = true`,
+-  # a number of additional but much slower tests are enabled
 -
 -  meta = {
--    platforms = lib.platforms.unix;
--    teams = [ lib.teams.gnome ];
--    description = "GNOME crypto services (daemon and tools)";
--    mainProgram = "gcr-viewer-gtk4";
--    homepage = "https://gitlab.gnome.org/GNOME/gcr";
--    license = lib.licenses.lgpl2Plus;
--
+-    description = "Grassroots cross-platform DICOM implementation";
 -    longDescription = ''
--      GCR is a library for displaying certificates, and crypto UI, accessing
--      key stores. It also provides the viewer for crypto files on the GNOME
--      desktop.
--
--      GCK is a library for accessing PKCS#11 modules like smart cards, in a
--      (G)object oriented way.
+-      Grassroots DICOM (GDCM) is an implementation of the DICOM standard designed to be open source so that researchers may access clinical data directly.
+-      GDCM includes a file format definition and a network communications protocol, both of which should be extended to provide a full set of tools for a researcher or small medical imaging vendor to interface with an existing medical database.
 -    '';
+-    homepage = "https://gdcm.sourceforge.net";
+-    license = with lib.licenses; [
+-      bsd3
+-      asl20
+-    ];
+-    maintainers = with lib.maintainers; [ bcdarwin ];
+-    platforms = lib.platforms.all;
 -  };
 -})
-diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
+diff --git a/pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch b/pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch
 deleted file mode 100644
-index 49f11feb1e48..000000000000
---- a/pkgs/development/libraries/gcr/default.nix
+index 211226895054..000000000000
+--- a/pkgs/development/libraries/gdcm/fix-vtk-deprecated-api.patch
 +++ /dev/null
-@@ -1,132 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchurl,
--  pkg-config,
--  meson,
--  ninja,
--  gettext,
--  gnupg,
--  p11-kit,
--  glib,
--  libgcrypt,
--  libtasn1,
--  gtk3,
--  pango,
--  libsecret,
--  openssh,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
--  systemd,
--  gobject-introspection,
--  wrapGAppsHook3,
--  gi-docgen,
--  vala,
--  gnome,
--  python3,
--  shared-mime-info,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "gcr";
--  version = "3.41.2";
--
--  outputs = [
--    "out"
--    "dev"
--    "devdoc"
--  ];
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor version}/gcr-${version}.tar.xz";
--    sha256 = "utEPPFU6DhhUZJq1nFskNNoiyhpUrmE48fU5YVZ+Grc=";
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    pkg-config
--    meson
--    python3
--    ninja
--    gettext
--    gobject-introspection
--    gi-docgen
--    wrapGAppsHook3
--    vala
--    shared-mime-info
--    openssh
--  ];
--
--  buildInputs = [
--    libgcrypt
--    libtasn1
--    pango
--    libsecret
--    openssh
--  ]
--  ++ lib.optionals systemdSupport [
--    systemd
--  ];
--
--  propagatedBuildInputs = [
--    glib
--    gtk3
--    p11-kit
--  ];
--
--  nativeCheckInputs = [
--    python3
--  ];
--
--  mesonFlags = [
--    # We are still using ssh-agent from gnome-keyring.
--    # https://github.com/NixOS/nixpkgs/issues/140824
--    "-Dssh_agent=false"
--    "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
--  ]
--  ++ lib.optionals (!systemdSupport) [
--    "-Dsystemd=disabled"
--  ];
--
--  doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
--
--  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
--
--  postPatch = ''
--    patchShebangs gcr/fixtures/
--
--    chmod +x meson_post_install.py
--    patchShebangs meson_post_install.py
--    substituteInPlace meson_post_install.py --replace ".so" "${stdenv.hostPlatform.extensions.sharedLibrary}"
--  '';
--
--  postFixup = ''
--    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
--    moveToOutput "share/doc" "$devdoc"
--  '';
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "gcr";
--      freeze = true;
--    };
--  };
--
--  meta = {
--    platforms = lib.platforms.unix;
--    teams = [ lib.teams.gnome ];
--    description = "GNOME crypto services (daemon and tools)";
--    mainProgram = "gcr-viewer";
--    homepage = "https://gitlab.gnome.org/GNOME/gcr";
--    license = lib.licenses.lgpl2Plus;
--
--    longDescription = ''
--      GCR is a library for displaying certificates, and crypto UI, accessing
--      key stores. It also provides the viewer for crypto files on the GNOME
--      desktop.
--
--      GCK is a library for accessing PKCS#11 modules like smart cards, in a
--      (G)object oriented way.
--    '';
--  };
--}
+@@ -1,184 +0,0 @@
+-diff --git a/Utilities/VTK/Applications/gdcm2vtk.cxx b/Utilities/VTK/Applications/gdcm2vtk.cxx
+-index 344aec0df..c1cd4b43d 100644
+---- a/Utilities/VTK/Applications/gdcm2vtk.cxx
+-+++ b/Utilities/VTK/Applications/gdcm2vtk.cxx
+-@@ -498,7 +498,7 @@ int main(int argc, char *argv[])
+-     {
+-     imgreader->SetFileLowerLeft( lowerleft );
+-     if( names->GetNumberOfValues() == 1 )
+--      imgreader->SetFileName( names->GetValue(0) );
+-+      imgreader->SetFileName( names->GetValue(0).c_str() );
+-     else
+-       imgreader->SetFileNames(names);
+-     imgreader->Update();
+-diff --git a/Utilities/VTK/Applications/gdcmviewer.cxx b/Utilities/VTK/Applications/gdcmviewer.cxx
+-index 3ed4778f8..58236a6a5 100644
+---- a/Utilities/VTK/Applications/gdcmviewer.cxx
+-+++ b/Utilities/VTK/Applications/gdcmviewer.cxx
+-@@ -321,7 +321,7 @@ void ExecuteViewer(TViewer *viewer, vtkStringArray *filenames)
+-   vtkGDCMImageReader *reader = vtkGDCMImageReader::New();
+-   if( filenames->GetSize() == 1 ) // Backward compatible...
+-     {
+--    reader->SetFileName( filenames->GetValue(0) );
+-+    reader->SetFileName( filenames->GetValue(0).c_str() );
+-     }
+-   else
+-     {
+-diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
+-index fa1d7d895..00d9f3845 100644
+---- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
+-+++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
+-@@ -113,7 +113,7 @@ int TestvtkGDCMImageWrite2(const char *filename, bool verbose = false)
+-     // Need to check we can still read those files back:
+-     for(int file=0; file<filenames->GetNumberOfValues(); ++file)
+-       {
+--      const char *fname = filenames->GetValue(file);
+-+      const char *fname = filenames->GetValue(file).c_str();
+-       gdcm::ImageReader r;
+-       //r.SetFileName( gdcmfile.c_str() );
+-       r.SetFileName( fname );
+-diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
+-index 8b253ec83..1c83ed417 100644
+---- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
+-+++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
+-@@ -170,7 +170,7 @@ int TestvtkGDCMThreadedImageRead(const char *filename, bool verbose = false)
+-     assert( sarray->GetNumberOfValues() == (int)nfiles );
+-     reader->SetFileNames( sarray );
+-     sarray->Delete();
+--    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
+-+    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
+-     }
+-   else
+-     {
+-diff --git a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
+-index 5151893e8..22dd4fd57 100644
+---- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
+-+++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
+-@@ -160,7 +160,7 @@ int TestvtkGDCMThreadedImageRead2(const char *filename, bool verbose = false)
+-     assert( sarray->GetNumberOfValues() == (int)nfiles );
+-     reader->SetFileNames( sarray );
+-     sarray->Delete();
+--    refimage = sarray->GetValue( 0 ); // Ok since sarray is ref count
+-+    refimage = sarray->GetValue( 0 ).c_str(); // Ok since sarray is ref count
+-     }
+-   else
+-     {
+-diff --git a/Utilities/VTK/vtkGDCMImageReader.cxx b/Utilities/VTK/vtkGDCMImageReader.cxx
+-index c62034300..463c3879b 100644
+---- a/Utilities/VTK/vtkGDCMImageReader.cxx
+-+++ b/Utilities/VTK/vtkGDCMImageReader.cxx
+-@@ -608,7 +608,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
+-     // FIXME a gdcm::Scanner would be much faster here:
+-     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
+-       {
+--      const char *filename = filenames->GetValue( i );
+-+      const char *filename = filenames->GetValue( i ).c_str();
+-       gdcm::ImageReader reader;
+-       reader.SetFileName( filename );
+-       if( !reader.Read() )
+-@@ -703,7 +703,7 @@ int vtkGDCMImageReader::RequestInformationCompat()
+-     }
+-   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
+-     {
+--    filename = this->FileNames->GetValue( 0 );
+-+    filename = this->FileNames->GetValue( 0 ).c_str();
+-     }
+-   else
+-     {
+-@@ -1459,7 +1459,7 @@ int vtkGDCMImageReader::RequestDataCompat()
+-     for(int j = dext[4]; !this->AbortExecute && j <= dext[5]; ++j)
+-       {
+-       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
+--      const char *filename = this->FileNames->GetValue( j );
+-+      const char *filename = this->FileNames->GetValue( j ).c_str();
+-       int load = this->LoadSingleFile( filename, pointer, len );
+-       if( !load )
+-         {
+-diff --git a/Utilities/VTK/vtkGDCMImageReader2.cxx b/Utilities/VTK/vtkGDCMImageReader2.cxx
+-index 266c1270a..4976f0190 100644
+---- a/Utilities/VTK/vtkGDCMImageReader2.cxx
+-+++ b/Utilities/VTK/vtkGDCMImageReader2.cxx
+-@@ -388,7 +388,7 @@ ComputePixelTypeFromFiles(const char *inputfilename, vtkStringArray *filenames,
+-     // FIXME a gdcm::Scanner would be much faster here:
+-     for(int i = 0; i < filenames->GetNumberOfValues(); ++i )
+-       {
+--      const char *filename = filenames->GetValue( i );
+-+      const char *filename = filenames->GetValue( i ).c_str();
+-       gdcm::ImageReader reader;
+-       reader.SetFileName( filename );
+-       if( !reader.Read() )
+-@@ -480,7 +480,7 @@ int vtkGDCMImageReader2::RequestInformationCompat()
+-     }
+-   else if ( this->FileNames && this->FileNames->GetNumberOfValues() > 0 )
+-     {
+--    filename = this->FileNames->GetValue( 0 );
+-+    filename = this->FileNames->GetValue( 0 ).c_str();
+-     }
+-   else
+-     {
+-@@ -1177,7 +1177,7 @@ int vtkGDCMImageReader2::RequestDataCompat()
+-     for(int j = outExt[4]; !this->AbortExecute && j <= outExt[5]; ++j)
+-       {
+-       assert( j >= 0 && j <= this->FileNames->GetNumberOfValues() );
+--      const char *filename = this->FileNames->GetValue( j );
+-+      const char *filename = this->FileNames->GetValue( j ).c_str();
+-       int load = this->LoadSingleFile( filename, pointer, len );
+-       vtkDebugMacro( "LoadSingleFile: " << filename );
+-       if( !load )
+-diff --git a/Utilities/VTK/vtkGDCMImageWriter.cxx b/Utilities/VTK/vtkGDCMImageWriter.cxx
+-index 37e1245a5..e723d15b7 100644
+---- a/Utilities/VTK/vtkGDCMImageWriter.cxx
+-+++ b/Utilities/VTK/vtkGDCMImageWriter.cxx
+-@@ -255,7 +255,7 @@ int vtkGDCMImageWriter::RequestData(
+- {
+-   if( this->FileNames->GetNumberOfValues() )
+-     {
+--    const char *filename = this->FileNames->GetValue(0);
+-+    const char *filename = this->FileNames->GetValue(0).c_str();
+-     return const_cast<char*>(filename);
+-     }
+-   return this->Superclass::GetFileName();
+-@@ -1148,7 +1148,7 @@ int vtkGDCMImageWriter::WriteGDCMData(vtkImageData *data, int timeStep)
+-   if( this->FileNames->GetNumberOfValues() )
+-     {
+-     //int n = this->FileNames->GetNumberOfValues();
+--    filename = this->FileNames->GetValue(k);
+-+    filename = this->FileNames->GetValue(k).c_str();
+-     }
+-   else
+-     {
+-diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
+-index d50a3fee2..c531b8854 100644
+---- a/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
+-+++ b/Utilities/VTK/vtkGDCMThreadedImageReader.cxx
+-@@ -592,7 +592,7 @@ void vtkGDCMThreadedImageReader::RequestDataCompat()
+-     const char **filenames = new const char* [ nfiles ];
+-     for(unsigned int i = 0; i < nfiles; ++i)
+-       {
+--      filenames[i] = this->FileNames->GetValue( i );
+-+      filenames[i] = this->FileNames->GetValue( i ).c_str();
+-       //std::cerr << filenames[i] << std::endl;
+-       }
+-     ReadFiles((unsigned int)nfiles, filenames);
+-diff --git a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
+-index 2e6a2e932..72ce6453c 100644
+---- a/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
+-+++ b/Utilities/VTK/vtkGDCMThreadedImageReader2.cxx
+-@@ -71,7 +71,7 @@ vtkGDCMThreadedImageReader2::~vtkGDCMThreadedImageReader2()
+- //----------------------------------------------------------------------------
+- const char *vtkGDCMThreadedImageReader2::GetFileName(int i)
+- {
+--  return this->FileNames->GetValue( i );
+-+  return this->FileNames->GetValue( i ).c_str();
+- }
+- 
+- //----------------------------------------------------------------------------
+-@@ -106,7 +106,7 @@ void vtkGDCMThreadedImageReader2Execute(vtkGDCMThreadedImageReader2 *self,
+-   for( int i = outExt[4]; i <= outExt[5] && i < maxfiles; ++i )
+-     {
+-     assert( i < maxfiles );
+--    const char *filename = self->GetFileNames()->GetValue( i );
+-+    const char *filename = self->GetFileNames()->GetValue( i ).c_str();
+-     //ReadOneFile( filename );
+-     //outData->GetPointData()->GetScalars()->SetName("GDCMImage");
+- 
+diff --git a/pkgs/development/libraries/gdcm/python_gdcm.egg-info b/pkgs/development/libraries/gdcm/python_gdcm.egg-info
+deleted file mode 100644
+index d0b2e21f091d..000000000000
+--- a/pkgs/development/libraries/gdcm/python_gdcm.egg-info
++++ /dev/null
+@@ -1,5 +0,0 @@
+-Metadata-Version: 2.1
+-Name: python-gdcm
+-Version: @GDCM_VER@
+-Summary: C++ library for DICOM medical files wrapped for Python using SWIG
+-Platform: UNKNOWN
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 695a0f013f1d..426738d42c11 100644
+index 426738d42c11..5257d93b3764 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6787,10 +6787,6 @@ with pkgs;
+@@ -6810,10 +6810,6 @@ with pkgs;
+     useMinimalFeatures = true;
+   };
  
-   gamt = callPackage ../by-name/am/amtterm/package.nix { withGamt = true; };
+-  gdcm = callPackage ../development/libraries/gdcm {
+-    inherit (darwin) DarwinTools;
+-  };
+-
+   ghp-import = with python3Packages; toPythonApplication ghp-import;
  
--  gcr = callPackage ../development/libraries/gcr { };
--
--  gcr_4 = callPackage ../development/libraries/gcr/4.nix { };
--
-   gecode_3 = callPackage ../development/libraries/gecode/3.nix { };
-   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
-   gecode = gecode_6;
+   ghcid = haskellPackages.ghcid.bin;
