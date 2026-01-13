@@ -1,71 +1,55 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: fix loading of spatialite extension
-Date: Tue, 13 Jan 2026 11:44:32 +0000
-Message-ID: <479646.patch.ec9976d429bf@nixpkgs.nixlore.dev>
-In-Reply-To: <479646@nixpkgs.nixlore.dev>
-References: <479646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sembr: init at 0.2.3-unstable-2025-08-03
+Date: Tue, 13 Jan 2026 11:45:21 +0000
+Message-ID: <479632.c3743884168@nixpkgs.nixlore.dev>
+In-Reply-To: <479632@nixpkgs.nixlore.dev>
+References: <479632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479646/commits/ec9976d429bf539c0cbecc29990fc6594adb836f
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479632#issuecomment-3743884168
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add fix applied in upstream QGIS in
-https://github.com/qgis/QGIS/pull/64500
----
- pkgs/applications/gis/qgis/spatialite-path.patch | 14 ++++++++++++++
- pkgs/applications/gis/qgis/unwrapped-ltr.nix     |  3 +++
- pkgs/applications/gis/qgis/unwrapped.nix         |  3 +++
- 3 files changed, 20 insertions(+)
- create mode 100644 pkgs/applications/gis/qgis/spatialite-path.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/gis/qgis/spatialite-path.patch b/pkgs/applications/gis/qgis/spatialite-path.patch
-new file mode 100644
-index 000000000000..cdfd0b8cef83
---- /dev/null
-+++ b/pkgs/applications/gis/qgis/spatialite-path.patch
-@@ -0,0 +1,14 @@
-+diff --git a/python/utils.py b/python/utils.py
-+index 1234567890..abcdef1234 100644
-+--- a/python/utils.py
-++++ b/python/utils.py
-+@@ -938,6 +938,7 @@ def spatialite_connect(*args, **kwargs):
-+     con = sqlite3.dbapi2.connect(*args, **kwargs)
-+     con.enable_load_extension(True)
-+     cur = con.cursor()
-+     libs = [
-++        ("@spatialiteLib@", "sqlite3_modspatialite_init"),
-+         # SpatiaLite >= 4.2 and Sqlite >= 3.7.17, should work on all platforms
-+         ("mod_spatialite", "sqlite3_modspatialite_init"),
-+         # SpatiaLite >= 4.2 and Sqlite < 3.7.17 (Travis)
-+         ("mod_spatialite.so", "sqlite3_modspatialite_init"),
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index 55d106ec4730..c0154e2e1bf7 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -146,6 +146,9 @@ mkDerivation rec {
-       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
-       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
-     })
-+    (replaceVars ./spatialite-path.patch {
-+      spatialiteLib = "${libspatialite}/lib/mod_spatialite.so";
-+    })
-   ];
- 
-   # Add path to Qt platform plugins
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 85ae38bb6f1c..33b9068361b4 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -150,6 +150,9 @@ mkDerivation rec {
-       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
-       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
-     })
-+    (replaceVars ./spatialite-path.patch {
-+      spatialiteLib = "${libspatialite}/lib/mod_spatialite.so";
-+    })
-   ];
- 
-   # Add path to Qt platform plugins
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479632`
+Commit: [`3df3b2c4741dc43cc23a2892ca588a6e1b663a79`](https://github.com/NixOS/nixpkgs/commit/3df3b2c4741dc43cc23a2892ca588a6e1b663a79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3df3b2c4741dc43cc23a2892ca588a6e1b663a79..pull/479632/head))
+Merge: [`9abb49acae08b67c3c287e16adbeb771f3ede7ea`](https://github.com/NixOS/nixpkgs/commit/9abb49acae08b67c3c287e16adbeb771f3ede7ea)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/20953227883
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
