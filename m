@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-checkpoint-sqlite: 3.0.1 -> 3.0.2
-Date: Tue, 13 Jan 2026 11:09:20 +0000
-Message-ID: <479639.patch.9348db2fe66c@nixpkgs.nixlore.dev>
-In-Reply-To: <479639@nixpkgs.nixlore.dev>
-References: <479639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601121 -> 0.1.202601131
+Date: Tue, 13 Jan 2026 11:10:04 +0000
+Message-ID: <479595.c3743748186@nixpkgs.nixlore.dev>
+In-Reply-To: <479595@nixpkgs.nixlore.dev>
+References: <479595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479639/commits/9348db2fe66ca159f462bdd413a26ae086974633
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479595#issuecomment-3743748186
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-checkpoint-sqlite/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-index 5adfb6a627ab..999ba40b5222 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "langgraph-checkpoint-sqlite";
--  version = "3.0.1";
-+  version = "3.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "checkpointsqlite==${version}";
--    hash = "sha256-9RHeTQC62fDUqKF4ZMr+LvxUhOwCch9r7cknW9RBjqw=";
-+    hash = "sha256-IE9Y+kFkDN49SuwvTNwa2kK+Hig18sJPZmZCqHUP3DM=";
-   };
- 
-   sourceRoot = "${src.name}/libs/checkpoint-sqlite";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479595`
+Commit: `92969449b4aef855c3e358a6e1af00ea07ebb3a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
