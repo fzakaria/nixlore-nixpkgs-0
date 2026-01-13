@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JulWas797" <JulWas797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makejinja: 2.8.1 -> 2.8.2
-Date: Mon, 12 Jan 2026 18:16:57 +0000
-Message-ID: <468035.merged.1768241817@nixpkgs.nixlore.dev>
-In-Reply-To: <468035@nixpkgs.nixlore.dev>
-References: <468035@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.goland: Xwayland does not work correctly, works in 25.05
+Date: Tue, 13 Jan 2026 07:05:42 +0000
+Message-ID: <467636.c3742375027@nixpkgs.nixlore.dev>
+In-Reply-To: <467636@nixpkgs.nixlore.dev>
+References: <467636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468035
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467636#issuecomment-3742375027
+X-GitHub-Login: JulWas797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f6c043a86219475727e292a47cee2c4e817479c.
+I'm experiencing the same issue, running 25.11 with KDE Plasma. 
+I've tried to mitigate it, although, even setting the UI scale within the JVM parameters does not work.
