@@ -1,23 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teams/ngi: handle team with external membership
-Date: Tue, 13 Jan 2026 14:51:50 +0000
-Message-ID: <478830.c3744784755@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 16:13:25 +0000
+Message-ID: <478830.r3656650947@nixpkgs.nixlore.dev>
 In-Reply-To: <478830@nixpkgs.nixlore.dev>
 References: <478830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478830#issuecomment-3744784755
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478830#pullrequestreview-3656650947
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @wolfgangwalther , I am NGI team lead.
+I'm not a team lead, but I was a participant in the Summer of Nix 2025 program and have stayed involved after my contract ended as my schedule allows. 
 
-This team exists to maintain  diverse set of software packages produced by the [Nix@NGI team](https://nixos.org/community/teams/ngi/) and supported by NGI/NLnet. The team is open to anyone interested in contributing to the maintenance of this software. Its existence is essential for providing efficient and sustainable support for our packages.
+From my understanding and like imincik said, the Nixpkgs NGI team is not limited to participants in NGI@Nix programs or members or anyone with any affiliation with the program. The team exists for those who maintain the programs to be notified (via pings, reviews) when a package is modified. Anyone who wants to help is allowed to. Because the NLNet funds a wide range of programs, there is a lot of variety in what we help maintain. That being said, we do our best to supplement the upstream (cargo, pytest, etc) tests with NixOS tests for the packages where that is feasible. 
 
-If you are wondering why I am not a member of this team despite being the team lead, the reason is somewhat unusual. I am also a member of the Geospatial team, and we rely on my name to query Repology for packages maintained by that team via my [geopkgs](https://geopkgs.imincik.app/)
- app (see, for example: https://repology.org/projects/?maintainer=ivan.mincik%40gmail.com&inrepo=nix_unstable&outdated=1
-). In the current setup, if I were to join the NGI team, this query would start returning packages from both teams, which is not desirable.
+While I am no longer technically affiliated with the program, I remain somewhat active in helping maintain NGI team packages. I especially try to help maintain the packages that I worked on this past summer. 
 
-@NixOS/nixpkgs-core , thank you very much for you work and let us know which concrete actions we should take to support your work.
+Similarly, if someone interested in the project but was never contracted by the project to help, I believe they would still be welcomed to join the NGI team.
