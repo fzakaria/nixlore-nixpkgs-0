@@ -1,19 +1,27 @@
-From: "bearmannl" <bearmannl@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 10.2.4 -> 10.3.0
-Date: Mon, 12 Jan 2026 14:44:27 +0000
-Message-ID: <465812.c3738902168@nixpkgs.nixlore.dev>
-In-Reply-To: <465812@nixpkgs.nixlore.dev>
-References: <465812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
+Date: Tue, 13 Jan 2026 04:36:38 +0000
+Message-ID: <465906.rc2684784771@nixpkgs.nixlore.dev>
+In-Reply-To: <465906.rc2674253418@nixpkgs.nixlore.dev>
+References: <465906@nixpkgs.nixlore.dev> <465906.rc2674253418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465812#issuecomment-3738902168
-X-GitHub-Login: bearmannl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2684784771
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * I'm hitting this bug after updating from nixos 25.05 to 25.11: [10.4.2 now reports 'malformed embedded option'  from router NetworkConfiguration/dhcpcd#508](https://github.com/NetworkConfiguration/dhcpcd/issues/508)
-> 
->     * updating dhcpcd to 10.3.0 resolves the issue for me
+> diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
+> @@ -166,20 +190,33 @@ in
+> [...]
+> +            lib.nameValuePair file {
+> +              source = "${cfg.passwordFilesLocation}/${file}";
+> +              mode = "direct-symlink";
+> +            }
+> +          ) passwordFiles
+> +        )
+> +      else
+> +        { };
 
-Came here to state the same. 10.2.4 introduced the same issue for me. 10.3.0 appears to resolve it.
+Last time I tried a `mkMerge` and it failed with a weird type error, but looks like that just might've been from not wrapping each of the calls entirely in parentheses. Did it now, tests pass..
