@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdaq: 3.0.23 -> 3.0.24
-Date: Tue, 13 Jan 2026 21:00:53 +0000
-Message-ID: <479815.patch.a098cc916de3@nixpkgs.nixlore.dev>
-In-Reply-To: <479815@nixpkgs.nixlore.dev>
-References: <479815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emoji-runner: init at 3.0.5
+Date: Tue, 13 Jan 2026 21:02:15 +0000
+Message-ID: <479812.rc2688113475@nixpkgs.nixlore.dev>
+In-Reply-To: <479812.patch.f6aa2a624175@nixpkgs.nixlore.dev>
+References: <479812@nixpkgs.nixlore.dev> <479812.patch.f6aa2a624175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479815/commits/a098cc916de30f8544ffe2769931fb1c611d97d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479812#discussion_r2688113475
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdaq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/em/emoji-runner/package.nix b/pkgs/by-name/em/emoji-runner/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  kdePackages,
+> +  nix-update-script,
+> +}:
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/by-name/li/libdaq/package.nix b/pkgs/by-name/li/libdaq/package.nix
-index 3ecb104cab49..b48f6f2cb33c 100644
---- a/pkgs/by-name/li/libdaq/package.nix
-+++ b/pkgs/by-name/li/libdaq/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdaq";
--  version = "3.0.23";
-+  version = "3.0.24";
- 
-   src = fetchFromGitHub {
-     owner = "snort3";
-     repo = "libdaq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P57eH301oOSY43LyryFar1aoPcDrd+WNxTResWGOD/I=";
-+    hash = "sha256-LIdELWQZ76bA0GZne0IMr+GHisUksBYXwzSqVB5nMsA=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+
+A little bit of a nit-pick but it seems like `finalAttrs` is preferred nowadays (see #315337).
