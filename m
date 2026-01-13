@@ -1,15 +1,17 @@
-From: "saghen" <saghen@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-indent: 2.1.0-unstable-2025-12-02 -> 2.1.2-unstable-2026-01-12
-Date: Tue, 13 Jan 2026 01:41:44 +0000
-Message-ID: <479525.c3741388792@nixpkgs.nixlore.dev>
-In-Reply-To: <479525@nixpkgs.nixlore.dev>
-References: <479525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-11
+Date: Tue, 13 Jan 2026 01:41:50 +0000
+Message-ID: <479480.r3653426573@nixpkgs.nixlore.dev>
+In-Reply-To: <479480@nixpkgs.nixlore.dev>
+References: <479480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479525#issuecomment-3741388792
-X-GitHub-Login: saghen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479480#pullrequestreview-3653426573
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just released [v2.1.2](https://github.com/saghen/blink.indent/releases/tag/v2.1.2) which fixes a regression introduced in this version
+Approved.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
