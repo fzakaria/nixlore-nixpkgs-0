@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.symbolic: 12.17.0 -> 12.17.1
-Date: Tue, 13 Jan 2026 12:08:53 +0000
-Message-ID: <479653.patch.123a1d8b0cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <479653@nixpkgs.nixlore.dev>
-References: <479653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] grafana-alloy: 1.11.3 -> 1.12.2
+Date: Tue, 13 Jan 2026 12:08:59 +0000
+Message-ID: <479654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479653/commits/123a1d8b0cbb6c4e9d21a880155e449e2bba83e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/symbolic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477910.
 
-diff --git a/pkgs/development/python-modules/symbolic/default.nix b/pkgs/development/python-modules/symbolic/default.nix
-index e55831c7112a..cd356d600c50 100644
---- a/pkgs/development/python-modules/symbolic/default.nix
-+++ b/pkgs/development/python-modules/symbolic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "symbolic";
--  version = "12.17.0";
-+  version = "12.17.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-     tag = version;
-     # the `py` directory is not included in the tarball, so we fetch the source via git instead
-     forceFetchGit = true;
--    hash = "sha256-+V7Hel+03ktmf0IHcllBDyD46yQEyrcfKV9iuIHF7a4=";
-+    hash = "sha256-rO+bLg2TgSxWJ+ub3TLejKdWTlp9e5/++TEna73Y0Lk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-eLW+vCdhd4A7SU84Z9BO+sbFryMDSOUSewpqNw9d9Yc=";
-+    hash = "sha256-Us3xROXFKmlYOavXVyvxraMuY6p75AKjh9AOX49ui4Q=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479654
+base-commit: 6a372b2884ea0eebbf2023e4e2caed4bc429a57d
