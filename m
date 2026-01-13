@@ -1,57 +1,57 @@
-From: "n3tshift" <254145391+n3tshift@users.noreply.github.com>
+From: "dokkodo1" <dokkodo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Compile and install gnome-ssh-askpass3.
-Date: Tue, 13 Jan 2026 19:17:07 +0000
-Message-ID: <479786.patch.86ddd1a5e9ab@nixpkgs.nixlore.dev>
-In-Reply-To: <479786@nixpkgs.nixlore.dev>
-References: <479786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmuxPlugins.tmux-powerkit: init at 5.12.0
+Date: Tue, 13 Jan 2026 19:18:15 +0000
+Message-ID: <479787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479786/commits/86ddd1a5e9ab45822e7ba15f0bd08ea7725c910c
-X-GitHub-Login: n3tshift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479787
+X-GitHub-Login: dokkodo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openssh/common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### Motivation
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index bafb82fa5090..c07e51edaf4c 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -46,6 +46,7 @@
-   withLinuxMemlock ? (stdenv.hostPlatform.isLinux && !withPAM),
-   linkOpenssl ? true,
-   isNixos ? stdenv.hostPlatform.isLinux,
-+  gtk3,
- }:
- 
- # libaudit support requires Linux
-@@ -124,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     zlib
-     libedit
-+    gtk3
-   ]
-   ++ [ (if linkOpenssl then openssl else libxcrypt) ]
-   ++ lib.optional withFIDO libfido2
-@@ -247,6 +249,9 @@ stdenv.mkDerivation (finalAttrs: {
-         --replace-fail /usr/local/lib/softhsm/libsofthsm2.so ${lib.getLib softhsm}/lib/softhsm/libsofthsm2.so
-     ''
-   );
-+  postBuild = ''
-+    make -C contrib gnome-ssh-askpass3
-+  '';
-   # integration tests hard to get working on darwin with its shaky
-   # sandbox
-   # t-exec tests fail on musl
-@@ -263,6 +268,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
- 
-   postInstall = ''
-+    mkdir -p $out/libexec
-+    cp -a contrib/gnome-ssh-askpass3 $out/libexec/gtk-ssh-askpass
-     # Install ssh-copy-id, it's very useful.
-     cp contrib/ssh-copy-id $out/bin/
-     chmod +x $out/bin/ssh-copy-id
+Adding tmux-powerkit, a comprehensive tmux status bar framework
+https://github.com/fabioluciano/tmux-powerkit
+## Things done
+
+- Built on platform:
+  - [ x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ x ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ x ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479787
+base-commit: 665b6af2b32bdb3a9d70ab54d74d4d1d5045c43e
