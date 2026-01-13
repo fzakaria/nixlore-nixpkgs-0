@@ -1,17 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "DocBrown101" <DocBrown101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-chickadee: ensure `chickadee` binary can resolve dynamic libaries via `LD_LIBARY_PATH`
-Date: Tue, 13 Jan 2026 06:19:26 +0000
-Message-ID: <478696.r3654035159@nixpkgs.nixlore.dev>
-In-Reply-To: <478696@nixpkgs.nixlore.dev>
-References: <478696@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zed-editor
+Date: Tue, 13 Jan 2026 06:59:22 +0000
+Message-ID: <479036.c3742346841@nixpkgs.nixlore.dev>
+In-Reply-To: <479036@nixpkgs.nixlore.dev>
+References: <479036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478696#pullrequestreview-3654035159
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479036#issuecomment-3742346841
+X-GitHub-Login: DocBrown101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+It's good that it's now building on nixos-unstable again, but why was there this broken update on nixos-stable (25.11) in the first place?
