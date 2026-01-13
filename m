@@ -1,31 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apx-gui: 1.0.5 -> 1.0.6
-Date: Tue, 13 Jan 2026 19:16:29 +0000
-Message-ID: <479775.c3746011984@nixpkgs.nixlore.dev>
-In-Reply-To: <479775@nixpkgs.nixlore.dev>
-References: <479775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: add Language setting
+Date: Tue, 13 Jan 2026 19:16:51 +0000
+Message-ID: <479753.c3746014003@nixpkgs.nixlore.dev>
+In-Reply-To: <479753@nixpkgs.nixlore.dev>
+References: <479753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479775#issuecomment-3746011984
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479753#issuecomment-3746014003
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka wants to merge this PR.
+> It would be a lot nicer and prettier to have the option of an override in the signal-desktop package itself, though. Plus maintaining this should honestly be no effort and I'd be happy to take care of that should any issues arise.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chewblacka is a maintainer of all touched packages.
+Such option could be added to basically any package that supports multiple languages, I don't see why Signal is special.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+As it's currently written, the override also requires the end user to rebuild the asar file which is wasteful. We would have to split the recipe into `signal-desktop-unwrapped` and the wrapper so that users with this override could benefit from cache.
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+In my opinion, this is too niche and there are other solutions that more easily scale beyond a single package. I'm opposed to this change but if others think it's useful then I won't block this.
