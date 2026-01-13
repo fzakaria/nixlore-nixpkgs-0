@@ -1,15 +1,28 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 2.0.72 -> 2.0.73
-Date: Tue, 13 Jan 2026 17:28:21 +0000
-Message-ID: <479752.c3745548122@nixpkgs.nixlore.dev>
-In-Reply-To: <479752@nixpkgs.nixlore.dev>
-References: <479752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsgolint: fix version field, add updateScript, 0.10.1 -> 0.11.0
+Date: Tue, 13 Jan 2026 17:28:30 +0000
+Message-ID: <479740.c3745548668@nixpkgs.nixlore.dev>
+In-Reply-To: <479740@nixpkgs.nixlore.dev>
+References: <479740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479752#issuecomment-3745548122
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479740#issuecomment-3745548668
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I don't have a token configured for factorio directly this is pretty much what I expected. Demo does run I ran around a bit and felled some trees.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479740`
+Commit: `a4b75975a86c5e593c53587b03939364b7f5ad76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oxlint
+- tsgolint
