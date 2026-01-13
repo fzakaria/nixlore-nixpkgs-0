@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pyradio: 0.9.3.11.21 -> 0.9.3.11.22
-Date: Tue, 13 Jan 2026 11:49:22 +0000
-Message-ID: <479648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyradio: 0.9.3.11.21 -> 0.9.3.11.22
+Date: Tue, 13 Jan 2026 11:49:23 +0000
+Message-ID: <479648.patch.bf855f8d1ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <479648@nixpkgs.nixlore.dev>
+References: <479648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479648/commits/bf855f8d1ecb39e20e85bf4edcd7ffb1e73c2171
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478000.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f9277aa1f2f695cdf64d5f6663e307d664ee880f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479648
-base-commit: 030b52de0674ea3dcb560264a05d59be8362ae31
+ pkgs/by-name/py/pyradio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
+index cc2895a956a7..25565d952022 100644
+--- a/pkgs/by-name/py/pyradio/package.nix
++++ b/pkgs/by-name/py/pyradio/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pyradio";
+-  version = "0.9.3.11.21";
++  version = "0.9.3.11.22";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "coderholic";
+     repo = "pyradio";
+     tag = version;
+-    hash = "sha256-elNApj+zslOd2BvXKxLPaCrUhLYBN38yqi6xgFAponI=";
++    hash = "sha256-JUVlaKKprgnGiZzZ0J6VSePrSdCWuWQzhuTTiCeB12U=";
+   };
+ 
+   nativeBuildInputs = [
