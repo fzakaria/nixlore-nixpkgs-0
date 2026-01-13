@@ -1,8 +1,8 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shaka-packager: fix GCC15 build
-Date: Tue, 13 Jan 2026 21:00:39 +0000
-Message-ID: <479756.closed.1768338039@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 21:00:41 +0000
+Message-ID: <479756.reopened.1768338041@nixpkgs.nixlore.dev>
 In-Reply-To: <479756@nixpkgs.nixlore.dev>
 References: <479756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
