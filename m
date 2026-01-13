@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
-Date: Tue, 13 Jan 2026 22:59:41 +0000
-Message-ID: <479852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
+Date: Tue, 13 Jan 2026 22:59:42 +0000
+Message-ID: <479852.patch.e222eb9853ba@nixpkgs.nixlore.dev>
+In-Reply-To: <479852@nixpkgs.nixlore.dev>
+References: <479852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479852/commits/e222eb9853bae03f396aeee0d2d0869be676fc18
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #478695.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://www.zerodayinitiative.com/advisories/ZDI-CAN-27517/
+https://www.zerodayinitiative.com/advisories/ZDI-CAN-28543/
+https://www.zerodayinitiative.com/advisories/ZDI-CAN-28564/
+(cherry picked from commit 7a8c7944a666148937082e901f895edc2de4b195)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479852
-base-commit: df791a9a6397922b25ef8153b291b4ae78a89b2b
+ pkgs/by-name/fo/fontforge/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
+index d929d95d6ea4..7b60bd47b28e 100644
+--- a/pkgs/by-name/fo/fontforge/package.nix
++++ b/pkgs/by-name/fo/fontforge/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   lib,
+   replaceVars,
+   cmake,
+@@ -48,6 +49,26 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Provide a Nix-controlled location for the initial `sys.path` entry.
+     (replaceVars ./set-python-sys-path.patch { python = "${py}/${py.sitePackages}"; })
++    (fetchpatch {
++      name = "CVE-2025-15279_1.patch";
++      url = "https://github.com/fontforge/fontforge/commit/7d67700cf8888e0bb37b453ad54ed932c8587073.patch";
++      hash = "sha256-AqixWSgMc75qkgO30nWnI9NKLRtVwCDR+uSEiwMtFKg=";
++    })
++    (fetchpatch {
++      name = "CVE-2025-15279_2.patch";
++      url = "https://github.com/fontforge/fontforge/commit/720ea95020c964202928afd2e93b0f5fac11027e.patch";
++      hash = "sha256-DsP2fDTZlTtg8MXcnsuGQ4PFPOVp56Jm95gq877PLlE=";
++    })
++    (fetchpatch {
++      name = "CVE-2025-15275.patch";
++      url = "https://github.com/fontforge/fontforge/commit/7195402701ace7783753ef9424153eff48c9af44.patch";
++      hash = "sha256-NHgKUvHF389z7PRqaDj3IWLSLijlSw0F3UYcMjLxKvE=";
++    })
++    (fetchpatch {
++      name = "CVE-2025-15269.patch";
++      url = "https://github.com/fontforge/fontforge/commit/6aea6db5da332d8ac94e3501bb83c1b21f52074d.patch";
++      hash = "sha256-3KsWSXVRpPJbytVmzjExCGw6IaCgcrKwqQGRKpQAOiY=";
++    })
+   ];
+ 
+   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
