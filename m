@@ -1,17 +1,42 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer9: init at 9.0.0
-Date: Sat, 10 Jan 2026 21:08:40 +0000
-Message-ID: <456650.c3733555655@nixpkgs.nixlore.dev>
-In-Reply-To: <456650@nixpkgs.nixlore.dev>
-References: <456650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] nixos/mpd: apply RFC 42
+Date: Tue, 13 Jan 2026 11:16:07 +0000
+Message-ID: <456989.rc2685953759@nixpkgs.nixlore.dev>
+In-Reply-To: <456989.rc2622038916@nixpkgs.nixlore.dev>
+References: <456989@nixpkgs.nixlore.dev> <456989.rc2622038916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456650#issuecomment-3733555655
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2685953759
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package seems to work well, I tested it on a KDE Plasma VM.
-The desktop files have the icon, the main desktop file opens the app. For the first time login is required, by default it tries to open it in the system browser which does nothing for me, after going into Advanced Settings and checking "Use internal web browser for Cisco Networking Academy login", logging in works just like in version 8.
-Tested a basic networking configuration with a router and PC, no issues. In a browser I opened a Packet Tracer Skills Assessment task in one of my courses, starting the assessment launched the PTSA desktop file, and loaded the simulation.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -235,8 +338,47 @@ in
+> [...]
+> +          !(builtins.elem cfg.bind_to_address [
+> +            "localhost"
+> +            "127.0.0.1"
+> +          ])
+> +          && !cfg.openFirewall
+> +        )
+> +        "Using '${cfg.bind_to_address}' as services.mpd.settings.bind_to_address without enabling services.mpd.openFirewall, might prevent you from accessing MPD from other clients.";
+> +
+
+I actually have the same problem.
+
+```
+without enabling services.mpd.openFirewall, might prevent you from accessing MPD from other clients.
+```
+
+I think that warning is a little unexpected for me for nixpkgs services?
+
+`mpd.openFirewall` opens the wirewall on all interfaces.
+
+A lot of services have this as a convenience function, but also usually have the `config.port` setting, which consumers can use to manually open the port on specific interfaces. 
+
+My preference would be to remove the warning alltogether.
+
+Alternatives:
+We could check every interface and if `config.port` is enabled on one of them.
