@@ -1,74 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.fastmcp: 2.14.2 -> 2.14.3
-Date: Tue, 13 Jan 2026 13:01:31 +0000
-Message-ID: <479675.patch.fcad375828a5@nixpkgs.nixlore.dev>
-In-Reply-To: <479675@nixpkgs.nixlore.dev>
-References: <479675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] various: update osgeo git url
+Date: Tue, 13 Jan 2026 13:05:02 +0000
+Message-ID: <479676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479675/commits/fcad375828a5b0cc5d1af2eae1c1269033793e87
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479676
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jlowin/fastmcp/compare/v2.14.2...v2.14.3
+OSGeo git URL was changed from `git.osgeo.org/gitea` to `git.osgeo.org`
+few months ago.
 
-Changelog: https://github.com/jlowin/fastmcp/releases/tag/v2.14.3
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/fastmcp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
-index 150744345889..088cee19b054 100644
---- a/pkgs/development/python-modules/fastmcp/default.nix
-+++ b/pkgs/development/python-modules/fastmcp/default.nix
-@@ -10,6 +10,7 @@
-   uv-dynamic-versioning,
- 
-   # dependencies
-+  anthropic,
-   authlib,
-   cyclopts,
-   exceptiongroup,
-@@ -29,7 +30,6 @@
-   websockets,
- 
-   # tests
--  anthropic,
-   dirty-equals,
-   email-validator,
-   fastapi,
-@@ -45,14 +45,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastmcp";
--  version = "2.14.2";
-+  version = "2.14.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jlowin";
-     repo = "fastmcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JqDsHmhuRom4CPmQd0sMaBtgypHDtwVJ4I3fnOLjnd8=";
-+    hash = "sha256-vlwS4gpKMkmHh5Yr09ZMNFzpiEKjzJoJJNN3KxSBn3g=";
-   };
- 
-   build-system = [
-@@ -84,6 +84,7 @@ buildPythonPackage (finalAttrs: {
-   ++ pydantic.optional-dependencies.email;
- 
-   optional-dependencies = {
-+    anthropic = [ anthropic ];
-     openai = [ openai ];
-   };
- 
-@@ -94,7 +95,6 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
--    anthropic
-     dirty-equals
-     email-validator
-     fastapi
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479676
+base-commit: 9c351e54a4bc9cce2ed8092320205fba15041a25
