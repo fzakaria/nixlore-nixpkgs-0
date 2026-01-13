@@ -1,31 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emoji-runner: init at 3.0.5
-Date: Tue, 13 Jan 2026 21:02:46 +0000
-Message-ID: <479812.rc2688114805@nixpkgs.nixlore.dev>
-In-Reply-To: <479812.patch.f6aa2a624175@nixpkgs.nixlore.dev>
-References: <479812@nixpkgs.nixlore.dev> <479812.patch.f6aa2a624175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kara: 0.7.3 -> 0.8.0
+Date: Tue, 13 Jan 2026 21:02:50 +0000
+Message-ID: <479751.c3746564916@nixpkgs.nixlore.dev>
+In-Reply-To: <479751@nixpkgs.nixlore.dev>
+References: <479751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479812#discussion_r2688114805
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479751#issuecomment-3746564916
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emoji-runner/package.nix b/pkgs/by-name/em/emoji-runner/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Search for emojis in Krunner and copy/paste them";
-> +    homepage = "https://github.com/alex1701c/EmojiRunner";
-> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 479751`
+Commit: `33ea9989c00b84cac6c89801698c2fd3829a762f`
 
-I don't think this is needed as it's being set by default.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kara
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kara
