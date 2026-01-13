@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.15.86 -> 2.15.87
-Date: Tue, 13 Jan 2026 21:26:51 +0000
-Message-ID: <479823.merged.1768339611@nixpkgs.nixlore.dev>
-In-Reply-To: <479823@nixpkgs.nixlore.dev>
-References: <479823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.nutanix_nutanix: 2.3.4 -> 2.4.0
+Date: Tue, 13 Jan 2026 21:27:19 +0000
+Message-ID: <479746.merged.1768339639@nixpkgs.nixlore.dev>
+In-Reply-To: <479746@nixpkgs.nixlore.dev>
+References: <479746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479823
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479746
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0aa6390a065bc7b034847b5d7e74336ddd15b9f9.
+Merged into master as 7478be68aab5964e9168ae716fca659e54662985.
