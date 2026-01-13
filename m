@@ -1,110 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] nimbo: modernize
-Date: Tue, 13 Jan 2026 13:29:32 +0000
-Message-ID: <479685.patch.18dd8c2f7b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] mongoaudit: modernize
+Date: Tue, 13 Jan 2026 13:29:33 +0000
+Message-ID: <479685.patch.2718e6293a04@nixpkgs.nixlore.dev>
 In-Reply-To: <479685@nixpkgs.nixlore.dev>
 References: <479685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479685/commits/18dd8c2f7b90e3f7556957d9d236984d049491fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479685/commits/2718e6293a04f1580ca3d5dadc4bb228a53897d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nimbo/package.nix | 44 +++++++++++++++----------------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ pkgs/by-name/mo/mongoaudit/package.nix | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nimbo/package.nix b/pkgs/by-name/ni/nimbo/package.nix
-index 661db2d69d89..e1f974e4f1bf 100644
---- a/pkgs/by-name/ni/nimbo/package.nix
-+++ b/pkgs/by-name/ni/nimbo/package.nix
-@@ -1,13 +1,13 @@
- {
-   lib,
-   stdenv,
--  python3,
-+  awscli,
-   fetchFromGitHub,
-   installShellFiles,
--  awscli,
-+  python3,
+diff --git a/pkgs/by-name/mo/mongoaudit/package.nix b/pkgs/by-name/mo/mongoaudit/package.nix
+index b80668bef553..7e30b64c70a5 100644
+--- a/pkgs/by-name/mo/mongoaudit/package.nix
++++ b/pkgs/by-name/mo/mongoaudit/package.nix
+@@ -4,23 +4,19 @@
+   python3,
  }:
  
 -python3.pkgs.buildPythonApplication rec {
 +python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "nimbo";
-   version = "0.3.0";
-   format = "setuptools";
-@@ -15,33 +15,40 @@ python3.pkgs.buildPythonApplication rec {
+   pname = "mongoaudit";
+   version = "0.1.1";
+   pyproject = true;
+ 
+-  disabled = python3.pythonOlder "3.8";
+-
    src = fetchFromGitHub {
-     owner = "nimbo-sh";
-     repo = "nimbo";
--    rev = "v${version}";
--    sha256 = "YC5T02Sw22Uczufbyts8l99oCQW4lPq0gPMRXCoKsvw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YC5T02Sw22Uczufbyts8l99oCQW4lPq0gPMRXCoKsvw=";
+     owner = "stampery";
+     repo = "mongoaudit";
+-    rev = version;
+-    sha256 = "17k4vw5d3kr961axl49ywid4cf3n7zxvm885c4lv15w7s2al1425";
++    tag = finalAttrs.version;
++    hash = "sha256-RZBAldCHl7ApYQWhuvs/djhGWuQ+EdpVMCnP0QrfZJ4=";
    };
  
--  # Rich + Colorama are added in `propagatedBuildInputs`
-   postPatch = ''
-+    # Wrong format specifier in awscli dependency
-     substituteInPlace setup.py \
--      --replace "awscli>=1.19<2.0" "" \
--      --replace "colorama==0.4.3" "" \
--      --replace "rich>=10.1.0" ""
-+      --replace-fail "awscli>=1.19<2.0" "awscli>=1.19,<2.0"
-   '';
- 
-+  pythonRelaxDeps = [
-+    "awscli"
-+    "colorama"
-+    "rich"
-+  ];
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
+-  build-system = with python3.pkgs; [
 -    setuptools
-+  dependencies = with python3.pkgs; [
-     boto3
--    requests
-     click
--    pyyaml
-+    colorama
-     pydantic
-+    pyyaml
-+    requests
-     rich
--    colorama
-+    setuptools
+-  ];
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies = with python3.pkgs; [
+     pymongo
+@@ -28,19 +24,16 @@ python3.pkgs.buildPythonApplication rec {
+     urwid
    ];
  
-   # nimbo tests require an AWS instance
-   doCheck = false;
-+
-   pythonImportsCheck = [ "nimbo" ];
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
  
-   makeWrapperArgs = [
-@@ -51,17 +58,10 @@ python3.pkgs.buildPythonApplication rec {
-     (lib.makeBinPath [ awscli ])
-   ];
+-  pythonImportsCheck = [
+-    "mongoaudit"
+-  ];
++  pythonImportsCheck = [ "mongoaudit" ];
  
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd nimbo \
--      --zsh <(_NIMBO_COMPLETE=source_zsh $out/bin/nimbo) \
--      --bash <(_NIMBO_COMPLETE=source_bash $out/bin/nimbo) \
--      --fish  <(_NIMBO_COMPLETE=source_fish $out/bin/nimbo)
--  '';
--
    meta = {
-     description = "Run machine learning jobs on AWS with a single command";
-     homepage = "https://github.com/nimbo-sh/nimbo";
-     license = lib.licenses.bsl11;
-     maintainers = with lib.maintainers; [ noreferences ];
+     description = "MongoDB auditing and pentesting tool";
+     homepage = "https://github.com/stampery/mongoaudit";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/stampery/mongoaudit/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "mongoaudit";
    };
 -}
 +})
