@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 6.14.1 -> 6.15.0
-Date: Tue, 13 Jan 2026 07:15:10 +0000
-Message-ID: <479438.c3742411581@nixpkgs.nixlore.dev>
-In-Reply-To: <479438@nixpkgs.nixlore.dev>
-References: <479438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.1.13 -> 2.2.0
+Date: Tue, 13 Jan 2026 07:15:30 +0000
+Message-ID: <479481.r3654219759@nixpkgs.nixlore.dev>
+In-Reply-To: <479481@nixpkgs.nixlore.dev>
+References: <479481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479438#issuecomment-3742411581
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479481#pullrequestreview-3654219759
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pineapplehunter wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pineapplehunter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pineapplehunter is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
