@@ -1,15 +1,24 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix typo in deprecation warnings
-Date: Tue, 13 Jan 2026 11:30:26 +0000
-Message-ID: <479641.merged.1768303826@nixpkgs.nixlore.dev>
-In-Reply-To: <479641@nixpkgs.nixlore.dev>
-References: <479641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bottom: 0.11.4 -> 0.12.2
+Date: Tue, 13 Jan 2026 11:30:31 +0000
+Message-ID: <479645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479641
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4264de46dd32bc8bbb384d92e7ef63e132e30b8d.
+Bot-based backport to `release-25.11`, triggered by a label in #475094.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479645
+base-commit: d256d8e010a7f2314bb8421e990e1e2c334812f9
