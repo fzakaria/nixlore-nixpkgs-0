@@ -1,61 +1,42 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.nibabel: apply finalAttrs
-Date: Tue, 13 Jan 2026 23:36:09 +0000
-Message-ID: <479866.patch.4170308a48dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.nibabel: disable broken test under python 3.14
+Date: Tue, 13 Jan 2026 23:36:10 +0000
+Message-ID: <479866.patch.991510160cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <479866@nixpkgs.nixlore.dev>
 References: <479866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479866/commits/4170308a48dc8d6b733ce1bb39a038231113218c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479866/commits/991510160cd88d6d949284a26b33d9ef9f6a2f28
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nibabel/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/nibabel/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-index 373ef8fcc551..b21aa01455df 100644
+index b21aa01455df..478e69bcd5c8 100644
 --- a/pkgs/development/python-modules/nibabel/default.nix
 +++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -21,7 +21,7 @@
-   pytest7CheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "nibabel";
-   version = "5.3.3";
-   pyproject = true;
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "nipy";
-     repo = "nibabel";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Kdz7kCY5QnA9OiV/FPW1RerjP1GGLn+YaTwFpA0dJAM=";
-   };
- 
-@@ -70,7 +70,7 @@ buildPythonPackage rec {
-     pytest-xdist
-     pytest7CheckHook
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchpatch2,
++  pythonAtLeast,
+   pythonOlder,
+   hatchling,
+   hatch-vcs,
+@@ -72,6 +73,11 @@ buildPythonPackage (finalAttrs: {
    ]
--  ++ optional-dependencies.all;
-+  ++ finalAttrs.passthru.optional-dependencies.all;
+   ++ finalAttrs.passthru.optional-dependencies.all;
  
++  disabledTests = lib.optionals (pythonAtLeast "3.14") [
++    # https://github.com/nipy/nibabel/issues/1390
++    "test_deprecator_maker"
++  ];
++
    preCheck = ''
      export PATH=$out/bin:$PATH
-@@ -78,9 +78,9 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://nipy.org/nibabel";
--    changelog = "https://github.com/nipy/nibabel/blob/${version}/Changelog";
-+    changelog = "https://github.com/nipy/nibabel/blob/${finalAttrs.version}/Changelog";
-     description = "Access a multitude of neuroimaging data formats";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ashgillman ];
-   };
--}
-+})
+   '';
