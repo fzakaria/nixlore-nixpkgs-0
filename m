@@ -1,17 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sonarr: conditionally provision required directories with StateDirectory
-Date: Tue, 13 Jan 2026 20:52:17 +0000
-Message-ID: <479148.c3746523972@nixpkgs.nixlore.dev>
-In-Reply-To: <479148@nixpkgs.nixlore.dev>
-References: <479148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] voxtype: init at 0.4.12
+Date: Tue, 13 Jan 2026 20:53:17 +0000
+Message-ID: <479367.c3746527435@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479148#issuecomment-3746523972
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367#issuecomment-3746527435
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe @aanderse can help here. he did https://github.com/rhoriguchi/nixpkgs/commit/053c9a799296b93a5e310b7fcb12b4e0708fe799
-
-I am not aware of the permissions here...
+@pblgomez for what is worth : https://github.com/NixOS/nixpkgs/pull/478040 😛
