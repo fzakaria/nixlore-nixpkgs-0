@@ -1,15 +1,24 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jj-pre-push: 0.3.2 -> 0.3.3
-Date: Tue, 13 Jan 2026 09:33:54 +0000
-Message-ID: <479585.merged.1768296834@nixpkgs.nixlore.dev>
-In-Reply-To: <479585@nixpkgs.nixlore.dev>
-References: <479585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] jj-pre-push: 0.3.2 -> 0.3.3
+Date: Tue, 13 Jan 2026 09:34:27 +0000
+Message-ID: <479624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479585
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd937061052eb63e88a7e5ac942f8babe52b7e92.
+Bot-based backport to `release-25.11`, triggered by a label in #479585.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479624
+base-commit: d017c062dc82b9e1314cd9a443bcd0adff9b900e
