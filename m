@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-sqlite: 3.0.1 -> 3.0.2
-Date: Tue, 13 Jan 2026 17:02:09 +0000
-Message-ID: <479639.merged.1768323729@nixpkgs.nixlore.dev>
-In-Reply-To: <479639@nixpkgs.nixlore.dev>
-References: <479639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coinmetrics-api-client: 2025.12.16.20 -> 2026.1.5.19
+Date: Tue, 13 Jan 2026 17:02:32 +0000
+Message-ID: <479745.r3656890344@nixpkgs.nixlore.dev>
+In-Reply-To: <479745@nixpkgs.nixlore.dev>
+References: <479745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479639
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479745#pullrequestreview-3656890344
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2432df6681249fd10f83b0fc8d63c4728d20d07e.
+Approved.
+
+Reviewed-by: centromere <centromere@users.noreply.github.com>
