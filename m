@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-01-06 -> 0-unstable-2026-01-09
-Date: Tue, 13 Jan 2026 09:18:51 +0000
-Message-ID: <479529.c3743115467@nixpkgs.nixlore.dev>
-In-Reply-To: <479529@nixpkgs.nixlore.dev>
-References: <479529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Tue, 13 Jan 2026 09:22:09 +0000
+Message-ID: <479132.rc2685581791@nixpkgs.nixlore.dev>
+In-Reply-To: <479132.rc2685449707@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev> <479132.rc2685449707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479529#issuecomment-3743115467
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2685581791
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mBornand wants to merge this PR.
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -35,24 +36,20 @@ let
+> [...]
+> -        --filter=./packages/opencode \
+> -        --force \
+> +        --os="*" \
+>          --frozen-lockfile \
+>          --ignore-scripts \
+>          --no-progress \
+> -        --os="*" \
+> -        --production
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mBornand is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+it is needed for opencode-desktop
