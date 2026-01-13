@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.19.23 -> 1.20.1
-Date: Tue, 13 Jan 2026 04:58:54 +0000
-Message-ID: <477336.merged.1768280334@nixpkgs.nixlore.dev>
-In-Reply-To: <477336@nixpkgs.nixlore.dev>
-References: <477336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.beets: use fixed-point arguments
+Date: Tue, 13 Jan 2026 06:14:51 +0000
+Message-ID: <477084.r3654018817@nixpkgs.nixlore.dev>
+In-Reply-To: <477084@nixpkgs.nixlore.dev>
+References: <477084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477336
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477084#pullrequestreview-3654018817
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a8cb402cbbe66d2b22495bc50b1a94545f38772.
+Approved.
+
+Haven't done a thorough review but yay for `finalAttrs`! Maybe the `pluginOverrides` attr should be removed? I'd also like to see some more tests here...
+
+Reviewed-by: 9999years <9999years@users.noreply.github.com>
