@@ -1,27 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaka-packager: fix GCC15 build
-Date: Tue, 13 Jan 2026 22:06:41 +0000
-Message-ID: <479756.rc2688278150@nixpkgs.nixlore.dev>
-In-Reply-To: <479756.patch.d7c2557a4172@nixpkgs.nixlore.dev>
-References: <479756@nixpkgs.nixlore.dev> <479756.patch.d7c2557a4172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-router: use `nodejs` instead of `nodejs_20`
+Date: Tue, 13 Jan 2026 22:07:27 +0000
+Message-ID: <479833.r3658127158@nixpkgs.nixlore.dev>
+In-Reply-To: <479833@nixpkgs.nixlore.dev>
+References: <479833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479756#discussion_r2688278150
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479833#pullrequestreview-3658127158
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shaka-packager/package.nix b/pkgs/by-name/sh/shaka-packager/package.nix
-> @@ -46,6 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # to add the namespace identifiers everywhere a dependency is used.
->      ./0002-Unvendor-dependencies.patch
-> +    # GCC15 build fixes
-> +    # Taken from https://github.com/shaka-project/shaka-packager/pull/1506,
-> +    # but excludes the changes to the shell script as we do not use it.
-> +    (fetchpatch {
-> +      name = "GCC15-cstdint-includes";
-> +      url = "https://github.com/shaka-project/shaka-packager/commit/50bf2264db47747be8999dfb35de571cd96f4d35.patch";
+Approved.
 
-The merged commit has the hash b1c79e50521b8725117dfe0a45fe44c2f2dbd4fb
+Tested on aarch64-darwin.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
