@@ -1,91 +1,130 @@
 From: "Indi" <indiesneault@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pandoralauncher-unwrapped: init at 2.7.3
-Date: Tue, 13 Jan 2026 20:55:59 +0000
-Message-ID: <479811.patch.2ad0526c76ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pandoralauncher: init at 2.7.3
+Date: Tue, 13 Jan 2026 20:56:00 +0000
+Message-ID: <479811.patch.f10f92c23b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <479811@nixpkgs.nixlore.dev>
 References: <479811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811/commits/2ad0526c76bae537fca7e4c757d0358f960e94ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811/commits/f10f92c23b2c933a8652407d2cd8cf47d9061cab
 X-GitHub-Login: Ind-E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pa/pandoralauncher-unwrapped/package.nix  | 66 +++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/pa/pandoralauncher-unwrapped/package.nix
+ pkgs/by-name/pa/pandoralauncher/package.nix | 105 ++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pandoralauncher/package.nix
 
-diff --git a/pkgs/by-name/pa/pandoralauncher-unwrapped/package.nix b/pkgs/by-name/pa/pandoralauncher-unwrapped/package.nix
+diff --git a/pkgs/by-name/pa/pandoralauncher/package.nix b/pkgs/by-name/pa/pandoralauncher/package.nix
 new file mode 100644
-index 000000000000..4715d6beaa73
+index 000000000000..b3ffd66c922f
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoralauncher-unwrapped/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/pa/pandoralauncher/package.nix
+@@ -0,0 +1,105 @@
 +{
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libxkbcommon,
-+  openssl,
-+  dbus,
-+  libxcb,
++  stdenv,
++  makeWrapper,
++  symlinkJoin,
++  pandoralauncher-unwrapped,
++  wayland,
++  vulkan-loader,
++  glfw3-minecraft,
++  openal,
++  libGL,
++  libX11,
++  libXcursor,
++  libXext,
++  libXrandr,
++  libXxf86vm,
++  flite,
++  alsa-lib,
++  libjack2,
++  libpulseaudio,
++  pipewire,
++  udev,
++  xrandr,
 +  jdk8,
++  jdk17,
++  jdk21,
++  jdk25,
++
++  jdks ? [
++    jdk8
++    jdk17
++    jdk21
++    jdk25
++  ],
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "pandoralauncher-unwrapped";
-+  version = "2.7.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "Moulberry";
-+    repo = "PandoraLauncher";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-pdeKtN/Zv97LGX4bscR8DwNzHx/Yk15ckDM7MP7oDgg=";
-+  };
++symlinkJoin {
++  pname = "pandoralauncher";
++  inherit (pandoralauncher-unwrapped) version;
 +
-+  cargoHash = "sha256-e2QZnwv8Wl4rr+4wCTWhJu9Xq8ZFgJ4iArLc7nRLUuM=";
++  paths = [ pandoralauncher-unwrapped ];
++
++  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    jdk8
++    makeWrapper
 +  ];
 +
-+  buildInputs = [
-+    openssl
-+    libxkbcommon
-+    dbus
-+    libxcb
-+  ];
++  postBuild =
++    let
++      runtimeLibs = [
++        wayland
++        vulkan-loader
 +
-+  preBuild = ''
-+    (
-+      cd wrapper
-+      rm com/moulberry/pandora/LaunchWrapper.class
-+      javac com/moulberry/pandora/LaunchWrapper.java
-+      jar cvfm LaunchWrapper.jar manifest.txt com/moulberry/pandora/LaunchWrapper.class
-+    )
-+  '';
++        # native
++        glfw3-minecraft
++        openal
 +
-+  postInstall = ''
-+    install -Dm444 package/flatpak/com.moulberry.PandoraLauncher.desktop $out/share/applications/PandoraLauncher.desktop
++        # glfw
++        libGL
++        libX11
++        libXcursor
++        libXext
++        libXrandr
++        libXxf86vm
 +
-+    substituteInPlace $out/share/applications/PandoraLauncher.desktop \
-+    --replace-fail "Icon=com.moulberry.PandoraLauncher" "Icon=PandoraLauncher"
++        # lwjgl
++        (lib.getLib stdenv.cc.cc)
 +
-+    for size in 16 32 48 256; do
-+      install -Dm444 package/windows_icons/icon_"$size"x"$size".png $out/share/icons/hicolor/"$size"x"$size"/apps/PandoraLauncher.png
-+    done
-+  '';
++        # narrator support
++        flite
++
++        # openal
++        alsa-lib
++        libjack2
++        libpulseaudio
++        pipewire
++
++        # oshi
++        udev
++      ];
++
++      runtimePrograms = [
++        xrandr # needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
++      ];
++    in
++    ''
++      wrapProgram $out/bin/pandora_launcher \
++      --prefix FORCE_EXTERNAL_JAVA : ${lib.makeSearchPath "bin/java" jdks} \
++      --set LD_LIBRARY_PATH ${lib.makeLibraryPath runtimeLibs} \
++      --prefix PATH : ${lib.makeBinPath runtimePrograms}
++    '';
 +
 +  meta = {
-+    description = "Modern Minecraft launcher that balances ease-of-use with powerful instance management features";
-+    homepage = "https://pandora.moulberry.com/";
-+    changelog = "https://github.com/Moulberry/PandoraLauncher/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "pandora_launcher";
-+    maintainers = [ lib.maintainers.ind-e ];
-+    platforms = lib.platforms.linux;
++    inherit (pandoralauncher-unwrapped.meta)
++      description
++      homepage
++      changelog
++      license
++      mainProgram
++      maintainers
++      platforms
++      ;
 +  };
-+})
++}
