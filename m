@@ -1,32 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ghost: 8.0.0 -> 8.0.0-unstable-2025-11-01
-Date: Tue, 13 Jan 2026 18:18:41 +0000
-Message-ID: <479770.patch.f141c99e2b7c@nixpkgs.nixlore.dev>
-In-Reply-To: <479770@nixpkgs.nixlore.dev>
-References: <479770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-drivers: fix udev settings evaluation
+Date: Tue, 13 Jan 2026 18:19:06 +0000
+Message-ID: <479580.c3745737280@nixpkgs.nixlore.dev>
+In-Reply-To: <479580@nixpkgs.nixlore.dev>
+References: <479580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479770/commits/f141c99e2b7c5246772e80e84dc674ac8aecb3b9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479580#issuecomment-3745737280
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghost/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> Thank you _very, very much_ for catching my mistake!
+> 
+> I have implemented a similar fix here: [master...j0hax:nixpkgs:tuxedo-attrvalues](https://github.com/NixOS/nixpkgs/compare/master...j0hax:nixpkgs:tuxedo-attrvalues), which do you prefer?
 
-diff --git a/pkgs/by-name/gh/ghost/package.nix b/pkgs/by-name/gh/ghost/package.nix
-index daa9b6be9fd1..459194c3816b 100644
---- a/pkgs/by-name/gh/ghost/package.nix
-+++ b/pkgs/by-name/gh/ghost/package.nix
-@@ -20,6 +20,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
- 
-   dependencies = with python3.pkgs; [
-     adb-shell
-+    badges
-+    colorscript
-+    pex-entysec
-   ];
- 
-   # Project has no tests
+I don't really have a preference, but I think using `lib.optionals` (or in this case, `lib.optional` because it's only one item) is more idiomatic. Updated in favor of using `lib.optional` instead :)
