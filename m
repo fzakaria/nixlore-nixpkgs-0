@@ -1,12 +1,12 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.anthropic.claude-code: Bundle Claude Code CLI
-Date: Tue, 13 Jan 2026 10:07:48 +0000
-Message-ID: <478565.rc2685712952@nixpkgs.nixlore.dev>
-In-Reply-To: <478565.patch.56b6daa21dad@nixpkgs.nixlore.dev>
-References: <478565@nixpkgs.nixlore.dev> <478565.patch.56b6daa21dad@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 10:08:11 +0000
+Message-ID: <478565.rc2685714184@nixpkgs.nixlore.dev>
+In-Reply-To: <478565.rc2685712952@nixpkgs.nixlore.dev>
+References: <478565@nixpkgs.nixlore.dev> <478565.rc2685712952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478565#discussion_r2685712952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478565#discussion_r2685714184
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    vscode-utils,
 > +  claude-code,
 
-```suggestion
-  claude-code,
-  vscode-utils,
-```
+Minor nit, feel free to ignore.
