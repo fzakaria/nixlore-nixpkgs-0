@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.cyclopts: 4.4.1 -> 4.4.4
-Date: Tue, 13 Jan 2026 07:02:49 +0000
-Message-ID: <479592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.cyclopts: 4.4.1 -> 4.4.4
+Date: Tue, 13 Jan 2026 07:02:50 +0000
+Message-ID: <479592.patch.26f45ecb2354@nixpkgs.nixlore.dev>
+In-Reply-To: <479592@nixpkgs.nixlore.dev>
+References: <479592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479592/commits/26f45ecb235428357b3e58c1c3be0255807f5303
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/BrianPugh/cyclopts/compare/v4.4.1...v4.4.4
 
 Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.4.4
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479592
-base-commit: 25635d12ebe1f8ea2ccf0e087868355092c8fa55
+diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
+index 1b0473534d2f..f6fe57ad78da 100644
+--- a/pkgs/development/python-modules/cyclopts/default.nix
++++ b/pkgs/development/python-modules/cyclopts/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "cyclopts";
+-  version = "4.4.1";
++  version = "4.4.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "BrianPugh";
+     repo = "cyclopts";
+     tag = "v${version}";
+-    hash = "sha256-kp/mnqa2difEA3s1jtXF1fDluQhLCJ4f6rFRruRbE9k=";
++    hash = "sha256-DX/mh1vgoSQoqzKRQg+NcCjfPPwy8WDJG7AfMYtPUSA=";
+   };
+ 
+   build-system = [
