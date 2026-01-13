@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pysilero-vad: 3.0.1 -> 3.2.0
-Date: Tue, 13 Jan 2026 08:39:48 +0000
-Message-ID: <479405.c3742871518@nixpkgs.nixlore.dev>
-In-Reply-To: <479405@nixpkgs.nixlore.dev>
-References: <479405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] botan3: cleanup
+Date: Tue, 13 Jan 2026 08:40:10 +0000
+Message-ID: <479386.r3654574658@nixpkgs.nixlore.dev>
+In-Reply-To: <479386@nixpkgs.nixlore.dev>
+References: <479386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479405#issuecomment-3742871518
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479386#pullrequestreview-3654574658
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please revert. This is a duplicate of #479335
+Approved.
+
+LGTM
+
+Reviewed-by: thillux <thillux@users.noreply.github.com>
