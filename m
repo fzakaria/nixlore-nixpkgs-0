@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "pathob" <pathob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresplit: 0-unstable-2025-12-26 -> 0-unstable-2026-01-09
-Date: Tue, 13 Jan 2026 10:56:14 +0000
-Message-ID: <478741.merged.1768301774@nixpkgs.nixlore.dev>
-In-Reply-To: <478741@nixpkgs.nixlore.dev>
-References: <478741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.anthropic.claude-code: Bundle Claude Code CLI
+Date: Tue, 13 Jan 2026 12:53:34 +0000
+Message-ID: <478565.c3744193780@nixpkgs.nixlore.dev>
+In-Reply-To: <478565@nixpkgs.nixlore.dev>
+References: <478565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478741
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478565#issuecomment-3744193780
+X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e57a18704e82a44476cfa9ae600ca8169183f215.
+> The changes lgtm but I don't use vscode to test this.
+
+@andresilva I think you don't really need to use VS Code to test this. After building the package with `NIXPKGS_ALLOW_UNFREE=1 nix-build -A vscode-extensions.anthropic.claude-code`, it's just necessary to verify that you can run `result/share/vscode/extensions/anthropic.claude-code/resources/native-binary/claude`. Basically the only issue with the packages was that it never had a suitable Claude Code CLI bundled for my `x86_64-linux` system, it was either the Windows `claude.exe` or a `claude` binary for `aarch64` (not sure whether for Linux or Darwin).
