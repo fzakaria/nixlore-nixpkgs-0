@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nom: 3.0.0 -> 3.1.0
-Date: Tue, 13 Jan 2026 00:26:01 +0000
-Message-ID: <479530.patch.97c6e29bed35@nixpkgs.nixlore.dev>
-In-Reply-To: <479530@nixpkgs.nixlore.dev>
-References: <479530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvma: init at 9.8.94
+Date: Tue, 13 Jan 2026 00:34:17 +0000
+Message-ID: <479316.c3741213050@nixpkgs.nixlore.dev>
+In-Reply-To: <479316@nixpkgs.nixlore.dev>
+References: <479316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479530/commits/97c6e29bed35b80c4c431435c7b0dc9da7231db7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479316#issuecomment-3741213050
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/nom/package.nix b/pkgs/by-name/no/nom/package.nix
-index 8766afcc859a..4fc5cdddd8d7 100644
---- a/pkgs/by-name/no/nom/package.nix
-+++ b/pkgs/by-name/no/nom/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule rec {
-   pname = "nom";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "guyfedwards";
-     repo = "nom";
-     tag = "v${version}";
--    hash = "sha256-DoSTBFRGJ7oUjUaiszO87b+0v1sBgLmL24Zd/YaMMXQ=";
-+    hash = "sha256-u+DS79ByO1XL0hGnK8PbeMIO6aU+wkhYaLWspXvEgwQ=";
-   };
- 
-   vendorHash = "sha256-d5KTDZKfuzv84oMgmsjJoXGO5XYLVKxOB5XehqgRvYw=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479316`
+Commit: `545a912a08b676e86107ba8fa3f4cd3d7ee8c00f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libvma
