@@ -1,15 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kokkos: 5.0.0 -> 5.0.1
-Date: Tue, 13 Jan 2026 17:07:20 +0000
-Message-ID: <477437.merged.1768324040@nixpkgs.nixlore.dev>
-In-Reply-To: <477437@nixpkgs.nixlore.dev>
-References: <477437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netron: 8.8.0 -> 8.8.2
+Date: Tue, 13 Jan 2026 17:49:23 +0000
+Message-ID: <477167.c3745627875@nixpkgs.nixlore.dev>
+In-Reply-To: <477167@nixpkgs.nixlore.dev>
+References: <477167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477437
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477167#issuecomment-3745627875
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4d623d993326243051f2e65ec7902bc9e35792.
+Successfully created backport PR for `release-25.11`:
+- #479760
