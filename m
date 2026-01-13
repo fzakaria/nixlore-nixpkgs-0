@@ -1,19 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: Pin to GCC 14
-Date: Tue, 13 Jan 2026 17:13:54 +0000
-Message-ID: <479108.c3745483138@nixpkgs.nixlore.dev>
-In-Reply-To: <479108@nixpkgs.nixlore.dev>
-References: <479108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Tue, 13 Jan 2026 17:14:46 +0000
+Message-ID: <479368.c3745486638@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479108#issuecomment-3745483138
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3745486638
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where? I don't see it.
+For what it's worth, since I havn't seen it explicitly mentioned
 
-Under [Eval Summary](https://github.com/NixOS/nixpkgs/actions/runs/20899589828?pr=479108).
-
-https://github.com/user-attachments/assets/dbae016d-39c2-48b1-aa9d-01891c06242e
+The Game itself is written in .NET, unsure which version, and the server (which is afaik also used for Single Player) is Java.
