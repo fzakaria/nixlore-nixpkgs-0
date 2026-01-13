@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalonia: 11.3.7 -> 11.3.9
-Date: Sun, 11 Jan 2026 18:59:49 +0000
-Message-ID: <461222.c3735441878@nixpkgs.nixlore.dev>
-In-Reply-To: <461222@nixpkgs.nixlore.dev>
-References: <461222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel-agent: Enable systemd monitoring
+Date: Tue, 13 Jan 2026 07:23:19 +0000
+Message-ID: <461327.c3742465321@nixpkgs.nixlore.dev>
+In-Reply-To: <461327@nixpkgs.nixlore.dev>
+References: <461327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461222#issuecomment-3735441878
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461327#issuecomment-3742465321
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I probably should have marked it draft when the tests failed.  Fix here: #479115
+I just added
+
+```nix
+      BindReadOnlyPaths = [
+        "/var/run/systemd/private"
+        "/var/run/dbus/system_bus_socket"
+      ];
+```
+
+and `PrivateUsers = lib.mkForce false;` and that seems to have done the trick for me.
