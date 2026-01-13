@@ -1,15 +1,15 @@
-From: "mayersj1" <mayersj1@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jj-fzf
-Date: Tue, 13 Jan 2026 15:34:36 +0000
-Message-ID: <479498.c3745007189@nixpkgs.nixlore.dev>
-In-Reply-To: <479498@nixpkgs.nixlore.dev>
-References: <479498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_meilisearch_1.31.0_=E2=86=92_1.32.0?=
+Date: Tue, 13 Jan 2026 15:38:04 +0000
+Message-ID: <479440.c3745024659@nixpkgs.nixlore.dev>
+In-Reply-To: <479440@nixpkgs.nixlore.dev>
+References: <479440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479498#issuecomment-3745007189
-X-GitHub-Login: mayersj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479440#issuecomment-3745024659
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras Heads up.
+PRs are always appreciated :)
