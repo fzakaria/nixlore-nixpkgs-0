@@ -1,11 +1,11 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "barsikus007" <barsikus007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jetbrains.*-oss: update script: ordering of maven artifacts is not stable
-Date: Tue, 13 Jan 2026 16:46:40 +0000
-Message-ID: <479742@nixpkgs.nixlore.dev>
+Subject: wineWowPackages.unstableFull: wrong mainProgram
+Date: Tue, 13 Jan 2026 16:46:48 +0000
+Message-ID: <479743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479742
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479743
+X-GitHub-Login: barsikus007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,37 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-The update script produces JSON files for the maven artifacts for idea-oss and pycharm-oss.
-Unfortunately it seems that the ordering in this json file is arbitrary and changes every run, resulting in a lot of unnecessary changes.
+```shell
+nix-repl> lib.getExe pkgs.wineWowPackages.unstableFull
+"/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wine64"
+
+:) ls /nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wine*
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wine
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wineboot
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winebuild
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winecfg
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wineconsole
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winecpp
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winedbg
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winedump
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winefile
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wineg++
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winegcc
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winemaker
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winemine
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/winepath
+/nix/store/mdqla4h23aqwqllgq9njy6k86x90w47c-wine-wow-10.18/bin/wineserver
+```
+
+so, no wine64 file here
 
 ### Steps to reproduce
 
-- be in `pkgs/applications/editors/jetbrains`
-- run `./updater/main.py idea-oss` or `./updater/main.py pycharm-oss`
+tried to open `wineWowPackages.unstableFull.meta.mainProgram` executable
 
 ### Expected behaviour
 
-The ordering is stable, the dependencies are always ordered in some deterministic way and rerunning the script without any dependency changes produces the same output
+got `No such file or directory`
 
 ### Screenshots
 
@@ -40,11 +60,19 @@ _No response_
 
 ### Additional context
 
-_No response_
+there IS wine64 executable in wineWowPackages.base package
+
+link to line in source code:
+https://github.com/NixOS/nixpkgs/blob/4b343943a319b75653eb09935d54ac2b3812264d/pkgs/applications/emulators/wine/packages.nix#L91
 
 ### System metadata
 
-n/a
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.2-zen2, NixOS, 26.05 (Yarara), 26.05.20251228.c0b0e0f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+1`
+ - nixpkgs: `/nix/store/xzl5dhddgjxp2p18h5qpkhvlkp8128j1-source`
 
 ### Notify maintainers
 
@@ -69,4 +97,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/479742
+GitHub: https://github.com/NixOS/nixpkgs/issues/479743
