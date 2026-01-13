@@ -1,34 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cygwin-dll-link: improvements from testing on native cygwin
-Date: Tue, 13 Jan 2026 13:18:18 +0000
-Message-ID: <476301.rc2686400553@nixpkgs.nixlore.dev>
-In-Reply-To: <476301.rc2658074252@nixpkgs.nixlore.dev>
-References: <476301@nixpkgs.nixlore.dev> <476301.rc2658074252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python3.13-beets-alternatives_0.13.4_?= =?utf-8?q?=E2=86=92_0.14.0?=
+Date: Tue, 13 Jan 2026 17:03:05 +0000
+Message-ID: <476419.closed.1768323785@nixpkgs.nixlore.dev>
+In-Reply-To: <476419@nixpkgs.nixlore.dev>
+References: <476419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476301#discussion_r2686400553
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476419
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -91,7 +91,18 @@ lib.init bootStages
->        inherit config;
->        overlays = overlays ++ crossOverlays;
->        selfBuild = false;
-> -      inherit stdenvNoCC;
-> +      # we don't want this in stdenv
-> +      stdenvNoCC = stdenvNoCC.override (old: {
-
-`{bintools,cc}-wrapper` are the places that I know for sure output .exe links from `stdenvNoCC`, so they need to have the correct dll links in place.
-
-long-term I think we could use something simpler than objdump for this:
-
-```
-  "$OBJDUMP" -p "$1" \
-    | sed -n 's/.*DLL Name: \(.*\)/\1/p' \
-    | sort -u
-```
-
-however, that will take some work to replace.
+Closed.
