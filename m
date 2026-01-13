@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 7.15.0 -> 7.16.0
-Date: Tue, 13 Jan 2026 22:58:49 +0000
-Message-ID: <479849.merged.1768345129@nixpkgs.nixlore.dev>
-In-Reply-To: <479849@nixpkgs.nixlore.dev>
-References: <479849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
+Date: Tue, 13 Jan 2026 22:59:41 +0000
+Message-ID: <479852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479849
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2895bd83933f71d7c1be90d355e4b8c820f5a3e.
+Bot-based backport to `staging-25.11`, triggered by a label in #478695.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479852
+base-commit: df791a9a6397922b25ef8153b291b4ae78a89b2b
