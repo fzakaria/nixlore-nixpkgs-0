@@ -1,71 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Peritia-System" <Peritia-System@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sigstore: 4.0.0 -> 4.1.0
-Date: Tue, 13 Jan 2026 14:54:45 +0000
-Message-ID: <479704.c3744798330@nixpkgs.nixlore.dev>
-In-Reply-To: <479704@nixpkgs.nixlore.dev>
-References: <479704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] chisel-client: init add chisel-client Service
+Date: Tue, 13 Jan 2026 14:56:17 +0000
+Message-ID: <479710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479704#issuecomment-3744798330
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479710
+X-GitHub-Login: Peritia-System
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I have added services.chisel-client inspired by the already existing services.chisel-server.
+It creates a SystemD service running the chisel client.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+this is the Hompage of the official documentation: [Github](https://github.com/jpillora/chisel)
+this is the already exsisting service for the client:  [Module](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/services/networking/chisel-server.nix)
 
-Command: `nixpkgs-review pr 479704`
-Commit: `f04a347e9ac885586484438f03396745d5a201b6`
+## Things done
+
+- Built on platform:
+  - [ X ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ X ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ X ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python313Packages.executorch
-- python313Packages.executorch.dist
-- python314Packages.kagglehub
-- python314Packages.kagglehub.dist
-- python314Packages.model-signing
-- python314Packages.model-signing.dist
-- python314Packages.sigstore
-- python314Packages.sigstore.dist
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.kagglehub
-- python313Packages.kagglehub.dist
-- python313Packages.model-signing
-- python313Packages.model-signing.dist
-- python313Packages.sigstore
-- python313Packages.sigstore.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-python313Packages.executorch
-<pre>-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/array.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/util.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/reflection.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/buffer.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/idl.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/base.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/file_manager.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/flatbuffers-config.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/BuildFlatBuffers.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/flatbuffers-config-version.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/bin/flatc
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/FlatcTargets.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/FlatcTargets-noconfig.cmake
-[  3%] Completed &#x27;flatbuffers_ep&#x27;
-[  3%] Built target flatbuffers_ep
-make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
-make: *** [Makefile:221: portable_lib] Error 2
-error: command &#x27;/nix/store/l49d16mmf8q7fjjpyb5fm9kk7shilhnn-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/479710
+base-commit: 8400d88544bbeb36b016cb1775853140c4991128
