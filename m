@@ -1,8 +1,8 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-vpn: 2025.13 -> 2025.14
-Date: Tue, 13 Jan 2026 18:24:47 +0000
-Message-ID: <476791.closed.1768328687@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 18:24:51 +0000
+Message-ID: <476791.reopened.1768328691@nixpkgs.nixlore.dev>
 In-Reply-To: <476791@nixpkgs.nixlore.dev>
 References: <476791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
