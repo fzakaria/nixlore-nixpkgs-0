@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_meilisearch_1.31.0_=E2=86=92_1.32.0?=
-Date: Tue, 13 Jan 2026 15:38:04 +0000
-Message-ID: <479440.c3745024659@nixpkgs.nixlore.dev>
-In-Reply-To: <479440@nixpkgs.nixlore.dev>
-References: <479440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: Fix incorrect shebang at build time
+Date: Tue, 13 Jan 2026 15:40:30 +0000
+Message-ID: <479469.c3745036004@nixpkgs.nixlore.dev>
+In-Reply-To: <479469@nixpkgs.nixlore.dev>
+References: <479469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479440#issuecomment-3745024659
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479469#issuecomment-3745036004
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PRs are always appreciated :)
+Are you running `sudo nixos-rebuild`?
