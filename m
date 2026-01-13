@@ -1,53 +1,44 @@
-From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
+From: "Egor Konovalov" <egor.konovalov@vmssoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki: update links to the nixpkgs' source
-Date: Tue, 13 Jan 2026 07:54:50 +0000
-Message-ID: <479607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: update links to the nixpkgs' source
+Date: Tue, 13 Jan 2026 07:54:51 +0000
+Message-ID: <479607.patch.f38739d5e2fb@nixpkgs.nixlore.dev>
+In-Reply-To: <479607@nixpkgs.nixlore.dev>
+References: <479607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479607/commits/f38739d5e2fb4024d5904a8ea39e4a95f6b9c5bb
 X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/an/anki/with-addons.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479607
-base-commit: 6637bb7c103896a917422b44ff3e1e6db960ef17
+diff --git a/pkgs/by-name/an/anki/with-addons.nix b/pkgs/by-name/an/anki/with-addons.nix
+index f7fae980349a..f86018341fb4 100644
+--- a/pkgs/by-name/an/anki/with-addons.nix
++++ b/pkgs/by-name/an/anki/with-addons.nix
+@@ -64,8 +64,8 @@ let
+             dialog,
+             "NixOS Info",
+             ("These add-ons are managed by NixOS.<br>"
+-             "See <a href='https://github.com/NixOS/nixpkgs/tree/master/pkgs/games/anki/with-addons.nix'>"
+-             "github.com/NixOS/nixpkgs/tree/master/pkgs/games/anki/with-addons.nix</a>")
++             "See <a href='https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix'>"
++             "github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix</a>")
+           )
+ 
+         def addon_tried_to_write_config(module: str, conf: dict) -> None:
+@@ -73,8 +73,8 @@ let
+             QMessageBox.Icon.Warning,
+             "NixOS Info",
+             (f"The add-on module: \"{module}\" tried to update its config.<br>"
+-              "See <a href='https://github.com/NixOS/nixpkgs/tree/master/pkgs/games/anki/with-addons.nix'>"
+-              "github.com/NixOS/nixpkgs/tree/master/pkgs/games/anki/with-addons.nix</a>"
++              "See <a href='https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix'>"
++              "github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/an/anki/with-addons.nix</a>"
+               " for how to configure add-ons managed by NixOS.")
+           )
+           message_box.setDetailedText(json.dumps(conf))
