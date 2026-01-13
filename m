@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello: re-enable fortify and patch gnulib to fix compile
-Date: Tue, 13 Jan 2026 03:25:55 +0000
-Message-ID: <479392.merged.1768274755@nixpkgs.nixlore.dev>
-In-Reply-To: <479392@nixpkgs.nixlore.dev>
-References: <479392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-icons: fix build, migrate to by-name, use finalAttrs
+Date: Tue, 13 Jan 2026 04:15:23 +0000
+Message-ID: <479554.r3653734106@nixpkgs.nixlore.dev>
+In-Reply-To: <479554@nixpkgs.nixlore.dev>
+References: <479554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479392
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479554#pullrequestreview-3653734106
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 912403e8e9f666991a32a7a3e81a0f2b9667d37d.
+Copilot encountered an error and was unable to review this pull request. You can try again by re-requesting a review.
