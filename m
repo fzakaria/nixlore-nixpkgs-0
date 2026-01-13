@@ -1,15 +1,17 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers: azey7f -> maevii
-Date: Tue, 13 Jan 2026 13:10:25 +0000
-Message-ID: <479628.c3744265734@nixpkgs.nixlore.dev>
-In-Reply-To: <479628@nixpkgs.nixlore.dev>
-References: <479628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-nixos: 1.0.3 -> 2.1.0; python3Packages.pydocket: add missing dependency
+Date: Tue, 13 Jan 2026 13:15:25 +0000
+Message-ID: <479651.rc2686388777@nixpkgs.nixlore.dev>
+In-Reply-To: <479651.rc2686281295@nixpkgs.nixlore.dev>
+References: <479651@nixpkgs.nixlore.dev> <479651.rc2686281295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479628#issuecomment-3744265734
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479651#discussion_r2686388777
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil I think it is actually correct, the diff is because #469981 and #465420 haven't been backported (yet). Could we merge this now and backport #465420 later, or should the two PRs be backported first so this can be cherry-picked cleanly?
+> diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
+
+Done 🤦🏻‍♂️
