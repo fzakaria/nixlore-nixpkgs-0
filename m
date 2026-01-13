@@ -1,41 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tigerbeetle: 0.16.67 -> 0.16.68
-Date: Tue, 13 Jan 2026 17:29:31 +0000
-Message-ID: <479755.patch.cc428f8f65fa@nixpkgs.nixlore.dev>
-In-Reply-To: <479755@nixpkgs.nixlore.dev>
-References: <479755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: fix Y2026 FileVersion overflow (backport dotnet/dotnet#4043)
+Date: Tue, 13 Jan 2026 17:30:31 +0000
+Message-ID: <479689.rc2687403333@nixpkgs.nixlore.dev>
+In-Reply-To: <479689.patch.2ad880e960cc@nixpkgs.nixlore.dev>
+References: <479689@nixpkgs.nixlore.dev> <479689.patch.2ad880e960cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479755/commits/cc428f8f65fa5c2822bd9f6912a1945c65e1a49c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479689#discussion_r2687403333
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tigerbeetle/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/fix-y2026-common-props.patch b/pkgs/development/compilers/dotnet/fix-y2026-common-props.patch
+> @@ -0,0 +1,40 @@
+> +From: mulatta <67085791+mulatta@users.noreply.github.com>
 
-diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index a4dffa8afdbf..4c19300ac27d 100644
---- a/pkgs/by-name/ti/tigerbeetle/package.nix
-+++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -10,14 +10,14 @@ let
-   platform =
-     if stdenvNoCC.hostPlatform.isDarwin then "universal-macos" else stdenvNoCC.hostPlatform.system;
-   hash = builtins.getAttr platform {
--    "universal-macos" = "sha256-l+8+EH3bt0WPBHJEYzT0Fgrf7HO6Mcuk82QUG7s1Ca0=";
--    "x86_64-linux" = "sha256-XRUd4XjuCFOALefmXTmX1sBNoMBmsg0v23JKmqoCs00=";
--    "aarch64-linux" = "sha256-6JxyujjIY5ZHNejP9K1dEfatuJrE3YRSpOtKOQDaupY=";
-+    "universal-macos" = "sha256-+zyLB0kQNXgAxSK0mN6U8oVtzzjBoCrUHaUtuKh6gIE=";
-+    "x86_64-linux" = "sha256-I5sfkiM+BVoeatsdgqOoT+vd/sFO1E+ecWlmsWhE41o=";
-+    "aarch64-linux" = "sha256-vXriDBY4pE/gFqec7hPLTX5ymyQge5wTjnIMe5CWDd4=";
-   };
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.16.67";
-+  version = "0.16.68";
- 
-   src = fetchzip {
-     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
+And for this patch perhaps
+
+https://raw.githubusercontent.com/dotnet/source-build-reference-packages/bb5795321ecc985568e8ebb4242530725d53a3dd/src/externalPackages/patches/azure-activedirectory-identitymodel-extensions-for-dotnet/0002-Fix-assembly-version-calculation-in-2026.patch
+
+?
