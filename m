@@ -1,73 +1,99 @@
 From: "Daniel Fahey" <daniel.fahey@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.breame: init at 0.1.2-unstable-2021-10-04
-Date: Tue, 13 Jan 2026 12:14:11 +0000
-Message-ID: <479656.patch.d2555f55631f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.uwotm8: init at 0.1.6
+Date: Tue, 13 Jan 2026 12:14:12 +0000
+Message-ID: <479656.patch.548f500ea8a9@nixpkgs.nixlore.dev>
 In-Reply-To: <479656@nixpkgs.nixlore.dev>
 References: <479656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479656/commits/d2555f55631f1f944e10d40e726dccad2965c677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479656/commits/548f500ea8a9d178ba6428b53c38d0bf5875e5ed
 X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/breame/default.nix         | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/breame/default.nix
+ .../python-modules/uwotm8/default.nix         | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uwotm8/default.nix
 
-diff --git a/pkgs/development/python-modules/breame/default.nix b/pkgs/development/python-modules/breame/default.nix
+diff --git a/pkgs/development/python-modules/uwotm8/default.nix b/pkgs/development/python-modules/uwotm8/default.nix
 new file mode 100644
-index 000000000000..5db72ee1bebd
+index 000000000000..2987047ae2fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/breame/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/uwotm8/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++
++  # build-system
++  poetry-core,
++  poetry-dynamic-versioning,
++
++  # dependencies
++  breame,
++
++  # tests
++  pytestCheckHook,
++  versionCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "breame";
-+  version = "0.1.2-unstable-2021-10-04"; # no tagged release upstream
++  pname = "uwotm8";
++  version = "0.1.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "cdpierse";
-+    repo = "breame";
-+    rev = "1bd0758ff625b155e5bc3687e6c614a8755b0e6d";
-+    hash = "sha256-5iUjqftI0C+LN2H84Ch0fsdEGrqWWp9gu5LzJkSoIZM=";
++    owner = "i-dot-ai";
++    repo = "uwotm8";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6kbdsx3ZywuHaQUEYnj/Z4DWsu1VdAGOhf1emFh4tZk=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
++  '';
++
 +  build-system = [
-+    setuptools
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
++  dependencies = [
++    breame
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    versionCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "breame"
++    "uwotm8"
 +  ];
 +
 +  meta = {
-+    description = "British and American English tooling for detecting and providing definitions for words with dual spellings";
-+    homepage = "https://github.com/cdpierse/breame";
-+    license = lib.licenses.asl20;
++    description = "Tool for converting American English to British English in text and code files";
++    homepage = "https://github.com/i-dot-ai/uwotm8";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ daniel-fahey ];
++    mainProgram = "uwotm8";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a2bbbc404c6b..1180f8ef7cf6 100644
+index 1180f8ef7cf6..16d853fcc1bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2235,6 +2235,8 @@ self: super: with self; {
+@@ -20222,6 +20222,8 @@ self: super: with self; {
  
-   brax = callPackage ../development/python-modules/brax { };
+   uvloop = callPackage ../development/python-modules/uvloop { };
  
-+  breame = callPackage ../development/python-modules/breame { };
++  uwotm8 = callPackage ../development/python-modules/uwotm8 { };
 +
-   breathe = callPackage ../development/python-modules/breathe { };
+   uwsgi-chunked = callPackage ../development/python-modules/uwsgi-chunked { };
  
-   breezy = callPackage ../development/python-modules/breezy { };
+   uxsim = callPackage ../development/python-modules/uxsim { };
