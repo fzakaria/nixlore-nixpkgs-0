@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitra: 4.16.0 -> 4.16.1
-Date: Tue, 13 Jan 2026 21:18:26 +0000
-Message-ID: <479729.r3657980895@nixpkgs.nixlore.dev>
-In-Reply-To: <479729@nixpkgs.nixlore.dev>
-References: <479729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 1.106.0 -> 1.107.0
+Date: Tue, 13 Jan 2026 21:18:44 +0000
+Message-ID: <479734.r3657981859@nixpkgs.nixlore.dev>
+In-Reply-To: <479734@nixpkgs.nixlore.dev>
+References: <479734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479729#pullrequestreview-3657980895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479734#pullrequestreview-3657981859
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
