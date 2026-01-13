@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ghyde" <ghyde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
-Date: Tue, 13 Jan 2026 15:42:53 +0000
-Message-ID: <479126.c3745048099@nixpkgs.nixlore.dev>
-In-Reply-To: <479126@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev>
+Subject: Re: nss/nss_latest: Programs not installing
+Date: Tue, 13 Jan 2026 15:43:17 +0000
+Message-ID: <479445.c3745050243@nixpkgs.nixlore.dev>
+In-Reply-To: <479445@nixpkgs.nixlore.dev>
+References: <479445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#issuecomment-3745048099
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479445#issuecomment-3745050243
+X-GitHub-Login: ghyde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any sort of plan to check/enforce this in nixpkgs?  I just came across a case where I wanted to locally change an attribute to dynamic, and it occurred to me that it would be frustrating if I had to refactor a `rec`.
+Thank you! Installing `nss.tools` worked.
 
-This might not be the place to discuss it, but none of the linked issues seem right.
+When I search for NixOS packages, though, `nss.tools` returns [no results](https://search.nixos.org/packages?channel=25.11&query=nss.tools) for both the `25.11` and `unstable` channels. Is there a way to update the package database so that `nss.tools` is included, and `nss`/`nss_latest` don't include the applications in the "Programs provided" section?
