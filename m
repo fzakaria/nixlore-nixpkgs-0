@@ -1,59 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] gorilla-cli: modernize
-Date: Tue, 13 Jan 2026 13:29:42 +0000
-Message-ID: <479685.patch.0e9334ceec38@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] pylode: 2.13.3 -> 3.2.1
+Date: Tue, 13 Jan 2026 13:29:43 +0000
+Message-ID: <479685.patch.4e3053279f9e@nixpkgs.nixlore.dev>
 In-Reply-To: <479685@nixpkgs.nixlore.dev>
 References: <479685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479685/commits/0e9334ceec380906a9653269beb4d37d3228f7f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479685/commits/4e3053279f9e2ca67fb68e695b664a182001daf9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/RDFLib/pyLODE/releases/tag/3.2.1
 ---
- pkgs/by-name/go/gorilla-cli/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/py/pylode/package.nix | 31 ++++++++++++++----------------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/go/gorilla-cli/package.nix b/pkgs/by-name/go/gorilla-cli/package.nix
-index 589f33e292e7..e42282b668bb 100644
---- a/pkgs/by-name/go/gorilla-cli/package.nix
-+++ b/pkgs/by-name/go/gorilla-cli/package.nix
-@@ -5,7 +5,7 @@
-   nix-update-script,
+diff --git a/pkgs/by-name/py/pylode/package.nix b/pkgs/by-name/py/pylode/package.nix
+index 099007f6a661..9fb7c9c8cdf5 100644
+--- a/pkgs/by-name/py/pylode/package.nix
++++ b/pkgs/by-name/py/pylode/package.nix
+@@ -4,45 +4,42 @@
+   fetchFromGitHub,
  }:
  
 -python3.pkgs.buildPythonApplication rec {
 +python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "gorilla-cli";
-   version = "0.0.9";
+   pname = "pylode";
+-  version = "2.13.3";
++  version = "3.2.1";
    pyproject = true;
-@@ -13,13 +13,11 @@ python3.pkgs.buildPythonApplication rec {
+ 
    src = fetchFromGitHub {
-     owner = "gorilla-llm";
-     repo = "gorilla-cli";
--    rev = version;
+     owner = "RDFLib";
+     repo = "pylode";
+-    tag = version;
+-    sha256 = "sha256-AtqkxnpEL+580S/iKCaRcsQO6LLYhkJxyNx6fi3atbE=";
 +    tag = finalAttrs.version;
-     hash = "sha256-3h3QtBDKswTDL7zNM2C4VWiGCqknm/bxhP9sw4ieIcQ=";
++    hash = "sha256-X12rcXvFvMB5tZ3WtfCE+yb8mhed9FnscjiTmMcSyV4=";
    };
  
--  build-system = with python3.pkgs; [
--    setuptools
--  ];
-+  build-system = with python3.pkgs; [ setuptools ];
+-  build-system = with python3.pkgs; [ setuptools ];
++  pythonRelaxDeps = [ "rdflib" ];
++
++  build-system = with python3.pkgs; [ poetry-core ];
  
    dependencies = with python3.pkgs; [
-     requests
-@@ -35,9 +33,9 @@ python3.pkgs.buildPythonApplication rec {
+     beautifulsoup4
+-    falcon
+-    jinja2
++    dominate
++    html5lib
++    httpx
+     markdown
+-    python-dateutil
+     rdflib
+-    requests
+   ];
+ 
+-  pythonRelaxDeps = [ "rdflib" ];
+-
+   # Path issues with the tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "pylode"
+-  ];
++  pythonImportsCheck = [ "pylode" ];
+ 
    meta = {
-     description = "LLMs for your CLI";
-     homepage = "https://github.com/gorilla-llm/gorilla-cli";
--    changelog = "https://github.com/gorilla-llm/gorilla-cli/releases/tag/${version}";
-+    changelog = "https://github.com/gorilla-llm/gorilla-cli/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ happysalada ];
-     mainProgram = "gorilla";
+     description = "OWL ontology documentation tool using Python and templating, based on LODE";
+     homepage = "https://github.com/RDFLib/pyLODE";
+-    # Next release will move to BSD3
+-    license = lib.licenses.gpl3Only;
++    changelog = "https://github.com/RDFLib/pyLODE/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ koslambrou ];
+     mainProgram = "pylode";
    };
 -}
 +})
