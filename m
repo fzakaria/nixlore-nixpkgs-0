@@ -1,45 +1,31 @@
-From: "jys1670" <jys1670@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.jdk: fix fallback to default X11 cursor
-Date: Tue, 13 Jan 2026 18:08:47 +0000
-Message-ID: <479767.patch.cfd5a5e7e8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <479767@nixpkgs.nixlore.dev>
-References: <479767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.8.4 -> 2.8.5
+Date: Tue, 13 Jan 2026 18:09:30 +0000
+Message-ID: <479637.c3745701869@nixpkgs.nixlore.dev>
+In-Reply-To: <479637@nixpkgs.nixlore.dev>
+References: <479637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767/commits/cfd5a5e7e8a28c835f46d6e227176f9d0489845c
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479637#issuecomment-3745701869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/17.nix      | 2 +-
- pkgs/development/compilers/jetbrains-jdk/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+@Haennetz wants to merge this PR.
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/17.nix b/pkgs/development/compilers/jetbrains-jdk/17.nix
-index 1991c7f5bf31..f95d35e8eb43 100644
---- a/pkgs/development/compilers/jetbrains-jdk/17.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/17.nix
-@@ -60,7 +60,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-     hash = "sha256-Ckv2SNugHK75Af+ZzI91+QodOHIa5TMcjVQYsO45mQo=";
-   };
- 
--  env = {
-+  env = (oldAttrs.env or { }) // {
-     BOOT_JDK = openjdk17-bootstrap.home;
-     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
-     SOURCE_DATE_EPOCH = 1745907200;
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 7d8592aff977..921929b5a54c 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -62,7 +62,7 @@ jdk.overrideAttrs (oldAttrs: rec {
-     hash = "sha256-P2boCbGB66X8LB4sZHGFO8lqHbv6F4kqGVMGBd9yKu0=";
-   };
- 
--  env = {
-+  env = (oldAttrs.env or { }) // {
-     BOOT_JDK = jdk.home;
-     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
-     SOURCE_DATE_EPOCH = 1765114563;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Haennetz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Haennetz is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
