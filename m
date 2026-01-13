@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-tts: init at 1.0.1
-Date: Tue, 13 Jan 2026 23:49:58 +0000
-Message-ID: <479862.c3747053925@nixpkgs.nixlore.dev>
-In-Reply-To: <479862@nixpkgs.nixlore.dev>
-References: <479862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 2.14.2 -> 2.14.3
+Date: Tue, 13 Jan 2026 23:50:04 +0000
+Message-ID: <479675.c3747054154@nixpkgs.nixlore.dev>
+In-Reply-To: <479675@nixpkgs.nixlore.dev>
+References: <479675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479862#issuecomment-3747053925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479675#issuecomment-3747054154
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,47 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 479862`
-Commit: `fda7c25a756c10d8ec280c0b1897e2bc5ddd8f60`
+Command: `nixpkgs-review pr 479675`
+Commit: `fcad375828a5b0cc5d1af2eae1c1269033793e87`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- pocket-tts
-- pocket-tts.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- pocket-tts
-- pocket-tts.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- pocket-tts
-- pocket-tts.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- pocket-tts
-- pocket-tts.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
