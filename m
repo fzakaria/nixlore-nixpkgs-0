@@ -1,17 +1,31 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Tue, 13 Jan 2026 10:40:26 +0000
-Message-ID: <461881.c3743588609@nixpkgs.nixlore.dev>
-In-Reply-To: <461881@nixpkgs.nixlore.dev>
-References: <461881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nim: huge refactor of versioning
+Date: Tue, 13 Jan 2026 12:55:42 +0000
+Message-ID: <461756.rc2686301981@nixpkgs.nixlore.dev>
+In-Reply-To: <461756.r3655647032@nixpkgs.nixlore.dev>
+References: <461756@nixpkgs.nixlore.dev> <461756.r3655647032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#issuecomment-3743588609
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461756#discussion_r2686301981
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be a problem with the file chooser when having polymc installed as an app.
+> diff --git a/pkgs/build-support/build-nim-package.nix b/pkgs/build-support/build-nim-package.nix
+> @@ -16,6 +14,15 @@ let
+> [...]
+>      enableParallelBuilding = true;
+>      doCheck = true;
+> +
+> +    nativeBuildInputs = [
+> +      nim
+> +    ];
+> +
+> +    buildInputs = [
 
-Building this locally onto a folder and running it there that way doesn't have the file chooser issue.
+```suggestion
+    depsBuildBuild = [
+```
+
+As mentioned a couple months back
