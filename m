@@ -1,25 +1,28 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] various: move to `pkgs/by-name`
-Date: Tue, 13 Jan 2026 01:23:23 +0000
-Message-ID: <479415.rc2684472486@nixpkgs.nixlore.dev>
-In-Reply-To: <479415.rc2683804366@nixpkgs.nixlore.dev>
-References: <479415@nixpkgs.nixlore.dev> <479415.rc2683804366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqls: 0.2.32 -> 0.2.45
+Date: Tue, 13 Jan 2026 01:27:43 +0000
+Message-ID: <479522.c3741350345@nixpkgs.nixlore.dev>
+In-Reply-To: <479522@nixpkgs.nixlore.dev>
+References: <479522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415#discussion_r2684472486
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479522#issuecomment-3741350345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1717,10 +1717,6 @@ with pkgs;
->        '';
->      });
->  
-> -  ceres-solver = callPackage ../development/libraries/ceres-solver {
-> -    gflags = null; # only required for examples/tests
+@vinnymeller wants to merge this PR.
 
-I generally don't get why any package arguments would need to be null anywhere.
-Disabling or enabling features are done with boolean arguments and `lib.optional*`.
-If the dependency is not being used in the derivation (e.g. through `lib.optional false dependency`) then having the function argument be null doesn't change anything.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vinnymeller is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
