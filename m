@@ -1,55 +1,110 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tv42" <tv42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wheelwizard: 2.3.3 -> 2.3.5
-Date: Tue, 13 Jan 2026 19:27:50 +0000
-Message-ID: <479789.patch.cf86b7930219@nixpkgs.nixlore.dev>
-In-Reply-To: <479789@nixpkgs.nixlore.dev>
-References: <479789@nixpkgs.nixlore.dev>
+Subject: usb-modeswitch: No longer contains systemd service
+Date: Tue, 13 Jan 2026 19:29:32 +0000
+Message-ID: <479790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479789/commits/cf86b7930219e2a0e52847c3bcd6b8ff88082921
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479790
+X-GitHub-Login: tv42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/wheelwizard/deps.json   | 5 +++++
- pkgs/by-name/wh/wheelwizard/package.nix | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wh/wheelwizard/deps.json b/pkgs/by-name/wh/wheelwizard/deps.json
-index 54158417541b..a3bbbf600a84 100644
---- a/pkgs/by-name/wh/wheelwizard/deps.json
-+++ b/pkgs/by-name/wh/wheelwizard/deps.json
-@@ -294,6 +294,11 @@
-     "version": "17.13.0",
-     "hash": "sha256-sc2wvyV8cGm1FrNP2GGHEI584RCvRPu15erYCsgw5QY="
-   },
-+  {
-+    "pname": "Microsoft.NETCore.App.Host.win-x64",
-+    "version": "8.0.22",
-+    "hash": "sha256-tIEeEnxdTcs8GJNLJx22MXO/80Hpohp1cjeyT8fKEOk="
-+  },
-   {
-     "pname": "Microsoft.TestPlatform.ObjectModel",
-     "version": "17.13.0",
-diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
-index 8b7a0b441a16..cc4cf1b7f85e 100644
---- a/pkgs/by-name/wh/wheelwizard/package.nix
-+++ b/pkgs/by-name/wh/wheelwizard/package.nix
-@@ -14,13 +14,13 @@
- }:
- buildDotnetModule rec {
-   pname = "wheelwizard";
--  version = "2.3.3";
-+  version = "2.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "TeamWheelWizard";
-     repo = "WheelWizard";
-     tag = version;
--    hash = "sha256-DuEI6bmvNP6wRuZX9Do0FGDsu80ldy0SCefBk6gqT9s=";
-+    hash = "sha256-VEoj0h+YTEPWmYz2jtFnLzcMbMNeSt8yTuOwbfNt9t0=";
-   };
-   postPatch = ''
-     rm .config/dotnet-tools.json
+- Unstable (26.05)
+
+### Describe the bug
+
+usb-modeswitch recent changes made it no longer include the systemd service.
+
+The systemd service is still there in 25.11:
+
+```
+$ nix build -o 25.11 github:nixos/nixpkgs/nixos-25.11#usb-modeswitch && ls 25.11/lib/systemd/system/
+usb_modeswitch@.service
+```
+
+but not in unstable:
+
+```
+$ nix build -o unstable github:nixos/nixpkgs#usb-modeswitch && tree unstable/
+unstable/
+├── bin
+│   ├── usb_modeswitch
+│   └── usb_modeswitch_dispatcher
+├── etc
+│   └── usb_modeswitch.conf
+├── lib
+│   └── udev
+│       └── usb_modeswitch
+├── sbin -> bin
+└── share
+    └── man
+        └── man1
+            ├── usb_modeswitch.1.gz
+            └── usb_modeswitch_dispatcher.1.gz
+
+9 directories, 6 files
+```
+
+I discovered this when my label maker stopped working until I manually ran the modeswitch.
+
+### Steps to reproduce
+
+see above
+
+### Expected behaviour
+
+label printer continues working
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 26.05 (Yarara), 26.05.20260112.383121c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+2`
+ - nixpkgs: `/nix/store/v6car4qj48kn5bs31kirpr6dn3r0sjc7-source`
+
+
+### Notify maintainers
+
+@MarcWeber @peterhoeg 
+
+@yzhou216 (for making the latest change)
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/479790
