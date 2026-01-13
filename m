@@ -1,13 +1,13 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
-Date: Tue, 13 Jan 2026 10:16:25 +0000
-Message-ID: <462254.rc2685744689@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 10:20:38 +0000
+Message-ID: <462254.rc2685759046@nixpkgs.nixlore.dev>
 In-Reply-To: <462254.rc2684400512@nixpkgs.nixlore.dev>
 References: <462254@nixpkgs.nixlore.dev> <462254.rc2684400512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#discussion_r2685744689
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#discussion_r2685759046
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    license = lib.licenses.lgpl2;
 > +    license = lib.licenses.lgpl2Plus;
 
-no statement about license terms is found in java source code and it is not possible to contact former dev to clarify whether it is 2.0 or 2.1
+I'd prefer to treat only the GitHub source, and there it actually seems like lgpl2.1 plus (from ChatGPT):
 
-> moved on github version 6.4 by helge17 the former dev passed away 2 years ago lot has been done but lot is to be done, good when you play back but a waste of time for creating a tab it's not a poor project, but updating is much to slow 
-
-https://sourceforge.net/projects/tuxguitar/
+https://github.com/user-attachments/assets/9cf30885-61c5-44c5-a4e5-e1780e83f90b
