@@ -1,43 +1,68 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterhub: remove superfluous pythonOlder
-Date: Tue, 13 Jan 2026 13:32:21 +0000
-Message-ID: <479687.patch.f623b6b08962@nixpkgs.nixlore.dev>
-In-Reply-To: <479687@nixpkgs.nixlore.dev>
-References: <479687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-nixos: 1.0.3 -> 2.1.0; python3Packages.pydocket: add missing dependency
+Date: Tue, 13 Jan 2026 13:33:36 +0000
+Message-ID: <479651.c3744372768@nixpkgs.nixlore.dev>
+In-Reply-To: <479651@nixpkgs.nixlore.dev>
+References: <479651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479687/commits/f623b6b089629f9eb9612f3ae76f7994eb794429
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479651#issuecomment-3744372768
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterhub/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
-index cca87a91652d..1151847d6c7c 100644
---- a/pkgs/development/python-modules/jupyterhub/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub/default.nix
-@@ -29,9 +29,6 @@
-   sqlalchemy,
-   tornado,
-   traitlets,
--  pythonOlder,
--  async-generator,
--  importlib-metadata,
- 
-   # tests
-   addBinToPathHook,
-@@ -104,10 +101,6 @@ buildPythonPackage rec {
-     sqlalchemy
-     tornado
-     traitlets
--  ]
--  ++ lib.optionals (pythonOlder "3.10") [
--    async-generator
--    importlib-metadata
-   ];
- 
-   pythonImportsCheck = [ "jupyterhub" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479651`
+Commit: [`577c915bd0cdae88b45018d3a952142f4d5e304b`](https://github.com/NixOS/nixpkgs/commit/577c915bd0cdae88b45018d3a952142f4d5e304b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/577c915bd0cdae88b45018d3a952142f4d5e304b..pull/479651/head))
+Merge: [`b1a4d8825cf7dc29a49ce19692f80a6a1fbc6199`](https://github.com/NixOS/nixpkgs/commit/b1a4d8825cf7dc29a49ce19692f80a6a1fbc6199)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/20958164535
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- oterm
+- oterm.dist
+
+  :white_check_mark: 6 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
