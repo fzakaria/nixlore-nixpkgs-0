@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.codespaces: 1.18.4 -> 1.18.5
-Date: Tue, 13 Jan 2026 22:32:22 +0000
-Message-ID: <479847.patch.5c5b682ed891@nixpkgs.nixlore.dev>
-In-Reply-To: <479847@nixpkgs.nixlore.dev>
-References: <479847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlify-cli: remove override
+Date: Tue, 13 Jan 2026 22:33:23 +0000
+Message-ID: <479827.c3746870685@nixpkgs.nixlore.dev>
+In-Reply-To: <479827@nixpkgs.nixlore.dev>
+References: <479827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479847/commits/5c5b682ed8913bb599267aa1d6491f54f2fdf0f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479827#issuecomment-3746870685
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 63f51f227243..f4d63ec1702a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1900,8 +1900,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "codespaces";
--          version = "1.18.4";
--          hash = "sha256-/bCLmpUqtkV1yTLMWIwbX6jdtzwN25NatGRQHR8z5oA=";
-+          version = "1.18.5";
-+          hash = "sha256-KTKGjfS+xtn6NMFCdYq1S+idoXpkME/BA4jAhSyGiHc=";
-         };
- 
-         meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479827`
+Commit: `7bfa3f2bd5ee45c41cc63425c8e6cc6710900238`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netlify-cli
+- nixpkgs-manual
