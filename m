@@ -1,17 +1,28 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/regreet: Disable client side decorations by default
-Date: Tue, 13 Jan 2026 16:33:43 +0000
-Message-ID: <478883.r3656754495@nixpkgs.nixlore.dev>
-In-Reply-To: <478883@nixpkgs.nixlore.dev>
-References: <478883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: 1.2025.10 -> 1.2026.0
+Date: Tue, 13 Jan 2026 16:42:27 +0000
+Message-ID: <478730.c3745336185@nixpkgs.nixlore.dev>
+In-Reply-To: <478730@nixpkgs.nixlore.dev>
+References: <478730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478883#pullrequestreview-3656754495
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478730#issuecomment-3745336185
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@truh wants to merge this PR.
 
-Reviewed-by: teatwig <teatwig@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: truh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: truh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
