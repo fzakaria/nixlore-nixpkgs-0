@@ -1,24 +1,17 @@
-From: "ahmetfurkankavraz" <ahmetfurkankavraz@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
-Date: Tue, 13 Jan 2026 08:23:53 +0000
-Message-ID: <478695.rc2685363648@nixpkgs.nixlore.dev>
-In-Reply-To: <478695.patch.7a8c7944a666@nixpkgs.nixlore.dev>
-References: <478695@nixpkgs.nixlore.dev> <478695.patch.7a8c7944a666@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zed-editor
+Date: Tue, 13 Jan 2026 08:26:47 +0000
+Message-ID: <479036.c3742795434@nixpkgs.nixlore.dev>
+In-Reply-To: <479036@nixpkgs.nixlore.dev>
+References: <479036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478695#discussion_r2685363648
-X-GitHub-Login: ahmetfurkankavraz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479036#issuecomment-3742795434
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
-> @@ -48,6 +49,21 @@ stdenv.mkDerivation (finalAttrs: {
->    patches = [
->      # Provide a Nix-controlled location for the initial `sys.path` entry.
->      (replaceVars ./set-python-sys-path.patch { python = "${py}/${py.sitePackages}"; })
-> +    (fetchpatch {
-> +      name = "CVE-2025-15279.patch";
+> It's good that it's now building on nixos-unstable again, but why was there this broken update on nixos-stable (25.11) in the first place?
 
-Feel free to apply this commit as well 
-https://github.com/fontforge/fontforge/commit/720ea95020c964202928afd2e93b0f5fac11027e
+https://discourse.nixos.org/t/nixos-rebuild-takes-forever/74198/15
