@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.gcc-glibc: init at 13.2.0
-Date: Mon, 12 Jan 2026 19:53:30 +0000
-Message-ID: <471642.merged.1768247610@nixpkgs.nixlore.dev>
-In-Reply-To: <471642@nixpkgs.nixlore.dev>
-References: <471642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
+Date: Tue, 13 Jan 2026 11:03:55 +0000
+Message-ID: <471712.rc2685911891@nixpkgs.nixlore.dev>
+In-Reply-To: <471712.rc2682206715@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev> <471712.rc2682206715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471642
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2685911891
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce68ec7a9b2a4a96e88c107790950e04205ffbbf.
+> diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +      }
+> +  '';
+> +
+> +  catchConflicts = false;
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+
+Done.
