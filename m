@@ -1,48 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cinnamon: Enable gnome-online-accounts
-Date: Tue, 13 Jan 2026 15:26:09 +0000
-Message-ID: <479721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cinnamon: Enable gnome-online-accounts
+Date: Tue, 13 Jan 2026 15:26:10 +0000
+Message-ID: <479721.patch.41a0153c4f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <479721@nixpkgs.nixlore.dev>
+References: <479721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479721/commits/41a0153c4f0a2929e3d41fce7b5012aecdcf6b6c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already ship gnome-online-accounts-gtk by default, which won't be functional without goa-daemon.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+We already ship gnome-online-accounts-gtk by default, which won't
+be functional without goa-daemon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479721
-base-commit: 24d776dd47e77f1ea8e1148d5e1141901b39a5a5
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index c29aa0f68f86..a91fa045aa7a 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -124,6 +124,7 @@ in
+       services.gnome.evolution-data-server.enable = true;
+       services.gnome.glib-networking.enable = true;
+       services.gnome.gnome-keyring.enable = true;
++      services.gnome.gnome-online-accounts.enable = mkDefault true;
+       services.gnome.gcr-ssh-agent.enable = mkDefault true;
+       services.gvfs.enable = true;
+       services.power-profiles-daemon.enable = mkDefault true;
