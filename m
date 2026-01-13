@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages_latest.gen_js_api: 1.1.5 -> 1.1.6
-Date: Tue, 13 Jan 2026 16:01:34 +0000
-Message-ID: <479473.r3656595341@nixpkgs.nixlore.dev>
-In-Reply-To: <479473@nixpkgs.nixlore.dev>
-References: <479473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: Fix incorrect shebang at build time
+Date: Tue, 13 Jan 2026 16:02:38 +0000
+Message-ID: <479469.c3745144606@nixpkgs.nixlore.dev>
+In-Reply-To: <479469@nixpkgs.nixlore.dev>
+References: <479469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479473#pullrequestreview-3656595341
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479469#issuecomment-3745144606
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Duplicate of #452596.
+Don't, use `nixos-rebuild --sudo` instead.
