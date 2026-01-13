@@ -1,55 +1,34 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Maevi" <me@maevi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vpp: fix build with GCC 15
-Date: Tue, 13 Jan 2026 19:46:11 +0000
-Message-ID: <479794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vpp: fix build with GCC 15
+Date: Tue, 13 Jan 2026 19:46:12 +0000
+Message-ID: <479794.patch.6eb1b27bbc57@nixpkgs.nixlore.dev>
+In-Reply-To: <479794@nixpkgs.nixlore.dev>
+References: <479794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479794/commits/6eb1b27bbc571c5e614ad52429887c4adaa95399
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure when or why exactly it broke, looking through the PRs it first started failing in #466337 but that doesn't seem to have been the actual cause. Either way, it's a simple enough fix.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream already fixed all issues, but backporting isn't feasible so
+this will be fixed properly in the next release.
 ---
+ pkgs/by-name/vp/vpp/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479794
-base-commit: a131cdd65f275f3052ebdf42539c3106d7a2cf69
+diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
+index 303d805e93eb..cff8ef470e78 100644
+--- a/pkgs/by-name/vp/vpp/package.nix
++++ b/pkgs/by-name/vp/vpp/package.nix
+@@ -78,7 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
+   sourceRoot = "${finalAttrs.src.name}/src";
+ 
+   enableParallelBuilding = true;
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized";
++  # -Wno-incompatible-pointer-types can be removed in 26.02 (https://github.com/NixOS/nixpkgs/pull/479794)
++  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized -Wno-incompatible-pointer-types";
+ 
+   cmakeFlags = [
+     "-DVPP_PLATFORM=default"
