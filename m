@@ -1,10 +1,12 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.144.0 -> 1.145.0
-Date: Tue, 13 Jan 2026 18:37:23 +0000
-Message-ID: <479773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.144.0 -> 1.145.0
+Date: Tue, 13 Jan 2026 18:37:24 +0000
+Message-ID: <479773.patch.afbcf8cbcc84@nixpkgs.nixlore.dev>
+In-Reply-To: <479773@nixpkgs.nixlore.dev>
+References: <479773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479773/commits/afbcf8cbcc84e232effb54e110a3901de4d208df
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/element-hq/synapse/releases/tag/v1.145.0
 Full changelog: https://github.com/element-hq/synapse/compare/v1.144.0...v1.145.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ma/matrix-synapse-unwrapped/package.nix   | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479773
-base-commit: b0fe47dac40f1ed5fb070d46e084434432757595
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 64c7c375c63a..3317a0b118ea 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -14,31 +14,29 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.144.0";
++  version = "1.145.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-7m0VHiTNx00bgWFbbdXX6tX9pN89IXHbvx04pp2IwnE=";
++    hash = "sha256-JFMxnp4//Q8t6LZf6L2jJxaShE51r4MY7eJvD9JhhVo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-CKvdWo9/f8Uhi5idgRhyuZwYua6gQzoKz21XNMaXdl0=";
++    hash = "sha256-CnytwGtv/ZoJl03XFLLMTHDiRhWDgWlJD8L/QRiebyM=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools_rust>=1.3,<=1.11.1" "setuptools_rust<=1.12,>=1.3" \
+-      --replace-fail "poetry-core>=2.0.0,<=2.1.3" "poetry-core>=2.0.0,<=2.3.0"
+-  '';
+-
+-  build-system = with python3Packages; [
+-    poetry-core
+-    setuptools-rust
+-  ];
++  build-system =
++    with python3Packages;
++    [
++      poetry-core
++    ]
++    ++ [
++      rustPlatform.maturinBuildHook
++    ];
+ 
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+@@ -80,8 +78,11 @@ python3Packages.buildPythonApplication rec {
+       pydantic
+       pymacaroons
+       pyopenssl
++      pyparsing
++      pyrsistent
+       pyyaml
+       service-identity
++      setuptools-rust
+       signedjson
+       sortedcontainers
+       treq
