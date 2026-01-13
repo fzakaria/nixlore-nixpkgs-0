@@ -1,17 +1,29 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.1 -> 0.5.3
-Date: Tue, 13 Jan 2026 23:37:55 +0000
-Message-ID: <479528.r3658318807@nixpkgs.nixlore.dev>
-In-Reply-To: <479528@nixpkgs.nixlore.dev>
-References: <479528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] voxtype: init at 0.4.12
+Date: Tue, 13 Jan 2026 23:42:00 +0000
+Message-ID: <479367.rc2688463720@nixpkgs.nixlore.dev>
+In-Reply-To: <479367@nixpkgs.nixlore.dev>
+References: <479367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479528#pullrequestreview-3658318807
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479367#discussion_r2688463720
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "voxtype";
+> +  version = "0.4.12";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "peteonrails";
+> +    repo = "voxtype";
+> +    rev = "v${finalAttrs.version}";
 
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
