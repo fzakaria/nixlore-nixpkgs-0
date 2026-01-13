@@ -1,65 +1,59 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Peritia-System" <Peritia-System@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-clasp: 2.5.0 -> 3.1.3
-Date: Tue, 13 Jan 2026 14:51:09 +0000
-Message-ID: <479708.patch.dd29e9d512da@nixpkgs.nixlore.dev>
-In-Reply-To: <479708@nixpkgs.nixlore.dev>
-References: <479708@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] chisel-client: init add chisel-client Service
+Date: Tue, 13 Jan 2026 14:52:02 +0000
+Message-ID: <479709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479708/commits/dd29e9d512daa03306f626a1aba4b798028598db
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479709
+X-GitHub-Login: Peritia-System
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/clasp/compare/v2.5.0...v3.1.3
+I have added services.chisel-client inspired by the already existing services.chisel-server.
+It creates a SystemD service running the chisel client.
 
-Changelog: https://github.com/google/clasp/releases/tag/v3.1.3
+this is the Hompage of the official documentation: [Github](https://github.com/jpillora/chisel)
+this is the already exsisting service for the client:  [Module](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/services/networking/chisel-server.nix)
+
+## Things done
+
+- Built on platform:
+  - [ X ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ X ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ X ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/go/google-clasp/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-clasp/package.nix b/pkgs/by-name/go/google-clasp/package.nix
-index 3fd93c28c410..8c14181a2f92 100644
---- a/pkgs/by-name/go/google-clasp/package.nix
-+++ b/pkgs/by-name/go/google-clasp/package.nix
-@@ -2,27 +2,32 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- }:
- 
- buildNpmPackage rec {
-   pname = "clasp";
--  version = "2.5.0";
-+  version = "3.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "clasp";
-     tag = "v${version}";
--    hash = "sha256-Wt9caSgYNSx6yVUm3eg86GNdrheqHM5IYY8QohclHkQ=";
-+    hash = "sha256-Pxt3MaDDsk/qq3NSuwG3jOoPthwrL0QelaruoC37hfA=";
-   };
- 
--  npmDepsHash = "sha256-iRC2iLNe/4ZP2liUDjIgyMNtlmjcXAGdSmhx3qFBjsA=";
-+  patches = [
-+    # https://github.com/google/clasp/pull/1112
-+    (fetchpatch {
-+      url = "https://github.com/google/clasp/commit/b183d4b5fbdb51f7bc2e3edadf5fd3bbff28bad1.patch";
-+      hash = "sha256-lnC7DfKsV4E5guxbjZ+WfkLj5wDLYwObPtH21dmFUcc=";
-+    })
-+  ];
-+
-+  npmDepsHash = "sha256-IyFcGcT3ceoaaf2sCPriEIoWPavg+YGsvkxr1MkLj5c=";
- 
-   # `npm run build` tries installing clasp globally
-   npmBuildScript = [ "compile" ];
--  # Remove dangling symlink of a dependency
--  postInstall = ''
--    rm $out/lib/node_modules/@google/clasp/node_modules/.bin/sshpk-{verify,sign,conv}
--  '';
- 
-   meta = {
-     description = "Develop Apps Script Projects locally";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479709
+base-commit: ffbc9f8cbaacfb331b6017d5a5abb21a492c9a38
