@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "karol-broda" <karol-broda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-pipewire-idle-inhibit: 0.6.0 -> 0.7.0
-Date: Tue, 13 Jan 2026 13:57:53 +0000
-Message-ID: <479534.merged.1768312673@nixpkgs.nixlore.dev>
-In-Reply-To: <479534@nixpkgs.nixlore.dev>
-References: <479534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Tue, 13 Jan 2026 14:20:29 +0000
+Message-ID: <479368.c3744604171@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479534
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3744604171
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0960daf84f0947b8e41eb41f767f5cee62666c50.
+https://github.com/user-attachments/assets/2ebcbb4c-0e2a-44c8-a69f-9e2e3243a0bb
+well thats not good :(
+will try and fix this later
