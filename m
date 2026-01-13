@@ -1,55 +1,23 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sembr: init at 0.2.3-unstable-2025-08-03
-Date: Tue, 13 Jan 2026 11:45:21 +0000
-Message-ID: <479632.c3743884168@nixpkgs.nixlore.dev>
-In-Reply-To: <479632@nixpkgs.nixlore.dev>
-References: <479632@nixpkgs.nixlore.dev>
+Subject: `android-studio`: doesn't work with `jetbrains.plugins.addPlugins`
+Date: Tue, 13 Jan 2026 11:46:40 +0000
+Message-ID: <479647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479632#issuecomment-3743884168
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479647
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I was trying to get Android Studio with the IdeaVIM plugin. I used [nix-community/nix-jetbrains-plugins](https://github.com/nix-community/nix-jetbrains-plugins) to get the plugin derivations (since `jetbrains.plugins.addPlugins` no longer supports passing plugin names). However, I couldn't get it to work.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I created the issue https://github.com/nix-community/nix-jetbrains-plugins/issues/177. There we concluded that `android-studio` and `jetbrains.plugins.addPlugins` don't work together in the first place.
 
-Command: `nixpkgs-review pr 479632`
-Commit: [`3df3b2c4741dc43cc23a2892ca588a6e1b663a79`](https://github.com/NixOS/nixpkgs/commit/3df3b2c4741dc43cc23a2892ca588a6e1b663a79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3df3b2c4741dc43cc23a2892ca588a6e1b663a79..pull/479632/head))
-Merge: [`9abb49acae08b67c3c287e16adbeb771f3ede7ea`](https://github.com/NixOS/nixpkgs/commit/9abb49acae08b67c3c287e16adbeb771f3ede7ea)
+Can we do something about this?
 
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/20953227883
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sembr
-- python313Packages.sembr.dist
+It feels wrong to mention all the Android Studio maintainers for this so I will pick one at random.
+@RossComputerGuy
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sembr
-- python313Packages.sembr.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- python313Packages.sembr
-- python313Packages.sembr.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sembr
-- python313Packages.sembr.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/479647
