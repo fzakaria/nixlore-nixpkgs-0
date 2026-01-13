@@ -1,17 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hongdown: init at 0.3.2
-Date: Tue, 13 Jan 2026 01:39:41 +0000
-Message-ID: <478761.r3653419271@nixpkgs.nixlore.dev>
-In-Reply-To: <478761@nixpkgs.nixlore.dev>
-References: <478761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-fastdatatable: 0.12.0 -> 0.14.0
+Date: Tue, 13 Jan 2026 02:28:01 +0000
+Message-ID: <478837.merged.1768271281@nixpkgs.nixlore.dev>
+In-Reply-To: <478837@nixpkgs.nixlore.dev>
+References: <478837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478761#pullrequestreview-3653419271
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-sorry for not catching this in my first review! builds fine otherwise though.
+Merged into master as 7d9cc9bb92804569ce5a9d2f43306b1c5695ae09.
