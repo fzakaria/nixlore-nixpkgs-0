@@ -1,31 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.8.4 -> 2.8.5
-Date: Tue, 13 Jan 2026 18:09:30 +0000
-Message-ID: <479637.c3745701869@nixpkgs.nixlore.dev>
-In-Reply-To: <479637@nixpkgs.nixlore.dev>
-References: <479637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: add Language setting
+Date: Tue, 13 Jan 2026 18:11:28 +0000
+Message-ID: <479753.c3745708838@nixpkgs.nixlore.dev>
+In-Reply-To: <479753@nixpkgs.nixlore.dev>
+References: <479753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479637#issuecomment-3745701869
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479753#issuecomment-3745708838
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Haennetz wants to merge this PR.
+> Doesn't this work already with
+> 
+> ```shell
+> LANGUAGE=nl_NL.UTF-8 signal-desktop
+> ```
+> 
+> ?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Haennetz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Haennetz is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+it does, yes
+The main difference is that adding it here means that one doesn't have to add this manually each launch and it also gives one an easy way to set a default for stuff like the desktop icon that is being generated during install.
