@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome2.libgnomecanvasmm: throw instead of returning a string
-Date: Tue, 13 Jan 2026 12:24:37 +0000
-Message-ID: <479652.merged.1768307077@nixpkgs.nixlore.dev>
-In-Reply-To: <479652@nixpkgs.nixlore.dev>
-References: <479652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gnome2.libgnomecanvasmm: throw instead of returning a string
+Date: Tue, 13 Jan 2026 12:25:13 +0000
+Message-ID: <479660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479652
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479660
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b8aece287822e034d274f01ba2a7f538ef0f107.
+Bot-based backport to `release-25.11`, triggered by a label in #479652.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479660
+base-commit: c446cd411746b9cc6f7e412505ce229c581a7189
