@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "derjohn" <derjohn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdmap: missing non-obvious runtime dependencies on GSettings
-Date: Tue, 13 Jan 2026 08:24:35 +0000
-Message-ID: <476512.c3742784571@nixpkgs.nixlore.dev>
-In-Reply-To: <476512@nixpkgs.nixlore.dev>
-References: <476512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: 7.1.0 -> 7.1.1
+Date: Tue, 13 Jan 2026 09:19:48 +0000
+Message-ID: <476277.c3743119173@nixpkgs.nixlore.dev>
+In-Reply-To: <476277@nixpkgs.nixlore.dev>
+References: <476277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476512#issuecomment-3742784571
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476277#issuecomment-3743119173
+X-GitHub-Login: derjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you run it under strace so we can see which ~file~ path is "No such file or directory"?
+@fin444 @magnouvean When Merge ?! Is it supposed to dry-age some days?
