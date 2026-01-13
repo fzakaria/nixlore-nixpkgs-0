@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xknx: 3.13.0 -> 3.14.0
-Date: Tue, 13 Jan 2026 11:13:19 +0000
-Message-ID: <479573.r3655240106@nixpkgs.nixlore.dev>
-In-Reply-To: <479573@nixpkgs.nixlore.dev>
-References: <479573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601121 -> 0.1.202601131
+Date: Tue, 13 Jan 2026 11:15:31 +0000
+Message-ID: <479595.merged.1768302931@nixpkgs.nixlore.dev>
+In-Reply-To: <479595@nixpkgs.nixlore.dev>
+References: <479595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479573#pullrequestreview-3655240106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479595
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 8dd1478a2f8a7d1c8ec08d0ce6310368ed21ce54.
