@@ -1,19 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: Systemd unit-linking script rewrite for 60x speedups
-Date: Tue, 13 Jan 2026 22:34:35 +0000
-Message-ID: <479442.c3746873864@nixpkgs.nixlore.dev>
-In-Reply-To: <479442@nixpkgs.nixlore.dev>
-References: <479442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: Pin to GCC 14
+Date: Tue, 13 Jan 2026 22:41:48 +0000
+Message-ID: <479108.c3746896085@nixpkgs.nixlore.dev>
+In-Reply-To: <479108@nixpkgs.nixlore.dev>
+References: <479108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479442#issuecomment-3746873864
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479108#issuecomment-3746896085
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, personally I think this *should* be written in Rust. Rust seems to be the preferred language among the systemd team, and that's who's ultimately going to be maintaining this long term. It's also good to minimize the number of languages that team has to be good at. And it would help with the future potential of sharing more code among the various in-house Rust programs in NixOS these days.
+> WhatsApp has a web client, right?
 
-The things mentioned with tooling and bootstrapping I think aren't an issue. Whether it's the go compiler or the Rust toolchain and a few Rust dependencies, these things are only needed when the program is built. The resulting program will be cached by Hydra, so users will not be compiling it themselves either way. As for bootstrapping, NixOS already requires Rust in the bootstrap path between `switch-to-configuration-ng`, `make-initrd-ng` (used in the `shutdownRamfs`), and I think spidermonkey is in there somewhere.
+Good point, thanks!
 
-That said, I don't think we should block this PR on requiring you to rewrite it in rust. I would prefer that we have this in Go than in Bash. But given that I'd prefer Rust even more, I think I will try my hand at doing this in Rust myself, if you'll give me the evening to try that.
+> I can’t really recommend using what looks like a project that has been unmaintained for over a year using an unmaintained Chromium fork with a year’s worth of exploits unfixed, especially one that processes untrusted content (messaging platforms are often vectors for exploits). https://wiki.archlinux.org/title/WhatsApp suggests there are many potential alternatives.
+
+Of that list, few are packaged in nixpkgs. Some are forks of forks, some even listed as unmaintained. The first one I tested (zapzap) crashed at runtime (looks like a packaging bug). I also tried `ferdium`, which is packaged, but only via .deb file. And ferdium seems to require a "ferdium" account, not WhatsApp... I'll use the webapp then.
+
+So that was one of 59(?) affected packages. What about the rest? (Another one I have interest in: 'eagle'.)
+
+> We certainly can’t maintain Qt 5 WebEngine (and Qt 5 in general) indefinitely for it, since it doesn’t look likely that upstream will ever move off it. Of course you can always use it from an old Nixpkgs commit, if you accept the risk; it’s unlikely any other vulnerabilities and issues that pile up in its dependency tree will be worse than what’s already there.
+
+Forever is impossible, agreed, but we have a PR now to allow 59 software packages to work for (probably) 6 more months. And it requires opt-in to accept the security risk, so it's not like we _recommend_ using this software.
+
+I don't think we should recommend users to run old pinned nixpkgs.
