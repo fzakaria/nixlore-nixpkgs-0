@@ -1,15 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coq-tools: remove siraben from maintainers
-Date: Tue, 13 Jan 2026 03:58:06 +0000
-Message-ID: <472988.merged.1768276686@nixpkgs.nixlore.dev>
-In-Reply-To: <472988@nixpkgs.nixlore.dev>
-References: <472988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zelbar: init at 1.2.0
+Date: Tue, 13 Jan 2026 08:54:08 +0000
+Message-ID: <472969.rc2685473662@nixpkgs.nixlore.dev>
+In-Reply-To: <472969.patch.fb9716b40f3f@nixpkgs.nixlore.dev>
+References: <472969@nixpkgs.nixlore.dev> <472969.patch.fb9716b40f3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472988
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472969#discussion_r2685473662
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7da145d1381484037dd0b198f2f7498bd186061.
+> diff --git a/pkgs/by-name/ze/zelbar/update.sh b/pkgs/by-name/ze/zelbar/update.sh
+
+Can this be `bashNonInteractive` instead?
+
+```suggestion
+#!nix-shell -i bash -p bashNonInteractive common-updater-scripts nixfmt zon2nix
+```
