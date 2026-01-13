@@ -1,19 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartmontools: update drivedb; move to github; support auto updates
-Date: Tue, 13 Jan 2026 19:52:01 +0000
-Message-ID: <478194.r3657675571@nixpkgs.nixlore.dev>
-In-Reply-To: <478194@nixpkgs.nixlore.dev>
-References: <478194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc-qt: 25.07 -> 26.01-master
+Date: Tue, 13 Jan 2026 20:58:35 +0000
+Message-ID: <478094.closed.1768337915@nixpkgs.nixlore.dev>
+In-Reply-To: <478094@nixpkgs.nixlore.dev>
+References: <478094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478194#pullrequestreview-3657675571
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478094
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks reasonable to me
-
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+Closed without merging.
