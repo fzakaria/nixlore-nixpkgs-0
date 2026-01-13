@@ -1,15 +1,17 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.anthropic.claude-code: Bundle Claude Code CLI
-Date: Tue, 13 Jan 2026 09:58:13 +0000
-Message-ID: <478565.c3743363540@nixpkgs.nixlore.dev>
-In-Reply-To: <478565@nixpkgs.nixlore.dev>
-References: <478565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ocamlPackages.ansiterminal: fix licenses
+Date: Tue, 13 Jan 2026 10:04:58 +0000
+Message-ID: <478735.r3654969098@nixpkgs.nixlore.dev>
+In-Reply-To: <478735@nixpkgs.nixlore.dev>
+References: <478735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478565#issuecomment-3743363540
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478735#pullrequestreview-3654969098
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markus1189 @andresilva Could you review, please? 🙏
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
