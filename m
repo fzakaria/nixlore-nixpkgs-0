@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipath-tools: disable -Werror
-Date: Tue, 13 Jan 2026 17:46:31 +0000
-Message-ID: <478509.c3745617209@nixpkgs.nixlore.dev>
-In-Reply-To: <478509@nixpkgs.nixlore.dev>
-References: <478509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.m2crypto : 0.45.1 -> 0.46.2 (python 3.14 support)
+Date: Tue, 13 Jan 2026 17:50:52 +0000
+Message-ID: <478186.c3745633729@nixpkgs.nixlore.dev>
+In-Reply-To: <478186@nixpkgs.nixlore.dev>
+References: <478186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478509#issuecomment-3745617209
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478186#issuecomment-3745633729
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the test is falling but that's also the case on `master`.
+> Please rebase.
+
+@NickCao done.
