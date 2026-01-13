@@ -1,17 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Ind-E" <Ind-E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charybdis: remove
-Date: Tue, 13 Jan 2026 21:43:30 +0000
-Message-ID: <479674.r3658056617@nixpkgs.nixlore.dev>
-In-Reply-To: <479674@nixpkgs.nixlore.dev>
-References: <479674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
+Date: Tue, 13 Jan 2026 21:43:49 +0000
+Message-ID: <479811.c3746704319@nixpkgs.nixlore.dev>
+In-Reply-To: <479811@nixpkgs.nixlore.dev>
+References: <479811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479674#pullrequestreview-3658056617
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#issuecomment-3746704319
+X-GitHub-Login: Ind-E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is there a reason this is using the AppImage release rather than building from source? It looks like a completely normal rust application that happens to use the same UI framework as zed-editor.
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+I tried that originally, but ran into problems with it trying to download and run dynamically linked java executables for different minecraft versions/modloaders. I wouldn’t know where to start with fixing that.
