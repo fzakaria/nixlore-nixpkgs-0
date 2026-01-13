@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fastmcp
-Date: Tue, 13 Jan 2026 00:59:27 +0000
-Message-ID: <476673.closed.1768265967@nixpkgs.nixlore.dev>
-In-Reply-To: <476673@nixpkgs.nixlore.dev>
-References: <476673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: set default package version to 1.8
+Date: Tue, 13 Jan 2026 02:30:35 +0000
+Message-ID: <476894.rc2684584780@nixpkgs.nixlore.dev>
+In-Reply-To: <476894.rc2682833241@nixpkgs.nixlore.dev>
+References: <476894@nixpkgs.nixlore.dev> <476894.rc2682833241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476673
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476894#discussion_r2684584780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -865,7 +865,9 @@ in
+>      services.kanidm.package =
+>        let
+>          pkg =
+> -          if lib.versionAtLeast config.system.stateVersion "24.11" then
+> +          if lib.versionAtLeast config.system.stateVersion "26.05" then
+
+That changes things, but then we can also remove the dead code and just use 1.8 all the time, right?
