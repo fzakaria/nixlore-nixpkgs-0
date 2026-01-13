@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.12.3.1577 -> 1.12.4.1582
-Date: Tue, 13 Jan 2026 16:53:48 +0000
-Message-ID: <477494.r3656850820@nixpkgs.nixlore.dev>
-In-Reply-To: <477494@nixpkgs.nixlore.dev>
-References: <477494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: remove --with-setjmp-type=setjmp on Darwin
+Date: Tue, 13 Jan 2026 16:55:45 +0000
+Message-ID: <477492.closed.1768323345@nixpkgs.nixlore.dev>
+In-Reply-To: <477492@nixpkgs.nixlore.dev>
+References: <477492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477494#pullrequestreview-3656850820
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477492
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Closed without merging.
