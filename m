@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.22.5 -> 0.24.4 and use `ripgrep` from nixpkgs
-Date: Tue, 13 Jan 2026 21:33:36 +0000
-Message-ID: <479314.r3658027072@nixpkgs.nixlore.dev>
-In-Reply-To: <479314@nixpkgs.nixlore.dev>
-References: <479314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-icons: fix build, migrate to by-name, use finalAttrs
+Date: Tue, 13 Jan 2026 21:35:24 +0000
+Message-ID: <479554.c3746672658@nixpkgs.nixlore.dev>
+In-Reply-To: <479554@nixpkgs.nixlore.dev>
+References: <479554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314#pullrequestreview-3658027072
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479554#issuecomment-3746672658
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with `nixpkgs-review pr 479314`. Builds correctly and properly uses nixpkgs ripgrep.
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Build succeeds here.
