@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdutf: 7.7.1 -> 8.0.0
-Date: Tue, 13 Jan 2026 11:11:51 +0000
-Message-ID: <479640.patch.61e4d026774a@nixpkgs.nixlore.dev>
-In-Reply-To: <479640@nixpkgs.nixlore.dev>
-References: <479640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xknx: 3.13.0 -> 3.14.0
+Date: Tue, 13 Jan 2026 11:12:50 +0000
+Message-ID: <479573.c3743761257@nixpkgs.nixlore.dev>
+In-Reply-To: <479573@nixpkgs.nixlore.dev>
+References: <479573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479640/commits/61e4d026774a6f82c80b2dd06af75bda9c9f0af5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479573#issuecomment-3743761257
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdutf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
-index 2b855c7bbda0..e7c733c683fe 100644
---- a/pkgs/by-name/si/simdutf/package.nix
-+++ b/pkgs/by-name/si/simdutf/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simdutf";
--  version = "7.7.1";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "simdutf";
-     repo = "simdutf";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/sz1GVMkHPlUkQxhbMGpoEg6byFH9WNMjEo6hjGRhE8=";
-+    hash = "sha256-v9t/2EgxEOVostS/BY+DkDZbpq/coBhk2LaVpI2/y9c=";
-   };
- 
-   # Fix build on darwin
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479573`
+Commit: `2bb9a43dad89877102480eb50102b3b6258cb295`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.knx
+- python313Packages.xknx
+- python313Packages.xknx.dist
+- python314Packages.xknx
+- python314Packages.xknx.dist
