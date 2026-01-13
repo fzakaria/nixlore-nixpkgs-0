@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.f3d: 3.3.0 -> 3.4.1
-Date: Tue, 13 Jan 2026 23:18:58 +0000
-Message-ID: <477427.c3746985164@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 23:23:31 +0000
+Message-ID: <477427.c3746997838@nixpkgs.nixlore.dev>
 In-Reply-To: <477427@nixpkgs.nixlore.dev>
 References: <477427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477427#issuecomment-3746985164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477427#issuecomment-3746997838
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
