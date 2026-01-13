@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store-frontend: 2.15.87 -> 2.15.94
-Date: Tue, 13 Jan 2026 20:11:46 +0000
-Message-ID: <479802.patch.fdcf84260fa8@nixpkgs.nixlore.dev>
-In-Reply-To: <479802@nixpkgs.nixlore.dev>
-References: <479802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sabnzbd: bump version threshold for allowConfigWrite flag
+Date: Tue, 13 Jan 2026 20:17:29 +0000
+Message-ID: <479803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479802/commits/fdcf84260fa872624c707e26d93a377df2179354
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479803
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This was originally written with the goal of getting it merged in time for 25.11. Since it'll now only hit stable with 26.05, this should be bumped
 
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index ff861a8931f5..bfec20b7f6e3 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.15.87";
-+  version = "2.15.94";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-7YUCxzFrA2x8Rref+SfOHmhLx8+HDfVIK3xe4BGKs9c=";
-+    hash = "sha256-HpE7+XmlZAfmVYURaad9sHmJNFaTzQkJkenNcYUCCHU=";
-   };
- 
-   nativeBuildInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479803
+base-commit: 665b6af2b32bdb3a9d70ab54d74d4d1d5045c43e
