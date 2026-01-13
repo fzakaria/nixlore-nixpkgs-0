@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2025-12-24 -> 0-unstable-2026-01-11
-Date: Tue, 13 Jan 2026 10:35:17 +0000
-Message-ID: <479633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ladybird: 0-unstable-2025-12-24 -> 0-unstable-2026-01-11
+Date: Tue, 13 Jan 2026 10:35:18 +0000
+Message-ID: <479633.patch.306cf7a0f215@nixpkgs.nixlore.dev>
+In-Reply-To: <479633@nixpkgs.nixlore.dev>
+References: <479633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479633/commits/306cf7a0f215c616c5d09509f3816c3f99cd6612
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478995.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e9e3f15fcd3b268eb4560ebb95833ba162b67170)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479633
-base-commit: c9181fdccbebc9d457f4f0ad4333c6d7384e76c2
+ pkgs/by-name/la/ladybird/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index 382894ea6d2b..b176c8e7cd50 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -35,13 +35,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2025-12-24";
++  version = "0-unstable-2026-01-11";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdBrowser";
+     repo = "ladybird";
+-    rev = "5b4341996b2d22e549f0bc6f749b188e5014847f";
+-    hash = "sha256-EVP8OoFqOySAhy02nQpc4CKYCV/rPW87pjMxb/IdBxM=";
++    rev = "7814b497850ce131dfbfff8bd48836c121c2b237";
++    hash = "sha256-MMIk1FF9GB4pPNDdeSAGMjqqbVybn67EVtzcEOVbRIg=";
+   };
+ 
+   postPatch = ''
