@@ -1,15 +1,17 @@
-From: "HeroGamers" <HeroGamers@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binwalk2,python3Packages.binwalk-full: init at 2.4.3
-Date: Sun, 11 Jan 2026 21:25:06 +0000
-Message-ID: <469982.closed.1768166706@nixpkgs.nixlore.dev>
-In-Reply-To: <469982@nixpkgs.nixlore.dev>
-References: <469982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-llvm: init at unstable-2025-11-14
+Date: Tue, 13 Jan 2026 17:58:21 +0000
+Message-ID: <470035.c3745659519@nixpkgs.nixlore.dev>
+In-Reply-To: <470035@nixpkgs.nixlore.dev>
+References: <470035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469982
-X-GitHub-Login: HeroGamers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470035#issuecomment-3745659519
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ Hey @kuflierl, just wanted to check if you've had a chance to take a look ^^
+ 
+ I've played around with it a bit since then and so far it seems to work as I'd expect
