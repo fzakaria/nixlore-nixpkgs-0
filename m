@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
-Date: Tue, 13 Jan 2026 15:57:47 +0000
-Message-ID: <479126.c3745121901@nixpkgs.nixlore.dev>
-In-Reply-To: <479126@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprdynamicmonitors: init at 1.4.0
+Date: Tue, 13 Jan 2026 15:59:34 +0000
+Message-ID: <479383.r3656585701@nixpkgs.nixlore.dev>
+In-Reply-To: <479383@nixpkgs.nixlore.dev>
+References: <479383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#issuecomment-3745121901
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479383#pullrequestreview-3656585701
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any sort of standards for nixpkgs compatibility with Lix?  I know there's usually an older version of Nix that it's meant to evaluate on.
+Approved.
 
-Assuming we do want to enforce this deprecation, how would we check for regressions?
+Reviewed-by: Chaostheorie <Chaostheorie@users.noreply.github.com>
