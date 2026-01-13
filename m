@@ -1,27 +1,15 @@
-From: "yuri-becker" <yuri-becker@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: Package for Darwin
-Date: Tue, 13 Jan 2026 10:25:53 +0000
-Message-ID: <476601.rc2685778324@nixpkgs.nixlore.dev>
-In-Reply-To: <476601.rc2664954336@nixpkgs.nixlore.dev>
-References: <476601@nixpkgs.nixlore.dev> <476601.rc2664954336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 16.3.37 -> 16.3.45
+Date: Tue, 13 Jan 2026 12:16:07 +0000
+Message-ID: <477002.c3744004037@nixpkgs.nixlore.dev>
+In-Reply-To: <477002@nixpkgs.nixlore.dev>
+References: <477002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476601#discussion_r2685778324
-X-GitHub-Login: yuri-becker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477002#issuecomment-3744004037
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-> @@ -1,74 +1,18 @@
-> [...]
-> -      '';
-> -    });
-> -
-> -    # needed for nix-update
-> -    inherit src;
-> -  };
-> +callPackage (if isDarwin then ./darwin.nix else ./linux.nix) {
-> +  inherit src version;
-
-@Aleksanaa Hope it's okay that im pinging you. Do you have any further thoughts on my comment, and would you still prefer me to put the version in the package.nix file?
+16.3.43 fails to open [a sample file](https://jmol.sourceforge.net/demo/3dscenes/Ala.mol2) on my computer, while 16.3.37 works. But updating to 16.3.45 seems to fix it.
