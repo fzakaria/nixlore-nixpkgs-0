@@ -1,31 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauthy: init at 0.33.4
-Date: Tue, 13 Jan 2026 23:29:29 +0000
-Message-ID: <479769.rc2688442875@nixpkgs.nixlore.dev>
-In-Reply-To: <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
-References: <479769@nixpkgs.nixlore.dev> <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.3-10521
+Date: Tue, 13 Jan 2026 23:29:47 +0000
+Message-ID: <479735.rc2688443267@nixpkgs.nixlore.dev>
+In-Reply-To: <479735.patch.f8dd1c275605@nixpkgs.nixlore.dev>
+References: <479735@nixpkgs.nixlore.dev> <479735.patch.f8dd1c275605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479769#discussion_r2688442875
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479735#discussion_r2688443267
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    cp -r ${frontend}/lib/node_modules/frontend/dist/static/ static
-> +  '';
+> +    libuuid
+> +    (python3.withPackages (ps: with ps; [ xattr ]))
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 > +
 > +  meta = {
-> +    mainProgram = "rauthy";
-> +    description = "Single Sign-On Identity & Access Management via OpenID Connect, OAuth 2.0 and PAM";
-> +    homepage = "https://github.com/sebadob/rauthy";
-> +    changelog = "https://github.com/sebadob/rauthy/releases/tag/v${version}";
-
-They also have a changelog file, I think that is preferred over GitHub releases. Also we can reference the source's tag instead of version, this makes it slightly safer, e.g. for unstable releases it fails to eval instead of giving a 404 link. 
+> +    description = "Reference implementation of the LTFS format Spec for stand alone tape drive.";
 
 ```suggestion
-    changelog = "https://github.com/sebadob/rauthy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    description = "Reference implementation of the LTFS format Spec for stand alone tape drive";
 ```
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
