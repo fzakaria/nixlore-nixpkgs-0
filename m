@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-pinyin-zhwiki: 20251104 -> 20251223
+Subject: Re: [PATCH 0/1] fcitx5-pinyin-moegirl: 20251210 -> 20260109
 Date: Tue, 13 Jan 2026 21:34:00 +0000
-Message-ID: <479596.c3746668618@nixpkgs.nixlore.dev>
-In-Reply-To: <479596@nixpkgs.nixlore.dev>
-References: <479596@nixpkgs.nixlore.dev>
+Message-ID: <479597.merged.1768340040@nixpkgs.nixlore.dev>
+In-Reply-To: <479597@nixpkgs.nixlore.dev>
+References: <479597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479596#issuecomment-3746668618
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479597
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #479826
+Merged into master as 5978b07f52ae6dda13a27f9457449c0cb85ec371.
