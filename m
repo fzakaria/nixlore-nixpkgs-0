@@ -1,15 +1,31 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libui-ng: fix tests with cmocka 2
-Date: Tue, 13 Jan 2026 17:29:05 +0000
-Message-ID: <478521.merged.1768325345@nixpkgs.nixlore.dev>
-In-Reply-To: <478521@nixpkgs.nixlore.dev>
-References: <478521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.8.1 -> 0.9.1
+Date: Tue, 13 Jan 2026 17:38:50 +0000
+Message-ID: <478274.c3745588017@nixpkgs.nixlore.dev>
+In-Reply-To: <478274@nixpkgs.nixlore.dev>
+References: <478274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478521
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478274#issuecomment-3745588017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e34eddcd495b18ef17c99d369285455b7cbaa58.
+@wraithm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wraithm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wraithm is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
