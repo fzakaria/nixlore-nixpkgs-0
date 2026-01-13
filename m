@@ -1,34 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 2.14.2 -> 2.14.3
-Date: Tue, 13 Jan 2026 13:21:30 +0000
-Message-ID: <479675.c3744322702@nixpkgs.nixlore.dev>
-In-Reply-To: <479675@nixpkgs.nixlore.dev>
-References: <479675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: update osgeo git url
+Date: Tue, 13 Jan 2026 13:22:07 +0000
+Message-ID: <479676.r3655772128@nixpkgs.nixlore.dev>
+In-Reply-To: <479676@nixpkgs.nixlore.dev>
+References: <479676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479675#issuecomment-3744322702
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479676#pullrequestreview-3655772128
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479675`
-Commit: `fcad375828a5b0cc5d1af2eae1c1269033793e87`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
