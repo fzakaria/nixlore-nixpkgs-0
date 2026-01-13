@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 16.7.3 -> 16.9.4
-Date: Tue, 13 Jan 2026 04:53:48 +0000
-Message-ID: <479509.c3741937249@nixpkgs.nixlore.dev>
-In-Reply-To: <479509@nixpkgs.nixlore.dev>
-References: <479509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: add updateScript
+Date: Tue, 13 Jan 2026 04:54:16 +0000
+Message-ID: <479289.rc2684820181@nixpkgs.nixlore.dev>
+In-Reply-To: <479289.rc2682753705@nixpkgs.nixlore.dev>
+References: <479289@nixpkgs.nixlore.dev> <479289.rc2682753705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479509#issuecomment-3741937249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2684820181
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pineapplehunter wants to merge this PR.
+> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
+> @@ -1,54 +1,64 @@
+> [...]
+>      homepage = "https://kb.nssurge.com/surge-knowledge-base/release-notes/snell";
+>      license = lib.licenses.unfree;
+>      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> -    platforms = lib.attrNames platformMap;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pineapplehunter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pineapplehunter is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I don't think the structure needs to be changed now, and we can keep using `lib.attrNames`.
