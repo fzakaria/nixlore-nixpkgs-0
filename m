@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starlette-admin: 0.15.1 -> 0.16.0
-Date: Tue, 13 Jan 2026 23:15:34 +0000
-Message-ID: <470885.merged.1768346134@nixpkgs.nixlore.dev>
-In-Reply-To: <470885@nixpkgs.nixlore.dev>
-References: <470885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/OWNERS: assign @uninsane to mpvScripts scope
+Date: Tue, 13 Jan 2026 23:45:57 +0000
+Message-ID: <470655.c3747045626@nixpkgs.nixlore.dev>
+In-Reply-To: <470655@nixpkgs.nixlore.dev>
+References: <470655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470885
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470655#issuecomment-3747045626
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd006b09191358a219db54b9d22f49aaf11c63af.
+> Hey @uninsane. Wouldn't it make more sense if you'd add yourself as a maintainer to mpv? I'm getting automatic review requests for the scripts too, without the need of ci/owners.
+
+that sounds fine. this PR was made before the big by-name migration of mpv, otherwise i think that wouldn't work.
