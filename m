@@ -1,32 +1,27 @@
-From: "auroraveon" <auroraveon@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustup: updating system rustup causes toolchains in ~./.rustup/toolschain to point to the old rustup
-Date: Tue, 13 Jan 2026 03:17:21 +0000
-Message-ID: <473661.c3741646704@nixpkgs.nixlore.dev>
-In-Reply-To: <473661@nixpkgs.nixlore.dev>
-References: <473661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualgamepad-pc: init at 0.4.1
+Date: Tue, 13 Jan 2026 05:55:12 +0000
+Message-ID: <473749.rc2684938997@nixpkgs.nixlore.dev>
+In-Reply-To: <473749.patch.cab00655696e@nixpkgs.nixlore.dev>
+References: <473749@nixpkgs.nixlore.dev> <473749.patch.cab00655696e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473661#issuecomment-3741646704
-X-GitHub-Login: auroraveon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473749#discussion_r2684938997
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah i can confirm that reinstalling the toolchain does fix it:
+> diff --git a/pkgs/by-name/vi/virtualgamepad-pc/package.nix b/pkgs/by-name/vi/virtualgamepad-pc/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  };
+> +
+> +  VGP_Data_Exchange = fetchFromGitHub {
+> +    owner = "kitswas";
+> +    repo = "VGP_Data_Exchange";
+> +    rev = "3b1496d03f841b229741b5b4eb6e127ef88ad8a3";
+> +    hash = "sha256-NW6HbDzBDoQ6MwN749imgmqZhtHC/QpQ9kL03H8tF5U=";
+> +  };
 
-```
-rustup toolchain uninstall stable
-rustup toolchain install stable
-```
-
-edit: this immediately seems to confuse rust-analyzer or whatever:
-
-```
-> rust-analyzer
-error: Unknown binary 'rust-analyzer' in official toolchain 'stable-x86_64-unknown-linux-gnu'.
-```
-
-although i might be stupid and forgot this is a required step:
-```
-rustup component add rust-analyzer
-```
+Nitpick: put this in `passthru`.
