@@ -1,53 +1,56 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk4: 4.20.3 -> 4.21.3
-Date: Tue, 13 Jan 2026 11:22:44 +0000
-Message-ID: <479642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk4: 4.20.3 -> 4.21.3
+Date: Tue, 13 Jan 2026 11:22:45 +0000
+Message-ID: <479642.patch.2aa68e2b68f0@nixpkgs.nixlore.dev>
+In-Reply-To: <479642@nixpkgs.nixlore.dev>
+References: <479642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479642/commits/2aa68e2b68f0224a54684e2b5a015e249f4856fd
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/gtk/4.x.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479642
-base-commit: 44c753342c8722085f6cef5c2fbfa67c956e1a8d
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index edd5393618ec..d3b15f74c32e 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -70,7 +70,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.20.3";
++  version = "4.21.4";
+ 
+   outputs = [
+     "out"
+@@ -86,15 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KHPykDCIpmxxFz6i7YX/riZqZrlyw6SEK7svbxh+wVM=";
++    hash = "sha256-l9FXD+fekSyFiO85GxhZNm+bOJSlMqjytQnt28fyKIA=";
+   };
+ 
+-  # TODO: make it unconditional on rebuild, drop on version >= 4.20.4
+-  patches = lib.optional stdenv.hostPlatform.is32bit (fetchpatch {
+-    url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/3b7ed49f26700c65fa9c6f41cf40d4fd5f921756.diff";
+-    hash = "sha256-P6cE7fnR5W+H0EWQWJ3hYSu4MwMygPIfS6e0IiXlQv8=";
+-  });
+-
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -111,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sassc
+     gi-docgen
+     libxml2 # for xmllint
++    shared-mime-info
+   ]
+   ++ lib.optionals (compileSchemas && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     mesonEmulatorHook
