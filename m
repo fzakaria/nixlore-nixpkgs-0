@@ -1,21 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eigen:_0.3.3_=E2=86=92_0.4.0?=
-Date: Tue, 13 Jan 2026 19:48:57 +0000
-Message-ID: <479384.r3657655820@nixpkgs.nixlore.dev>
-In-Reply-To: <479384@nixpkgs.nixlore.dev>
-References: <479384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: separate pname and version
+Date: Tue, 13 Jan 2026 19:53:47 +0000
+Message-ID: <479434.c3746265149@nixpkgs.nixlore.dev>
+In-Reply-To: <479434@nixpkgs.nixlore.dev>
+References: <479434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479384#pullrequestreview-3657655820
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479434#issuecomment-3746265149
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think the rebuild count report is correct, but I am not 100% sure.
 
-~`ocamlPackages.owl` is already broken recently independent of this PR.~ [actually it no longer uses `eigen`.]
-
-LGTM.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+NixOS tests are not counted in this, but I don't think they would increase this count by much.
