@@ -1,15 +1,49 @@
-From: "Peritia-System" <Peritia-System@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] cariddi: 1.4.4 -> 1.4.5 (#479095)
-Date: Tue, 13 Jan 2026 14:52:45 +0000
-Message-ID: <479709.patch.96c839a3dbeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] super-productivity: 16.7.3 -> 16.9.4
+Date: Tue, 13 Jan 2026 14:52:46 +0000
+Message-ID: <479709.patch.8d911888c6a5@nixpkgs.nixlore.dev>
 In-Reply-To: <479709@nixpkgs.nixlore.dev>
 References: <479709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479709/commits/96c839a3dbeb8c818e28b4d3bcd45439ccfcca6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479709/commits/8d911888c6a52e899b1dc7a5f760cdfa28fe9cb2
 X-GitHub-Login: Peritia-System
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 96c839a3dbeb8c818e28b4d3bcd45439ccfcca6d is a merge and has no patch of its own.]
+---
+ pkgs/by-name/su/super-productivity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+index 7195efe492ff..0255ab6d3dbd 100644
+--- a/pkgs/by-name/su/super-productivity/package.nix
++++ b/pkgs/by-name/su/super-productivity/package.nix
+@@ -18,7 +18,7 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "super-productivity";
+-  version = "16.7.3";
++  version = "16.9.4";
+ 
+   inherit nodejs;
+ 
+@@ -26,7 +26,7 @@ buildNpmPackage rec {
+     owner = "johannesjo";
+     repo = "super-productivity";
+     tag = "v${version}";
+-    hash = "sha256-nr1umVoOQ9uzswgU16hpcTpaM6W8C3CZMG/O44WFtnw=";
++    hash = "sha256-XCpExMXWLvRFagi453T9g00hsNZtOKGQ9Qmp+KHE5aQ=";
+ 
+     postFetch = ''
+       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
+@@ -69,7 +69,7 @@ buildNpmPackage rec {
+       dontInstall = true;
+ 
+       outputHashMode = "recursive";
+-      hash = "sha256-t22mdvx1rJFzXKFscnweggFCqTKheTAzElA4ksUQQ5k=";
++      hash = "sha256-s/TfHMAol3rfq/4mSMQLDaukL1HHHAdc/1rkuj7s8+A=";
+     }
+   );
+ 
