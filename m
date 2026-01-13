@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.1.19 -> 2.1.20
-Date: Tue, 13 Jan 2026 20:35:54 +0000
-Message-ID: <479806.patch.66ae0afd3bef@nixpkgs.nixlore.dev>
-In-Reply-To: <479806@nixpkgs.nixlore.dev>
-References: <479806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo-runner: 12.5.0 -> 12.5.2
+Date: Tue, 13 Jan 2026 20:35:56 +0000
+Message-ID: <479610.c3746462546@nixpkgs.nixlore.dev>
+In-Reply-To: <479610@nixpkgs.nixlore.dev>
+References: <479610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479806/commits/66ae0afd3befd00ed6a2dfe56b1b45f0248e1223
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479610#issuecomment-3746462546
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm really not sure ofborg is adding value...
+> 
+> I realized we're only running runner tests against latest. Should we also run them for LTS?
 
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index 91177904c71d..09fb0f41470c 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- let
--  version = "2.1.19";
-+  version = "2.1.20";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
--    hash = "sha256-d6FZ7+YVmOZSXwhIcaLCjMjxShvykWGXxAeojp3byNE=";
-+    hash = "sha256-9VRBNbvlPCgdFnDR9kPv0p0vPzcS1NZbo/yuxMkZz5A=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Huh, right, good point. The `forgejo-runner.passthru.tests` pre-date `forgejo-lts`, so that should explain why.
+
+Thanks for following up with a commit for this!
