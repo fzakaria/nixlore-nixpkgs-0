@@ -1,51 +1,27 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 15.0.3 -> 15.0.4
-Date: Tue, 13 Jan 2026 12:45:14 +0000
-Message-ID: <479670.patch.4599f704cd60@nixpkgs.nixlore.dev>
-In-Reply-To: <479670@nixpkgs.nixlore.dev>
-References: <479670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-nixos: 1.0.3 -> 2.1.0; python3Packages.pydocket: add missing dependency
+Date: Tue, 13 Jan 2026 12:48:50 +0000
+Message-ID: <479651.rc2686278234@nixpkgs.nixlore.dev>
+In-Reply-To: <479651.patch.df8f03a5c7e7@nixpkgs.nixlore.dev>
+References: <479651@nixpkgs.nixlore.dev> <479651.patch.df8f03a5c7e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479670/commits/4599f704cd604e4467665277064743e27001cc92
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479651#discussion_r2686278234
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://blog.torproject.org/new-release-tor-browser-1504/
-Corresponding Firefox ESR: https://www.firefox.com/en-US/firefox/140.7.0/releasenotes/
----
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pydocket/default.nix b/pkgs/development/python-modules/pydocket/default.nix
+> @@ -60,6 +60,7 @@ buildPythonPackage (finalAttrs: {
+>      typer
+>      typing-extensions
+>    ]
+> +  ++ fakeredis.optional-dependencies.lua
+>    ++ py-key-value-aio.optional-dependencies.memory;
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index d58506e1fafe..965ea6bc310b 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
- 
--  version = "15.0.3";
-+  version = "15.0.4";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -112,7 +112,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-MVbxV8U1WKT3loM174Zk0QG33qftzr/Ay3w/hbFAF2U=";
-+      hash = "sha256-Te7E+x4Jqr1g65+FdVZmUMYwDz97ZnJqJvJx48RpSt0=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -122,7 +122,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-3IEmpO1ZanAVXiUINhA44hX06J1/9vEJ8T8hQjfnAHY=";
-+      hash = "sha256-Cb7X9QYk1t6u5sjTtDnLWEubliWxpupDfgMKD9PC9VI=";
-     };
-   };
- 
+```suggestion
+  ++ py-key-value-aio.optional-dependencies.memory
+  ++ py-key-value-aio.optional-dependencies.redis;
+```
+https://github.com/chrisguidry/docket/blob/0.16.3/pyproject.toml#L33
