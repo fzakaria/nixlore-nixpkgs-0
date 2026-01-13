@@ -1,17 +1,19 @@
-From: "ghyde" <ghyde@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss/nss_latest: Programs not installing
-Date: Tue, 13 Jan 2026 15:43:17 +0000
-Message-ID: <479445.c3745050243@nixpkgs.nixlore.dev>
-In-Reply-To: <479445@nixpkgs.nixlore.dev>
-References: <479445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Tue, 13 Jan 2026 15:46:46 +0000
+Message-ID: <479368.c3745067824@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479445#issuecomment-3745050243
-X-GitHub-Login: ghyde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3745067824
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Installing `nss.tools` worked.
+> nix-alien also works fine to launch the launcher currently and that method does not fail to auto-update im not sure how you disabled auto updates, there is no option for it as far as im aware and this package broke for me because of an update
 
-When I search for NixOS packages, though, `nss.tools` returns [no results](https://search.nixos.org/packages?channel=25.11&query=nss.tools) for both the `25.11` and `unstable` channels. Is there a way to update the package database so that `nss.tools` is included, and `nss`/`nss_latest` don't include the applications in the "Programs provided" section?
+That seems like a cool tool, but I just tried it with and without nixGL and got a gray window at the end.
+
+The flatpak has worked for me without issues.
