@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "magnouvean" <magnouvean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengothic: 1.0.3010 -> 1.0.3549
-Date: Tue, 13 Jan 2026 09:43:59 +0000
-Message-ID: <476325.merged.1768297439@nixpkgs.nixlore.dev>
-In-Reply-To: <476325@nixpkgs.nixlore.dev>
-References: <476325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: 7.1.0 -> 7.1.1
+Date: Tue, 13 Jan 2026 09:48:11 +0000
+Message-ID: <476277.c3743279660@nixpkgs.nixlore.dev>
+In-Reply-To: <476277@nixpkgs.nixlore.dev>
+References: <476277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476325
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476277#issuecomment-3743279660
+X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f09fe6eff9a7db4bdf8deb68af9e7d1a5151a402.
+Sorry, I don't think I'm allowed to merge this (no permission). It looks good to me though
