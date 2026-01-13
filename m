@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netron: 8.8.0 -> 8.8.2
-Date: Tue, 13 Jan 2026 17:49:23 +0000
-Message-ID: <477167.c3745627875@nixpkgs.nixlore.dev>
-In-Reply-To: <477167@nixpkgs.nixlore.dev>
-References: <477167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops_unstable_minimal: 1.7.0 (2024-02-28) -> 2.0.0 (2025-12-28)
+Date: Tue, 13 Jan 2026 18:26:16 +0000
+Message-ID: <477448.merged.1768328776@nixpkgs.nixlore.dev>
+In-Reply-To: <477448@nixpkgs.nixlore.dev>
+References: <477448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477167#issuecomment-3745627875
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477448
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #479760
+Merged into master as fa66d32ad12523d4841dfab5bb5ae558f3cf11bb.
