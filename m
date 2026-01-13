@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] vencord: 1.13.11 -> 1.13.12
-Date: Tue, 13 Jan 2026 18:24:30 +0000
-Message-ID: <479771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.13.11 -> 1.13.12
+Date: Tue, 13 Jan 2026 18:24:31 +0000
+Message-ID: <479771.patch.b049737a093c@nixpkgs.nixlore.dev>
+In-Reply-To: <479771@nixpkgs.nixlore.dev>
+References: <479771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479771/commits/b049737a093cdbfebd739ad46de9c53e19ce28d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478706.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9b6d3e48388f17874f3b9117961ea2eb49b9ddf3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479771
-base-commit: 2c3e5ec5df46d3aeee2a1da0bfedd74e21f4bf3a
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index dcf85e9b72a3..5dd47ea1f927 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -19,13 +19,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.13.11";
++  version = "1.13.12";
+ 
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PSA1CD5YMDSNrP6JUEfdqSC1fNXXWHKsu5hCXnoXGCA=";
++    hash = "sha256-YRpDcTO0/8Pko8mNbaA4WhsnLpXoL+Pp4CMx40Bcg+A=";
+   };
+ 
+   patches = [ ./fix-deps.patch ];
