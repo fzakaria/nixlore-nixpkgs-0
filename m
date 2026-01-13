@@ -1,31 +1,51 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosql: fix darwin build
-Date: Tue, 13 Jan 2026 13:56:03 +0000
-Message-ID: <479669.rc2686540932@nixpkgs.nixlore.dev>
-In-Reply-To: <479669.rc2686513795@nixpkgs.nixlore.dev>
-References: <479669@nixpkgs.nixlore.dev> <479669.rc2686513795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sembr: init at 0.2.3-unstable-2025-08-03
+Date: Tue, 13 Jan 2026 13:56:12 +0000
+Message-ID: <479632.c3744471560@nixpkgs.nixlore.dev>
+In-Reply-To: <479632@nixpkgs.nixlore.dev>
+References: <479632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479669#discussion_r2686540932
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479632#issuecomment-3744471560
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiosql/default.nix b/pkgs/development/python-modules/aiosql/default.nix
-> @@ -50,6 +51,14 @@ buildPythonPackage rec {
-> [...]
->  
-> +  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Tests that require port binding fail in darwin sandbox
-> +    # port_for.exceptions.PortForException: Can't select a port
-> +    "tests/test_pg8000.py"
-> +    "tests/test_apsycopg3.py"
-> +    "tests/test_psycopg3.py"
-> +  ];
+## `nixpkgs-review` result
 
-Yes, I did. Got different errors though and don't have time to debug:
-```bash
-python3.13-aiosql> E               subprocess.CalledProcessError: Command '['/nix/store/8dqr0i6k6r2cjfgd2r5jyaihbdicqb9c-postgresql-17.7/bin/pg_ctl', 'initdb', '--pgdata', '/nix/var/nix/b/0jgkimpbw23rfzkg3nfq412r29/pytest-of-_nixbld1/pytest-0/pytest-postgresql-postgresql_proc0/data-26482', '-o', '--username=postgres --auth=trust']' returned non-zero exit status 1.
-python3.13-aiosql> /nix/store/48ak878425b9wyrkwd826d2043m3ii36-python3-3.13.11/lib/python3.13/subprocess.py:577: CalledProcessError
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479632`
+Commit: [`a0e27455daa9a68b2dc0b4eb910c56dbe9579409`](https://github.com/NixOS/nixpkgs/commit/a0e27455daa9a68b2dc0b4eb910c56dbe9579409) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0e27455daa9a68b2dc0b4eb910c56dbe9579409..pull/479632/head))
+Merge: [`682da4b75706eb71597bb653548eb2acb2a6d2df`](https://github.com/NixOS/nixpkgs/commit/682da4b75706eb71597bb653548eb2acb2a6d2df)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/20958859511
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sembr
+- python313Packages.sembr.dist
