@@ -1,19 +1,33 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.voip-utils: 0.3.4 -> 0.3.5
-Date: Tue, 13 Jan 2026 23:15:34 +0000
-Message-ID: <479702.r3658278702@nixpkgs.nixlore.dev>
-In-Reply-To: <479702@nixpkgs.nixlore.dev>
-References: <479702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauthy: init at 0.33.4
+Date: Tue, 13 Jan 2026 23:16:06 +0000
+Message-ID: <479769.rc2688420599@nixpkgs.nixlore.dev>
+In-Reply-To: <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
+References: <479769@nixpkgs.nixlore.dev> <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479702#pullrequestreview-3658278702
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479769#discussion_r2688420599
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +      HOME=$(mktemp -d) wasm-pack -v build --out-dir $out/wasm/spow --no-pack --out-name spow --features spow
+> +      HOME=$(mktemp -d) wasm-pack -v build --out-dir $out/wasm/md --no-pack --out-name md --features md
+> +
+> +      runHook postBuild
+> +    '';
+> +
+> +    # Do not run "cargoInstallPostBuildHook"
+> +    installPhase = "true";
 
-LGTM
+This is not documented, but usually you can find a variable that guards a running phase in a setup hook: https://github.com/NixOS/nixpkgs/blob/63f6f2e6e3441b2558403d817c63e8a077b4e21f/pkgs/build-support/rust/hooks/cargo-install-hook.sh#L51.
 
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+```suggestion
+    dontCargoInstall = true;
+```
+
+Can you indicate in the comment the reason for not running this hook?
