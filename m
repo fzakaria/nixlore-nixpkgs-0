@@ -1,36 +1,39 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: avoid deprecated override of pybind11
-Date: Tue, 13 Jan 2026 23:12:50 +0000
-Message-ID: <479764.rc2688415097@nixpkgs.nixlore.dev>
-In-Reply-To: <479764.patch.4d8ab9da2b93@nixpkgs.nixlore.dev>
-References: <479764@nixpkgs.nixlore.dev> <479764.patch.4d8ab9da2b93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauthy: init at 0.33.4
+Date: Tue, 13 Jan 2026 23:14:01 +0000
+Message-ID: <479769.rc2688417059@nixpkgs.nixlore.dev>
+In-Reply-To: <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
+References: <479769@nixpkgs.nixlore.dev> <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479764#discussion_r2688415097
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479769#discussion_r2688417059
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -330,9 +330,11 @@ let
+> diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
+> @@ -0,0 +1,109 @@
 > [...]
-> -      (pybind11.overridePythonAttrs (_: {
-> -        inherit stdenv;
-> -      }))
-> +      (pybind11.override {
-> +        buildPythonPackage = buildPythonPackage.override {
-> +          inherit stdenv;
-> +        };
-> +      })
+> +
+> +  doCheck = false;
+> +
+> +  preBuild = ''
+> +    cp -r ${frontend}/lib/node_modules/frontend/dist/templates/html/ templates/html
+> +    cp -r ${frontend}/lib/node_modules/frontend/dist/static/ static
+> +  '';
+> +
 
-I'd typically override the previous attr, rather than supplying another one from this scope:
-
+An update script would be nice.
 
 ```suggestion
-      (pybind11.override (prev: {
-        buildPythonPackage = prev.buildPythonPackage.override { inherit stdenv; };
-      }))
-```
 
-In practice, they're probably the same. But it's technically possible that someone has an overlay in which `pybind11` receives a different `buildPythonPackage` to this package.
+  passthru = {
+    inherit frontend;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage=frontend"
+      ];
+    };
+  };
+```
