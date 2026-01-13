@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ahmetfurkankavraz" <ahmetfurkankavraz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.13.1 -> 0.9.14.0
-Date: Tue, 13 Jan 2026 07:37:53 +0000
-Message-ID: <479017.merged.1768289873@nixpkgs.nixlore.dev>
-In-Reply-To: <479017@nixpkgs.nixlore.dev>
-References: <479017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge: apply patches for CVE-2025-15279, CVE-2025-15275 and CVE-2025-15269
+Date: Tue, 13 Jan 2026 08:23:53 +0000
+Message-ID: <478695.rc2685363648@nixpkgs.nixlore.dev>
+In-Reply-To: <478695.patch.7a8c7944a666@nixpkgs.nixlore.dev>
+References: <478695@nixpkgs.nixlore.dev> <478695.patch.7a8c7944a666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479017
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478695#discussion_r2685363648
+X-GitHub-Login: ahmetfurkankavraz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d2f3ea3950e091f1d84385b16aca87070bbf36.
+> diff --git a/pkgs/by-name/fo/fontforge/package.nix b/pkgs/by-name/fo/fontforge/package.nix
+> @@ -48,6 +49,21 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      # Provide a Nix-controlled location for the initial `sys.path` entry.
+>      (replaceVars ./set-python-sys-path.patch { python = "${py}/${py.sitePackages}"; })
+> +    (fetchpatch {
+> +      name = "CVE-2025-15279.patch";
+
+Feel free to apply this commit as well 
+https://github.com/fontforge/fontforge/commit/720ea95020c964202928afd2e93b0f5fac11027e
