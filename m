@@ -1,33 +1,59 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextflow: 24.08.0-edge -> 25.10.2
-Date: Tue, 13 Jan 2026 08:56:17 +0000
-Message-ID: <479574.c3742961996@nixpkgs.nixlore.dev>
-In-Reply-To: <479574@nixpkgs.nixlore.dev>
-References: <479574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: move back to a compiled build
+Date: Tue, 13 Jan 2026 08:58:39 +0000
+Message-ID: <479617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3742961996
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479617
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect timing, I wanted to upgrade. l'll test it and get back to you :)
+Bun v1.3.6 fixes the issue of getting a 0 bytes sized binary when compiling within a Nix sandbox on Darwin (see https://github.com/oven-sh/bun/issues/24645). So we're moving back to a compiled build, which simplifies the derivation.
 
-On Tue, Jan 13, 2026, at 9:24 AM, mulatta wrote:
-> *mulatta* left a comment (NixOS/nixpkgs#479574) <https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3742784136>
-> Hi, this is a re-submission of #451971 <https://github.com/NixOS/nixpkgs/pull/451971> which was closed after 3+ months without review (merge conflict).
->
-> The assigned maintainer ***@***.*** <https://github.com/Etjean>) has been unresponsive to both PRs and appears inactive on GitHub. Per maintainer guidelines, I'm requesting review from another committer.
->
-> @apraga <https://github.com/apraga> Would you mind taking a look when you have time?
->
->  • Updates nextflow 24.08.0-edge → 25.10.2
->  • Fixes trace wrapper failure on NixOS (`/bin/bash: No such file or directory`)
->  • Tested on x86_64-linux, CI passed
-> Thank you!
->
-> —
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3742784136>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAG7J72OS65BTCLTURMD5QT4GSTVPAVCNFSM6AAAAACRP66W22VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTONBSG44DIMJTGY>.
-> You are receiving this because you were mentioned.Message ID: ***@***.***>
->
+Tested on `aarch64-darwin`.
+
+Depends on #479613
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479617
+base-commit: 90086ab7de86c9dcadbce33e38ff31d760fd2939
