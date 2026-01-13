@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netron: 8.8.0 -> 8.8.2
-Date: Tue, 13 Jan 2026 12:28:15 +0000
-Message-ID: <477167.merged.1768307295@nixpkgs.nixlore.dev>
-In-Reply-To: <477167@nixpkgs.nixlore.dev>
-References: <477167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops_unstable_minimal: 1.7.0 (2024-02-28) -> 2.0.0 (2025-12-28)
+Date: Tue, 13 Jan 2026 15:10:51 +0000
+Message-ID: <477448.r3656335518@nixpkgs.nixlore.dev>
+In-Reply-To: <477448@nixpkgs.nixlore.dev>
+References: <477448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477167
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477448#pullrequestreview-3656335518
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f24297fafae174c9ba33cc25bb6c95df10beae05.
+Approved.
+
+Reviewed-by: AmineChikhaoui <AmineChikhaoui@users.noreply.github.com>
