@@ -1,17 +1,17 @@
-From: "mb-dbc-dk" <mb-dbc-dk@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.gitpython: 3.1.45 -> 3.1.46
-Date: Tue, 13 Jan 2026 07:06:19 +0000
-Message-ID: <477177.c3742377325@nixpkgs.nixlore.dev>
-In-Reply-To: <477177@nixpkgs.nixlore.dev>
-References: <477177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.beets: use fixed-point arguments
+Date: Tue, 13 Jan 2026 10:10:37 +0000
+Message-ID: <477084.c3743464345@nixpkgs.nixlore.dev>
+In-Reply-To: <477084@nixpkgs.nixlore.dev>
+References: <477084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477177#issuecomment-3742377325
-X-GitHub-Login: mb-dbc-dk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477084#issuecomment-3743464345
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To me - the critical patch is
-https://github.com/gitpython-developers/GitPython/commit/74ff8e5e1cb814fbf3b916111d7181bd6e3f3906 (Support index format v3).
-In 25.11 the git supplied produces v3 indexes, which requires 3.1.46 to read them. So backport to 25.11 should be considered too.
+> Maybe the `pluginOverrides` attr should be removed?
+
+I don't think so. It is still way more comfortable to configure built in plugins via `.override` and not via `.overrideAttrs` or `.overridePythonAttrs` interface. Also that would be a hard API breakage and I'm sure people are using this API.
