@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nixos/opentabletdriver: fix "Daemon is already running"
-Date: Tue, 13 Jan 2026 14:10:26 +0000
-Message-ID: <479695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/opentabletdriver: fix "Daemon is already running"
+Date: Tue, 13 Jan 2026 14:10:27 +0000
+Message-ID: <479695.patch.de6b512764fa@nixpkgs.nixlore.dev>
+In-Reply-To: <479695@nixpkgs.nixlore.dev>
+References: <479695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479695/commits/de6b512764fa0fc61b691573e3b0566112f8c829
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473683.
+This issue was observed after GNOME 48 -> 49 update.
+User creation for gdm was changed, now it starts systemd user
+services.
+This causes issues for OTD and potentially other services, as
+gdm-greeter user starts an OTD process creating a named pipe in /tmp
+that acts as a lock file. When a user logs in, they also start a process
+which exits with "Daemon is already running" and the gdm-greeter started
+process exits.
+Applying upstream patches that improve cleaning up the "lock file"
+doesn't fix this issue, probably because there's not enough time between
+stopping the first and starting the second process.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes https://github.com/NixOS/nixpkgs/issues/469340.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 91d4a15a6b5a6058a2a77f5193f0afde2d373db3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479695
-base-commit: 23d7352e8775037b5a5c8d980379b226d5c541d8
+ nixos/modules/hardware/opentabletdriver.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
+index 592c2575e9a4..01d15244992f 100644
+--- a/nixos/modules/hardware/opentabletdriver.nix
++++ b/nixos/modules/hardware/opentabletdriver.nix
+@@ -60,6 +60,12 @@ in
+ 
+       serviceConfig = {
+         Type = "simple";
++        # workaround for https://github.com/NixOS/nixpkgs/issues/469340
++        ExecStartPre = pkgs.writeShellScript "disable-for-gdm-greeter" ''
++          if [[ "$USER" = "gdm-greeter"* ]]; then
++            exit 1
++          fi
++        '';
+         ExecStart = lib.getExe' cfg.package "otd-daemon";
+         Restart = "on-failure";
+       };
