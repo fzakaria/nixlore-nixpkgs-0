@@ -1,15 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbstluftwm: fix build with GCC 15
-Date: Tue, 13 Jan 2026 15:51:03 +0000
-Message-ID: <478026.c3745088939@nixpkgs.nixlore.dev>
-In-Reply-To: <478026@nixpkgs.nixlore.dev>
-References: <478026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: init at 0.10.1
+Date: Tue, 13 Jan 2026 15:58:45 +0000
+Message-ID: <477753.rc2687043722@nixpkgs.nixlore.dev>
+In-Reply-To: <477753.patch.421c80bdd851@nixpkgs.nixlore.dev>
+References: <477753@nixpkgs.nixlore.dev> <477753.patch.421c80bdd851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478026#issuecomment-3745088939
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477753#discussion_r2687043722
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed the build failure. The problem was that I used `nix-prefetch-url + nix hash convert` to set the hash, but `fetchpatch` leads to different hashes due to some patch-specific processing. That didn't fail my local build as the patch was already in the store.
+> diff --git a/pkgs/by-name/ts/tsgolint/package.nix b/pkgs/by-name/ts/tsgolint/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  findutils,
+> +  applyPatches,
+> +  go,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "tsgolint";
+> +  version = "v0.10.1";
+
+```suggestion
+  version = "0.10.1";
+```
+
+(as pointed out by @bengsparks)
+
+The version attribute must always start with a number.
