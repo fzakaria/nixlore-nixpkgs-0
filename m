@@ -1,79 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.flask-cors: 6.0.1 -> 6.0.2
-Date: Tue, 13 Jan 2026 11:52:35 +0000
-Message-ID: <479649.patch.2620e131cbef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] alerta: 8.5.3 -> 9.0.4
+Date: Tue, 13 Jan 2026 11:52:36 +0000
+Message-ID: <479649.patch.db2d7b468245@nixpkgs.nixlore.dev>
 In-Reply-To: <479649@nixpkgs.nixlore.dev>
 References: <479649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479649/commits/2620e131cbef0c539a28f59d07c7dba07314b7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479649/commits/db2d7b46824586f9e51bf42021c4ca0f3e67bf23
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/corydolphin/flask-cors/compare/6.0.1...6.0.2
-
-Changelog: https://github.com/corydolphin/flask-cors/releases/tag/6.0.2
+Changelog: https://github.com/alerta/alerta/releases/tag/v9.0.4
 ---
- .../python-modules/flask-cors/default.nix     | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ pkgs/by-name/al/alerta/package.nix | 66 +++++++++++++++++++++---------
+ 1 file changed, 46 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
-index 6565d6ed6503..e3dab59ad71e 100644
---- a/pkgs/development/python-modules/flask-cors/default.nix
-+++ b/pkgs/development/python-modules/flask-cors/default.nix
-@@ -12,30 +12,31 @@
-   moto,
+diff --git a/pkgs/by-name/al/alerta/package.nix b/pkgs/by-name/al/alerta/package.nix
+index 5211f0bb37fe..a36418e2f014 100644
+--- a/pkgs/by-name/al/alerta/package.nix
++++ b/pkgs/by-name/al/alerta/package.nix
+@@ -1,36 +1,62 @@
+ {
+   lib,
++  fetchFromGitHub,
+   python3,
+-  fetchPypi,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "flask-cors";
--  version = "6.0.1";
-+  version = "6.0.2";
-   pyproject = true;
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "alerta";
+-  version = "8.5.3";
+-  format = "setuptools";
++  version = "9.0.4";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "corydolphin";
-     repo = "flask-cors";
--    tag = version;
--    hash = "sha256-ySn5o9yDlCYqHozGJ82cPtty/N+EK/NvIynxv9w+hwc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-9WlD5Qd0WiBDrVHf5nT1qAK2gtYavlPnY7qFkiAgxws=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-ePvT2icsgv+io5aDDUr1Zhfodm4wlqh/iqXtNkFhS10=";
++  src = fetchFromGitHub {
++    owner = "alerta";
++    repo = "alerta";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-QK06Iosr4LXYA/WEQWuizLYElWfESPr7pgjkSXOmX4s=";
    };
  
--  build-system = [
--    setuptools
+-  propagatedBuildInputs = with python3.pkgs; [
+-    six
+-    click
+-    requests
+-    requests-hawk
+-    pytz
+-    tabulate
 -  ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0.0.1"' 'version = "${finalAttrs.version}"'
-+  '';
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  doCheck = false;
++  dependencies =
++    with python3.pkgs;
++    [
++      bcrypt
++      blinker
++      cryptography
++      flask
++      flask-compress
++      flask-cors
++      mohawk
++      psycopg2
++      pyjwt
++      pymongo
++      pyparsing
++      python-dateutil
++      pytz
++      pyyaml
++      requests
++      requests-hawk
++      sentry-sdk
++      strenum
++      werkzeug
++    ]
++    ++ sentry-sdk.optional-dependencies.flask;
 +
-+  build-system = [ setuptools ];
++  optional-dependencies = {
++    psycopg2 = with python3.pkgs; [ psycopg2 ];
++    pymongo = with python3.pkgs; [ pymongo ];
++  };
  
-   dependencies = [
-     flask
-     werkzeug
-   ];
+-  disabled = python3.pythonOlder "3.6";
++  # Tests require a mongodb instance
++  doCheck = false;
  
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   passthru.tests = {
-     inherit aiobotocore moto;
-@@ -44,8 +45,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Flask extension adding a decorator for CORS support";
-     homepage = "https://github.com/corydolphin/flask-cors";
--    changelog = "https://github.com/corydolphin/flask-cors/releases/tag/${src.tag}";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/corydolphin/flask-cors/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ nickcao ];
+-    homepage = "https://alerta.io";
+     description = "Alerta Monitoring System command-line interface";
+-    mainProgram = "alerta";
++    homepage = "https://alerta.io";
++    changelog = "https://github.com/alerta/alerta/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
++    maintainers = [ ];
++    mainProgram = "alerta";
    };
 -}
 +})
