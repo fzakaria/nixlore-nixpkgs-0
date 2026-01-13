@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nukdokplex" <nukdokplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codecrafters-cli: 45 -> 46
-Date: Tue, 13 Jan 2026 05:32:02 +0000
-Message-ID: <479545.merged.1768282322@nixpkgs.nixlore.dev>
-In-Reply-To: <479545@nixpkgs.nixlore.dev>
-References: <479545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprdynamicmonitors: init at 1.4.0
+Date: Tue, 13 Jan 2026 05:34:18 +0000
+Message-ID: <479383.rc2684894435@nixpkgs.nixlore.dev>
+In-Reply-To: <479383.rc2682918846@nixpkgs.nixlore.dev>
+References: <479383@nixpkgs.nixlore.dev> <479383.rc2682918846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479383#discussion_r2684894435
+X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cc1118e4abc5295a92908effb59c1ffe951b7f5.
+> diff --git a/pkgs/by-name/hy/hyprdynamicmonitors/package.nix b/pkgs/by-name/hy/hyprdynamicmonitors/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +      --bash <($out/bin/hyprdynamicmonitors completion bash) \
+> +      --fish <($out/bin/hyprdynamicmonitors completion fish) \
+> +      --zsh <($out/bin/hyprdynamicmonitors completion zsh)
+> +  '';
+> +
+> +  meta = {
+> +    description = "Dynamic monitor configuration for Hyprland";
+> +    homepage = "https://fiffeek/hyprdynamicmonitors";
+
+whoops)
