@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: 4.1.6.37-33433 -> 4.1.6.47-33480 for darwin
-Date: Tue, 13 Jan 2026 10:19:23 +0000
-Message-ID: <478661.c3743502015@nixpkgs.nixlore.dev>
-In-Reply-To: <478661@nixpkgs.nixlore.dev>
-References: <478661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
+Date: Tue, 13 Jan 2026 10:20:02 +0000
+Message-ID: <478676.c3743504801@nixpkgs.nixlore.dev>
+In-Reply-To: <478676@nixpkgs.nixlore.dev>
+References: <478676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478661#issuecomment-3743502015
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676#issuecomment-3743504801
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #479631
+@jakob1379 I pushed the change to only add those dependencies on linux (hope you don't mind). `makeWrapper` doesn't need to be added since it's already added by `buildNpmPackage` (https://github.com/nixos/nixpkgs/blob/6f8e366ca463af872b35497cf1a614f7742dbadb/pkgs/build-support/node/build-npm-package/hooks/default.nix#L44).
