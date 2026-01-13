@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlauncher: init at 0-unstable-2025-12-30; maintainers: add reylak
-Date: Tue, 13 Jan 2026 23:37:47 +0000
-Message-ID: <479519.rc2688456910@nixpkgs.nixlore.dev>
-In-Reply-To: <479519.patch.a7d7545a0fbf@nixpkgs.nixlore.dev>
-References: <479519@nixpkgs.nixlore.dev> <479519.patch.a7d7545a0fbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.1 -> 0.5.3
+Date: Tue, 13 Jan 2026 23:37:55 +0000
+Message-ID: <479528.r3658318807@nixpkgs.nixlore.dev>
+In-Reply-To: <479528@nixpkgs.nixlore.dev>
+References: <479528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479519#discussion_r2688456910
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479528#pullrequestreview-3658318807
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlauncher/package.nix b/pkgs/by-name/sq/sqlauncher/package.nix
-> @@ -0,0 +1,51 @@
-> +{
-> +  stdenv,
-> +  fetchFromGitea,
-> +  cmakeMinimal,
-> +  ninja_1_11,
-> +  qt6,
-> +  lib,
-> +  ...
+Approved.
 
-```suggestion
-```
+Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
