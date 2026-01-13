@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librttopo: change src to gitlab mirror
-Date: Tue, 13 Jan 2026 13:01:43 +0000
-Message-ID: <478160.closed.1768309303@nixpkgs.nixlore.dev>
-In-Reply-To: <478160@nixpkgs.nixlore.dev>
-References: <478160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openapi-core: 0.19.5 -> 0.22.0
+Date: Tue, 13 Jan 2026 13:13:08 +0000
+Message-ID: <478462.merged.1768309988@nixpkgs.nixlore.dev>
+In-Reply-To: <478462@nixpkgs.nixlore.dev>
+References: <478462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478160
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478462
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bd9f99f9f598fee65ed501eabd20938352383625.
