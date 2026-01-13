@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.4.0-unstable-2025-12-27 -> 3.4.0-unstable-2026-01-08
-Date: Tue, 13 Jan 2026 19:16:24 +0000
-Message-ID: <479593.c3746011510@nixpkgs.nixlore.dev>
-In-Reply-To: <479593@nixpkgs.nixlore.dev>
-References: <479593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx-gui: 1.0.5 -> 1.0.6
+Date: Tue, 13 Jan 2026 19:16:29 +0000
+Message-ID: <479775.c3746011984@nixpkgs.nixlore.dev>
+In-Reply-To: <479775@nixpkgs.nixlore.dev>
+References: <479775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479593#issuecomment-3746011510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479775#issuecomment-3746011984
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tert0 wants to merge this PR.
+@chewblacka wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,10 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Tert0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Tert0 is a maintainer of all touched packages.
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
