@@ -1,40 +1,51 @@
-From: "Picnoir" <picnoir@alternativebit.fr>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: fix after libvips 8.18.0 bump
-Date: Tue, 13 Jan 2026 16:59:12 +0000
-Message-ID: <479748.patch.119eaa4af4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <479748@nixpkgs.nixlore.dev>
-References: <479748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.31.0 -> 1.32.0
+Date: Tue, 13 Jan 2026 17:00:04 +0000
+Message-ID: <479712.c3745419472@nixpkgs.nixlore.dev>
+In-Reply-To: <479712@nixpkgs.nixlore.dev>
+References: <479712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479748/commits/119eaa4af4ff3e63862b72435393280d9971c4fc
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479712#issuecomment-3745419472
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://git.pleroma.social/pleroma/pleroma/-/issues/3393
+## `nixpkgs-review` result
 
-Fixes https://github.com/NixOS/nixpkgs/issues/474843
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479712`
+Commit: [`6273fa25908166766142f2c3e87e5aa45239e8e4`](https://github.com/NixOS/nixpkgs/commit/6273fa25908166766142f2c3e87e5aa45239e8e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6273fa25908166766142f2c3e87e5aa45239e8e4..pull/479712/head))
+Merge: [`7251aca2c7c5e06e0963b58721c4fb481c00a079`](https://github.com/NixOS/nixpkgs/commit/7251aca2c7c5e06e0963b58721c4fb481c00a079)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20961480633
+
 ---
- pkgs/by-name/pl/pleroma/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pl/pleroma/package.nix b/pkgs/by-name/pl/pleroma/package.nix
-index e9d07ffe1355..0a05709893d2 100644
---- a/pkgs/by-name/pl/pleroma/package.nix
-+++ b/pkgs/by-name/pl/pleroma/package.nix
-@@ -126,6 +126,14 @@ beamPackages.mixRelease rec {
-       syslog = prev.syslog.override { buildPlugins = with beamPackages; [ pc ]; };
- 
-       vix = prev.vix.override {
-+        # TOREMOVE override when upstream bumps the dependency. See
-+        # https://git.pleroma.social/pleroma/pleroma/-/issues/3393
-+        src = fetchFromGitHub {
-+          owner = "akash-akya";
-+          repo = "vix";
-+          tag = "v0.36.0";
-+          hash = "sha256-14gqzu5TBbgrqCU4+qz0jWCK6Ar5JvmKKLcfgz5BHtw=";
-+        };
-         nativeBuildInputs = [ pkg-config ];
-         buildInputs = [
-           vips
+  :white_check_mark: 1 package built:
+
+- meilisearch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- meilisearch
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- meilisearch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- meilisearch
