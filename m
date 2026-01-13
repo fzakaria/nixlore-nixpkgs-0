@@ -1,41 +1,89 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "senorsmile" <senorsmile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix: 1.9.1 -> 1.10.1
-Date: Tue, 13 Jan 2026 20:52:59 +0000
-Message-ID: <479808.patch.7a83629c3a90@nixpkgs.nixlore.dev>
-In-Reply-To: <479808@nixpkgs.nixlore.dev>
-References: <479808@nixpkgs.nixlore.dev>
+Subject: gdm.autoSuspend = false does not disable suspending
+Date: Tue, 13 Jan 2026 20:55:35 +0000
+Message-ID: <479809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479808/commits/7a83629c3a90e1130f995edeffd64e45ff210001
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479809
+X-GitHub-Login: senorsmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cachix/cachix/releases/tag/v1.10.1
+### Nixpkgs version
 
-Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>
+- Stable (25.11)
+
+### Describe the bug
+
+The option `services.displayManager.gdm.autoSuspend` should disable GDM from suspending the system.  However, it seems to have no effect. 
+
+I believe it used to work in 25.05.  
+
+This seems to be a recurrence of https://github.com/NixOS/nixpkgs/issues/100390.  
+
+### Steps to reproduce
+
+Enable GDM:
+```
+services.displayManager.gdm.enable = true;
+```
+
+Disable auto suspend:
+```
+services.displayManager.gdm.autoSuspend
+```
+
+Do not log in. 
+Just wait at the GDM login screen for some time (30 minutes?) and verify the machine suspends.  
+
+### Expected behaviour
+
+Being at the GDM login screen does NOT suspend the system. 
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 25.11 (Xantusia), 25.11.20251229.89dbf01`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(ssmiley): `""`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/y3p1ygj2s5z3q2rs06adfbpgr5jz8yfj-rv4z0vd7v0pkadinxd1c1xmd4b850ldr-source`
+```
+
+### Notify maintainers
+
+@NixOS/gnome
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fa83e22bb9d0..ec6e1a1a7cd7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3907,13 +3907,13 @@ with haskellLib;
- # Manually maintained
- // (
-   let
--    version = "1.9.1";
-+    version = "1.10.1";
- 
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
-       tag = "v${version}";
--      hash = "sha256-IwnNtbNVrlZIHh7h4Wz6VP0Furxg9Hh0ycighvL5cZc=";
-+      hash = "sha256-kNwoplCrqAymyFIzoR1rpEj0I1Ass+wuP8YsVS61630=";
-     };
-   in
-   {
+GitHub: https://github.com/NixOS/nixpkgs/issues/479809
