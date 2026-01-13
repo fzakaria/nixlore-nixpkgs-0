@@ -1,23 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Tue, 13 Jan 2026 06:06:56 +0000
-Message-ID: <479022.rc2684964637@nixpkgs.nixlore.dev>
-In-Reply-To: <479022.rc2683966569@nixpkgs.nixlore.dev>
-References: <479022@nixpkgs.nixlore.dev> <479022.rc2683966569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-chickadee: ensure `chickadee` binary can resolve dynamic libaries via `LD_LIBARY_PATH`
+Date: Tue, 13 Jan 2026 06:19:26 +0000
+Message-ID: <478696.r3654035159@nixpkgs.nixlore.dev>
+In-Reply-To: <478696@nixpkgs.nixlore.dev>
+References: <478696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#discussion_r2684964637
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478696#pullrequestreview-3654035159
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
-> @@ -117,6 +123,10 @@ in
->        requires = lib.optional cfg.database.createLocally "postgresql.target";
->        after = lib.optional cfg.database.createLocally "postgresql.target";
->        environment = lib.filterAttrs (_: v: v != null) cfg.settings;
-> +      preStart = ''
-> +        "${pkgs.coreutils}/bin/rm" -rf /var/lib/homebox/tmp
+Approved.
 
-They aren't needed as long as `${pkgs.coreutils}` contains no space. I use quotes to say I don't want word splitting to happen. (I know tons of things will break if `${pkgs.coreutils}` starts containing a space, but at least not this code.)
+Reviewed-by: pancaek <pancaek@users.noreply.github.com>
