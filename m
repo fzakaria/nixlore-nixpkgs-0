@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtrace: 4.0.28-1 -> 4.0.29-1
-Date: Tue, 13 Jan 2026 08:20:30 +0000
-Message-ID: <479612.patch.a684c1b7f99f@nixpkgs.nixlore.dev>
-In-Reply-To: <479612@nixpkgs.nixlore.dev>
-References: <479612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.15 -> 1.12.16
+Date: Tue, 13 Jan 2026 08:22:32 +0000
+Message-ID: <479611.c3742769551@nixpkgs.nixlore.dev>
+In-Reply-To: <479611@nixpkgs.nixlore.dev>
+References: <479611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479612/commits/a684c1b7f99ff645f8d501f029b3d370d9747463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479611#issuecomment-3742769551
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libtrace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libtrace/package.nix b/pkgs/by-name/li/libtrace/package.nix
-index 700f98edf0f7..33dc67f8f6ab 100644
---- a/pkgs/by-name/li/libtrace/package.nix
-+++ b/pkgs/by-name/li/libtrace/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtrace";
--  version = "4.0.28-1";
-+  version = "4.0.29-1";
- 
-   src = fetchFromGitHub {
-     owner = "LibtraceTeam";
-     repo = "libtrace";
-     tag = finalAttrs.version;
--    hash = "sha256-impZrZOOORsQaUz04pkCXGxJkXGaCBcJD390hm74peA=";
-+    hash = "sha256-Gt7mGs1/ltVRON5mmltDI6ukZ+LquTnUSFF/QHG9ocI=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479611 --package nixosTests.sing-box --package sing-box`
+Commit: `9a3a44d5531523d22af3a740063487fe0fbf9b00`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
