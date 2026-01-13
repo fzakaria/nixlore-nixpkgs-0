@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: set gl_cv_clean_version_stddef=yes on cygwin
-Date: Tue, 13 Jan 2026 17:35:08 +0000
-Message-ID: <468206.c3745573883@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 19:24:58 +0000
+Message-ID: <468206.r3657509727@nixpkgs.nixlore.dev>
 In-Reply-To: <468206@nixpkgs.nixlore.dev>
 References: <468206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468206#issuecomment-3745573883
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468206#pullrequestreview-3657509727
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 This is one of the last things required for #475998.  Any thoughts on my last comment?
+Approved.
+
+This a hack, but it is also a temporary one. So I can live it with. Cygwin must ship! (And other platforms are not affected.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
