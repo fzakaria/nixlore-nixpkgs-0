@@ -1,19 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.71.4 -> 3.72.0
-Date: Tue, 13 Jan 2026 20:47:23 +0000
-Message-ID: <479757.r3657883250@nixpkgs.nixlore.dev>
-In-Reply-To: <479757@nixpkgs.nixlore.dev>
-References: <479757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store-frontend: 2.15.87 -> 2.15.94
+Date: Tue, 13 Jan 2026 20:51:09 +0000
+Message-ID: <479802.r3657894390@nixpkgs.nixlore.dev>
+In-Reply-To: <479802@nixpkgs.nixlore.dev>
+References: <479802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479757#pullrequestreview-3657883250
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479802#pullrequestreview-3657894390
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested with `nixpkgs-review pr 479757`. Builds and runs correctly.
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
