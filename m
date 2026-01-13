@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox, thunderbird: enable LTO on Darwin
-Date: Mon, 12 Jan 2026 08:34:24 +0000
-Message-ID: <457369.r3649623613@nixpkgs.nixlore.dev>
-In-Reply-To: <457369@nixpkgs.nixlore.dev>
-References: <457369@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: onetbb
+Date: Tue, 13 Jan 2026 08:59:59 +0000
+Message-ID: <457225.closed.1768294799@nixpkgs.nixlore.dev>
+In-Reply-To: <457225@nixpkgs.nixlore.dev>
+References: <457225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457369#pullrequestreview-3649623613
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457225
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.  (I'm relying on you that it works on darwin.)
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Closed.
