@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reversal-icon-theme: 0-unstable-2023-05-13 -> 0-unstable-2025-11-14
-Date: Tue, 13 Jan 2026 21:32:18 +0000
-Message-ID: <479393.merged.1768339938@nixpkgs.nixlore.dev>
-In-Reply-To: <479393@nixpkgs.nixlore.dev>
-References: <479393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.22.5 -> 0.24.4 and use `ripgrep` from nixpkgs
+Date: Tue, 13 Jan 2026 21:33:36 +0000
+Message-ID: <479314.r3658027072@nixpkgs.nixlore.dev>
+In-Reply-To: <479314@nixpkgs.nixlore.dev>
+References: <479314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479393
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314#pullrequestreview-3658027072
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9604eb9ce9a2efe9e88b758472f3f1f9967f79ef.
+Approved.
+
+Tested with `nixpkgs-review pr 479314`. Builds correctly and properly uses nixpkgs ripgrep.
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
