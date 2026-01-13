@@ -1,55 +1,71 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: fix loading of spatialite extension
-Date: Tue, 13 Jan 2026 11:44:31 +0000
-Message-ID: <479646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: fix loading of spatialite extension
+Date: Tue, 13 Jan 2026 11:44:32 +0000
+Message-ID: <479646.patch.ec9976d429bf@nixpkgs.nixlore.dev>
+In-Reply-To: <479646@nixpkgs.nixlore.dev>
+References: <479646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479646/commits/ec9976d429bf539c0cbecc29990fc6594adb836f
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add fix applied in upstream QGIS in https://github.com/qgis/QGIS/pull/64500 . Upstream issue https://github.com/qgis/QGIS/issues/64268 .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add fix applied in upstream QGIS in
+https://github.com/qgis/QGIS/pull/64500
 ---
+ pkgs/applications/gis/qgis/spatialite-path.patch | 14 ++++++++++++++
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix     |  3 +++
+ pkgs/applications/gis/qgis/unwrapped.nix         |  3 +++
+ 3 files changed, 20 insertions(+)
+ create mode 100644 pkgs/applications/gis/qgis/spatialite-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479646
-base-commit: 96fc8eb10f82339a466c7e5eac3243a77f58ab1c
+diff --git a/pkgs/applications/gis/qgis/spatialite-path.patch b/pkgs/applications/gis/qgis/spatialite-path.patch
+new file mode 100644
+index 000000000000..cdfd0b8cef83
+--- /dev/null
++++ b/pkgs/applications/gis/qgis/spatialite-path.patch
+@@ -0,0 +1,14 @@
++diff --git a/python/utils.py b/python/utils.py
++index 1234567890..abcdef1234 100644
++--- a/python/utils.py
+++++ b/python/utils.py
++@@ -938,6 +938,7 @@ def spatialite_connect(*args, **kwargs):
++     con = sqlite3.dbapi2.connect(*args, **kwargs)
++     con.enable_load_extension(True)
++     cur = con.cursor()
++     libs = [
+++        ("@spatialiteLib@", "sqlite3_modspatialite_init"),
++         # SpatiaLite >= 4.2 and Sqlite >= 3.7.17, should work on all platforms
++         ("mod_spatialite", "sqlite3_modspatialite_init"),
++         # SpatiaLite >= 4.2 and Sqlite < 3.7.17 (Travis)
++         ("mod_spatialite.so", "sqlite3_modspatialite_init"),
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 55d106ec4730..c0154e2e1bf7 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -146,6 +146,9 @@ mkDerivation rec {
+       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+     })
++    (replaceVars ./spatialite-path.patch {
++      spatialiteLib = "${libspatialite}/lib/mod_spatialite.so";
++    })
+   ];
+ 
+   # Add path to Qt platform plugins
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 85ae38bb6f1c..33b9068361b4 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -150,6 +150,9 @@ mkDerivation rec {
+       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+     })
++    (replaceVars ./spatialite-path.patch {
++      spatialiteLib = "${libspatialite}/lib/mod_spatialite.so";
++    })
+   ];
+ 
+   # Add path to Qt platform plugins
