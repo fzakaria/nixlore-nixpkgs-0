@@ -1,21 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "n3tshift" <n3tshift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: add Language setting
-Date: Tue, 13 Jan 2026 19:16:51 +0000
-Message-ID: <479753.c3746014003@nixpkgs.nixlore.dev>
-In-Reply-To: <479753@nixpkgs.nixlore.dev>
-References: <479753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: compile and install contrib GTK3 askpass
+Date: Tue, 13 Jan 2026 19:17:06 +0000
+Message-ID: <479786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479753#issuecomment-3746014003
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479786
+X-GitHub-Login: n3tshift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be a lot nicer and prettier to have the option of an override in the signal-desktop package itself, though. Plus maintaining this should honestly be no effort and I'd be happy to take care of that should any issues arise.
+initially done as a separate package on https://github.com/NixOS/nixpkgs/pull/478773
 
-Such option could be added to basically any package that supports multiple languages, I don't see why Signal is special.
+main reasoning for the change is:
 
-As it's currently written, the override also requires the end user to rebuild the asar file which is wasteful. We would have to split the recipe into `signal-desktop-unwrapped` and the wrapper so that users with this override could benefit from cache.
+1. it uses the official openssh (contrib) sources;
+2. the package uses the contrib `ssh-copy-id` too;
+3. doesn't rely on 3rd-party github projects;
+4. looks more modern than the likes of x11_ssh_askpass;
+5. other distros such as alpine provide it as well
 
-In my opinion, this is too niche and there are other solutions that more easily scale beyond a single package. I'm opposed to this change but if others think it's useful then I won't block this.
+still in the process of learning so not sure if this is the right approach of tackling this, but works in my box
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479786
+base-commit: 96755e02b965cef5033300fe7f3ad4cb847b0d6f
