@@ -1,17 +1,26 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
-Date: Tue, 13 Jan 2026 20:22:30 +0000
-Message-ID: <435964.r3657788053@nixpkgs.nixlore.dev>
-In-Reply-To: <435964@nixpkgs.nixlore.dev>
-References: <435964@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 20:31:17 +0000
+Message-ID: <435964.rc2688033130@nixpkgs.nixlore.dev>
+In-Reply-To: <435964.rc2687994253@nixpkgs.nixlore.dev>
+References: <435964@nixpkgs.nixlore.dev> <435964.rc2687994253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#pullrequestreview-3657788053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#discussion_r2688033130
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally LGTM
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -144,6 +144,7 @@
+>  
+>  - `mpv-unwrapped.scripts` and `mpv-unwrapped.wrapper` have been removed. Please use `mpvScripts` and `mpv.override` accordingly.
+>  
+> +- `fetchFromSavannah` fetcher is now deprecated and using it will give a warning. It is expected to be fully removed in a future release if the snapshotting support is not restored.
 
-I think the commits organization can be improve.  Currently the removal of manual section and the changes of redirection are in separated commits, which is not atomic.  IMHO, just 1 commit is enough.
+In addition, according to the [Savannah admin][1], cgit snapshot does not produce reproducible tarballs.  If that is true, we should not restore fetchFromSavannah even  if cgit snapshot is re-enabled in the future.
+
+> tarballs from cgit snapshots don't have consistent checksums
+
+[1]: https://lists.gnu.org/archive/html/savannah-hackers/2025-12/msg00014.html
