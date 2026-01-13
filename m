@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "karol-broda" <karol-broda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.acunetix: drop
-Date: Tue, 13 Jan 2026 09:24:58 +0000
-Message-ID: <479543.c3743142014@nixpkgs.nixlore.dev>
-In-Reply-To: <479543@nixpkgs.nixlore.dev>
-References: <479543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Tue, 13 Jan 2026 09:36:32 +0000
+Message-ID: <479368.c3743201164@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479543#issuecomment-3743142014
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3743201164
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> upstream was archived:
-
-2 days ago...
-
-> no package depend on it
-
-That's the case for a lot of Python clients/wrapper.
-
-There is no alternative client in Python available for Acunetix in Nixpkgs.
+yea waiting until release makes sense, ngl just so hyped to finally play this
