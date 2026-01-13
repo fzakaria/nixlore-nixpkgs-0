@@ -1,39 +1,34 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauthy: init at 0.33.4
-Date: Tue, 13 Jan 2026 23:14:01 +0000
-Message-ID: <479769.rc2688417059@nixpkgs.nixlore.dev>
-In-Reply-To: <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
-References: <479769@nixpkgs.nixlore.dev> <479769.patch.43ad34a7d152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gilknocker: disable broken tests (python 3.14 fix)
+Date: Tue, 13 Jan 2026 23:14:50 +0000
+Message-ID: <479854.c3746976330@nixpkgs.nixlore.dev>
+In-Reply-To: <479854@nixpkgs.nixlore.dev>
+References: <479854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479769#discussion_r2688417059
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479854#issuecomment-3746976330
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +
-> +  doCheck = false;
-> +
-> +  preBuild = ''
-> +    cp -r ${frontend}/lib/node_modules/frontend/dist/templates/html/ templates/html
-> +    cp -r ${frontend}/lib/node_modules/frontend/dist/static/ static
-> +  '';
-> +
+## `nixpkgs-review` result
 
-An update script would be nice.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
+Command: `nixpkgs-review pr 479854`
+Commit: `e10634f89b3b187333791069c6e462d2e8a216ac`
 
-  passthru = {
-    inherit frontend;
-    updateScript = nix-update-script {
-      extraArgs = [
-        "--subpackage=frontend"
-      ];
-    };
-  };
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.gilknocker
+- python313Packages.gilknocker.dist
+- python314Packages.coiled
+- python314Packages.coiled.dist
+- python314Packages.gilknocker
+- python314Packages.gilknocker.dist
