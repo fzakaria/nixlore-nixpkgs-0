@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "poyo86" <poyo86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares: 146 -> 147
-Date: Tue, 13 Jan 2026 11:06:12 +0000
-Message-ID: <473568.merged.1768302372@nixpkgs.nixlore.dev>
-In-Reply-To: <473568@nixpkgs.nixlore.dev>
-References: <473568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualgamepad-pc: init at 0.4.1
+Date: Tue, 13 Jan 2026 11:37:47 +0000
+Message-ID: <473749.rc2686024851@nixpkgs.nixlore.dev>
+In-Reply-To: <473749.rc2684938997@nixpkgs.nixlore.dev>
+References: <473749@nixpkgs.nixlore.dev> <473749.rc2684938997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473568
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473749#discussion_r2686024851
+X-GitHub-Login: poyo86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b61eca130c64b16f629ce33b5cbb623f730266bc.
+> diff --git a/pkgs/by-name/vi/virtualgamepad-pc/package.nix b/pkgs/by-name/vi/virtualgamepad-pc/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  };
+> +
+> +  VGP_Data_Exchange = fetchFromGitHub {
+> +    owner = "kitswas";
+> +    repo = "VGP_Data_Exchange";
+> +    rev = "3b1496d03f841b229741b5b4eb6e127ef88ad8a3";
+> +    hash = "sha256-NW6HbDzBDoQ6MwN749imgmqZhtHC/QpQ9kL03H8tF5U=";
+> +  };
+
+This change breaks line 56:
+`ln -s ${finalAttrs.VGP_Data_Exchange}/* source/VGP_Data_Exchange`
+`error: attribute 'VGP_Data_Exchange' missing`
+How could I fix it?
