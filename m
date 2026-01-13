@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.374 -> 0.0.380
-Date: Tue, 13 Jan 2026 21:12:14 +0000
-Message-ID: <479615.merged.1768338734@nixpkgs.nixlore.dev>
-In-Reply-To: <479615@nixpkgs.nixlore.dev>
-References: <479615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.20.65 -> 2.20.75
+Date: Tue, 13 Jan 2026 21:13:09 +0000
+Message-ID: <479816.merged.1768338789@nixpkgs.nixlore.dev>
+In-Reply-To: <479816@nixpkgs.nixlore.dev>
+References: <479816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479816
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22a19f93192fc69b81c4c0380ac19a6440c95f77.
+Merged into release-25.11 as 414f3b7a373e7c4e44e4b8d474e3b3a8678b00b2.
