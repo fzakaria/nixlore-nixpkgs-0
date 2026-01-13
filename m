@@ -1,51 +1,55 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networking-interfaces: stop installing wireless packages
-Date: Tue, 13 Jan 2026 09:31:54 +0000
-Message-ID: <479623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networking-interfaces: stop installing wireless packages
+Date: Tue, 13 Jan 2026 09:31:55 +0000
+Message-ID: <479623.patch.ad69c9b28c01@nixpkgs.nixlore.dev>
+In-Reply-To: <479623@nixpkgs.nixlore.dev>
+References: <479623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479623/commits/ad69c9b28c01a89d15f38c866cad7dbc3445d8ec
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iw and wirelesstools (iwconfig, iwlist, etc.) are not required by networking.wireless and rarely used manually, so they should not be installed by default.
-
-## Things done
-
-- [x] Built manual with `nix build -f nixos/release.nix manual.x86_64-linux`
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+iw and wirelesstools (iwconfig, iwlist, etc.) are not required by
+networking.wireless and rarely used manually, so they should not be
+installed by default.
 ---
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
+ nixos/modules/tasks/network-interfaces.nix        | 8 ++------
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc: @SuperSandro2000
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479623
-base-commit: 184ca6e55f54c1d947dd12dad3d5df14fae4c125
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 00d22c04cd1e..e887a559092c 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -46,6 +46,8 @@
+ 
+ - `services.tandoor-recipes` now uses a sub-directory for media files by default starting with `26.05`. Existing setups should move media files out of the data directory and adjust `services.tandoor-recipes.extraConfig.MEDIA_ROOT` accordingly. See [Migrating media files for pre 26.05 installations](#module-services-tandoor-recipes-migrating-media).
+ 
++- The packages `iw` and `wirelesstools` (`iwconfig`, `iwlist`, etc.) are no longer installed implicitly if wireless networking has been enabled.
++
+ - `services.kubernetes.addons.dns.coredns` has been renamed to `services.kubernetes.addons.dns.corednsImage` and now expects a
+ package instead of attrs. Now, by default, nixpkgs.coredns in conjunction with dockerTools.buildImage is used, instead
+ of pulling the upstream container image from Docker Hub. If you want the old behavior, you can set:
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 2a6d00296303..933fbce6a6b3 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1769,13 +1769,9 @@ in
+ 
+     environment.corePackages = [
+       pkgs.host
+-      pkgs.hostname-debian
++      pkgs.hostname
+       pkgs.iproute2
+-      pkgs.iputils
+-    ]
+-    ++ optionals config.networking.wireless.enable [
+-      pkgs.wirelesstools # FIXME: obsolete?
+-      pkgs.iw
++      pkgs.iputils # ping
+     ]
+     ++ bridgeStp;
+ 
