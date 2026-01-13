@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] botan3: cleanup
-Date: Tue, 13 Jan 2026 09:41:46 +0000
-Message-ID: <479386.merged.1768297306@nixpkgs.nixlore.dev>
-In-Reply-To: <479386@nixpkgs.nixlore.dev>
-References: <479386@nixpkgs.nixlore.dev>
+Subject: Re: grayjay: confirm update url can/should pin `refs/tags/v10`
+Date: Tue, 13 Jan 2026 09:46:21 +0000
+Message-ID: <479321.c3743266774@nixpkgs.nixlore.dev>
+In-Reply-To: <479321@nixpkgs.nixlore.dev>
+References: <479321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479386
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479321#issuecomment-3743266774
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5d308b163042166ca53ad26a5c103fd5ddee81f.
+Thanks for double checking 🙂
