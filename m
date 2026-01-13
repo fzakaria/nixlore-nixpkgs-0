@@ -1,55 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shot-scraper: 1.8 -> 1.9
-Date: Tue, 13 Jan 2026 20:10:22 +0000
-Message-ID: <479800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shot-scraper: 1.8 -> 1.9
+Date: Tue, 13 Jan 2026 20:10:23 +0000
+Message-ID: <479800.patch.e00c738186c0@nixpkgs.nixlore.dev>
+In-Reply-To: <479800@nixpkgs.nixlore.dev>
+References: <479800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479800/commits/e00c738186c0108f917e35092df3ab2b95b5504e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/simonw/shot-scraper/releases/tag/1.9
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sh/shot-scraper/package.nix | 25 ++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479800
-base-commit: 36d230276f1561f67087abf0804e9ea9e29f0184
+diff --git a/pkgs/by-name/sh/shot-scraper/package.nix b/pkgs/by-name/sh/shot-scraper/package.nix
+index 5052334b68ed..d8be38b4bca6 100644
+--- a/pkgs/by-name/sh/shot-scraper/package.nix
++++ b/pkgs/by-name/sh/shot-scraper/package.nix
+@@ -4,21 +4,24 @@
+   fetchFromGitHub,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "shot-scraper";
+-  version = "1.8";
++  version = "1.9";
+   pyproject = true;
+ 
+-  disabled = python3.pkgs.pythonOlder "3.6";
+-
+   src = fetchFromGitHub {
+     owner = "simonw";
+     repo = "shot-scraper";
+-    tag = version;
+-    hash = "sha256-CSV9HOqVMHI/L+jyMTdaDyc6ACyGIkG/mmcyRza6EjQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-HIiUZZz2/EqTdaCtiaqVaJfbRwkoYL8H6XHaIYP0R6M=";
+   };
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.18,<0.10.0" "uv_build"
++  '';
++
++  build-system = with python3.pkgs; [ uv-build ];
+ 
+   dependencies = with python3.pkgs; [
+     click
+@@ -30,16 +33,14 @@ python3.pkgs.buildPythonApplication rec {
+   # skip tests due to network access
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "shot_scraper"
+-  ];
++  pythonImportsCheck = [ "shot_scraper" ];
+ 
+   meta = {
+     description = "Command-line utility for taking automated screenshots of websites";
+     homepage = "https://github.com/simonw/shot-scraper";
+-    changelog = "https://github.com/simonw/shot-scraper/releases/tag/${src.tag}";
++    changelog = "https://github.com/simonw/shot-scraper/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ techknowlogick ];
+     mainProgram = "shot-scraper";
+   };
+-}
++})
