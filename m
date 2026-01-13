@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.228.0 -> 2.229.0
-Date: Tue, 13 Jan 2026 03:12:40 +0000
-Message-ID: <479515.merged.1768273960@nixpkgs.nixlore.dev>
-In-Reply-To: <479515@nixpkgs.nixlore.dev>
-References: <479515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] various: move to `pkgs/by-name`
+Date: Tue, 13 Jan 2026 03:15:42 +0000
+Message-ID: <479415.c3741643197@nixpkgs.nixlore.dev>
+In-Reply-To: <479415@nixpkgs.nixlore.dev>
+References: <479415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479415#issuecomment-3741643197
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99f776f8162242d0aeed4402451a59a277b72445.
+You got the reason. I'd skip those two.
