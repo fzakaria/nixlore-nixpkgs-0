@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.20.75 -> 2.20.83
-Date: Tue, 13 Jan 2026 21:25:22 +0000
-Message-ID: <479821.merged.1768339522@nixpkgs.nixlore.dev>
-In-Reply-To: <479821@nixpkgs.nixlore.dev>
-References: <479821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.71.3 -> 1.71.4
+Date: Tue, 13 Jan 2026 21:26:33 +0000
+Message-ID: <479619.r3658005619@nixpkgs.nixlore.dev>
+In-Reply-To: <479619@nixpkgs.nixlore.dev>
+References: <479619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479619#pullrequestreview-3658005619
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 26fcaf5fe405ed1a9da578824d55d977f616f47c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
