@@ -1,69 +1,74 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydocket: 0.16.3 -> 0.16.6
-Date: Tue, 13 Jan 2026 13:01:30 +0000
-Message-ID: <479675.patch.98df4e87ccbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.fastmcp: 2.14.2 -> 2.14.3
+Date: Tue, 13 Jan 2026 13:01:31 +0000
+Message-ID: <479675.patch.fcad375828a5@nixpkgs.nixlore.dev>
 In-Reply-To: <479675@nixpkgs.nixlore.dev>
 References: <479675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479675/commits/98df4e87ccbeb75c92cea0820b7d7867809c6f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479675/commits/fcad375828a5b0cc5d1af2eae1c1269033793e87
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chrisguidry/docket/compare/0.16.3...0.16.6
+Diff: https://github.com/jlowin/fastmcp/compare/v2.14.2...v2.14.3
 
-Changelog: https://github.com/chrisguidry/docket/releases/tag/0.16.6
+Changelog: https://github.com/jlowin/fastmcp/releases/tag/v2.14.3
 ---
- pkgs/development/python-modules/pydocket/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/fastmcp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydocket/default.nix b/pkgs/development/python-modules/pydocket/default.nix
-index ba6b1ecceceb..f8cce754991b 100644
---- a/pkgs/development/python-modules/pydocket/default.nix
-+++ b/pkgs/development/python-modules/pydocket/default.nix
-@@ -9,7 +9,6 @@
+diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+index 150744345889..088cee19b054 100644
+--- a/pkgs/development/python-modules/fastmcp/default.nix
++++ b/pkgs/development/python-modules/fastmcp/default.nix
+@@ -10,6 +10,7 @@
+   uv-dynamic-versioning,
  
    # dependencies
-   cloudpickle,
--  exceptiongroup,
-   fakeredis,
-   opentelemetry-api,
-   opentelemetry-exporter-prometheus,
-@@ -25,14 +24,14 @@
++  anthropic,
+   authlib,
+   cyclopts,
+   exceptiongroup,
+@@ -29,7 +30,6 @@
+   websockets,
+ 
+   # tests
+-  anthropic,
+   dirty-equals,
+   email-validator,
+   fastapi,
+@@ -45,14 +45,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pydocket";
--  version = "0.16.3";
-+  version = "0.16.6";
+   pname = "fastmcp";
+-  version = "2.14.2";
++  version = "2.14.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "chrisguidry";
-     repo = "docket";
-     tag = finalAttrs.version;
--    hash = "sha256-DNq+PUbh6SfazxkM7tbjEOXbh1VSJPM3jEkgn64XQ5g=";
-+    hash = "sha256-elndLtFcPpXPSOCsXdmvspbTJoRBEjkPegkkk0bw2xw=";
+     owner = "jlowin";
+     repo = "fastmcp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JqDsHmhuRom4CPmQd0sMaBtgypHDtwVJ4I3fnOLjnd8=";
++    hash = "sha256-vlwS4gpKMkmHh5Yr09ZMNFzpiEKjzJoJJNN3KxSBn3g=";
    };
  
    build-system = [
-@@ -47,7 +46,6 @@ buildPythonPackage (finalAttrs: {
+@@ -84,6 +84,7 @@ buildPythonPackage (finalAttrs: {
+   ++ pydantic.optional-dependencies.email;
+ 
+   optional-dependencies = {
++    anthropic = [ anthropic ];
+     openai = [ openai ];
+   };
+ 
+@@ -94,7 +95,6 @@ buildPythonPackage (finalAttrs: {
    ];
-   dependencies = [
-     cloudpickle
--    exceptiongroup
-     fakeredis
-     opentelemetry-api
-     opentelemetry-exporter-prometheus
-@@ -60,7 +58,9 @@ buildPythonPackage (finalAttrs: {
-     typer
-     typing-extensions
-   ]
--  ++ py-key-value-aio.optional-dependencies.memory;
-+  ++ fakeredis.optional-dependencies.lua
-+  ++ py-key-value-aio.optional-dependencies.memory
-+  ++ py-key-value-aio.optional-dependencies.redis;
  
-   pythonImportsCheck = [ "docket" ];
- 
+   nativeCheckInputs = [
+-    anthropic
+     dirty-equals
+     email-validator
+     fastapi
