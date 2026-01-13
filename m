@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc-qt: tell gitUpdater to ignore master
-Date: Tue, 13 Jan 2026 21:03:39 +0000
-Message-ID: <479327.merged.1768338219@nixpkgs.nixlore.dev>
-In-Reply-To: <479327@nixpkgs.nixlore.dev>
-References: <479327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newcomputermodern: 7.1.0 -> 7.1.1
+Date: Tue, 13 Jan 2026 21:04:03 +0000
+Message-ID: <479548.merged.1768338243@nixpkgs.nixlore.dev>
+In-Reply-To: <479548@nixpkgs.nixlore.dev>
+References: <479548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479327
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479548
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4dedafc373370eeccef9973f85657d16338bbe9.
+Merged into master as b4123c1d4584db1f8e0479038fc2efdba0095fbe.
