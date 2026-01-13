@@ -1,19 +1,27 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] botan3: cleanup
-Date: Tue, 13 Jan 2026 08:40:10 +0000
-Message-ID: <479386.r3654574658@nixpkgs.nixlore.dev>
-In-Reply-To: <479386@nixpkgs.nixlore.dev>
-References: <479386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Tue, 13 Jan 2026 08:48:06 +0000
+Message-ID: <479132.rc2685449707@nixpkgs.nixlore.dev>
+In-Reply-To: <479132@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479386#pullrequestreview-3654574658
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2685449707
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -35,24 +36,20 @@ let
+> [...]
+> -        --filter=./packages/opencode \
+> -        --force \
+> +        --os="*" \
+>          --frozen-lockfile \
+>          --ignore-scripts \
+>          --no-progress \
+> -        --os="*" \
+> -        --production
 
-LGTM
-
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+Do you really need dev dependencies?
