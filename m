@@ -1,109 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: move back to a compiled build
-Date: Tue, 13 Jan 2026 10:29:23 +0000
-Message-ID: <479617.c3743543285@nixpkgs.nixlore.dev>
-In-Reply-To: <479617@nixpkgs.nixlore.dev>
-References: <479617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2025-12-24 -> 0-unstable-2026-01-11
+Date: Tue, 13 Jan 2026 10:35:17 +0000
+Message-ID: <479633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479617#issuecomment-3743543285
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #478995.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 479617`
-Commit: [`31a8b2cd8248d4f05a6452eb8e4e6cda9782bf35`](https://github.com/NixOS/nixpkgs/commit/31a8b2cd8248d4f05a6452eb8e4e6cda9782bf35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31a8b2cd8248d4f05a6452eb8e4e6cda9782bf35..pull/479617/head))
-Merge: [`ffa3909eedf19f2e0b0778eb316866ca57f7ded4`](https://github.com/NixOS/nixpkgs/commit/ffa3909eedf19f2e0b0778eb316866ca57f7ded4)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20950882011
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- opencode
-
-  :white_check_mark: 8 packages built:
-
-- bun
-- duplicati
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- surrealist
-- windmill
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- opencode
-
-  :white_check_mark: 8 packages built:
-
-- bun
-- duplicati
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- surrealist
-- windmill
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- models-dev
-- opencode
-
-  :white_check_mark: 4 packages built:
-
-- duplicati
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-
----
-
-Error logs: `x86_64-darwin`
-
-models-dev
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/0m9v1s7b6dlsp91xqzbsfg1j3zf2bjx5-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-warn: CPU lacks AVX support, strange crashes may occur. Reinstall Bun or use *-baseline build:
-  https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-darwin-x64-baseline.zip
-error: Invalid DNS result order.</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- opencode
-
-  :white_check_mark: 6 packages built:
-
-- bun
-- duplicati
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
+GitHub: https://github.com/NixOS/nixpkgs/pull/479633
+base-commit: c9181fdccbebc9d457f4f0ad4333c6d7384e76c2
