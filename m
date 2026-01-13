@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gradio: 6.2.0 -> 6.3.0
-Date: Tue, 13 Jan 2026 18:54:45 +0000
-Message-ID: <479781.patch.b1bbc0b32ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <479781@nixpkgs.nixlore.dev>
-References: <479781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: add Language setting
+Date: Tue, 13 Jan 2026 18:55:20 +0000
+Message-ID: <479753.c3745883605@nixpkgs.nixlore.dev>
+In-Reply-To: <479753@nixpkgs.nixlore.dev>
+References: <479753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479781/commits/b1bbc0b32ad73789d91c44b52ccec0571d82a534
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479753#issuecomment-3745883605
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> For launching from the terminal you can add an alias in your `.bashrc` or a wrapper script in your PATH. For the desktop icon you can create a modified desktop entry in `$XDG_DATA_HOME/applications/` that will take precedence, see [Arch Wiki](https://wiki.archlinux.org/title/Desktop_entries#Modify_desktop_files).
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index 10e718f502f9..4a8ee8073f09 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -81,14 +81,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "gradio";
--  version = "6.2.0";
-+  version = "6.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gradio-app";
-     repo = "gradio";
-     tag = "gradio@${version}";
--    hash = "sha256-lD0tMqkbuLMLAkdjT52ZXx9I+Cs3OVI0oQmN+VPEBts=";
-+    hash = "sha256-JnoA+nQMmP5gA6VTPidv0kon8rc2bc8tmS61T2PdFc4=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Very valid and I currently already do that.
+It would be a lot nicer and prettier to have the option of an override in the signal-desktop package itself, though. Plus maintaining this should honestly be no effort and I'd be happy to take care of that should any issues arise.
+
+One of the things I really enjoy about NixOS is how many things can easily be abstracted away for the end user and this seems to be one of the opportunities to do exactly that in regards to this task, to give you my main reasons for adding these two lines. :D
