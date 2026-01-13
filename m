@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sqlauncher: init at 0-unstable-2025-12-30; maintainers: add reylak
-Date: Tue, 13 Jan 2026 23:37:18 +0000
-Message-ID: <479519.rc2688456189@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 23:37:25 +0000
+Message-ID: <479519.rc2688456386@nixpkgs.nixlore.dev>
 In-Reply-To: <479519.patch.a7d7545a0fbf@nixpkgs.nixlore.dev>
 References: <479519@nixpkgs.nixlore.dev> <479519.patch.a7d7545a0fbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479519#discussion_r2688456189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479519#discussion_r2688456386
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sq/sqlauncher/package.nix b/pkgs/by-name/sq/sqlauncher/package.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +    cmakeMinimal
-> +    ninja_1_11
-> +  ];
 > +  buildInputs = [
 > +    qt6.qtbase
 > +  ];
 > +
 > +  configurePhase = ''
+> +    cmake -B build -DCMAKE_BUILD_TYPE=Release
+> +  '';
+> +  buildPhase = ''
 
 remove
