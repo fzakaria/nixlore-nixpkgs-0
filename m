@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2025.10 -> 1.2026.0
-Date: Tue, 13 Jan 2026 16:47:49 +0000
-Message-ID: <478730.merged.1768322869@nixpkgs.nixlore.dev>
-In-Reply-To: <478730@nixpkgs.nixlore.dev>
-References: <478730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdp8: init at 8.0.1
+Date: Tue, 13 Jan 2026 16:51:22 +0000
+Message-ID: <478994.c3745377225@nixpkgs.nixlore.dev>
+In-Reply-To: <478994@nixpkgs.nixlore.dev>
+References: <478994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478730
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478994#issuecomment-3745377225
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84f2c2aa967fd3b974e01d48e18a2fde8459838e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6271
