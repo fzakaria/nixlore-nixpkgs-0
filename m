@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caido: Desktop entry uses AppRun
-Date: Tue, 13 Jan 2026 07:15:46 +0000
-Message-ID: <479482.c3742416789@nixpkgs.nixlore.dev>
-In-Reply-To: <479482@nixpkgs.nixlore.dev>
-References: <479482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 6.14.1 -> 6.15.0
+Date: Tue, 13 Jan 2026 07:20:41 +0000
+Message-ID: <479438.merged.1768288841@nixpkgs.nixlore.dev>
+In-Reply-To: <479438@nixpkgs.nixlore.dev>
+References: <479438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479482#issuecomment-3742416789
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainer pings: @octodi @d3vil0p3r @zeshi09
+Merged into master as f854d318c40ae6ed27b0a70e56d9b8d0c6aecc77.
