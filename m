@@ -1,76 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] retool: modernize
-Date: Tue, 13 Jan 2026 13:29:38 +0000
-Message-ID: <479685.patch.08465e9f6381@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] tbump: modernize
+Date: Tue, 13 Jan 2026 13:29:39 +0000
+Message-ID: <479685.patch.5f9a288b7aed@nixpkgs.nixlore.dev>
 In-Reply-To: <479685@nixpkgs.nixlore.dev>
 References: <479685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479685/commits/08465e9f6381a7ef3ed3befd24e80f244e37afab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479685/commits/5f9a288b7aed9e039e64919068fb7e4d1cbdeb92
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- enable tests
 ---
- pkgs/by-name/re/retool/package.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ pkgs/by-name/tb/tbump/package.nix | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/re/retool/package.nix b/pkgs/by-name/re/retool/package.nix
-index de942afff097..664862da8380 100644
---- a/pkgs/by-name/re/retool/package.nix
-+++ b/pkgs/by-name/re/retool/package.nix
-@@ -6,27 +6,24 @@
-   qt6,
+diff --git a/pkgs/by-name/tb/tbump/package.nix b/pkgs/by-name/tb/tbump/package.nix
+index 820f4b5b3138..7f70ee535ddd 100644
+--- a/pkgs/by-name/tb/tbump/package.nix
++++ b/pkgs/by-name/tb/tbump/package.nix
+@@ -1,19 +1,22 @@
+ {
+   lib,
+-  fetchPypi,
++  fetchFromGitHub,
++  gitMinimal,
++  gitSetupHook,
+   python3Packages,
++  writableTmpDirAsHomeHook,
  }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "retool";
-   version = "2.4.5";
--
+-python3Packages.buildPythonApplication rec {
++
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "tbump";
+   version = "6.11.0";
    pyproject = true;
--  disabled = python3.pkgs.pythonOlder "3.10";
  
-   src = fetchFromGitHub {
-     owner = "unexpectedpanda";
-     repo = "retool";
--    tag = "v${version}";
+-  disabled = python3Packages.pythonOlder "3.8";
+-
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "tbump";
+-    hash = "sha256-OF5xDu3wqKb/lZzx6fPP0XyHNhcTL8DsX2Ka8MNVyHA=";
++  src = fetchFromGitHub {
++    owner = "your-tools";
++    repo = "tbump";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-q1v/VPcKIMGcAtnELKUpVgRGPyMmL8zJr5RdOClCwoc=";
++    hash = "sha256-+H4C4q+/QlYFgz9hvDZhKtREpa8yN1xLx99odSI3WlY=";
    };
  
--  nativeBuildInputs = with python3.pkgs; [
--    hatchling
--    qt6.wrapQtAppsHook
--  ];
--
-   pythonRelaxDeps = true;
- 
-+  build-system = with python3.pkgs; [ hatchling ];
-+
-+  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
-+
-   buildInputs = [
-     qt6.qtbase
-   ]
-@@ -34,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     qt6.qtwayland
+   pythonRelaxDeps = [ "tomlkit" ];
+@@ -29,11 +32,20 @@ python3Packages.buildPythonApplication rec {
+     cli-ui
    ];
  
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     alive-progress
-     darkdetect
-     lxml
-@@ -50,8 +47,8 @@ python3.pkgs.buildPythonApplication rec {
++  nativeCheckInputs = with python3Packages; [
++    gitMinimal
++    gitSetupHook
++    pytest-mock
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
    meta = {
-     description = "Better filter tool for Redump and No-Intro dats";
-     homepage = "https://github.com/unexpectedpanda/retool";
--    changelog = "https://github.com/unexpectedpanda/retool/blob/${src.tag}/changelog.md";
-+    changelog = "https://github.com/unexpectedpanda/retool/blob/${finalAttrs.src.tag}/changelog.md";
+     description = "Bump software releases";
+     homepage = "https://github.com/your-tools/tbump";
++    changelog = "https://github.com/your-tools/tbump/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ thiagokokada ];
+     mainProgram = "tbump";
+     maintainers = with lib.maintainers; [ slashformotion ];
    };
 -}
 +})
