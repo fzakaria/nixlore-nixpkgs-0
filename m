@@ -1,27 +1,15 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emoji-runner: init at 3.0.5
-Date: Tue, 13 Jan 2026 21:32:11 +0000
-Message-ID: <479812.rc2688190817@nixpkgs.nixlore.dev>
-In-Reply-To: <479812.rc2688144297@nixpkgs.nixlore.dev>
-References: <479812@nixpkgs.nixlore.dev> <479812.rc2688144297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-pinyin-zhwiki: 20251104 -> 20251223
+Date: Tue, 13 Jan 2026 21:33:25 +0000
+Message-ID: <479596.merged.1768340005@nixpkgs.nixlore.dev>
+In-Reply-To: <479596@nixpkgs.nixlore.dev>
+References: <479596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479812#discussion_r2688190817
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479596
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emoji-runner/package.nix b/pkgs/by-name/em/emoji-runner/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    "-DBUILD_WITH_QT6=ON"
-> +    "-DQT_MAJOR_VERSION=6"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Search for emojis in Krunner and copy/paste them";
-
-Added.
+Merged into master as d9583416c042d6e24f45000307237059cebc6d3f.
