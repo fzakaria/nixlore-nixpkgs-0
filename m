@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] libpcap: 1.10.5 -> 1.10.6
-Date: Tue, 13 Jan 2026 20:12:49 +0000
-Message-ID: <477475.r3657773526@nixpkgs.nixlore.dev>
-In-Reply-To: <477475@nixpkgs.nixlore.dev>
-References: <477475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilv: 0.26.0 -> 0.26.2
+Date: Tue, 13 Jan 2026 20:14:22 +0000
+Message-ID: <477389.r3657778805@nixpkgs.nixlore.dev>
+In-Reply-To: <477389@nixpkgs.nixlore.dev>
+References: <477389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477475#pullrequestreview-3657773526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477389#pullrequestreview-3657778805
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
