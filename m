@@ -1,15 +1,28 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primesieve: 12.10 -> 12.11
-Date: Tue, 13 Jan 2026 11:39:52 +0000
-Message-ID: <471838.merged.1768304392@nixpkgs.nixlore.dev>
-In-Reply-To: <471838@nixpkgs.nixlore.dev>
-References: <471838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
+Date: Tue, 13 Jan 2026 11:45:51 +0000
+Message-ID: <471712.c3743885865@nixpkgs.nixlore.dev>
+In-Reply-To: <471712@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471838
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3743885865
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96fc8eb10f82339a466c7e5eac3243a77f58ab1c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471712`
+Commit: `26550055363e0a8a3dca7dbe0dfa2e714f2f829f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librelane
+- librelane.dist
