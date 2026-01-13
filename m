@@ -1,17 +1,24 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fetchedMavenDeps
-Date: Thu, 26 Nov 2026 02:38:52 +0000
-Message-ID: <480108.c7180993880@nixpkgs.nixlore.dev>
-In-Reply-To: <480108@nixpkgs.nixlore.dev>
-References: <480108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nezha-agent: 1.14.3 -> 1.14.4
+Date: Tue, 13 Jan 2026 03:08:25 +0000
+Message-ID: <479556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480108#issuecomment-7180993880
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479556
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this! It might be worthwhile waiting a few days and trying again with the same package?
+Bot-based backport to `release-25.11`, triggered by a label in #479222.
 
-I didn't ever figure out what was causing this (my vacation time ran out...), but I think it was nondeterministic over the course of a few days. E.g. locally deterministic.. I would on day 1 get hash A. And then on day 7, I'd rerun my hash mismatch script and hash A would have changed to hash B. Sometimes it would happen on the same day, though.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479556
+base-commit: 133716eec7858efaeb830734a081af209c5df6a9
