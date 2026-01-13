@@ -1,27 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] {swt,tuxguitar}: several small fixes
-Date: Tue, 13 Jan 2026 09:32:18 +0000
-Message-ID: <462254.rc2685614882@nixpkgs.nixlore.dev>
-In-Reply-To: <462254.rc2684400512@nixpkgs.nixlore.dev>
-References: <462254@nixpkgs.nixlore.dev> <462254.rc2684400512@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 09:32:26 +0000
+Message-ID: <462254.c3743173093@nixpkgs.nixlore.dev>
+In-Reply-To: <462254@nixpkgs.nixlore.dev>
+References: <462254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#discussion_r2685614882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462254#issuecomment-3743173093
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
-> @@ -75,8 +75,9 @@ stdenv.mkDerivation (finalAttrs: {
->      '';
->      homepage = "https://github.com/helge17/tuxguitar";
->      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-> -    license = lib.licenses.lgpl2;
-> +    license = lib.licenses.lgpl2Plus;
+> lets add binarynativecode to swt when platform is darwin. Maybe also add a comment about why use pre-built on darwin. I tried to build it from source code. While it built on darwin, tuxguitar complained about unable to find swt native library. I was unable to fix it so I used pre-built on darwin
 
-See:
-
-https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/unclear-gpl.md
-
-So per the sourceforge repo I'll write there `lgpl2Only`.
+Done.
