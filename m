@@ -1,73 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python313Packages.getch: init at 1.0
-Date: Tue, 13 Jan 2026 18:18:37 +0000
-Message-ID: <479770.patch.1bc16bde9473@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python313Packages.badges: init at 1.0.0-unstable-2026-01-05
+Date: Tue, 13 Jan 2026 18:18:38 +0000
+Message-ID: <479770.patch.f5b5776068a2@nixpkgs.nixlore.dev>
 In-Reply-To: <479770@nixpkgs.nixlore.dev>
 References: <479770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479770/commits/1bc16bde9473d24392aa8f8ec679333dff37ce03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479770/commits/f5b5776068a201ee146047d460ac45879bca3940
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does single char input, like C getch/getche
+Helpers for terminal output, interactive prompts, structured tables
+and ASCII world map
 
-https://pypi.org/project/getch/
+https://github.com/EntySec/Badges
 ---
- .../python-modules/getch/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/getch/default.nix
+ .../python-modules/badges/default.nix         | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/badges/default.nix
 
-diff --git a/pkgs/development/python-modules/getch/default.nix b/pkgs/development/python-modules/getch/default.nix
+diff --git a/pkgs/development/python-modules/badges/default.nix b/pkgs/development/python-modules/badges/default.nix
 new file mode 100644
-index 000000000000..09bc33523fd1
+index 000000000000..9b2214ac826d
 --- /dev/null
-+++ b/pkgs/development/python-modules/getch/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/badges/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
++  colorscript,
++  getch,
++  prompt-toolkit,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "getch";
-+  version = "1.0";
++  pname = "badges";
++  version = "1.0.0-unstable-2026-01-05";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-psInF8EAUc5luPt73bFxr3BbEXXmlKc76VaZD2CJ2LE=";
++  src = fetchFromGitHub {
++    owner = "EntySec";
++    repo = "Badges";
++    # https://github.com/EntySec/Badges/issues/6
++    rev = "5fdc197864ee9488281cd8d9a64170671ec88dba";
++    hash = "sha256-oiG2nx3hZqwMDjCUQYFu6SH9C1ocrZrjOIn2hC8gsVQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "getch" ];
++  dependencies = [
++    colorscript
++    getch
++    prompt-toolkit
++  ];
++
++  pythonImportsCheck = [ "badges" ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Does single char input, like C getch/getche";
-+    homepage = "https://pypi.org/project/getch/";
-+    license = lib.licenses.publicDomain;
++    description = "Helpers for terminal output, interactive prompts, structured tables and ASCII world map";
++    homepage = "https://github.com/EntySec/Badges";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 955e34769427..d69e2dc4cdea 100644
+index d69e2dc4cdea..d35fd7a55dc7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6079,6 +6079,8 @@ self: super: with self; {
+@@ -1750,6 +1750,8 @@ self: super: with self; {
  
-   get-video-properties = callPackage ../development/python-modules/get-video-properties { };
+   badauth = callPackage ../development/python-modules/badauth { };
  
-+  getch = callPackage ../development/python-modules/getch { };
++  badges = callPackage ../development/python-modules/badges { };
 +
-   getjump = callPackage ../development/python-modules/getjump { };
+   badldap = callPackage ../development/python-modules/badldap { };
  
-   getkey = callPackage ../development/python-modules/getkey { };
+   badsecrets = callPackage ../development/python-modules/badsecrets { };
