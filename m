@@ -1,39 +1,40 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] cosmic-files: 1.0.1 -> 1.0.2
-Date: Wed, 14 Jan 2026 03:56:40 +0000
-Message-ID: <479925.patch.638919526c72@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] cosmic-greeter: 1.0.1 -> 1.0.2
+Date: Wed, 14 Jan 2026 03:56:41 +0000
+Message-ID: <479925.patch.543d3567c312@nixpkgs.nixlore.dev>
 In-Reply-To: <479925@nixpkgs.nixlore.dev>
 References: <479925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925/commits/638919526c725803c111fcb911406d2dbcc2edd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925/commits/543d3567c31242a4e1b3585a108e9a6a18a9fd4a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 4 ++--
+ pkgs/by-name/co/cosmic-greeter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 40317ee61bc6..c96b17ccd1a1 100644
---- a/pkgs/by-name/co/cosmic-files/package.nix
-+++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index af13ac9e2a1d..afc0b6f32bf9 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -19,7 +19,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-files";
+   pname = "cosmic-greeter";
 -  version = "1.0.1";
 +  version = "1.0.2";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-files";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-gGURDSKOIroYGeZJrKayNMCC8GzB8OstkDl2jz/rm5A=";
-+    hash = "sha256-ZX7eRSrQXgc4oitjugvRicng87zVK41ecSUE80tl0Y0=";
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-4yRBgFrH4RBpuvChTED+ynx+PyFumoT2Z+R1gXxF4Xc=";
+ 
+   env = {
+-    VERGEN_GIT_COMMIT_DATE = "2025-12-31";
++    VERGEN_GIT_COMMIT_DATE = "2026-01-14";
+     VERGEN_GIT_SHA = finalAttrs.src.tag;
    };
  
-   cargoHash = "sha256-CGFBvOWu9ZA8kYDYDBVur5uWW8Cs7fT5T96UnKMkvEo=";
