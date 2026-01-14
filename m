@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox, thunderbird: enable LTO on Darwin
-Date: Wed, 14 Jan 2026 01:34:32 +0000
-Message-ID: <457369.c3747293197@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 07:16:04 +0000
+Message-ID: <457369.c3748140933@nixpkgs.nixlore.dev>
 In-Reply-To: <457369@nixpkgs.nixlore.dev>
 References: <457369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457369#issuecomment-3747293197
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457369#issuecomment-3748140933
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building a browser without LTO/PGO is not worth it today. They're the only relevant feature path we should test for once we support them.
+🤔  so we add a comment near `ltoSupport` that it's "internal" and not expected to be overridden?  It would be possible to convert such parameters to a let-binding, but that sounds unnecessary.
