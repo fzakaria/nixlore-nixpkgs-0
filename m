@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: 0.19.0 -> 0.20.0
-Date: Wed, 14 Jan 2026 20:55:20 +0000
-Message-ID: <478892.c3751678610@nixpkgs.nixlore.dev>
-In-Reply-To: <478892@nixpkgs.nixlore.dev>
-References: <478892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
+Date: Wed, 14 Jan 2026 21:38:41 +0000
+Message-ID: <479022.c3751833546@nixpkgs.nixlore.dev>
+In-Reply-To: <479022@nixpkgs.nixlore.dev>
+References: <479022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478892#issuecomment-3751678610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#issuecomment-3751833546
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #480158
+I think I found the root causes. Number 1, the log on startup, is [this](https://github.com/golang/go/issues/76700), or [this](https://github.com/golang/go/issues/75505) issue which has been fixed upstream in [this](https://github.com/golang/tools/commit/03cb4551c662c0e078502fe5f317ca4114b89cd8) commit, so it should not be a problem for much longer.
+
+The tempdir issue also has been noted upstream [here](https://github.com/google/go-cloud/issues/3294) with a resolution of basically wontfix/cantfix. Their proposed solution upstream is either using `no_temp_dir` option as documented [here](https://pkg.go.dev/gocloud.dev/blob/fileblob#URLOpener) or using `TMPDIR` as you're doing.
+
+I'll hopefully have time on the weekend to post another PR and test that things work as I think they should, maybe even add a test case so this does not happen again. Until then feel free to merge, so it's at least fixed for now.
