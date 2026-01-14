@@ -1,15 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.4.0
-Date: Wed, 14 Jan 2026 00:43:00 +0000
-Message-ID: <468823.c3747169655@nixpkgs.nixlore.dev>
-In-Reply-To: <468823@nixpkgs.nixlore.dev>
-References: <468823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sumneko.lua: 3.15.0 -> 3.18.1
+Date: Wed, 14 Jan 2026 06:21:29 +0000
+Message-ID: <468961.c3747977176@nixpkgs.nixlore.dev>
+In-Reply-To: <468961@nixpkgs.nixlore.dev>
+References: <468961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468823#issuecomment-3747169655
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468961#issuecomment-3747977176
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[superfile 1.5.0](https://github.com/yorukot/superfile/releases/tag/v1.5.0) has been released.
+@NixOS/nixpkgs-merge-bot merge
