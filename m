@@ -1,80 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python313Packages.kvf: init at 0.0.3
-Date: Wed, 14 Jan 2026 11:52:46 +0000
-Message-ID: <480017.patch.f7d1e2baf9f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python313Packages.probed: init at 0.0.11
+Date: Wed, 14 Jan 2026 11:52:47 +0000
+Message-ID: <480017.patch.aaf1151b649d@nixpkgs.nixlore.dev>
 In-Reply-To: <480017@nixpkgs.nixlore.dev>
 References: <480017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017/commits/f7d1e2baf9f545a1ac534620f68a61e53f921792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017/commits/aaf1151b649d7756ce48800462e3f88d13b77b3d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The key-value file format with sections
+Module to check data collections
 
-https://pypi.org/project/kvf/
+https://github.com/pyrustic/probed
 ---
- .../python-modules/kvf/default.nix            | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/kvf/default.nix
+ .../python-modules/probed/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/probed/default.nix
 
-diff --git a/pkgs/development/python-modules/kvf/default.nix b/pkgs/development/python-modules/kvf/default.nix
+diff --git a/pkgs/development/python-modules/probed/default.nix b/pkgs/development/python-modules/probed/default.nix
 new file mode 100644
-index 000000000000..ac333b93f82a
+index 000000000000..7cebcf8be184
 --- /dev/null
-+++ b/pkgs/development/python-modules/kvf/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/probed/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  braq,
 +  buildPythonPackage,
 +  fetchPypi,
-+  paradict,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "kvf";
-+  version = "0.0.3";
++  pname = "probed";
++  version = "0.0.11";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-9IhbG75myMIP2r5c7es8Dl0SpUrElfnl/Pb+0ODFG3M=";
++    hash = "sha256-LaTMF1pNbXsbqp/LMT9NTWHYYfNr1Su15AB+UXBwAzw=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    braq
-+    paradict
-+  ];
++  pythonImportsCheck = [ "probed" ];
 +
-+  pythonImportsCheck = [ "kvf" ];
-+
-+  # Module has no tests
++  #- Module has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "The key-value file format with sections";
-+    homepage = "https://pypi.org/project/kvf/";
++    description = "Module to check data collections";
++    homepage = "https://github.com/pyrustic/probed";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16851296068d..c50e473ad5c5 100644
+index c50e473ad5c5..9fc4be0d0f55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8185,6 +8185,8 @@ self: super: with self; {
+@@ -12543,6 +12543,8 @@ self: super: with self; {
  
-   kuzu = callPackage ../development/python-modules/kuzu { };
+   prison = callPackage ../development/python-modules/prison { };
  
-+  kvf = callPackage ../development/python-modules/kvf { };
++  probed = callPackage ../development/python-modules/probed { };
 +
-   l18n = callPackage ../development/python-modules/l18n { };
+   process-tests = callPackage ../development/python-modules/process-tests { };
  
-   la-panic = callPackage ../development/python-modules/la-panic { };
+   procmon-parser = callPackage ../development/python-modules/procmon-parser { };
