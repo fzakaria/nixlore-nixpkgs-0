@@ -1,27 +1,31 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.datalad, python3Packages.datalad-gooey: disable broken test on python 3.14
-Date: Wed, 14 Jan 2026 00:42:35 +0000
-Message-ID: <479872.rc2688559135@nixpkgs.nixlore.dev>
-In-Reply-To: <479872.rc2688555551@nixpkgs.nixlore.dev>
-References: <479872@nixpkgs.nixlore.dev> <479872.rc2688555551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-01-06 -> 0.2.0-nightly-2026-01-12
+Date: Wed, 14 Jan 2026 00:42:44 +0000
+Message-ID: <479602.c3747169113@nixpkgs.nixlore.dev>
+In-Reply-To: <479602@nixpkgs.nixlore.dev>
+References: <479602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479872#discussion_r2688559135
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479602#issuecomment-3747169113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
-> @@ -218,6 +218,17 @@ buildPythonPackage rec {
-> [...]
-> +    # AssertionError: `assert 1 == 0` (refcount error)
-> +    "test_GitRepo_flyweight"
-> +    "test_Dataset_flyweight"
-> +    "test_AnnexRepo_flyweight"
-> +    # TypeError: cannot pickle '_thread.lock' object
-> +    "test_popen_invocation"
-> +    # datalad.runner.exception.CommandError: '/python3.14 -i -u -q -']' timed out after 0.5 seconds
-> +    "test_asyncio_loop_noninterference1"
+@normalcea wants to merge this PR.
 
-All of these, yes.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: normalcea is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
