@@ -1,109 +1,117 @@
 From: "nanoyaki" <hanakretzer@nanoyaki.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] shoko: 5.1.0 -> 5.2.1
-Date: Wed, 14 Jan 2026 18:52:22 +0000
-Message-ID: <480118.patch.59d7d79acaac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] shoko: add plugin test, rename test shoko -> default
+Date: Wed, 14 Jan 2026 18:52:23 +0000
+Message-ID: <480118.patch.aa2d46a99d10@nixpkgs.nixlore.dev>
 In-Reply-To: <480118@nixpkgs.nixlore.dev>
 References: <480118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480118/commits/59d7d79acaac8f096f39ab6f881e60bd9a9e89a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480118/commits/aa2d46a99d10ecebe2f140e19ac8cb9b77dfb9b8
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shoko/deps.json   | 28 +++++++++-------------------
- pkgs/by-name/sh/shoko/package.nix |  4 ++--
- 2 files changed, 11 insertions(+), 21 deletions(-)
+ nixos/tests/all-tests.nix         |  2 +-
+ nixos/tests/shoko.nix             | 64 +++++++++++++++++++++++--------
+ pkgs/by-name/sh/shoko/package.nix |  2 +-
+ 3 files changed, 49 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shoko/deps.json b/pkgs/by-name/sh/shoko/deps.json
-index 95bc329bc12d..b6a073b86b27 100644
---- a/pkgs/by-name/sh/shoko/deps.json
-+++ b/pkgs/by-name/sh/shoko/deps.json
-@@ -46,13 +46,13 @@
-   },
-   {
-     "pname": "Magick.NET-Q8-AnyCPU",
--    "version": "13.6.0",
--    "hash": "sha256-LzHv4Acau5YKP3mnqHY3S9b4TL/xZAr+LqlJkzictPA="
-+    "version": "14.9.1",
-+    "hash": "sha256-4svX77hA0bfAo9Lbbks6RfAwB4DbUI8mwduMbmyaEfQ="
-   },
-   {
-     "pname": "Magick.NET.Core",
--    "version": "13.6.0",
--    "hash": "sha256-9y7fLtgmWc830XbH6Vfj61H9W/DGqBqv+tIrg1L9U2c="
-+    "version": "14.9.1",
-+    "hash": "sha256-FkFcEeK08Jrp9y1znQzy4uyW6sMU1bVi3s5e5em2of4="
-   },
-   {
-     "pname": "MessagePack",
-@@ -299,6 +299,11 @@
-     "version": "1.1.1",
-     "hash": "sha256-fAcX4sxE0veWM1CZBtXR/Unky+6sE33yrV7ohrWGKig="
-   },
-+  {
-+    "pname": "Microsoft.Bcl.AsyncInterfaces",
-+    "version": "8.0.0",
-+    "hash": "sha256-9aWmiwMJKrKr9ohD1KSuol37y+jdDxPGJct3m2/Bknw="
-+  },
-   {
-     "pname": "Microsoft.CodeAnalysis.Analyzers",
-     "version": "3.3.4",
-@@ -1219,11 +1224,6 @@
-     "version": "1.4.2",
-     "hash": "sha256-/giVqikworG2XKqfN9uLyjUSXr35zBuZ2FX2r8X/WUY="
-   },
--  {
--    "pname": "Shoko.Plugin.Abstractions",
--    "version": "4.0.0-beta5",
--    "hash": "sha256-Tc3cOHkEFjaqWTdHvAscMUfOawH5fc93/u2ztXWGtSc="
--  },
-   {
-     "pname": "SQLitePCLRaw.bundle_e_sqlite3",
-     "version": "2.1.6",
-@@ -1294,11 +1294,6 @@
-     "version": "4.5.0",
-     "hash": "sha256-THw2znu+KibfJRfD7cE3nRYHsm7Fyn5pjOOZVonFjvs="
-   },
--  {
--    "pname": "System.Buffers",
--    "version": "4.5.1",
--    "hash": "sha256-wws90sfi9M7kuCPWkv1CEYMJtCqx9QB/kj0ymlsNaxI="
--  },
-   {
-     "pname": "System.ClientModel",
-     "version": "1.0.0",
-@@ -1624,11 +1619,6 @@
-     "version": "4.5.1",
-     "hash": "sha256-5g6C2vb0RCUiSBw/tlCUbmrIbCvT9zQ+w/45o3l6Ctg="
-   },
--  {
--    "pname": "System.Numerics.Vectors",
--    "version": "4.4.0",
--    "hash": "sha256-auXQK2flL/JpnB/rEcAcUm4vYMCYMEMiWOCAlIaqu2U="
--  },
-   {
-     "pname": "System.Numerics.Vectors",
-     "version": "4.5.0",
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 957882749b9a..60c3e7f02541 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1418,7 +1418,7 @@ in
+   sharkey = runTest ./web-apps/sharkey.nix;
+   shattered-pixel-dungeon = runTest ./shattered-pixel-dungeon.nix;
+   shiori = runTest ./shiori.nix;
+-  shoko = runTest ./shoko.nix;
++  shoko = import ./shoko.nix { inherit runTest; };
+   signal-desktop = runTest ./signal-desktop.nix;
+   silverbullet = runTest ./silverbullet.nix;
+   simple = runTest ./simple.nix;
+diff --git a/nixos/tests/shoko.nix b/nixos/tests/shoko.nix
+index 2d464d45d8ab..dfddc19b83c5 100644
+--- a/nixos/tests/shoko.nix
++++ b/nixos/tests/shoko.nix
+@@ -1,19 +1,49 @@
+-{ lib, ... }:
++{ runTest }:
++
+ {
+-  name = "Shoko";
+-
+-  nodes.machine = {
+-    services.shoko.enable = true;
+-  };
+-
+-  testScript = ''
+-    machine.wait_for_unit("shoko.service")
+-    machine.wait_for_open_port(8111)
+-    machine.succeed("curl --fail http://localhost:8111")
+-  '';
+-
+-  meta.maintainers = with lib.maintainers; [
+-    diniamo
+-    nanoyaki
+-  ];
++  default = runTest (
++    { lib, ... }:
++
++    {
++      name = "Shoko";
++
++      nodes.machine = {
++        services.shoko.enable = true;
++      };
++
++      testScript = ''
++        machine.wait_for_unit("shoko.service")
++        machine.wait_for_open_port(8111)
++        machine.succeed("curl --fail http://localhost:8111")
++      '';
++
++      meta.maintainers = with lib.maintainers; [
++        diniamo
++        nanoyaki
++      ];
++    }
++  );
++
++  withPlugins = runTest (
++    { pkgs, lib, ... }:
++
++    {
++      name = "Shoko with plugins";
++
++      nodes.machine = {
++        services.shoko = {
++          enable = true;
++          plugins = [ pkgs.luarenamer ];
++        };
++      };
++
++      testScript = ''
++        machine.wait_for_unit("shoko.service")
++        machine.wait_for_open_port(8111)
++        machine.succeed("curl --fail http://localhost:8111")
++      '';
++
++      meta.maintainers = with lib.maintainers; [ nanoyaki ];
++    }
++  );
+ }
 diff --git a/pkgs/by-name/sh/shoko/package.nix b/pkgs/by-name/sh/shoko/package.nix
-index 8de64de5b0cb..d2424c5d1d08 100644
+index d2424c5d1d08..02a006b26cd4 100644
 --- a/pkgs/by-name/sh/shoko/package.nix
 +++ b/pkgs/by-name/sh/shoko/package.nix
-@@ -12,13 +12,13 @@
+@@ -46,7 +46,7 @@ buildDotnetModule (finalAttrs: {
+       ];
+     };
  
- buildDotnetModule (finalAttrs: {
-   pname = "shoko";
--  version = "5.1.0";
-+  version = "5.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ShokoAnime";
-     repo = "ShokoServer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZO5S0zMwzr4giaO1bmQ4dLBIPrv6eZY7k9Os4GiO4C4=";
-+    hash = "sha256-V8DwYLjxklKYmOnYNLp51GRJXgOXKnbgDD4DL4T4lVc=";
-     fetchSubmodules = true;
+-    tests.shoko = nixosTests.shoko;
++    tests = { inherit (nixosTests.shoko) default withPlugins; };
    };
  
+   meta = {
