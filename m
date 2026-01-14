@@ -1,27 +1,21 @@
-From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
+From: "chermnyx" <chermnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauthy: init at 0.33.4
-Date: Wed, 14 Jan 2026 10:54:00 +0000
-Message-ID: <479769.c3748951451@nixpkgs.nixlore.dev>
-In-Reply-To: <479769@nixpkgs.nixlore.dev>
-References: <479769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
+Date: Wed, 14 Jan 2026 10:55:34 +0000
+Message-ID: <479797.c3748958132@nixpkgs.nixlore.dev>
+In-Reply-To: <479797@nixpkgs.nixlore.dev>
+References: <479797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479769#issuecomment-3748951451
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#issuecomment-3748958132
+X-GitHub-Login: chermnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+nix-prefetch-url 'https://github.com/NixOS/nixpkgs/pull/479797.diff'
+path is '/nix/store/hn3ykvmfq8fdhpvkdi1s3byq6nlg0wwb-479797.diff'
+10jj2py14yzyxf3qznj9d9b2p2yhlqkav11v7c7f36f9v6gyhk5j
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479769`
-Commit: `c0b8aea6d9a57eb5e841959f8ea8e21154756ccc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rauthy
+I think it's the latest version
