@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ikcii" <ikcii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: use tags instead of rev, remove unnecessary string interpolation
-Date: Wed, 14 Jan 2026 14:26:16 +0000
-Message-ID: <473846.r3661019401@nixpkgs.nixlore.dev>
-In-Reply-To: <473846@nixpkgs.nixlore.dev>
-References: <473846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiosource: init at 1.4
+Date: Wed, 14 Jan 2026 17:08:53 +0000
+Message-ID: <473776.c3750623705@nixpkgs.nixlore.dev>
+In-Reply-To: <473776@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846#pullrequestreview-3661019401
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#issuecomment-3750623705
+X-GitHub-Login: ikcii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Alright, this should hopefully be ready now if all the checks are successful
