@@ -1,55 +1,33 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish-lsp: prune dependencies before installing
-Date: Wed, 14 Jan 2026 17:39:38 +0000
-Message-ID: <480098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish-lsp: prune dependencies before installing
+Date: Wed, 14 Jan 2026 17:39:39 +0000
+Message-ID: <480098.patch.c9fb13d5c98e@nixpkgs.nixlore.dev>
+In-Reply-To: <480098@nixpkgs.nixlore.dev>
+References: <480098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480098/commits/c9fb13d5c98e52208473be34823cca68a1b588e3
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the closure size of `fish-lsp` from 833 MiB to 428 MiB, with the actual package itself going from 410 MiB in size to only 20 MiB. I've tested and there doesn't seem to be any impact to the actual package functionality.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fi/fish-lsp/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480098
-base-commit: ea0d273793c9b267a2028470841e65111f93d1e3
+diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
+index adc8b7de4824..eeafb87393e4 100644
+--- a/pkgs/by-name/fi/fish-lsp/package.nix
++++ b/pkgs/by-name/fi/fish-lsp/package.nix
+@@ -53,6 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
++    rm -rf node_modules
++    yarn install --frozen-lockfile --force --production=true --ignore-engines \
++      --ignore-platform --ignore-scripts --no-progress --non-interactive --offline
++
+     mkdir -p $out/share/fish-lsp
+     cp -r . $out/share/fish-lsp
+ 
