@@ -1,15 +1,15 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 72.6 -> 72.8
-Date: Wed, 14 Jan 2026 18:13:13 +0000
-Message-ID: <480072.c3750948964@nixpkgs.nixlore.dev>
-In-Reply-To: <480072@nixpkgs.nixlore.dev>
-References: <480072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clifm: 1.27 -> 1.27.1
+Date: Wed, 14 Jan 2026 18:14:57 +0000
+Message-ID: <480097.merged.1768414497@nixpkgs.nixlore.dev>
+In-Reply-To: <480097@nixpkgs.nixlore.dev>
+References: <480097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480072#issuecomment-3750948964
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5ca374dcc743a89261c266c993c5d66775fae109.
