@@ -1,157 +1,489 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/37] notepadqq: drop
-Date: Wed, 14 Jan 2026 23:21:32 +0000
-Message-ID: <480196.patch.4142633ab2e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/37] orange{3,-{canvas-core,widget-base}}: drop
+Date: Wed, 14 Jan 2026 23:21:33 +0000
+Message-ID: <480196.patch.b822c71ba3fe@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/4142633ab2e6a3145873f17005ece448dffc0e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/b822c71ba3fe00622d8c6bb0f5e5d34d213598b1
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained upstream [1], depends on qmake and qt5 webengine.
-
-[1] https://github.com/notepadqq/notepadqq/commit/b426303b5df28b63b6316308927f62db072c27e6
+Parts depended on qt5 webengine, and the rest was unused libraries
 ---
- .../editors/notepadqq/default.nix             | 72 -------------------
- .../editors/notepadqq/fix-configure.patch     | 22 ------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 1 insertion(+), 96 deletions(-)
- delete mode 100644 pkgs/applications/editors/notepadqq/default.nix
- delete mode 100644 pkgs/applications/editors/notepadqq/fix-configure.patch
+ .../orange-canvas-core/default.nix            | 113 ---------
+ .../orange-widget-base/default.nix            |  71 ------
+ .../python-modules/orange3/default.nix        | 230 ------------------
+ pkgs/top-level/python-aliases.nix             |   3 +
+ pkgs/top-level/python-packages.nix            |   6 -
+ 5 files changed, 3 insertions(+), 420 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/orange-canvas-core/default.nix
+ delete mode 100644 pkgs/development/python-modules/orange-widget-base/default.nix
+ delete mode 100644 pkgs/development/python-modules/orange3/default.nix
 
-diff --git a/pkgs/applications/editors/notepadqq/default.nix b/pkgs/applications/editors/notepadqq/default.nix
+diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
 deleted file mode 100644
-index 43f2aef74697..000000000000
---- a/pkgs/applications/editors/notepadqq/default.nix
+index ed660f4c85d3..000000000000
+--- a/pkgs/development/python-modules/orange-canvas-core/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,113 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-
+-  # build-system
+-  setuptools,
+-  trubar,
+-
+-  # dependencies
+-  anyqt,
+-  cachecontrol,
+-  commonmark,
+-  dictdiffer,
+-  docutils,
+-  filelock,
+-  lockfile,
+-  numpy,
+-  packaging,
+-  pip,
+-  qasync,
+-  requests,
+-  requests-cache,
+-  truststore,
+-  typing-extensions,
+-
+-  # tests
+-  qt5,
+-  pyqt5,
+-  pytest-qt,
+-  pytestCheckHook,
+-
+-  stdenv,
+-  gitUpdater,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "orange-canvas-core";
+-  version = "0.2.8";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "biolab";
+-    repo = "orange-canvas-core";
+-    tag = version;
+-    hash = "sha256-hrL8tVomTyQkk6Taz+RZ39gb7s1qpY0WsqIuvyml5Yw=";
+-  };
+-
+-  build-system = [
+-    setuptools
+-    trubar
+-  ];
+-
+-  dependencies = [
+-    anyqt
+-    commonmark
+-    dictdiffer
+-    docutils
+-    filelock
+-    lockfile
+-    numpy
+-    packaging
+-    pip
+-    qasync
+-    requests
+-    requests-cache
+-    truststore
+-    typing-extensions
+-  ];
+-
+-  pythonImportsCheck = [ "orangecanvas" ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
+-    export QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";
+-    export QT_QPA_PLATFORM=offscreen
+-  '';
+-
+-  nativeCheckInputs = [
+-    pyqt5
+-    pytest-qt
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    # Failed: CALL ERROR: Exceptions caught in Qt event loop
+-    "test_create_new_window"
+-    "test_dont_load_swp_on_new_window"
+-    "test_editlinksnode"
+-    "test_flattened"
+-    "test_links_edit"
+-    "test_links_edit_widget"
+-    "test_new_window"
+-    "test_toolbox"
+-    "test_tooltree_registry"
+-    "test_widgettoolgrid"
+-  ];
+-
+-  passthru.updateScript = gitUpdater { };
+-
+-  disabledTestPaths = [ "orangecanvas/canvas/items/tests/test_graphicstextitem.py" ];
+-
+-  meta = {
+-    description = "Orange framework for building graphical user interfaces for editing workflows";
+-    homepage = "https://github.com/biolab/orange-canvas-core";
+-    changelog = "https://github.com/biolab/orange-canvas-core/releases/tag/${src.tag}";
+-    license = [ lib.licenses.gpl3 ];
+-    maintainers = [ ];
+-    # Segmentation fault during tests
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/orange-widget-base/default.nix b/pkgs/development/python-modules/orange-widget-base/default.nix
+deleted file mode 100644
+index dbf027a8d181..000000000000
+--- a/pkgs/development/python-modules/orange-widget-base/default.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{
+-  lib,
+-  gitUpdater,
+-  stdenv,
+-  buildPythonPackage,
+-  setuptools,
+-  fetchFromGitHub,
+-  pyqt5,
+-  pyqtwebengine,
+-  matplotlib,
+-  orange-canvas-core,
+-  pyqtgraph,
+-  typing-extensions,
+-  qt5,
+-  pytestCheckHook,
+-  pytest-qt,
+-  appnope,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "orange-widget-base";
+-  version = "4.27.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "biolab";
+-    repo = "orange-widget-base";
+-    tag = version;
+-    hash = "sha256-RTPzdeqz7HRyH726qXC0FMrAcwk6qZ8gmkXL7s5bl74=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    matplotlib
+-    orange-canvas-core
+-    pyqt5
+-    pyqtgraph
+-    pyqtwebengine
+-    typing-extensions
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ appnope ];
+-
+-  pythonImportsCheck = [ "orangewidget" ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
+-    export QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";
+-    export QT_QPA_PLATFORM=offscreen
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytest-qt
+-    pytestCheckHook
+-  ];
+-
+-  disabledTestPaths = [
+-    "orangewidget/report/tests/test_report.py"
+-    "orangewidget/tests/test_widget.py"
+-  ];
+-
+-  passthru.updateScript = gitUpdater { };
+-
+-  meta = {
+-    description = "Implementation of the base OWBaseWidget class and utilities for use in Orange Canvas workflows";
+-    homepage = "https://github.com/biolab/orange-widget-base";
+-    license = [ lib.licenses.gpl3Plus ];
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
+deleted file mode 100644
+index 7959fca6cf8c..000000000000
+--- a/pkgs/development/python-modules/orange3/default.nix
++++ /dev/null
+@@ -1,230 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  buildPythonPackage,
 -  fetchFromGitHub,
--  pkg-config,
--  which,
--  qttools,
--  wrapQtAppsHook,
--  libuchardet,
--  qtbase,
--  qtsvg,
--  qtwebengine,
--  qtwebsockets,
+-
+-  # build-system
+-  oldest-supported-numpy,
+-  setuptools,
+-
+-  # nativeBuildInputs
+-  copyDesktopItems,
+-  cython,
+-  qt5,
+-  recommonmark,
+-  sphinx,
+-
+-  # dependencies
+-  baycomp,
+-  bottleneck,
+-  catboost,
+-  chardet,
+-  httpx,
+-  joblib,
+-  keyring,
+-  keyrings-alt,
+-  matplotlib,
+-  numpy,
+-  openpyxl,
+-  opentsne,
+-  orange-canvas-core,
+-  orange-widget-base,
+-  pandas,
+-  pip,
+-  pyqt5,
+-  pyqtgraph,
+-  pyqtwebengine,
+-  python-louvain,
+-  pyyaml,
+-  qtconsole,
+-  requests,
+-  scikit-learn,
+-  scipy,
+-  serverfiles,
+-  xgboost,
+-  xlrd,
+-  xlsxwriter,
+-
+-  makeDesktopItem,
+-
+-  # passthru
+-  gitUpdater,
+-  python,
+-  pytest-qt,
+-  pytestCheckHook,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "notepadqq";
--  # shipping a beta build as there's no proper release which supports qtwebengine
--  version = "2.0.0-beta";
+-let
+-  self = buildPythonPackage rec {
+-    pname = "orange3";
+-    version = "3.40.0";
+-    pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "notepadqq";
--    repo = "notepadqq";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-XA9Ay9kJApY+bDeOf0iPv+BWYFuTmIuqsLEPgRTCZCE=";
+-    src = fetchFromGitHub {
+-      owner = "biolab";
+-      repo = "orange3";
+-      tag = version;
+-      hash = "sha256-AOQGqOYaP3bPZtgjsVCxhA1T34Y9EIR5VeMwhZWmI88=";
+-    };
+-
+-    build-system = [
+-      oldest-supported-numpy
+-      setuptools
+-    ];
+-
+-    postPatch = ''
+-      substituteInPlace pyproject.toml \
+-          --replace-fail 'cython>=3.0' 'cython'
+-
+-      # disable update checking
+-      echo -e "def check_for_updates():\n\tpass" >> Orange/canvas/__main__.py
+-    '';
+-
+-    nativeBuildInputs = [
+-      copyDesktopItems
+-      cython
+-      qt5.wrapQtAppsHook
+-      recommonmark
+-      sphinx
+-    ];
+-
+-    enableParallelBuilding = true;
+-
+-    pythonRelaxDeps = [ "scikit-learn" ];
+-
+-    dependencies = [
+-      baycomp
+-      bottleneck
+-      catboost
+-      chardet
+-      httpx
+-      joblib
+-      keyring
+-      keyrings-alt
+-      matplotlib
+-      numpy
+-      openpyxl
+-      opentsne
+-      orange-canvas-core
+-      orange-widget-base
+-      pandas
+-      pip
+-      pyqt5
+-      pyqtgraph
+-      pyqtwebengine
+-      python-louvain
+-      pyyaml
+-      qtconsole
+-      requests
+-      scikit-learn
+-      scipy
+-      serverfiles
+-      setuptools
+-      xgboost
+-      xlrd
+-      xlsxwriter
+-    ];
+-
+-    # FIXME: ImportError: cannot import name '_variable' from partially initialized module 'Orange.data' (most likely due to a circular import) (/build/source/Orange/data/__init__.py)
+-    doCheck = false;
+-
+-    # FIXME: pythonRelaxDeps is not relaxing the scikit-learn version constraint, had to disable this
+-    dontCheckRuntimeDeps = true;
+-
+-    pythonImportsCheck = [
+-      "Orange"
+-      "Orange.data._variable"
+-    ];
+-
+-    desktopItems = [
+-      (makeDesktopItem {
+-        name = "orange";
+-        exec = "orange-canvas";
+-        desktopName = "Orange Data Mining";
+-        genericName = "Data Mining Suite";
+-        comment = "Explore, analyze, and visualize your data";
+-        icon = "orange-canvas";
+-        mimeTypes = [ "application/x-extension-ows" ];
+-        categories = [
+-          "Science"
+-          "Education"
+-          "ArtificialIntelligence"
+-          "DataVisualization"
+-          "NumericalAnalysis"
+-          "Qt"
+-        ];
+-        keywords = [
+-          "Machine Learning"
+-          "Scientific Visualization"
+-          "Statistical Analysis"
+-        ];
+-      })
+-    ];
+-
+-    postInstall = ''
+-      wrapProgram $out/bin/orange-canvas \
+-        "${"$"}{qtWrapperArgs[@]}"
+-      mkdir -p $out/share/icons/hicolor/{256x256,48x48}/apps
+-      cp distribute/icon-256.png $out/share/icons/hicolor/256x256/apps/orange-canvas.png
+-      cp distribute/icon-48.png $out/share/icons/hicolor/48x48/apps/orange-canvas.png
+-    '';
+-
+-    passthru = {
+-      updateScript = gitUpdater { };
+-      tests.unittests = stdenv.mkDerivation {
+-        name = "${self.name}-tests";
+-        inherit (self) src;
+-
+-        preCheck = ''
+-          export HOME=$(mktemp -d)
+-          export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
+-          export QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";
+-          export QT_QPA_PLATFORM=offscreen
+-
+-          rm Orange -rf
+-          cp -r ${self}/${python.sitePackages}/Orange .
+-          chmod +w -R .
+-
+-          substituteInPlace Orange/classification/tests/test_xgb_cls.py \
+-            --replace-fail test_learners mk_test_learners
+-
+-          substituteInPlace Orange/modelling/tests/test_xgb.py \
+-            --replace-fail test_learners mk_test_learners
+-
+-          substituteInPlace Orange/**/tests/*.py \
+-            --replace-fail test_filename filename_test
+-
+-          # TODO: debug why orange is crashing on GC, may be a upstream issue
+-          chmod +x Orange/__init__.py
+-          echo "import gc; gc.disable()" | tee -a Orange/__init__.py
+-
+-        '';
+-
+-        nativeBuildInputs = [
+-          pytest-qt
+-          pytestCheckHook
+-        ];
+-
+-        postCheck = ''
+-          touch $out
+-        '';
+-
+-        doBuild = false;
+-        doInstall = false;
+-
+-        buildInputs = [ self ];
+-      };
+-    };
+-
+-    meta = {
+-      description = "Data mining and visualization toolbox for novice and expert alike";
+-      homepage = "https://orangedatamining.com/";
+-      changelog = "https://github.com/biolab/orange3/blob/${src.tag}/CHANGELOG.md";
+-      license = [ lib.licenses.gpl3Plus ];
+-      maintainers = [ ];
+-      mainProgram = "orange-canvas";
+-    };
 -  };
--
--  patches = [
--    # Fix: chmod in the Makefile fails randomly
--    # Move it to preFixup instead
--    ./fix-configure.patch
--  ];
--
--  nativeBuildInputs = [
--    pkg-config
--    which
--    qttools
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    libuchardet
--    qtbase
--    qtsvg
--    qtwebengine
--    qtwebsockets
--  ];
--
--  strictDeps = false; # breaks qmake
--
--  preConfigure = ''
--    export LRELEASE="lrelease"
--  '';
--
--  dontWrapQtApps = true;
--
--  preFixup = ''
--    chmod +x $out/bin/notepadqq
--    wrapQtApp $out/bin/notepadqq
--  '';
--
--  enableParallelBuilding = true;
--
--  meta = {
--    homepage = "https://notepadqq.com/";
--    description = "Notepad++-like editor for the Linux desktop";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.rszibele ];
--    mainProgram = "notepadqq";
--  };
--})
-diff --git a/pkgs/applications/editors/notepadqq/fix-configure.patch b/pkgs/applications/editors/notepadqq/fix-configure.patch
-deleted file mode 100644
-index 56c0eaadd5e0..000000000000
---- a/pkgs/applications/editors/notepadqq/fix-configure.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/src/ui/ui.pro b/src/ui/ui.pro
--index a1346eb..f8052a2 100644
----- a/src/ui/ui.pro
--+++ b/src/ui/ui.pro
--@@ -293,16 +293,9 @@ unix:!macx {
--     appstream.path = "$$INSTALL_ROOT$$PREFIX/share/metainfo/"
--     appstream.files += "$$INSTALLFILESDIR/notepadqq.appdata.xml"
-- 
---    # == Dummy target used to fix permissions at the end of the install ==
---    # A random path. Without one, qmake refuses to create the rule.
---    set_permissions.path = "$$INSTALL_ROOT$$PREFIX/bin/"
---    # We want to keep $$INSTALL_ROOT as a variable in the makefile, so we use $(INSTALL_ROOT)
---    unix:set_permissions.extra = chmod 755 $(INSTALL_ROOT)\"$$PREFIX/bin/notepadqq\"
---
--     # MAKE INSTALL
--     INSTALLS += target \
--          icon_h16 icon_h22 icon_h24 icon_h32 icon_h48 icon_h64 icon_h96 icon_h128 icon_h256 icon_h512 icon_hscalable \
---         misc_data launch shortcuts appstream \
---         set_permissions
--+         misc_data launch shortcuts appstream
-- 
-- }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9fa7e9f9816a..6466cb041a55 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1501,6 +1501,7 @@ mapAliases {
-   nomacs-qt6 = nomacs; # Added 2025-08-30
-   norouter = throw "norouter has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-29
-   notary = throw "'notary' has been removed due to being archived upstream. Consider using 'notation' instead."; # Added 2025-11-13
-+  notepadqq = throw "'notepadqq' has been removed due to upstream stopping maintenance in 2023."; # Added 2026-02-10
-   notes-up = throw "'notes-up' has been removed as it was unmaintained and depends on deprecated webkitgtk_4_0"; # Added 2025-10-09
-   notify-sharp = throw "'notify-sharp' has been removed as it was unmaintained and depends on deprecated dbus-sharp versions"; # Added 2025-08-25
-   noto-fonts-emoji = throw "'noto-fonts-emoji' has been renamed to/replaced by 'noto-fonts-color-emoji'"; # Converted to throw 2025-10-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d1043ce0185..2cc92f7d4673 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10033,8 +10033,6 @@ with pkgs;
+-in
+-self
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4005ae4e0701..2b9ccd75a3c4 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -362,6 +362,9 @@ mapAliases {
+   openai-triton-no-cuda = throw "'openai-triton-no-cuda' has been renamed to/replaced by 'triton-no-cuda'"; # Converted to throw 2025-10-29
+   openbabel-bindings = openbabel; # added 2025-09-17
+   opsdroid_get_image_size = throw "'opsdroid_get_image_size' has been renamed to/replaced by 'opsdroid-get-image-size'"; # Converted to throw 2025-10-29
++  orange3 = throw "'orange3' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
++  orange-canvas-core = throw "'orange-canvas-core' has been removed as it was unmaintained and unused outside orange3"; # Added 2026-02-10
++  orange-widgets-base = throw "'orange-widgets-base' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
+   orderedset = throw "orderedset has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+   orm = throw "orm has been removed as it is unmaintained"; # added 2025-08-27
+   paho-mqtt_2 = throw "'paho-mqtt_2' has been renamed to/replaced by 'paho-mqtt'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3432fc11befd..66a1c21a6ad2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11873,12 +11873,6 @@ self: super: with self; {
  
-   ncdu_1 = callPackage ../by-name/nc/ncdu/1.nix { };
+   oralb-ble = callPackage ../development/python-modules/oralb-ble { };
  
--  notepadqq = libsForQt5.callPackage ../applications/editors/notepadqq { };
+-  orange-canvas-core = callPackage ../development/python-modules/orange-canvas-core { };
 -
-   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
-     pythonPackages = python3Packages;
-   };
+-  orange-widget-base = callPackage ../development/python-modules/orange-widget-base { };
+-
+-  orange3 = callPackage ../development/python-modules/orange3 { };
+-
+   oras = callPackage ../development/python-modules/oras { };
+ 
+   orbax-checkpoint = callPackage ../development/python-modules/orbax-checkpoint { };
