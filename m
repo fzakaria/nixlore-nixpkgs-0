@@ -1,24 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
-Date: Wed, 14 Jan 2026 17:54:43 +0000
-Message-ID: <479902.rc2691470613@nixpkgs.nixlore.dev>
-In-Reply-To: <479902.patch.18b7ec148d76@nixpkgs.nixlore.dev>
-References: <479902@nixpkgs.nixlore.dev> <479902.patch.18b7ec148d76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: compile and install contrib GTK3 askpass
+Date: Wed, 14 Jan 2026 17:55:30 +0000
+Message-ID: <479786.c3750876672@nixpkgs.nixlore.dev>
+In-Reply-To: <479786@nixpkgs.nixlore.dev>
+References: <479786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2691470613
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479786#issuecomment-3750876672
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -38,7 +38,9 @@ let
->                enableExecutableProfiling = enableProfiling;
->              };
->              buildProxy = lib.getExe' iserv-proxy.build "iserv-proxy";
-> -            hostProxy = lib.getExe' (overrides iserv-proxy.host) "iserv-proxy-interpreter";
-> +            hostProxy = lib.getExe' (overrides iserv-proxy.host) (
-> +              "iserv-proxy-interpreter" + lib.optionalString stdenv.hostPlatform.isWindows ".exe"
-
-I believe using `stdenv.hostPlatform.extensions.executable` is better.
+ooc, how does alpine package it?
