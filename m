@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usql: 0.20.5 -> 0.20.8
+Subject: [PATCH 1/1] dotnetCorePackages.dotnet_10.vmr: fix eval for non-gnu linux
 Date: Wed, 14 Jan 2026 20:11:39 +0000
-Message-ID: <480142.patch.16e7e1c4e763@nixpkgs.nixlore.dev>
-In-Reply-To: <480142@nixpkgs.nixlore.dev>
-References: <480142@nixpkgs.nixlore.dev>
+Message-ID: <480143.patch.aa1419b760a8@nixpkgs.nixlore.dev>
+In-Reply-To: <480143@nixpkgs.nixlore.dev>
+References: <480143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480142/commits/16e7e1c4e76374757e01ea03458f417b645101e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480143/commits/aa1419b760a8d45ff5c79d4d2cfda799b6b48842
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes eval of `pkgsMusl.dotnetCorePackages.dotnet_10.vmr`,
+as `glibcLocales` is null for non-gnu hosts like musl.
 ---
- pkgs/by-name/us/usql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/dotnet/vmr.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
-index 81a0f478480f..0eaffccd05e7 100644
---- a/pkgs/by-name/us/usql/package.nix
-+++ b/pkgs/by-name/us/usql/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index 907ce3cc9869..bbdd51977045 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -384,7 +384,9 @@ stdenv.mkDerivation {
  
- buildGoModule rec {
-   pname = "usql";
--  version = "0.20.5";
-+  version = "0.20.8";
+   # https://github.com/NixOS/nixpkgs/issues/38991
+   # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-  LOCALE_ARCHIVE = lib.optionalString isLinux "${glibcLocales}/lib/locale/locale-archive";
++  LOCALE_ARCHIVE = lib.optionalString (
++    isLinux && glibcLocales != null
++  ) "${glibcLocales}/lib/locale/locale-archive";
  
-   src = fetchFromGitHub {
-     owner = "xo";
-     repo = "usql";
-     tag = "v${version}";
--    hash = "sha256-rMjUT4YBSI16L7bxLIs8hs0A+yQwEX3ZWm1Yym5w2jE=";
-+    hash = "sha256-oaimplnmNpr3nMGNmiXmE9L03SfifjfncI9ZPiJg6JI=";
-   };
- 
-   buildInputs = [
+   # clang: error: argument unused during compilation: '-Wa,--compress-debug-sections' [-Werror,-Wunused-command-line-argument]
+   # caused by separateDebugInfo
