@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-llvm: init at unstable-2025-11-14
-Date: Wed, 14 Jan 2026 13:06:18 +0000
-Message-ID: <470035.c3749483286@nixpkgs.nixlore.dev>
-In-Reply-To: <470035@nixpkgs.nixlore.dev>
-References: <470035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fantomas: 7.0.3 -> 7.0.5
+Date: Wed, 14 Jan 2026 15:46:44 +0000
+Message-ID: <469635.c3750200371@nixpkgs.nixlore.dev>
+In-Reply-To: <469635@nixpkgs.nixlore.dev>
+References: <469635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470035#issuecomment-3749483286
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469635#issuecomment-3750200371
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed everything into one commit, thanks for all the suggestions!
+Closed because it only relates to the publishing scheme and not fantomas itself.
