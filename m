@@ -1,20 +1,22 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove usage of zig.hook
-Date: Wed, 14 Jan 2026 15:03:00 +0000
-Message-ID: <480048.c3749983862@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 15:03:37 +0000
+Message-ID: <480048.c3749986533@nixpkgs.nixlore.dev>
 In-Reply-To: <480048@nixpkgs.nixlore.dev>
 References: <480048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480048#issuecomment-3749983862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480048#issuecomment-3749986533
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## srcbot: Full Evaluation Results for PR #480048
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Status**: 1/1 packages passed, 0 failed
 
-Command: `nixpkgs-review pr 480048`
-Commit: `2a7dd87f003f4df62a751b63ea465a2d0473f96f`
+1 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| nixpkgs-manual | [package](https://instance-20251227-2125.tail5ca7.ts.net/srcbot-srv/logs/480048_2/nixpkgs-manual.package.log) |
