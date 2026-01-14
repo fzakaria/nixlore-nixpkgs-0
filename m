@@ -1,53 +1,35 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "mana-byte" <manaikilaut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mistral-vibe: 1.3.3 -> 1.3.5
-Date: Wed, 14 Jan 2026 21:47:01 +0000
-Message-ID: <480174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add mana-byte
+Date: Wed, 14 Jan 2026 21:47:02 +0000
+Message-ID: <480174.patch.233ee3fa353e@nixpkgs.nixlore.dev>
+In-Reply-To: <480174@nixpkgs.nixlore.dev>
+References: <480174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480174/commits/233ee3fa353edb334763a6af70bfb016a7785f44
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480174
-base-commit: 49961d37ff500fd6f2c116110bafab30c70e0a0f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 12bf2e4f5b49..c45267afc888 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16009,6 +16009,12 @@
+     githubId = 346094;
+     name = "Michael Alyn Miller";
+   };
++  mana-byte = {
++    email = "manaikilaut@gmail.com";
++    github = "mana-byte";
++    githubId = 93316844;
++    name = "Manaiki Laut";
++  };
+   mandos = {
+     email = "marek.maksimczyk@mandos.net.pl";
+     github = "mandos";
