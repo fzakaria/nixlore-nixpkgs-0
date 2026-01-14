@@ -1,36 +1,39 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] minimal-bootstrap.python: 3.13.7 -> 3.14.2
-Date: Wed, 14 Jan 2026 17:12:55 +0000
-Message-ID: <480093.patch.b6c48ae41d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] minimal-bootstrap.xz: 5.4.3 -> 5.4.7
+Date: Wed, 14 Jan 2026 17:12:56 +0000
+Message-ID: <480093.patch.15eaf23bcbf6@nixpkgs.nixlore.dev>
 In-Reply-To: <480093@nixpkgs.nixlore.dev>
 References: <480093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480093/commits/b6c48ae41d3b933d7f28393eabf7ae63f054882b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480093/commits/15eaf23bcbf63396a49f47946c314fcdab2d3f0a
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-index 68c55142e525..76e328889177 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+index d1b5ddf62da0..ade7c80ecb74 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+@@ -14,11 +14,14 @@
  }:
  let
-   pname = "python";
--  version = "3.13.7";
-+  version = "3.14.2";
+   pname = "xz";
+-  version = "5.4.3";
++
++  # At least versions 5.6.4 and 5.8.2 crash with spurious OoM when decompressing
++  # certain tarballs, when compiled with tcc.
++  version = "5.4.7";
  
    src = fetchurl {
-     url = "https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz";
--    hash = "sha256-VGL5CZ39MOI43vg8cdkYl9jKpf9uvHpQ8U1IAs2qp5o=";
-+    hash = "sha256-zlQ6uFS8JWthtx6bJ/gx/9G/1gpHnWOfi+f5dXz1c+k=";
+     url = "https://tukaani.org/xz/xz-${version}.tar.gz";
+-    hash = "sha256-HDguC8Lk4K9YOYqQPdYv/35RAXHS3keh6+BtFSjpt+k=";
++    hash = "sha256-jbZmTEjKB5CLkrrtz+fzuiP0nvJHaGRRirXbZyODbnE=";
    };
- 
-   patches = [
+ in
+ bash.runCommand "${pname}-${version}"
