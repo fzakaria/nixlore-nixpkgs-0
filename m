@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nanamiiiii" <Nanamiiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vecx: 0-unstable-2025-04-12 -> 0-unstable-2026-01-12
-Date: Wed, 14 Jan 2026 14:44:43 +0000
-Message-ID: <480052.patch.3d0f8477b724@nixpkgs.nixlore.dev>
-In-Reply-To: <480052@nixpkgs.nixlore.dev>
-References: <480052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tcardgen: init at v0.10.0
+Date: Wed, 14 Jan 2026 14:47:09 +0000
+Message-ID: <480053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480052/commits/3d0f8477b7246f0e86564dbb6c6ee281199af215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480053
+X-GitHub-Login: Nanamiiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/vecx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add tcardgen, a CLI tool that generates OGP images for markdown-based blog posts (especially Hugo-based sites).
 
-diff --git a/pkgs/applications/emulators/libretro/cores/vecx.nix b/pkgs/applications/emulators/libretro/cores/vecx.nix
-index b33822d8c9ce..16bcf61a76fe 100644
---- a/pkgs/applications/emulators/libretro/cores/vecx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/vecx.nix
-@@ -7,13 +7,13 @@
- }:
- mkLibretroCore {
-   core = "vecx";
--  version = "0-unstable-2025-04-12";
-+  version = "0-unstable-2026-01-12";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-vecx";
--    rev = "841229a6a81a0461d08af6488f252dcec5266c6a";
--    hash = "sha256-bWhXXJCf/ax7n/sOfXibGvcFnCnmULcALoBR1uyIN+I=";
-+    rev = "eacee1f6f029688b043ed802cece29dd3c320e21";
-+    hash = "sha256-2OlacvnJWcfTA8l91IBvuoUgd1HAs5ZHCbBGfaTGCyg=";
-   };
- 
-   extraBuildInputs = [
+https://github.com/Ladicle/tcardgen
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480053
+base-commit: 54eaa9ba86b3ac4a3bb31c11dc7ae5551ca4f381
