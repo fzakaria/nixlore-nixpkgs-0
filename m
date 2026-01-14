@@ -1,111 +1,108 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/37] deltatouch: drop
-Date: Wed, 14 Jan 2026 23:21:47 +0000
-Message-ID: <480196.patch.70e95a80f01f@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/37] nmapsi4: drop
+Date: Wed, 14 Jan 2026 23:21:48 +0000
+Message-ID: <480196.patch.6fdf91789179@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/70e95a80f01feaad0755f0c2d7262c5444813091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/6fdf9178917973e56b7f8a6e63a3536d2255c743
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+An alpha for qt6 exists: https://github.com/nmapsi4/nmapsi4/releases/tag/v0.6-alpha1
+However, this now uses polkit for elevation.
+Packaging this new version likely requires expertise from someone actually using the package.
 ---
- pkgs/by-name/de/deltatouch/package.nix | 73 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 73 deletions(-)
- delete mode 100644 pkgs/by-name/de/deltatouch/package.nix
+ pkgs/by-name/nm/nmapsi4/package.nix | 67 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 67 deletions(-)
+ delete mode 100644 pkgs/by-name/nm/nmapsi4/package.nix
 
-diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
+diff --git a/pkgs/by-name/nm/nmapsi4/package.nix b/pkgs/by-name/nm/nmapsi4/package.nix
 deleted file mode 100644
-index 8c2b289ed306..000000000000
---- a/pkgs/by-name/de/deltatouch/package.nix
+index 37287dcef021..000000000000
+--- a/pkgs/by-name/nm/nmapsi4/package.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromCodeberg,
 -  fetchFromGitHub,
 -  cmake,
--  intltool,
--  libdeltachat,
--  lomiri,
--  qt5,
--  quirc,
--  rustPlatform,
+-  pkg-config,
+-  dnsutils,
+-  nmap,
+-  libsForQt5,
 -}:
 -
--let
--  libdeltachat' = libdeltachat.overrideAttrs rec {
--    version = "2.25.0";
--    src = fetchFromGitHub {
--      owner = "chatmail";
--      repo = "core";
--      tag = "v${version}";
--      hash = "sha256-pW1+9aljtnYJmlJOj+m0aQekYO5IsL0fduR7kIAPdN8=";
--    };
--    cargoDeps = rustPlatform.fetchCargoVendor {
--      pname = "chatmail-core";
--      inherit version src;
--      hash = "sha256-iIC9wE7P2SKeCMtc/hFTRaOGXD2F7kh1TptOoes/Qi0=";
--    };
--  };
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "deltatouch";
--  version = "2.35.0";
+-stdenv.mkDerivation rec {
+-  pname = "nmapsi4";
+-  version = "0.5-alpha2";
 -
--  src = fetchFromCodeberg {
--    owner = "lk108";
--    repo = "deltatouch";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-6jzGwOkO14P7rZSBGZ6/Mzda/PM6ZVQeUCb7yfQtbkQ=";
+-  src = fetchFromGitHub {
+-    owner = "nmapsi4";
+-    repo = "nmapsi4";
+-    rev = "v${version}";
+-    hash = "sha256-q3XfwJ4TGK4E58haN0Q0xRH4GDpKD8VZzyxHe/VwBqY=";
 -  };
 -
 -  nativeBuildInputs = [
--    qt5.wrapQtAppsHook
--    intltool
 -    cmake
+-    pkg-config
+-    libsForQt5.wrapQtAppsHook
 -  ];
 -
--  buildInputs = [
--    qt5.qtbase
--    qt5.qtwebengine
--    qt5.qtquickcontrols2
--    libdeltachat'
--    lomiri.lomiri-ui-toolkit
--    lomiri.lomiri-ui-extras
--    lomiri.lomiri-api
--    lomiri.qqc2-suru-style
--    quirc
+-  buildInputs = with libsForQt5; [
+-    qtbase
+-    qtscript
+-    qtwebengine
 -  ];
+-
+-  postPatch = ''
+-    substituteInPlace src/platform/digmanager.cpp \
+-      --replace '"dig"' '"${dnsutils}/bin/dig"'
+-    substituteInPlace src/platform/discover.cpp \
+-        --replace '"nping"' '"${nmap}/bin/nping"'
+-    for f in \
+-      src/platform/monitor/monitor.cpp \
+-      src/platform/nsemanager.cpp ; do
+-
+-      substituteInPlace $f \
+-        --replace '"nmap"'  '"${nmap}/bin/nmap"'
+-    done
+-  '';
+-
+-  postInstall = ''
+-    mv $out/share/applications/kde4/*.desktop $out/share/applications
+-    rmdir $out/share/applications/kde4
+-
+-    for f in $out/share/applications/* ; do
+-      substituteInPlace $f \
+-        --replace Qt4                   Qt5
+-    done
+-  '';
 -
 -  meta = {
--    changelog = "https://codeberg.org/lk108/deltatouch/src/tag/${finalAttrs.src.tag}/CHANGELOG";
--    description = "Messaging app for Ubuntu Touch, powered by Delta Chat core";
--    longDescription = ''
--      DeltaTouch is a messenger for Ubuntu Touch based on Delta Chat core.
--      Delta Chat works over email.
--    '';
--    homepage = "https://codeberg.org/lk108/deltatouch";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ link2xt ];
--    mainProgram = "deltatouch";
--    platforms = lib.platforms.linux;
+-    description = "Qt frontend for nmap";
+-    mainProgram = "nmapsi4";
+-    changelog = "https://github.com/nmapsi4/nmapsi4/releases/tag/${src.rev}";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ peterhoeg ];
+-    inherit (src.meta) homepage;
 -  };
--})
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index fc376a267ef4..344b74f477e0 100644
+index 344b74f477e0..756b05f7105c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -600,6 +600,7 @@ mapAliases {
-   defuddle-cli = warnAlias "defuddle-cli has been renamed to/replaced by 'defuddle'" defuddle; # Added 2026-04-16
-   degit-rs = throw "'degit-rs' has been removed because it is unmaintained upstream and has vulnerable dependencies."; # Added 2025-07-11
-   deltachat-cursed = throw "'deltachat-cursed' has been renamed to/replaced by 'arcanechat-tui'"; # Converted to throw 2025-10-27
-+  deltatouch = throw "'deltatouch' has been removed as it depended on qt5 webengine which reached EOL"; # Added 2026-04-25
-   devdocs-desktop = throw "'devdocs-desktop' has been removed as it is unmaintained upstream and vendors insecure dependencies"; # Added 2025-06-11
-   dfilemanager = throw "'dfilemanager' has been dropped as it was unmaintained"; # Added 2025-06-03
-   discord-screenaudio = throw "discord-screenaudio has been removed because it was archived upstream. Use vesktop instead."; # added 2025-11-29
+@@ -1505,6 +1505,7 @@ mapAliases {
+   nixosTest = throw "'nixosTest' has been renamed to/replaced by 'testers.nixosTest'"; # Converted to throw 2025-10-27
+   nixStable = throw "'nixStable' has been renamed to/replaced by 'nixVersions.stable'"; # Converted to throw 2025-10-27
+   nm-tray = throw "'nm-tray' has been removed, as it only works with Plasma 5"; # Added 2025-08-30
++  nmapsi4 = throw "'nmapsi4' has been removed as it depended on qt5 webengine, which is EOL"; # Added 2026-04-25
+   node2nix = throw "node2nix has been removed because it was only used to maintain the now-removed nodePackages set. Use the newer builders in nixpkgs instead, such as buildNpmPackage"; # Added 2026-03-03
+   nodePackages = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
+   nodePackages_latest = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
