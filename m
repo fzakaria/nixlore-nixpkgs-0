@@ -1,27 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caio: 0.9.22 -> 0.9.25 (python 3.14 support)
-Date: Wed, 14 Jan 2026 19:57:28 +0000
-Message-ID: <478233.rc2691845730@nixpkgs.nixlore.dev>
-In-Reply-To: <478233.rc2679894860@nixpkgs.nixlore.dev>
-References: <478233@nixpkgs.nixlore.dev> <478233.rc2679894860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] keycloak: 26.4.7 -> 26.5.0
+Date: Wed, 14 Jan 2026 20:10:58 +0000
+Message-ID: <478087.r3662571996@nixpkgs.nixlore.dev>
+In-Reply-To: <478087@nixpkgs.nixlore.dev>
+References: <478087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478233#discussion_r2691845730
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478087#pullrequestreview-3662571996
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/caio/default.nix b/pkgs/development/python-modules/caio/default.nix
-> @@ -1,36 +1,32 @@
-> [...]
->  
->    nativeCheckInputs = [
-> -    aiomisc
-> -    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
-> -    pytest8_3CheckHook
-> +    aiomisc-pytest
-> +    # (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
-> +    pytestCheckHook
+Approved.
 
-(Done, by the way)
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
