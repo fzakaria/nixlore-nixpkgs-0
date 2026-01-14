@@ -1,39 +1,39 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] python3Packages.raincloudy: remove superfluous pythonOlder
-Date: Wed, 14 Jan 2026 09:28:51 +0000
-Message-ID: <479981.patch.97a0f1fa0482@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] python3Packages.sopel: remove superfluous pythonOlder
+Date: Wed, 14 Jan 2026 09:28:52 +0000
+Message-ID: <479981.patch.020c79594b25@nixpkgs.nixlore.dev>
 In-Reply-To: <479981@nixpkgs.nixlore.dev>
 References: <479981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981/commits/97a0f1fa0482ee811d1e4e949327270b76cc95a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981/commits/020c79594b25bf2e6b179faba1e8ab0b379f672e
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/raincloudy/default.nix | 3 +--
+ pkgs/development/python-modules/sopel/default.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/raincloudy/default.nix b/pkgs/development/python-modules/raincloudy/default.nix
-index 58973cc8a0a0..120ffc25b80f 100644
---- a/pkgs/development/python-modules/raincloudy/default.nix
-+++ b/pkgs/development/python-modules/raincloudy/default.nix
+diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
+index f54e7bf9b29a..3b0165fed65a 100644
+--- a/pkgs/development/python-modules/sopel/default.nix
++++ b/pkgs/development/python-modules/sopel/default.nix
 @@ -10,7 +10,6 @@
-   pytest-aiohttp,
+   praw,
+   pyenchant,
    pytestCheckHook,
-   pythonAtLeast,
 -  pythonOlder,
-   requests,
-   requests-mock,
-   setuptools,
-@@ -25,7 +24,7 @@ buildPythonPackage rec {
-   pypriject = true;
+   pytz,
+   sqlalchemy,
+   xmltodict,
+@@ -23,7 +22,7 @@ buildPythonPackage rec {
+   version = "8.0.4";
+   pyproject = true;
  
-   # https://github.com/vanstinator/raincloudy/issues/65
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
-+  disabled = pythonAtLeast "3.12";
+-  disabled = isPyPy || pythonOlder "3.7";
++  disabled = isPyPy;
  
-   src = fetchFromGitHub {
-     owner = "vanstinator";
+   src = fetchPypi {
+     inherit pname version;
