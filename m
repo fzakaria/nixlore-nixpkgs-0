@@ -1,25 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] treewide: remove superfluous pythonOlder "3.7"
-Date: Wed, 14 Jan 2026 10:34:52 +0000
-Message-ID: <479981.rc2689884764@nixpkgs.nixlore.dev>
-In-Reply-To: <479981.rc2689735554@nixpkgs.nixlore.dev>
-References: <479981@nixpkgs.nixlore.dev> <479981.rc2689735554@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 10:36:46 +0000
+Message-ID: <479981.rc2689891487@nixpkgs.nixlore.dev>
+In-Reply-To: <479981@nixpkgs.nixlore.dev>
+References: <479981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981#discussion_r2689884764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981#discussion_r2689891487
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
-> @@ -20,10 +19,6 @@ buildPythonPackage rec {
->      hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
->    };
+> diff --git a/pkgs/development/python-modules/ospd/default.nix b/pkgs/development/python-modules/ospd/default.nix
+> @@ -9,15 +9,14 @@
+> [...]
 >  
-> -  preConfigure = lib.optionalString (pythonOlder "3.7") ''
-> -    substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
-> -  '';
-> -
+>  buildPythonPackage rec {
+>    pname = "ospd";
+>    version = "21.4.4";
+>    format = "setuptools";
+>  
+> -  disabled = pythonOlder "3.7" || stdenv.hostPlatform.isDarwin;
+> +  disabled = stdenv.hostPlatform.isDarwin;
 
-Why not target staging, at least with this one commit?
+This should really be using `meta.broken` but that's out of scope for this PR.
