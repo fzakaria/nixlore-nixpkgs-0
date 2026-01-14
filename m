@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] python314 failures
-Date: Wed, 14 Jan 2026 14:50:54 +0000
-Message-ID: <475732.c3749926907@nixpkgs.nixlore.dev>
-In-Reply-To: <475732@nixpkgs.nixlore.dev>
-References: <475732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: init at 0.4.5
+Date: Wed, 14 Jan 2026 20:13:08 +0000
+Message-ID: <475728.rc2691891273@nixpkgs.nixlore.dev>
+In-Reply-To: <475728.rc2690121842@nixpkgs.nixlore.dev>
+References: <475728@nixpkgs.nixlore.dev> <475728.rc2690121842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475732#issuecomment-3749926907
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2691891273
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SkohTV It seems it was fixed between when i had the list and the links to hydra failures, so my script had picked it up! We can remove it :)
+> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "kekeimiku";
+> +      repo = "PointerSearcher-X";
+> +      rev = "ba2b5eab4856aa4ffb3ece0bd2c7d0917fa4e6ce"; # last commit on pince_fix_32 branch
+> +      hash = "sha256-skOM2dx+u7dYbWywaC8dtUuJuXzc4Mm6skBbMfaTwfY=";
+> +    };
+> +
+> +    cargoPatches = [ ./libptrscan-add-cargo-lock.patch ];
+
+There is an inherent advantage to this in that the dependency fetcher isn't dependent on the source code anymore and can run parallel to the src fetcher step.
