@@ -1,63 +1,22 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flynt: 1.0.1 -> 1.0.6
-Date: Wed, 14 Jan 2026 13:27:24 +0000
-Message-ID: <480035.c3749566227@nixpkgs.nixlore.dev>
-In-Reply-To: <480035@nixpkgs.nixlore.dev>
-References: <480035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp2: remove opt-in python2 support
+Date: Wed, 14 Jan 2026 13:28:15 +0000
+Message-ID: <479956.r3660744745@nixpkgs.nixlore.dev>
+In-Reply-To: <479956@nixpkgs.nixlore.dev>
+References: <479956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480035#issuecomment-3749566227
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479956#pullrequestreview-3660744745
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#480035](https://github.com/NixOS/nixpkgs/pull/480035)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Thanks, looks good!
 
-Command: `nixpkgs-review pr 480035`
-Commit: [`ec20794c58c59accdd6a59d65ae54f0bf426520b`](https://github.com/NixOS/nixpkgs/commit/ec20794c58c59accdd6a59d65ae54f0bf426520b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec20794c58c59accdd6a59d65ae54f0bf426520b..pull/480035/head))
-Merge: [`1205a30052d40e7694ab94b633436717f3174b45`](https://github.com/NixOS/nixpkgs/commit/1205a30052d40e7694ab94b633436717f3174b45)
+Given that it has been broken for 10 months without anyone raising an issue and was superseded by `gimp3`, this sounds reasonable. (In the early release IIRC there were a few issues that kept people on `gimp2`, but I assume this is mostly resolved.)
+In the enum34 PR there was one user who relied on this, but the advice was to maintain it outside of nixpkgs (and you provided a diff to get this feature working).
 
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/20995343370
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.flynt
-- python313Packages.flynt.dist
-- python314Packages.flynt
-- python314Packages.flynt.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.flynt
-- python313Packages.flynt.dist
-- python314Packages.flynt
-- python314Packages.flynt.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.flynt
-- python313Packages.flynt.dist
-- python314Packages.flynt
-- python314Packages.flynt.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.flynt
-- python313Packages.flynt.dist
-- python314Packages.flynt
-- python314Packages.flynt.dist
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
