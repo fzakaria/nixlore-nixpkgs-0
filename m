@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] avalonia: 11.3.9 -> 11.3.11
-Date: Wed, 14 Jan 2026 16:48:58 +0000
-Message-ID: <479907.merged.1768409338@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 16:49:33 +0000
+Message-ID: <479907.c3750511617@nixpkgs.nixlore.dev>
 In-Reply-To: <479907@nixpkgs.nixlore.dev>
 References: <479907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479907
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479907#issuecomment-3750511617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 605694c5d07c4fc78bfb8aab6c4e7b7cd33f82b9.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-479907-to-release-25.11 origin/release-25.11
+cd .worktree/backport-479907-to-release-25.11
+git switch --create backport-479907-to-release-25.11
+git cherry-pick -x 85cfab3dbeabf8bc8b3dd6cd378be06fa00cf047 3d154373e5a9292f7e914bc3e56a966b3b1fd2fc
+```
