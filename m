@@ -1,66 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] peru: 1.3.4 -> 1.3.5
-Date: Wed, 14 Jan 2026 11:52:43 +0000
-Message-ID: <480017.patch.24c593c8c869@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python313Packages.paradict: init at 0.0.16
+Date: Wed, 14 Jan 2026 11:52:44 +0000
+Message-ID: <480017.patch.4b3613a32d74@nixpkgs.nixlore.dev>
 In-Reply-To: <480017@nixpkgs.nixlore.dev>
 References: <480017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017/commits/24c593c8c869c320b3fb70db465bac515bbb36ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017/commits/4b3613a32d74e68a889751c310cf63c13306e328
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/buildinspace/peru/releases/tag/1.3.5
----
- pkgs/by-name/pe/peru/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+Streamable multi-format serialization
 
-diff --git a/pkgs/by-name/pe/peru/package.nix b/pkgs/by-name/pe/peru/package.nix
-index 1fb1543b5e34..da3e3ea5bdf4 100644
---- a/pkgs/by-name/pe/peru/package.nix
-+++ b/pkgs/by-name/pe/peru/package.nix
-@@ -4,21 +4,19 @@
-   python3Packages,
- }:
- 
--python3Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "peru";
--  version = "1.3.4";
-+  version = "1.3.5";
-   pyproject = true;
- 
--  disabled = python3Packages.pythonOlder "3.5";
--
-   src = fetchFromGitHub {
-     owner = "buildinspace";
-     repo = "peru";
--    rev = version;
--    sha256 = "sha256-ubkDB/McG2Tp3s0K5PbL6QpHbpqRLAUSHa7v+u/n6hI=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-RFf4JWjt5FqM3At0boBNmg4GStLehyxuueA8hCc0sxg=";
-   };
- 
--  build-system = with python3Packages; [ setuptools ];
-+  build-system = with python3Packages; [ hatchling ];
- 
-   dependencies = with python3Packages; [
-     pyyaml
-@@ -31,11 +29,12 @@ python3Packages.buildPythonApplication rec {
-   pythonImportsCheck = [ "peru" ];
- 
-   meta = {
--    homepage = "https://github.com/buildinspace/peru";
-     description = "Tool for including other people's code in your projects";
-+    homepage = "https://github.com/buildinspace/peru";
-+    changelog = "https://github.com/buildinspace/peru/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-     mainProgram = "peru";
-   };
--
--}
+https://pypi.org/project/paradict/
+---
+ .../python-modules/paradict/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/paradict/default.nix
+
+diff --git a/pkgs/development/python-modules/paradict/default.nix b/pkgs/development/python-modules/paradict/default.nix
+new file mode 100644
+index 000000000000..ee63ce602ea8
+--- /dev/null
++++ b/pkgs/development/python-modules/paradict/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "paradict";
++  version = "0.0.16";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-2QnRIr9HAopFM06yKA0eG8tAH9qJmGr0LDn9L6353k0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "paradict" ];
++
++  meta = {
++    description = "Streamable multi-format serialization";
++    homepage = "https://pypi.org/project/paradict/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d20b0ca075e..4b34f4f1323f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11780,6 +11780,8 @@ self: super: with self; {
+ 
+   para = callPackage ../development/python-modules/para { };
+ 
++  paradict = callPackage ../development/python-modules/paradict { };
++
+   paragraphs = callPackage ../development/python-modules/paragraphs { };
+ 
+   parallel-ssh = callPackage ../development/python-modules/parallel-ssh { };
