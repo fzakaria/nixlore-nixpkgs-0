@@ -1,89 +1,64 @@
-From: "Nivayu" <nivalux@web.de>
+From: "kik4444" <kik4444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synology-drive-client: test added
-Date: Wed, 14 Jan 2026 14:59:22 +0000
-Message-ID: <480057.patch.31e66757cebb@nixpkgs.nixlore.dev>
-In-Reply-To: <480057@nixpkgs.nixlore.dev>
-References: <480057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_OwOCR_1.7.5-unstable-2024-06-26_=E2=86=92_1.22.?= =?utf-8?q?7?=
+Date: Wed, 14 Jan 2026 15:12:07 +0000
+Message-ID: <480058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480057/commits/31e66757cebb2eed5a22147f5610ad168e5f7faa
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480058
+X-GitHub-Login: kik4444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sy/synology-drive-client/package.nix      | 46 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sy/synology-drive-client/package.nix b/pkgs/by-name/sy/synology-drive-client/package.nix
-index ebac377e719c..c73344e4a66e 100644
---- a/pkgs/by-name/sy/synology-drive-client/package.nix
-+++ b/pkgs/by-name/sy/synology-drive-client/package.nix
-@@ -1,7 +1,6 @@
- {
-   stdenv,
-   lib,
--  writeScript,
-   qt5,
-   fetchurl,
-   autoPatchelfHook,
-@@ -13,6 +12,10 @@
-   gtk3,
-   pango,
-   libxcb,
-+  dbus,
-+  procps,
-+  runCommand,
-+  xwayland-run,
- }:
- let
-   pname = "synology-drive-client";
-@@ -84,7 +87,46 @@ let
-       substituteInPlace $out/bin/synology-drive --replace /opt $out/opt
-     '';
- 
--    passthru = { inherit updateScript; };
-+    passthru = {
-+      inherit updateScript;
-+      tests = {
-+        wl =
-+          runCommand "${pname}-wayland"
-+            {
-+              nativeBuildInputs = [
-+                linux
-+                (xwayland-run.override {
-+                  withDbus = true;
-+                })
-+                procps
-+              ];
-+            }
-+            ''
-+              export HOME=$TMPDIR
-+              export QT_QPA_PLATFORM=xcb
-+
-+              xwfb-run -c weston -- \
-+                dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf -- sh -c '
-+                echo "Starting Synology Drive..."
-+                synology-drive
-+
-+                sleep 5
-+
-+                echo "Checking synology sub-processes..."
-+                if pgrep -f cloud-drive-connec[t] > /dev/null; then
-+                  echo "Synology sub-processes found."
-+                  exit 0
-+                fi
-+
-+                echo "Error: synology sub-processes not found."
-+                ps -ef | grep "cloud-drive" | grep -v "grep" || echo "No cloud-drive processes found at all."
-+                exit 1
-+              '
-+
-+              touch $out
-+            '';
-+      };
-+    };
-   });
- 
-   darwin = stdenv.mkDerivation (finalAttrs: {
+- Unstable (26.05)
+
+### Package name
+
+owocr
+
+### Upstream version
+
+1.22.7
+
+### Nixpkgs version
+
+1.7.5-unstable-2024-06-26
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+I've tried to make my own Nix package for the latest version of owocr, but very quickly got out of my depth with my limited knowledge of nixpkgs. The major challenge for me is that, some time after the current nixpkgs version, upstream has added extra dependencies like `pytorch`, `opencv` and `pynputfix` (currently not packaged for Nix), as well as a submodule in its repository.
+
+I wrote some ad-hoc git patches to try to rename pynputfix to just pynput (because I didn't want to package that too) and remove torch so I can test cpu-only mode. I managed to get the program to _start_ eventually, but it still crashes a few seconds after starting. The last exception I reached before giving up was `NameError: name 'TextDetector' is not defined` which occurs [on this line here](https://github.com/AuroraWright/owocr/blob/2398cbbd6f612fb57a6678731c930e16aadff3bc/owocr/ocr.py#L489). That object(?) is supposed to be included [from this line here](https://github.com/AuroraWright/owocr/blob/2398cbbd6f612fb57a6678731c930e16aadff3bc/owocr/ocr.py#L24) while the dependency itself comes from the submodule in the repo.
+
+I can share my attempt to get this running, but I doubt it will be useful.
+
+### Notify maintainers
+
+@Sigmanificient 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480058
