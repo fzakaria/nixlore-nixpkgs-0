@@ -1,98 +1,117 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caddyfile-language-server: init at 0.4.0
-Date: Wed, 14 Jan 2026 18:42:02 +0000
-Message-ID: <480114.patch.fe45c5c98ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <480114@nixpkgs.nixlore.dev>
-References: <480114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_28: 28.3 -> 28.3.1
+Date: Wed, 14 Jan 2026 18:42:57 +0000
+Message-ID: <480087.c3751061949@nixpkgs.nixlore.dev>
+In-Reply-To: <480087@nixpkgs.nixlore.dev>
+References: <480087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480114/commits/fe45c5c98ec1f9a7a4a9426bc4026630dd33846c
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480087#issuecomment-3751061949
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ca/caddyfile-language-server/package.nix  | 73 +++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/ca/caddyfile-language-server/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/caddyfile-language-server/package.nix b/pkgs/by-name/ca/caddyfile-language-server/package.nix
-new file mode 100644
-index 000000000000..de354fbb2d1e
---- /dev/null
-+++ b/pkgs/by-name/ca/caddyfile-language-server/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  pnpm_8,
-+  nodejs,
-+  pnpmConfigHook,
-+  makeBinaryWrapper,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "caddyfile-language-server";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "caddyserver";
-+    repo = "vscode-caddyfile";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-IusP9Z3e8mQ0mEhI1o1zIqPDB/i0pqlMfnt6M8bzb2w=";
-+  };
-+
-+  pnpmWorkspaces = [ "@caddyserver/caddyfile-language-server" ];
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      pnpmWorkspaces
-+      ;
-+    pnpm = pnpm_8;
-+    fetcherVersion = 3;
-+    hash = "sha256-D9kYFkmFlvg4r6vR9PHHAwF0qglHsTuRae0Z7CzDq1M=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pnpm_8
-+    pnpmConfigHook
-+    nodejs
-+    makeBinaryWrapper
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm --filter=@caddyserver/caddyfile-language-server run build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    rm -rf node_modules packages/server/node_modules
-+    pnpm install --production --offline --force --filter=@caddyserver/caddyfile-language-server
-+    mkdir -p $out/lib/node_modules/caddyfile-language-server/
-+    mv packages/server/dist/* $out/lib/node_modules/caddyfile-language-server/
-+
-+    makeWrapper ${lib.getExe nodejs} $out/bin/caddyfile-language-server \
-+      --add-flags "$out/lib/node_modules/caddyfile-language-server/index.js"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/caddyserver/vscode-caddyfile/releases/tag/v${finalAttrs.version}";
-+    description = "Basic language server for caddyfile";
-+    homepage = "https://github.com/caddyserver/vscode-caddyfile";
-+    mainProgram = "caddyfile-language-server";
-+    maintainers = with lib.maintainers; [ pyrox0 ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480087 --skip-package mercury`
+Commit: `ee70b3d1d67e440e156948b71c051d421e5f71e8`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 46 packages built:
+
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- cl
+- couchdb3
+- ejabberd
+- gleam
+- lexical
+- mix2nix
+- next-ls
+- notmuch-bower
+- pinchflat
+- protoc-gen-elixir
+- sonic-pi
+- tsung
+- wings
+- yaws
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 39 packages built:
+
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- gleam
+- lexical
+- mix2nix
+- next-ls
+- pinchflat
+- protoc-gen-elixir
+- tsung
