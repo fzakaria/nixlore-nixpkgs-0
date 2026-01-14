@@ -1,43 +1,41 @@
-From: "ltpie123" <ltpie123@users.noreply.github.com>
+From: "eli n chokeir" <ltpie12345+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.azure-mgmt-msi: 7.0.0 -> 7.1.0
-Date: Wed, 14 Jan 2026 21:46:20 +0000
-Message-ID: <480173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.azure-mgmt-msi: 7.0.0 -> 7.1.0
+Date: Wed, 14 Jan 2026 21:46:21 +0000
+Message-ID: <480173.patch.e691ded92382@nixpkgs.nixlore.dev>
+In-Reply-To: <480173@nixpkgs.nixlore.dev>
+References: <480173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480173/commits/e691ded923823fb54e872c0d5865e4566486ecd7
 X-GitHub-Login: ltpie123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates azure-mgmt-msi from 7.0.0 to 7.1.0.
-
-This update adds support for the new API version v2024_11_30, which is required by azure-cli 2.82.0.
-
-### Changes
-- Updated version from 7.0.0 to 7.1.0
-- Changed pname in fetchPypi from `azure-mgmt-msi` to `azure_mgmt_msi` (follows PyPI naming convention)
-- Removed `extension = "zip"` as the new version uses .tar.gz
-- Updated hash to match new version
-
-### Upstream Release Notes
-https://pypi.org/project/azure-mgmt-msi/7.1.0/
-
-#### Features Added
-- Model Identity has a new parameter isolation_scope
-- Model IdentityUpdate has a new parameter isolation_scope
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480173
-base-commit: 54946198262b67e7286ae8922ac044dccdd6db20
+ .../development/python-modules/azure-mgmt-msi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-msi/default.nix b/pkgs/development/python-modules/azure-mgmt-msi/default.nix
+index 16d80db8e5ae..9ef4eca13ba4 100644
+--- a/pkgs/development/python-modules/azure-mgmt-msi/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-msi/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-msi";
+-  version = "7.0.0";
++  version = "7.1.0";
+ 
+   format = "setuptools";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-ctRsmmJ4PsTqthm+nRt4/+u9qhZNQG/TA/FjA/NyVrI=";
++    pname = "azure_mgmt_msi";
++    inherit version;
++    hash = "sha256-GgGgifH2bLDUsohmA9W6QV82Dv8L5vaFc37N1Zx4Ils=";
+   };
+ 
+   propagatedBuildInputs = [
