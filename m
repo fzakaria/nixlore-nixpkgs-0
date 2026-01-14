@@ -1,281 +1,223 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/37] libopenshot: 0.4.0 -> 0.7.0-unstable-2026-04-21, migrate to qt6
-Date: Wed, 14 Jan 2026 23:21:22 +0000
-Message-ID: <480196.patch.6f2929f0c241@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/37] openshot-qt: 3.3.0 -> 3.5.1-unstable-2026-04-22, migrate to qt6
+Date: Wed, 14 Jan 2026 23:21:23 +0000
+Message-ID: <480196.patch.e217a25c1baa@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/6f2929f0c2415f5366350e9e128c8b10971d5c60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/e217a25c1baa503e10fbeaf361cc25a8a00ab5e4
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../li/libopenshot/0001-link-magickcore.diff  | 12 +++
- pkgs/by-name/li/libopenshot/package.nix       | 95 ++++++++++++++++++
- .../libopenshot/0001-link-magickcore.diff     | 12 ---
- .../libraries/libopenshot/default.nix         | 99 -------------------
- pkgs/top-level/qt5-packages.nix               |  2 -
- 5 files changed, 107 insertions(+), 113 deletions(-)
- create mode 100644 pkgs/by-name/li/libopenshot/0001-link-magickcore.diff
- create mode 100644 pkgs/by-name/li/libopenshot/package.nix
- delete mode 100644 pkgs/development/libraries/libopenshot/0001-link-magickcore.diff
- delete mode 100644 pkgs/development/libraries/libopenshot/default.nix
+ .../video/openshot-qt/default.nix             | 100 ------------------
+ pkgs/by-name/op/openshot-qt/package.nix       |  76 +++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 76 insertions(+), 102 deletions(-)
+ delete mode 100644 pkgs/applications/video/openshot-qt/default.nix
+ create mode 100644 pkgs/by-name/op/openshot-qt/package.nix
 
-diff --git a/pkgs/by-name/li/libopenshot/0001-link-magickcore.diff b/pkgs/by-name/li/libopenshot/0001-link-magickcore.diff
-new file mode 100644
-index 000000000000..e5055d3f3089
---- /dev/null
-+++ b/pkgs/by-name/li/libopenshot/0001-link-magickcore.diff
-@@ -0,0 +1,12 @@
-+diff -Naur source/src/CMakeLists.txt source-new/src/CMakeLists.txt
-+--- source/src/CMakeLists.txt	1969-12-31 21:00:01.000000000 -0300
-++++ source-new/src/CMakeLists.txt	2023-11-30 09:39:45.442332463 -0300
-+@@ -231,7 +231,7 @@
-+     target_compile_definitions(openshot PUBLIC USE_IMAGEMAGICK=1)
-+ 
-+     # Link with ImageMagick library
-+-    target_link_libraries(openshot PUBLIC ImageMagick::Magick++)
-++    target_link_libraries(openshot PUBLIC ImageMagick::Magick++ ImageMagick::MagickCore)
-+ 
-+     set(HAVE_IMAGEMAGICK TRUE CACHE BOOL "Building with ImageMagick support" FORCE)
-+     mark_as_advanced(HAVE_IMAGEMAGICK)
-diff --git a/pkgs/by-name/li/libopenshot/package.nix b/pkgs/by-name/li/libopenshot/package.nix
-new file mode 100644
-index 000000000000..4d9bdabc6166
---- /dev/null
-+++ b/pkgs/by-name/li/libopenshot/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  alsa-lib,
-+  cmake,
-+  cppzmq,
-+  doxygen,
-+  ffmpeg,
-+  imagemagick,
-+  jsoncpp,
-+  libopenshot-audio,
-+  llvmPackages,
-+  pkg-config,
-+  python3,
-+  qt6,
-+  swig,
-+  zeromq,
-+  resvg,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libopenshot";
-+  version = "0.7.0-unstable-2026-04-21";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenShot";
-+    repo = "libopenshot";
-+    rev = "a58565292cb84438b1c6a039c343b4c65003bd82";
-+    hash = "sha256-zUzyi/VydrxDLCY7E/LBr7+btthOjal3c7md6PTXQWA=";
-+  };
-+
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Darwin requires both Magick++ and MagickCore for a successful linkage
-+    ./0001-link-magickcore.diff
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    doxygen
-+    pkg-config
-+    swig
-+  ];
-+
-+  buildInputs = [
-+    cppzmq
-+    ffmpeg
-+    imagemagick
-+    jsoncpp
-+    libopenshot-audio
-+    python3
-+    qt6.qtbase
-+    qt6.qtmultimedia
-+    zeromq
-+    resvg
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    llvmPackages.openmp
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontWrapQtApps = true;
-+
-+  doCheck = true;
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_RUBY" false)
-+    (lib.cmakeBool "ENABLE_PYTHON" true)
-+    (lib.cmakeOptionType "filepath" "PYTHON_EXECUTABLE" (lib.getExe python3))
-+    (lib.cmakeOptionType "filepath" "PYTHON_MODULE_PATH" python3.sitePackages)
-+    "-DUSE_QT6=ON"
-+  ];
-+
-+  passthru = {
-+    inherit libopenshot-audio;
-+  };
-+
-+  meta = {
-+    homepage = "http://openshot.org/";
-+    description = "Free, open-source video editor library";
-+    longDescription = ''
-+      OpenShot Library (libopenshot) is an open-source project dedicated to
-+      delivering high quality video editing, animation, and playback solutions
-+      to the world. API currently supports C++, Python, and Ruby.
-+    '';
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/development/libraries/libopenshot/0001-link-magickcore.diff b/pkgs/development/libraries/libopenshot/0001-link-magickcore.diff
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
 deleted file mode 100644
-index e5055d3f3089..000000000000
---- a/pkgs/development/libraries/libopenshot/0001-link-magickcore.diff
+index d65bde5d4c85..000000000000
+--- a/pkgs/applications/video/openshot-qt/default.nix
 +++ /dev/null
-@@ -1,12 +0,0 @@
--diff -Naur source/src/CMakeLists.txt source-new/src/CMakeLists.txt
----- source/src/CMakeLists.txt	1969-12-31 21:00:01.000000000 -0300
--+++ source-new/src/CMakeLists.txt	2023-11-30 09:39:45.442332463 -0300
--@@ -231,7 +231,7 @@
--     target_compile_definitions(openshot PUBLIC USE_IMAGEMAGICK=1)
-- 
--     # Link with ImageMagick library
---    target_link_libraries(openshot PUBLIC ImageMagick::Magick++)
--+    target_link_libraries(openshot PUBLIC ImageMagick::Magick++ ImageMagick::MagickCore)
-- 
--     set(HAVE_IMAGEMAGICK TRUE CACHE BOOL "Building with ImageMagick support" FORCE)
--     mark_as_advanced(HAVE_IMAGEMAGICK)
-diff --git a/pkgs/development/libraries/libopenshot/default.nix b/pkgs/development/libraries/libopenshot/default.nix
-deleted file mode 100644
-index 841190c1fc90..000000000000
---- a/pkgs/development/libraries/libopenshot/default.nix
-+++ /dev/null
-@@ -1,99 +0,0 @@
+@@ -1,100 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  mkDerivationWith,
 -  fetchFromGitHub,
--  alsa-lib,
--  cmake,
--  cppzmq,
 -  doxygen,
--  ffmpeg,
--  imagemagick,
--  jsoncpp,
--  libopenshot-audio,
--  llvmPackages,
--  pkg-config,
+-  gtk3,
+-  libopenshot,
 -  python3,
 -  qtbase,
--  qtmultimedia,
--  swig,
--  zeromq,
+-  qtsvg,
+-  qtwayland,
+-  wayland,
+-  waylandSupport ? stdenv.hostPlatform.isLinux,
+-  wrapGAppsHook3,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "libopenshot";
--  version = "0.4.0";
--
+-let
+-  pname = "openshot-qt";
+-  version = "3.3.0";
 -  src = fetchFromGitHub {
 -    owner = "OpenShot";
--    repo = "libopenshot";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-zroTnJRYIIglhha6jQvaVNTgnIV6kUWcu7s5zEvgH6Q=";
+-    repo = "openshot-qt";
+-    tag = "v${version}";
+-    hash = "sha256-+QI1772ys1Czd+KSVBAdAUjLg9mUcMZs+UhkNljY7nQ=";
 -  };
+-in
+-mkDerivationWith python3.pkgs.buildPythonApplication {
+-  format = "setuptools";
+-  inherit pname version src;
 -
--  patches = lib.optionals stdenv.hostPlatform.isDarwin [
--    # Darwin requires both Magick++ and MagickCore for a successful linkage
--    ./0001-link-magickcore.diff
--  ];
--
--  postPatch = ''
--    # Fix FFmpeg 8.0 API compatibility (FF_PROFILE_* -> AV_PROFILE_*)
--    substituteInPlace src/FFmpegWriter.cpp \
--      --replace-fail "FF_PROFILE_H264_BASELINE" "AV_PROFILE_H264_BASELINE" \
--      --replace-fail "FF_PROFILE_H264_CONSTRAINED" "AV_PROFILE_H264_CONSTRAINED"
--  '';
+-  outputs = [ "out" ]; # "lib" can't be split
 -
 -  nativeBuildInputs = [
--    cmake
 -    doxygen
--    pkg-config
--    swig
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
--    cppzmq
--    ffmpeg
--    imagemagick
--    jsoncpp
--    libopenshot-audio
--    python3
--    qtbase
--    qtmultimedia
--    zeromq
+-    gtk3
 -  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    alsa-lib
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    llvmPackages.openmp
+-  ++ lib.optionals waylandSupport [
+-    qtwayland
+-    wayland
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    httplib2
+-    libopenshot
+-    pyqtwebengine
+-    pyzmq
+-    requests
+-    sip
 -  ];
 -
 -  strictDeps = true;
 -
+-  preConfigure = ''
+-    # the builder tries to create caching directories during install
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  doCheck = false;
+-
+-  dontWrapGApps = true;
 -  dontWrapQtApps = true;
 -
--  doCheck = true;
--
--  cmakeFlags = [
--    (lib.cmakeBool "ENABLE_RUBY" false)
--    (lib.cmakeBool "ENABLE_PYTHON" true)
--    (lib.cmakeOptionType "filepath" "PYTHON_EXECUTABLE" (lib.getExe python3))
--    (lib.cmakeOptionType "filepath" "PYTHON_MODULE_PATH" python3.sitePackages)
--  ];
+-  postFixup = ''
+-    wrapProgram $out/bin/openshot-qt \
+-  ''
+-  # Fix toolbar icons on Darwin
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    --suffix QT_PLUGIN_PATH : "${lib.getBin qtsvg}/${qtbase.qtPluginPrefix}" \
+-  ''
+-  + ''
+-    "''${gappsWrapperArgs[@]}" \
+-    "''${qtWrapperArgs[@]}"
+-  '';
 -
 -  passthru = {
--    inherit libopenshot-audio;
+-    inherit libopenshot;
+-    inherit (libopenshot) libopenshot-audio;
 -  };
 -
 -  meta = {
 -    homepage = "http://openshot.org/";
--    description = "Free, open-source video editor library";
+-    description = "Free, open-source video editor";
 -    longDescription = ''
--      OpenShot Library (libopenshot) is an open-source project dedicated to
--      delivering high quality video editing, animation, and playback solutions
--      to the world. API currently supports C++, Python, and Ruby.
+-      OpenShot Video Editor is a free, open-source video editor for Linux.
+-      OpenShot can take your videos, photos, and music files and help you create
+-      the film you have always dreamed of. Easily add sub-titles, transitions,
+-      and effects, and then export your film to DVD, YouTube, Vimeo, Xbox 360,
+-      and many other common formats.
 -    '';
 -    license = with lib.licenses; [ gpl3Plus ];
+-    mainProgram = "openshot-qt";
 -    maintainers = [ ];
 -    platforms = lib.platforms.unix;
 -  };
--})
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 0cd7dcd2efcd..13b52c3035f0 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -108,8 +108,6 @@ makeScopeWithSplicing' {
+-}
+diff --git a/pkgs/by-name/op/openshot-qt/package.nix b/pkgs/by-name/op/openshot-qt/package.nix
+new file mode 100644
+index 000000000000..7e84ad63bed9
+--- /dev/null
++++ b/pkgs/by-name/op/openshot-qt/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  fetchFromGitHub,
++  doxygen,
++  gtk3,
++  libopenshot,
++  wrapGAppsHook3,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "openshot-qt";
++  version = "3.5.1-unstable-2026-04-22";
++  src = fetchFromGitHub {
++    owner = "OpenShot";
++    repo = "openshot-qt";
++    rev = "930ff919762570eaf35a879574da8f8da9f196be";
++    hash = "sha256-o0BPEzkEAyoZkPkiR9G8i2nANgDFI4wjD5b9hGOqB0c=";
++  };
++  format = "setuptools";
++
++  outputs = [ "out" ]; # "lib" can't be split
++
++  nativeBuildInputs = [
++    doxygen
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    httplib2
++    libopenshot
++    pyzmq
++    requests
++    sip
++    pyside6
++  ];
++
++  strictDeps = true;
++
++  doCheck = false;
++
++  dontWrapGApps = true;
++  dontWrapQtApps = true;
++
++  # https://github.com/OpenShot/openshot-qt/blob/930ff919762570eaf35a879574da8f8da9f196be/src/launch.py#L86
++  # imports qt_api.py from its own site-packages directory
++  postFixup = ''
++    wrapProgram $out/bin/openshot-qt \
++      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}/openshot_qt"
++  '';
++
++  passthru = {
++    inherit libopenshot;
++    inherit (libopenshot) libopenshot-audio;
++  };
++
++  meta = {
++    homepage = "http://openshot.org/";
++    description = "Free, open-source video editor";
++    longDescription = ''
++      OpenShot Video Editor is a free, open-source video editor for Linux.
++      OpenShot can take your videos, photos, and music files and help you create
++      the film you have always dreamed of. Easily add sub-titles, transitions,
++      and effects, and then export your film to DVD, YouTube, Vimeo, Xbox 360,
++      and many other common formats.
++    '';
++    license = with lib.licenses; [ gpl3Plus ];
++    mainProgram = "openshot-qt";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8038e21799d1..0e930be30fd5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4325,8 +4325,6 @@ with pkgs;
+   graalvmPackages = recurseIntoAttrs (callPackage ../development/compilers/graalvm { });
+   buildGraalvmNativeImage = callPackage ../build-support/build-graalvm-native-image { };
  
-         liblastfm = callPackage ../development/libraries/liblastfm { };
- 
--        libopenshot = callPackage ../development/libraries/libopenshot { };
+-  openshot-qt = libsForQt5.callPackage ../applications/video/openshot-qt { };
 -
-         libqglviewer = callPackage ../development/libraries/libqglviewer { };
- 
-         libqofono = callPackage ../development/libraries/libqofono { };
+   inherit (callPackage ../development/compilers/julia { })
+     julia_110-bin
+     julia_111-bin
