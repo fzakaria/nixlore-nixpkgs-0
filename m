@@ -1,56 +1,46 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: move uninsane from ci/OWNERS to maintainers
-Date: Wed, 14 Jan 2026 10:15:13 +0000
-Message-ID: <479992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: move uninsane from ci/OWNERS to maintainers
+Date: Wed, 14 Jan 2026 10:15:14 +0000
+Message-ID: <479992.patch.d8ce1eaaf9a6@nixpkgs.nixlore.dev>
+In-Reply-To: <479992@nixpkgs.nixlore.dev>
+References: <479992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479992/commits/d8ce1eaaf9a6247582ab237688bb12eaff99aa5f
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following https://github.com/NixOS/nixpkgs/pull/470655#issuecomment-3747045626
-Since mpv moved to by-name, the mpv maintainers get notified by changes in mpvScripts.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ ci/OWNERS                                 | 4 ----
+ pkgs/by-name/mp/mpv-unwrapped/package.nix | 1 +
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479992
-base-commit: 6a758e1182472360ea18946eb064fef36041d744
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 364f759d8e4f..93fc4a0f2745 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -374,10 +374,6 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ # LuaPackages
+ /pkgs/development/lua-modules         @NixOS/lua
+ 
+-# mpvScripts
+-/pkgs/by-name/mp/mpv/scripts     @uninsane
+-/pkgs/by-name/mp/mpv/scripts.nix @uninsane
+-
+ # Neovim
+ /pkgs/applications/editors/neovim      @NixOS/neovim
+ 
+diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+index 52a21ac4a12e..80193dc6af98 100644
+--- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
++++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+@@ -327,6 +327,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "mpv";
+     maintainers = with lib.maintainers; [
++      colinsane
+       fpletz
+       SchweGELBin
+     ];
