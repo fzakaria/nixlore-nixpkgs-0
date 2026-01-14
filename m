@@ -1,87 +1,134 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] python2Packages.coverage: drop
-Date: Wed, 14 Jan 2026 08:37:43 +0000
-Message-ID: <479971.patch.619374137170@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] python2Packages.hypothesis: drop
+Date: Wed, 14 Jan 2026 08:37:44 +0000
+Message-ID: <479971.patch.eb24888d98e7@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/61937413717028a2521f4db441a505a76210537e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/eb24888d98e7ab43f50d2e8681f955dcecf1c965
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/coverage/default.nix      | 27 -------------------
- .../python2-modules/hypothesis/default.nix    |  2 --
- pkgs/top-level/python2-packages.nix           |  2 +-
- 3 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/coverage/default.nix
+ .../python2-modules/hypothesis/default.nix    | 57 -------------------
+ .../python2-modules/pytest/default.nix        |  3 +-
+ pkgs/top-level/python2-packages.nix           |  9 +--
+ 3 files changed, 3 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/hypothesis/default.nix
 
-diff --git a/pkgs/development/python2-modules/coverage/default.nix b/pkgs/development/python2-modules/coverage/default.nix
+diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
 deleted file mode 100644
-index 7bf3247d8768..000000000000
---- a/pkgs/development/python2-modules/coverage/default.nix
+index 89331389b4d5..000000000000
+--- a/pkgs/development/python2-modules/hypothesis/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
+-  fetchFromGitHub,
+-  attrs,
+-  pexpect,
+-  doCheck ? true,
+-  pytest,
+-  flaky,
 -  mock,
+-  sortedcontainers,
 -}:
--
 -buildPythonPackage rec {
--  pname = "coverage";
--  version = "5.5";
--  format = "setuptools";
+-  # https://hypothesis.readthedocs.org/en/latest/packaging.html
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "ebe78fe9a0e874362175b02371bdfbee64d8edc42a044253ddf4ee7d3c15212c";
+-  # Hypothesis has optional dependencies on the following libraries
+-  # pytz fake_factory django numpy pytest
+-  # If you need these, you can just add them to your environment.
+-
+-  version = "4.57.1";
+-  format = "setuptools";
+-  pname = "hypothesis";
+-
+-  # Use github tarballs that includes tests
+-  src = fetchFromGitHub {
+-    owner = "HypothesisWorks";
+-    repo = "hypothesis-python";
+-    rev = "hypothesis-python-${version}";
+-    sha256 = "1qcpcrk6892hzyjsdr581pw6i4fj9035nv89mcjrcrzcmycdlfds";
 -  };
 -
--  # No tests in archive
--  doCheck = false;
--  nativeCheckInputs = [ mock ];
+-  postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
+-
+-  propagatedBuildInputs = [
+-    attrs
+-    sortedcontainers
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytest
+-    flaky
+-    mock
+-    pexpect
+-  ];
+-  inherit doCheck;
+-
+-  checkPhase = ''
+-    rm tox.ini # This file changes how py.test runs and breaks it
+-    py.test tests/cover
+-  '';
 -
 -  meta = {
--    description = "Code coverage measurement for python";
--    homepage = "https://coverage.readthedocs.io/";
--    license = lib.licenses.bsd3;
+-    description = "Python library for property based testing";
+-    homepage = "https://github.com/HypothesisWorks/hypothesis";
+-    license = lib.licenses.mpl20;
 -  };
 -}
-diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
-index 70fe9682b824..89331389b4d5 100644
---- a/pkgs/development/python2-modules/hypothesis/default.nix
-+++ b/pkgs/development/python2-modules/hypothesis/default.nix
+diff --git a/pkgs/development/python2-modules/pytest/default.nix b/pkgs/development/python2-modules/pytest/default.nix
+index 3adb0a7d4aad..b8ddc2299704 100644
+--- a/pkgs/development/python2-modules/pytest/default.nix
++++ b/pkgs/development/python2-modules/pytest/default.nix
 @@ -3,7 +3,6 @@
    buildPythonPackage,
-   fetchFromGitHub,
+   fetchPypi,
    attrs,
--  coverage,
-   pexpect,
-   doCheck ? true,
-   pytest,
-@@ -34,7 +33,6 @@ buildPythonPackage rec {
+-  hypothesis,
+   py,
+   setuptools-scm,
+   setuptools,
+@@ -35,9 +34,9 @@ buildPythonPackage rec {
+   '';
  
+   nativeCheckInputs = [
+-    hypothesis
+     mock
+   ];
++
+   buildInputs = [ setuptools-scm ];
    propagatedBuildInputs = [
      attrs
--    coverage
-     sortedcontainers
-   ];
- 
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index eaa91cdda3d2..41f4914c7421 100644
+index 41f4914c7421..9ef1c960f979 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -21,7 +21,7 @@ with super;
- 
-   contextlib2 = callPackage ../development/python2-modules/contextlib2 { };
- 
--  coverage = callPackage ../development/python2-modules/coverage { };
-+  coverage = disabled super.coverage;
+@@ -25,7 +25,7 @@ with super;
  
    filelock = disabled super.filelock;
+ 
+-  hypothesis = callPackage ../development/python2-modules/hypothesis { };
++  hypothesis = disabled super.hypothesis;
+ 
+   importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
+ 
+@@ -53,12 +53,7 @@ with super;
+ 
+   pytest = pytest_4;
+ 
+-  pytest_4 = callPackage ../development/python2-modules/pytest {
+-    # hypothesis tests require pytest that causes dependency cycle
+-    hypothesis = self.hypothesis.override {
+-      doCheck = false;
+-    };
+-  };
++  pytest_4 = callPackage ../development/python2-modules/pytest { };
+ 
+   pytest-xdist = disabled super.pytest-xdist;
  
