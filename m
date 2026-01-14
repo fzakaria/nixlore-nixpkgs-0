@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johanbrk" <johanbrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgmtools: 0.1-unstable-2025-11-16 -> 0.1-unstable-2026-01-10
-Date: Wed, 14 Jan 2026 03:07:48 +0000
-Message-ID: <479918.patch.2ed7786dfb60@nixpkgs.nixlore.dev>
-In-Reply-To: <479918@nixpkgs.nixlore.dev>
-References: <479918@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: j
+Date: Wed, 14 Jan 2026 03:07:53 +0000
+Message-ID: <479840.c3747477868@nixpkgs.nixlore.dev>
+In-Reply-To: <479840@nixpkgs.nixlore.dev>
+References: <479840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479918/commits/2ed7786dfb60ea2c94dcf5c5db260fe51347ed46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479840#issuecomment-3747477868
+X-GitHub-Login: johanbrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vg/vgmtools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vg/vgmtools/package.nix b/pkgs/by-name/vg/vgmtools/package.nix
-index a46a6897955f..0d94cb0cb28b 100644
---- a/pkgs/by-name/vg/vgmtools/package.nix
-+++ b/pkgs/by-name/vg/vgmtools/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vgmtools";
--  version = "0.1-unstable-2025-11-16";
-+  version = "0.1-unstable-2026-01-10";
- 
-   src = fetchFromGitHub {
-     owner = "vgmrips";
-     repo = "vgmtools";
--    rev = "1228c536516c9e73a863c6bbe7776d692c6abe79";
--    hash = "sha256-3lfKoLwqE10KT1azerOU6EknwYGwvonwpvZSZ3Qx3XI=";
-+    rev = "2e0754f2f2ca815bc6d4050c9e8c2bc188bd1581";
-+    hash = "sha256-pq11cqDLlQIv8WLmlV4weZogYXInWB1QxJEBzGx7CPQ=";
-   };
- 
-   nativeBuildInputs = [
+After some testing I found the override needed to get the package to compile for now:
+```nix
+(pkgs.j.overrideAttrs (oldAttrs: {
+  NIX_CFLAGS_COMPILE = (oldAttrs.NIX_CFLAGS_COMPILE or "") + " -std=gnu17" + " -Wno-error";
+  NIX_CPPFLAGS_COMPILE = (oldAttrs.NIX_CPPFLAGS_COMPILE or "") + " -include stdint.h";
+}))
