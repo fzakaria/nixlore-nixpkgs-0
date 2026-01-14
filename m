@@ -1,42 +1,55 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] treewide: remove superfluous pythonOlder "3.7"
-Date: Wed, 14 Jan 2026 10:02:39 +0000
-Message-ID: <479981.c3748745188@nixpkgs.nixlore.dev>
-In-Reply-To: <479981@nixpkgs.nixlore.dev>
-References: <479981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pleroma: 2.9.1 -> 2.10.0
+Date: Wed, 14 Jan 2026 10:03:20 +0000
+Message-ID: <479989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981#issuecomment-3748745188
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479989
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No new failures
-## `nixpkgs-review` result
+Changelog: https://git.pleroma.social/pleroma/pleroma/-/releases/v2.10.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 479981`
-Commit: `5a3ac7e43c7fe2e4bc157b644ace79b193fc2a13`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration.dist
-- python314Packages.jupyter-server-ydoc
-- python314Packages.jupyter-server-ydoc.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 8 packages built:
-
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-fileid
-- python313Packages.jupyter-server-fileid.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python314Packages.jupyter-server-fileid
-- python314Packages.jupyter-server-fileid.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479989
+base-commit: 6a758e1182472360ea18946eb064fef36041d744
