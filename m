@@ -1,134 +1,63 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/25] python2Packages.hypothesis: drop
-Date: Wed, 14 Jan 2026 08:37:44 +0000
-Message-ID: <479971.patch.eb24888d98e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/25] python2Packages.markupsafe: drop
+Date: Wed, 14 Jan 2026 08:37:45 +0000
+Message-ID: <479971.patch.50476a84bec3@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/eb24888d98e7ab43f50d2e8681f955dcecf1c965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/50476a84bec3dc7bc2082a2f1a33e472d51c844a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/hypothesis/default.nix    | 57 -------------------
- .../python2-modules/pytest/default.nix        |  3 +-
- pkgs/top-level/python2-packages.nix           |  9 +--
- 3 files changed, 3 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/hypothesis/default.nix
+ .../python2-modules/markupsafe/default.nix    | 24 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 +-
+ 2 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/markupsafe/default.nix
 
-diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
+diff --git a/pkgs/development/python2-modules/markupsafe/default.nix b/pkgs/development/python2-modules/markupsafe/default.nix
 deleted file mode 100644
-index 89331389b4d5..000000000000
---- a/pkgs/development/python2-modules/hypothesis/default.nix
+index ec6aa8cb600c..000000000000
+--- a/pkgs/development/python2-modules/markupsafe/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,24 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  attrs,
--  pexpect,
--  doCheck ? true,
--  pytest,
--  flaky,
--  mock,
--  sortedcontainers,
+-  fetchPypi,
 -}:
+-
 -buildPythonPackage rec {
--  # https://hypothesis.readthedocs.org/en/latest/packaging.html
--
--  # Hypothesis has optional dependencies on the following libraries
--  # pytz fake_factory django numpy pytest
--  # If you need these, you can just add them to your environment.
--
--  version = "4.57.1";
+-  pname = "MarkupSafe";
+-  version = "1.1.1";
 -  format = "setuptools";
--  pname = "hypothesis";
 -
--  # Use github tarballs that includes tests
--  src = fetchFromGitHub {
--    owner = "HypothesisWorks";
--    repo = "hypothesis-python";
--    rev = "hypothesis-python-${version}";
--    sha256 = "1qcpcrk6892hzyjsdr581pw6i4fj9035nv89mcjrcrzcmycdlfds";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "29872e92839765e546828bb7754a68c418d927cd064fd4708fab9fe9c8bb116b";
 -  };
--
--  postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
--
--  propagatedBuildInputs = [
--    attrs
--    sortedcontainers
--  ];
--
--  nativeCheckInputs = [
--    pytest
--    flaky
--    mock
--    pexpect
--  ];
--  inherit doCheck;
--
--  checkPhase = ''
--    rm tox.ini # This file changes how py.test runs and breaks it
--    py.test tests/cover
--  '';
 -
 -  meta = {
--    description = "Python library for property based testing";
--    homepage = "https://github.com/HypothesisWorks/hypothesis";
--    license = lib.licenses.mpl20;
+-    description = "Implements a XML/HTML/XHTML Markup safe string";
+-    homepage = "http://dev.pocoo.org";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
 -  };
+-
 -}
-diff --git a/pkgs/development/python2-modules/pytest/default.nix b/pkgs/development/python2-modules/pytest/default.nix
-index 3adb0a7d4aad..b8ddc2299704 100644
---- a/pkgs/development/python2-modules/pytest/default.nix
-+++ b/pkgs/development/python2-modules/pytest/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchPypi,
-   attrs,
--  hypothesis,
-   py,
-   setuptools-scm,
-   setuptools,
-@@ -35,9 +34,9 @@ buildPythonPackage rec {
-   '';
- 
-   nativeCheckInputs = [
--    hypothesis
-     mock
-   ];
-+
-   buildInputs = [ setuptools-scm ];
-   propagatedBuildInputs = [
-     attrs
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 41f4914c7421..9ef1c960f979 100644
+index 9ef1c960f979..52a45fc64b7d 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -25,7 +25,7 @@ with super;
+@@ -31,7 +31,7 @@ with super;
  
-   filelock = disabled super.filelock;
+   jinja2 = disabled super.jinja2;
  
--  hypothesis = callPackage ../development/python2-modules/hypothesis { };
-+  hypothesis = disabled super.hypothesis;
+-  markupsafe = callPackage ../development/python2-modules/markupsafe { };
++  markupsafe = disabled super.markupsafe;
  
-   importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
- 
-@@ -53,12 +53,7 @@ with super;
- 
-   pytest = pytest_4;
- 
--  pytest_4 = callPackage ../development/python2-modules/pytest {
--    # hypothesis tests require pytest that causes dependency cycle
--    hypothesis = self.hypothesis.override {
--      doCheck = false;
--    };
--  };
-+  pytest_4 = callPackage ../development/python2-modules/pytest { };
- 
-   pytest-xdist = disabled super.pytest-xdist;
+   mock = callPackage ../development/python2-modules/mock { };
  
