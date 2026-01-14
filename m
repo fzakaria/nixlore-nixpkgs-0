@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: remove override
-Date: Wed, 14 Jan 2026 22:23:21 +0000
-Message-ID: <479827.c3751973570@nixpkgs.nixlore.dev>
-In-Reply-To: <479827@nixpkgs.nixlore.dev>
-References: <479827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [Backport release-25.11] opencode: 1.0.105 -> 1.1.14
+Date: Wed, 14 Jan 2026 22:26:45 +0000
+Message-ID: <480016.r3663101775@nixpkgs.nixlore.dev>
+In-Reply-To: <480016@nixpkgs.nixlore.dev>
+References: <480016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479827#issuecomment-3751973570
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480016#pullrequestreview-3663101775
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
