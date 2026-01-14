@@ -1,15 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snmp-exporter: 0.29.0 -> 0.30.1
-Date: Wed, 14 Jan 2026 00:18:30 +0000
-Message-ID: <477146.closed.1768349910@nixpkgs.nixlore.dev>
-In-Reply-To: <477146@nixpkgs.nixlore.dev>
-References: <477146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procyon: build from source
+Date: Wed, 14 Jan 2026 07:46:05 +0000
+Message-ID: <477386.merged.1768376765@nixpkgs.nixlore.dev>
+In-Reply-To: <477386@nixpkgs.nixlore.dev>
+References: <477386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477146
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d951196d254a926316c9fbad904e529591b5b74b.
