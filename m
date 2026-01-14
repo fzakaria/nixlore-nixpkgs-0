@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] triton: 7.17.0 -> 7.18.0
-Date: Wed, 14 Jan 2026 00:39:31 +0000
-Message-ID: <479884.patch.859be67ee668@nixpkgs.nixlore.dev>
-In-Reply-To: <479884@nixpkgs.nixlore.dev>
-References: <479884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.datalad, python3Packages.datalad-gooey: disable broken test on python 3.14
+Date: Wed, 14 Jan 2026 00:40:06 +0000
+Message-ID: <479872.rc2688555551@nixpkgs.nixlore.dev>
+In-Reply-To: <479872.patch.fc9a8368b4fb@nixpkgs.nixlore.dev>
+References: <479872@nixpkgs.nixlore.dev> <479872.patch.fc9a8368b4fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479884/commits/859be67ee6682019e30e0bfff09be7cc75242605
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479872#discussion_r2688555551
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/triton/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
+> @@ -218,6 +218,17 @@ buildPythonPackage rec {
+> [...]
+> +    # AssertionError: `assert 1 == 0` (refcount error)
+> +    "test_GitRepo_flyweight"
+> +    "test_Dataset_flyweight"
+> +    "test_AnnexRepo_flyweight"
+> +    # TypeError: cannot pickle '_thread.lock' object
+> +    "test_popen_invocation"
+> +    # datalad.runner.exception.CommandError: '/python3.14 -i -u -q -']' timed out after 0.5 seconds
+> +    "test_asyncio_loop_noninterference1"
 
-diff --git a/pkgs/by-name/tr/triton/package.nix b/pkgs/by-name/tr/triton/package.nix
-index 8a06f443d5b6..a37e5fcc6ac9 100644
---- a/pkgs/by-name/tr/triton/package.nix
-+++ b/pkgs/by-name/tr/triton/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "triton";
--  version = "7.17.0";
-+  version = "7.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "TritonDataCenter";
-     repo = "node-triton";
-     rev = version;
--    hash = "sha256-udS5CnaaeaY+owOrbC3R2jrNBpuTBKOkHrIS2AlHWAE=";
-+    hash = "sha256-65GfN8nqr2hDz+QiBgIM/Jp5poITPUvHQYECjZMtBM4=";
-   };
- 
--  npmDepsHash = "sha256-w33awTkj+YxBoPlmP0JBlZlrMmaWhMC03/5a+LB0RZ8=";
-+  npmDepsHash = "sha256-oCtS2OG3fGit54ChiVwL2Y/S4XtBVjpGumKbZgn8f00=";
- 
-   dontBuild = true;
- 
+Do they break at exactly on 3.14?
