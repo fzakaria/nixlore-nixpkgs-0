@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.notobuilder: 0-unstable-2025-09-29 -> 0-unstable-2026-01-09
-Date: Wed, 14 Jan 2026 16:41:32 +0000
-Message-ID: <480084.patch.ef464a707cdf@nixpkgs.nixlore.dev>
-In-Reply-To: <480084@nixpkgs.nixlore.dev>
-References: <480084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: remove git from buildInputs
+Date: Wed, 14 Jan 2026 16:41:43 +0000
+Message-ID: <480056.c3750469683@nixpkgs.nixlore.dev>
+In-Reply-To: <480056@nixpkgs.nixlore.dev>
+References: <480056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480084/commits/ef464a707cdff8c80d9360b9df79e43e3efb25cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480056#issuecomment-3750469683
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notobuilder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Why is the "don't inherit lib functions" change necessary? Looks like unnecessary noise and has no place in this particular PR imo.
 
-diff --git a/pkgs/development/python-modules/notobuilder/default.nix b/pkgs/development/python-modules/notobuilder/default.nix
-index d8c65dd778e3..c9fb6b26e16f 100644
---- a/pkgs/development/python-modules/notobuilder/default.nix
-+++ b/pkgs/development/python-modules/notobuilder/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage {
-   pname = "notobuilder";
--  version = "0-unstable-2025-09-29";
-+  version = "0-unstable-2026-01-09";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notobuilder";
--    rev = "39cc80d40b046765a46f77771430622d6e11d179";
--    hash = "sha256-/miHt4AOjaU1iflsjP5Z3TwBygXcfSllUQAxtiTS5pM=";
-+    rev = "424667c0603ecae86424961ad7f8dee97e6b134c";
-+    hash = "sha256-FzxYm602w2h58g8D9rk8cJAYWgxMJNMngeWUWnpRfdA=";
-   };
- 
-   postPatch = ''
+Well I wanted to cleanup the expression in general, because e.g the `concatLists` function isn't being used in the expression although it is inherited. I reverted that commit and added a function that just removes the unused `concatLists`.
