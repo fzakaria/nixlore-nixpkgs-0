@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdp8: init at 8.0.1
-Date: Wed, 14 Jan 2026 07:14:50 +0000
-Message-ID: <478994.rc2689239261@nixpkgs.nixlore.dev>
-In-Reply-To: <478994.patch.c58872b0d35e@nixpkgs.nixlore.dev>
-References: <478994@nixpkgs.nixlore.dev> <478994.patch.c58872b0d35e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/helsinki-systems: handle team with external membership
+Date: Wed, 14 Jan 2026 07:35:29 +0000
+Message-ID: <478819.c3748214212@nixpkgs.nixlore.dev>
+In-Reply-To: <478819@nixpkgs.nixlore.dev>
+References: <478819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478994#discussion_r2689239261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478819#issuecomment-3748214212
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdp8/package.nix b/pkgs/by-name/cd/cdp8/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+Talked with @dasJ
 
-We should patch the cmake file instead to notice when we can remove that.
+Packages that can be dropped: `python-modules/paramiko` no longer used here.
+
+Can you add @helsinki-Jo and @dasJ to all packages we previously maintained (excluding paramiko). Can you additionally add me to all mariadb, galera, openldap and hydra packages. thanks.
+
+After that @dasJ should additionally sign that off and this is should be good to go.
