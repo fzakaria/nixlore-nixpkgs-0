@@ -1,29 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/pinned:update
-Date: Wed, 14 Jan 2026 22:05:00 +0000
-Message-ID: <480141.rc2692229954@nixpkgs.nixlore.dev>
-In-Reply-To: <480141.patch.d4b8a5ba37f9@nixpkgs.nixlore.dev>
-References: <480141@nixpkgs.nixlore.dev> <480141.patch.d4b8a5ba37f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] maddy: 0.8.1 -> 0.8.2
+Date: Wed, 14 Jan 2026 22:10:01 +0000
+Message-ID: <480171.c3751936047@nixpkgs.nixlore.dev>
+In-Reply-To: <480171@nixpkgs.nixlore.dev>
+References: <480171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#discussion_r2692229954
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480171#issuecomment-3751936047
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/pinned.json b/ci/pinned.json
-> @@ -9,9 +9,9 @@
->        },
->        "branch": "nixpkgs-unstable",
->        "submodules": false,
-> -      "revision": "ee09932cedcef15aaf476f9343d1dea2cb77e261",
-> -      "url": "https://github.com/NixOS/nixpkgs/archive/ee09932cedcef15aaf476f9343d1dea2cb77e261.tar.gz",
-> -      "hash": "1xz5pa6la2fyj5b1cfigmg3nmml11fyf9ah0rnr4zfgmnwimn2gn"
-> +      "revision": "61db79b0c6b838d9894923920b612048e1201926",
+## `nixpkgs-review` result for [#480171](https://github.com/NixOS/nixpkgs/pull/480171)
 
-If https://github.com/NixOS/nixpkgs/actions/runs/21008093204/job/60396670477?pr=480141 is to be believed, then the new nixpkgs revision has nix versions with a hash consistency regression of some kind; some outPaths have unexpectedly changed when compared to the currently pinned nixpkgs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-@NixOS/nix-team any insight?
+Command: `nixpkgs-review pr 480171`
+Commit: [`fcbbf4e7299b64873e7b4fe69675c11e1521a662`](https://github.com/NixOS/nixpkgs/commit/fcbbf4e7299b64873e7b4fe69675c11e1521a662) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcbbf4e7299b64873e7b4fe69675c11e1521a662..pull/480171/head))
+Merge: [`1885149499e2a201419f4dd067dd9a5d593dc033`](https://github.com/NixOS/nixpkgs/commit/1885149499e2a201419f4dd067dd9a5d593dc033)
 
-Also cc @wolfgangwalther who authored this ratchet check in https://github.com/NixOS/nixpkgs/pull/427724 (sorry to ping, I know you've stepped back from CI stuff).
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/21011071892
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- maddy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- maddy
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- maddy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- maddy
