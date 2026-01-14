@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python2Packages: drop unreferenced leaf packages
-Date: Wed, 14 Jan 2026 03:39:42 +0000
-Message-ID: <479915.c3747541737@nixpkgs.nixlore.dev>
-In-Reply-To: <479915@nixpkgs.nixlore.dev>
-References: <479915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cleanlab: 2.8.0 -> 2.9.0
+Date: Wed, 14 Jan 2026 03:40:38 +0000
+Message-ID: <479874.merged.1768362038@nixpkgs.nixlore.dev>
+In-Reply-To: <479874@nixpkgs.nixlore.dev>
+References: <479874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479915#issuecomment-3747541737
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479874
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm it seems that someone merged https://github.com/NixOS/nixpkgs/pull/479910 first :sweat_smile:
+Merged into master as 581eb9c21054a102ee49db5a8963f20dd2ef3f77.
