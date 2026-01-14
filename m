@@ -1,31 +1,79 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] haskellPackages: silence wine debug messages
-Date: Wed, 14 Jan 2026 01:37:36 +0000
-Message-ID: <479902.patch.18b7ec148d76@nixpkgs.nixlore.dev>
-In-Reply-To: <479902@nixpkgs.nixlore.dev>
-References: <479902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.betterproto: disable broken tests on python 3.14
+Date: Wed, 14 Jan 2026 01:38:14 +0000
+Message-ID: <479901.c3747300333@nixpkgs.nixlore.dev>
+In-Reply-To: <479901@nixpkgs.nixlore.dev>
+References: <479901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902/commits/18b7ec148d7607b9e0c9732970f14ac03883d718
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479901#issuecomment-3747300333
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index ea8be69c3d57..4e3617e7efab 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -44,7 +44,7 @@ let
-           buildPackages.writeShellScriptBin ("iserv-wrapper" + lib.optionalString enableProfiling "-prof") ''
-             set -euo pipefail
-             PORT=$((5000 + $RANDOM % 5000))
--            ${lib.optionalString stdenv.hostPlatform.isWindows "export WINEPREFIX=$TMP"}
-+            ${lib.optionalString stdenv.hostPlatform.isWindows "export WINEDEBUG=-all WINEPREFIX=$TMP"}
-             (>&2 echo "---> Starting interpreter on port $PORT")
-             ${emulator} ${hostProxy} tmp $PORT &
-             RISERV_PID="$!"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479901`
+Commit: `32535dbdabd2c8b8d5fe2ab9a6d064ea3e258f9c`
+
+---
+### `x86_64-linux`
+
+  :x: 16 packages failed to build:
+
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.model-signing
+- python313Packages.model-signing.dist
+- python313Packages.sigstore
+- python313Packages.sigstore.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
+- python314Packages.model-signing
+- python314Packages.model-signing.dist
+- python314Packages.sigstore
+- python314Packages.sigstore.dist
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.betterproto
+- python313Packages.betterproto.dist
+- python313Packages.sigstore-protobuf-specs
+- python313Packages.sigstore-protobuf-specs.dist
+- python314Packages.betterproto
+- python314Packages.betterproto.dist
+- python314Packages.sigstore-protobuf-specs
+- python314Packages.sigstore-protobuf-specs.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.sigstore
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built sigstore-4.0.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/sigstore-4.0.0...OK
+Repacking wheel as ./sigstore-4.0.0-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for sigstore-4.0.0-py3-none-any.whl
+  - sigstore-models==0.0.5 not satisfied by version 0.0.6</pre>
