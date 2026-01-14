@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: 2.0-unstable-2025-03-01 -> 26Q1
-Date: Wed, 14 Jan 2026 00:49:18 +0000
-Message-ID: <477789.c3747181824@nixpkgs.nixlore.dev>
-In-Reply-To: <477789@nixpkgs.nixlore.dev>
-References: <477789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ppxlib:_0.33.0_=E2=86=92_0.34.0?=
+Date: Wed, 14 Jan 2026 02:11:35 +0000
+Message-ID: <477642.merged.1768356695@nixpkgs.nixlore.dev>
+In-Reply-To: <477642@nixpkgs.nixlore.dev>
+References: <477642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477789#issuecomment-3747181824
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477642
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6274
+Merged into master as db9d89ae7241b6389aae463176ed7cfdb2da6c2f.
