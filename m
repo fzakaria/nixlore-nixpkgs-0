@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 53.08 -> 53.10
-Date: Wed, 14 Jan 2026 17:43:08 +0000
-Message-ID: <480091.c3750809167@nixpkgs.nixlore.dev>
-In-Reply-To: <480091@nixpkgs.nixlore.dev>
-References: <480091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniux: 0.6.1 -> 0.7.0
+Date: Wed, 14 Jan 2026 17:43:47 +0000
+Message-ID: <480074.merged.1768412627@nixpkgs.nixlore.dev>
+In-Reply-To: <480074@nixpkgs.nixlore.dev>
+References: <480074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480091#issuecomment-3750809167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480074
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #480100
+Merged into master as 6ed815fdeff66e0f1cec0c5db54e6e4fca128c78.
