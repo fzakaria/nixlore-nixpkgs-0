@@ -1,27 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Wed, 14 Jan 2026 20:17:37 +0000
-Message-ID: <479022.rc2691904144@nixpkgs.nixlore.dev>
-In-Reply-To: <479022.rc2691171637@nixpkgs.nixlore.dev>
-References: <479022@nixpkgs.nixlore.dev> <479022.rc2691171637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh-askpass: init at 10.2.p1
+Date: Wed, 14 Jan 2026 20:39:32 +0000
+Message-ID: <478773.c3751626553@nixpkgs.nixlore.dev>
+In-Reply-To: <478773@nixpkgs.nixlore.dev>
+References: <478773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479022#discussion_r2691904144
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478773#issuecomment-3751626553
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
-> @@ -92,6 +94,12 @@ in
-> [...]
->          HBOX_OPTIONS_CHECK_GITHUB_RELEASE = "false";
->          HBOX_MODE = "production";
-> +        # Fix this startup issue:
-> +        #   failed to create modcache index dir: mkdir /var/empty/.cache: read-only file system
-> +        HOME = "/var/lib/homebox";
-> +        # Fix uploading/saving attachments/images:
-> +        # [...] rename /tmp/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed.1889b3d16ab36e22.tmp /var/lib/homebox/data/5f42f81b-e9ad-4495-b6a6-9e9f704db30e/documents/ced4804c80b1ed1f6e88060f6d829db421e6dbf3a189715265900b5d6b0243ed: invalid cross-device link" [...]
-> +        TMPDIR = "/var/lib/homebox/tmp";
-
-I guess for now it does fix the problem, so you have my blessing. Hopefully I'll have time soon to think of less "hotfix" solution.
+Sorry for the delay. I agree with Morgan @numinit's feedback, and look forward to merging it when that's complete. The use of `inherit (openssh) src version` is particularly needed.
