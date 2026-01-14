@@ -1,27 +1,23 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Wed, 14 Jan 2026 11:15:19 +0000
-Message-ID: <444257.rc2690022538@nixpkgs.nixlore.dev>
-In-Reply-To: <444257.rc2689800811@nixpkgs.nixlore.dev>
-References: <444257@nixpkgs.nixlore.dev> <444257.rc2689800811@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 13:22:54 +0000
+Message-ID: <444257.rc2690416196@nixpkgs.nixlore.dev>
+In-Reply-To: <444257.patch.a776193f6bc7@nixpkgs.nixlore.dev>
+References: <444257@nixpkgs.nixlore.dev> <444257.patch.a776193f6bc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2690022538
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2690416196
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -302,39 +313,39 @@ rec {
-> [...]
-> -  coq_8_15 = mkCoq "8.15" { };
-> -  coq_8_16 = mkCoq "8.16" { };
-> -  coq_8_17 = mkCoq "8.17" { };
-> -  coq_8_18 = mkCoq "8.18" { };
-> -  coq_8_19 = mkCoq "8.19" { };
-> -  coq_8_20 = mkCoq "8.20" { };
-> -  coq_9_0 = mkCoq "9.0" rocqPackages_9_0;
-> -  coq_9_1 = mkCoq "9.1" rocqPackages_9_1;
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -320,7 +320,7 @@ let
+>          Zimmi48
+>        ];
+>        platforms = lib.platforms.unix;
+> -      mainProgram = "coqide";
+> +      mainProgram = if buildIde then "coqide" else "coqtop";
 
-Hmm maybe--I'd be inclined to leave it as-is to keep the PR as understandable as possible, and leave further refactors for later.
+This should ideally have been a separate commit, but never mind.
