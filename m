@@ -1,57 +1,152 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "nanoyaki" <hanakretzer@nanoyaki.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] shokofin: init at 6.0.0
-Date: Wed, 14 Jan 2026 18:52:20 +0000
-Message-ID: <480118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] luarenamer: init at 5.10.1
+Date: Wed, 14 Jan 2026 18:52:21 +0000
+Message-ID: <480118.patch.8553fd826056@nixpkgs.nixlore.dev>
+In-Reply-To: <480118@nixpkgs.nixlore.dev>
+References: <480118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480118/commits/8553fd826056849fd166def9daa1e0137e707b7f
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the shokofin plugin for shoko to integrate with jellyfin. Due to shokofin requiring .NET 9, this necessitated a change to shoko to make it able to use the plugin during runtime.
-
-Requires https://github.com/NixOS/nixpkgs/pull/480095
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/lu/luarenamer/deps.json   | 32 +++++++++++++++++++
+ pkgs/by-name/lu/luarenamer/nozip.patch | 35 ++++++++++++++++++++
+ pkgs/by-name/lu/luarenamer/package.nix | 44 ++++++++++++++++++++++++++
+ 3 files changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/lu/luarenamer/deps.json
+ create mode 100644 pkgs/by-name/lu/luarenamer/nozip.patch
+ create mode 100644 pkgs/by-name/lu/luarenamer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480118
-base-commit: 541490bf36c80b2e67d60cfc2a315b3e732bd05d
+diff --git a/pkgs/by-name/lu/luarenamer/deps.json b/pkgs/by-name/lu/luarenamer/deps.json
+new file mode 100644
+index 000000000000..e2152a081e39
+--- /dev/null
++++ b/pkgs/by-name/lu/luarenamer/deps.json
+@@ -0,0 +1,32 @@
++[
++  {
++    "pname": "KeraLua",
++    "version": "1.4.5",
++    "hash": "sha256-O3ozcLw1IVc6ssc3SZfPIvp5s0+xLyLuTZw6qrjyEyE="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "8.0.0",
++    "hash": "sha256-+qIDR8hRzreCHNEDtUcPfVHQdurzWPo/mqviCH78+EQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-Jmddjeg8U5S+iBTwRlVAVLeIHxc4yrrNgqVMOB7EjM4="
++  },
++  {
++    "pname": "NLua",
++    "version": "1.7.5",
++    "hash": "sha256-1s8cc1RqKnfwafhxpBhOdkr8ZteNjt5fBN2sfLy4e5k="
++  },
++  {
++    "pname": "Shoko.Plugin.Abstractions",
++    "version": "5.2.0",
++    "hash": "sha256-tNLOeum4rc30OEWRiH1zTzLk5+1MfSEOfvkON1MU/SY="
++  }
++]
+diff --git a/pkgs/by-name/lu/luarenamer/nozip.patch b/pkgs/by-name/lu/luarenamer/nozip.patch
+new file mode 100644
+index 000000000000..4275043d6611
+--- /dev/null
++++ b/pkgs/by-name/lu/luarenamer/nozip.patch
+@@ -0,0 +1,35 @@
++diff --git a/LuaRenamer/LuaRenamer.csproj b/LuaRenamer/LuaRenamer.csproj
++index c4f0508..b9e001c 100644
++--- a/LuaRenamer/LuaRenamer.csproj
+++++ b/LuaRenamer/LuaRenamer.csproj
++@@ -33,30 +33,4 @@
++         </None>
++     </ItemGroup>
++ 
++-    <Target Name="GetGitAssemblyVersion" BeforeTargets="GetAssemblyVersion">
++-        <Exec Command="git describe --match &quot;v[0-9]*.[0-9]*.[0-9]*&quot; --tags --abbrev=7 --long --dirty --always" ConsoleToMsBuild="true">
++-            <Output TaskParameter="ConsoleOutput" PropertyName="GitInfo" />
++-        </Exec>
++-
++-        <PropertyGroup Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(GitInfo)', '\d+\.\d+\.\d+'))">
++-            <Version>$([System.Text.RegularExpressions.Regex]::Match('$(GitInfo)', '\d+\.\d+\.\d+'))</Version>
++-            <InformationalVersion>$(GitInfo)</InformationalVersion>
++-        </PropertyGroup>
++-    </Target>
++-
++-    <Target Name="PackageForRelease" AfterTargets="Publish">
++-        <PropertyGroup>
++-            <ZipDir>$(PublishDir)ZipDir/</ZipDir>
++-            <ZipDestination>$(PublishDir)../$(ProjectName)_$([MSBuild]::ValueOrDefault("$(RuntimeIdentifier)","Portable"))_$(GitInfo).zip</ZipDestination>
++-        </PropertyGroup>
++-
++-        <ItemGroup>
++-            <ZipOut Include="$(PublishDir)**/*" />
++-        </ItemGroup>
++-
++-        <Copy SourceFiles="@(ZipOut)" DestinationFolder="$(ZipDir)$(ProjectName)/%(RecursiveDir)" />
++-        <ZipDirectory SourceDirectory="$(ZipDir)" DestinationFile="$(ZipDestination)" Overwrite="true" />
++-        <RemoveDir Directories="$(ZipDir)" />
++-    </Target>
++-
++ </Project>
+diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
+new file mode 100644
+index 000000000000..2940a20494b0
+--- /dev/null
++++ b/pkgs/by-name/lu/luarenamer/package.nix
+@@ -0,0 +1,44 @@
++# SPDX-FileCopyrightText: 2025 Hana Kretzer <hanakretzer@gmail.com>
++#
++# SPDX-License-Identifier: MIT
++{
++  lib,
++  buildDotnetModule,
++  fetchFromGitHub,
++  dotnet-sdk_8,
++  dotnet-aspnetcore_8,
++  nix-update-script,
++}:
++
++buildDotnetModule (finalAttrs: {
++  pname = "luarenamer";
++  version = "5.10.1";
++
++  src = fetchFromGitHub {
++    owner = "Mik1ll";
++    repo = "LuaRenamer";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZN7o9q3APgc7vL+IRpk6Phd0Btpzyqdp53aoGp6sA8o=";
++  };
++
++  patches = [
++    ./nozip.patch
++  ];
++
++  dotnet-sdk = dotnet-sdk_8;
++  dotnet-runtime = dotnet-aspnetcore_8;
++
++  nugetDeps = ./deps.json;
++  projectFile = "LuaRenamer/LuaRenamer.csproj";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/Mik1ll/LuaRenamer";
++    changelog = "https://github.com/Mik1ll/LuaRenamer/releases/tag/${finalAttrs.version}";
++    description = "Plugin for Shoko Server that allows users to rename their collection via an Lua 5.4 interface.";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nanoyaki ];
++    inherit (dotnet-sdk_8.meta) platforms;
++  };
++})
