@@ -1,55 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] frigate: migrate from tensorflow to ai-edge-litert
-Date: Wed, 14 Jan 2026 21:11:55 +0000
-Message-ID: <480163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.backports-strenum: make null on 3.11 and newer
+Date: Wed, 14 Jan 2026 21:11:56 +0000
+Message-ID: <480163.patch.116f3d0984bf@nixpkgs.nixlore.dev>
+In-Reply-To: <480163@nixpkgs.nixlore.dev>
+References: <480163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163/commits/116f3d0984bf0d76abcc9d5edc160e7a8de29a39
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The combination of tensorflow-bin and onnxruntime in the same Python interpreter is super fragile. This problem does not seem to exist with tflite-runtime (used upstream) or ai-edge-litert (the successor to tflite).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/python-packages.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480163
-base-commit: 62935828a29cead6805c446c8f8b2bd43ec355bb
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 85382c4d8fad..caf81aa8d018 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1715,7 +1715,7 @@ self: super: with self; {
+   backoff = callPackage ../development/python-modules/backoff { };
+ 
+   backports-asyncio-runner =
+-    if pythonAtLeast "3.11" then
++    if pythonAtLeast "3.12" then
+       null
+     else
+       callPackage ../development/python-modules/backports-asyncio-runner { };
+@@ -1730,7 +1730,11 @@ self: super: with self; {
+ 
+   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
+ 
+-  backports-strenum = callPackage ../development/python-modules/backports-strenum { };
++  backports-strenum =
++    if pythonAtLeast "3.11" then
++      null
++    else
++      callPackage ../development/python-modules/backports-strenum { };
+ 
+   backports-tarfile = callPackage ../development/python-modules/backports-tarfile { };
+ 
