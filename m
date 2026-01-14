@@ -1,34 +1,87 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "gaerfield" <gaerfield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.11.1 -> 24.12.0
-Date: Wed, 14 Jan 2026 08:49:24 +0000
-Message-ID: <479975.patch.7d051658fa87@nixpkgs.nixlore.dev>
-In-Reply-To: <479975@nixpkgs.nixlore.dev>
-References: <479975@nixpkgs.nixlore.dev>
+Subject: Re: Bruno: nixpkgs version looks different compared to downloaded appimage
+Date: Wed, 14 Jan 2026 08:49:55 +0000
+Message-ID: <479819.c3748463017@nixpkgs.nixlore.dev>
+In-Reply-To: <479819@nixpkgs.nixlore.dev>
+References: <479819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479975/commits/7d051658fa87fe4ce993ae93f181aa2f42b9b8c2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479819#issuecomment-3748463017
+X-GitHub-Login: gaerfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d8392109cc69ed67d9f4e190a25d462c2439b3e)
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@gepbird thx for taking a look into it.
+> Why do I get new tab for the Runner, but you get a popup with different buttons? I just right clicked the collection then clicked on Run.
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 2385a2d79967..4a2068abc0eb 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -25,8 +25,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.11.1";
--  sha256 = "ea4da35f1c9ca376ec6837e1e30cee30d491847fe152a3f0378dc1156d954bbd";
-+  version = "24.12.0";
-+  sha256 = "6d3e891a016b90f6c6a19ea5cbc9c90c57eef9198670ba93f04fa82af02574ae";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Oh shit, I wasn't clear about it. I have the requests organized in folders and right clicked on the folder. In our collection we have multiple directories testing different use cases/sequences. Selecting run on a folder then allows only selecting a subset of requests.
+
+my reproduction:
+* use `nix run nixpkgs/master#bruno`
+* this collection (the opencollection spec is a neat feature!):
+```yaml
+opencollection: 1.0.0
+info:
+  name: nixpkgs-479819
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+items:
+  - info:
+      name: first-folder
+      type: folder
+      seq: 1
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: first-request
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+      - info:
+          name: second-request
+          type: http
+          seq: 2
+        http:
+          method: GET
+          url: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-01-14T08:47:36.225Z'
+    exportedUsing: Bruno/3.0.2
+```
+* then:
+https://github.com/user-attachments/assets/a21d7de0-6af0-4b07-bc1f-dfea0fbedccb
+
+* will result in:
+https://github.com/user-attachments/assets/4cf87ea6-7d2e-468b-9f9e-31f8005fa6a1
+
+Sry for the trouble with incomplete instructions.
