@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.setuptools-rust: adjust setupHook inclusion condition
-Date: Wed, 14 Jan 2026 17:08:55 +0000
-Message-ID: <480005.closed.1768410535@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 17:08:57 +0000
+Message-ID: <480005.reopened.1768410537@nixpkgs.nixlore.dev>
 In-Reply-To: <480005@nixpkgs.nixlore.dev>
 References: <480005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
