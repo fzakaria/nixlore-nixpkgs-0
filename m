@@ -1,24 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "karol-broda" <karol-broda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disktui: 1.2.0 -> 1.3.0
-Date: Wed, 14 Jan 2026 07:20:45 +0000
-Message-ID: <479475.c3748158329@nixpkgs.nixlore.dev>
-In-Reply-To: <479475@nixpkgs.nixlore.dev>
-References: <479475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Wed, 14 Jan 2026 07:21:33 +0000
+Message-ID: <479368.c3748161466@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479475#issuecomment-3748158329
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3748161466
+X-GitHub-Login: karol-broda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Need patching: https://github.com/Maciejonos/disktui/blob/91a05296036bba432f0b05306cc3c2f65128f63f/src/operations.rs#L25
-
-It seems like a fallback in case the `diskutil-helper` executable isn't in the same directory as the main one, if I understood the code correctly, which shouldn't be an issue for us. I think it's probably fine to keep it like that, but if you want to patch, you could perhaps push the following to this PR since you have commit access:
-
-```nix
-  postPatch = ''
-    substituteInPlace src/operations.rs \
-      --replace-fail "/usr/bin/disktui-helper" "${placeholder "out"}/bin/disktui-helper"
-  '';
-```
+i already contacted them yesterday  and asked about the auto update problem, a proper icon url, a dependency documentation and for the future a standalone server binary, would be nice to have a nix option for the server sometime in the future. idk if i will get a response, until then i will try and the binary patch to disable auto update, but the progress i have right now is that this would then probably be offline only when not on the newest version
