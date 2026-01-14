@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.20.1 -> 0.21.1
-Date: Wed, 14 Jan 2026 21:17:59 +0000
-Message-ID: <480037.merged.1768425479@nixpkgs.nixlore.dev>
-In-Reply-To: <480037@nixpkgs.nixlore.dev>
-References: <480037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.astro-build.astro-vscode: 2.16.5 -> 2.16.8
+Date: Wed, 14 Jan 2026 21:18:23 +0000
+Message-ID: <480041.merged.1768425503@nixpkgs.nixlore.dev>
+In-Reply-To: <480041@nixpkgs.nixlore.dev>
+References: <480041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480041
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c55e2e3e6f1882e9c1d50d34c9295e9a8e4d721c.
+Merged into master as 4538d00416656db858232e81edd9ca14f3a18955.
