@@ -1,15 +1,24 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.1.1 -> 2026.1.2
-Date: Wed, 14 Jan 2026 08:48:12 +0000
-Message-ID: <479954.c3748457855@nixpkgs.nixlore.dev>
-In-Reply-To: <479954@nixpkgs.nixlore.dev>
-References: <479954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nodejs_24: 24.11.1 -> 24.12.0
+Date: Wed, 14 Jan 2026 08:49:23 +0000
+Message-ID: <479975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479954#issuecomment-3748457855
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #469651.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479975
+base-commit: 88a43ad95b888647e164a4884c4148864a0b0ec0
