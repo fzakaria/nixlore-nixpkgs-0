@@ -1,188 +1,93 @@
-From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: fix sshd.conf check referencing package's extra outputs
-Date: Wed, 14 Jan 2026 21:45:21 +0000
-Message-ID: <479779.c3751856981@nixpkgs.nixlore.dev>
-In-Reply-To: <479779@nixpkgs.nixlore.dev>
-References: <479779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: change 'format = "other"' to 'pyproject = false'
+Date: Wed, 14 Jan 2026 21:53:03 +0000
+Message-ID: <479880.c3751885146@nixpkgs.nixlore.dev>
+In-Reply-To: <479880@nixpkgs.nixlore.dev>
+References: <479880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479779#issuecomment-3751856981
-X-GitHub-Login: sysedwinistrator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479880#issuecomment-3751885146
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this PR, `nix derivation show` for the check's `drvPath` listed the openssh package in inputDrvs with the `dev` output:
+## `nixpkgs-review` result
 
-Derivation before
-```json
-{
-  "/nix/store/wkz5fxihrab4asn1192y7zh83kxbp75f-check-sshd-config.drv": {
-    "args": [
-      "-e",
-      "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
-      "/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"
-    ],
-    "builder": "/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash",
-    "env": {
-      "__structuredAttrs": "",
-      "buildCommand": "sshd -G -T -C lport=22 -f /nix/store/bnmnm4khmwar8j22ffdi3gfkyb8c3l94-sshd.conf-final > /dev/null\n\ntouch $out\n",
-      "buildInputs": "",
-      "builder": "/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash",
-      "cmakeFlags": "",
-      "configureFlags": "",
-      "depsBuildBuild": "",
-      "depsBuildBuildPropagated": "",
-      "depsBuildTarget": "",
-      "depsBuildTargetPropagated": "",
-      "depsHostHost": "",
-      "depsHostHostPropagated": "",
-      "depsTargetTarget": "",
-      "depsTargetTargetPropagated": "",
-      "doCheck": "",
-      "doInstallCheck": "",
-      "enableParallelBuilding": "1",
-      "enableParallelChecking": "1",
-      "enableParallelInstalling": "1",
-      "mesonFlags": "",
-      "name": "check-sshd-config",
-      "nativeBuildInputs": "/nix/store/d0b49cb83fdxwxc79dnlig8k552akd2b-openssh-10.2p1-dev",
-      "out": "/nix/store/nbwvhwi5gfzim2ms902qypr67crbvh7l-check-sshd-config",
-      "outputs": "out",
-      "passAsFile": "buildCommand",
-      "patches": "",
-      "propagatedBuildInputs": "",
-      "propagatedNativeBuildInputs": "",
-      "stdenv": "/nix/store/wx5ivjgmzwl9222fpdy5h0c1ysa9cldn-stdenv-linux",
-      "strictDeps": "",
-      "system": "x86_64-linux"
-    },
-    "inputDrvs": {
-      "/nix/store/i0lswaixfnfr6j3qr9xrij8nq93rp9b5-bash-5.3p3.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      },
-      "/nix/store/ig5c9rspwkmxyg1h4raj7xnrk6p7y6bv-openssh-10.2p1.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "dev"
-        ]
-      },
-      "/nix/store/p3i2z4il8m40yvw49sdl6c4iww5rzah3-sshd.conf-final.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      },
-      "/nix/store/vw3xlfak0vhm9ipyb6qs3b3wrd9nz52n-stdenv-linux.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      }
-    },
-    "inputSrcs": [
-      "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
-      "/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"
-    ],
-    "name": "check-sshd-config",
-    "outputs": {
-      "out": {
-        "path": "/nix/store/nbwvhwi5gfzim2ms902qypr67crbvh7l-check-sshd-config"
-      }
-    },
-    "system": "x86_64-linux"
-  }
-}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479880`
+Commit: [`d9c920a2d96ed37a26880c9cd5de5814568aac1f`](https://github.com/NixOS/nixpkgs/commit/d9c920a2d96ed37a26880c9cd5de5814568aac1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9c920a2d96ed37a26880c9cd5de5814568aac1f..pull/479880/head))
+Merge: [`fbee227de841bfea5ec667496000d6240ac0f07c`](https://github.com/NixOS/nixpkgs/commit/fbee227de841bfea5ec667496000d6240ac0f07c)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/21011067401
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-479880-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/zvw18j8dpknwzq7w0m0m01c6s5p5hgl5-vim-plugins-updater-0.1
 ```
-With this PR, `inputDrvs` points to the package's `out' output:
-
-Derivation after
-```json
-{
-  "/nix/store/wz7qq6dky1i847nhwxa6sqmqslzl42sb-check-sshd-config.drv": {
-    "args": [
-      "-e",
-      "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
-      "/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"
-    ],
-    "builder": "/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash",
-    "env": {
-      "__structuredAttrs": "",
-      "buildCommand": "sshd -G -T -C lport=22 -f /nix/store/bnmnm4khmwar8j22ffdi3gfkyb8c3l94-sshd.conf-final > /dev/null\n\ntouch $out\n",
-      "buildInputs": "",
-      "builder": "/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash",
-      "cmakeFlags": "",
-      "configureFlags": "",
-      "depsBuildBuild": "",
-      "depsBuildBuildPropagated": "",
-      "depsBuildTarget": "",
-      "depsBuildTargetPropagated": "",
-      "depsHostHost": "",
-      "depsHostHostPropagated": "",
-      "depsTargetTarget": "",
-      "depsTargetTargetPropagated": "",
-      "doCheck": "",
-      "doInstallCheck": "",
-      "enableParallelBuilding": "1",
-      "enableParallelChecking": "1",
-      "enableParallelInstalling": "1",
-      "mesonFlags": "",
-      "name": "check-sshd-config",
-      "nativeBuildInputs": "/nix/store/qhm81ph6lv2g7y9rs9mvzqhn7vgg5bnx-openssh-10.2p1",
-      "out": "/nix/store/y5crfsynrkgia1614rvs4gychc7d9s9a-check-sshd-config",
-      "outputs": "out",
-      "passAsFile": "buildCommand",
-      "patches": "",
-      "propagatedBuildInputs": "",
-      "propagatedNativeBuildInputs": "",
-      "stdenv": "/nix/store/wx5ivjgmzwl9222fpdy5h0c1ysa9cldn-stdenv-linux",
-      "strictDeps": "",
-      "system": "x86_64-linux"
-    },
-    "inputDrvs": {
-      "/nix/store/i0lswaixfnfr6j3qr9xrij8nq93rp9b5-bash-5.3p3.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      },
-      "/nix/store/ig5c9rspwkmxyg1h4raj7xnrk6p7y6bv-openssh-10.2p1.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      },
-      "/nix/store/p3i2z4il8m40yvw49sdl6c4iww5rzah3-sshd.conf-final.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      },
-      "/nix/store/vw3xlfak0vhm9ipyb6qs3b3wrd9nz52n-stdenv-linux.drv": {
-        "dynamicOutputs": {},
-        "outputs": [
-          "out"
-        ]
-      }
-    },
-    "inputSrcs": [
-      "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
-      "/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"
-    ],
-    "name": "check-sshd-config",
-    "outputs": {
-      "out": {
-        "path": "/nix/store/y5crfsynrkgia1614rvs4gychc7d9s9a-check-sshd-config"
-      }
-    },
-    "system": "x86_64-linux"
-  }
-}
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-479880-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/9h72zsdbzd51ns2a94qj0d0y7jmyfjxx-vim-plugins-updater-0.1
 ```
-(other paths might have changed because the first example is using whatever commit from nixos-unstable my system is currently on)
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-479880-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/j0qmdv05h1mwhsdchmq6c98s4a0v53sk-vim-plugins-updater-0.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-479880-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/5qn8qs7bmgq83qp2caqvgdnpp2gywa49-vim-plugins-updater-0.1
+```
+---
+### `x86_64-linux`
 
-What I don't understand is why the `dev` output is used for `nativeBuildInputs` in the first place, though?
-I thought it was meant for tools required during the build phase (for the check phase there's `nativeCheckInputs`) that need to be executable on the build platform (and be able to compile to the target platform IIRC).
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
