@@ -1,24 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avalonia: 11.3.9 -> 11.3.11
-Date: Wed, 14 Jan 2026 16:49:33 +0000
-Message-ID: <479907.c3750511617@nixpkgs.nixlore.dev>
-In-Reply-To: <479907@nixpkgs.nixlore.dev>
-References: <479907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: skip platform specific tests
+Date: Wed, 14 Jan 2026 16:50:10 +0000
+Message-ID: <480054.c3750515168@nixpkgs.nixlore.dev>
+In-Reply-To: <480054@nixpkgs.nixlore.dev>
+References: <480054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479907#issuecomment-3750511617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480054#issuecomment-3750515168
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+@matthiasbeyer wants to merge this PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-479907-to-release-25.11 origin/release-25.11
-cd .worktree/backport-479907-to-release-25.11
-git switch --create backport-479907-to-release-25.11
-git cherry-pick -x 85cfab3dbeabf8bc8b3dd6cd378be06fa00cf047 3d154373e5a9292f7e914bc3e56a966b3b1fd2fc
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
