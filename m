@@ -1,33 +1,26 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.dwl: fix on aarch64-linux
-Date: Wed, 14 Jan 2026 18:34:41 +0000
-Message-ID: <480110.patch.ee524f569d59@nixpkgs.nixlore.dev>
-In-Reply-To: <480110@nixpkgs.nixlore.dev>
-References: <480110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpd-mpris: 0.4.1 -> 0.4.3
+Date: Wed, 14 Jan 2026 18:34:58 +0000
+Message-ID: <480061.rc2691593278@nixpkgs.nixlore.dev>
+In-Reply-To: <480061.patch.6c658e8c35da@nixpkgs.nixlore.dev>
+References: <480061@nixpkgs.nixlore.dev> <480061.patch.6c658e8c35da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480110/commits/ee524f569d59ea0b6cec731b8b33abc9de0a3b70
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480061#discussion_r2691593278
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. https://hydra.nixos.org/build/318572543/nixlog/1
----
- nixos/tests/dwl.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/mp/mpd-mpris/package.nix b/pkgs/by-name/mp/mpd-mpris/package.nix
+> @@ -2,37 +2,31 @@
+>    lib,
+>    buildGoModule,
+>    fetchFromGitHub,
+> -  fetchpatch,
+>  }:
+>  
+> -buildGoModule rec {
+> +buildGoModule (finalAttrs: {
 
-diff --git a/nixos/tests/dwl.nix b/nixos/tests/dwl.nix
-index 6398ebeba5cf..b46c0f98ee97 100644
---- a/nixos/tests/dwl.nix
-+++ b/nixos/tests/dwl.nix
-@@ -23,6 +23,9 @@
-       services.displayManager.defaultSession = lib.mkForce "dwl";
- 
-       programs.dwl.enable = true;
-+
-+      # Need to switch to a different GPU driver than the default one (-vga std) so that dwl works on aarch64-linux
-+      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
-     };
- 
-   testScript = ''
+Could you separate the PR adding `finalAttrs` support to a separate commit, before the version bump commit?
