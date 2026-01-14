@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nautilus-open-any-terminal: 0.7.0 -> 0.8.0
-Date: Wed, 14 Jan 2026 21:06:41 +0000
-Message-ID: <480043.merged.1768424801@nixpkgs.nixlore.dev>
-In-Reply-To: <480043@nixpkgs.nixlore.dev>
-References: <480043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 1.0.1 -> 1.0.2
+Date: Wed, 14 Jan 2026 21:06:59 +0000
+Message-ID: <479868.merged.1768424819@nixpkgs.nixlore.dev>
+In-Reply-To: <479868@nixpkgs.nixlore.dev>
+References: <479868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480043
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479868
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fcdb2985d44672d8c9229b609354ebf6b594b05.
+Merged into master as 3e6bba2fc3061ca3311a6ab7da3bfd8c48a6585e.
