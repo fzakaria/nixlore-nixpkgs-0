@@ -1,39 +1,40 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.datalad, python3Packages.datalad-gooey: disable broken test on python 3.14
-Date: Wed, 14 Jan 2026 00:45:19 +0000
-Message-ID: <479872.c3747174016@nixpkgs.nixlore.dev>
-In-Reply-To: <479872@nixpkgs.nixlore.dev>
-References: <479872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] q4wine: migrate to by-name, modernize
+Date: Wed, 14 Jan 2026 00:45:26 +0000
+Message-ID: <479881.c3747174204@nixpkgs.nixlore.dev>
+In-Reply-To: <479881@nixpkgs.nixlore.dev>
+References: <479881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479872#issuecomment-3747174016
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479881#issuecomment-3747174204
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 479872`
-Commit: `e03e08c9b0aca6abadfe071acd6514ce93be2f37`
+Command: `nixpkgs-review pr 479881`
+Commit: [`6b5ebae63ad750c5e0c225fb20a874f2a7e246c2`](https://github.com/NixOS/nixpkgs/commit/6b5ebae63ad750c5e0c225fb20a874f2a7e246c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b5ebae63ad750c5e0c225fb20a874f2a7e246c2..pull/479881/head))
+Merge: [`586eef66dcc809329fbfab6300ba688b921df21b`](https://github.com/NixOS/nixpkgs/commit/586eef66dcc809329fbfab6300ba688b921df21b)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/20977773718
+
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :x: 2 packages failed to build:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- python314Packages.heudiconv
-- python314Packages.heudiconv.dist
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 8 packages built:
-
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- python314Packages.datalad
-- python314Packages.datalad-gooey
-- python314Packages.datalad-gooey.dist
-- python314Packages.datalad-next
-- python314Packages.datalad-next.dist
-- python314Packages.datalad.dist
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
