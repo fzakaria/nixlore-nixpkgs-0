@@ -1,42 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] hyprland: use substituteInPlace in postPatch
-Date: Wed, 14 Jan 2026 14:57:31 +0000
-Message-ID: <480056.patch.9712420a2cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hyprland: set GIT_COMMITS to an actual number (and not a hash)
+Date: Wed, 14 Jan 2026 14:57:32 +0000
+Message-ID: <480056.patch.f664ba1b3340@nixpkgs.nixlore.dev>
 In-Reply-To: <480056@nixpkgs.nixlore.dev>
 References: <480056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480056/commits/9712420a2cf4d93f835f75ab9a8b45e57717437d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480056/commits/f664ba1b33406c841c3ac97aa15282ed3905b0f4
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows us to be notified in case the `sed` expressions become
-irrelevant.
 ---
- pkgs/by-name/hy/hyprland/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/hy/hyprland/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 8810cc91cff4..d21d7f572c96 100644
+index d21d7f572c96..215cc6a4560b 100644
 --- a/pkgs/by-name/hy/hyprland/package.nix
 +++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -103,11 +103,14 @@ customStdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     # Fix hardcoded paths to /usr installation
--    sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-+    substituteInPlace src/render/OpenGL.cpp \
-+      --replace-fail /usr $out
- 
-     # Remove extra @PREFIX@ to fix pkg-config paths
--    sed -i "s#@PREFIX@/##g" hyprland.pc.in
--    sed -i "s#@PREFIX@/##g" example/hyprland.desktop.in
-+    substituteInPlace hyprland.pc.in \
-+      --replace-fail  @PREFIX@ ""
-+    substituteInPlace example/hyprland.desktop.in \
-+      --replace-fail  @PREFIX@ ""
-   '';
- 
+@@ -116,7 +116,9 @@ customStdenv.mkDerivation (finalAttrs: {
    # variables used by CMake, and shown in `hyprctl version`
+   env = {
+     GIT_BRANCH = info.branch;
+-    GIT_COMMITS = info.commit_hash;
++    # The amount of commits altogether. Not really worth getting that info from
++    # GitHub's API, so we set a dummy value.
++    GIT_COMMITS = "-1";
+     GIT_COMMIT_DATE = info.date;
+     GIT_DIRTY = "clean";
+     GIT_COMMIT_HASH = info.commit_hash;
