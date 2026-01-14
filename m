@@ -1,17 +1,19 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackage: seperate pname and version
-Date: Wed, 14 Jan 2026 09:04:00 +0000
-Message-ID: <479452.c3748515121@nixpkgs.nixlore.dev>
-In-Reply-To: <479452@nixpkgs.nixlore.dev>
-References: <479452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-01-12
+Date: Wed, 14 Jan 2026 09:10:35 +0000
+Message-ID: <479279.c3748540934@nixpkgs.nixlore.dev>
+In-Reply-To: <479279@nixpkgs.nixlore.dev>
+References: <479279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479452#issuecomment-3748515121
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479279#issuecomment-3748540934
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Make ot possible to query version and pname of ruby packages like it is already possible for most of nixpkgs also see #103997 for some more info on that.
-
-please describe it in your commit message
+- [x] `python3Packages.setproctitle` fails tests on *-darwin
+  https://hydra.nixos.org/build/319092152/nixlog/1/tail
+  Same issue on `release-25.11`, too, causing lots of transitive failures.
+  maintainer: @exi
+  https://github.com/NixOS/nixpkgs/pull/481408
