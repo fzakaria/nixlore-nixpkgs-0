@@ -1,28 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.57.0 -> 4.59.1
-Date: Wed, 14 Jan 2026 23:17:01 +0000
-Message-ID: <479995.c3752145287@nixpkgs.nixlore.dev>
-In-Reply-To: <479995@nixpkgs.nixlore.dev>
-References: <479995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcp-nixos: 1.0.3 -> 2.1.0; python3Packages.pydocket: add missing dependency
+Date: Wed, 14 Jan 2026 23:17:56 +0000
+Message-ID: <479651.c3752148111@nixpkgs.nixlore.dev>
+In-Reply-To: <479651@nixpkgs.nixlore.dev>
+References: <479651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479995#issuecomment-3752145287
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479651#issuecomment-3752148111
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 479651`
+Commit: `577c915bd0cdae88b45018d3a952142f4d5e304b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.pydocket
+- python313Packages.pydocket.dist
