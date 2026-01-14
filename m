@@ -1,28 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 1.6.8 -> 1.7.0
-Date: Wed, 14 Jan 2026 16:11:18 +0000
-Message-ID: <479600.c3750330188@nixpkgs.nixlore.dev>
-In-Reply-To: <479600@nixpkgs.nixlore.dev>
-References: <479600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: document systemd-nspawn test containers
+Date: Wed, 14 Jan 2026 16:14:40 +0000
+Message-ID: <479968.rc2691114750@nixpkgs.nixlore.dev>
+In-Reply-To: <479968.patch.4e91a4a0f3cf@nixpkgs.nixlore.dev>
+References: <479968@nixpkgs.nixlore.dev> <479968.patch.4e91a4a0f3cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479600#issuecomment-3750330188
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479968#discussion_r2691114750
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RoGreat wants to merge this PR.
+> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+> @@ -2047,8 +2093,8 @@
+>    "test-opt-enableOCR": [
+>      "index.html#test-opt-enableOCR"
+>    ],
+> -  "test-opt-extraBaseModules": [
+> -    "index.html#test-opt-extraBaseModules"
+> +  "test-opt-extraBaseNodeModules": [
+> +    "index.html#test-opt-extraBaseNodeModules"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RoGreat is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This should instead be:
+```
+  "test-opt-extraBaseNodeModules": [
+    "index.html#test-opt-extraBaseNodeModules",
+    "index.html#test-opt-extraBaseModules"
+```
+similar to what you did with `sec-nixos-test-machines-config`
