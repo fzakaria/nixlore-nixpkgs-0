@@ -1,46 +1,79 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: move uninsane from ci/OWNERS to maintainers
-Date: Wed, 14 Jan 2026 10:15:14 +0000
-Message-ID: <479992.patch.d8ce1eaaf9a6@nixpkgs.nixlore.dev>
-In-Reply-To: <479992@nixpkgs.nixlore.dev>
-References: <479992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moocore: 0.1.10 -> 0.2.0
+Date: Wed, 14 Jan 2026 10:18:26 +0000
+Message-ID: <479947.c3748812889@nixpkgs.nixlore.dev>
+In-Reply-To: <479947@nixpkgs.nixlore.dev>
+References: <479947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479992/commits/d8ce1eaaf9a6247582ab237688bb12eaff99aa5f
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479947#issuecomment-3748812889
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/OWNERS                                 | 4 ----
- pkgs/by-name/mp/mpv-unwrapped/package.nix | 1 +
- 2 files changed, 1 insertion(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 364f759d8e4f..93fc4a0f2745 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -374,10 +374,6 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- # LuaPackages
- /pkgs/development/lua-modules         @NixOS/lua
- 
--# mpvScripts
--/pkgs/by-name/mp/mpv/scripts     @uninsane
--/pkgs/by-name/mp/mpv/scripts.nix @uninsane
--
- # Neovim
- /pkgs/applications/editors/neovim      @NixOS/neovim
- 
-diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-index 52a21ac4a12e..80193dc6af98 100644
---- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
-+++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-@@ -327,6 +327,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     mainProgram = "mpv";
-     maintainers = with lib.maintainers; [
-+      colinsane
-       fpletz
-       SchweGELBin
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479947`
+Commit: `09a901c20aaee597b1b68834dd94a5ce55422c25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+- python314Packages.moocore
+- python314Packages.moocore.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+- python314Packages.moocore
+- python314Packages.moocore.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python314Packages.moocore
+- python314Packages.moocore.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+- python314Packages.moocore
+- python314Packages.moocore.dist
