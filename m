@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "anadon" <anadon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferdium: 7.1.0 -> 7.1.1
-Date: Wed, 14 Jan 2026 02:52:35 +0000
-Message-ID: <476277.c3747449020@nixpkgs.nixlore.dev>
-In-Reply-To: <476277@nixpkgs.nixlore.dev>
-References: <476277@nixpkgs.nixlore.dev>
+Subject: Re: gdmap: missing non-obvious runtime dependencies on GSettings
+Date: Wed, 14 Jan 2026 04:31:29 +0000
+Message-ID: <476512.c3747647538@nixpkgs.nixlore.dev>
+In-Reply-To: <476512@nixpkgs.nixlore.dev>
+References: <476512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476277#issuecomment-3747449020
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476512#issuecomment-3747647538
+X-GitHub-Login: anadon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2733
+[gdmap.strace.txt](https://github.com/user-attachments/files/24605054/gdmap.strace.txt)
