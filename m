@@ -1,74 +1,105 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python2Packages.futures: drop
-Date: Wed, 14 Jan 2026 02:46:23 +0000
-Message-ID: <479915.patch.46bbd4592b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python2Packages.scandir: drop
+Date: Wed, 14 Jan 2026 02:46:24 +0000
+Message-ID: <479915.patch.e3dd84b6883d@nixpkgs.nixlore.dev>
 In-Reply-To: <479915@nixpkgs.nixlore.dev>
 References: <479915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479915/commits/46bbd4592b1245e782fea3bf8945f2f8630e2508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479915/commits/e3dd84b6883d085bf9b1f232297cdfffb2c5c22b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/futures/default.nix       | 35 -------------------
+ .../scandir/add-aarch64-darwin-dirent.patch   | 28 -----------------
+ .../python2-modules/scandir/default.nix       | 30 -------------------
  pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 37 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/futures/default.nix
+ 3 files changed, 60 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
+ delete mode 100644 pkgs/development/python2-modules/scandir/default.nix
 
-diff --git a/pkgs/development/python2-modules/futures/default.nix b/pkgs/development/python2-modules/futures/default.nix
+diff --git a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch b/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
 deleted file mode 100644
-index ac1b6ff2f9eb..000000000000
---- a/pkgs/development/python2-modules/futures/default.nix
+index 1b35a0b950ce..000000000000
+--- a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,28 +0,0 @@
+-diff --git a/scandir.py b/scandir.py
+-index 3f602fb..40af3e5 100644
+---- a/scandir.py
+-+++ b/scandir.py
+-@@ -23,6 +23,7 @@ from os import listdir, lstat, stat, strerror
+- from os.path import join, islink
+- from stat import S_IFDIR, S_IFLNK, S_IFREG
+- import collections
+-+import platform
+- import sys
+- 
+- try:
+-@@ -432,6 +433,15 @@ elif sys.platform.startswith(('linux', 'darwin', 'sunos5')) or 'bsd' in sys.plat
+-                     ('__d_padding', ctypes.c_uint8 * 4),
+-                     ('d_name', ctypes.c_char * 256),
+-                 )
+-+            elif 'darwin' in sys.platform and 'arm64' in platform.machine():
+-+                _fields_ = (
+-+                    ('d_ino', ctypes.c_uint64),
+-+                    ('d_off', ctypes.c_uint64),
+-+                    ('d_reclen', ctypes.c_uint16),
+-+                    ('d_namlen', ctypes.c_uint16),
+-+                    ('d_type', ctypes.c_uint8),
+-+                    ('d_name', ctypes.c_char * 1024),
+-+                )
+-             else:
+-                 _fields_ = (
+-                     ('d_ino', ctypes.c_uint32),  # must be uint32, not ulong
+diff --git a/pkgs/development/python2-modules/scandir/default.nix b/pkgs/development/python2-modules/scandir/default.nix
+deleted file mode 100644
+index 1558114f2309..000000000000
+--- a/pkgs/development/python2-modules/scandir/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
 -{
 -  lib,
+-  python,
 -  buildPythonPackage,
 -  fetchPypi,
--  isPy3k,
--  python,
--  stdenv,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "futures";
--  version = "3.3.0";
+-  pname = "scandir";
+-  version = "1.10.0";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "7e033af76a5e35f58e56da7a91e687706faf4e7bdfb2cbc3f2cca6b9bcda9794";
+-    sha256 = "1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
 -  };
 -
--  # This module is for backporting functionality to Python 2.x, it's builtin in py3k
--  disabled = isPy3k;
+-  patches = [
+-    ./add-aarch64-darwin-dirent.patch
+-  ];
 -
--  checkPhase = ''
--    ${python.interpreter} test_futures.py
--  '';
--
--  doCheck = !stdenv.hostPlatform.isDarwin;
+-  checkPhase = "${python.interpreter} test/run_tests.py";
 -
 -  meta = {
--    description = "Backport of the concurrent.futures package from Python 3.2";
--    homepage = "https://github.com/agronholm/pythonfutures";
--    license = lib.licenses.bsd2;
+-    description = "Better directory iterator and faster os.walk()";
+-    homepage = "https://github.com/benhoyt/scandir";
+-    license = lib.licenses.gpl3;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index b7f71728c1b2..801777d049b8 100644
+index 801777d049b8..36c1b6250795 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -25,8 +25,6 @@ with super;
+@@ -74,8 +74,6 @@ with super;
  
-   filelock = callPackage ../development/python2-modules/filelock { };
+   rpm = disabled super.rpm;
  
--  futures = callPackage ../development/python2-modules/futures { };
+-  scandir = callPackage ../development/python2-modules/scandir { };
 -
-   hypothesis = callPackage ../development/python2-modules/hypothesis { };
+   setuptools = callPackage ../development/python2-modules/setuptools { };
  
-   importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
+   setuptools-scm = callPackage ../development/python2-modules/setuptools-scm { };
