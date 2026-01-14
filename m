@@ -1,35 +1,57 @@
 From: "Akihiro Saiki" <sk@myuu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add nanamiiiii
-Date: Wed, 14 Jan 2026 14:47:10 +0000
-Message-ID: <480053.patch.80e3b344b315@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tcardgen: init at v0.10.0
+Date: Wed, 14 Jan 2026 14:47:11 +0000
+Message-ID: <480053.patch.3b24a2eb54b3@nixpkgs.nixlore.dev>
 In-Reply-To: <480053@nixpkgs.nixlore.dev>
 References: <480053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480053/commits/80e3b344b3154bf34c90cecfea3823da9fe71e80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480053/commits/3b24a2eb54b3442cd027d503b303cc0bd9c0dbf4
 X-GitHub-Login: Nanamiiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/tc/tcardgen/package.nix | 32 ++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/tc/tcardgen/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f32738caf6ee..506eb959deb6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18301,6 +18301,12 @@
-     githubId = 1222539;
-     name = "Roman Naumann";
-   };
-+  nanamiiiii = {
-+    email = "sk@myuu.dev";
-+    github = "Nanamiiiii";
-+    githubId = 52265804;
-+    name = "Akihiro Saiki";
+diff --git a/pkgs/by-name/tc/tcardgen/package.nix b/pkgs/by-name/tc/tcardgen/package.nix
+new file mode 100644
+index 000000000000..04e086856d31
+--- /dev/null
++++ b/pkgs/by-name/tc/tcardgen/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++
++buildGoModule rec {
++  pname = "tcardgen";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "Ladicle";
++    repo = "tcardgen";
++    tag = "v${version}";
++    hash = "sha256-q0w1NAE+Du1CbdmiAQ5oP4GOLvqI5hUboRUdYWl9vN8=";
 +  };
-   nanotwerp = {
-     email = "nanotwerp@gmail.com";
-     github = "nanotwerp";
++
++  vendorHash = "sha256-X39L1jDlgdwMALzsVIUBocqxvamrb+M5FZkDCkI5XCc=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "TwitterCard(OGP) image generator for Hugo posts";
++    homepage = "https://github.com/Ladicle/tcardgen";
++    license = lib.licenses.mit;
++    mainProgram = "tcardgen";
++    maintainers = with lib.maintainers; [ nanamiiiii ];
++  };
++}
