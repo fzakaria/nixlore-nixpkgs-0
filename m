@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.grammarToPlugin: add pname and version and derive name from them
-Date: Wed, 14 Jan 2026 19:03:57 +0000
-Message-ID: <479780.c3751142744@nixpkgs.nixlore.dev>
-In-Reply-To: <479780@nixpkgs.nixlore.dev>
-References: <479780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh-tpm-agent: init
+Date: Wed, 14 Jan 2026 19:05:25 +0000
+Message-ID: <479909.r3662327645@nixpkgs.nixlore.dev>
+In-Reply-To: <479909@nixpkgs.nixlore.dev>
+References: <479909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479780#issuecomment-3751142744
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479909#pullrequestreview-3662327645
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this needs to go through staging does it? It's less than 1000 affected. I suppose it's not too important though. We can wait through a staging cycle.
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
