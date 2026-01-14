@@ -1,15 +1,15 @@
-From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-linux-shell: init at 1.0.0-beta.13
-Date: Wed, 14 Jan 2026 20:04:05 +0000
-Message-ID: <468728.c3751495666@nixpkgs.nixlore.dev>
-In-Reply-To: <468728@nixpkgs.nixlore.dev>
-References: <468728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.arelle: 2.37.72 -> 2.38.4
+Date: Wed, 14 Jan 2026 21:21:59 +0000
+Message-ID: <468622.c3751770754@nixpkgs.nixlore.dev>
+In-Reply-To: <468622@nixpkgs.nixlore.dev>
+References: <468622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468728#issuecomment-3751495666
-X-GitHub-Login: MarkRijckenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468622#issuecomment-3751770754
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I spoke of success too soon. I successfully launched stremio twice. Third time my PC crashed again. So still unresolved, unfortunately.....
+I suppose none of this is blocking? Merge?
