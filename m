@@ -1,17 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nidhogg-nvim: init at 0-unstable-2026-01-11
-Date: Wed, 14 Jan 2026 12:51:26 +0000
-Message-ID: <480024.r3660586029@nixpkgs.nixlore.dev>
-In-Reply-To: <480024@nixpkgs.nixlore.dev>
-References: <480024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
+Date: Wed, 14 Jan 2026 12:53:02 +0000
+Message-ID: <479797.c3749434356@nixpkgs.nixlore.dev>
+In-Reply-To: <479797@nixpkgs.nixlore.dev>
+References: <479797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480024#pullrequestreview-3660586029
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#issuecomment-3749434356
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ```
+> nix-prefetch-url 'https://github.com/NixOS/nixpkgs/pull/479797.diff'
+> path is '/nix/store/hn3ykvmfq8fdhpvkdi1s3byq6nlg0wwb-479797.diff'
+> 10jj2py14yzyxf3qznj9d9b2p2yhlqkav11v7c7f36f9v6gyhk5j
+> ```
+> 
+> I think it's the latest version
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Then it should really not be doing that. Does it happen on every rebuild?
