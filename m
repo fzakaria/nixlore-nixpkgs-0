@@ -1,57 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.keras: 3.13.0 -> 3.13.1
-Date: Wed, 14 Jan 2026 21:48:01 +0000
-Message-ID: <480175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.keras: 3.13.0 -> 3.13.1
+Date: Wed, 14 Jan 2026 21:48:02 +0000
+Message-ID: <480175.patch.73806a397d9f@nixpkgs.nixlore.dev>
+In-Reply-To: <480175@nixpkgs.nixlore.dev>
+References: <480175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480175/commits/73806a397d9f9360f331ed98202e5cecc1230548
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/keras-team/keras/compare/v3.13.0...v3.13.1
+
 Changelog: https://github.com/keras-team/keras/releases/tag/v3.13.1
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/keras/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480175
-base-commit: 49961d37ff500fd6f2c116110bafab30c70e0a0f
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index 70d6a6e5bd7a..ccf56f460f61 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -35,16 +35,16 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "keras";
+-  version = "3.13.0";
++  version = "3.13.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "keras-team";
+     repo = "keras";
+-    tag = "v${version}";
+-    hash = "sha256-JsWmwJbIJIF3eEj7wYzNOSAiNHQkQ5LHKrE0lVQtU/U=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-oFlEgic6M6ZRqDl6RvAbQccW8RIHC4fEGWJyNPidDHM=";
+   };
+ 
+   build-system = [
+@@ -157,8 +157,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Multi-backend implementation of the Keras API, with support for TensorFlow, JAX, and PyTorch";
+     homepage = "https://keras.io";
+-    changelog = "https://github.com/keras-team/keras/releases/tag/v${version}";
++    changelog = "https://github.com/keras-team/keras/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+-}
++})
