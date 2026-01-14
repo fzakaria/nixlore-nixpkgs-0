@@ -1,27 +1,19 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tkey-verification: init at 1.0.0
-Date: Wed, 14 Jan 2026 00:01:39 +0000
-Message-ID: <479871.c3747077252@nixpkgs.nixlore.dev>
-In-Reply-To: <479871@nixpkgs.nixlore.dev>
-References: <479871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-01-06 -> 0.2.0-nightly-2026-01-12
+Date: Wed, 14 Jan 2026 00:01:55 +0000
+Message-ID: <479602.c3747077839@nixpkgs.nixlore.dev>
+In-Reply-To: <479602@nixpkgs.nixlore.dev>
+References: <479602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479871#issuecomment-3747077252
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479602#issuecomment-3747077839
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/ruffle-rs/ruffle/compare/nightly-2026-01-06...nightly-2026-01-12
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Notable changes is that the UI was updated with the ability to choose directories.
 
-Command: `nixpkgs-review pr 479871`
-Commit: `6823fe4a4d0b97131b3da9092fef86a36ddb2a38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tkey-verification
+https://github.com/user-attachments/assets/f7ae7ee2-4ded-4b50-89e3-2df76a78b928
