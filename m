@@ -1,38 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.159.0 -> 0.159.1
-Date: Wed, 14 Jan 2026 05:52:20 +0000
-Message-ID: <479941.patch.e54a6c1e174a@nixpkgs.nixlore.dev>
-In-Reply-To: <479941@nixpkgs.nixlore.dev>
-References: <479941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: update
+Date: Wed, 14 Jan 2026 05:53:21 +0000
+Message-ID: <479937.r3658987007@nixpkgs.nixlore.dev>
+In-Reply-To: <479937@nixpkgs.nixlore.dev>
+References: <479937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479941/commits/e54a6c1e174a8f8e0cf0ecc74be844dd9589843c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479937#pullrequestreview-3658987007
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cirrus-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
-index 05870cb8af2e..b97e214afb66 100644
---- a/pkgs/by-name/ci/cirrus-cli/package.nix
-+++ b/pkgs/by-name/ci/cirrus-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.159.0";
-+  version = "0.159.1";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = "cirrus-cli";
-     rev = "v${version}";
--    hash = "sha256-8xtGfmQWgZRKDc0vlJ1cMuk1IXvosSocgmf0kNtpk2Y=";
-+    hash = "sha256-Zf7muVwJQzye5YEeQtRbHQ2SmFFap7BMze9YuJv1ABU=";
-   };
- 
-   vendorHash = "sha256-n2Bmx4EJ+L6+rlvfG/2FD4Ua9bG9GVcnvD+QPfQg/HE=";
+I confirmed that the dprint organization owns the `mago` and `oxc` plugins.
+LGTM.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479937`
+Commit: `dd373639f916886496d75a9e2e25641272d1c7b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_yaml
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
