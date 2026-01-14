@@ -1,57 +1,31 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] treewide: remove superfluous pythonOlder "3.6"
-Date: Wed, 14 Jan 2026 02:12:46 +0000
-Message-ID: <479910@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] alerta: remove superfluous pythonOlder
+Date: Wed, 14 Jan 2026 02:12:47 +0000
+Message-ID: <479910.patch.c4a789f33722@nixpkgs.nixlore.dev>
+In-Reply-To: <479910@nixpkgs.nixlore.dev>
+References: <479910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479910/commits/c4a789f33722e3d3830d1120b4f699bb1191c4bf
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/312288
-
-Previous: https://github.com/NixOS/nixpkgs/pull/479906
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/al/alerta/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479910
-base-commit: db9d89ae7241b6389aae463176ed7cfdb2da6c2f
+diff --git a/pkgs/by-name/al/alerta/package.nix b/pkgs/by-name/al/alerta/package.nix
+index 5211f0bb37fe..aa6d71e48641 100644
+--- a/pkgs/by-name/al/alerta/package.nix
++++ b/pkgs/by-name/al/alerta/package.nix
+@@ -25,8 +25,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   doCheck = false;
+ 
+-  disabled = python3.pythonOlder "3.6";
+-
+   meta = {
+     homepage = "https://alerta.io";
+     description = "Alerta Monitoring System command-line interface";
