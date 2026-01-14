@@ -1,56 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyjvcprojector: 1.1.3 -> 2.0.0
-Date: Wed, 14 Jan 2026 12:23:15 +0000
-Message-ID: <480022.patch.6b93ea713353@nixpkgs.nixlore.dev>
-In-Reply-To: <480022@nixpkgs.nixlore.dev>
-References: <480022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polymake: enable polydb
+Date: Wed, 14 Jan 2026 12:23:32 +0000
+Message-ID: <480023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480022/commits/6b93ea713353dbe4b1db4857d04db0495cd31888
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480023
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SteveEasley/pyjvcprojector/compare/v1.1.3...v2.0.0
+As suggested by @mkoeppe in https://github.com/passagemath/passagemath/pull/1978. It wasn't built before because a dependency was missing. Ideally polymake should find `libmongoc-1.0` automatically using `pkg-config`, but it didn't so I'm passing the library location manually via a configure flag.
 
-Changelog: https://github.com/SteveEasley/pyjvcprojector/releases/tag/v2.0.0
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pyjvcprojector/default.nix            | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjvcprojector/default.nix b/pkgs/development/python-modules/pyjvcprojector/default.nix
-index a511231f6fec..3fdb3414f2c3 100644
---- a/pkgs/development/python-modules/pyjvcprojector/default.nix
-+++ b/pkgs/development/python-modules/pyjvcprojector/default.nix
-@@ -1,5 +1,4 @@
- {
--  aiodns,
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-@@ -10,22 +9,18 @@
- 
- buildPythonPackage rec {
-   pname = "pyjvcprojector";
--  version = "1.1.3";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SteveEasley";
-     repo = "pyjvcprojector";
-     tag = "v${version}";
--    hash = "sha256-j8/PHGElJf45SptvIWDt1M1PEkbtHCW3XDQezUHdOM4=";
-+    hash = "sha256-c8xhpcr8HmTDTzoGn9vwsvNl2O+EamRbG9Nf6lgqw7c=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [
--    aiodns
--  ];
--
-   pythonImportsCheck = [ "jvcprojector" ];
- 
-   nativeCheckInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480023
+base-commit: 483e8aed5046eb72dfa41678c29b5f8a52d87279
