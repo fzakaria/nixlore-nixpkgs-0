@@ -1,32 +1,51 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snell: add updateScript
-Date: Wed, 14 Jan 2026 10:01:14 +0000
-Message-ID: <479289.rc2689767570@nixpkgs.nixlore.dev>
-In-Reply-To: <479289.rc2682753705@nixpkgs.nixlore.dev>
-References: <479289@nixpkgs.nixlore.dev> <479289.rc2682753705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanboard: 1.2.48 -> 1.2.49
+Date: Wed, 14 Jan 2026 11:33:03 +0000
+Message-ID: <479385.c3749128127@nixpkgs.nixlore.dev>
+In-Reply-To: <479385@nixpkgs.nixlore.dev>
+References: <479385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2689767570
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479385#issuecomment-3749128127
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
-> @@ -1,54 +1,64 @@
-> [...]
->      homepage = "https://kb.nssurge.com/surge-knowledge-base/release-notes/snell";
->      license = lib.licenses.unfree;
->      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> -    platforms = lib.attrNames platformMap;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+## `nixpkgs-review` result
 
-> I don't think the structure needs to be changed now, and we can keep using `lib.attrNames`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I’ve changed it to this format. Does this look okay?
-```
-platforms = lib.remove "version" (lib.attrNames sources);
-```
+Command: `nixpkgs-review pr 479385`
+Commit: [`2166637b4bdca333dce330fbbbf5741d4ef40ab8`](https://github.com/NixOS/nixpkgs/commit/2166637b4bdca333dce330fbbbf5741d4ef40ab8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2166637b4bdca333dce330fbbbf5741d4ef40ab8..pull/479385/head))
+Merge: [`e66f9fe52f6a0feef3d5db598c6d89ff8cb936d9`](https://github.com/NixOS/nixpkgs/commit/e66f9fe52f6a0feef3d5db598c6d89ff8cb936d9)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/20992267950
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kanboard
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kanboard
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kanboard
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kanboard
