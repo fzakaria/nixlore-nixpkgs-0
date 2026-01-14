@@ -1,73 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python313Packages.probed: init at 0.0.11
-Date: Wed, 14 Jan 2026 11:52:47 +0000
-Message-ID: <480017.patch.aaf1151b649d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python313Packages.shared: init at 0.0.9
+Date: Wed, 14 Jan 2026 11:52:48 +0000
+Message-ID: <480017.patch.b02d2109a5ca@nixpkgs.nixlore.dev>
 In-Reply-To: <480017@nixpkgs.nixlore.dev>
 References: <480017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017/commits/aaf1151b649d7756ce48800462e3f88d13b77b3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017/commits/b02d2109a5ca2b15019889dc600622f5c6d56e3d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to check data collections
+Data exchange and persistence based on human-readable files
 
-https://github.com/pyrustic/probed
+https://github.com/pyrustic/shared
 ---
- .../python-modules/probed/default.nix         | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/probed/default.nix
+ .../python-modules/shared/default.nix         | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/shared/default.nix
 
-diff --git a/pkgs/development/python-modules/probed/default.nix b/pkgs/development/python-modules/probed/default.nix
+diff --git a/pkgs/development/python-modules/shared/default.nix b/pkgs/development/python-modules/shared/default.nix
 new file mode 100644
-index 000000000000..7cebcf8be184
+index 000000000000..8cb21e107292
 --- /dev/null
-+++ b/pkgs/development/python-modules/probed/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/shared/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
++  kvf,
++  paradict,
++  probed,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "probed";
-+  version = "0.0.11";
++  pname = "shared";
++  version = "0.0.9";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-LaTMF1pNbXsbqp/LMT9NTWHYYfNr1Su15AB+UXBwAzw=";
++  src = fetchFromGitHub {
++    owner = "pyrustic";
++    repo = "shared";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-roczP6WxpZ1AHjaD7XyjxYgb7hsP8a7hC6A3SYPNobQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "probed" ];
++  dependencies = [
++    kvf
++    paradict
++    probed
++  ];
 +
-+  #- Module has no tests
++  pythonImportsCheck = [ "shared" ];
++
++  # Module has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Module to check data collections";
-+    homepage = "https://github.com/pyrustic/probed";
++    description = "Data exchange and persistence based on human-readable files";
++    homepage = "https://github.com/pyrustic/shared";
++    changelog = "https://github.com/pyrustic/shared/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c50e473ad5c5..9fc4be0d0f55 100644
+index 9fc4be0d0f55..4fe0b30805a7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12543,6 +12543,8 @@ self: super: with self; {
+@@ -17179,6 +17179,8 @@ self: super: with self; {
  
-   prison = callPackage ../development/python-modules/prison { };
+   shaperglot = callPackage ../development/python-modules/shaperglot { };
  
-+  probed = callPackage ../development/python-modules/probed { };
++  shared = callPackage ../development/python-modules/shared { };
 +
-   process-tests = callPackage ../development/python-modules/process-tests { };
+   sharedmem = callPackage ../development/python-modules/sharedmem { };
  
-   procmon-parser = callPackage ../development/python-modules/procmon-parser { };
+   sharkiq = callPackage ../development/python-modules/sharkiq { };
