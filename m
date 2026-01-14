@@ -1,20 +1,15 @@
-From: "johanbrk" <johanbrk@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: j
-Date: Wed, 14 Jan 2026 03:21:40 +0000
-Message-ID: <479840.c3747503791@nixpkgs.nixlore.dev>
-In-Reply-To: <479840@nixpkgs.nixlore.dev>
-References: <479840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: fix Y2026 FileVersion overflow (backport dotnet/dotnet#4043)
+Date: Wed, 14 Jan 2026 03:23:45 +0000
+Message-ID: <479689.c3747507595@nixpkgs.nixlore.dev>
+In-Reply-To: <479689@nixpkgs.nixlore.dev>
+References: <479689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479840#issuecomment-3747503791
-X-GitHub-Login: johanbrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479689#issuecomment-3747507595
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, since neither `NIX_CFLAGS_COMPILE` nor `NIX_CPPFLAGS_COMPILE` are defined in the package definition, the override can be simplified to:
-```nix
-(pkgs.j.overrideAttrs (oldAttrs: {
-  NIX_CFLAGS_COMPILE = " -std=gnu17 -Wno-error";
-  NIX_CPPFLAGS_COMPILE = " -include stdint.h";
-}))
+Thanks! Really appreciate your consistently fast and hardworking open-source contributions @corngood.
