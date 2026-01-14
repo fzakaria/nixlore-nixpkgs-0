@@ -1,19 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs: drop
-Date: Wed, 14 Jan 2026 08:51:36 +0000
-Message-ID: <479934.r3659560971@nixpkgs.nixlore.dev>
-In-Reply-To: <479934@nixpkgs.nixlore.dev>
-References: <479934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] nodejs_22: 22.21.1 -> 22.22.0
+Date: Wed, 14 Jan 2026 08:52:17 +0000
+Message-ID: <479976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479934#pullrequestreview-3659560971
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479976
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-25.11`, triggered by a label in #479698.
 
-Looks good to me! Let's hope that the nixpkgs-review failures are flukes and this deprecated encryption system isn't somehow load-bearing
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/479976
+base-commit: 2e710b4d6c4287328fb29e56164332bab9cea400
