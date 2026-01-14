@@ -1,15 +1,19 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
-Date: Tue, 13 Jan 2026 23:58:20 +0000
-Message-ID: <474068.c3747070449@nixpkgs.nixlore.dev>
-In-Reply-To: <474068@nixpkgs.nixlore.dev>
-References: <474068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.14.0 -> 2.15.0
+Date: Wed, 14 Jan 2026 03:02:50 +0000
+Message-ID: <474105.r3658646887@nixpkgs.nixlore.dev>
+In-Reply-To: <474105@nixpkgs.nixlore.dev>
+References: <474105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#issuecomment-3747070449
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474105#pullrequestreview-3658646887
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehrenschwan-gh I don't have access to mark my change requests resolved. Please do so if you're able.
+Approved.
+
+Built successfully with `nixpkgs-review pr 474105`. Version bump looks clean, all hashes updated correctly, and proper use of `finalAttrs` pattern.
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
