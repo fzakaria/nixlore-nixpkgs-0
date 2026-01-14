@@ -1,13 +1,13 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Wed, 14 Jan 2026 10:17:16 +0000
-Message-ID: <444257.rc2689826704@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 10:29:36 +0000
+Message-ID: <444257.rc2689866174@nixpkgs.nixlore.dev>
 In-Reply-To: <444257.rc2689800811@nixpkgs.nixlore.dev>
 References: <444257@nixpkgs.nixlore.dev> <444257.rc2689800811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2689826704
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2689866174
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  coq_9_0 = mkCoq "9.0" rocqPackages_9_0;
 > -  coq_9_1 = mkCoq "9.1" rocqPackages_9_1;
 
-It is used, see below
+Indeed, then maybe can it be "integrated" into `mkCoqPackages` since it's its only remaining use? (that would simplify the line below, but that's just nitpicking anyway)
