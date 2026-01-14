@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hatchet: fix sandboxed build on Darwin
-Date: Wed, 14 Jan 2026 21:05:09 +0000
-Message-ID: <480150.merged.1768424709@nixpkgs.nixlore.dev>
-In-Reply-To: <480150@nixpkgs.nixlore.dev>
-References: <480150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witr: 0.2.0 -> 0.2.4
+Date: Wed, 14 Jan 2026 21:05:28 +0000
+Message-ID: <480082.c3751713949@nixpkgs.nixlore.dev>
+In-Reply-To: <480082@nixpkgs.nixlore.dev>
+References: <480082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480082#issuecomment-3751713949
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 06b1adf1c9151764546034b77d238a36a174bb1e.
+https://github.com/pranshuparmar/witr/releases/tag/v0.2.4
