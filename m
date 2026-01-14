@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nodejs_24: 24.11.1 -> 24.12.0
-Date: Wed, 14 Jan 2026 08:49:23 +0000
-Message-ID: <479975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_24: 24.11.1 -> 24.12.0
+Date: Wed, 14 Jan 2026 08:49:24 +0000
+Message-ID: <479975.patch.7d051658fa87@nixpkgs.nixlore.dev>
+In-Reply-To: <479975@nixpkgs.nixlore.dev>
+References: <479975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479975/commits/7d051658fa87fe4ce993ae93f181aa2f42b9b8c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469651.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1d8392109cc69ed67d9f4e190a25d462c2439b3e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479975
-base-commit: 88a43ad95b888647e164a4884c4148864a0b0ec0
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 2385a2d79967..4a2068abc0eb 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -25,8 +25,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "24.11.1";
+-  sha256 = "ea4da35f1c9ca376ec6837e1e30cee30d491847fe152a3f0378dc1156d954bbd";
++  version = "24.12.0";
++  sha256 = "6d3e891a016b90f6c6a19ea5cbc9c90c57eef9198670ba93f04fa82af02574ae";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
