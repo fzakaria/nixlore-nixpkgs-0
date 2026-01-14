@@ -1,109 +1,47 @@
 From: "nanoyaki" <hanakretzer@nanoyaki.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] shoko: 5.1.0 -> 5.2.1
-Date: Wed, 14 Jan 2026 17:23:39 +0000
-Message-ID: <480095.patch.d57e31953475@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] shoko-webui: 2.2.0 -> 2.4.1
+Date: Wed, 14 Jan 2026 17:23:40 +0000
+Message-ID: <480095.patch.38472e8c153b@nixpkgs.nixlore.dev>
 In-Reply-To: <480095@nixpkgs.nixlore.dev>
 References: <480095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095/commits/d57e3195347570c6b19f2d4addd08c402a670376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095/commits/38472e8c153bbf08d60207ac531a397919a9f76d
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shoko/deps.json   | 28 +++++++++-------------------
- pkgs/by-name/sh/shoko/package.nix |  4 ++--
- 2 files changed, 11 insertions(+), 21 deletions(-)
+ pkgs/by-name/sh/shoko-webui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shoko/deps.json b/pkgs/by-name/sh/shoko/deps.json
-index 95bc329bc12d..b6a073b86b27 100644
---- a/pkgs/by-name/sh/shoko/deps.json
-+++ b/pkgs/by-name/sh/shoko/deps.json
-@@ -46,13 +46,13 @@
-   },
-   {
-     "pname": "Magick.NET-Q8-AnyCPU",
--    "version": "13.6.0",
--    "hash": "sha256-LzHv4Acau5YKP3mnqHY3S9b4TL/xZAr+LqlJkzictPA="
-+    "version": "14.9.1",
-+    "hash": "sha256-4svX77hA0bfAo9Lbbks6RfAwB4DbUI8mwduMbmyaEfQ="
-   },
-   {
-     "pname": "Magick.NET.Core",
--    "version": "13.6.0",
--    "hash": "sha256-9y7fLtgmWc830XbH6Vfj61H9W/DGqBqv+tIrg1L9U2c="
-+    "version": "14.9.1",
-+    "hash": "sha256-FkFcEeK08Jrp9y1znQzy4uyW6sMU1bVi3s5e5em2of4="
-   },
-   {
-     "pname": "MessagePack",
-@@ -299,6 +299,11 @@
-     "version": "1.1.1",
-     "hash": "sha256-fAcX4sxE0veWM1CZBtXR/Unky+6sE33yrV7ohrWGKig="
-   },
-+  {
-+    "pname": "Microsoft.Bcl.AsyncInterfaces",
-+    "version": "8.0.0",
-+    "hash": "sha256-9aWmiwMJKrKr9ohD1KSuol37y+jdDxPGJct3m2/Bknw="
-+  },
-   {
-     "pname": "Microsoft.CodeAnalysis.Analyzers",
-     "version": "3.3.4",
-@@ -1219,11 +1224,6 @@
-     "version": "1.4.2",
-     "hash": "sha256-/giVqikworG2XKqfN9uLyjUSXr35zBuZ2FX2r8X/WUY="
-   },
--  {
--    "pname": "Shoko.Plugin.Abstractions",
--    "version": "4.0.0-beta5",
--    "hash": "sha256-Tc3cOHkEFjaqWTdHvAscMUfOawH5fc93/u2ztXWGtSc="
--  },
-   {
-     "pname": "SQLitePCLRaw.bundle_e_sqlite3",
-     "version": "2.1.6",
-@@ -1294,11 +1294,6 @@
-     "version": "4.5.0",
-     "hash": "sha256-THw2znu+KibfJRfD7cE3nRYHsm7Fyn5pjOOZVonFjvs="
-   },
--  {
--    "pname": "System.Buffers",
--    "version": "4.5.1",
--    "hash": "sha256-wws90sfi9M7kuCPWkv1CEYMJtCqx9QB/kj0ymlsNaxI="
--  },
-   {
-     "pname": "System.ClientModel",
-     "version": "1.0.0",
-@@ -1624,11 +1619,6 @@
-     "version": "4.5.1",
-     "hash": "sha256-5g6C2vb0RCUiSBw/tlCUbmrIbCvT9zQ+w/45o3l6Ctg="
-   },
--  {
--    "pname": "System.Numerics.Vectors",
--    "version": "4.4.0",
--    "hash": "sha256-auXQK2flL/JpnB/rEcAcUm4vYMCYMEMiWOCAlIaqu2U="
--  },
-   {
-     "pname": "System.Numerics.Vectors",
-     "version": "4.5.0",
-diff --git a/pkgs/by-name/sh/shoko/package.nix b/pkgs/by-name/sh/shoko/package.nix
-index 8de64de5b0cb..d2424c5d1d08 100644
---- a/pkgs/by-name/sh/shoko/package.nix
-+++ b/pkgs/by-name/sh/shoko/package.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "shoko";
--  version = "5.1.0";
-+  version = "5.2.1";
+diff --git a/pkgs/by-name/sh/shoko-webui/package.nix b/pkgs/by-name/sh/shoko-webui/package.nix
+index e429a3d59682..b537f3d6e6d3 100644
+--- a/pkgs/by-name/sh/shoko-webui/package.nix
++++ b/pkgs/by-name/sh/shoko-webui/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "shoko-webui";
+-  version = "2.2.0";
++  version = "2.4.1";
  
    src = fetchFromGitHub {
      owner = "ShokoAnime";
-     repo = "ShokoServer";
+     repo = "Shoko-WebUI";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ZO5S0zMwzr4giaO1bmQ4dLBIPrv6eZY7k9Os4GiO4C4=";
-+    hash = "sha256-V8DwYLjxklKYmOnYNLp51GRJXgOXKnbgDD4DL4T4lVc=";
-     fetchSubmodules = true;
+-    hash = "sha256-plXTAN3V0tcAe+uMs4XwYHO1UC9DCAxcMPVNKdFobcY=";
++    hash = "sha256-/frP6qI5xAmogb5a5AA83IJxgOhVUi6X0E4h3Qg5u6w=";
    };
  
+   # Avoid requiring git as a build time dependency. It's used for version
+@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 3;
+-    hash = "sha256-4/Qbg+jUagPUiQPoc57drorbEkn1ShsPZynvct+HX7A=";
++    hash = "sha256-rTlem83dFptgvKUKUaHK8vi5B0FBehPFtkCUhOnUKd0=";
+   };
+ 
+   nativeBuildInputs = [
