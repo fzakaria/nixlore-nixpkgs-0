@@ -1,25 +1,51 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] treewide: remove superfluous pythonOlder "3.7"
-Date: Wed, 14 Jan 2026 11:21:08 +0000
-Message-ID: <479981.rc2690039418@nixpkgs.nixlore.dev>
-In-Reply-To: <479981.rc2689735554@nixpkgs.nixlore.dev>
-References: <479981@nixpkgs.nixlore.dev> <479981.rc2689735554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.14 -> 1.1.20
+Date: Wed, 14 Jan 2026 11:22:29 +0000
+Message-ID: <479993.c3749091580@nixpkgs.nixlore.dev>
+In-Reply-To: <479993@nixpkgs.nixlore.dev>
+References: <479993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981#discussion_r2690039418
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479993#issuecomment-3749091580
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
-> @@ -20,10 +19,6 @@ buildPythonPackage rec {
->      hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
->    };
->  
-> -  preConfigure = lib.optionalString (pythonOlder "3.7") ''
-> -    substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
-> -  '';
-> -
+## `nixpkgs-review` result
 
-Good idea, I moved it to https://github.com/NixOS/nixpkgs/pull/480009.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479993`
+Commit: [`78ae89f6b0f723af8199bcb4f5d6da4f9c0da599`](https://github.com/NixOS/nixpkgs/commit/78ae89f6b0f723af8199bcb4f5d6da4f9c0da599) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78ae89f6b0f723af8199bcb4f5d6da4f9c0da599..pull/479993/head))
+Merge: [`6faa9db296d04618f85305765be575313a6ee108`](https://github.com/NixOS/nixpkgs/commit/6faa9db296d04618f85305765be575313a6ee108)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/20991841677
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
