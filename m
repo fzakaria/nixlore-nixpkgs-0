@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniux: 0.6.1 -> 0.7.0
-Date: Wed, 14 Jan 2026 17:38:44 +0000
-Message-ID: <480074.c3750784646@nixpkgs.nixlore.dev>
-In-Reply-To: <480074@nixpkgs.nixlore.dev>
-References: <480074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
+Date: Wed, 14 Jan 2026 17:38:45 +0000
+Message-ID: <480095.rc2691411190@nixpkgs.nixlore.dev>
+In-Reply-To: <480095.patch.cc4e0f0649ac@nixpkgs.nixlore.dev>
+References: <480095@nixpkgs.nixlore.dev> <480095.patch.cc4e0f0649ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480074#issuecomment-3750784646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#discussion_r2691411190
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tnias wants to merge this PR.
+> diff --git a/nixos/tests/shoko.nix b/nixos/tests/shoko.nix
+> @@ -1,19 +1,50 @@
+> [...]
+> +    { pkgs, lib, ... }:
+> +
+> +    {
+> +      name = "Shoko with plugins";
+> +
+> +      nodes.machine = {
+> +        services.shoko.enable = true;
+> +        services.shoko.plugins = [ pkgs.luarenamer ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: tnias is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tnias is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Not repeating keys is generally the preferred style I believe.
