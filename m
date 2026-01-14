@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs: drop
-Date: Wed, 14 Jan 2026 13:43:28 +0000
-Message-ID: <479934.c3749626932@nixpkgs.nixlore.dev>
-In-Reply-To: <479934@nixpkgs.nixlore.dev>
-References: <479934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama-cpu: 0.13.5 -> 0.14.0
+Date: Wed, 14 Jan 2026 13:43:31 +0000
+Message-ID: <479983.merged.1768398211@nixpkgs.nixlore.dev>
+In-Reply-To: <479983@nixpkgs.nixlore.dev>
+References: <479983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479934#issuecomment-3749626932
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479983
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also lgtm, aarch64-linux nixostest failure seems weird, test timed out
-> 
-> You have to add `EXTRA_NIX_CONFIG` over at your repo's [phanirithvij/nixpkgs-review-gha/settings/variables/actions](https://github.com/phanirithvij/nixpkgs-review-gha/settings/variables/actions) with a value of `system-features = nixos-test benchmark big-parallel kvm uid-range` to fix the aarch64-linux issues
-
-So this works now after you added it?
+Merged into master as ea51a1af98a8af20ee0b7fc1433439ca544c4953.
