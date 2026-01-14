@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pdoc: 15.0.4 -> 16.0.0
-Date: Wed, 14 Jan 2026 00:58:21 +0000
-Message-ID: <479886.merged.1768352301@nixpkgs.nixlore.dev>
-In-Reply-To: <479886@nixpkgs.nixlore.dev>
-References: <479886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaka-packager: fix GCC15 build
+Date: Wed, 14 Jan 2026 01:04:41 +0000
+Message-ID: <479756.r3658463631@nixpkgs.nixlore.dev>
+In-Reply-To: <479756@nixpkgs.nixlore.dev>
+References: <479756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479886
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479756#pullrequestreview-3658463631
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22e7655a899be4b86bb95f98f44aee2f62ab2e4.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
