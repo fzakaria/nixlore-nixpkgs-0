@@ -1,71 +1,84 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] python2Packages.pluggy: drop
-Date: Wed, 14 Jan 2026 08:37:51 +0000
-Message-ID: <479971.patch.d0ebeb004e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] python2Packages.importlib-metadata: drop
+Date: Wed, 14 Jan 2026 08:37:52 +0000
+Message-ID: <479971.patch.04f7b4cd681b@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/d0ebeb004e7f2b4a5c68575bf2bdb4c76dfe1a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/04f7b4cd681b567482650ce9ec7b55a915190047
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/pluggy/default.nix        | 32 -------------------
+ .../importlib-metadata/default.nix            | 45 -------------------
  pkgs/top-level/python2-packages.nix           |  2 +-
- 2 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/pluggy/default.nix
+ 2 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/importlib-metadata/default.nix
 
-diff --git a/pkgs/development/python2-modules/pluggy/default.nix b/pkgs/development/python2-modules/pluggy/default.nix
+diff --git a/pkgs/development/python2-modules/importlib-metadata/default.nix b/pkgs/development/python2-modules/importlib-metadata/default.nix
 deleted file mode 100644
-index b01e63c5834f..000000000000
---- a/pkgs/development/python2-modules/pluggy/default.nix
+index 7aaa45854161..000000000000
+--- a/pkgs/development/python2-modules/importlib-metadata/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
--  buildPythonPackage,
 -  lib,
+-  buildPythonPackage,
 -  fetchPypi,
 -  setuptools-scm,
--  importlib-metadata,
+-  zipp,
+-  pathlib2,
+-  contextlib2,
+-  configparser,
+-  isPy3k,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pluggy";
--  version = "0.13.1";
+-  pname = "importlib-metadata";
+-  version = "2.1.1";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
--    inherit pname version;
--    sha256 = "15b2acde666561e1298d71b523007ed7364de07029219b604cf808bfa1c765b0";
+-    pname = "importlib_metadata";
+-    inherit version;
+-    sha256 = "1pdmsmwagimn0lsl4x7sg3skcr2fvzqpv2pjd1rh7yrm5gzrxpmq";
 -  };
--
--  # To prevent infinite recursion with pytest
--  doCheck = false;
 -
 -  nativeBuildInputs = [ setuptools-scm ];
 -
--  propagatedBuildInputs = [ importlib-metadata ];
+-  propagatedBuildInputs = [
+-    zipp
+-  ]
+-  ++ lib.optionals (!isPy3k) [
+-    pathlib2
+-    contextlib2
+-    configparser
+-  ];
+-
+-  # Cyclic dependencies
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "importlib_metadata" ];
 -
 -  meta = {
--    description = "Plugin and hook calling mechanisms for Python";
--    homepage = "https://github.com/pytest-dev/pluggy";
--    license = lib.licenses.mit;
--    maintainers = [ ];
+-    description = "Read metadata from Python packages";
+-    homepage = "https://importlib-metadata.readthedocs.io/";
+-    license = lib.licenses.asl20;
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 83d9bfdd2054..f141113e14dd 100644
+index f141113e14dd..d40ed82fd1d8 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -41,7 +41,7 @@ with super;
+@@ -23,7 +23,7 @@ with super;
  
-   pip = callPackage ../development/python2-modules/pip { };
+   hypothesis = disabled super.hypothesis;
  
--  pluggy = callPackage ../development/python2-modules/pluggy { };
-+  pluggy = disabled super.pluggy;
+-  importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
++  importlib-metadata = disabled super.importlib-metadata;
  
-   pycairo = disabled super.pycairo;
+   jinja2 = disabled super.jinja2;
  
