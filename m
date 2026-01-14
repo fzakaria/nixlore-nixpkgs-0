@@ -1,175 +1,241 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/37] teamspeak3: drop
-Date: Wed, 14 Jan 2026 23:21:50 +0000
-Message-ID: <480196.patch.6b1544fd6b9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/37] cisco-packet-tracer_8: drop
+Date: Wed, 14 Jan 2026 23:21:51 +0000
+Message-ID: <480196.patch.ca8f12e88326@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/6b1544fd6b9cfbc5debdd544df110664b4f06cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/ca8f12e883262954d92c19877c6360cf5c669473
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/teamspeak3/package.nix | 137 -------------------------
- pkgs/top-level/aliases.nix             |   1 +
- 2 files changed, 1 insertion(+), 137 deletions(-)
- delete mode 100644 pkgs/by-name/te/teamspeak3/package.nix
+ .../ci/cisco-packet-tracer_8/package.nix      | 203 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 2 files changed, 1 insertion(+), 203 deletions(-)
+ delete mode 100644 pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
 
-diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
+diff --git a/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix b/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
 deleted file mode 100644
-index f717bc297e86..000000000000
---- a/pkgs/by-name/te/teamspeak3/package.nix
+index 0690c18b8fcc..000000000000
+--- a/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
 +++ /dev/null
-@@ -1,137 +0,0 @@
+@@ -1,203 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchurl,
--  fetchzip,
--  makeDesktopItem,
--  glib,
--  qt5,
--  libsForQt5,
--  perl,
--  libcxx,
+-  stdenvNoCC,
+-  requireFile,
 -  autoPatchelfHook,
+-  dpkg,
+-  makeWrapper,
+-  alsa-lib,
+-  dbus,
+-  expat,
+-  fontconfig,
+-  glib,
+-  libdrm,
+-  libglvnd,
+-  libpulseaudio,
+-  libudev0-shim,
+-  libxkbcommon,
+-  libxml2_13,
+-  libxslt,
+-  nspr,
+-  nss,
+-  wayland,
+-  libxcb-wm,
+-  libxcb-render-util,
+-  libxcb-keysyms,
+-  libxcb-image,
+-  libxtst,
+-  libxscrnsaver,
+-  libxrender,
+-  libxrandr,
+-  libxi,
+-  libxfixes,
+-  libxext,
+-  libxdamage,
+-  libxcursor,
+-  libxcomposite,
+-  libx11,
+-  libsm,
+-  libice,
+-  libxcb,
+-  buildFHSEnv,
 -  copyDesktopItems,
+-  makeDesktopItem,
+-  libsForQt5,
+-  version ? "8.2.2",
+-  packetTracerSource ? null,
 -}:
 -
 -let
--  pluginsdk = fetchzip {
--    url = "https://files.teamspeak-services.com/releases/sdk/3.3.1/ts_sdk_3.3.1.zip";
--    hash = "sha256-wx4pBZHpFPoNvEe4xYE80KnXGVda9XcX35ho4R8QxrQ=";
+-  hashes = {
+-    "8.2.0" = "sha256-GxmIXVn2Ew7lVBT7AuIRoXc0YGids4v9Gsfw1FEX7RY=";
+-    "8.2.1" = "sha256-QoM4rDKkdNTJ6TBDPCAs+l17JLnspQFlly9B60hOB7o=";
+-    "8.2.2" = "sha256-bNK4iR35LSyti2/cR0gPwIneCFxPP+leuA1UUKKn9y0=";
+-  };
+-  names = {
+-    "8.2.0" = "CiscoPacketTracer_820_Ubuntu_64bit.deb";
+-    "8.2.1" = "CiscoPacketTracer_821_Ubuntu_64bit.deb";
+-    "8.2.2" = "CiscoPacketTracer822_amd64_signed.deb";
+-  };
+-
+-  unwrapped = stdenvNoCC.mkDerivation {
+-    name = "cisco-packet-tracer-unwrapped";
+-    inherit version;
+-
+-    src =
+-      if (packetTracerSource != null) then
+-        packetTracerSource
+-      else
+-        requireFile {
+-          name = names.${version};
+-          hash = hashes.${version};
+-          url = "https://www.netacad.com";
+-        };
+-
+-    nativeBuildInputs = [
+-      autoPatchelfHook
+-      dpkg
+-      makeWrapper
+-    ];
+-
+-    buildInputs = [
+-      alsa-lib
+-      dbus
+-      expat
+-      fontconfig
+-      glib
+-      libdrm
+-      libglvnd
+-      libpulseaudio
+-      libudev0-shim
+-      libxkbcommon
+-      libxml2_13
+-      libxslt
+-      nspr
+-      nss
+-      wayland
+-      libice
+-      libsm
+-      libx11
+-      libxscrnsaver
+-      libxcomposite
+-      libxcursor
+-      libxdamage
+-      libxext
+-      libxfixes
+-      libxi
+-      libxrandr
+-      libxrender
+-      libxtst
+-      libxcb
+-      libxcb-image
+-      libxcb-keysyms
+-      libxcb-render-util
+-      libxcb-wm
+-    ];
+-
+-    unpackPhase = ''
+-      runHook preUnpack
+-
+-      dpkg-deb -x $src $out
+-      chmod 755 "$out"
+-
+-      runHook postUnpack
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer8" \
+-        --set QT_QPA_PLATFORM xcb \
+-        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+-
+-      runHook postInstall
+-    '';
+-  };
+-
+-  fhs-env = buildFHSEnv {
+-    pname = "cisco-packet-tracer-fhs-env";
+-    inherit version;
+-    runScript = lib.getExe' unwrapped "packettracer8";
+-    targetPkgs = _: [ libudev0-shim ];
 -  };
 -in
 -
--stdenv.mkDerivation rec {
--  pname = "teamspeak3";
+-stdenvNoCC.mkDerivation {
+-  pname = "cisco-packet-tracer";
+-  inherit version;
 -
--  version = "3.6.2";
--
--  src = fetchurl {
--    url = "https://files.teamspeak-services.com/releases/client/${version}/TeamSpeak3-Client-linux_amd64-${version}.run";
--    hash = "sha256-WfEQQ4lxoj+QSnAOfdCoEc+Z1Oa5dbo6pFli1DsAZCI=";
--  };
+-  dontUnpack = true;
 -
 -  nativeBuildInputs = [
--    perl # Installer script needs `shasum`
--    qt5.wrapQtAppsHook
--    autoPatchelfHook
 -    copyDesktopItems
--  ];
--
--  buildInputs = [
--    libsForQt5.quazip
--    glib
--    libcxx
--  ]
--  ++ (with qt5; [
--    qtbase
--    qtwebengine
--    qtwebchannel
--    qtwebsockets
--    qtsvg
--  ]);
--
--  # This runs the installer script. If it gets stuck, run it with -x.
--  # If it then gets stuck at something like:
--  #
--  # ++ exec
--  # + PAGER_PATH=
--  #
--  # it's looking for a dependency and didn't find it. Check the script and make
--  # sure the dep is in nativeBuildInputs.
--  unpackPhase = ''
--    runHook preUnpack
--
--    # Run the installer script non-interactively
--    echo -e '\ny' | PAGER=cat sh -e $src
--
--    cd TeamSpeak3-Client-linux_amd64
--
--    runHook postUnpack
--  '';
--
--  patchPhase = ''
--    runHook prePatch
--
--    # Delete unecessary libraries - these are provided by nixos.
--    find . -\( -name '*.so' -or -name '*.so.*' -\) -print0 | xargs -0 rm # I hate find.
--
--    rm QtWebEngineProcess
--    rm qt.conf
--
--    mv ts3client_linux_amd64 ts3client
--
--    # Our libquazip's so name has this suffix and there is no symlink
--    patchelf --replace-needed libquazip.so libquazip1-qt5.so ts3client error_report
--
--    runHook postPatch
--  '';
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = "teamspeak";
--      exec = "ts3client";
--      icon = "teamspeak";
--      comment = "The TeamSpeak voice communication tool";
--      desktopName = "TeamSpeak";
--      genericName = "TeamSpeak";
--      categories = [ "Network" ];
--    })
--  ];
--
--  qtWrapperArgs = [
--    # wayland is currently broken, remove when TS3 fixes that
--    "--set QT_QPA_PLATFORM xcb"
 -  ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/opt/teamspeak
--    mv * $out/opt/teamspeak/
+-    mkdir -p $out/bin
+-    ln -s ${fhs-env}/bin/${fhs-env.pname} $out/bin/packettracer8
 -
--    # Grab the desktop icon from the plugin sdk
--    install ${pluginsdk}/doc/_static/logo.png -D $out/share/icons/hicolor/64x64/apps/teamspeak.png
--
--    mkdir -p $out/bin/
--    ln -s $out/opt/teamspeak/ts3client $out/bin/ts3client
+-    mkdir -p $out/share/icons/hicolor/48x48/apps
+-    ln -s ${unwrapped}/opt/pt/art/app.png $out/share/icons/hicolor/48x48/apps/cisco-packet-tracer-8.png
+-    ln -s ${unwrapped}/usr/share/icons/gnome/48x48/mimetypes $out/share/icons/hicolor/48x48/mimetypes
+-    ln -s ${unwrapped}/usr/share/mime $out/share/mime
 -
 -    runHook postInstall
 -  '';
 -
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "cisco-pt8.desktop";
+-      desktopName = "Cisco Packet Tracer 8";
+-      icon = "cisco-packet-tracer-8";
+-      exec = "packettracer8 %f";
+-      mimeTypes = [
+-        "application/x-pkt"
+-        "application/x-pka"
+-        "application/x-pkz"
+-        "application/x-pksz"
+-        "application/x-pks"
+-      ];
+-    })
+-  ];
+-
 -  meta = {
--    description = "TeamSpeak voice communication tool";
--    homepage = "https://teamspeak.com/";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.teamspeak;
+-    description = "Network simulation tool from Cisco";
+-    homepage = "https://www.netacad.com/courses/packet-tracer";
+-    license = lib.licenses.unfree;
+-    mainProgram = "packettracer8";
 -    maintainers = with lib.maintainers; [
--      lhvwb
--      lukegb
--      atemu
+-      gepbird
 -    ];
--    mainProgram = "ts3client";
 -    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    knownVulnerabilities = [
+-      ''
+-        Cisco Packet Tracer 8 ships with qt5 qtwebengine.
+-
+-        ${lib.head libsForQt5.qtwebengine.meta.knownVulnerabilities}
+-      ''
+-    ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 86f333934971..d6bd3c2fe754 100644
+index d6bd3c2fe754..70edc1ca2c7f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1989,6 +1989,7 @@ mapAliases {
-   tdfgo = throw "'tdfgo' has been removed because it was removed from upstream"; # Added 2025-12-18
-   tdlib-purple = throw "'tdlib-purple' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-   tdom = throw "'tdom' has been renamed to/replaced by 'tclPackages.tdom'"; # Converted to throw 2025-10-27
-+  teamspeak3 = throw "'teamspeak3' has been removed as it depended on qt5 webengine which is EOL"; # Added 2026-04-25
-   teamspeak5_client = throw "'teamspeak5_client' has been renamed to/replaced by 'teamspeak6-client'"; # Converted to throw 2025-10-27
-   teamspeak_client = throw "'teamspeak_client' has been renamed to/replaced by 'teamspeak3'"; # Converted to throw 2025-10-27
-   tegaki-zinnia-japanese = throw "'tegaki-zinnia-japanese' has been removed due to lack of maintenance"; # Added 2025-09-10
+@@ -470,6 +470,7 @@ mapAliases {
+   chrome-gnome-shell = throw "'chrome-gnome-shell' has been renamed to/replaced by 'gnome-browser-connector'"; # Converted to throw 2025-10-27
+   ci-edit = throw "'ci-edit' has been removed due to lack of maintenance upstream"; # Added 2025-08-26
+   cinnamon-common = cinnamon; # Added 2025-08-06
++  cisco-packet-tracer_8 = throw "'cisco-packet-tracer_8' has been removed as it vendored qt5 webengine. Consider updating to 'cisco-packet-tracer_9' instead."; # Added 2026-04-26
+   ciscoPacketTracer7 = throw "'ciscoPacketTracer7' has been removed in favor of 'cisco-packet-tracer_8' and 'cisco-packet-tracer_9'";
+   ciscoPacketTracer8 = cisco-packet-tracer_8; # Added 2026-02-08
+   ciscoPacketTracer9 = cisco-packet-tracer_9; # Added 2026-02-08
