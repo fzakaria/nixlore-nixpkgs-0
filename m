@@ -1,115 +1,157 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/37] pyqt5-stubs: drop
-Date: Wed, 14 Jan 2026 23:21:31 +0000
-Message-ID: <480196.patch.1b80c670e46b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/37] notepadqq: drop
+Date: Wed, 14 Jan 2026 23:21:32 +0000
+Message-ID: <480196.patch.4142633ab2e6@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/1b80c670e46b2d5c42466413ff21b0c2eafcd188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/4142633ab2e6a3145873f17005ece448dffc0e1a
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyqt5-stubs/default.nix    | 63 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyqt5-stubs/default.nix
+Unmaintained upstream [1], depends on qmake and qt5 webengine.
 
-diff --git a/pkgs/development/python-modules/pyqt5-stubs/default.nix b/pkgs/development/python-modules/pyqt5-stubs/default.nix
+[1] https://github.com/notepadqq/notepadqq/commit/b426303b5df28b63b6316308927f62db072c27e6
+---
+ .../editors/notepadqq/default.nix             | 72 -------------------
+ .../editors/notepadqq/fix-configure.patch     | 22 ------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 1 insertion(+), 96 deletions(-)
+ delete mode 100644 pkgs/applications/editors/notepadqq/default.nix
+ delete mode 100644 pkgs/applications/editors/notepadqq/fix-configure.patch
+
+diff --git a/pkgs/applications/editors/notepadqq/default.nix b/pkgs/applications/editors/notepadqq/default.nix
 deleted file mode 100644
-index fa7eec78b08b..000000000000
---- a/pkgs/development/python-modules/pyqt5-stubs/default.nix
+index 43f2aef74697..000000000000
+--- a/pkgs/applications/editors/notepadqq/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
--  buildPythonPackage,
+-  stdenv,
 -  fetchFromGitHub,
--  pytestCheckHook,
--  pyqt5,
--  pyqt3d,
--  pyqtchart,
--  pyqtdatavisualization,
--  pyqtwebengine,
+-  pkg-config,
+-  which,
+-  qttools,
+-  wrapQtAppsHook,
+-  libuchardet,
+-  qtbase,
+-  qtsvg,
+-  qtwebengine,
+-  qtwebsockets,
 -}:
 -
--buildPythonPackage rec {
--  pname = "pyqt5-stubs";
--  version = "5.15.6.0";
--  format = "setuptools";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "notepadqq";
+-  # shipping a beta build as there's no proper release which supports qtwebengine
+-  version = "2.0.0-beta";
 -
 -  src = fetchFromGitHub {
--    owner = "python-qt-tools";
--    repo = "PyQt5-stubs";
--    rev = version;
--    hash = "sha256-qWnvlHnFRy8wbZJ28C0pYqAxod623Epe5z5FZufheDc=";
+-    owner = "notepadqq";
+-    repo = "notepadqq";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-XA9Ay9kJApY+bDeOf0iPv+BWYFuTmIuqsLEPgRTCZCE=";
 -  };
--  postPatch = ''
--    # pulls in a dependency to mypy, but we don't want to run linters
--    rm tests/test_stubs.py
--  ''
--  + lib.optionalString (!pyqt5.connectivityEnabled) ''
--    rm tests/qflags/test_QtBluetooth_*
--    rm tests/qflags/test_QtNfc_*
--  ''
--  + lib.optionalString (!pyqt5.locationEnabled) ''
--    rm tests/qflags/test_QtLocation_*
--    rm tests/qflags/test_QtPositioning_*
--  ''
--  + lib.optionalString (!pyqt5.multimediaEnabled) ''
--    rm tests/qflags/test_QtMultimedia_*
--  ''
--  + lib.optionalString (!pyqt5.serialPortEnabled) ''
--    rm tests/qflags/test_QtSerialPort_*
--  ''
--  + lib.optionalString (!pyqt5.toolsEnabled) ''
--    rm tests/qflags/test_QtDesigner_*
--  '';
 -
--  pythonImportsCheck = [ "PyQt5-stubs" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pyqt5
--    pyqt3d
--    pyqtchart
--    pyqtdatavisualization
--    pyqtwebengine
+-  patches = [
+-    # Fix: chmod in the Makefile fails randomly
+-    # Move it to preFixup instead
+-    ./fix-configure.patch
 -  ];
 -
--  meta = {
--    description = "Stubs for PyQt5";
--    homepage = "https://github.com/python-qt-tools/PyQt5-stubs";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ _999eagle ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index ae8183aec273..4005ae4e0701 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -428,6 +428,7 @@ mapAliases {
-   pyownet = throw "pyownet was removed because Home Assistant switched to aio-ownet"; # added 2025-10-31
-   pypcap = throw "pypcap has been removed because it is broken and unmaintained upstream."; # added 2025-06-18
-   pyqldb = throw "pyqldb has been removed, because the underlying service is reaching end of support"; # added 2025-07-30
-+  pyqt5-stubs = throw "'pyqt5-stubs' has been removed as it was unused and depended on vulnerable qt5 webengine"; # Added 2026-01-15
-   pyqt5_sip = throw "'pyqt5_sip' has been renamed to/replaced by 'pyqt5-sip'"; # Converted to throw 2025-10-29
-   pyqt5_with_qtmultimedia = throw "'pyqt5_with_qtmultimedia' has been renamed to/replaced by 'pyqt5-multimedia'"; # Converted to throw 2025-10-29
-   pyqt5_with_qtwebkit = throw "'pyqt5_with_qtwebkit' has been renamed to/replaced by 'pyqt5-webkit'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d66783552dc8..3432fc11befd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14734,8 +14734,6 @@ self: super: with self; {
-     inherit (pkgs) mesa;
-   };
- 
--  pyqt5-stubs = callPackage ../development/python-modules/pyqt5-stubs { };
+-  nativeBuildInputs = [
+-    pkg-config
+-    which
+-    qttools
+-    wrapQtAppsHook
+-  ];
 -
-   # `pyqt5-webkit` should not be used by python libraries in
-   # pkgs/development/python-modules/*. Putting this attribute in
-   # `propagatedBuildInputs` may cause collisions.
+-  buildInputs = [
+-    libuchardet
+-    qtbase
+-    qtsvg
+-    qtwebengine
+-    qtwebsockets
+-  ];
+-
+-  strictDeps = false; # breaks qmake
+-
+-  preConfigure = ''
+-    export LRELEASE="lrelease"
+-  '';
+-
+-  dontWrapQtApps = true;
+-
+-  preFixup = ''
+-    chmod +x $out/bin/notepadqq
+-    wrapQtApp $out/bin/notepadqq
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = "https://notepadqq.com/";
+-    description = "Notepad++-like editor for the Linux desktop";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.rszibele ];
+-    mainProgram = "notepadqq";
+-  };
+-})
+diff --git a/pkgs/applications/editors/notepadqq/fix-configure.patch b/pkgs/applications/editors/notepadqq/fix-configure.patch
+deleted file mode 100644
+index 56c0eaadd5e0..000000000000
+--- a/pkgs/applications/editors/notepadqq/fix-configure.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/src/ui/ui.pro b/src/ui/ui.pro
+-index a1346eb..f8052a2 100644
+---- a/src/ui/ui.pro
+-+++ b/src/ui/ui.pro
+-@@ -293,16 +293,9 @@ unix:!macx {
+-     appstream.path = "$$INSTALL_ROOT$$PREFIX/share/metainfo/"
+-     appstream.files += "$$INSTALLFILESDIR/notepadqq.appdata.xml"
+- 
+--    # == Dummy target used to fix permissions at the end of the install ==
+--    # A random path. Without one, qmake refuses to create the rule.
+--    set_permissions.path = "$$INSTALL_ROOT$$PREFIX/bin/"
+--    # We want to keep $$INSTALL_ROOT as a variable in the makefile, so we use $(INSTALL_ROOT)
+--    unix:set_permissions.extra = chmod 755 $(INSTALL_ROOT)\"$$PREFIX/bin/notepadqq\"
+--
+-     # MAKE INSTALL
+-     INSTALLS += target \
+-          icon_h16 icon_h22 icon_h24 icon_h32 icon_h48 icon_h64 icon_h96 icon_h128 icon_h256 icon_h512 icon_hscalable \
+--         misc_data launch shortcuts appstream \
+--         set_permissions
+-+         misc_data launch shortcuts appstream
+- 
+- }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9fa7e9f9816a..6466cb041a55 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1501,6 +1501,7 @@ mapAliases {
+   nomacs-qt6 = nomacs; # Added 2025-08-30
+   norouter = throw "norouter has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-29
+   notary = throw "'notary' has been removed due to being archived upstream. Consider using 'notation' instead."; # Added 2025-11-13
++  notepadqq = throw "'notepadqq' has been removed due to upstream stopping maintenance in 2023."; # Added 2026-02-10
+   notes-up = throw "'notes-up' has been removed as it was unmaintained and depends on deprecated webkitgtk_4_0"; # Added 2025-10-09
+   notify-sharp = throw "'notify-sharp' has been removed as it was unmaintained and depends on deprecated dbus-sharp versions"; # Added 2025-08-25
+   noto-fonts-emoji = throw "'noto-fonts-emoji' has been renamed to/replaced by 'noto-fonts-color-emoji'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d1043ce0185..2cc92f7d4673 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10033,8 +10033,6 @@ with pkgs;
+ 
+   ncdu_1 = callPackage ../by-name/nc/ncdu/1.nix { };
+ 
+-  notepadqq = libsForQt5.callPackage ../applications/editors/notepadqq { };
+-
+   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
+     pythonPackages = python3Packages;
+   };
