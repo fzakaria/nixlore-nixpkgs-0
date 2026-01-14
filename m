@@ -1,57 +1,95 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crowdsec: 1.7.2 -> 1.7.6, remove deprecated `daemonize` setting
-Date: Wed, 14 Jan 2026 20:41:19 +0000
-Message-ID: <480155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crowdsec: 1.7.2 -> 1.7.6
+Date: Wed, 14 Jan 2026 20:41:20 +0000
+Message-ID: <480155.patch.43099bea23f3@nixpkgs.nixlore.dev>
+In-Reply-To: <480155@nixpkgs.nixlore.dev>
+References: <480155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480155/commits/43099bea23f3e9f73d6cf2ff79f503efe708dab1
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-After testing @r-ryantm 's [update to this package](458395), cscli gave this warning: `DEBUG the option 'daemonize' is deprecated and ignored` so I removed this line from the module, in addition to cherry-picking the update commit.
-
-@urandom2 @06kellyjac
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/security/crowdsec.nix |  1 -
+ pkgs/by-name/cr/crowdsec/package.nix         | 20 ++++++++++----------
+ 2 files changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480155
-base-commit: 036b8bdb1852a6e23a76d6612bc8214b3aeb5f40
+diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+index 9a1e255441c7..003ed7595fb8 100644
+--- a/nixos/modules/services/security/crowdsec.nix
++++ b/nixos/modules/services/security/crowdsec.nix
+@@ -625,7 +625,6 @@ in
+ 
+       services.crowdsec.settings.general = {
+         common = {
+-          daemonize = false;
+           log_media = "stdout";
+         };
+         config_paths = {
+diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
+index 3dbd8cc625a3..82615f81051b 100644
+--- a/pkgs/by-name/cr/crowdsec/package.nix
++++ b/pkgs/by-name/cr/crowdsec/package.nix
+@@ -5,18 +5,18 @@
+   installShellFiles,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "crowdsec";
+-  version = "1.7.2";
++  version = "1.7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "crowdsecurity";
+     repo = "crowdsec";
+-    tag = "v${version}";
+-    hash = "sha256-f0SxOXxXqKft3Nnf9y7itpPXJOjBrEpImbPANFNx4BM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Qd5EHn7G7bTV+S4bVXfHytoCI5L/gHxAKB9emeKoSLc=";
+   };
+ 
+-  vendorHash = "sha256-v1UECFfgx1zFCzSyazxFRWMP/0fayVnrC+pJHio5z+Q=";
++  vendorHash = "sha256-txiZmUd/GQQu7XiI4iE25aCmOLe2sC0uQ8Gne76cw+Q=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -28,9 +28,9 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/crowdsecurity/go-cs-lib/version.Version=v${version}"
++    "-X github.com/crowdsecurity/go-cs-lib/version.Version=v${finalAttrs.version}"
+     "-X github.com/crowdsecurity/go-cs-lib/version.BuildDate=1970-01-01_00:00:00"
+-    "-X github.com/crowdsecurity/go-cs-lib/version.Tag=v${version}"
++    "-X github.com/crowdsecurity/go-cs-lib/version.Tag=v${finalAttrs.version}"
+     "-X github.com/crowdsecurity/crowdsec/pkg/cwversion.Codename=alphaga"
+     "-X github.com/crowdsecurity/crowdsec/pkg/csconfig.defaultConfigDir=/etc/crowdsec"
+     "-X github.com/crowdsecurity/crowdsec/pkg/csconfig.defaultDataDir=/var/lib/crowdsec/data"
+@@ -56,7 +56,7 @@ buildGoModule rec {
+   preCheck = ''
+     version=$($GOPATH/bin/cscli version 2>&1 | sed -nE 's/^version: (.*)/\1/p')
+ 
+-    if [ "$version" != "v${version}" ]; then
++    if [ "$version" != "v${finalAttrs.version}" ]; then
+         echo "Invalid version string: '$version'"
+         exit 1
+     fi
+@@ -64,7 +64,7 @@ buildGoModule rec {
+ 
+   meta = {
+     homepage = "https://crowdsec.net/";
+-    changelog = "https://github.com/crowdsecurity/crowdsec/releases/tag/v${version}";
++    changelog = "https://github.com/crowdsecurity/crowdsec/releases/tag/v${finalAttrs.version}";
+     description = "Free, open-source and collaborative IPS";
+     longDescription = ''
+       CrowdSec is a free, modern & collaborative behavior detection engine,
+@@ -82,4 +82,4 @@ buildGoModule rec {
+       jk
+     ];
+   };
+-}
++})
