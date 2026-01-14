@@ -1,52 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mistral-vibe: 1.3.3 -> 1.3.5
-Date: Wed, 14 Jan 2026 22:01:27 +0000
-Message-ID: <480174.c3751910922@nixpkgs.nixlore.dev>
-In-Reply-To: <480174@nixpkgs.nixlore.dev>
-References: <480174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 143.0.7499.192 -> 144.0.7559.59
+Date: Wed, 14 Jan 2026 22:02:59 +0000
+Message-ID: <480172.merged.1768428179@nixpkgs.nixlore.dev>
+In-Reply-To: <480172@nixpkgs.nixlore.dev>
+References: <480172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480174#issuecomment-3751910922
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480172
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480174`
-Commit: `c91ca1639b561b1cfa474f677f505a0e1e4a1b81`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
+Merged into release-25.11 as 81c88d8c9075a4cc20c7c649d6e74a10b2f837f6.
