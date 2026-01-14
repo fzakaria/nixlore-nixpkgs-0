@@ -1,17 +1,15 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.codespaces: 1.18.4 -> 1.18.5
-Date: Wed, 14 Jan 2026 18:54:17 +0000
-Message-ID: <479847.r3662284506@nixpkgs.nixlore.dev>
-In-Reply-To: <479847@nixpkgs.nixlore.dev>
-References: <479847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.14 -> 1.1.20
+Date: Wed, 14 Jan 2026 18:56:50 +0000
+Message-ID: <479993.c3751113440@nixpkgs.nixlore.dev>
+In-Reply-To: <479993@nixpkgs.nixlore.dev>
+References: <479993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479847#pullrequestreview-3662284506
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479993#issuecomment-3751113440
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
+The compiled build just got merged. Can you rebase?
