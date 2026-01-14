@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-on-whales: 0.79.0 -> 0.80.0
-Date: Wed, 14 Jan 2026 10:38:27 +0000
-Message-ID: <479996.patch.dbd72e79b332@nixpkgs.nixlore.dev>
-In-Reply-To: <479996@nixpkgs.nixlore.dev>
-References: <479996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nodejs_24: 24.12.0 -> 24.13.0
+Date: Wed, 14 Jan 2026 10:39:31 +0000
+Message-ID: <479985.merged.1768387171@nixpkgs.nixlore.dev>
+In-Reply-To: <479985@nixpkgs.nixlore.dev>
+References: <479985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479996/commits/dbd72e79b3325b792d3dd6564760b4217c46adcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479985
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-on-whales/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
-index 4fbee3742271..8344c579218a 100644
---- a/pkgs/development/python-modules/python-on-whales/default.nix
-+++ b/pkgs/development/python-modules/python-on-whales/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-on-whales";
--  version = "0.79.0";
-+  version = "0.80.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gabrieldemarmiesse";
-     repo = "python-on-whales";
-     tag = "v${version}";
--    hash = "sha256-MvuTItl3OhYybg36Zizt96FqdY0oh0bfqqMd4mssLGA=";
-+    hash = "sha256-79Hprg01/kP0JtRUPx6CO0comN+YjZ6h/OUIvkrkjIs=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into release-25.11 as bc218367759eafad0f072b628d17341d7773464a.
