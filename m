@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvm-libs: 22.34.2 -> 22.35.0
-Date: Wed, 14 Jan 2026 20:13:53 +0000
-Message-ID: <480146.patch.85d22053f12d@nixpkgs.nixlore.dev>
-In-Reply-To: <480146@nixpkgs.nixlore.dev>
-References: <480146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatchet: fix sandboxed build on Darwin
+Date: Wed, 14 Jan 2026 20:19:27 +0000
+Message-ID: <480134.c3751559541@nixpkgs.nixlore.dev>
+In-Reply-To: <480134@nixpkgs.nixlore.dev>
+References: <480134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480146/commits/85d22053f12dc1c46d7c4064adb0524b8b3ed783
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480134#issuecomment-3751559541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gv/gvm-libs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aduh95 wants to merge this PR.
 
-diff --git a/pkgs/by-name/gv/gvm-libs/package.nix b/pkgs/by-name/gv/gvm-libs/package.nix
-index 7506de87141d..71a6f5cb9eb5 100644
---- a/pkgs/by-name/gv/gvm-libs/package.nix
-+++ b/pkgs/by-name/gv/gvm-libs/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gvm-libs";
--  version = "22.34.2";
-+  version = "22.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "gvm-libs";
-     tag = "v${version}";
--    hash = "sha256-naCk99ZxupBx590MRBorvsNxlYCuKC/B8fufGnZDH1A=";
-+    hash = "sha256-3TWJyh9xzS/HLRjAc4hsBuu3P0SquHEZXjunWw1FqWU=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
