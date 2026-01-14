@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "n0pl4c3" <n0pl4c3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peertubePlugins, peertubePlugins.akismet: init
-Date: Tue, 13 Jan 2026 13:13:16 +0000
-Message-ID: <474874.r3655730959@nixpkgs.nixlore.dev>
-In-Reply-To: <474874@nixpkgs.nixlore.dev>
-References: <474874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.advanced-browser: init at 4.4
+Date: Wed, 14 Jan 2026 08:45:34 +0000
+Message-ID: <474888.c3748449719@nixpkgs.nixlore.dev>
+In-Reply-To: <474888@nixpkgs.nixlore.dev>
+References: <474888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874#pullrequestreview-3655730959
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474888#issuecomment-3748449719
+X-GitHub-Login: n0pl4c3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Forgot to re-review this, oops. Looks good to me.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+(rebased to resolve merge-conflict)
