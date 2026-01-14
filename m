@@ -1,57 +1,136 @@
-From: "Akihiro Saiki" <sk@myuu.dev>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tcardgen: init at v0.10.0
-Date: Wed, 14 Jan 2026 14:47:11 +0000
-Message-ID: <480053.patch.3b24a2eb54b3@nixpkgs.nixlore.dev>
-In-Reply-To: <480053@nixpkgs.nixlore.dev>
-References: <480053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] COSMIC stable 1.0.2
+Date: Wed, 14 Jan 2026 14:48:41 +0000
+Message-ID: <479925.c3749916860@nixpkgs.nixlore.dev>
+In-Reply-To: <479925@nixpkgs.nixlore.dev>
+References: <479925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480053/commits/3b24a2eb54b3442cd027d503b303cc0bd9c0dbf4
-X-GitHub-Login: Nanamiiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925#issuecomment-3749916860
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tc/tcardgen/package.nix | 32 ++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/tc/tcardgen/package.nix
 
-diff --git a/pkgs/by-name/tc/tcardgen/package.nix b/pkgs/by-name/tc/tcardgen/package.nix
-new file mode 100644
-index 000000000000..04e086856d31
---- /dev/null
-+++ b/pkgs/by-name/tc/tcardgen/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+
-+buildGoModule rec {
-+  pname = "tcardgen";
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Ladicle";
-+    repo = "tcardgen";
-+    tag = "v${version}";
-+    hash = "sha256-q0w1NAE+Du1CbdmiAQ5oP4GOLvqI5hUboRUdYWl9vN8=";
-+  };
-+
-+  vendorHash = "sha256-X39L1jDlgdwMALzsVIUBocqxvamrb+M5FZkDCkI5XCc=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "TwitterCard(OGP) image generator for Hugo posts";
-+    homepage = "https://github.com/Ladicle/tcardgen";
-+    license = lib.licenses.mit;
-+    mainProgram = "tcardgen";
-+    maintainers = with lib.maintainers; [ nanamiiiii ];
-+  };
-+}
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479925 --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland`
+Commit: `58c8c667c8db1866fdf4f684edc442194394251f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 45 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- nixpkgs-manual
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
+
+### `aarch64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 45 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- nixpkgs-manual
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
