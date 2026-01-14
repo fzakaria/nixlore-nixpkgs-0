@@ -1,39 +1,34 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] xdg-desktop-portal-cosmic: 1.0.1 -> 1.0.2
-Date: Wed, 14 Jan 2026 03:56:59 +0000
-Message-ID: <479925.patch.58c8c667c8db@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] cosmic-greeter: remove VERGEN_GIT_COMMIT_DATE because libcosmicAppHook sets it automatically
+Date: Wed, 14 Jan 2026 03:57:00 +0000
+Message-ID: <479925.patch.a9af82e31263@nixpkgs.nixlore.dev>
 In-Reply-To: <479925@nixpkgs.nixlore.dev>
 References: <479925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925/commits/58c8c667c8db1866fdf4f684edc442194394251f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925/commits/a9af82e31263af46a9e95bc82378d93bc9cd3e3f
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index ab1c7d8b6ec2..f6f3d4ab7a9b 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index afc0b6f32bf9..2dd5577ffbc8 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -31,10 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
--  version = "1.0.1";
-+  version = "1.0.2";
+   cargoHash = "sha256-4yRBgFrH4RBpuvChTED+ynx+PyFumoT2Z+R1gXxF4Xc=";
  
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-f1I+2aYQtfE4EYzgx46pxyWEV8w1TVNFVcEui7xOOyo=";
-+    hash = "sha256-Bx+tobtsevaBFB6Dqpj49Y3VUOmfEVNQJ5ll2bLk+VU=";
-   };
+-  env = {
+-    VERGEN_GIT_COMMIT_DATE = "2026-01-14";
+-    VERGEN_GIT_SHA = finalAttrs.src.tag;
+-  };
++  env.VERGEN_GIT_SHA = finalAttrs.src.tag;
  
-   cargoHash = "sha256-99MGWfZrDOav77SRI7c5V21JTfkq7ejC7x+ZiQ5J0Yw=";
+   cargoBuildFlags = [ "--all" ];
+ 
