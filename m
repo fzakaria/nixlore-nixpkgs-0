@@ -1,34 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.datalad, python3Packages.datalad-gooey: disable broken test on python 3.14
-Date: Wed, 14 Jan 2026 00:41:24 +0000
-Message-ID: <479872.c3747166575@nixpkgs.nixlore.dev>
-In-Reply-To: <479872@nixpkgs.nixlore.dev>
-References: <479872@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 00:42:35 +0000
+Message-ID: <479872.rc2688559135@nixpkgs.nixlore.dev>
+In-Reply-To: <479872.rc2688555551@nixpkgs.nixlore.dev>
+References: <479872@nixpkgs.nixlore.dev> <479872.rc2688555551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479872#issuecomment-3747166575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479872#discussion_r2688559135
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
+> @@ -218,6 +218,17 @@ buildPythonPackage rec {
+> [...]
+> +    # AssertionError: `assert 1 == 0` (refcount error)
+> +    "test_GitRepo_flyweight"
+> +    "test_Dataset_flyweight"
+> +    "test_AnnexRepo_flyweight"
+> +    # TypeError: cannot pickle '_thread.lock' object
+> +    "test_popen_invocation"
+> +    # datalad.runner.exception.CommandError: '/python3.14 -i -u -q -']' timed out after 0.5 seconds
+> +    "test_asyncio_loop_noninterference1"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479872`
-Commit: `e03e08c9b0aca6abadfe071acd6514ce93be2f37`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- python314Packages.datalad
-- python314Packages.datalad-gooey
-- python314Packages.datalad-gooey.dist
-- python314Packages.datalad-next
-- python314Packages.datalad-next.dist
-- python314Packages.datalad.dist
+All of these, yes.
