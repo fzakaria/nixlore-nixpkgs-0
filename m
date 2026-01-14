@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
-Date: Wed, 14 Jan 2026 17:41:01 +0000
-Message-ID: <480095.r3661953452@nixpkgs.nixlore.dev>
-In-Reply-To: <480095@nixpkgs.nixlore.dev>
-References: <480095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 53.08 -> 53.10
+Date: Wed, 14 Jan 2026 17:42:29 +0000
+Message-ID: <480091.merged.1768412549@nixpkgs.nixlore.dev>
+In-Reply-To: <480091@nixpkgs.nixlore.dev>
+References: <480091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#pullrequestreview-3661953452
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480091
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 241ca7458a26c1d1956366444c0badc6b815be0d.
