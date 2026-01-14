@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mayersj1" <mayersj1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `rec-set-dynamic-attrs`
-Date: Wed, 14 Jan 2026 17:26:25 +0000
-Message-ID: <479126.c3750697146@nixpkgs.nixlore.dev>
-In-Reply-To: <479126@nixpkgs.nixlore.dev>
-References: <479126@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jj-fzf
+Date: Wed, 14 Jan 2026 17:30:04 +0000
+Message-ID: <479498.c3750720375@nixpkgs.nixlore.dev>
+In-Reply-To: <479498@nixpkgs.nixlore.dev>
+References: <479498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479126#issuecomment-3750697146
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479498#issuecomment-3750720375
+X-GitHub-Login: mayersj1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #480096
+Thanks! That worked. Let me check it out
