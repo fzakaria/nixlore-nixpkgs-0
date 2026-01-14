@@ -1,24 +1,22 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
-Date: Wed, 14 Jan 2026 21:58:14 +0000
-Message-ID: <435964.rc2692211483@nixpkgs.nixlore.dev>
-In-Reply-To: <435964.rc2688000325@nixpkgs.nixlore.dev>
-References: <435964@nixpkgs.nixlore.dev> <435964.rc2688000325@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 22:02:19 +0000
+Message-ID: <435964.rc2692223014@nixpkgs.nixlore.dev>
+In-Reply-To: <435964.rc2687994253@nixpkgs.nixlore.dev>
+References: <435964@nixpkgs.nixlore.dev> <435964.rc2687994253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#discussion_r2692211483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#discussion_r2692223014
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-> @@ -314,7 +314,8 @@
->      "release-notes.html#sec-nixpkgs-release-26.05-lib-breaking"
->    ],
->    "sec-nixpkgs-release-26.05-lib-deprecations": [
-> -    "release-notes.html#sec-nixpkgs-release-26.05-lib-deprecations"
-> +    "release-notes.html#sec-nixpkgs-release-26.05-lib-deprecations",
-> +    "index.html#fetchfromsavannah"
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -144,6 +144,7 @@
+>  
+>  - `mpv-unwrapped.scripts` and `mpv-unwrapped.wrapper` have been removed. Please use `mpvScripts` and `mpv.override` accordingly.
+>  
+> +- `fetchFromSavannah` fetcher is now deprecated and using it will give a warning. It is expected to be fully removed in a future release if the snapshotting support is not restored.
 
-The intended behavior is to redirect links pointing to fetchFromSavannah documentation to the deprecation section. One can test this by building the documentation (`nix-build docs`) and then trying to navigate to `"index.html#fetchfromsavannah"` and the page should redirect to this section.
+Revised release notes to remove the last part and to also add a remark to using fetchgit or mirrors.
