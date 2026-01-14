@@ -2,30 +2,31 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: document systemd-nspawn test containers
 Date: Wed, 14 Jan 2026 08:25:57 +0000
-Message-ID: <479968.rc2689451843@nixpkgs.nixlore.dev>
-In-Reply-To: <479968.r3659469833@nixpkgs.nixlore.dev>
-References: <479968@nixpkgs.nixlore.dev> <479968.r3659469833@nixpkgs.nixlore.dev>
+Message-ID: <479968.rc2689451865@nixpkgs.nixlore.dev>
+In-Reply-To: <479968.patch.4e91a4a0f3cf@nixpkgs.nixlore.dev>
+References: <479968@nixpkgs.nixlore.dev> <479968.patch.4e91a4a0f3cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479968#discussion_r2689451843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479968#discussion_r2689451865
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
-> @@ -1,10 +1,11 @@
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -558,114 +898,45 @@ def shell_interact(self, address: str | None = None) -> None:
 > [...]
->  # checked.
->  
-> +import warnings
->  from test_driver.debug import DebugAbstract
->  from test_driver.driver import Driver
->  from test_driver.vlan import VLan
-> -from test_driver.machine import Machine
-> +from test_driver.machine import BaseMachine, NspawnMachine, QemuMachine
+> +        assert self.shell
+> +        try:
+> +            subprocess.run(
+> +                ["socat", address, f"FD:{self.shell.fileno()}"],
+> +                pass_fds=[self.shell.fileno()],
+> +            )
+> +            # allow users to cancel this command without breaking the test
+> +        except KeyboardInterrupt:
 
-Import of 'NspawnMachine' is not used.
-Import of 'QemuMachine' is not used.
+'except' clause does nothing but pass and there is no explanatory comment.
 ```suggestion
-from test_driver.machine import BaseMachine
+        except KeyboardInterrupt:
+            # Intentionally ignore Ctrl-C so that cancelling this interactive shell
+            # session does not cause the enclosing test to fail.
 ```
