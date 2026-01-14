@@ -1,60 +1,60 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "theinhumaneme" <theinhumaneme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] weblate: 5.15.1 -> 5.15.2
-Date: Wed, 14 Jan 2026 20:12:37 +0000
-Message-ID: <480144.patch.cd522a0e6c68@nixpkgs.nixlore.dev>
-In-Reply-To: <480144@nixpkgs.nixlore.dev>
-References: <480144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_obsidian_1.10.6_=E2=86=92_1.11.4?=
+Date: Wed, 14 Jan 2026 20:13:41 +0000
+Message-ID: <480145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480144/commits/cd522a0e6c687eb90e7253d17fa33f97c6b805e3
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480145
+X-GitHub-Login: theinhumaneme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.15.2
----
- pkgs/by-name/we/weblate/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index dc6ba744b26c..91231da9b554 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -24,7 +24,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "weblate";
--  version = "5.15.1";
-+  version = "5.15.2";
- 
-   pyproject = true;
- 
-@@ -37,7 +37,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "WeblateOrg";
-     repo = "weblate";
-     tag = "weblate-${version}";
--    hash = "sha256-9k6H9/XW7vbXix+zadxHCNl9UJ3yE1ONa/+VRvIGk28=";
-+    hash = "sha256-qNv3aaPyQ/bOrPbK7u9vtq8R1MFqXLJzvLUZfVgjMK0=";
-   };
- 
-   build-system = with python.pkgs; [ setuptools ];
-@@ -65,10 +65,7 @@ python.pkgs.buildPythonApplication rec {
-     '';
- 
-   pythonRelaxDeps = [
--    "celery"
-     "certifi"
--    "cyrtranslit"
--    "django-appconf"
-     "urllib3"
-   ];
- 
-@@ -142,6 +139,7 @@ python.pkgs.buildPythonApplication rec {
-       translate-toolkit
-       translation-finder
-       unidecode
-+      urllib3
-       user-agents
-       weblate-language-data
-       weblate-schemas
+- Unstable (26.05)
+
+### Package name
+
+obsidian
+
+### Upstream version
+
+1.11.4
+
+### Nixpkgs version
+
+1.10.6
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@AtilaSaraiva @ConradMearns @zaninime @qbit @kashw2 @w-lfchen
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480145
