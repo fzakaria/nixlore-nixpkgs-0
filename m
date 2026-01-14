@@ -1,42 +1,31 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fire: disable testFireAsyncio for Python 3.14
-Date: Wed, 14 Jan 2026 13:39:04 +0000
-Message-ID: <480040.patch.845a4a129e2b@nixpkgs.nixlore.dev>
-In-Reply-To: <480040@nixpkgs.nixlore.dev>
-References: <480040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qingping-ble: 1.0.1 -> 1.1.0
+Date: Wed, 14 Jan 2026 13:41:03 +0000
+Message-ID: <479842.c3749617980@nixpkgs.nixlore.dev>
+In-Reply-To: <479842@nixpkgs.nixlore.dev>
+References: <479842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040/commits/845a4a129e2b14c179b7ecebb88713ffff26ddf5
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479842#issuecomment-3749617980
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fire/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fire/default.nix b/pkgs/development/python-modules/fire/default.nix
-index 8282ca1bdf13..0ba1a46dcb22 100644
---- a/pkgs/development/python-modules/fire/default.nix
-+++ b/pkgs/development/python-modules/fire/default.nix
-@@ -9,6 +9,7 @@
-   levenshtein,
-   pytestCheckHook,
-   termcolor,
-+  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-@@ -37,6 +38,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-+    # RuntimeError: There is no current event loop in thread 'MainThread'
-+    "testFireAsyncio"
-+  ];
-+
-   pythonImportsCheck = [ "fire" ];
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479842`
+Commit: `22016fa9573ceebefdd52db78127c03abfc9b605`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.qingping
+- python313Packages.qingping-ble
+- python313Packages.qingping-ble.dist
+- python314Packages.qingping-ble
+- python314Packages.qingping-ble.dist
