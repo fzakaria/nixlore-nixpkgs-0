@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fire: disable testFireAsyncio for Python 3.14
-Date: Wed, 14 Jan 2026 19:15:40 +0000
-Message-ID: <480040.c3751183904@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 19:15:45 +0000
+Message-ID: <480040.c3751184175@nixpkgs.nixlore.dev>
 In-Reply-To: <480040@nixpkgs.nixlore.dev>
 References: <480040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040#issuecomment-3751183904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040#issuecomment-3751184175
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,13 +20,11 @@ Command: `nixpkgs-review pr 480040`
 Commit: `845a4a129e2b14c179b7ecebb88713ffff26ddf5`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 9 packages failed to build:
+  :x: 7 packages failed to build:
 
 - nitrokey-fido2-firmware
-- python313Packages.executorch
-- python313Packages.executorch.dist
 - python313Packages.torchtune
 - python313Packages.torchtune.dist
 - python314Packages.llama-stack-client
@@ -34,27 +32,20 @@ Commit: `845a4a129e2b14c179b7ecebb88713ffff26ddf5`
 - python314Packages.torchao
 - python314Packages.torchao.dist
 
-  :white_check_mark: 53 packages built:
+  :white_check_mark: 44 packages built:
 
-- atomic-operator
-- atomic-operator.dist
-- carburetor
 - creds
 - creds.dist
 - mokuro
 - mokuro.dist
 - osc-cli
 - osc-cli.dist
-- owocr
-- owocr.dist
 - pynitrokey (python313Packages.pynitrokey)
 - pynitrokey.dist (python313Packages.pynitrokey.dist)
 - python313Packages.attacut
 - python313Packages.attacut.dist
 - python313Packages.autofaiss
 - python313Packages.autofaiss.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
 - python313Packages.fire
 - python313Packages.fire.dist
 - python313Packages.llama-stack-client
@@ -87,15 +78,13 @@ Commit: `845a4a129e2b14c179b7ecebb88713ffff26ddf5`
 - python314Packages.pynitrokey.dist
 - python314Packages.ssg
 - python314Packages.ssg.dist
-- tractor
-- tractor.dist
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-darwin`
 
 nitrokey-fido2-firmware
-<pre>*** src/flash.c
+<pre>*** src/redirect.c
 src/main.c: In function &#x27;main&#x27;:
 src/main.c:55:5: error: too many arguments to function &#x27;device_init&#x27;; expected 0, have 2
    55 |     device_init(argc, argv);
@@ -112,28 +101,28 @@ src/flash.c: In function &#x27;flash_option_bytes_init&#x27;:
 src/flash.c:48:12: warning: #warning &quot;ROP==2 enabled&quot; [-Wcpp]
    48 |           #warning &quot;ROP==2 enabled&quot;
       |            ^~~~~~~
-make[1]: Leaving directory &#x27;/build/source/targets/stm32l432&#x27;
+make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-build-nitrokey-fido2-firmware-2.4.1.drv-0/b/source/targets/stm32l432&#x27;
 test -f solo.hex || false
 make: *** [Makefile:46: firmware] Error 1</pre>
 
 python314Packages.llama-stack-client
-<pre>[gw12] linux -- Python 3.14.2 /nix/store/pmb8clh66mryha2ijzz3dg969drrkgj7-python3-3.14.2/bin/python3.14
-tests/test_models.py:729: in test_discriminated_unions_invalid_data_nested_unions
+<pre>[gw0] darwin -- Python 3.14.2 /nix/store/0iw3akzx6ygiqzpxi9s422sc2fl6190g-python3-3.14.2/bin/python3.14
+tests/test_models.py:814: in test_discriminated_unions_invalid_data_uses_cache
     m = construct_type(
-/nix/store/kmhcdh3gv3hl9wblpvpmq3h196pr2bgw-python3.14-llama-stack-client-0.2.23/lib/python3.14/site-packages/llama_stack_client/_models.py:502: in construct_type
+/nix/store/2ja8w8qppjcxx5kd4gjrazrg9w5n57r8-python3.14-llama-stack-client-0.2.23/lib/python3.14/site-packages/llama_stack_client/_models.py:502: in construct_type
     discriminator = _build_discriminated_union_meta(union=type_, meta_annotations=meta)
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/kmhcdh3gv3hl9wblpvpmq3h196pr2bgw-python3.14-llama-stack-client-0.2.23/lib/python3.14/site-packages/llama_stack_client/_models.py:672: in _build_discriminated_union_meta
+/nix/store/2ja8w8qppjcxx5kd4gjrazrg9w5n57r8-python3.14-llama-stack-client-0.2.23/lib/python3.14/site-packages/llama_stack_client/_models.py:672: in _build_discriminated_union_meta
     cast(CachedDiscriminatorType, union).__discriminator__ = details
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E   AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; and no __dict__ for setting new attributes
 =========================== short test summary info ============================
-FAILED tests/test_models.py::test_discriminated_unions_with_aliases_invalid_data - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
+FAILED tests/test_models.py::test_discriminated_unions_invalid_data_nested_unions - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
+FAILED tests/test_models.py::test_discriminated_union_case - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
 FAILED tests/test_models.py::test_discriminated_unions_invalid_data - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
+FAILED tests/test_models.py::test_discriminated_unions_unknown_variant - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
+FAILED tests/test_models.py::test_discriminated_unions_with_aliases_invalid_data - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
 FAILED tests/test_models.py::test_nested_discriminated_union - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
 FAILED tests/test_models.py::test_discriminated_unions_overlapping_discriminators_invalid_data - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
-FAILED tests/test_models.py::test_discriminated_union_case - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
-FAILED tests/test_models.py::test_discriminated_unions_unknown_variant - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
 FAILED tests/test_models.py::test_discriminated_unions_invalid_data_uses_cache - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
-FAILED tests/test_models.py::test_discriminated_unions_invalid_data_nested_unions - AttributeError: &#x27;typing.Union&#x27; object has no attribute &#x27;__discriminator__&#x27; ...
-======================== 8 failed, 246 passed in 9.94s =========================</pre>
+======================== 8 failed, 246 passed in 3.66s =========================</pre>
