@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qingping-ble: 1.0.1 -> 1.1.0
-Date: Wed, 14 Jan 2026 13:46:26 +0000
-Message-ID: <479842.merged.1768398386@nixpkgs.nixlore.dev>
-In-Reply-To: <479842@nixpkgs.nixlore.dev>
-References: <479842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aiven_aiven: 4.48.0 -> 4.49.0
+Date: Wed, 14 Jan 2026 13:47:16 +0000
+Message-ID: <480038.merged.1768398436@nixpkgs.nixlore.dev>
+In-Reply-To: <480038@nixpkgs.nixlore.dev>
+References: <480038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479842
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480038
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11611f4122fdc68edcae659092558632261e31c4.
+Merged into master as 5f8dc888d1424e7087400b639895d22676a6c60d.
