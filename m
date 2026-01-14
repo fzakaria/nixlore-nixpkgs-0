@@ -1,223 +1,283 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/37] openshot-qt: 3.3.0 -> 3.5.1-unstable-2026-04-22, migrate to qt6
-Date: Wed, 14 Jan 2026 23:21:23 +0000
-Message-ID: <480196.patch.e217a25c1baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/37] psi-plus: 1.5.2115 -> 1.5.2139, migrate to qt6
+Date: Wed, 14 Jan 2026 23:21:24 +0000
+Message-ID: <480196.patch.2cd131206771@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/e217a25c1baa503e10fbeaf361cc25a8a00ab5e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/2cd13120677124fc1e56b97644f20731f6f8e3de
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-by: LunNova <github@lunnova.dev>
 ---
- .../video/openshot-qt/default.nix             | 100 ------------------
- pkgs/by-name/op/openshot-qt/package.nix       |  76 +++++++++++++
+ .../instant-messengers/psi-plus/default.nix   | 121 ------------------
+ pkgs/by-name/ps/psi-plus/package.nix          | 114 +++++++++++++++++
  pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 76 insertions(+), 102 deletions(-)
- delete mode 100644 pkgs/applications/video/openshot-qt/default.nix
- create mode 100644 pkgs/by-name/op/openshot-qt/package.nix
+ 3 files changed, 114 insertions(+), 123 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+ create mode 100644 pkgs/by-name/ps/psi-plus/package.nix
 
-diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
 deleted file mode 100644
-index d65bde5d4c85..000000000000
---- a/pkgs/applications/video/openshot-qt/default.nix
+index 8c36016dbd47..000000000000
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
 +++ /dev/null
-@@ -1,100 +0,0 @@
+@@ -1,121 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  mkDerivationWith,
 -  fetchFromGitHub,
--  doxygen,
--  gtk3,
--  libopenshot,
--  python3,
+-  cmake,
+-  wrapQtAppsHook,
 -  qtbase,
--  qtsvg,
--  qtwayland,
--  wayland,
--  waylandSupport ? stdenv.hostPlatform.isLinux,
--  wrapGAppsHook3,
+-  qtmultimedia,
+-  qtimageformats,
+-  qtx11extras,
+-  qttools,
+-  libidn,
+-  qca-qt5,
+-  libxscrnsaver,
+-  hunspell,
+-  libsecret,
+-  libgcrypt,
+-  libgpg-error,
+-  usrsctp,
+-  qtkeychain,
+-
+-  chatType ? "basic", # See the assertion below for available options
+-  qtwebkit,
+-  qtwebengine,
+-
+-  enablePlugins ? true,
+-  html-tidy,
+-  http-parser,
+-  libotr,
+-  libomemo-c,
+-
+-  # Voice messages
+-  voiceMessagesSupport ? true,
+-  gst_all_1,
+-  enablePsiMedia ? false,
+-  pkg-config,
 -}:
 -
--let
--  pname = "openshot-qt";
--  version = "3.3.0";
--  src = fetchFromGitHub {
--    owner = "OpenShot";
--    repo = "openshot-qt";
--    tag = "v${version}";
--    hash = "sha256-+QI1772ys1Czd+KSVBAdAUjLg9mUcMZs+UhkNljY7nQ=";
--  };
--in
--mkDerivationWith python3.pkgs.buildPythonApplication {
--  format = "setuptools";
--  inherit pname version src;
+-assert builtins.elem (lib.toLower chatType) [
+-  "basic" # Basic implementation, no web stuff involved
+-  "webkit" # Legacy one, based on WebKit (see https://wiki.qt.io/Qt_WebKit)
+-  "webengine" # QtWebEngine (see https://wiki.qt.io/QtWebEngine)
+-];
 -
--  outputs = [ "out" ]; # "lib" can't be split
+-assert enablePsiMedia -> enablePlugins;
+-
+-stdenv.mkDerivation rec {
+-  pname = "psi-plus";
+-
+-  version = "1.5.2115";
+-  src = fetchFromGitHub {
+-    owner = "psi-plus";
+-    repo = "psi-plus-snapshots";
+-    rev = version;
+-    sha256 = "sha256-4is3ksl6IsYP1L0WhTT/56QUtR+EC1X6Lftre2BO6pM=";
+-  };
+-
+-  cmakeFlags = [
+-    "-DCHAT_TYPE=${chatType}"
+-    "-DENABLE_PLUGINS=${if enablePlugins then "ON" else "OFF"}"
+-    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
+-  ];
 -
 -  nativeBuildInputs = [
--    doxygen
--    wrapGAppsHook3
+-    cmake
+-    qttools
+-    wrapQtAppsHook
+-  ]
+-  ++ lib.optionals enablePsiMedia [
+-    pkg-config
 -  ];
 -
 -  buildInputs = [
--    gtk3
+-    qtbase
+-    qtmultimedia
+-    qtimageformats
+-    qtx11extras
+-    libidn
+-    qca-qt5
+-    libxscrnsaver
+-    hunspell
+-    libsecret
+-    libgcrypt
+-    libgpg-error
+-    usrsctp
+-    qtkeychain
 -  ]
--  ++ lib.optionals waylandSupport [
--    qtwayland
--    wayland
+-  ++ lib.optionals voiceMessagesSupport [
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-  ]
+-  ++ lib.optionals enablePlugins [
+-    html-tidy
+-    http-parser
+-    libotr
+-    libomemo-c
+-  ]
+-  ++ lib.optionals (chatType == "webkit") [
+-    qtwebkit
+-  ]
+-  ++ lib.optionals (chatType == "webengine") [
+-    qtwebengine
 -  ];
 -
--  propagatedBuildInputs = with python3.pkgs; [
--    httplib2
--    libopenshot
--    pyqtwebengine
--    pyzmq
--    requests
--    sip
--  ];
--
--  strictDeps = true;
--
--  preConfigure = ''
--    # the builder tries to create caching directories during install
--    export HOME=$(mktemp -d)
+-  preFixup = lib.optionalString voiceMessagesSupport ''
+-    qtWrapperArgs+=(
+-      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
+-    )
 -  '';
--
--  doCheck = false;
--
--  dontWrapGApps = true;
--  dontWrapQtApps = true;
--
--  postFixup = ''
--    wrapProgram $out/bin/openshot-qt \
--  ''
--  # Fix toolbar icons on Darwin
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    --suffix QT_PLUGIN_PATH : "${lib.getBin qtsvg}/${qtbase.qtPluginPrefix}" \
--  ''
--  + ''
--    "''${gappsWrapperArgs[@]}" \
--    "''${qtWrapperArgs[@]}"
--  '';
--
--  passthru = {
--    inherit libopenshot;
--    inherit (libopenshot) libopenshot-audio;
--  };
 -
 -  meta = {
--    homepage = "http://openshot.org/";
--    description = "Free, open-source video editor";
--    longDescription = ''
--      OpenShot Video Editor is a free, open-source video editor for Linux.
--      OpenShot can take your videos, photos, and music files and help you create
--      the film you have always dreamed of. Easily add sub-titles, transitions,
--      and effects, and then export your film to DVD, YouTube, Vimeo, Xbox 360,
--      and many other common formats.
--    '';
--    license = with lib.licenses; [ gpl3Plus ];
--    mainProgram = "openshot-qt";
--    maintainers = [ ];
--    platforms = lib.platforms.unix;
+-    homepage = "https://psi-plus.com";
+-    description = "XMPP (Jabber) client based on Qt5";
+-    mainProgram = "psi-plus";
+-    maintainers = with lib.maintainers; [
+-      unclechu
+-    ];
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/by-name/op/openshot-qt/package.nix b/pkgs/by-name/op/openshot-qt/package.nix
+diff --git a/pkgs/by-name/ps/psi-plus/package.nix b/pkgs/by-name/ps/psi-plus/package.nix
 new file mode 100644
-index 000000000000..7e84ad63bed9
+index 000000000000..e3bd2832f90e
 --- /dev/null
-+++ b/pkgs/by-name/op/openshot-qt/package.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/by-name/ps/psi-plus/package.nix
+@@ -0,0 +1,114 @@
 +{
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  doxygen,
-+  gtk3,
-+  libopenshot,
-+  wrapGAppsHook3,
-+  python3Packages,
++  cmake,
++  qt6,
++  kdePackages,
++  libxscrnsaver,
++  hunspell,
++  libgcrypt,
++  libgpg-error,
++  usrsctp,
++
++  chatType ? "basic", # See the assertion below for available options
++
++  enablePlugins ? true,
++  html-tidy,
++  http-parser,
++  libotr,
++  libomemo-c,
++
++  # Voice messages
++  voiceMessagesSupport ? true,
++  gst_all_1,
++  enablePsiMedia ? false,
++  pkg-config,
++
++  # For tests
++  psi-plus,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "openshot-qt";
-+  version = "3.5.1-unstable-2026-04-22";
-+  src = fetchFromGitHub {
-+    owner = "OpenShot";
-+    repo = "openshot-qt";
-+    rev = "930ff919762570eaf35a879574da8f8da9f196be";
-+    hash = "sha256-o0BPEzkEAyoZkPkiR9G8i2nANgDFI4wjD5b9hGOqB0c=";
-+  };
-+  format = "setuptools";
++assert lib.assertMsg (lib.toLower chatType != "webkit")
++  "psi-plus: chatType = \"webkit\" was removed because qtwebkit had known vulns and has no Qt6 equivalent. Use chatType = \"webengine\" instead.";
 +
-+  outputs = [ "out" ]; # "lib" can't be split
++assert builtins.elem (lib.toLower chatType) [
++  "basic" # Basic implementation, no web stuff involved
++  "webengine"
++];
++
++assert enablePsiMedia -> enablePlugins;
++
++stdenv.mkDerivation rec {
++  pname = "psi-plus";
++
++  version = "1.5.2139";
++  src = fetchFromGitHub {
++    owner = "psi-plus";
++    repo = "psi-plus-snapshots";
++    tag = version;
++    hash = "sha256-wgR809rOtcKvim2gPm9MeiB67pU+EiRktpW5BCJqWs8=";
++  };
++
++  cmakeFlags = [
++    "-DCHAT_TYPE=${chatType}"
++    "-DENABLE_PLUGINS=${if enablePlugins then "ON" else "OFF"}"
++    "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
++    "-DUSE_QT6=ON"
++  ];
 +
 +  nativeBuildInputs = [
-+    doxygen
-+    wrapGAppsHook3
++    cmake
++    qt6.qttools
++    qt6.wrapQtAppsHook
++  ]
++  ++ lib.optionals enablePsiMedia [
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    gtk3
++    qt6.qtbase
++    qt6.qtmultimedia
++    kdePackages.qca
++    libxscrnsaver
++    hunspell
++    libgcrypt
++    libgpg-error
++    usrsctp
++    kdePackages.qtkeychain
++  ]
++  ++ lib.optionals voiceMessagesSupport [
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++  ]
++  ++ lib.optionals enablePlugins [
++    html-tidy
++    http-parser
++    libotr
++    libomemo-c
++  ]
++  ++ lib.optionals (chatType == "webengine") [
++    qt6.qtwebengine
 +  ];
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    httplib2
-+    libopenshot
-+    pyzmq
-+    requests
-+    sip
-+    pyside6
-+  ];
-+
-+  strictDeps = true;
-+
-+  doCheck = false;
-+
-+  dontWrapGApps = true;
-+  dontWrapQtApps = true;
-+
-+  # https://github.com/OpenShot/openshot-qt/blob/930ff919762570eaf35a879574da8f8da9f196be/src/launch.py#L86
-+  # imports qt_api.py from its own site-packages directory
-+  postFixup = ''
-+    wrapProgram $out/bin/openshot-qt \
-+      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}/openshot_qt"
++  preFixup = lib.optionalString voiceMessagesSupport ''
++    qtWrapperArgs+=(
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++    )
 +  '';
 +
-+  passthru = {
-+    inherit libopenshot;
-+    inherit (libopenshot) libopenshot-audio;
++  passthru.tests = {
++    webengine = psi-plus.override { chatType = "webengine"; };
 +  };
 +
 +  meta = {
-+    homepage = "http://openshot.org/";
-+    description = "Free, open-source video editor";
-+    longDescription = ''
-+      OpenShot Video Editor is a free, open-source video editor for Linux.
-+      OpenShot can take your videos, photos, and music files and help you create
-+      the film you have always dreamed of. Easily add sub-titles, transitions,
-+      and effects, and then export your film to DVD, YouTube, Vimeo, Xbox 360,
-+      and many other common formats.
-+    '';
-+    license = with lib.licenses; [ gpl3Plus ];
-+    mainProgram = "openshot-qt";
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
++    homepage = "https://psi-plus.com";
++    description = "XMPP (Jabber) client based on Qt5";
++    mainProgram = "psi-plus";
++    maintainers = with lib.maintainers; [
++      unclechu
++    ];
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8038e21799d1..0e930be30fd5 100644
+index 0e930be30fd5..ea02d454ca3c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4325,8 +4325,6 @@ with pkgs;
-   graalvmPackages = recurseIntoAttrs (callPackage ../development/compilers/graalvm { });
-   buildGraalvmNativeImage = callPackage ../build-support/build-graalvm-native-image { };
+@@ -10138,8 +10138,6 @@ with pkgs;
  
--  openshot-qt = libsForQt5.callPackage ../applications/video/openshot-qt { };
+   psi = libsForQt5.callPackage ../applications/networking/instant-messengers/psi { };
+ 
+-  psi-plus = libsForQt5.callPackage ../applications/networking/instant-messengers/psi-plus { };
 -
-   inherit (callPackage ../development/compilers/julia { })
-     julia_110-bin
-     julia_111-bin
+   pulseview = libsForQt5.callPackage ../applications/science/electronics/pulseview { };
+ 
+   puredata-with-plugins =
