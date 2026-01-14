@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fire: disable testFireAsyncio for Python 3.14
-Date: Wed, 14 Jan 2026 19:02:37 +0000
-Message-ID: <480040.c3751137989@nixpkgs.nixlore.dev>
-In-Reply-To: <480040@nixpkgs.nixlore.dev>
-References: <480040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vecx: 0-unstable-2025-04-12 -> 0-unstable-2026-01-12
+Date: Wed, 14 Jan 2026 19:03:03 +0000
+Message-ID: <480052.merged.1768417383@nixpkgs.nixlore.dev>
+In-Reply-To: <480052@nixpkgs.nixlore.dev>
+References: <480052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040#issuecomment-3751137989
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480052
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wasn't aware, thanks I can see why that's the preferred solution
-
-You're welcome. I only know about it because I've made the same mistake.
+Merged into master as 1774991659a8e0471c4d74de667868469c3becd7.
