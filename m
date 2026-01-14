@@ -1,42 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpbm: 11.13.0 -> 11.13.1
-Date: Wed, 14 Jan 2026 22:16:57 +0000
-Message-ID: <480179.patch.8a538ea56a2e@nixpkgs.nixlore.dev>
-In-Reply-To: <480179@nixpkgs.nixlore.dev>
-References: <480179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixos/homebox: set TMPDIR to fix uploading attachments/images
+Date: Wed, 14 Jan 2026 22:17:32 +0000
+Message-ID: <480180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480179/commits/8a538ea56a2e882ee1a42a00a50aac2186db761e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480180
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netpbm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #479022.
 
-diff --git a/pkgs/by-name/ne/netpbm/package.nix b/pkgs/by-name/ne/netpbm/package.nix
-index e21694473f55..201aaf50fcfe 100644
---- a/pkgs/by-name/ne/netpbm/package.nix
-+++ b/pkgs/by-name/ne/netpbm/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   # Determine version and revision from:
-   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
-   pname = "netpbm";
--  version = "11.13.0";
-+  version = "11.13.1";
- 
-   outputs = [
-     "bin"
-@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
- 
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
--    rev = "5141";
--    sha256 = "sha256-WfmUfP/uc2k8qPki5Gh7WrTH6nIeyhACcn+F5GaFJCE=";
-+    rev = "5148";
-+    sha256 = "sha256-Dj0S6mnSZXXrIcKTI90XjDVn0uMrC60hsKCcerayTdU=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480180
+base-commit: 17086994ea4df9fee63de0a4f7fb92d518d401cc
