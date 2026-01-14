@@ -1,56 +1,42 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fire: disable testFireAsyncio for Python 3.14
-Date: Wed, 14 Jan 2026 13:39:03 +0000
-Message-ID: <480040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fire: disable testFireAsyncio for Python 3.14
+Date: Wed, 14 Jan 2026 13:39:04 +0000
+Message-ID: <480040.patch.845a4a129e2b@nixpkgs.nixlore.dev>
+In-Reply-To: <480040@nixpkgs.nixlore.dev>
+References: <480040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040/commits/845a4a129e2b14c179b7ecebb88713ffff26ddf5
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See tracking https://github.com/NixOS/nixpkgs/issues/475732
-One of the tests doesn't pass anymore on python 3.14
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/fire/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480040
-base-commit: 930d48fa18c8483ca036681dbfc5d485634fa90c
+diff --git a/pkgs/development/python-modules/fire/default.nix b/pkgs/development/python-modules/fire/default.nix
+index 8282ca1bdf13..0ba1a46dcb22 100644
+--- a/pkgs/development/python-modules/fire/default.nix
++++ b/pkgs/development/python-modules/fire/default.nix
+@@ -9,6 +9,7 @@
+   levenshtein,
+   pytestCheckHook,
+   termcolor,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -37,6 +38,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.14") [
++    # RuntimeError: There is no current event loop in thread 'MainThread'
++    "testFireAsyncio"
++  ];
++
+   pythonImportsCheck = [ "fire" ];
+ 
+   meta = {
