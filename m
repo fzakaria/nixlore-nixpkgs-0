@@ -1,15 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 143.0.7499.192 -> 144.0.7559.59
-Date: Wed, 14 Jan 2026 22:02:59 +0000
-Message-ID: <480172.merged.1768428179@nixpkgs.nixlore.dev>
-In-Reply-To: <480172@nixpkgs.nixlore.dev>
-References: <480172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mistral-vibe: 1.3.3 -> 1.3.5
+Date: Wed, 14 Jan 2026 22:04:30 +0000
+Message-ID: <480174.c3751919881@nixpkgs.nixlore.dev>
+In-Reply-To: <480174@nixpkgs.nixlore.dev>
+References: <480174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480172
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480174#issuecomment-3751919881
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 81c88d8c9075a4cc20c7c649d6e74a10b2f837f6.
+Thanks for the PR. I force-pushed a minor change.
+
+Please next time, include a link to the changelog and diff in the PR description and commit message.
+See https://github.com/NixOS/nixpkgs/pull/479868#issue-3810988084 https://github.com/NixOS/nixpkgs/pull/479868/changes/d77fbb8725ae5ecc67bb93e2b1e0033d07ea0b83.
