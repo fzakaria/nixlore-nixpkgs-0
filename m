@@ -1,52 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.flynt: migrate to finalAttrs
-Date: Wed, 14 Jan 2026 13:07:22 +0000
-Message-ID: <480035.patch.e9369cf79af3@nixpkgs.nixlore.dev>
-In-Reply-To: <480035@nixpkgs.nixlore.dev>
-References: <480035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] peru: 1.3.4 -> 1.3.5
+Date: Wed, 14 Jan 2026 13:08:40 +0000
+Message-ID: <480017.c3749493334@nixpkgs.nixlore.dev>
+In-Reply-To: <480017@nixpkgs.nixlore.dev>
+References: <480017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480035/commits/e9369cf79af35de8459f6c9d38b8b00860183fc4
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480017#issuecomment-3749493334
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flynt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/flynt/default.nix b/pkgs/development/python-modules/flynt/default.nix
-index bc5f8befa6ae..2d531bc4500f 100644
---- a/pkgs/development/python-modules/flynt/default.nix
-+++ b/pkgs/development/python-modules/flynt/default.nix
-@@ -7,7 +7,7 @@
-   hatch-vcs,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "flynt";
-   version = "1.0.6";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ikamensh";
-     repo = "flynt";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-SkkCA4fEHplt9HkEn+QOq4k9lW5qJeZzLZEbNEtKBSo=";
-   };
- 
-@@ -37,9 +37,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Tool to automatically convert old string literal formatting to f-strings";
-     homepage = "https://github.com/ikamensh/flynt";
--    changelog = "https://github.com/ikamensh/flynt/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ikamensh/flynt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cpcloud ];
-     mainProgram = "flynt";
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480017`
+Commit: `db91313727b59e11618497395f27b5910ca0616d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- peru
+- peru.dist
+- python313Packages.braq
+- python313Packages.braq.dist
+- python313Packages.kvf
+- python313Packages.kvf.dist
+- python313Packages.paradict
+- python313Packages.paradict.dist
+- python313Packages.probed
+- python313Packages.probed.dist
+- python313Packages.shared
+- python313Packages.shared.dist
+- python314Packages.braq
+- python314Packages.braq.dist
+- python314Packages.kvf
+- python314Packages.kvf.dist
+- python314Packages.paradict
+- python314Packages.paradict.dist
+- python314Packages.probed
+- python314Packages.probed.dist
+- python314Packages.shared
+- python314Packages.shared.dist
