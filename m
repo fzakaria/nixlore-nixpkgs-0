@@ -1,27 +1,27 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaka-packager: fix GCC15 build
-Date: Wed, 14 Jan 2026 00:00:14 +0000
-Message-ID: <479756.rc2688493602@nixpkgs.nixlore.dev>
-In-Reply-To: <479756.rc2688278150@nixpkgs.nixlore.dev>
-References: <479756@nixpkgs.nixlore.dev> <479756.rc2688278150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkey-verification: init at 1.0.0
+Date: Wed, 14 Jan 2026 00:01:39 +0000
+Message-ID: <479871.c3747077252@nixpkgs.nixlore.dev>
+In-Reply-To: <479871@nixpkgs.nixlore.dev>
+References: <479871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479756#discussion_r2688493602
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479871#issuecomment-3747077252
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shaka-packager/package.nix b/pkgs/by-name/sh/shaka-packager/package.nix
-> @@ -46,6 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # to add the namespace identifiers everywhere a dependency is used.
->      ./0002-Unvendor-dependencies.patch
-> +    # GCC15 build fixes
-> +    # Taken from https://github.com/shaka-project/shaka-packager/pull/1506,
-> +    # but excludes the changes to the shell script as we do not use it.
-> +    (fetchpatch {
-> +      name = "GCC15-cstdint-includes";
-> +      url = "https://github.com/shaka-project/shaka-packager/commit/50bf2264db47747be8999dfb35de571cd96f4d35.patch";
+## `nixpkgs-review` result
 
-hash didnt change after changing the commit, i assume because the content is the same :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479871`
+Commit: `6823fe4a4d0b97131b3da9092fef86a36ddb2a38`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tkey-verification
