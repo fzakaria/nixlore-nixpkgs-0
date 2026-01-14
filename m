@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libpqxx: enable tests, enable structuredAttrs
-Date: Wed, 14 Jan 2026 18:04:21 +0000
-Message-ID: <476936.merged.1768413861@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 18:09:16 +0000
+Message-ID: <476936.c3750933039@nixpkgs.nixlore.dev>
 In-Reply-To: <476936@nixpkgs.nixlore.dev>
 References: <476936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476936
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476936#issuecomment-3750933039
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef618a7ad794a30402b2c1034e72959a9059655b.
+Jep, that's the next step for solving this issue: https://github.com/NixOS/nixpkgs/issues/476278#issuecomment-3720437076
