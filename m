@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamrs-pro: 2.45.0 -> 2.47.0
-Date: Wed, 14 Jan 2026 16:41:35 +0000
-Message-ID: <479938.r3661688823@nixpkgs.nixlore.dev>
-In-Reply-To: <479938@nixpkgs.nixlore.dev>
-References: <479938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avalonia: 11.3.9 -> 11.3.11
+Date: Wed, 14 Jan 2026 16:48:58 +0000
+Message-ID: <479907.merged.1768409338@nixpkgs.nixlore.dev>
+In-Reply-To: <479907@nixpkgs.nixlore.dev>
+References: <479907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479938#pullrequestreview-3661688823
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479907
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 605694c5d07c4fc78bfb8aab6c4e7b7cd33f82b9.
