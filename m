@@ -1,33 +1,45 @@
 From: "wxlyyy" <1556588440@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mpd-mpris: use `tag` and `hash` in the fetcher
-Date: Wed, 14 Jan 2026 15:24:43 +0000
-Message-ID: <480061.patch.77b6d9db6d90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mpd-mpris: migrate to `finalAttrs`
+Date: Wed, 14 Jan 2026 15:24:44 +0000
+Message-ID: <480061.patch.6c658e8c35da@nixpkgs.nixlore.dev>
 In-Reply-To: <480061@nixpkgs.nixlore.dev>
 References: <480061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480061/commits/77b6d9db6d9019afe23fda8eb9b0083d309bbef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480061/commits/6c658e8c35da44e800036e6ff6425961c06e03d7
 X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpd-mpris/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mp/mpd-mpris/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mp/mpd-mpris/package.nix b/pkgs/by-name/mp/mpd-mpris/package.nix
-index 181e465d0b4d..f858f12f4ff6 100644
+index f858f12f4ff6..b1bc34480ba3 100644
 --- a/pkgs/by-name/mp/mpd-mpris/package.nix
 +++ b/pkgs/by-name/mp/mpd-mpris/package.nix
-@@ -11,8 +11,8 @@ buildGoModule rec {
+@@ -4,14 +4,14 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "mpd-mpris";
+   version = "0.4.3";
+ 
    src = fetchFromGitHub {
      owner = "natsukagami";
      repo = "mpd-mpris";
--    rev = "v${version}";
--    sha256 = "sha256-w8OH34JW++OYLpNIHfQvc45dFyU/wVWVa+vEwWb8VqU=";
-+    tag = "v${version}";
-+    hash = "sha256-w8OH34JW++OYLpNIHfQvc45dFyU/wVWVa+vEwWb8VqU=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-w8OH34JW++OYLpNIHfQvc45dFyU/wVWVa+vEwWb8VqU=";
    };
  
-   vendorHash = "sha256-ugJEw02jSsfObljDaup31zoQlf2HvwDRUljD7lp7Ys4=";
+@@ -35,4 +35,4 @@ buildGoModule rec {
+     maintainers = with lib.maintainers; [ doronbehar ];
+     mainProgram = "mpd-mpris";
+   };
+-}
++})
