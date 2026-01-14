@@ -1,36 +1,36 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] minimal-bootstrap.gzip-static: 1.13 -> 1.14
-Date: Wed, 14 Jan 2026 17:12:54 +0000
-Message-ID: <480093.patch.03c4d1b4de66@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] minimal-bootstrap.python: 3.13.7 -> 3.14.2
+Date: Wed, 14 Jan 2026 17:12:55 +0000
+Message-ID: <480093.patch.b6c48ae41d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <480093@nixpkgs.nixlore.dev>
 References: <480093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480093/commits/03c4d1b4de66e22b46fd9f404aa781d3cadb7a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480093/commits/b6c48ae41d3b933d7f28393eabf7ae63f054882b
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix | 4 ++--
+ pkgs/os-specific/linux/minimal-bootstrap/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-index c3d266748670..f6e16414b417 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
+index 68c55142e525..76e328889177 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
+@@ -20,11 +20,11 @@
  }:
  let
-   pname = "gzip-static";
--  version = "1.13";
-+  version = "1.14";
+   pname = "python";
+-  version = "3.13.7";
++  version = "3.14.2";
  
    src = fetchurl {
-     url = "mirror://gnu/gzip/gzip-${version}.tar.xz";
--    hash = "sha256-dFTraTXbF8ZlVXbC4bD6vv04tNCTbg+H9IzQYs6RoFc=";
-+    hash = "sha256-Aae4gb0iC/32Ffl7hxj4C9/T9q3ThbmT3Pbv0U6MCsY=";
+     url = "https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz";
+-    hash = "sha256-VGL5CZ39MOI43vg8cdkYl9jKpf9uvHpQ8U1IAs2qp5o=";
++    hash = "sha256-zlQ6uFS8JWthtx6bJ/gx/9G/1gpHnWOfi+f5dXz1c+k=";
    };
- in
- bash.runCommand "${pname}-${version}"
+ 
+   patches = [
