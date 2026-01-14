@@ -1,40 +1,43 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ltpie123" <ltpie123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnschef: migrate to by-name and update Python packaging
-Date: Wed, 14 Jan 2026 21:45:20 +0000
-Message-ID: <480168.c3751856977@nixpkgs.nixlore.dev>
-In-Reply-To: <480168@nixpkgs.nixlore.dev>
-References: <480168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.azure-mgmt-msi: 7.0.0 -> 7.1.0
+Date: Wed, 14 Jan 2026 21:46:20 +0000
+Message-ID: <480173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480168#issuecomment-3751856977
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480173
+X-GitHub-Login: ltpie123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates azure-mgmt-msi from 7.0.0 to 7.1.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This update adds support for the new API version v2024_11_30, which is required by azure-cli 2.82.0.
 
-Command: `nixpkgs-review pr 480168`
-Commit: [`a9651b190bfb58a67e17cdae486508d8e06f018f`](https://github.com/NixOS/nixpkgs/commit/a9651b190bfb58a67e17cdae486508d8e06f018f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9651b190bfb58a67e17cdae486508d8e06f018f..pull/480168/head))
-Merge: [`fed5aba725e80467a7dc4047a92f442a2034af09`](https://github.com/NixOS/nixpkgs/commit/fed5aba725e80467a7dc4047a92f442a2034af09)
+### Changes
+- Updated version from 7.0.0 to 7.1.0
+- Changed pname in fetchPypi from `azure-mgmt-msi` to `azure_mgmt_msi` (follows PyPI naming convention)
+- Removed `extension = "zip"` as the new version uses .tar.gz
+- Updated hash to match new version
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21010594654
+### Upstream Release Notes
+https://pypi.org/project/azure-mgmt-msi/7.1.0/
 
+#### Features Added
+- Model Identity has a new parameter isolation_scope
+- Model IdentityUpdate has a new parameter isolation_scope
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/480173
+base-commit: 54946198262b67e7286ae8922ac044dccdd6db20
