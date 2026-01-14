@@ -1,34 +1,41 @@
 From: "gusjengis" <anthony.j.green@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] hyprlog: added lib where needed
-Date: Wed, 14 Jan 2026 05:24:04 +0000
-Message-ID: <479935.patch.95f2546dda68@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] hyprlog: correcting use of finalAttrs
+Date: Wed, 14 Jan 2026 05:24:05 +0000
+Message-ID: <479935.patch.cb6fc5e43556@nixpkgs.nixlore.dev>
 In-Reply-To: <479935@nixpkgs.nixlore.dev>
 References: <479935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479935/commits/95f2546dda683db66137a268f834e2ff8df8788b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479935/commits/cb6fc5e435560235739bcfb5a5c16a4c144cc3c6
 X-GitHub-Login: gusjengis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+more finalattrs tweaks
 ---
- pkgs/by-name/hy/hyprlog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hyprlog/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/hy/hyprlog/package.nix b/pkgs/by-name/hy/hyprlog/package.nix
-index 57baf30a0c94..a6ec39e5f8ae 100644
+index a6ec39e5f8ae..ac39416c4b3a 100644
 --- a/pkgs/by-name/hy/hyprlog/package.nix
 +++ b/pkgs/by-name/hy/hyprlog/package.nix
-@@ -21,9 +21,9 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Hyprland focus/activity logger";
-     homepage = "https://github.com/gusjengis/hyprlog";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ gusjengis ];
+@@ -2,10 +2,9 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  finalAttrs,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hyprlog";
+   version = "0.1.0";
+ 
+@@ -26,4 +25,4 @@ rustPlatform.buildRustPackage rec {
      mainProgram = "hyprlog";
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
+     platforms = lib.platforms.linux;
    };
- }
+-}
++})
