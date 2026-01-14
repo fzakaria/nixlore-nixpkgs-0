@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.83.2 -> 2.85.0
-Date: Wed, 14 Jan 2026 21:52:14 +0000
-Message-ID: <480147.merged.1768427534@nixpkgs.nixlore.dev>
-In-Reply-To: <480147@nixpkgs.nixlore.dev>
-References: <480147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop urandom
+Date: Wed, 14 Jan 2026 21:53:45 +0000
+Message-ID: <480085.c3751887348@nixpkgs.nixlore.dev>
+In-Reply-To: <480085@nixpkgs.nixlore.dev>
+References: <480085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480147
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480085#issuecomment-3751887348
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49961d37ff500fd6f2c116110bafab30c70e0a0f.
+> i am still around, just have been busy elsewhere; not going to push back against removal of myself or packages, but might be easier to just remove broken packages, as i am keen to contribute eventually
+
+I will start to provide the removal PRs for broken packages. And you can then tell us whether we shall go forward with removing your maintainer entry altogether, or if there shall remain a (probably reduced) set of packages you want to actively maintain. 
+
+Btw: what spawned this PR (and another one) were PRs where someone wanted to take over maintainership because PRs lay unanswered for several months and they got frustrated. This shows that maintainership purely on paper is worse than no maintainer, because people eager to go forward have to wait for a long time to see if there is any reply (and may lose interest during this time). 
+
+@wolfgangwalther: thanks for your input, will do as such. And I will not ping the nixpkgs team again for such questions :)
