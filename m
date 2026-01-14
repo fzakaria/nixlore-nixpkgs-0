@@ -1,108 +1,115 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] globalprotect-openconnect: drop
-Date: Wed, 14 Jan 2026 23:21:30 +0000
-Message-ID: <480196.patch.1c1a5b59c35f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] pyqt5-stubs: drop
+Date: Wed, 14 Jan 2026 23:21:31 +0000
+Message-ID: <480196.patch.1b80c670e46b@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/1c1a5b59c35f40302ae114c1facdd0ad9588e540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/1b80c670e46b2d5c42466413ff21b0c2eafcd188
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../globalprotect-openconnect/default.nix     | 54 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 1 insertion(+), 58 deletions(-)
- delete mode 100644 pkgs/tools/networking/globalprotect-openconnect/default.nix
+ .../python-modules/pyqt5-stubs/default.nix    | 63 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyqt5-stubs/default.nix
 
-diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
+diff --git a/pkgs/development/python-modules/pyqt5-stubs/default.nix b/pkgs/development/python-modules/pyqt5-stubs/default.nix
 deleted file mode 100644
-index cc470829875f..000000000000
---- a/pkgs/tools/networking/globalprotect-openconnect/default.nix
+index fa7eec78b08b..000000000000
+--- a/pkgs/development/python-modules/pyqt5-stubs/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchurl,
--  cmake,
--  qtwebsockets,
--  qtwebengine,
--  qtkeychain,
--  wrapQtAppsHook,
--  openconnect,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pytestCheckHook,
+-  pyqt5,
+-  pyqt3d,
+-  pyqtchart,
+-  pyqtdatavisualization,
+-  pyqtwebengine,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "globalprotect-openconnect";
--  version = "1.4.9";
+-buildPythonPackage rec {
+-  pname = "pyqt5-stubs";
+-  version = "5.15.6.0";
+-  format = "setuptools";
 -
--  src = fetchurl {
--    url = "https://github.com/yuezk/GlobalProtect-openconnect/releases/download/v${version}/globalprotect-openconnect-${version}.tar.gz";
--    hash = "sha256-vhvVKESLbqHx3XumxbIWOXIreDkW3yONDMXMHxhjsvk=";
+-  src = fetchFromGitHub {
+-    owner = "python-qt-tools";
+-    repo = "PyQt5-stubs";
+-    rev = version;
+-    hash = "sha256-qWnvlHnFRy8wbZJ28C0pYqAxod623Epe5z5FZufheDc=";
 -  };
--
--  nativeBuildInputs = [
--    cmake
--    wrapQtAppsHook
--  ];
--
--  cmakeFlags = [
--    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.16")
--  ];
--
--  buildInputs = [
--    openconnect
--    qtwebsockets
--    qtwebengine
--    qtkeychain
--  ];
--
--  patchPhase = ''
--    substituteInPlace GPService/gpservice.h \
--      --replace-fail /usr/local/bin/openconnect ${openconnect}/bin/openconnect;
--    substituteInPlace GPService/CMakeLists.txt \
--      --replace-fail /etc/gpservice $out/etc/gpservice;
--    # Force minimum CMake version to 3.16 to avoid policy warnings
--    find . -name "CMakeLists.txt" -exec sed -i 's/cmake_minimum_required(VERSION [^)]*)/cmake_minimum_required(VERSION 3.16)/g' {} \;
+-  postPatch = ''
+-    # pulls in a dependency to mypy, but we don't want to run linters
+-    rm tests/test_stubs.py
+-  ''
+-  + lib.optionalString (!pyqt5.connectivityEnabled) ''
+-    rm tests/qflags/test_QtBluetooth_*
+-    rm tests/qflags/test_QtNfc_*
+-  ''
+-  + lib.optionalString (!pyqt5.locationEnabled) ''
+-    rm tests/qflags/test_QtLocation_*
+-    rm tests/qflags/test_QtPositioning_*
+-  ''
+-  + lib.optionalString (!pyqt5.multimediaEnabled) ''
+-    rm tests/qflags/test_QtMultimedia_*
+-  ''
+-  + lib.optionalString (!pyqt5.serialPortEnabled) ''
+-    rm tests/qflags/test_QtSerialPort_*
+-  ''
+-  + lib.optionalString (!pyqt5.toolsEnabled) ''
+-    rm tests/qflags/test_QtDesigner_*
 -  '';
 -
+-  pythonImportsCheck = [ "PyQt5-stubs" ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pyqt5
+-    pyqt3d
+-    pyqtchart
+-    pyqtdatavisualization
+-    pyqtwebengine
+-  ];
+-
 -  meta = {
--    description = "GlobalProtect VPN client (GUI) for Linux based on OpenConnect that supports SAML auth mode";
--    homepage = "https://github.com/yuezk/GlobalProtect-openconnect";
--    license = lib.licenses.gpl3Only;
--    maintainers = [ lib.maintainers.jerith666 ];
--    platforms = lib.platforms.linux;
+-    description = "Stubs for PyQt5";
+-    homepage = "https://github.com/python-qt-tools/PyQt5-stubs";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ _999eagle ];
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 06f793f6b8d7..9fa7e9f9816a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -836,6 +836,7 @@ mapAliases {
-   glew-egl = throw "'glew-egl' has been renamed to/replaced by 'glew'"; # Converted to throw 2025-10-27
-   glfw-wayland = throw "'glfw-wayland' has been renamed to/replaced by 'glfw'"; # Converted to throw 2025-10-27
-   glfw-wayland-minecraft = throw "'glfw-wayland-minecraft' has been renamed to/replaced by 'glfw3-minecraft'"; # Converted to throw 2025-10-27
-+  globalprotect-openconnect = throw "'globalprotect-openconnect' was removed because it was unmaintained in Nixpkgs and needed upgrading to the Tauri rewrite, as the old version depends on the removed Qt 5 WebEngine"; # Added 2026-04-26
-   glxinfo = throw "'glxinfo' has been renamed to/replaced by 'mesa-demos'"; # Converted to throw 2025-10-27
-   gmnisrv = throw "'gmnisrv' has been removed due to lack of maintenance upstream"; # Added 2025-06-07
-   gmu = throw "'gmu' has been removed as it was broken and unmaintained in Nixpkgs"; # Added 2026-04-04
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ec64347056a..9d1043ce0185 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3475,10 +3475,6 @@ with pkgs;
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ae8183aec273..4005ae4e0701 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -428,6 +428,7 @@ mapAliases {
+   pyownet = throw "pyownet was removed because Home Assistant switched to aio-ownet"; # added 2025-10-31
+   pypcap = throw "pypcap has been removed because it is broken and unmaintained upstream."; # added 2025-06-18
+   pyqldb = throw "pyqldb has been removed, because the underlying service is reaching end of support"; # added 2025-07-30
++  pyqt5-stubs = throw "'pyqt5-stubs' has been removed as it was unused and depended on vulnerable qt5 webengine"; # Added 2026-01-15
+   pyqt5_sip = throw "'pyqt5_sip' has been renamed to/replaced by 'pyqt5-sip'"; # Converted to throw 2025-10-29
+   pyqt5_with_qtmultimedia = throw "'pyqt5_with_qtmultimedia' has been renamed to/replaced by 'pyqt5-multimedia'"; # Converted to throw 2025-10-29
+   pyqt5_with_qtwebkit = throw "'pyqt5_with_qtwebkit' has been renamed to/replaced by 'pyqt5-webkit'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d66783552dc8..3432fc11befd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14734,8 +14734,6 @@ self: super: with self; {
+     inherit (pkgs) mesa;
+   };
  
-   inherit (openconnectPackages) openconnect openconnect_openssl;
- 
--  globalprotect-openconnect =
--    libsForQt5.callPackage ../tools/networking/globalprotect-openconnect
--      { };
+-  pyqt5-stubs = callPackage ../development/python-modules/pyqt5-stubs { };
 -
-   buildWasmBindgenCli = callPackage ../build-support/wasm-bindgen-cli { };
- 
-   woodpecker-agent = callPackage ../development/tools/continuous-integration/woodpecker/agent.nix { };
+   # `pyqt5-webkit` should not be used by python libraries in
+   # pkgs/development/python-modules/*. Putting this attribute in
+   # `propagatedBuildInputs` may cause collisions.
