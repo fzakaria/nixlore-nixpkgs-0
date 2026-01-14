@@ -1,127 +1,241 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/37] psi: drop
-Date: Wed, 14 Jan 2026 23:21:42 +0000
-Message-ID: <480196.patch.7ed9218538c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/37] semantik: drop
+Date: Wed, 14 Jan 2026 23:21:43 +0000
+Message-ID: <480196.patch.00a14d17f507@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/7ed9218538c231557b20778c274c3bcb2b04f1c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/00a14d17f5073358181a989acbb5618d33b8a062
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/psi/default.nix        | 55 -------------------
- .../psi/fix-cmake-hunspell-1.7.patch          | 12 ----
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 1 insertion(+), 69 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/psi/default.nix
- delete mode 100644 pkgs/applications/networking/instant-messengers/psi/fix-cmake-hunspell-1.7.patch
+ pkgs/applications/office/semantik/default.nix | 102 ------------------
+ pkgs/applications/office/semantik/qt5.patch   |  79 --------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 -
+ 4 files changed, 1 insertion(+), 183 deletions(-)
+ delete mode 100644 pkgs/applications/office/semantik/default.nix
+ delete mode 100644 pkgs/applications/office/semantik/qt5.patch
 
-diff --git a/pkgs/applications/networking/instant-messengers/psi/default.nix b/pkgs/applications/networking/instant-messengers/psi/default.nix
+diff --git a/pkgs/applications/office/semantik/default.nix b/pkgs/applications/office/semantik/default.nix
 deleted file mode 100644
-index 3b6d1ddab889..000000000000
---- a/pkgs/applications/networking/instant-messengers/psi/default.nix
+index f3c0260ed765..000000000000
+--- a/pkgs/applications/office/semantik/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,102 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
+-  fetchFromGitLab,
+-  wafHook,
+-  pkg-config,
 -  cmake,
--  qtbase,
 -  wrapQtAppsHook,
--  qtmultimedia,
--  qtx11extras,
--  qttools,
+-  qtbase,
+-  python3,
 -  qtwebengine,
--  libidn,
--  qca-qt5,
--  libxscrnsaver,
--  hunspell,
+-  qtsvg,
+-  ncurses6,
+-  kio,
+-  kauth,
+-  kiconthemes,
+-  kconfigwidgets,
+-  kxmlgui,
+-  kcoreaddons,
+-  kconfig,
+-  kwidgetsaddons,
+-  ki18n,
+-  sonnet,
+-  kdelibs4support,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "psi";
--  version = "1.5";
--  src = fetchFromGitHub {
--    owner = "psi-im";
--    repo = "psi";
--    rev = version;
--    sha256 = "hXDZODHl14kimRlMQ1XjISQ2kk9NS78axVN3U21wkuM=";
--    fetchSubmodules = true;
+-  pname = "semantik";
+-  version = "1.2.10";
+-
+-  src = fetchFromGitLab {
+-    owner = "ita1024";
+-    repo = "semantik";
+-    rev = "semantik-${version}";
+-    hash = "sha256-qJ6MGxnxXcibF2qXZ2w7Ey/aBIEIx8Gg0dM2PnCl09Y=";
 -  };
+-
 -  patches = [
--    ./fix-cmake-hunspell-1.7.patch
+-    ./qt5.patch
 -  ];
+-
+-  postPatch = ''
+-    echo "${lib.getDev qtwebengine}"
+-    substituteInPlace wscript \
+-      --replace @Qt5Base_dev@ "${lib.getDev qtbase}" \
+-      --replace @KF5KIOCore_dev@ "${lib.getDev kio}" \
+-      --replace @KF5Auth_dev@ "${lib.getDev kauth}" \
+-      --replace @KF5IconThemes_dev@ "${lib.getDev kiconthemes}" \
+-      --replace @KF5ConfigWidgets_dev@ "${lib.getDev kconfigwidgets}" \
+-      --replace @KF5XmlGui_dev@ "${lib.getDev kxmlgui}" \
+-      --replace @KF5CoreAddons_dev@ "${lib.getDev kcoreaddons}" \
+-      --replace @KF5Config_dev@ "${lib.getDev kconfig}" \
+-      --replace @KF5WidgetsAddons_dev@ "${lib.getDev kwidgetsaddons}" \
+-      --replace @KF5I18n_dev@ "${lib.getDev ki18n}" \
+-      --replace @KF5SonnetUi_dev@ "${lib.getDev sonnet}" \
+-      --replace @Qt5Svg@ "${qtsvg}" \
+-      --replace @Qt5Svg_dev@ "${lib.getDev qtsvg}" \
+-      --replace @Qt5WebEngine@ "${qtwebengine}" \
+-      --replace @Qt5WebEngine_dev@ "${lib.getDev qtwebengine}" \
+-      --replace /usr/include/KF5/KDELibs4Support "${lib.getDev kdelibs4support}/include/KF5/KDELibs4Support"
+-  '';
+-
 -  nativeBuildInputs = [
+-    (lib.getDev qtsvg)
+-    (lib.getLib qtsvg)
+-    python3
+-    pkg-config
+-    wafHook
 -    cmake
--    qttools
 -    wrapQtAppsHook
 -  ];
+-
 -  buildInputs = [
 -    qtbase
--    qtmultimedia
--    qtx11extras
 -    qtwebengine
--    libidn
--    qca-qt5
--    libxscrnsaver
--    hunspell
+-    qtsvg
+-    ncurses6
+-    kio
+-    kauth
+-    kiconthemes
+-    kconfigwidgets
+-    kxmlgui
+-    kcoreaddons
+-    kconfig
+-    kwidgetsaddons
+-    ki18n
+-    sonnet
+-    kdelibs4support
+-  ];
+-
+-  wafConfigureFlags = [
+-    "--qtlibs=${lib.getLib qtbase}/lib"
 -  ];
 -
 -  meta = {
--    homepage = "https://psi-im.org";
--    description = "XMPP (Jabber) client";
--    mainProgram = "psi";
--    maintainers = [ lib.maintainers.raskin ];
--    license = lib.licenses.gpl2;
+-    description = "Mind-mapping application for KDE";
+-    license = lib.licenses.mit;
+-    homepage = "https://waf.io/semantik.html";
 -    platforms = lib.platforms.linux;
+-    mainProgram = "semantik";
 -  };
 -}
-diff --git a/pkgs/applications/networking/instant-messengers/psi/fix-cmake-hunspell-1.7.patch b/pkgs/applications/networking/instant-messengers/psi/fix-cmake-hunspell-1.7.patch
+diff --git a/pkgs/applications/office/semantik/qt5.patch b/pkgs/applications/office/semantik/qt5.patch
 deleted file mode 100644
-index 7d5711a6f2bc..000000000000
---- a/pkgs/applications/networking/instant-messengers/psi/fix-cmake-hunspell-1.7.patch
+index c5d5f3f1306f..000000000000
+--- a/pkgs/applications/office/semantik/qt5.patch
 +++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/cmake/modules/FindHunspell.cmake b/cmake/modules/FindHunspell.cmake
--index a2d180b3..3a5aef3a 100644
----- a/cmake/modules/FindHunspell.cmake
--+++ b/cmake/modules/FindHunspell.cmake
--@@ -64,6 +64,7 @@ set(HUNSPELL_NAMES
-- 	hunspell-1.4
-- 	hunspell-1.5
-- 	hunspell-1.6
--+	hunspell-1.7
-- 	libhunspell${d}
-- )
-- find_library(
+@@ -1,79 +0,0 @@
+-diff --color -ur a/wscript b/wscript
+---- a/wscript	2020-08-17 19:49:43.389864343 +0200
+-+++ b/wscript	2020-08-18 00:22:51.172556519 +0200
+-@@ -149,6 +149,26 @@
+- 	if not conf.env.QT_LRELEASE: conf.fatal('Semantik requires the program lrelease (from the Qt linguist package? - compilation only)')
+- 	conf.find_program('python3', var='PYTHON')
+- 	conf.load('python')
+-+	conf.env.HAVE_QT5SVG = 1
+-+	conf.env.DEFINES_QT5SVG = [ 'QT_SVG_LIB' ]
+-+	conf.env.INCLUDES_QT5SVG = [ '@Qt5Svg_dev@/include/QtSvg' ]
+-+	conf.env.LIBPATH_QT5SVG = '@Qt5Svg@/lib'
+-+	conf.env.LIB_QT5SVG = [ 'Qt5Svg', 'Qt5Core', 'Qt5Gui', 'Qt5Widgets' ]
+-+	conf.env.HAVE_QT5WEBENGINEWIDGETS = 1
+-+	conf.env.DEFINES_QT5WEBENGINEWIDGETS = [ 'QT_WEBENGINEWIDGETS_LIB' ]
+-+	conf.env.INCLUDES_QT5WEBENGINEWIDGETS = [ '@Qt5WebEngine_dev@/include/QtWebEngineWidgets' ]
+-+	conf.env.LIBPATH_QT5WEBENGINEWIDGETS = '@Qt5WebEngine@/lib'
+-+	conf.env.LIB_QT5WEBENGINEWIDGETS = [
+-+		'Qt5WebEngineWidgets',
+-+		'Qt5Core',
+-+		'Qt5Gui',
+-+		'Qt5WebEngineCore',
+-+		'Qt5Widgets',
+-+		'Qt5Network',
+-+		'Qt5Quick',
+-+		'Qt5PrintSupport'
+-+	]
+-+	print("conf.env.LIB_QT5SVG : ",conf.env)
+- 	if not conf.env.LIB_QT5SVG: conf.fatal('Could not find Qt5Svg - Semantik requires Qt >= 5')
+- 	if not conf.env.LIB_QT5WEBENGINEWIDGETS: conf.fatal('Could not find Qt5WebEngineWidgets - check `pkg-config --libs Qt5WebEngineWidgets`')
+- 	if not conf.env.LIB_QT5DBUS: conf.fatal('Install Qt Dbus')
+-@@ -186,7 +206,11 @@
+- 		raise ValueError('Could not find QT_HOST_DATA')
+- 
+- 	specpath = conf.cmd_and_log(conf.env.QMAKE + ['-query', 'QMAKE_SPEC'], quiet=0, stdout=True)
+-+	path = "@Qt5Base_dev@"
+-+	print("\n\n[log] specpath = ",specpath,"\n")
+-+	print("\n\n[log] path = ",path,"\n")
+- 	specpath = os.path.join(path, 'mkspecs', specpath.strip())
+-+	print("\n\n[log] specpath = ",specpath,"\n")
+- 	if not os.path.exists(specpath):
+- 		raise ValueError('No spec path, cannot build')
+- 
+-@@ -196,17 +220,29 @@
+- 
+- 	conf.env.append_value('INCLUDES_KDECORE', specpath)
+- 
+--	libs = ['KF5KIOCore', 'KF5Auth', 'KF5KIOWidgets',
+--		'KF5IconThemes', 'KF5ConfigWidgets', 'KF5XmlGui',
+--		'KF5CoreAddons', 'KF5ConfigGui', 'KF5ConfigCore',
+--		'KF5WidgetsAddons', 'KF5I18n', 'KF5SonnetUi', 'KF5AuthCore']
+-+	libs = {
+-+            'KF5KIOCore': '@KF5KIOCore_dev@',
+-+            'KF5Auth': '@KF5Auth_dev@',
+-+            'KF5KIOWidgets': '@KF5KIOCore_dev@',
+-+            'KF5IconThemes': '@KF5IconThemes_dev@',
+-+            'KF5ConfigWidgets': '@KF5ConfigWidgets_dev@',
+-+            'KF5XmlGui': '@KF5XmlGui_dev@',
+-+            'KF5CoreAddons': '@KF5CoreAddons_dev@',
+-+            'KF5ConfigGui': '@KF5Config_dev@',
+-+            'KF5ConfigCore': '@KF5Config_dev@',
+-+            'KF5WidgetsAddons': '@KF5WidgetsAddons_dev@',
+-+            'KF5I18n': '@KF5I18n_dev@',
+-+            'KF5SonnetUi': '@KF5SonnetUi_dev@',
+-+            'KF5AuthCore': '@KF5Auth_dev@',
+-+        }
+- 
+--	for lib in libs:
+-+	for lib,mkspec_path in libs.items():
+-+		print("[log] mkspec : ", mkspec_path)
+- 		name = lib[3:]
+- 		if not name.startswith('K') and name != 'SonnetUi':
+- 			name = 'K' + name
+--
+--		p = '%s/qt_%s.pri' % (path, name)
+-+		p = '%s/qt_%s.pri' % (mkspec_path+"/mkspecs/modules", name)
+-+		print("[log] path :",path,", name : ",name)
+- 		try:
+- 			code = Utils.readf(p)
+- 		except EnvironmentError:
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b185767d25cf..677f85857f6c 100644
+index 677f85857f6c..a8cab77119af 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1701,6 +1701,7 @@ mapAliases {
-   protonvpn-gui = warnAlias "'protonvpn-gui' has been renamed to/replaced by 'proton-vpn'" proton-vpn; # Added 2026-02-23
-   proxmark3-rrg = throw "'proxmark3-rrg' has been renamed to/replaced by 'proxmark3'"; # Converted to throw 2025-10-27
-   pscid = throw "'pscid' has been removed because it was unmaintained upstream"; # Added 2025-12-12
-+  psi = throw "'psi' has been removed as it depended on EOL qt5 webengine. Consider moving to psi-plus, a somewhat more maintained fork."; # Added 2026-04-15
-   pulp = throw "'pulp' has been removed because it was unmaintained upstream"; # Added 2025-12-12
-   purescript-psa = throw "'purescript-psa' has been removed because it was unmaintained within nixpkgs"; # Added 2025-12-12
-   purple-discord = throw "'purple-discord' has been renamed to/replaced by 'pidginPackages.purple-discord'"; # Converted to throw 2025-10-27
+@@ -1824,6 +1824,7 @@ mapAliases {
+   SDL2_classic_ttf = throw "'SDL2_classic_ttf' has been removed as part of the deprecation of 'SDL2_classic'. Consider upgrading to 'SDL2_ttf' built with 'sdl2-compat'."; # Added 2025-05-20
+   seafile-server = throw "'seafile-server' has been removed as it is unmaintained"; # Added 2025-08-21
+   seahub = throw "'seahub' has been removed as it is unmaintained"; # Added 2025-08-21
++  semantik = throw "'semantik' has been removed as it depended on EOL qt5 webengine"; # Added 2026-04-17
+   semiphemeral = throw "'semiphemeral' has been removed as it is archived upstream"; # Added 2025-11-06
+   sequoia = throw "'sequoia' has been renamed to/replaced by 'sequoia-sq'"; # Converted to throw 2025-10-27
+   sequoia-sqop = sequoia-sop; # Added 2026-01-23
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c2a3fa8cd27..a2d1743877de 100644
+index a2d1743877de..f9b4e0066152 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10126,8 +10126,6 @@ with pkgs;
-     // (config.profanity or { })
-   );
+@@ -5919,8 +5919,6 @@ with pkgs;
  
--  psi = libsForQt5.callPackage ../applications/networking/instant-messengers/psi { };
+   seer = libsForQt5.callPackage ../development/tools/misc/seer { };
+ 
+-  semantik = libsForQt5.callPackage ../applications/office/semantik { };
 -
-   pulseview = libsForQt5.callPackage ../applications/science/electronics/pulseview { };
- 
-   puredata-with-plugins =
+   sbt = callPackage ../development/tools/build-managers/sbt { };
+   sbt-with-scala-native = callPackage ../development/tools/build-managers/sbt/scala-native.nix { };
+   simpleBuildTool = sbt;
