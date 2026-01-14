@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clifm: 1.27 -> 1.27.1
-Date: Wed, 14 Jan 2026 17:28:45 +0000
-Message-ID: <480097.patch.5561b251ed76@nixpkgs.nixlore.dev>
-In-Reply-To: <480097@nixpkgs.nixlore.dev>
-References: <480097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn: remove dependency on Microsoft.WindowsDesktop.App.Ref
+Date: Wed, 14 Jan 2026 17:28:54 +0000
+Message-ID: <480086.c3750710790@nixpkgs.nixlore.dev>
+In-Reply-To: <480086@nixpkgs.nixlore.dev>
+References: <480086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480097/commits/5561b251ed76ef1de78415ebfa01f107b098126f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480086#issuecomment-3750710790
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clifm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clifm/package.nix b/pkgs/by-name/cl/clifm/package.nix
-index 6bb30dcf36ce..2b10ccae3d62 100644
---- a/pkgs/by-name/cl/clifm/package.nix
-+++ b/pkgs/by-name/cl/clifm/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clifm";
--  version = "1.27";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "leo-arch";
-     repo = "clifm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LfAXdFFaFldJ36QiBotGrSrdePY1Zc3IIQVOe9FszH0=";
-+    hash = "sha256-dzbrKxXp+Vay7aT0KeDGP76uOgFibN7w7+RUEQF+S38=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480086`
+Commit: [`263f7986263c195d19d4c057d5cf63fde13c9d8f`](https://github.com/NixOS/nixpkgs/commit/263f7986263c195d19d4c057d5cf63fde13c9d8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/263f7986263c195d19d4c057d5cf63fde13c9d8f..pull/480086/head))
+Merge: [`ecaa10c75288bfd0efead0c4b3ba8ea304fa32ff`](https://github.com/NixOS/nixpkgs/commit/ecaa10c75288bfd0efead0c4b3ba8ea304fa32ff)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/21002259197
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- eddie
+- msbuild
+- networkminer
+- roslyn
+- spotlight-downloader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- eddie
+- msbuild
+- networkminer
+- roslyn
+- spotlight-downloader
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- msbuild
+- roslyn
+- spotlight-downloader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- msbuild
+- roslyn
+- spotlight-downloader
