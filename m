@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pdns-recursor: 5.2.6 -> 5.2.7
-Date: Wed, 14 Jan 2026 06:28:27 +0000
-Message-ID: <479945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 5.2.6 -> 5.2.7
+Date: Wed, 14 Jan 2026 06:28:28 +0000
+Message-ID: <479945.patch.42bb4a06d4a0@nixpkgs.nixlore.dev>
+In-Reply-To: <479945@nixpkgs.nixlore.dev>
+References: <479945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479945/commits/42bb4a06d4a01d3dbfca9a19a9daef7cb7560374
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479855.
+Fixes CVE-2025-59030.
+https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-2025-08.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Changes:
+https://doc.powerdns.com/recursor/changelog/5.2.html#change-5.2.7
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Fixes #479846
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f4cf3fc15536fdc273350b98ad8f4289f32512d2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/479945
-base-commit: b4499d85c97ac4a965715d18ee3cbd194c334e65
+ pkgs/by-name/pd/pdns-recursor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
+index 30bdb7190cad..7ea8528413d4 100644
+--- a/pkgs/by-name/pd/pdns-recursor/package.nix
++++ b/pkgs/by-name/pd/pdns-recursor/package.nix
+@@ -20,11 +20,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns-recursor";
+-  version = "5.2.6";
++  version = "5.2.7";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-INt/KcULGvsensXF6LIZ0RKtrPK4rPPaQW/yR+JaxAc=";
++    hash = "sha256-s7/I2M5uL94I71fMYLKl+JcOPn0TnVn74oaIKnYmObE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
