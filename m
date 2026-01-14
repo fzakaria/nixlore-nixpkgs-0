@@ -1,42 +1,17 @@
-From: "Philippe Loctaux" <p@philippeloctaux.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-typify: 0.1.0 -> 0.5.0
-Date: Wed, 14 Jan 2026 23:48:27 +0000
-Message-ID: <480203.patch.f51d5440fc46@nixpkgs.nixlore.dev>
-In-Reply-To: <480203@nixpkgs.nixlore.dev>
-References: <480203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua.pkgs.cqueues: fix cross compilation
+Date: Wed, 14 Jan 2026 23:49:59 +0000
+Message-ID: <480192.r3663335348@nixpkgs.nixlore.dev>
+In-Reply-To: <480192@nixpkgs.nixlore.dev>
+References: <480192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480203/commits/f51d5440fc463e8d128c900a1a024d8643f3072c
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480192#pullrequestreview-3663335348
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-typify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cargo-typify/package.nix b/pkgs/by-name/ca/cargo-typify/package.nix
-index f9a4b7e46cda..653594014592 100644
---- a/pkgs/by-name/ca/cargo-typify/package.nix
-+++ b/pkgs/by-name/ca/cargo-typify/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-typify";
--  version = "0.1.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxidecomputer";
-     repo = "typify";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vokhWIY5iikTyADrqxp6DIq+tJ+xdFPebDFTddJnstA=";
-+    hash = "sha256-czVxvsRhKnNnvPmONF+pTzZG1tizfCCbThgPhaI8TLo=";
-   };
- 
--  cargoHash = "sha256-1qxWFyA9xCnyDES27uj7gDc5Nf6qdikNkpuf/DP/NAU=";
-+  cargoHash = "sha256-7z/gWIl2HqEkpRcWXZv6QQmLdJVJQfY7VCVP2ik5Mps=";
- 
-   nativeBuildInputs = [
-     rustfmt
+Reviewed-by: teto <teto@users.noreply.github.com>
