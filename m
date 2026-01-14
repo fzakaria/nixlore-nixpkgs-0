@@ -1,53 +1,68 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roslyn: remove dependency on Microsoft.WindowsDesktop.App.Ref
-Date: Wed, 14 Jan 2026 16:45:00 +0000
-Message-ID: <480086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roslyn: remove dependency on Microsoft.WindowsDesktop.App.Ref
+Date: Wed, 14 Jan 2026 16:45:01 +0000
+Message-ID: <480086.patch.263f7986263c@nixpkgs.nixlore.dev>
+In-Reply-To: <480086@nixpkgs.nixlore.dev>
+References: <480086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480086/commits/263f7986263c195d19d4c057d5cf63fde13c9d8f
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ro/roslyn/deps.json   | 12 ------------
+ pkgs/by-name/ro/roslyn/package.nix |  8 +++++++-
+ 2 files changed, 7 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480086
-base-commit: 1186befff80022d4a89a0b831ed4f9bfd7d5a31b
+diff --git a/pkgs/by-name/ro/roslyn/deps.json b/pkgs/by-name/ro/roslyn/deps.json
+index 029e5361d178..af798de0b9a9 100644
+--- a/pkgs/by-name/ro/roslyn/deps.json
++++ b/pkgs/by-name/ro/roslyn/deps.json
+@@ -155,18 +155,6 @@
+     "hash": "sha256-pfhN5HDSWbo6hmlSnCVWvnkYTqSjs8PNtSyHCEEtUjI=",
+     "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/microsoft.visualstudio.threading.analyzers/17.13.2/microsoft.visualstudio.threading.analyzers.17.13.2.nupkg"
+   },
+-  {
+-    "pname": "Microsoft.WindowsDesktop.App.Ref",
+-    "version": "8.0.22",
+-    "hash": "sha256-F8DQPfK1IiD8+H8A85QSBHhzJIo1fmAXwXaSge7EhBE=",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/microsoft.windowsdesktop.app.ref/8.0.22/microsoft.windowsdesktop.app.ref.8.0.22.nupkg"
+-  },
+-  {
+-    "pname": "Microsoft.WindowsDesktop.App.Ref",
+-    "version": "9.0.11",
+-    "hash": "sha256-i9M6vgo3DOA04FzxnWIjleUySW7Wy7d5elyUp6tI5OY=",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/microsoft.windowsdesktop.app.ref/9.0.11/microsoft.windowsdesktop.app.ref.9.0.11.nupkg"
+-  },
+   {
+     "pname": "NETStandard.Library",
+     "version": "2.0.3",
+diff --git a/pkgs/by-name/ro/roslyn/package.nix b/pkgs/by-name/ro/roslyn/package.nix
+index f4cb2dce61ba..ff882e15ee4d 100644
+--- a/pkgs/by-name/ro/roslyn/package.nix
++++ b/pkgs/by-name/ro/roslyn/package.nix
+@@ -47,6 +47,11 @@ buildDotnetModule rec {
+       --replace-fail "patch" "latestFeature"
+   '';
+ 
++  dotnetFlags = [
++    # this removes the Microsoft.WindowsDesktop.App.Ref dependency
++    "-p:EnableWindowsTargeting=false"
++  ];
++
+   buildPhase = ''
+     runHook preBuild
+ 
+@@ -54,7 +59,8 @@ buildDotnetModule rec {
+       -p:Configuration=Release \
+       -p:RepositoryUrl="${meta.homepage}" \
+       -p:RepositoryCommit="v${version}" \
+-      src/NuGet/Microsoft.Net.Compilers.Toolset/Framework/Microsoft.Net.Compilers.Toolset.Framework.Package.csproj
++      $dotnetFlags \
++      $dotnetProjectFiles
+ 
+     runHook postBuild
+   '';
