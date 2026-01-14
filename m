@@ -1,51 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdelay: 1.0.5 -> 1.0.6
-Date: Wed, 14 Jan 2026 00:33:02 +0000
-Message-ID: <479873.c3747149281@nixpkgs.nixlore.dev>
-In-Reply-To: <479873@nixpkgs.nixlore.dev>
-References: <479873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] q4wine: migrate to by-name, modernize
+Date: Wed, 14 Jan 2026 00:34:00 +0000
+Message-ID: <479881.r3658412563@nixpkgs.nixlore.dev>
+In-Reply-To: <479881@nixpkgs.nixlore.dev>
+References: <479881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479873#issuecomment-3747149281
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479881#pullrequestreview-3658412563
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This PR migrates the `q4wine` package to the new `by-name` directory structure and modernizes its Qt dependencies by switching from individual Qt packages to the `kdePackages` set. This refactoring aligns the package with current Nixpkgs best practices for KDE/Qt applications.
 
-Command: `nixpkgs-review pr 479873`
-Commit: [`fb0e4882e3b02aed4390271bcb0ae9952489ba8a`](https://github.com/NixOS/nixpkgs/commit/fb0e4882e3b02aed4390271bcb0ae9952489ba8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb0e4882e3b02aed4390271bcb0ae9952489ba8a..pull/479873/head))
-Merge: [`8de029d5c8f338df55a81c1e60ac099f78310a7f`](https://github.com/NixOS/nixpkgs/commit/8de029d5c8f338df55a81c1e60ac099f78310a7f)
+**Changes:**
+- Migrated package from `pkgs/applications/misc/q4wine/default.nix` to `pkgs/by-name/q4/q4wine/package.nix`
+- Updated Qt dependencies to use `kdePackages` instead of individual Qt packages
+- Modernized `stdenv.mkDerivation` to use the lambda-style `finalAttrs` pattern
+- Updated `fetchFromGitHub` to use `tag` instead of `rev` and `hash` instead of `sha256`
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20977365766
+### Reviewed changes
 
----
-### `x86_64-linux`
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
 
-  :white_check_mark: 1 package built:
-
-- qdelay
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qdelay
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removed old q4wine registration as it's now auto-discovered via by-name |
+| pkgs/by-name/q4/q4wine/package.nix | Migrated and modernized package definition with kdePackages and finalAttrs pattern |
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
-
-- qdelay
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- qdelay
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
