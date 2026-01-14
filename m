@@ -1,28 +1,39 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] python2Packages: nuke down to 4 packages
-Date: Wed, 14 Jan 2026 23:49:50 +0000
-Message-ID: <479971.rc2692468483@nixpkgs.nixlore.dev>
-In-Reply-To: <479971.rc2692435703@nixpkgs.nixlore.dev>
-References: <479971@nixpkgs.nixlore.dev> <479971.rc2692435703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-js: use nodejs-slim_24
+Date: Wed, 14 Jan 2026 23:57:50 +0000
+Message-ID: <479838.c3752242434@nixpkgs.nixlore.dev>
+In-Reply-To: <479838@nixpkgs.nixlore.dev>
+References: <479838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971#discussion_r2692468483
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479838#issuecomment-3752242434
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-> @@ -47,11 +47,7 @@ with super;
-> [...]
->    pluggy = callPackage ../development/python2-modules/pluggy { };
->  
-> -  pycairo = callPackage ../development/python2-modules/pycairo {
-> -    inherit (pkgs.buildPackages) meson;
-> -  };
-> -
-> -  pyparsing = callPackage ../development/python2-modules/pyparsing { };
-> +  pyparsing = disabled super.pyparsing;
+## `nixpkgs-review` result
 
-Oh I'm guessing because we don't have scoped aliases to python2 and python3 separately, so a throw would disallow using the python3 version.
-Edit: I'm just reading the matrix discussion and found out the reason, feel free to ignore most of the nits if the whole python2 packages is going to be throwing.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479838`
+Commit: [`d74ed6fa92551c997f134f889cf650a6bf6aed6d`](https://github.com/NixOS/nixpkgs/commit/d74ed6fa92551c997f134f889cf650a6bf6aed6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d74ed6fa92551c997f134f889cf650a6bf6aed6d..pull/479838/head))
+Merge: [`b5a7490c47806937c85672abf710b7776c0881fa`](https://github.com/NixOS/nixpkgs/commit/b5a7490c47806937c85672abf710b7776c0881fa)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21014211006
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
