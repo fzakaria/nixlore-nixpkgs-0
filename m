@@ -1,15 +1,15 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.anki-draw: init at v1.2.2
-Date: Wed, 14 Jan 2026 20:55:26 +0000
-Message-ID: <479716.r3662591510@nixpkgs.nixlore.dev>
-In-Reply-To: <479716@nixpkgs.nixlore.dev>
-References: <479716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manim-slides: 5.5.2 -> 5.5.3
+Date: Wed, 14 Jan 2026 20:55:44 +0000
+Message-ID: <479891.merged.1768424144@nixpkgs.nixlore.dev>
+In-Reply-To: <479891@nixpkgs.nixlore.dev>
+References: <479891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479716#pullrequestreview-3662591510
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479891
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `anki-draw` is fine, though `ankidraw` probably follows https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming a bit better.
+Merged into master as bae8771a5327e672b79158122e3263c5279db2e7.
