@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-12-25 -> 0-unstable-2026-01-07
-Date: Tue, 13 Jan 2026 08:02:27 +0000
-Message-ID: <476080.merged.1768291347@nixpkgs.nixlore.dev>
-In-Reply-To: <476080@nixpkgs.nixlore.dev>
-References: <476080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dylib: init at 3.0.1
+Date: Wed, 14 Jan 2026 00:21:34 +0000
+Message-ID: <476097.c3747124334@nixpkgs.nixlore.dev>
+In-Reply-To: <476097@nixpkgs.nixlore.dev>
+References: <476097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476080
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476097#issuecomment-3747124334
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48fb73b7a2fea80140667a1a6043e17abe9d889.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6273
