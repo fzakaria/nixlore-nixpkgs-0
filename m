@@ -1,67 +1,87 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] python2Packages.filelock: drop
-Date: Wed, 14 Jan 2026 08:37:42 +0000
-Message-ID: <479971.patch.123a63462926@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] python2Packages.coverage: drop
+Date: Wed, 14 Jan 2026 08:37:43 +0000
+Message-ID: <479971.patch.619374137170@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/123a63462926edb13153c90e74bef89492421727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/61937413717028a2521f4db441a505a76210537e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/filelock/default.nix      | 28 -------------------
+ .../python2-modules/coverage/default.nix      | 27 -------------------
+ .../python2-modules/hypothesis/default.nix    |  2 --
  pkgs/top-level/python2-packages.nix           |  2 +-
- 2 files changed, 1 insertion(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/filelock/default.nix
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/coverage/default.nix
 
-diff --git a/pkgs/development/python2-modules/filelock/default.nix b/pkgs/development/python2-modules/filelock/default.nix
+diff --git a/pkgs/development/python2-modules/coverage/default.nix b/pkgs/development/python2-modules/coverage/default.nix
 deleted file mode 100644
-index 8f6358ffd654..000000000000
---- a/pkgs/development/python2-modules/filelock/default.nix
+index 7bf3247d8768..000000000000
+--- a/pkgs/development/python2-modules/coverage/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
+@@ -1,27 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  setuptools-scm,
+-  mock,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "filelock";
--  version = "3.2.1";
+-  pname = "coverage";
+-  version = "5.5";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "1qry67zv2pmz8px6wdfbjqv75nmryy2ac7asqgs6q6db2722kpcw";
+-    sha256 = "ebe78fe9a0e874362175b02371bdfbee64d8edc42a044253ddf4ee7d3c15212c";
 -  };
 -
--  nativeBuildInputs = [
--    setuptools-scm
--  ];
+-  # No tests in archive
+-  doCheck = false;
+-  nativeCheckInputs = [ mock ];
 -
 -  meta = {
--    homepage = "https://github.com/benediktschmitt/py-filelock";
--    description = "Platform independent file lock for Python";
--    license = lib.licenses.unlicense;
--    maintainers = with lib.maintainers; [ henkkalkwater ];
+-    description = "Code coverage measurement for python";
+-    homepage = "https://coverage.readthedocs.io/";
+-    license = lib.licenses.bsd3;
 -  };
 -}
+diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
+index 70fe9682b824..89331389b4d5 100644
+--- a/pkgs/development/python2-modules/hypothesis/default.nix
++++ b/pkgs/development/python2-modules/hypothesis/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   attrs,
+-  coverage,
+   pexpect,
+   doCheck ? true,
+   pytest,
+@@ -34,7 +33,6 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     attrs
+-    coverage
+     sortedcontainers
+   ];
+ 
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index f6a1d61337a8..eaa91cdda3d2 100644
+index eaa91cdda3d2..41f4914c7421 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -23,7 +23,7 @@ with super;
+@@ -21,7 +21,7 @@ with super;
  
-   coverage = callPackage ../development/python2-modules/coverage { };
+   contextlib2 = callPackage ../development/python2-modules/contextlib2 { };
  
--  filelock = callPackage ../development/python2-modules/filelock { };
-+  filelock = disabled super.filelock;
+-  coverage = callPackage ../development/python2-modules/coverage { };
++  coverage = disabled super.coverage;
  
-   hypothesis = callPackage ../development/python2-modules/hypothesis { };
+   filelock = disabled super.filelock;
  
