@@ -1,53 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] noise-repellent: 0.2.3 -> 0.2.5
-Date: Wed, 14 Jan 2026 21:05:50 +0000
-Message-ID: <480161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libspecbleach: 0.1.6 -> 0.2.0
+Date: Wed, 14 Jan 2026 21:05:51 +0000
+Message-ID: <480161.patch.8fe896baa691@nixpkgs.nixlore.dev>
+In-Reply-To: <480161@nixpkgs.nixlore.dev>
+References: <480161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480161/commits/8fe896baa6914274f16c7b8d9858e0d587e600c5
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libspecbleach/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480161
-base-commit: 836185cdfa6958684c3dc7443a757baaa38ccb07
+diff --git a/pkgs/by-name/li/libspecbleach/package.nix b/pkgs/by-name/li/libspecbleach/package.nix
+index 1b0eca73d4a5..f3b3bb6d9042 100644
+--- a/pkgs/by-name/li/libspecbleach/package.nix
++++ b/pkgs/by-name/li/libspecbleach/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libspecbleach";
+-  version = "0.1.6";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lucianodato";
+     repo = "libspecbleach";
+     rev = "v${version}";
+-    sha256 = "sha256-Tw5nrGVAeoiMH00efJwcU+QLmKDZZTXHQPSV9x789TM=";
++    sha256 = "sha256-s8eHryJfLz63m08O7l3r2iXOAgFqiuVTEcD774C3iXE=";
+   };
+ 
+   nativeBuildInputs = [
