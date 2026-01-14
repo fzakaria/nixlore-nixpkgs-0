@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: 4.57.0 -> 4.59.1
-Date: Wed, 14 Jan 2026 10:33:43 +0000
-Message-ID: <479995.patch.73472882444e@nixpkgs.nixlore.dev>
-In-Reply-To: <479995@nixpkgs.nixlore.dev>
-References: <479995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: remove superfluous pythonOlder "3.7"
+Date: Wed, 14 Jan 2026 10:34:52 +0000
+Message-ID: <479981.rc2689884764@nixpkgs.nixlore.dev>
+In-Reply-To: <479981.rc2689735554@nixpkgs.nixlore.dev>
+References: <479981@nixpkgs.nixlore.dev> <479981.rc2689735554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479995/commits/73472882444e079024ae4bd868cb7979d20546b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981#discussion_r2689884764
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrangler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+> @@ -20,10 +19,6 @@ buildPythonPackage rec {
+>      hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
+>    };
+>  
+> -  preConfigure = lib.optionalString (pythonOlder "3.7") ''
+> -    substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
+> -  '';
+> -
 
-diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-index 42b3c7126a25..5412f422bfef 100644
---- a/pkgs/by-name/wr/wrangler/package.nix
-+++ b/pkgs/by-name/wr/wrangler/package.nix
-@@ -19,13 +19,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wrangler";
--  version = "4.57.0";
-+  version = "4.59.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "workers-sdk";
-     rev = "wrangler@${finalAttrs.version}";
--    hash = "sha256-tAQZcHNMYK+onIei54GQuiM9R/NLYnQThpI8bLARwCw=";
-+    hash = "sha256-Pd9kc7OEg9mGRqonxvilPLTjjgZ2RXKbWx8kSGRE3Ik=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 2;
--    hash = "sha256-VHi11z0ykHuEzdUnUchvu6ZXYghRS1T81UsZENn8f6c=";
-+    hash = "sha256-8yelX0ZY7OGXxwhO3RC0jany9ItTRFQJ4iwwQgVnCvk=";
-   };
-   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
-   postPatch = ''
+Why not target staging, at least with this one commit?
