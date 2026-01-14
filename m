@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docbook_xml_dtd_{412; 42; 43; 44; 45}
-Date: Wed, 14 Jan 2026 20:32:15 +0000
-Message-ID: <477815.closed.1768422735@nixpkgs.nixlore.dev>
-In-Reply-To: <477815@nixpkgs.nixlore.dev>
-References: <477815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keychron-udev-rules: 23-10-2025 -> 0-unstable-2026-01-07
+Date: Wed, 14 Jan 2026 21:56:14 +0000
+Message-ID: <477917.c3751895622@nixpkgs.nixlore.dev>
+In-Reply-To: <477917@nixpkgs.nixlore.dev>
+References: <477917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477815
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477917#issuecomment-3751895622
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does this look good to everyone?
