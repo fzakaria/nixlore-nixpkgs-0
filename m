@@ -1,108 +1,98 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/37] nmapsi4: drop
-Date: Wed, 14 Jan 2026 23:21:48 +0000
-Message-ID: <480196.patch.6fdf91789179@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/37] pentobi: drop
+Date: Wed, 14 Jan 2026 23:21:49 +0000
+Message-ID: <480196.patch.9bfcba60c90b@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/6fdf9178917973e56b7f8a6e63a3536d2255c743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/9bfcba60c90bed50fa448d6fbc713dacfd84ff7d
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alpha for qt6 exists: https://github.com/nmapsi4/nmapsi4/releases/tag/v0.6-alpha1
-However, this now uses polkit for elevation.
-Packaging this new version likely requires expertise from someone actually using the package.
+Qt6 versions exist, but the package is unmaintained and the update is not quite trivial.
 ---
- pkgs/by-name/nm/nmapsi4/package.nix | 67 -----------------------------
+ pkgs/by-name/pe/pentobi/package.nix | 59 -----------------------------
  pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 67 deletions(-)
- delete mode 100644 pkgs/by-name/nm/nmapsi4/package.nix
+ 2 files changed, 1 insertion(+), 59 deletions(-)
+ delete mode 100644 pkgs/by-name/pe/pentobi/package.nix
 
-diff --git a/pkgs/by-name/nm/nmapsi4/package.nix b/pkgs/by-name/nm/nmapsi4/package.nix
+diff --git a/pkgs/by-name/pe/pentobi/package.nix b/pkgs/by-name/pe/pentobi/package.nix
 deleted file mode 100644
-index 37287dcef021..000000000000
---- a/pkgs/by-name/nm/nmapsi4/package.nix
+index c7d84eb6d0aa..000000000000
+--- a/pkgs/by-name/pe/pentobi/package.nix
 +++ /dev/null
-@@ -1,67 +0,0 @@
+@@ -1,59 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  qt5,
+-  appstream,
 -  fetchFromGitHub,
 -  cmake,
--  pkg-config,
--  dnsutils,
--  nmap,
--  libsForQt5,
+-  librsvg,
+-  itstool,
+-  docbook_xsl,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "nmapsi4";
--  version = "0.5-alpha2";
+-  version = "20.0";
+-  pname = "pentobi";
 -
 -  src = fetchFromGitHub {
--    owner = "nmapsi4";
--    repo = "nmapsi4";
+-    owner = "enz";
+-    repo = "pentobi";
 -    rev = "v${version}";
--    hash = "sha256-q3XfwJ4TGK4E58haN0Q0xRH4GDpKD8VZzyxHe/VwBqY=";
+-    sha256 = "sha256-DQM3IJ0pRkX4OsrjZGROg50LfKb621UnpvtqSjxchz8=";
 -  };
 -
 -  nativeBuildInputs = [
 -    cmake
--    pkg-config
--    libsForQt5.wrapQtAppsHook
+-    docbook_xsl
+-    qt5.qttools
+-    qt5.wrapQtAppsHook
+-  ];
+-  buildInputs = [
+-    appstream
+-    qt5.qtbase
+-    qt5.qtsvg
+-    qt5.qtquickcontrols2
+-    qt5.qtwebview
+-    itstool
+-    librsvg
 -  ];
 -
--  buildInputs = with libsForQt5; [
--    qtbase
--    qtscript
--    qtwebengine
+-  patchPhase = ''
+-    substituteInPlace pentobi_thumbnailer/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
+-    substituteInPlace pentobi/unix/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
+-    substituteInPlace pentobi/docbook/CMakeLists.txt --replace "/html" "/share/xml/docbook-xsl/html"
+-  '';
+-
+-  cmakeFlags = [
+-    "-DCMAKE_VERBOSE_MAKEFILE=1"
+-    "-DDOCBOOKXSL_DIR=${docbook_xsl}"
+-    "-DMETAINFO_ITS=${appstream}/share/gettext/its/metainfo.its"
 -  ];
--
--  postPatch = ''
--    substituteInPlace src/platform/digmanager.cpp \
--      --replace '"dig"' '"${dnsutils}/bin/dig"'
--    substituteInPlace src/platform/discover.cpp \
--        --replace '"nping"' '"${nmap}/bin/nping"'
--    for f in \
--      src/platform/monitor/monitor.cpp \
--      src/platform/nsemanager.cpp ; do
--
--      substituteInPlace $f \
--        --replace '"nmap"'  '"${nmap}/bin/nmap"'
--    done
--  '';
--
--  postInstall = ''
--    mv $out/share/applications/kde4/*.desktop $out/share/applications
--    rmdir $out/share/applications/kde4
--
--    for f in $out/share/applications/* ; do
--      substituteInPlace $f \
--        --replace Qt4                   Qt5
--    done
--  '';
 -
 -  meta = {
--    description = "Qt frontend for nmap";
--    mainProgram = "nmapsi4";
--    changelog = "https://github.com/nmapsi4/nmapsi4/releases/tag/${src.rev}";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ peterhoeg ];
--    inherit (src.meta) homepage;
+-    description = "Computer opponent for the board game Blokus";
+-    homepage = "https://pentobi.sourceforge.io";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 344b74f477e0..756b05f7105c 100644
+index 756b05f7105c..86f333934971 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1505,6 +1505,7 @@ mapAliases {
-   nixosTest = throw "'nixosTest' has been renamed to/replaced by 'testers.nixosTest'"; # Converted to throw 2025-10-27
-   nixStable = throw "'nixStable' has been renamed to/replaced by 'nixVersions.stable'"; # Converted to throw 2025-10-27
-   nm-tray = throw "'nm-tray' has been removed, as it only works with Plasma 5"; # Added 2025-08-30
-+  nmapsi4 = throw "'nmapsi4' has been removed as it depended on qt5 webengine, which is EOL"; # Added 2026-04-25
-   node2nix = throw "node2nix has been removed because it was only used to maintain the now-removed nodePackages set. Use the newer builders in nixpkgs instead, such as buildNpmPackage"; # Added 2026-03-03
-   nodePackages = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
-   nodePackages_latest = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
+@@ -1603,6 +1603,7 @@ mapAliases {
+   peach = throw "'peach' has been renamed to/replaced by 'asouldocs'"; # Converted to throw 2025-10-27
+   pell = throw "'pell' has been removed as it is unused and unmaintained upstream"; # Added 2025-12-18
+   pentablet-driver = throw "'pentablet-driver' has been renamed to/replaced by 'xp-pen-g430-driver'"; # Converted to throw 2025-10-27
++  pentobi = throw "'pentobi' has been removed as it was unmaintained in nixpkgs and still depended on qt5 webengine"; # Added 2026-04-25
+   perceptual-diff = throw "perceptual-diff was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
+   percona-server_8_0 = throw "'percona-server_8_0' reaches end of life on 2026-04-30 and has been removed. Use 'percona-server_8_4'"; # Added 2026-04-09
+   percona-server_innovation = throw "'percona-server_innovation' has been renamed to/replaced by 'percona-server'"; # Converted to throw 2025-10-27
