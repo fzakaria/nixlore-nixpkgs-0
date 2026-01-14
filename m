@@ -1,18 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fire: disable testFireAsyncio for Python 3.14
-Date: Wed, 14 Jan 2026 19:33:35 +0000
-Message-ID: <480040.c3751260860@nixpkgs.nixlore.dev>
-In-Reply-To: <480040@nixpkgs.nixlore.dev>
-References: <480040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsebcli: 3.25.3 -> 3.26
+Date: Wed, 14 Jan 2026 19:36:59 +0000
+Message-ID: <480044.c3751273063@nixpkgs.nixlore.dev>
+In-Reply-To: <480044@nixpkgs.nixlore.dev>
+References: <480044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480040#issuecomment-3751260860
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480044#issuecomment-3751273063
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec
-> * `nitrokey-fido2-firmware-2.4.1` (needs investigation)
-
-I get the same error trying to build it on master with `nix build github:NixOS/nixpkgs/master#nitrokey-fido2-firmware`
+@NixOS/nixpkgs-merge-bot merge
