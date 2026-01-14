@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook_xml*: fix source not found
-Date: Wed, 14 Jan 2026 20:32:13 +0000
-Message-ID: <477039.merged.1768422733@nixpkgs.nixlore.dev>
-In-Reply-To: <477039@nixpkgs.nixlore.dev>
-References: <477039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] ffmpeg: enable MinGW cross-compilation
+Date: Wed, 14 Jan 2026 20:58:24 +0000
+Message-ID: <476638.c3751689104@nixpkgs.nixlore.dev>
+In-Reply-To: <476638@nixpkgs.nixlore.dev>
+References: <476638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477039
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476638#issuecomment-3751689104
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9815a39ec1e34410821f722e77abdcd22915956.
+Drafting as there appears to be consensuns that this work should happen upstream.
+
+Should that not work out for one reason or another, then we can consider patches on our side with specific justification.
