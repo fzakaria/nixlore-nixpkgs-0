@@ -1,38 +1,54 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/systemd-networkd: Add missing UseHopLimit option
+Subject: [PATCH 1/1] vscode-extensions.charliermarsh.ruff: 2025.32.0 -> 2026.34.0
 Date: Wed, 14 Jan 2026 21:22:46 +0000
-Message-ID: <480166.patch.29b777151ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <480166@nixpkgs.nixlore.dev>
-References: <480166@nixpkgs.nixlore.dev>
+Message-ID: <480167.patch.6ea749caf9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <480167@nixpkgs.nixlore.dev>
+References: <480167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480166/commits/29b777151ebebf97a70fadc636423851e21fbfd1
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480167/commits/6ea749caf9c48b2eaf629cd57930b6eadf0c9178
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../vscode/extensions/charliermarsh.ruff/default.nix   | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index d8e7c082458d..17b4453cf538 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -1230,6 +1230,7 @@ let
-           "NFTSet"
-           "UseCaptivePortal"
-           "UseRedirect"
-+          "UseHopLimit"
-         ])
-         (assertValueOneOf "UseDNS" boolValues)
-         (assertValueOneOf "UseDNR" boolValues)
-@@ -1244,6 +1245,7 @@ let
-         (assertValueOneOf "UsePREF64" boolValues)
-         (assertValueOneOf "UseCaptivePortal" boolValues)
-         (assertValueOneOf "UseRedirect" boolValues)
-+        (assertValueOneOf "UseHopLimit" boolValues)
-       ];
- 
-       sectionDHCPServer = checkUnitConfig "DHCPServer" [
+diff --git a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
+index 18dc7cd09d39..04cf86d939b0 100644
+--- a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
+@@ -12,26 +12,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
+       sources = {
+         "x86_64-linux" = {
+           arch = "linux-x64";
+-          hash = "sha256-oN7pb/KKhzx7LgODvEh5GyX9Nismtz1lsDcGsDlmaO0=";
++          hash = "sha256-Mm0OXz9yURDyi8liVhbzrAAFB+atfSu4YKaanxsLN1s=";
+         };
+         "x86_64-darwin" = {
+           arch = "darwin-x64";
+-          hash = "sha256-MeX4waPhX4/hmQH+iYs+RZlRGC/giXOtXG31zSAzcKI=";
++          hash = "sha256-wWIve2qM3qXcuuCA63Xc5S69UdOTvNDWjyQfaBsRruA=";
+         };
+         "aarch64-linux" = {
+           arch = "linux-arm64";
+-          hash = "sha256-pALbGD8Gikfyn4wNjCK9CTwZzaK/LjfHfJmFW0ns+yo=";
++          hash = "sha256-1ckD1nc2K/hJHZPXDZ/eCE2zIQGkvDJGyDiFD/3V/xs=";
+         };
+         "aarch64-darwin" = {
+           arch = "darwin-arm64";
+-          hash = "sha256-Tr6KjEDTtCH3EgSKK0WqU/5w8gjSz3azhxHVHlXwZTw=";
++          hash = "sha256-T6+9h5pn/NI7ZDvl9hmCu8KWrleRiZ8qLEfsKPXO56A=";
+         };
+       };
+     in
+     {
+       name = "ruff";
+       publisher = "charliermarsh";
+-      version = "2025.32.0";
++      version = "2026.34.0";
+     }
+     // sources.${stdenvNoCC.hostPlatform.system}
+       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
