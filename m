@@ -1,117 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_28: 28.3 -> 28.3.1
-Date: Wed, 14 Jan 2026 18:42:57 +0000
-Message-ID: <480087.c3751061949@nixpkgs.nixlore.dev>
-In-Reply-To: <480087@nixpkgs.nixlore.dev>
-References: <480087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 143.0.7499.192 -> 144.0.7559.59
+Date: Wed, 14 Jan 2026 18:44:19 +0000
+Message-ID: <480078.merged.1768416259@nixpkgs.nixlore.dev>
+In-Reply-To: <480078@nixpkgs.nixlore.dev>
+References: <480078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480087#issuecomment-3751061949
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480078
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480087 --skip-package mercury`
-Commit: `ee70b3d1d67e440e156948b71c051d421e5f71e8`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 46 packages built:
-
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- elixir_1_19 (beam28Packages.elixir_1_19)
-- beam28Packages.elixir_1_20
-- elvis-erlang (beam28Packages.elvis-erlang)
-- erlang (beam28Packages.erlang, erlang_28)
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar (beam28Packages.rebar)
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-- cl
-- couchdb3
-- ejabberd
-- gleam
-- lexical
-- mix2nix
-- next-ls
-- notmuch-bower
-- pinchflat
-- protoc-gen-elixir
-- sonic-pi
-- tsung
-- wings
-- yaws
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 39 packages built:
-
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- elixir_1_19 (beam28Packages.elixir_1_19)
-- beam28Packages.elixir_1_20
-- elvis-erlang (beam28Packages.elvis-erlang)
-- erlang (beam28Packages.erlang, erlang_28)
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar (beam28Packages.rebar)
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-- gleam
-- lexical
-- mix2nix
-- next-ls
-- pinchflat
-- protoc-gen-elixir
-- tsung
+Merged into master as 2283e8b814947949b2f3e32c47b96c5fd09bde23.
