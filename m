@@ -1,60 +1,61 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_meilisearch_1.32.0_=E2=86=92_1.32.1?=
-Date: Wed, 14 Jan 2026 22:32:46 +0000
-Message-ID: <480184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] chromium,chromedriver: 143.0.7499.192 -> 144.0.7559.59
+Date: Wed, 14 Jan 2026 22:34:27 +0000
+Message-ID: <480115.r3663132707@nixpkgs.nixlore.dev>
+In-Reply-To: <480115@nixpkgs.nixlore.dev>
+References: <480115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480184
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480115#pullrequestreview-3663132707
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.05)
+~~~shellSession
+$ nix-build -A nixosTests.chromium
+/nix/store/vg2rwcrdxqff9vr5bz0pw6ax7nxl8892-vm-test-run-chromium-stable
+~~~
 
-### Package name
+## `nixpkgs-review` result
 
-meilisearch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Upstream version
-
-1.32.1
-
-### Nixpkgs version
-
-1.32.0
-
-### Changelog
-
-https://github.com/meilisearch/meilisearch/releases/tag/v1.32.1
-
-### Additional context
-
-I will submit PR to update this package :)
-
-### Notify maintainers
-
-@happysalada @bbenno
+Command: `nixpkgs-review pr 480115`
+Commit: `fb77d253522daa66bf92c3fb3cb21bf23d3132d1`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 26 packages built:
 
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/480184
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
