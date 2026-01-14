@@ -1,66 +1,131 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autotiling: migrate to by-name and switch to PEP 517
-Date: Wed, 14 Jan 2026 23:29:51 +0000
-Message-ID: <480199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autotiling: migrate to by-name and switch to PEP 517
+Date: Wed, 14 Jan 2026 23:29:52 +0000
+Message-ID: <480199.patch.99e5c4417477@nixpkgs.nixlore.dev>
+In-Reply-To: <480199@nixpkgs.nixlore.dev>
+References: <480199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480199/commits/99e5c4417477b299b78309e5c6abcd365c141574
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request reorganizes the packaging for the `autotiling` Python application in Nixpkgs, updating its build approach and moving its package definition to a new location. The most important changes are grouped below:
+Move autotiling to pkgs/by-name and update it to use the modern
+PEP 517 build flow.
 
-**Package relocation and reference update:**
+Changes:
+- enable PEP 517 with `pyproject = true`
+- add explicit `build-system = [ python3Packages.setuptools ]`
+- switch to python3Packages.buildPythonApplication
+- replace propagatedBuildInputs with explicit python3Packages.* dependencies
+- use finalAttrs.version for the tag
+- remove manual wiring from all-packages.nix
 
-* Renamed the package file from `pkgs/misc/autotiling/default.nix` to `pkgs/by-name/au/autotiling/package.nix` for better organization and consistency with naming conventions.
-* Updated the reference in `pkgs/top-level/all-packages.nix` to use the new package path, removing the old reference.
-
-**Build system modernization:**
-
-* Migrated the build process to use `python3Packages.buildPythonApplication` with the `pyproject` format, replacing the older `setuptools`-based approach. This change modernizes the package to align with current Python packaging practices.
-* Updated dependency specification to use the `build-system` and `dependencies` attributes, referencing dependencies from `python3Packages` for improved clarity and maintainability.
-* Refactored the package definition to use the function argument `finalAttrs`, simplifying version and attribute handling.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Brings autotiling in line with current by-name and Python packaging conventions.
 ---
+ pkgs/by-name/au/autotiling/package.nix | 37 ++++++++++++++++++++++++++
+ pkgs/misc/autotiling/default.nix       | 35 ------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 37 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/au/autotiling/package.nix
+ delete mode 100644 pkgs/misc/autotiling/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480199
-base-commit: 5aa0c26e7d3801571c75727f810c67e84507c6fe
+diff --git a/pkgs/by-name/au/autotiling/package.nix b/pkgs/by-name/au/autotiling/package.nix
+new file mode 100644
+index 000000000000..5cf5011fb4e1
+--- /dev/null
++++ b/pkgs/by-name/au/autotiling/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "autotiling";
++  version = "1.9.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "nwg-piotr";
++    repo = "autotiling";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k+UiAGMB/fJiE+C737yGdyTpER1ciZrMkZezkcn/4yk=";
++  };
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  dependencies = [
++    python3Packages.i3ipc
++    python3Packages.importlib-metadata
++  ];
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/nwg-piotr/autotiling";
++    description = "Script for sway and i3 to automatically switch the horizontal / vertical window split orientation";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ artturin ];
++    mainProgram = "autotiling";
++  };
++})
+diff --git a/pkgs/misc/autotiling/default.nix b/pkgs/misc/autotiling/default.nix
+deleted file mode 100644
+index 2d412952bc22..000000000000
+--- a/pkgs/misc/autotiling/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  i3ipc,
+-  importlib-metadata,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "autotiling";
+-  version = "1.9.3";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "nwg-piotr";
+-    repo = "autotiling";
+-    tag = "v${version}";
+-    hash = "sha256-k+UiAGMB/fJiE+C737yGdyTpER1ciZrMkZezkcn/4yk=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    i3ipc
+-    importlib-metadata
+-  ];
+-  doCheck = false;
+-
+-  meta = {
+-    homepage = "https://github.com/nwg-piotr/autotiling";
+-    description = "Script for sway and i3 to automatically switch the horizontal / vertical window split orientation";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ artturin ];
+-    mainProgram = "autotiling";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42f288fdd537..c1bca7d60ee6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13366,8 +13366,6 @@ with pkgs;
+ 
+   antimicrox = libsForQt5.callPackage ../tools/misc/antimicrox { };
+ 
+-  autotiling = python3Packages.callPackage ../misc/autotiling { };
+-
+   brgenml1lpr = pkgsi686Linux.callPackage ../misc/cups/drivers/brgenml1lpr { };
+ 
+   foomatic-db-ppds-withNonfreeDb = callPackage ../by-name/fo/foomatic-db-ppds/package.nix {
