@@ -1,12 +1,12 @@
 From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencore: init at 1.0.6
-Date: Wed, 14 Jan 2026 17:01:24 +0000
-Message-ID: <479419.rc2691289619@nixpkgs.nixlore.dev>
-In-Reply-To: <479419.rc2685374203@nixpkgs.nixlore.dev>
-References: <479419@nixpkgs.nixlore.dev> <479419.rc2685374203@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 17:05:44 +0000
+Message-ID: <479419.rc2691303676@nixpkgs.nixlore.dev>
+In-Reply-To: <479419.rc2685376522@nixpkgs.nixlore.dev>
+References: <479419@nixpkgs.nixlore.dev> <479419.rc2685376522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479419#discussion_r2691289619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479419#discussion_r2691303676
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,151 @@
 > [...]
 > +
-> +    cd OpenCorePkg
+> +    runHook postInstall
+> +  '';
 > +
-> +    export OFFLINE_MODE=1
-> +    export NIX_CFLAGS_COMPILE="-std=gnu11 -Wno-error=maybe-uninitialized -Wno-error=stringop-overflow -Wno-error=format $NIX_CFLAGS_COMPILE"
-> +    export TOOLCHAINS=GCC
-> +    export ARCHS=${targetArch}
-> +    export TARGETS=${buildTarget}
+> +  meta = {
+> +    description = "Modular UEFI bootloader for multiple operating systems";
+> +    homepage = "https://github.com/acidanthera/OpenCorePkg";
+> +    license = lib.licenses.bsd3;
 
-I don't think they are set by stdenv, I remember having to explicitly set them. But I will check.
+Interestingly enough, OpenCore is not just for running a hackintosh. It also can be used to keep old Macs running newer versions of macOS, like https://dortania.github.io/OpenCore-Legacy-Patcher/ ... hopefully this use case is legal, purely for the sake of compatibility.
 
-I presumed they are one off env vars which are depended on by the build script.
+But I am not a lawyer, and probably a note is worthwhile here. I'll also check to see if the super secret Apple key is embedded in the firmware, because that could make Opencore legally dubious
