@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncps: 0.6.1 -> 0.6.2
-Date: Wed, 14 Jan 2026 23:23:11 +0000
-Message-ID: <480188.merged.1768432991@nixpkgs.nixlore.dev>
-In-Reply-To: <480188@nixpkgs.nixlore.dev>
-References: <480188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ggml: init at 0.9.5, python3Packages.ggml-python: init at 0.0.37
+Date: Wed, 14 Jan 2026 23:26:18 +0000
+Message-ID: <480066.c3752167552@nixpkgs.nixlore.dev>
+In-Reply-To: <480066@nixpkgs.nixlore.dev>
+References: <480066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480188
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480066#issuecomment-3752167552
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97c669aab63ab7942897c09316f8e8ae64bb2a32.
+> Unfortunately, I couldn't make `python3Packages.ggml-python` load `libggml.so` from `pkgs.ggml` as it expects an older version.
+
+If it's the only consumer, why don't we just package an older version?
