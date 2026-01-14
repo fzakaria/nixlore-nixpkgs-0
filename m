@@ -1,27 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Wed, 14 Jan 2026 13:46:05 +0000
-Message-ID: <475728.rc2690488281@nixpkgs.nixlore.dev>
-In-Reply-To: <475728.rc2690121842@nixpkgs.nixlore.dev>
-References: <475728@nixpkgs.nixlore.dev> <475728.rc2690121842@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-semver-checks (aarch64-linux)
+Date: Wed, 14 Jan 2026 14:27:06 +0000
+Message-ID: <475560.c3749814231@nixpkgs.nixlore.dev>
+In-Reply-To: <475560@nixpkgs.nixlore.dev>
+References: <475560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2690488281
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475560#issuecomment-3749814231
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
-> @@ -0,0 +1,183 @@
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "kekeimiku";
-> +      repo = "PointerSearcher-X";
-> +      rev = "ba2b5eab4856aa4ffb3ece0bd2c7d0917fa4e6ce"; # last commit on pince_fix_32 branch
-> +      hash = "sha256-skOM2dx+u7dYbWywaC8dtUuJuXzc4Mm6skBbMfaTwfY=";
-> +    };
-> +
-> +    cargoPatches = [ ./libptrscan-add-cargo-lock.patch ];
+The tests do fail outside of the Nix sandbox on aarch64.
 
-Using a patch, there is no need to also copy/symlink it into place.
+Some of the tests expect to be run on an x86_64 host, with hardcoded `avx` checks:
+- https://github.com/obi1kenobi/cargo-semver-checks/blob/v0.45.0/test_crates/unsafe_inherent_method_target_feature_added/new/src/lib.rs#L7
+- https://github.com/obi1kenobi/cargo-semver-checks/blob/v0.45.0/test_outputs/query_execution/unsafe_inherent_method_target_feature_added.snap#L9-L11
+
+I tried to skip these as part of https://github.com/NixOS/nixpkgs/pull/433443, but seems the better solution would be to only run checks on x86_64, since more platform specific tests are probably going to be added over time.
