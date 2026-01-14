@@ -1,13 +1,13 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Wed, 14 Jan 2026 20:13:08 +0000
-Message-ID: <475728.rc2691891273@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 20:26:05 +0000
+Message-ID: <475728.rc2691932651@nixpkgs.nixlore.dev>
 In-Reply-To: <475728.rc2690121842@nixpkgs.nixlore.dev>
 References: <475728@nixpkgs.nixlore.dev> <475728.rc2690121842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2691891273
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2691932651
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    cargoPatches = [ ./libptrscan-add-cargo-lock.patch ];
 
-There is an inherent advantage to this in that the dependency fetcher isn't dependent on the source code anymore and can run parallel to the src fetcher step.
+After a FOD is cached, it can also just be fetched without access to the source used to construct it.
+
+Though your solution has the minor benefit of not having to use an extra hash value, because it can use the checksums from the lockfile.
+
+I personally don't really like importCargoLock, but I can see why it could be helpful here.
+
+In any case, it is up to the judgement of yuannan.
