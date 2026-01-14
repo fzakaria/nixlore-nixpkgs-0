@@ -1,15 +1,15 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: fix Y2026 FileVersion overflow (backport dotnet/dotnet#4043)
-Date: Wed, 14 Jan 2026 03:23:45 +0000
-Message-ID: <479689.c3747507595@nixpkgs.nixlore.dev>
-In-Reply-To: <479689@nixpkgs.nixlore.dev>
-References: <479689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 1.132.1 -> 1.137.0
+Date: Wed, 14 Jan 2026 03:27:49 +0000
+Message-ID: <479917.merged.1768361269@nixpkgs.nixlore.dev>
+In-Reply-To: <479917@nixpkgs.nixlore.dev>
+References: <479917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479689#issuecomment-3747507595
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479917
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Really appreciate your consistently fast and hardworking open-source contributions @corngood.
+Merged into master as 6c496706deed1577b55f76b918960a04920370f8.
