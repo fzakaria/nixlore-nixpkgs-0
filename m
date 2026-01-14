@@ -1,84 +1,64 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/25] python2Packages.importlib-metadata: drop
-Date: Wed, 14 Jan 2026 08:37:52 +0000
-Message-ID: <479971.patch.04f7b4cd681b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/25] python2Packages.contextlib2: drop
+Date: Wed, 14 Jan 2026 08:37:53 +0000
+Message-ID: <479971.patch.0a2a17a53716@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/04f7b4cd681b567482650ce9ec7b55a915190047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/0a2a17a5371666884d9dcb51efc7ff3d4dded805
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../importlib-metadata/default.nix            | 45 -------------------
+ .../python2-modules/contextlib2/default.nix   | 25 -------------------
  pkgs/top-level/python2-packages.nix           |  2 +-
- 2 files changed, 1 insertion(+), 46 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/importlib-metadata/default.nix
+ 2 files changed, 1 insertion(+), 26 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/contextlib2/default.nix
 
-diff --git a/pkgs/development/python2-modules/importlib-metadata/default.nix b/pkgs/development/python2-modules/importlib-metadata/default.nix
+diff --git a/pkgs/development/python2-modules/contextlib2/default.nix b/pkgs/development/python2-modules/contextlib2/default.nix
 deleted file mode 100644
-index 7aaa45854161..000000000000
---- a/pkgs/development/python2-modules/importlib-metadata/default.nix
+index 273fd278c528..000000000000
+--- a/pkgs/development/python2-modules/contextlib2/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,25 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  setuptools-scm,
--  zipp,
--  pathlib2,
--  contextlib2,
--  configparser,
--  isPy3k,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "importlib-metadata";
--  version = "2.1.1";
+-  pname = "contextlib2";
+-  version = "0.6.0.post1";
 -  format = "setuptools";
 -
 -  src = fetchPypi {
--    pname = "importlib_metadata";
--    inherit version;
--    sha256 = "1pdmsmwagimn0lsl4x7sg3skcr2fvzqpv2pjd1rh7yrm5gzrxpmq";
+-    inherit pname version;
+-    sha256 = "01f490098c18b19d2bd5bb5dc445b2054d2fa97f09a4280ba2c5f3c394c8162e";
 -  };
 -
--  nativeBuildInputs = [ setuptools-scm ];
--
--  propagatedBuildInputs = [
--    zipp
--  ]
--  ++ lib.optionals (!isPy3k) [
--    pathlib2
--    contextlib2
--    configparser
--  ];
--
--  # Cyclic dependencies
+-  # requires unittest2, which has been removed
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "importlib_metadata" ];
--
 -  meta = {
--    description = "Read metadata from Python packages";
--    homepage = "https://importlib-metadata.readthedocs.io/";
--    license = lib.licenses.asl20;
+-    description = "Backports and enhancements for the contextlib module";
+-    homepage = "https://contextlib2.readthedocs.org/";
+-    license = lib.licenses.psfl;
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index f141113e14dd..d40ed82fd1d8 100644
+index d40ed82fd1d8..62e9a844e9c7 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -23,7 +23,7 @@ with super;
+@@ -15,7 +15,7 @@ with super;
  
-   hypothesis = disabled super.hypothesis;
+   configparser = callPackage ../development/python2-modules/configparser { };
  
--  importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
-+  importlib-metadata = disabled super.importlib-metadata;
+-  contextlib2 = callPackage ../development/python2-modules/contextlib2 { };
++  contextlib2 = disabled super.contextlib2;
  
-   jinja2 = disabled super.jinja2;
+   coverage = disabled super.coverage;
  
