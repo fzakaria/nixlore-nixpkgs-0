@@ -1,88 +1,107 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] python2Packages.pyparsing: drop
-Date: Wed, 14 Jan 2026 08:37:37 +0000
-Message-ID: <479971.patch.a879987ac8d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] python2Packages.pycairo: drop
+Date: Wed, 14 Jan 2026 08:37:38 +0000
+Message-ID: <479971.patch.00259414d5c1@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/a879987ac8d4bb9137c37b4efc343a2a86fc9e06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/00259414d5c1bfd963d0386ef841962e8e9538be
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/pyparsing/default.nix     | 49 -------------------
- pkgs/top-level/python2-packages.nix           |  2 +-
- 2 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/pyparsing/default.nix
+ .../python2-modules/pycairo/default.nix       | 66 -------------------
+ pkgs/top-level/python2-packages.nix           |  4 +-
+ 2 files changed, 1 insertion(+), 69 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/pycairo/default.nix
 
-diff --git a/pkgs/development/python2-modules/pyparsing/default.nix b/pkgs/development/python2-modules/pyparsing/default.nix
+diff --git a/pkgs/development/python2-modules/pycairo/default.nix b/pkgs/development/python2-modules/pycairo/default.nix
 deleted file mode 100644
-index 36de6922e72d..000000000000
---- a/pkgs/development/python2-modules/pyparsing/default.nix
+index ed4f1f2e6e21..000000000000
+--- a/pkgs/development/python2-modules/pycairo/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,66 +0,0 @@
 -{
--  buildPythonPackage,
--  fetchFromGitHub,
 -  lib,
--
--  # since this is a dependency of pytest, we need to avoid
--  # circular dependencies
--  jinja2,
--  railroad-diagrams,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  meson,
+-  ninja,
+-  buildPythonPackage,
+-  pytest,
+-  pkg-config,
+-  cairo,
+-  python,
 -}:
 -
--let
--  pyparsing = buildPythonPackage rec {
--    pname = "pyparsing";
--    version = "2.4.7";
--    format = "setuptools";
+-buildPythonPackage rec {
+-  pname = "pycairo";
+-  version = "1.18.2";
 -
--    src = fetchFromGitHub {
--      owner = "pyparsing";
--      repo = pname;
--      rev = "pyparsing_${version}";
--      sha256 = "14pfy80q2flgzjcx8jkracvnxxnr59kjzp3kdm5nh232gk1v6g6h";
--    };
+-  format = "other";
 -
--    # circular dependencies if enabled by default
--    doCheck = false;
--    nativeCheckInputs = [
--      jinja2
--      railroad-diagrams
--    ];
--
--    checkPhase = ''
--      python -m unittest
--    '';
--
--    passthru.tests = {
--      check = pyparsing.overridePythonAttrs (_: {
--        doCheck = true;
--      });
--    };
--
--    meta = {
--      homepage = "https://github.com/pyparsing/pyparsing";
--      description = "Alternative approach to creating and executing simple grammars, vs. the traditional lex/yacc approach, or the use of regular expressions";
--      license = lib.licenses.mit;
--    };
+-  src = fetchFromGitHub {
+-    owner = "pygobject";
+-    repo = "pycairo";
+-    rev = "v${version}";
+-    sha256 = "142145a2whvlk92jijrbf3i2bqrzmspwpysj0bfypw0krzi0aa6j";
 -  };
--in
--pyparsing
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/pygobject/pycairo/commit/678edd94d8a6dfb5d51f9c3549e6ee8c90a73744.patch";
+-      sha256 = "sha256-HmP69tUGYxZvJ/M9FJHwHTCjb9Kf4aWRyMT4wSymrT0=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    cairo
+-  ];
+-
+-  # HACK: Don't use the pytestCheckHook because PYTHONPATH
+-  # will be added by the Python setuptook breaking meson.
+-  checkPhase = ''
+-    ${pytest}/bin/pytest
+-  '';
+-
+-  mesonFlags = [
+-    # This is only used for figuring out what version of Python is in
+-    # use, and related stuff like figuring out what the install prefix
+-    # should be, but it does need to be able to execute Python code.
+-    "-Dpython=${python.pythonOnBuildForHost.interpreter}"
+-  ];
+-
+-  meta = {
+-    description = "Python 2 bindings for cairo";
+-    homepage = "https://pycairo.readthedocs.io/";
+-    license = with lib.licenses; [
+-      lgpl21Only
+-      mpl11
+-    ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-  };
+-}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 6bc5a5bbd9a8..a5d6050851f7 100644
+index a5d6050851f7..81af93a7e2e0 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -51,7 +51,7 @@ with super;
-     inherit (pkgs.buildPackages) meson;
-   };
+@@ -47,9 +47,7 @@ with super;
  
--  pyparsing = callPackage ../development/python2-modules/pyparsing { };
-+  pyparsing = disabled super.pyparsing;
+   pluggy = callPackage ../development/python2-modules/pluggy { };
  
-   pytest = pytest_4;
+-  pycairo = callPackage ../development/python2-modules/pycairo {
+-    inherit (pkgs.buildPackages) meson;
+-  };
++  pycairo = disabled super.pycairo;
+ 
+   pyparsing = disabled super.pyparsing;
  
