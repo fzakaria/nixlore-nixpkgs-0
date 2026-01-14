@@ -1,23 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ggml: init at 0.9.5, python3Packages.ggml-python: init at 0.0.37
-Date: Wed, 14 Jan 2026 23:30:37 +0000
-Message-ID: <480066.c3752177575@nixpkgs.nixlore.dev>
-In-Reply-To: <480066@nixpkgs.nixlore.dev>
-References: <480066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autotiling: migrate to by-name and switch to PEP 517
+Date: Wed, 14 Jan 2026 23:31:40 +0000
+Message-ID: <480199.r3663292716@nixpkgs.nixlore.dev>
+In-Reply-To: <480199@nixpkgs.nixlore.dev>
+References: <480199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480066#issuecomment-3752177575
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480199#pullrequestreview-3663292716
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Unfortunately, I couldn't make `python3Packages.ggml-python` load `libggml.so` from `pkgs.ggml` as it expects an older version.
-> 
-> If it's the only consumer, why don't we just package an older version?
+## Pull request overview
 
-Well, people might want to use `ggml` as is, and thus it's probably better to have the latest version.
-Also, injecting a system instance of `ggml` requires cumbersome patching on the `ggml-python` side.
-Finally, we would need to make sure that `ggml` remains in sync with `ggml-python` which adds an extra failure point.
+This pull request modernizes the `autotiling` Python package in Nixpkgs by migrating it to the new by-name directory structure and adopting PEP 517 build standards.
 
-TBH, I'm not sure it's worth bothering.
+**Changes:**
+- Relocated package from `pkgs/misc/autotiling/default.nix` to `pkgs/by-name/au/autotiling/package.nix` following the by-name convention
+- Migrated from `setuptools` format to `pyproject = true` with explicit `build-system` and `dependencies` attributes
+- Refactored to use `finalAttrs` pattern for better self-referencing and maintainability
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/top-level/all-packages.nix | Removed old reference to autotiling package (now auto-discovered via by-name) |
+| pkgs/by-name/au/autotiling/package.nix | Complete rewrite of package definition with modern Python packaging patterns |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
