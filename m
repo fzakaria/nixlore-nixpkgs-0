@@ -1,43 +1,25 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciinema_3: 3.0.1 -> 3.1.0
-Date: Wed, 14 Jan 2026 11:20:08 +0000
-Message-ID: <480012.patch.6d42e546970b@nixpkgs.nixlore.dev>
-In-Reply-To: <480012@nixpkgs.nixlore.dev>
-References: <480012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: remove superfluous pythonOlder "3.7"
+Date: Wed, 14 Jan 2026 11:21:08 +0000
+Message-ID: <479981.rc2690039418@nixpkgs.nixlore.dev>
+In-Reply-To: <479981.rc2689735554@nixpkgs.nixlore.dev>
+References: <479981@nixpkgs.nixlore.dev> <479981.rc2689735554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480012/commits/6d42e546970b742358ab88e5f0dcd6632e64b134
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479981#discussion_r2690039418
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/as/asciinema_3/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+> @@ -20,10 +19,6 @@ buildPythonPackage rec {
+>      hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
+>    };
+>  
+> -  preConfigure = lib.optionalString (pythonOlder "3.7") ''
+> -    substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
+> -  '';
+> -
 
-diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
-index 4a3c65905ea4..86527d5761c4 100644
---- a/pkgs/by-name/as/asciinema_3/package.nix
-+++ b/pkgs/by-name/as/asciinema_3/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "asciinema";
--  version = "3.0.1";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "asciinema";
-     repo = "asciinema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jWRq/LeDdCETiOMkWr9EIWztb14IYGCSo05QPw5HZZk=";
-+    hash = "sha256-luIGJ4OvQSnNzyuTrjXliuMeIzPZwRnyKYdAo8mnvGg=";
-   };
- 
--  cargoHash = "sha256-bGhShwH4BxE3O4/B8KSK1o7IXNDBmGuVt4kx5s8W/go=";
-+  cargoHash = "sha256-5hPk9rtpjK5dk1fgYXQ5KdHNvbuOTWYGpCQVLxlEvq4=";
- 
-   env.ASCIINEMA_GEN_DIR = "gendir";
- 
+Good idea, I moved it to https://github.com/NixOS/nixpkgs/pull/480009.
