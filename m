@@ -1,15 +1,16 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-llvm: init at unstable-2025-11-14
-Date: Wed, 14 Jan 2026 01:28:34 +0000
-Message-ID: <470035.c3747280603@nixpkgs.nixlore.dev>
-In-Reply-To: <470035@nixpkgs.nixlore.dev>
-References: <470035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.11.1 -> 24.12.0
+Date: Wed, 14 Jan 2026 08:49:24 +0000
+Message-ID: <469651.c3748461567@nixpkgs.nixlore.dev>
+In-Reply-To: <469651@nixpkgs.nixlore.dev>
+References: <469651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470035#issuecomment-3747280603
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469651#issuecomment-3748461567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You accidentally did a typo in your last commit "refator"  ^_^
+Successfully created backport PR for `release-25.11`:
+- #479975
