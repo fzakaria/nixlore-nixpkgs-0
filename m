@@ -1,27 +1,22 @@
-From: "gusjengis" <gusjengis@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyprlog: init at 0.1.0
-Date: Wed, 14 Jan 2026 05:44:36 +0000
-Message-ID: <479935.rc2689042760@nixpkgs.nixlore.dev>
-In-Reply-To: <479935.rc2689029812@nixpkgs.nixlore.dev>
-References: <479935@nixpkgs.nixlore.dev> <479935.rc2689029812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecryptfs: drop
+Date: Wed, 14 Jan 2026 05:46:49 +0000
+Message-ID: <479934.rc2689046472@nixpkgs.nixlore.dev>
+In-Reply-To: <479934.patch.a939c13d898c@nixpkgs.nixlore.dev>
+References: <479934@nixpkgs.nixlore.dev> <479934.patch.a939c13d898c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479935#discussion_r2689042760
-X-GitHub-Login: gusjengis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479934#discussion_r2689046472
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprlog/package.nix b/pkgs/by-name/hy/hyprlog/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "hyprlog";
-> +    rev = "v${version}";
-> +    hash = "sha256-nHTUa7UpdlsO4TUrQfGo82KlgXkG3RxC9iyfiDOmOyQ=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = "${src}/Cargo.lock";
-> +  };
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -566,6 +566,7 @@ mapAliases {
+>    easyloggingpp = throw "easyloggingpp has been removed, as it is deprecated upstream and does not build with CMake 4"; # Added 2025-09-17
+>    EBTKS = throw "'EBTKS' has been renamed to/replaced by 'ebtks'"; # Converted to throw 2025-10-27
+>    ec2-utils = throw "'ec2-utils' has been renamed to/replaced by 'amazon-ec2-utils'"; # Converted to throw 2025-10-27
+> +  ecryptfs = throw "ecryptfs has been removed due to lack of maintenance."; # Added 2026-01-14
 
-I'll look into it
+Non-blocking: We should direct users towards `fscrypt`, `gocryptfs` and `cryfs`.
