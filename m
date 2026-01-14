@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] k3s: update all packages
-Date: Wed, 14 Jan 2026 18:29:49 +0000
-Message-ID: <477410.c3751012541@nixpkgs.nixlore.dev>
-In-Reply-To: <477410@nixpkgs.nixlore.dev>
-References: <477410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.4.7 -> 26.5.0
+Date: Wed, 14 Jan 2026 19:26:02 +0000
+Message-ID: <477408.c3751228215@nixpkgs.nixlore.dev>
+In-Reply-To: <477408@nixpkgs.nixlore.dev>
+References: <477408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477410#issuecomment-3751012541
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477408#issuecomment-3751228215
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in favor of option 1 too.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/477407
