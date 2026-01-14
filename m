@@ -1,34 +1,43 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] cosmic-greeter: remove VERGEN_GIT_COMMIT_DATE because libcosmicAppHook sets it automatically
-Date: Wed, 14 Jan 2026 03:57:00 +0000
-Message-ID: <479925.patch.a9af82e31263@nixpkgs.nixlore.dev>
-In-Reply-To: <479925@nixpkgs.nixlore.dev>
-References: <479925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdaq: 3.0.23 -> 3.0.24
+Date: Wed, 14 Jan 2026 03:57:44 +0000
+Message-ID: <479815.c3747582041@nixpkgs.nixlore.dev>
+In-Reply-To: <479815@nixpkgs.nixlore.dev>
+References: <479815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925/commits/a9af82e31263af46a9e95bc82378d93bc9cd3e3f
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479815#issuecomment-3747582041
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-greeter/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-index afc0b6f32bf9..2dd5577ffbc8 100644
---- a/pkgs/by-name/co/cosmic-greeter/package.nix
-+++ b/pkgs/by-name/co/cosmic-greeter/package.nix
-@@ -31,10 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-4yRBgFrH4RBpuvChTED+ynx+PyFumoT2Z+R1gXxF4Xc=";
- 
--  env = {
--    VERGEN_GIT_COMMIT_DATE = "2026-01-14";
--    VERGEN_GIT_SHA = finalAttrs.src.tag;
--  };
-+  env.VERGEN_GIT_SHA = finalAttrs.src.tag;
- 
-   cargoBuildFlags = [ "--all" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479815`
+Commit: [`a098cc916de30f8544ffe2769931fb1c611d97d2`](https://github.com/NixOS/nixpkgs/commit/a098cc916de30f8544ffe2769931fb1c611d97d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a098cc916de30f8544ffe2769931fb1c611d97d2..pull/479815/head))
+Merge: [`27dab7e6712cdf558388b79d276772503dee71cc`](https://github.com/NixOS/nixpkgs/commit/27dab7e6712cdf558388b79d276772503dee71cc)
+
+Logs: https://github.com/brianmcgillion/nixpkgs-review-gha/actions/runs/20981585669
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libdaq
+- libdaq.dev
+- libdaq.lib
+- snort
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libdaq
+- libdaq.dev
+- libdaq.lib
+- snort
