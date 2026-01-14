@@ -1,13 +1,13 @@
-From: "nukdokplex" <nukdokplex@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprdynamicmonitors: init at 1.4.0
-Date: Wed, 14 Jan 2026 06:40:12 +0000
-Message-ID: <479383.rc2689152946@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 06:42:58 +0000
+Message-ID: <479383.rc2689158439@nixpkgs.nixlore.dev>
 In-Reply-To: <479383.rc2689100642@nixpkgs.nixlore.dev>
 References: <479383@nixpkgs.nixlore.dev> <479383.rc2689100642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479383#discussion_r2689152946
-X-GitHub-Login: nukdokplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479383#discussion_r2689158439
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postInstall = ''
 
-i don't get it, can you please explain your suggestion? why should we add this awareness?
+It's suggested in the [docs](https://github.com/NixOS/nixpkgs/blob/e5de71f7c5c77023203b4289971c65ca4803007f/doc/hooks/installShellFiles.section.md?plain=1#L134) for installShellFiles. It should help with cross-compilation.
