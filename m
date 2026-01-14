@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpaper: 0.8.1 -> 0.8.1-unstable-2026-01-08
-Date: Wed, 14 Jan 2026 21:26:20 +0000
-Message-ID: <479990.r3662841888@nixpkgs.nixlore.dev>
-In-Reply-To: <479990@nixpkgs.nixlore.dev>
-References: <479990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbrr: 1.18.0 -> 1.19.0
+Date: Wed, 14 Jan 2026 21:27:45 +0000
+Message-ID: <480006.merged.1768426065@nixpkgs.nixlore.dev>
+In-Reply-To: <480006@nixpkgs.nixlore.dev>
+References: <480006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479990#pullrequestreview-3662841888
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480006
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into master as d7b472d6e7a28c530ae3349564ed63bcb66a4dc5.
