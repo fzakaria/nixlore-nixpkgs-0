@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rrrnld" <rrrnld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/helsinki-systems: handle team with external membership
-Date: Wed, 14 Jan 2026 08:49:46 +0000
-Message-ID: <478819.c3748462591@nixpkgs.nixlore.dev>
-In-Reply-To: <478819@nixpkgs.nixlore.dev>
-References: <478819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-chickadee: ensure `chickadee` binary can resolve dynamic libaries via `LD_LIBARY_PATH`
+Date: Wed, 14 Jan 2026 09:06:50 +0000
+Message-ID: <478696.rc2689580541@nixpkgs.nixlore.dev>
+In-Reply-To: <478696.rc2678986634@nixpkgs.nixlore.dev>
+References: <478696@nixpkgs.nixlore.dev> <478696.rc2678986634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478819#issuecomment-3748462591
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478696#discussion_r2689580541
+X-GitHub-Login: rrrnld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did that, please have a look.
+> diff --git a/pkgs/by-name/gu/guile-chickadee/package.nix b/pkgs/by-name/gu/guile-chickadee/package.nix
 
-> Can you additionally add me to all mariadb, galera, openldap and hydra packages. thanks.
-
-Also added you to two mysql tests, was that correct?
+@chitochi thanks for taking a look! i can reproduce. i will undo the latest commit and force-push it. Not sure why it breaks either, but it seems unrelated to the bug at hand.
