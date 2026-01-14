@@ -1,15 +1,15 @@
-From: "jakefwoods" <jakefwoods@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protontricks: can't install visual C++ runtime libraries
-Date: Wed, 14 Jan 2026 07:11:12 +0000
-Message-ID: <479497.c3748122776@nixpkgs.nixlore.dev>
-In-Reply-To: <479497@nixpkgs.nixlore.dev>
-References: <479497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] assetripper: 1.3.0 -> 1.3.9
+Date: Wed, 14 Jan 2026 07:12:28 +0000
+Message-ID: <479399.c3748126923@nixpkgs.nixlore.dev>
+In-Reply-To: <479399@nixpkgs.nixlore.dev>
+References: <479399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479497#issuecomment-3748122776
-X-GitHub-Login: jakefwoods
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479399#issuecomment-3748126923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this issue, running on Gnome + Wayland if that makes a difference. I've also tried using `--no-bwrap` but it doesn't seem to make a difference.
+Then there will likely be a merge conflict as well.
