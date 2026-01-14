@@ -1,107 +1,91 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/25] python2Packages.pycairo: drop
-Date: Wed, 14 Jan 2026 08:37:38 +0000
-Message-ID: <479971.patch.00259414d5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] python2Packages.cffi: drop
+Date: Wed, 14 Jan 2026 08:37:39 +0000
+Message-ID: <479971.patch.dfea2974aa3e@nixpkgs.nixlore.dev>
 In-Reply-To: <479971@nixpkgs.nixlore.dev>
 References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/00259414d5c1bfd963d0386ef841962e8e9538be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971/commits/dfea2974aa3e1fc11e2137ef960186820d863b2a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/pycairo/default.nix       | 66 -------------------
- pkgs/top-level/python2-packages.nix           |  4 +-
- 2 files changed, 1 insertion(+), 69 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/pycairo/default.nix
+ .../python2-modules/cffi/default.nix          | 52 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 +-
+ 2 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/cffi/default.nix
 
-diff --git a/pkgs/development/python2-modules/pycairo/default.nix b/pkgs/development/python2-modules/pycairo/default.nix
+diff --git a/pkgs/development/python2-modules/cffi/default.nix b/pkgs/development/python2-modules/cffi/default.nix
 deleted file mode 100644
-index ed4f1f2e6e21..000000000000
---- a/pkgs/development/python2-modules/pycairo/default.nix
+index 52ed21c84918..000000000000
+--- a/pkgs/development/python2-modules/cffi/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,52 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
--  fetchpatch,
--  meson,
--  ninja,
--  buildPythonPackage,
--  pytest,
--  pkg-config,
--  cairo,
--  python,
+-  stdenv,
+-  cffi,
 -}:
 -
--buildPythonPackage rec {
--  pname = "pycairo";
--  version = "1.18.2";
+-if cffi == null then
+-  null
+-else
+-  cffi.overridePythonAttrs {
+-    disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-      # cannot load library 'c'
+-      "test_FILE"
+-      "test_FILE_object"
+-      "test_FILE_only_for_FILE_arg"
+-      "test_load_and_call_function"
+-      "test_load_library"
 -
--  format = "other";
+-      # cannot load library 'dl'
+-      "test_dlopen_handle"
 -
--  src = fetchFromGitHub {
--    owner = "pygobject";
--    repo = "pycairo";
--    rev = "v${version}";
--    sha256 = "142145a2whvlk92jijrbf3i2bqrzmspwpysj0bfypw0krzi0aa6j";
--  };
+-      # cannot load library 'm'
+-      "test_dir_on_dlopen_lib"
+-      "test_dlclose"
+-      "test_dlopen"
+-      "test_dlopen_constant"
+-      "test_dlopen_flags"
+-      "test_function_typedef"
+-      "test_line_continuation_in_defines"
+-      "test_missing_function"
+-      "test_remove_comments"
+-      "test_remove_line_continuation_comments"
+-      "test_simple"
+-      "test_sin"
+-      "test_sinf"
+-      "test_stdcall_only_on_windows"
+-      "test_wraps_from_stdlib"
 -
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/pygobject/pycairo/commit/678edd94d8a6dfb5d51f9c3549e6ee8c90a73744.patch";
--      sha256 = "sha256-HmP69tUGYxZvJ/M9FJHwHTCjb9Kf4aWRyMT4wSymrT0=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--  ];
--
--  buildInputs = [
--    cairo
--  ];
--
--  # HACK: Don't use the pytestCheckHook because PYTHONPATH
--  # will be added by the Python setuptook breaking meson.
--  checkPhase = ''
--    ${pytest}/bin/pytest
--  '';
--
--  mesonFlags = [
--    # This is only used for figuring out what version of Python is in
--    # use, and related stuff like figuring out what the install prefix
--    # should be, but it does need to be able to execute Python code.
--    "-Dpython=${python.pythonOnBuildForHost.interpreter}"
--  ];
--
--  meta = {
--    description = "Python 2 bindings for cairo";
--    homepage = "https://pycairo.readthedocs.io/";
--    license = with lib.licenses; [
--      lgpl21Only
--      mpl11
+-      # MemoryError
+-      "test_callback_as_function_argument"
+-      "test_callback_crash"
+-      "test_callback_decorator"
+-      "test_callback_large_struct"
+-      "test_callback_returning_void"
+-      "test_cast_functionptr_and_int"
+-      "test_function_pointer"
+-      "test_functionptr_intptr_return"
+-      "test_functionptr_simple"
+-      "test_functionptr_void_return"
+-      "test_functionptr_voidptr_return"
 -    ];
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
--  };
--}
+-  }
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index a5d6050851f7..81af93a7e2e0 100644
+index 81af93a7e2e0..7e5846555d78 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -47,9 +47,7 @@ with super;
+@@ -15,7 +15,7 @@ with super;
  
-   pluggy = callPackage ../development/python2-modules/pluggy { };
+   bootstrapped-pip = toPythonModule (callPackage ../development/python2-modules/bootstrapped-pip { });
  
--  pycairo = callPackage ../development/python2-modules/pycairo {
--    inherit (pkgs.buildPackages) meson;
--  };
-+  pycairo = disabled super.pycairo;
+-  cffi = callPackage ../development/python2-modules/cffi { inherit cffi; };
++  cffi = disabed super.cffi;
  
-   pyparsing = disabled super.pyparsing;
+   configparser = callPackage ../development/python2-modules/configparser { };
  
