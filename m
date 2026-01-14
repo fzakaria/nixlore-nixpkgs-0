@@ -1,49 +1,27 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaka-packager: fix GCC15 build
-Date: Wed, 14 Jan 2026 01:11:08 +0000
-Message-ID: <479894.patch.0cd91c6640f5@nixpkgs.nixlore.dev>
-In-Reply-To: <479894@nixpkgs.nixlore.dev>
-References: <479894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: add Language setting
+Date: Wed, 14 Jan 2026 01:18:13 +0000
+Message-ID: <479753.rc2688613963@nixpkgs.nixlore.dev>
+In-Reply-To: <479753.patch.5484f7c728c2@nixpkgs.nixlore.dev>
+References: <479753@nixpkgs.nixlore.dev> <479753.patch.5484f7c728c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479894/commits/0cd91c6640f5119eccd5db73c2b8ac470308915e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479753#discussion_r2688613963
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires adding cstdlib includes wherever plain uintN_t types are used
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -231,6 +233,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      makeWrapper '${lib.getExe electron}' "$out/bin/signal-desktop" \
+>        --add-flags "$out/share/signal-desktop/app.asar" \
+>        --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
+> +      ${if applicationLanguage != "" then "--set-default LANGUAGE ${applicationLanguage}" else ""} \
 
-(cherry picked from commit d7c2557a41723df3646df08b71b19a1d76aa03f6)
----
- pkgs/by-name/sh/shaka-packager/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Can you try this? I tried run it and the unmodified signal-desktop on master in a GNOME VM, but the window doesn't open probably becuase I have software rendering, I see a few GPU errors.
 
-diff --git a/pkgs/by-name/sh/shaka-packager/package.nix b/pkgs/by-name/sh/shaka-packager/package.nix
-index da252b4bf5f8..d574b87c96ee 100644
---- a/pkgs/by-name/sh/shaka-packager/package.nix
-+++ b/pkgs/by-name/sh/shaka-packager/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   fetchFromGitHub,
-   testers,
-   cmake,
-@@ -46,6 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
-     # The last step is necessary to keep the patch size to a minimum, otherwise we'd have
-     # to add the namespace identifiers everywhere a dependency is used.
-     ./0002-Unvendor-dependencies.patch
-+    # GCC15 build fixes
-+    # Taken from https://github.com/shaka-project/shaka-packager/pull/1506,
-+    # but excludes the changes to the shell script as we do not use it.
-+    (fetchpatch {
-+      name = "GCC15-cstdint-includes";
-+      url = "https://github.com/shaka-project/shaka-packager/commit/b1c79e50521b8725117dfe0a45fe44c2f2dbd4fb.patch";
-+      excludes = [ "packager/testing/test_dockers.sh" ];
-+      hash = "sha256-8dBQ+eENZKFB9ONjmPBlxy8P/iinyeUS8zhlxz6rnQ4=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Make sure you have set `i18n.defaultLocale = "nl_NL.UTF-8";` (this sets `LANG` variable and probably others) in your NixOS configuration, if you did it only now, you may need to reboot or restart your graphical session.
+```suggestion
+      --run "export LANGUAGE=\"\''${LANGUAGE:-\$LANG}\"" \
+```
