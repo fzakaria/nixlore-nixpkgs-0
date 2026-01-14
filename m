@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] salt: 3007.10 -> 3007.11
-Date: Wed, 14 Jan 2026 19:29:31 +0000
-Message-ID: <480131.patch.cb15fad82501@nixpkgs.nixlore.dev>
-In-Reply-To: <480131@nixpkgs.nixlore.dev>
-References: <480131@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_supabase_2.17.0_=E2=86=92_2.27.2?=
+Date: Wed, 14 Jan 2026 19:29:55 +0000
+Message-ID: <480059.c3751248562@nixpkgs.nixlore.dev>
+In-Reply-To: <480059@nixpkgs.nixlore.dev>
+References: <480059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480131/commits/cb15fad82501de2f5e07ca5c7a495ee589091d67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480059#issuecomment-3751248562
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/salt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'd like to drop the package (gotrue*), but it's still a requirement for supabase
 
-diff --git a/pkgs/by-name/sa/salt/package.nix b/pkgs/by-name/sa/salt/package.nix
-index e7bb0c280330..c6b0c8dd97b9 100644
---- a/pkgs/by-name/sa/salt/package.nix
-+++ b/pkgs/by-name/sa/salt/package.nix
-@@ -12,12 +12,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3007.10";
-+  version = "3007.11";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-c3FRr9L2vgdIg8lpl0MeYJ7Df/Max7BkXQmFL9QknYQ=";
-+    hash = "sha256-EAkO0/1kKSXRkEXNH6mJHznUkQR0AsQ2ijtzCrwUCAU=";
-   };
- 
-   patches = [
+It looks like they just renamed [gotrue](https://pypi.org/project/gotrue/) to [supabase-auth](https://pypi.org/project/supabase-auth/), which is still a dependency of supabase, and continued development under that name. Same for [supafunc](https://pypi.org/project/supafunc/) → [supabase-functions](https://pypi.org/project/supabase-functions/).
