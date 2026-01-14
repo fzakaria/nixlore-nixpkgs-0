@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: add socat and bubblewrap to enable sandboxing
-Date: Wed, 14 Jan 2026 13:39:17 +0000
-Message-ID: <478676.merged.1768397957@nixpkgs.nixlore.dev>
-In-Reply-To: <478676@nixpkgs.nixlore.dev>
-References: <478676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] insync: Make system tray icons work
+Date: Wed, 14 Jan 2026 15:15:54 +0000
+Message-ID: <478691.r3661270700@nixpkgs.nixlore.dev>
+In-Reply-To: <478691@nixpkgs.nixlore.dev>
+References: <478691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478676
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478691#pullrequestreview-3661270700
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c85f4372f8193502adc85731b52ae8cfa06c667.
+Approved.
+
+Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>
