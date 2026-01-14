@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] opencode: 1.0.184 -> 1.0.204
-Date: Wed, 14 Jan 2026 11:38:01 +0000
-Message-ID: <480016.patch.01e8f936354a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] opencode: 1.0.204 -> 1.0.210
+Date: Wed, 14 Jan 2026 11:38:02 +0000
+Message-ID: <480016.patch.de9ce609e31a@nixpkgs.nixlore.dev>
 In-Reply-To: <480016@nixpkgs.nixlore.dev>
 References: <480016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480016/commits/01e8f936354a0d082398b5cdc0b4aa2df8160985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480016/commits/de9ce609e31a7b9acdf0234b21e5db4109aa295d
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e84f660607eb106a953383f78291666d20bbffae)
+(cherry picked from commit 000ec1fe764f0f97a6d8d75bcaa3c73e3ade12f4)
 ---
  pkgs/by-name/op/opencode/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index fc5d4ee7ab59..36ed5e270217 100644
+index 36ed5e270217..7939b12b3b64 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
 @@ -13,12 +13,12 @@
  }:
  let
    pname = "opencode";
--  version = "1.0.184";
-+  version = "1.0.204";
+-  version = "1.0.204";
++  version = "1.0.210";
    src = fetchFromGitHub {
      owner = "sst";
      repo = "opencode";
      tag = "v${version}";
--    hash = "sha256-qEVFORKMoaLTsBbs2D9aLaD1W4vbQppJ6fB+bHWLcgM=";
-+    hash = "sha256-LZosk50kqhr5Waf01GA5GQZ4hXz3y+Bn0NlGS/Q5fdg=";
+-    hash = "sha256-LZosk50kqhr5Waf01GA5GQZ4hXz3y+Bn0NlGS/Q5fdg=";
++    hash = "sha256-0bWhOquP17U7F2NO+f8pubulqfOG03wMxzPpD/yqe3A=";
    };
  
    node_modules = stdenvNoCC.mkDerivation {
@@ -40,8 +40,8 @@ index fc5d4ee7ab59..36ed5e270217 100644
      # NOTE: Required else we get errors that our fixed-output derivation references store paths
      dontFixup = true;
  
--    outputHash = "sha256-NaLKlLke9K2/1+2NhrWIlsNRFL674PraWmBCbzkEk6c=";
-+    outputHash = "sha256-4RckAej/MeG7I7qbFkx5wwsvESueOCGOHkHrIK6//3M=";
+-    outputHash = "sha256-4RckAej/MeG7I7qbFkx5wwsvESueOCGOHkHrIK6//3M=";
++    outputHash = "sha256-P9ZiSW8aZWEUGE1OCej/S2biyJzSwlObcuRzBxJsEZU=";
      outputHashAlgo = "sha256";
      outputHashMode = "recursive";
    };
