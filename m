@@ -1,17 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: assign @uninsane to mpvScripts scope
-Date: Tue, 13 Jan 2026 23:45:57 +0000
-Message-ID: <470655.c3747045626@nixpkgs.nixlore.dev>
-In-Reply-To: <470655@nixpkgs.nixlore.dev>
-References: <470655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zashboard: 1.108.0 -> 2.4.1; adopted
+Date: Wed, 14 Jan 2026 10:01:58 +0000
+Message-ID: <470588.c3748742582@nixpkgs.nixlore.dev>
+In-Reply-To: <470588@nixpkgs.nixlore.dev>
+References: <470588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470655#issuecomment-3747045626
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470588#issuecomment-3748742582
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @uninsane. Wouldn't it make more sense if you'd add yourself as a maintainer to mpv? I'm getting automatic review requests for the scripts too, without the need of ci/owners.
-
-that sounds fine. this PR was made before the big by-name migration of mpv, otherwise i think that wouldn't work.
+Sorry, this package was deleted by mistake. It is still actively maintained and you can add it back if you wish.
