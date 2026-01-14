@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nixos/homebox: set TMPDIR to fix uploading attachments/images
-Date: Wed, 14 Jan 2026 22:17:32 +0000
-Message-ID: <480180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/homebox: set HOME env var to fix startup issue
+Date: Wed, 14 Jan 2026 22:17:33 +0000
+Message-ID: <480180.patch.cae1c78067d1@nixpkgs.nixlore.dev>
+In-Reply-To: <480180@nixpkgs.nixlore.dev>
+References: <480180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480180/commits/cae1c78067d10fa4a362ee6afde09caa8c68d624
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479022.
+Without this patch homebox logs this at startup:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+  failed to create modcache index dir: mkdir /var/empty/.cache: read-only file system
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 55d5a8cb76ee9fa5eca73aea2d9d557388d29582)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480180
-base-commit: 17086994ea4df9fee63de0a4f7fb92d518d401cc
+ nixos/modules/services/web-apps/homebox.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
+index 2fdb1df7cfd1..e52ade290d06 100644
+--- a/nixos/modules/services/web-apps/homebox.nix
++++ b/nixos/modules/services/web-apps/homebox.nix
+@@ -43,6 +43,7 @@ in
+           HBOX_OPTIONS_ALLOW_REGISTRATION = "false";
+           HBOX_OPTIONS_CHECK_GITHUB_RELEASE = "false";
+           HBOX_MODE = "production";
++          HOME = "/var/lib/homebox";
+         }
+       '';
+       description = ''
+@@ -92,6 +93,9 @@ in
+         HBOX_OPTIONS_ALLOW_REGISTRATION = "false";
+         HBOX_OPTIONS_CHECK_GITHUB_RELEASE = "false";
+         HBOX_MODE = "production";
++        # Fix this startup issue:
++        #   failed to create modcache index dir: mkdir /var/empty/.cache: read-only file system
++        HOME = "/var/lib/homebox";
+       })
+ 
+       (mkIf cfg.database.createLocally {
