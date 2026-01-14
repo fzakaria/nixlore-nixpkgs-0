@@ -1,15 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland: remove git from buildInputs
-Date: Wed, 14 Jan 2026 22:19:26 +0000
-Message-ID: <480056.merged.1768429166@nixpkgs.nixlore.dev>
-In-Reply-To: <480056@nixpkgs.nixlore.dev>
-References: <480056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
+Date: Wed, 14 Jan 2026 22:19:58 +0000
+Message-ID: <480095.rc2692267523@nixpkgs.nixlore.dev>
+In-Reply-To: <480095.rc2691413126@nixpkgs.nixlore.dev>
+References: <480095@nixpkgs.nixlore.dev> <480095.rc2691413126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480056
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#discussion_r2692267523
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a27412d6c4c55993f8b1e8fd255c638d79643bc.
+> diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
+> @@ -0,0 +1,47 @@
+> +# SPDX-FileCopyrightText: 2025 Hana Kretzer <hanakretzer@gmail.com>
+> +#
+> +# SPDX-License-Identifier: MIT
+
+It may be common in other repos, but not in nixpkgs. We also have `meta.license`, or this license is for the Nix derivation?
