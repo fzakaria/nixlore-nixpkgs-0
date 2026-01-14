@@ -1,38 +1,51 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] opencode: 1.1.11 -> 1.1.14
-Date: Wed, 14 Jan 2026 11:38:09 +0000
-Message-ID: <480016.patch.4d7b82db3997@nixpkgs.nixlore.dev>
-In-Reply-To: <480016@nixpkgs.nixlore.dev>
-References: <480016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema_3: 3.0.1 -> 3.1.0
+Date: Wed, 14 Jan 2026 11:44:28 +0000
+Message-ID: <480012.c3749173089@nixpkgs.nixlore.dev>
+In-Reply-To: <480012@nixpkgs.nixlore.dev>
+References: <480012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480016/commits/4d7b82db3997d496506e73a9940753f52ea19b6e
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480012#issuecomment-3749173089
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8d701f410c1e02096c0adf3137a77052f28361d)
----
- pkgs/by-name/op/opencode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index d88772d19622..fe31e9ff9243 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -14,12 +14,12 @@
- }:
- let
-   pname = "opencode";
--  version = "1.1.11";
-+  version = "1.1.14";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${version}";
--    hash = "sha256-PZB9XsuUr8EzXDhlzM3tKANFAXc19RheIyxSXjLuZrM=";
-+    hash = "sha256-B0NkJ4HSxgdjBuydvjcNcoaW5WIYcuKV8qHYapAaDmU=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480012`
+Commit: [`6d42e546970b742358ab88e5f0dcd6632e64b134`](https://github.com/NixOS/nixpkgs/commit/6d42e546970b742358ab88e5f0dcd6632e64b134) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d42e546970b742358ab88e5f0dcd6632e64b134..pull/480012/head))
+Merge: [`72ea4cfb54e33619aafbd24c946f4bdea67d044f`](https://github.com/NixOS/nixpkgs/commit/72ea4cfb54e33619aafbd24c946f4bdea67d044f)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20992265546
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asciinema_3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asciinema_3
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- asciinema_3
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- asciinema_3
