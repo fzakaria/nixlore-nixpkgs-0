@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-cpu: 0.13.5 -> 0.14.0
-Date: Wed, 14 Jan 2026 13:43:31 +0000
-Message-ID: <479983.merged.1768398211@nixpkgs.nixlore.dev>
-In-Reply-To: <479983@nixpkgs.nixlore.dev>
-References: <479983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qingping-ble: 1.0.1 -> 1.1.0
+Date: Wed, 14 Jan 2026 13:46:26 +0000
+Message-ID: <479842.merged.1768398386@nixpkgs.nixlore.dev>
+In-Reply-To: <479842@nixpkgs.nixlore.dev>
+References: <479842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479983
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea51a1af98a8af20ee0b7fc1433439ca544c4953.
+Merged into master as 11611f4122fdc68edcae659092558632261e31c4.
