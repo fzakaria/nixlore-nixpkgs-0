@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "JakobLichterfeld" <JakobLichterfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_walker_0.13.26_=E2=86=92_2.0.0?=
-Date: Thu, 08 Jan 2026 17:00:43 +0000
-Message-ID: <448779.c3724802206@nixpkgs.nixlore.dev>
-In-Reply-To: <448779@nixpkgs.nixlore.dev>
-References: <448779@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: automatic certificate renewal fails with outdated .lego files
+Date: Wed, 14 Jan 2026 17:50:46 +0000
+Message-ID: <448921.c3750854843@nixpkgs.nixlore.dev>
+In-Reply-To: <448921@nixpkgs.nixlore.dev>
+References: <448921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448779#issuecomment-3724802206
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448921#issuecomment-3750854843
+X-GitHub-Login: JakobLichterfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't used walker in a while so would appreciate anyone interested in maintaining it.
+https://github.com/go-acme/lego/pull/2475 should fix it in upstream, innit?
