@@ -1,37 +1,46 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mahotas: prefer meta.broken over disabled by platform
-Date: Wed, 14 Jan 2026 11:34:18 +0000
-Message-ID: <480015.patch.77fead6e388b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.ospd: prefer meta.broken over disabled by platform
+Date: Wed, 14 Jan 2026 11:34:19 +0000
+Message-ID: <480015.patch.6300da1809e1@nixpkgs.nixlore.dev>
 In-Reply-To: <480015@nixpkgs.nixlore.dev>
 References: <480015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480015/commits/77fead6e388b7a73facdebd0470f5c8990528a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480015/commits/6300da1809e1f21816978da7bf03730d74d306b4
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mahotas/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ospd/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mahotas/default.nix b/pkgs/development/python-modules/mahotas/default.nix
-index f993c7a61b00..9d0aa801707e 100644
---- a/pkgs/development/python-modules/mahotas/default.nix
-+++ b/pkgs/development/python-modules/mahotas/default.nix
-@@ -49,10 +49,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/ospd/default.nix b/pkgs/development/python-modules/ospd/default.nix
+index cffeb4e6cb68..615ff3c2693f 100644
+--- a/pkgs/development/python-modules/ospd/default.nix
++++ b/pkgs/development/python-modules/ospd/default.nix
+@@ -9,7 +9,6 @@
+   paramiko,
+   psutil,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
-   pythonImportsCheck = [ "mahotas" ];
+ buildPythonPackage rec {
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "21.4.4";
+   format = "setuptools";
  
--  disabled = stdenv.hostPlatform.isi686; # Failing tests
+-  disabled = pythonOlder "3.7" || stdenv.hostPlatform.isDarwin;
 -
-   meta = {
--    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
-+    broken =
-+      (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
-+      # Failing tests
-+      || stdenv.hostPlatform.isi686;
-     description = "Computer vision package based on numpy";
-     homepage = "https://mahotas.readthedocs.io/";
-     maintainers = with lib.maintainers; [ luispedro ];
+   src = fetchFromGitHub {
+     owner = "greenbone";
+     repo = "ospd";
+@@ -44,5 +41,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/greenbone/ospd/releases/tag/v${version}";
+     license = with lib.licenses; [ agpl3Plus ];
+     maintainers = with lib.maintainers; [ fab ];
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
