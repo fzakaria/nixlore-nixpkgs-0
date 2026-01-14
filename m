@@ -1,15 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn: remove dependency on Microsoft.WindowsDesktop.App.Ref
-Date: Wed, 14 Jan 2026 17:36:14 +0000
-Message-ID: <480086.merged.1768412174@nixpkgs.nixlore.dev>
-In-Reply-To: <480086@nixpkgs.nixlore.dev>
-References: <480086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 53.08 -> 53.10
+Date: Wed, 14 Jan 2026 17:37:03 +0000
+Message-ID: <480091.c3750772501@nixpkgs.nixlore.dev>
+In-Reply-To: <480091@nixpkgs.nixlore.dev>
+References: <480091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480086
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480091#issuecomment-3750772501
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea0d273793c9b267a2028470841e65111f93d1e3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480091`
+Commit: `e7a33ed741b544489a8268ff53d4c268e9170164`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- dfhack
+- dwarf-fortress
+- dwarf-fortress-packages.dwarf-fortress-original
+- dwarf-fortress-packages.dwarf-therapist
+- nixpkgs-manual
