@@ -1,76 +1,67 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python2Packages.typing: drop
-Date: Wed, 14 Jan 2026 02:46:21 +0000
-Message-ID: <479915.patch.19816aeeb1c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python2Packages.enum: drop
+Date: Wed, 14 Jan 2026 02:46:22 +0000
+Message-ID: <479915.patch.7b46a2bdd21a@nixpkgs.nixlore.dev>
 In-Reply-To: <479915@nixpkgs.nixlore.dev>
 References: <479915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479915/commits/19816aeeb1c1c8d2390cc9e71883831cb432f7a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479915/commits/7b46a2bdd21ae6d3fbd2caa13f5eabfc207e556e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/typing/default.nix        | 37 -------------------
- pkgs/top-level/python2-packages.nix           |  2 -
- 2 files changed, 39 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/typing/default.nix
+ .../python2-modules/enum/default.nix          | 28 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 --
+ 2 files changed, 30 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/enum/default.nix
 
-diff --git a/pkgs/development/python2-modules/typing/default.nix b/pkgs/development/python2-modules/typing/default.nix
+diff --git a/pkgs/development/python2-modules/enum/default.nix b/pkgs/development/python2-modules/enum/default.nix
 deleted file mode 100644
-index 66104f8dc24d..000000000000
---- a/pkgs/development/python2-modules/typing/default.nix
+index 332fbc71f1d1..000000000000
+--- a/pkgs/development/python2-modules/enum/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,28 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
 -  isPy3k,
--  unittestCheckHook,
+-  isPyPy,
 -}:
 -
--let
--  testDir = if isPy3k then "src" else "python2";
--
--in
 -buildPythonPackage rec {
--  pname = "typing";
--  version = "3.10.0.0";
+-  pname = "enum";
+-  version = "0.4.7";
 -  format = "setuptools";
+-  disabled = isPy3k;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "13b4ad211f54ddbf93e5901a9967b1e07720c1d1b78d596ac6a439641aa1b130";
+-    sha256 = "001iq0yqs9f5bslvl793bhkcs71k5km9kv8yrj5h0lfsgrcg6z4c";
 -  };
 -
--  disabled = true;
--
--  nativeCheckInputs = [ unittestCheckHook ];
--
--  unittestFlagsArray = [
--    "-s"
--    testDir
--  ];
+-  doCheck = !isPyPy;
 -
 -  meta = {
--    description = "Backport of typing module to Python versions older than 3.5";
--    homepage = "https://docs.python.org/3/library/typing.html";
--    license = lib.licenses.psfl;
+-    homepage = "https://pypi.python.org/pypi/enum/";
+-    description = "Robust enumerated type support in Python";
+-    license = lib.licenses.gpl2;
 -  };
+-
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index fb9632c100d0..d1d1f9929dc0 100644
+index d1d1f9929dc0..b7f71728c1b2 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -84,8 +84,6 @@ with super;
+@@ -23,8 +23,6 @@ with super;
  
-   setuptools-scm = callPackage ../development/python2-modules/setuptools-scm { };
+   coverage = callPackage ../development/python2-modules/coverage { };
  
--  typing = callPackage ../development/python2-modules/typing { };
+-  enum = callPackage ../development/python2-modules/enum { };
 -
-   six = super.six.overridePythonAttrs (_: {
-     doCheck = false; # circular dependency with pytest
-   });
+   filelock = callPackage ../development/python2-modules/filelock { };
+ 
+   futures = callPackage ../development/python2-modules/futures { };
