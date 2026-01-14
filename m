@@ -1,34 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] .editorconfig: don't force final newline for JSON
-Date: Wed, 14 Jan 2026 21:11:59 +0000
-Message-ID: <480163.patch.1d914bc2f1ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] frigate: drop onnxruntime override
+Date: Wed, 14 Jan 2026 21:12:00 +0000
+Message-ID: <480163.patch.ead83066f883@nixpkgs.nixlore.dev>
 In-Reply-To: <480163@nixpkgs.nixlore.dev>
 References: <480163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163/commits/1d914bc2f1ef2e50d0499227eaceb2a421575ede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163/commits/ead83066f8838bf55ae33f02ea2e49a8de33056c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JSON is often automatically generated and adding a final newline is a
-manual step, that we shouldn't enforce.
+This was for protobuf coexistence between onnxruntime and tensorflow and
+is not needed any longer.
 ---
- .editorconfig | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/fr/frigate/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/.editorconfig b/.editorconfig
-index 6844b559c7b5..3a2159d33734 100644
---- a/.editorconfig
-+++ b/.editorconfig
-@@ -64,6 +64,9 @@ insert_final_newline = unset
- end_of_line = unset
- trim_trailing_whitespace = unset
- 
-+[*.json]
-+insert_final_newline = unset
-+
- [*.lock]
- indent_size = unset
- 
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index 8991f5a506c2..84b51095aa9e 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -38,11 +38,6 @@ let
+           hash = "sha256-95xtUzzIxxvDtpHX/5uCHnTQTB8Fc08DZGUOR/SdKLs=";
+         };
+       });
+-      onnxruntime = super.onnxruntime.override (old: {
+-        onnxruntime = old.onnxruntime.override (old: {
+-          withFullProtobuf = true;
+-        });
+-      });
+     };
+   };
+   python3Packages = python.pkgs;
