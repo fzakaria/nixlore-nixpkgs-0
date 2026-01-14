@@ -1,67 +1,68 @@
-From: "ltpie123" <ltpie123@users.noreply.github.com>
+From: "eli n chokeir" <ltpie12345+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lazymake: init at 0.2.0
-Date: Wed, 14 Jan 2026 00:48:43 +0000
-Message-ID: <479887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lazymake: init at 0.2.0
+Date: Wed, 14 Jan 2026 00:48:44 +0000
+Message-ID: <479887.patch.63fef373bf74@nixpkgs.nixlore.dev>
+In-Reply-To: <479887@nixpkgs.nixlore.dev>
+References: <479887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479887/commits/63fef373bf7408066ec367ee02494897c33a67e7
 X-GitHub-Login: ltpie123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `lazymake`, a modern TUI for Makefiles with interactive target selection and dependency visualization.
-
-## Things done
-
-- [x] Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
-  - N/A - no existing tests for this type of package
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
-  - N/A - new package with no dependents
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] `lazymake --help` works
-  - [x] `lazymake` launches TUI successfully
-- [x] Added package to pkgs/by-name structure
-- [x] Package follows pkgs/by-name conventions
-- [x] Fits CONTRIBUTING.md
-
-## Package Details
-
-- **Package name:** lazymake
-- **Version:** 0.2.0
-- **Homepage:** https://github.com/rshelekhov/lazymake
-- **License:** MIT
-- **Language:** Go
-- **Platforms:** unix (Linux, macOS)
-
-## Features
-
-- Interactive TUI for browsing and running Makefile targets
-- Fuzzy search for targets
-- Dependency graph visualization  
-- Execution history tracking
-- Variable inspection
-- Syntax highlighting
-- Safety warnings for dangerous commands
-- Performance tracking
-
-## Testing
-
-```bash
-nix-build -A lazymake
-./result/bin/lazymake --help
-```
-
-Built successfully and executes correctly.
-
 ---
+ pkgs/by-name/la/lazymake/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/la/lazymake/package.nix
 
-**Note:** This package is also being submitted to NUR for faster availability while this PR is under review.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/479887
-base-commit: e22e7655a899be4b86bb95f98f44aee2f62ab2e4
+diff --git a/pkgs/by-name/la/lazymake/package.nix b/pkgs/by-name/la/lazymake/package.nix
+new file mode 100644
+index 000000000000..101c21edbdc3
+--- /dev/null
++++ b/pkgs/by-name/la/lazymake/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "lazymake";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "rshelekhov";
++    repo = "lazymake";
++    rev = "v${version}";
++    hash = "sha256-fEAU3ehb4ClsJiKknDcZMik0ux5zyYU+JoAfEpwNUe8=";
++  };
++
++  vendorHash = "sha256-X/n7eoughxIP42JcLfifnbyqjYzRQBGsQvvCvFElotY=";
++
++  subPackages = [ "cmd/lazymake" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  meta = {
++    description = "Modern TUI for Makefiles with interactive target selection and dependency visualization";
++    longDescription = ''
++      Lazymake is a terminal UI for browsing and running Makefile targets.
++      Features include fuzzy search, execution history, dependency graphs,
++      variable inspection, syntax highlighting, safety warnings, and
++      performance tracking.
++    '';
++    homepage = "https://github.com/rshelekhov/lazymake";
++    changelog = "https://github.com/rshelekhov/lazymake/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    mainProgram = "lazymake";
++    platforms = lib.platforms.unix;
++  };
++}
