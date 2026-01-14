@@ -1,58 +1,170 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bugwarrior: 2.0.0 -> 2.1.0
-Date: Wed, 14 Jan 2026 22:24:26 +0000
-Message-ID: <480183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bugwarrior: 2.0.0 -> 2.1.0
+Date: Wed, 14 Jan 2026 22:24:27 +0000
+Message-ID: <480183.patch.97d28e070d09@nixpkgs.nixlore.dev>
+In-Reply-To: <480183@nixpkgs.nixlore.dev>
+References: <480183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480183/commits/97d28e070d09ac9be0602a349f0d2d4f6f4b1939
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/GothenburgBitFactory/bugwarrior/compare/2.0.0...2.1.0
+
 Changelog: https://github.com/GothenburgBitFactory/bugwarrior/blob/2.1.0/CHANGELOG.rst
-
-cc @nbp @ryneeverett
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/bugwarrior/default.nix     | 60 ++++++++++++-------
+ 1 file changed, 40 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480183
-base-commit: 5aa0c26e7d3801571c75727f810c67e84507c6fe
+diff --git a/pkgs/development/python-modules/bugwarrior/default.nix b/pkgs/development/python-modules/bugwarrior/default.nix
+index 93ad071decff..308f66c73e7c 100644
+--- a/pkgs/development/python-modules/bugwarrior/default.nix
++++ b/pkgs/development/python-modules/bugwarrior/default.nix
+@@ -1,47 +1,60 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  taskwarrior3,
+-  versionCheckHook,
+-  writableTmpDirAsHomeHook,
++
++  # build-system
+   setuptools,
++
++  # dependencies
+   click,
+   dogpile-cache,
+-  importlib-metadata,
+   jinja2,
+   lockfile,
+   pydantic,
+   python-dateutil,
+-  pytz,
+   requests,
+   taskw,
++
++  # optional-dependencies
++  # bts
+   debianbts,
++  # bugzilla
+   python-bugzilla,
++  # gmail
+   google-api-python-client,
+   google-auth-oauthlib,
++  # jira
+   jira,
++  # keyring
+   keyring,
++  # trac
+   offtrac,
+-  pytestCheckHook,
++
++  # tests
+   docutils,
+   pytest-subtests,
++  pytestCheckHook,
+   responses,
+   sphinx,
+   sphinx-click,
+   sphinx-inline-tabs,
++  taskwarrior3,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "bugwarrior";
+-  version = "2.0.0";
++  version = "2.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "GothenburgBitFactory";
+     repo = "bugwarrior";
+-    tag = version;
+-    hash = "sha256-VuHTrkxLZmQOxyig2krVU9UZDDbLY08MfB9si08lh3E=";
++    tag = finalAttrs.version;
++    hash = "sha256-Px0yOIdXalIJdXMmjMnpl74aaUzaptS8Esy21NMZH98=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -49,17 +62,14 @@ buildPythonPackage rec {
+   dependencies = [
+     click
+     dogpile-cache
+-    importlib-metadata
+     jinja2
+     lockfile
+     pydantic
+     python-dateutil
+-    pytz
+     requests
+     taskw
+   ]
+   ++ pydantic.optional-dependencies.email;
+-  pythonRemoveDeps = [ "tomli" ];
+ 
+   optional-dependencies = {
+     bts = [ debianbts ];
+@@ -74,18 +84,18 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
+-    taskwarrior3
+-    versionCheckHook
+-    writableTmpDirAsHomeHook
+-    pytestCheckHook
+     docutils
+     pytest-subtests
++    pytestCheckHook
+     responses
+     sphinx
+     sphinx-click
+     sphinx-inline-tabs
++    taskwarrior3
++    versionCheckHook
++    writableTmpDirAsHomeHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+   disabledTestPaths = [
+     # Optional dependencies for these services aren't packaged.
+     "tests/test_kanboard.py"
+@@ -99,6 +109,16 @@ buildPythonPackage rec {
+     "TestValidation"
+     "ExampleTest"
+     "TestServices"
++
++    # Remove test that depend on ruff to prevent it from having too many consumers
++    "test_ruff_check"
++    "test_ruff_format"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # sphinx.errors.ExtensionError: Could not import extension config
++    # (exception: No module named 'ini2toml')
++    "test_docs_build_without_warning"
++    "test_manpage_build_without_warning"
+   ];
+ 
+   pythonImportsCheck = [ "bugwarrior" ];
+@@ -106,7 +126,7 @@ buildPythonPackage rec {
+   meta = {
+     homepage = "https://github.com/GothenburgBitFactory/bugwarrior";
+     description = "Sync github, bitbucket, bugzilla, and trac issues with taskwarrior";
+-    changelog = "https://github.com/GothenburgBitFactory/bugwarrior/blob/${src.tag}/CHANGELOG.rst";
++    changelog = "https://github.com/GothenburgBitFactory/bugwarrior/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.all;
+     mainProgram = "bugwarrior";
+@@ -115,4 +135,4 @@ buildPythonPackage rec {
+       ryneeverett
+     ];
+   };
+-}
++})
