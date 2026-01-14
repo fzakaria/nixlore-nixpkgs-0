@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mivalov" <mivalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 4.4.1 -> 4.5.1
-Date: Wed, 14 Jan 2026 21:43:18 +0000
-Message-ID: <480160.c3751848899@nixpkgs.nixlore.dev>
-In-Reply-To: <480160@nixpkgs.nixlore.dev>
-References: <480160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 143.0.7499.192 -> 144.0.7559.59
+Date: Wed, 14 Jan 2026 21:43:25 +0000
+Message-ID: <480130.c3751849266@nixpkgs.nixlore.dev>
+In-Reply-To: <480130@nixpkgs.nixlore.dev>
+References: <480130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480160#issuecomment-3751848899
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480130#issuecomment-3751849266
+X-GitHub-Login: mivalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florian-sanders-cc wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: florian-sanders-cc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: florian-sanders-cc is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+You're very welcome! Thank you too!
