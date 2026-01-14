@@ -1,13 +1,13 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
-Date: Wed, 14 Jan 2026 12:46:53 +0000
-Message-ID: <471062.rc2690295169@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 13:02:01 +0000
+Message-ID: <471062.rc2690343494@nixpkgs.nixlore.dev>
 In-Reply-To: <471062.rc2684695828@nixpkgs.nixlore.dev>
 References: <471062@nixpkgs.nixlore.dev> <471062.rc2684695828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2690295169
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2690343494
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > --				}().c_str(), RTLD_LAZY|RTLD_LOCAL);
 > -+				char* plugin_dirs = getenv("NIX_YOSYS_PLUGIN_DIRS");
 
-I was about to ask you the same. 😬
+OKay, I'll upstream them.
