@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins: update
-Date: Wed, 14 Jan 2026 07:15:21 +0000
-Message-ID: <479942.c3748137893@nixpkgs.nixlore.dev>
-In-Reply-To: <479942@nixpkgs.nixlore.dev>
-References: <479942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.3-10521
+Date: Wed, 14 Jan 2026 07:16:11 +0000
+Message-ID: <479735.rc2689244073@nixpkgs.nixlore.dev>
+In-Reply-To: <479735.rc2688443267@nixpkgs.nixlore.dev>
+References: <479735@nixpkgs.nixlore.dev> <479735.rc2688443267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479942#issuecomment-3748137893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479735#discussion_r2689244073
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    libuuid
+> +    (python3.withPackages (ps: with ps; [ xattr ]))
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Reference implementation of the LTFS format Spec for stand alone tape drive.";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Done
