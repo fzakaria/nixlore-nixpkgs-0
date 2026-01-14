@@ -1,28 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatchet: fix sandboxed build on Darwin
-Date: Wed, 14 Jan 2026 20:19:27 +0000
-Message-ID: <480134.c3751559541@nixpkgs.nixlore.dev>
-In-Reply-To: <480134@nixpkgs.nixlore.dev>
-References: <480134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: remove git from buildInputs
+Date: Wed, 14 Jan 2026 20:20:52 +0000
+Message-ID: <480056.rc2691913474@nixpkgs.nixlore.dev>
+In-Reply-To: <480056.patch.f664ba1b3340@nixpkgs.nixlore.dev>
+References: <480056@nixpkgs.nixlore.dev> <480056.patch.f664ba1b3340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480134#issuecomment-3751559541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480056#discussion_r2691913474
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+> diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+> @@ -104,17 +103,22 @@ customStdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    # variables used by CMake, and shown in `hyprctl version`
+>    env = {
+>      GIT_BRANCH = info.branch;
+> -    GIT_COMMITS = info.commit_hash;
+> +    # The amount of commits altogether. Not really worth getting that info from
+> +    # GitHub's API, so we set a dummy value.
+> +    GIT_COMMITS = "-1";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aduh95 is a maintainer of all touched packages.
+if we already have the information, why not use it? I believe this is used by the cli and just part of the update script to fetch. 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```bash
+hyprland --version
+Hyprland 0.53.1 built from branch v0.53.1-b at commit ab1d80f3d6aebd57a0971b53a1993b1c1dfe0b09 clean (version: bump to 0.53.1).
+Date: 2026-01-02
+Tag: v0.53.1, commits: ab1d80f3d6aebd57a0971b53a1993b1c1dfe0b09
+
+Libraries:
+Hyprgraphics: built against 0.5.0, system has unknown
+Hyprutils: built against 0.11.0, system has unknown
+Hyprcursor: built against 0.1.13, system has unknown
+Hyprlang: built against 0.6.8, system has unknown
+Aquamarine: built against 0.10.0, system has unknown
+
+Version ABI string: ab1d80f3d6aebd57a0971b53a1993b1c1dfe0b09_aq_0.10_hu_0.11_hg_0.5_hc_0.1_hlg_0.6
+flags set:
+nix
+```
