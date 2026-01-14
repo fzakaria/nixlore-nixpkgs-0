@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] triton: 7.17.0 -> 7.18.0
-Date: Wed, 14 Jan 2026 20:54:00 +0000
-Message-ID: <480157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] triton: 7.17.0 -> 7.18.0
+Date: Wed, 14 Jan 2026 20:54:01 +0000
+Message-ID: <480157.patch.7e58924e8897@nixpkgs.nixlore.dev>
+In-Reply-To: <480157@nixpkgs.nixlore.dev>
+References: <480157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480157/commits/7e58924e88976b766693920911bd3f008dd02111
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479884.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 859be67ee6682019e30e0bfff09be7cc75242605)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480157
-base-commit: 279dfc357fea32ef7aae85d5c7df6a8ae842429f
+ pkgs/by-name/tr/triton/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/triton/package.nix b/pkgs/by-name/tr/triton/package.nix
+index 8a06f443d5b6..a37e5fcc6ac9 100644
+--- a/pkgs/by-name/tr/triton/package.nix
++++ b/pkgs/by-name/tr/triton/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "triton";
+-  version = "7.17.0";
++  version = "7.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TritonDataCenter";
+     repo = "node-triton";
+     rev = version;
+-    hash = "sha256-udS5CnaaeaY+owOrbC3R2jrNBpuTBKOkHrIS2AlHWAE=";
++    hash = "sha256-65GfN8nqr2hDz+QiBgIM/Jp5poITPUvHQYECjZMtBM4=";
+   };
+ 
+-  npmDepsHash = "sha256-w33awTkj+YxBoPlmP0JBlZlrMmaWhMC03/5a+LB0RZ8=";
++  npmDepsHash = "sha256-oCtS2OG3fGit54ChiVwL2Y/S4XtBVjpGumKbZgn8f00=";
+ 
+   dontBuild = true;
+ 
