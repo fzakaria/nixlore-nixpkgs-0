@@ -1,17 +1,30 @@
-From: "m4r1vs" <m4r1vs@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: setproctitle
-Date: Wed, 14 Jan 2026 12:50:17 +0000
-Message-ID: <479313.c3749424029@nixpkgs.nixlore.dev>
-In-Reply-To: <479313@nixpkgs.nixlore.dev>
-References: <479313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.md2pdf: 1.0.1 -> 2.0.0
+Date: Wed, 14 Jan 2026 12:58:45 +0000
+Message-ID: <479067.c3749455747@nixpkgs.nixlore.dev>
+In-Reply-To: <479067@nixpkgs.nixlore.dev>
+References: <479067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479313#issuecomment-3749424029
-X-GitHub-Login: m4r1vs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479067#issuecomment-3749455747
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Experiencing this issue as well when updating a nix config containing the python formatter black as a dependency. Using nixpkgs with ref d351d0653aeb7877273920cd3e823994e7579b0b for python313Packages and latest for everything else fixed it for me for now.
+## `nixpkgs-review` result
 
-Since the last update to setproctitle happened long before d35d, the cause must be something else
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479067`
+Commit: `3cac4721a9b7569da9cd72efe489b0b14e94017a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- md2pdf (python313Packages.md2pdf)
+- md2pdf.dist (python313Packages.md2pdf.dist)
+- python314Packages.md2pdf
+- python314Packages.md2pdf.dist
