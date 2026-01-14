@@ -1,18 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noise-repellent: 0.2.3 -> 0.2.5
-Date: Wed, 14 Jan 2026 21:54:16 +0000
-Message-ID: <480161.c3751889031@nixpkgs.nixlore.dev>
-In-Reply-To: <480161@nixpkgs.nixlore.dev>
-References: <480161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 143.0.7499.192 -> 144.0.7559.59
+Date: Wed, 14 Jan 2026 21:54:21 +0000
+Message-ID: <480172.c3751889282@nixpkgs.nixlore.dev>
+In-Reply-To: <480172@nixpkgs.nixlore.dev>
+References: <480172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480161#issuecomment-3751889031
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480172#issuecomment-3751889282
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why it doesn't build anymore on the mac.
-I asked upstream: https://github.com/lucianodato/noise-repellent/issues/140#issuecomment-3751786989
-
-Maybe I should make this pkg linux only, since I don't think there are many people that use lv2 on a mac anyway, and then if someone wants to fix the build on the mac, they can change the meta.platforms back.
+Tested on x86_64-linux
