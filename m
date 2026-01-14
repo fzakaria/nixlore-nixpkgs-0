@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
-Date: Tue, 13 Jan 2026 22:39:34 +0000
-Message-ID: <471712.c3746887766@nixpkgs.nixlore.dev>
-In-Reply-To: <471712@nixpkgs.nixlore.dev>
-References: <471712@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 07:18:23 +0000
+Message-ID: <471712.rc2689251290@nixpkgs.nixlore.dev>
+In-Reply-To: <471712.patch.8e17357b0a86@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev> <471712.patch.8e17357b0a86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3746887766
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2689251290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +  verilator,
+> +  yosys,
+> +}:
+> +
+> +python3Packages.buildPythonApplication (finalAttrs: {
+> +  pname = "librelane";
+> +  version = "3.0.0.dev47-unstable-2026-01-12";
+> +  rev = "b38f7d33a4fb9f5fb8b99715e9d6595c35df0d98";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2732
+```suggestion
+```
