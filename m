@@ -1,27 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
-Date: Wed, 14 Jan 2026 22:30:20 +0000
-Message-ID: <480095.rc2692294307@nixpkgs.nixlore.dev>
-In-Reply-To: <480095.patch.3495148bb03b@nixpkgs.nixlore.dev>
-References: <480095@nixpkgs.nixlore.dev> <480095.patch.3495148bb03b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/pinned:update
+Date: Wed, 14 Jan 2026 22:31:59 +0000
+Message-ID: <480141.rc2692299571@nixpkgs.nixlore.dev>
+In-Reply-To: <480141.rc2692229954@nixpkgs.nixlore.dev>
+References: <480141@nixpkgs.nixlore.dev> <480141.rc2692229954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#discussion_r2692294307
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#discussion_r2692299571
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  projectFile = "LuaRenamer/LuaRenamer.csproj";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Mik1ll/LuaRenamer";
-> +    changelog = "https://github.com/Mik1ll/LuaRenamer/releases/tag/${finalAttrs.version}";
-> +    description = "Plugin for Shoko Server that allows users to rename their collection via an Lua 5.4 interface.";
+> diff --git a/ci/pinned.json b/ci/pinned.json
+> @@ -9,9 +9,9 @@
+>        },
+>        "branch": "nixpkgs-unstable",
+>        "submodules": false,
+> -      "revision": "ee09932cedcef15aaf476f9343d1dea2cb77e261",
+> -      "url": "https://github.com/NixOS/nixpkgs/archive/ee09932cedcef15aaf476f9343d1dea2cb77e261.tar.gz",
+> -      "hash": "1xz5pa6la2fyj5b1cfigmg3nmml11fyf9ah0rnr4zfgmnwimn2gn"
+> +      "revision": "61db79b0c6b838d9894923920b612048e1201926",
 
-Please remove the period from the end as per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes, it could be a little shorter too. You can optionally add a `longDescription` that goes into more detail.
+I was assuming this happened because I changed a nix file on the same commit that I changed `ci/pinned.json` https://github.com/NixOS/nixpkgs/pull/480141/commits/a49ab602684ab373229b918c0b61d40b7722b131
