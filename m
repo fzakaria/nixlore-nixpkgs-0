@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.approvaltests: 16.2.1 -> 16.2.2
-Date: Wed, 14 Jan 2026 13:02:37 +0000
-Message-ID: <479626.merged.1768395757@nixpkgs.nixlore.dev>
-In-Reply-To: <479626@nixpkgs.nixlore.dev>
-References: <479626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: fix build when man-pages are disabled
+Date: Wed, 14 Jan 2026 13:04:46 +0000
+Message-ID: <479969.r3660638231@nixpkgs.nixlore.dev>
+In-Reply-To: <479969@nixpkgs.nixlore.dev>
+References: <479969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479969#pullrequestreview-3660638231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4848d33059f926a195d7dd436643c5e80894ad9.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
