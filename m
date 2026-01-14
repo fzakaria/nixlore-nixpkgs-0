@@ -1,27 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiosource: init at 1.4
-Date: Wed, 14 Jan 2026 23:05:20 +0000
-Message-ID: <473776.rc2692381642@nixpkgs.nixlore.dev>
-In-Reply-To: <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev> <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 23:06:14 +0000
+Message-ID: <473776.rc2692383267@nixpkgs.nixlore.dev>
+In-Reply-To: <473776.patch.11db24873910@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev> <473776.patch.11db24873910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2692381642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2692383267
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audiosource/package.nix b/pkgs/by-name/au/audiosource/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "gdzx";
-> +    repo = "audiosource";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-SlX8gjs7X5jfoeU6pyk4n8f6oMJgneGVt0pmFs48+mQ=";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11035,6 +11018,11 @@
+>      githubId = 207392575;
+>      name = "Isaac Kabel";
+>    };
+> +  ikci = {
+> +    github = "ikcii";
+> +    githubId = 48479629;
+> +    name = "ikci";
 > +  };
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
 
-This should go after `patches` and `postPatch`.
+This change should be in a separate (first) commit (`maintainers: add ikci`).
