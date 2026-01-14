@@ -1,77 +1,57 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs: drop
-Date: Wed, 14 Jan 2026 08:54:01 +0000
-Message-ID: <479934.c3748476923@nixpkgs.nixlore.dev>
-In-Reply-To: <479934@nixpkgs.nixlore.dev>
-References: <479934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immer: 0.8.1 -> 0.9.1, add passthru.tests
+Date: Wed, 14 Jan 2026 08:54:11 +0000
+Message-ID: <479977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479934#issuecomment-3748476923
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479977
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+1. Update the version. New version requires `catch2_3` instead of `catch2`
+2. Previously `catch2` was added to `nativeBuildInputs` to make cmake configure phase happy, now this mistake is corrected by explicitly disabling tests in cmake flag when `doCheck` is `false`.
+3. Run tests in `passthru.tests.test`
 
-Command: `nixpkgs-review pr 479934`
-Commit: [`a939c13d898c5b2fae1f2ca88de3a22f176e82a1`](https://github.com/NixOS/nixpkgs/commit/a939c13d898c5b2fae1f2ca88de3a22f176e82a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a939c13d898c5b2fae1f2ca88de3a22f176e82a1..pull/479934/head))
-Merge: [`588d71b26c52a35594c6a88f208bbd9b59b91b8c`](https://github.com/NixOS/nixpkgs/commit/588d71b26c52a35594c6a88f208bbd9b59b91b8c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/20987653774
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.simple
-
-  :white_check_mark: 5 packages built:
-
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 6 packages failed to build:
-
-- nixosTests.simple
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- darwin.linux-builder (darwin.linux-builder-x86_64)
-- nixosTests.simple
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- darwin.linux-builder
-- darwin.linux-builder-x86_64
-- nixosTests.simple
+GitHub: https://github.com/NixOS/nixpkgs/pull/479977
+base-commit: 3f3b497f01920a2d351636d9b302084828405d94
