@@ -1,17 +1,15 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2025.32.0 -> 2026.34.0
-Date: Wed, 14 Jan 2026 21:51:39 +0000
-Message-ID: <480167.r3662971203@nixpkgs.nixlore.dev>
-In-Reply-To: <480167@nixpkgs.nixlore.dev>
-References: <480167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.83.2 -> 2.85.0
+Date: Wed, 14 Jan 2026 21:52:14 +0000
+Message-ID: <480147.merged.1768427534@nixpkgs.nixlore.dev>
+In-Reply-To: <480147@nixpkgs.nixlore.dev>
+References: <480147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480167#pullrequestreview-3662971203
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480147
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Azd325 <Azd325@users.noreply.github.com>
+Merged into master as 49961d37ff500fd6f2c116110bafab30c70e0a0f.
