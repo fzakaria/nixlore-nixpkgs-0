@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkbrr: 1.18.0 -> 1.19.0
-Date: Wed, 14 Jan 2026 21:12:26 +0000
-Message-ID: <480006.r3662793193@nixpkgs.nixlore.dev>
-In-Reply-To: <480006@nixpkgs.nixlore.dev>
-References: <480006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 4.17.0 -> 4.23.2
+Date: Wed, 14 Jan 2026 21:13:07 +0000
+Message-ID: <479810.merged.1768425187@nixpkgs.nixlore.dev>
+In-Reply-To: <479810@nixpkgs.nixlore.dev>
+References: <479810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480006#pullrequestreview-3662793193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479810
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 67bf0f2ed4f7189b40b292ccacc0f7319b6d86ae.
