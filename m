@@ -1,119 +1,114 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/37] kchmviewer: drop
-Date: Wed, 14 Jan 2026 23:21:35 +0000
-Message-ID: <480196.patch.9d1e31572120@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/37] mellowplayer: drop
+Date: Wed, 14 Jan 2026 23:21:36 +0000
+Message-ID: <480196.patch.9d952d2ee023@nixpkgs.nixlore.dev>
 In-Reply-To: <480196@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/9d1e315721203fb71803251f8e0e9318306bdc5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196/commits/9d952d2ee0239ae8a5cf6aa5edb301359bf789de
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+see also https://gitlab.com/ColinDuquesnoy/MellowPlayer/-/commit/8506a91d961da7d0b061b2784392c5b7c4b6d211
 ---
- pkgs/by-name/kc/kchmviewer/package.nix | 81 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 81 deletions(-)
- delete mode 100644 pkgs/by-name/kc/kchmviewer/package.nix
+ pkgs/by-name/me/mellowplayer/package.nix | 75 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 2 files changed, 1 insertion(+), 75 deletions(-)
+ delete mode 100644 pkgs/by-name/me/mellowplayer/package.nix
 
-diff --git a/pkgs/by-name/kc/kchmviewer/package.nix b/pkgs/by-name/kc/kchmviewer/package.nix
+diff --git a/pkgs/by-name/me/mellowplayer/package.nix b/pkgs/by-name/me/mellowplayer/package.nix
 deleted file mode 100644
-index 3e84705d0992..000000000000
---- a/pkgs/by-name/kc/kchmviewer/package.nix
+index 89429be73733..000000000000
+--- a/pkgs/by-name/me/mellowplayer/package.nix
 +++ /dev/null
-@@ -1,81 +0,0 @@
+@@ -1,75 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  qt5,
--  chmlib,
--  libzip,
+-  cmake,
+-  fetchFromGitLab,
+-  lib,
+-  libnotify,
+-  pkg-config,
+-  libsForQt5,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "kchmviewer";
--  version = "8.0";
+-  pname = "MellowPlayer";
+-  version = "3.6.8";
 -
--  src = fetchFromGitHub {
--    owner = "gyunaev";
--    repo = "kchmviewer";
--    tag = "RELEASE_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-YNpiBf6AFBCRbAZRPODvqGbQQedJJJrZFQIQyzIeBlw=";
+-  src = fetchFromGitLab {
+-    owner = "ColinDuquesnoy";
+-    repo = "MellowPlayer";
+-    tag = finalAttrs.version;
+-    hash = "sha256-rsF2xQet7U8d4oGU/HgghvE3vvmkxjlGXPBlLD9mWTk=";
 -  };
 -
--  patches = [
--    # remove unused webkit
--    (fetchpatch {
--      url = "https://github.com/gyunaev/kchmviewer/commit/a4a3984465cb635822953350c571950ae726b539.patch";
--      hash = "sha256-nHW18a4SrTG4fETJmKS4ojHXwnX1d1uN1m4H0GIuI28=";
--    })
--    # QtWebengine fixes
--    (fetchpatch {
--      url = "https://github.com/gyunaev/kchmviewer/commit/9ac73e7ad15de08aab6b1198115be2eb44da7afe.patch";
--      hash = "sha256-qg2ytqA2On7jg19WZmHIOU7vLQI2hoyqItySLEA64SY=";
--    })
--    (fetchpatch {
--      url = "https://github.com/gyunaev/kchmviewer/commit/99a6d94bdfce9c4578cce82707e71863a71d1453.patch";
--      hash = "sha256-o8JkaMmcJObmMt+o/6ooCAPCi+yRAWDAgxV+tR5eHfY=";
--    })
--    # Fix build on macOS
--    (fetchpatch {
--      url = "https://github.com/gyunaev/kchmviewer/pull/35/commits/b68ed6fe72eaf9ee4e7e42925f5071fbd02dc6b3.patch";
--      hash = "sha256-sJA0RE0Z83tYv0S42yQYWKKeLhW+YDsrxLkY5aMKKT4=";
--    })
--    (fetchpatch {
--      url = "https://github.com/gyunaev/kchmviewer/pull/35/commits/d307e4e829c5a6f57ab0040f786c3da7fd2f0a99.patch";
--      hash = "sha256-FWYfqG8heL6AnhevueCWHQc+c6Yj4+DuIdjIwXVZ+O4=";
--    })
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    libsForQt5.wrapQtAppsHook
 -  ];
 -
 -  buildInputs = [
--    chmlib
--    libzip
--    qt5.qtwebengine
+-    libnotify
+-    libsForQt5.qtbase
+-    libsForQt5.qtdeclarative
+-    libsForQt5.qtgraphicaleffects
+-    libsForQt5.qtquickcontrols2
+-    libsForQt5.qttools
+-    libsForQt5.qtwebengine
 -  ];
 -
--  nativeBuildInputs = [
--    qt5.qmake
--    qt5.wrapQtAppsHook
--  ];
+-  doCheck = true;
 -
--  postInstall =
--    if stdenv.hostPlatform.isDarwin then
--      ''
--        mkdir -p $out/{Applications,bin}
--        mv bin/kchmviewer.app $out/Applications
--        ln -s $out/Applications/kchmviewer.app/Contents/MacOS/kchmviewer $out/bin/kchmviewer
--      ''
--    else
--      ''
--        install -Dm755 bin/kchmviewer -t $out/bin
--        install -Dm644 packages/kchmviewer.png -t $out/share/pixmaps
--        install -Dm644 packages/kchmviewer.desktop -t $out/share/applications
--      '';
+-  cmakeFlags = [ "-DBUILD_TESTS=ON" ];
+-
+-  preCheck = ''
+-    # Running the tests requires a location at the home directory for logging.
+-    export HOME="$NIX_BUILD_TOP/home"
+-    mkdir -p "$HOME/.local/share/MellowPlayer.Tests/MellowPlayer.Tests/Logs"
+-
+-    # Without this, the tests fail because they cannot create the QT Window
+-    export QT_QPA_PLATFORM=offscreen
+-  ''
+-  # TODO: The tests are failing because it can't locate QT plugins. Is there a better way to do this?
+-  + (builtins.concatStringsSep "\n" (
+-    lib.lists.flatten (
+-      map (pkg: [
+-        (lib.optionalString (pkg ? qtPluginPrefix) ''
+-          export QT_PLUGIN_PATH="${pkg}/${pkg.qtPluginPrefix}"''${QT_PLUGIN_PATH:+':'}$QT_PLUGIN_PATH
+-        '')
+-
+-        (lib.optionalString (pkg ? qtQmlPrefix) ''
+-          export QML2_IMPORT_PATH="${pkg}/${pkg.qtQmlPrefix}"''${QML2_IMPORT_PATH:+':'}$QML2_IMPORT_PATH
+-        '')
+-      ]) finalAttrs.buildInputs
+-    )
+-  ));
 -
 -  meta = {
--    description = "CHM (Winhelp) files viewer";
--    mainProgram = "kchmviewer";
--    homepage = "http://www.ulduzsoft.com/linux/kchmviewer/";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ sikmir ];
--    platforms = lib.platforms.unix;
+-    inherit (libsForQt5.qtbase.meta) platforms;
+-    broken = stdenv.hostPlatform.isDarwin; # test build fails, but the project is not maintained anymore
+-
+-    description = "Cloud music integration for your desktop";
+-    mainProgram = "MellowPlayer";
+-    homepage = "https://gitlab.com/ColinDuquesnoy/MellowPlayer";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ kalbasit ];
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6466cb041a55..16d4ed6e27b0 100644
+index 16d4ed6e27b0..d4b2ef19f55e 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1000,6 +1000,7 @@ mapAliases {
-   karing = throw "'karing' has been removed, as it is unmaintained in nixpkgs"; # Added 2026-01-31
-   katawa-shoujo = throw "'katawa-shoujo' has been removed, as it bundles insecure Python 2. You may install 'katawa-shoujo-re-engineered' instead, which is an updated version remade by Fleeting Heartbeat Studios."; # Added 2026-03-27
-   kbibtex = throw "'kbibtex' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
-+  kchmviewer = throw "'kchmviewer' has been removed as it was unmaintained upstream since 2022 and depended on qt5 webengine. Consider switching to 'uchmviewer', a fork of 'kchmviewer'."; # Added 2026-02-10
-   kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
-   keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-27
-   keydb = throw "'keydb' has been removed as it was broken, vulnerable, and unmaintained upstream"; # Added 2025-11-08
+@@ -1349,6 +1349,7 @@ mapAliases {
+   mediastreamer = throw "'mediastreamer' has been moved to 'linphonePackages.mediastreamer2'"; # Added 2025-09-20
+   mediastreamer-openh264 = throw "'mediastreamer-openh264' has been moved to 'linphonePackages.msopenh264'"; # Added 2025-09-20
+   meilisearch_1_11 = throw "'meilisearch_1_11' has been removed, as it is no longer supported"; # Added 2025-10-03
++  mellowplayer = throw "'mellowplayer' has been removed as it was discontinued upstream in 2021."; # Added 2026-02-10
+   melmatcheq.lv2 = melmatcheq-lv2; # Added 2025-09-27
+   melonDS = warnAlias "'melonDS' has been renamed to 'melonds'" melonds; # Added 2026-02-08
+   meshlab-unstable = throw "meshlab-unstable has been removed, as it was behind meshlab"; # Added 2025-09-21
