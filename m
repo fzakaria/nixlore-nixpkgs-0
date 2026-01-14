@@ -1,53 +1,54 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] models-dev: 0-unstable-2026-01-11 -> 0-unstable-2026-01-14
-Date: Wed, 14 Jan 2026 12:45:55 +0000
-Message-ID: <480029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] models-dev: simplify flags to `bun install`
+Date: Wed, 14 Jan 2026 12:45:56 +0000
+Message-ID: <480029.patch.969f5a7621c2@nixpkgs.nixlore.dev>
+In-Reply-To: <480029@nixpkgs.nixlore.dev>
+References: <480029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480029/commits/969f5a7621c27997c4559ae0ec0c7d63c552599e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Removed unnecessary `--filter`, `--force`, and `--production` flags from `bun install` command.
 ---
+ pkgs/by-name/mo/models-dev/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480029
-base-commit: 5969fd0d3cc7f2967d49dd4c57d02ad3b4fd5a5b
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index 19f547dacb4f..4e9cdd387af0 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -36,15 +36,12 @@ let
+     buildPhase = ''
+       runHook preBuild
+ 
+-       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+-
+-       bun install \
+-         --filter=./packages/web \
+-         --force \
+-         --frozen-lockfile \
+-         --ignore-scripts \
+-         --no-progress \
+-         --production
++      bun install \
++        --cpu="*" \
++        --frozen-lockfile \
++        --ignore-scripts \
++        --no-progress \
++        --os="*"
+ 
+       runHook postBuild
+     '';
+@@ -61,7 +58,7 @@ let
+     # NOTE: Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
+ 
+-    outputHash = "sha256-E6QV2ruzEmglBZaQMKtAdKdVpxOiwDX7bMQM8jRsiqs=";
++    outputHash = "sha256-E78Hb4ByMfYL/IZG911dX6XRRKNJ0UbQUWMSv0dclFo=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
