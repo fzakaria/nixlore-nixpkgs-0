@@ -1,43 +1,39 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pathlib2: remove superfluous pythonOlder
-Date: Wed, 14 Jan 2026 01:47:00 +0000
-Message-ID: <479906.patch.d225e8652276@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.remctl: remove superfluous pythonOlder
+Date: Wed, 14 Jan 2026 01:47:01 +0000
+Message-ID: <479906.patch.9b319988ce10@nixpkgs.nixlore.dev>
 In-Reply-To: <479906@nixpkgs.nixlore.dev>
 References: <479906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479906/commits/d225e8652276ad283359deba3eee70149a41d420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479906/commits/9b319988ce105b17690b75a91e46e2b491a55683
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pathlib2/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/python-modules/remctl/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pathlib2/default.nix b/pkgs/development/python-modules/pathlib2/default.nix
-index afb3a3af3a58..f922218f9142 100644
---- a/pkgs/development/python-modules/pathlib2/default.nix
-+++ b/pkgs/development/python-modules/pathlib2/default.nix
-@@ -3,9 +3,6 @@
+diff --git a/pkgs/development/python-modules/remctl/default.nix b/pkgs/development/python-modules/remctl/default.nix
+index 3475943d4269..908334b1cfe1 100644
+--- a/pkgs/development/python-modules/remctl/default.nix
++++ b/pkgs/development/python-modules/remctl/default.nix
+@@ -1,9 +1,6 @@
+ {
+-  lib,
    buildPythonPackage,
-   fetchPypi,
-   six,
 -  pythonOlder,
--  scandir ? null,
+   remctl-c, # remctl from pkgs, not from pythonPackages
 -  typing,
  }:
  
- buildPythonPackage rec {
-@@ -20,10 +17,6 @@ buildPythonPackage rec {
+ buildPythonPackage {
+@@ -17,6 +14,4 @@ buildPythonPackage {
+   setSourceRoot = "sourceRoot=$(echo */python)";
  
-   propagatedBuildInputs = [
-     six
--  ]
--  ++ lib.optionals (pythonOlder "3.5") [
--    scandir
--    typing
-   ];
- 
-   meta = {
+   buildInputs = [ remctl-c ];
+-
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.5") [ typing ];
+ }
