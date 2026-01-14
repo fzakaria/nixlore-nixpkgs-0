@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-router: use `nodejs` instead of `nodejs_20`
+Subject: Re: [PATCH 0/1] fleet: 4.78.1 -> 4.78.3
 Date: Wed, 14 Jan 2026 08:55:49 +0000
-Message-ID: <479833.merged.1768380949@nixpkgs.nixlore.dev>
-In-Reply-To: <479833@nixpkgs.nixlore.dev>
-References: <479833@nixpkgs.nixlore.dev>
+Message-ID: <479951.merged.1768380949@nixpkgs.nixlore.dev>
+In-Reply-To: <479951@nixpkgs.nixlore.dev>
+References: <479951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479833
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479951
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e1cd4b29b702028706c0ae86a63da865ecbe296.
+Merged into master as 09844b32edd1df15c9a6c65694f5fa71c982ee82.
