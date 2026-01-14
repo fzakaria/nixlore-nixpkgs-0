@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssh-askpass: init at 10.2.p1
-Date: Wed, 14 Jan 2026 05:06:26 +0000
-Message-ID: <478773.rc2688970263@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 05:08:38 +0000
+Message-ID: <478773.rc2688976357@nixpkgs.nixlore.dev>
 In-Reply-To: <478773.patch.c7b2723168a3@nixpkgs.nixlore.dev>
 References: <478773@nixpkgs.nixlore.dev> <478773.patch.c7b2723168a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478773#discussion_r2688970263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478773#discussion_r2688976357
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/op/openssh-askpass/package.nix b/pkgs/by-name/op/openssh-askpass/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +  passthru.updateScript = nix-update-script { };
+> +  buildInputs = [
+> +    gtk3
+> +  ];
 > +
-> +  src = fetchurl {
-> +    url = "mirror://openbsd/OpenSSH/portable/openssh-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-zMQsBBmTeVkmP6Hb0W2vwYxWuYTANWLSk3zlamD3mLI=";
-> +  };
+> +  dontConfigure = true;
 > +
-> +  outputs = [
+> +  buildPhase = ''
+> +    make -C contrib gnome-ssh-askpass3
 
-I don't think this is necessary since it's the default
+You could do something like `sourceRoot = "contrib";` and then `makeTarget = "gnome-ssh-askpass3";` instead of redefining buildPhase
