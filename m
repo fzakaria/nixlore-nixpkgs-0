@@ -1,86 +1,47 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/99] picoscope: use wrapGAppsHook3 instead of manual wrapping
-Date: Thu, 15 Jan 2026 23:04:39 +0000
-Message-ID: <480510.patch.c6e7c2844420@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/99] linuxPackages.nvidia_x11: don't define kernel modules when building libs only
+Date: Thu, 15 Jan 2026 23:04:40 +0000
+Message-ID: <480510.patch.1eb834a2e1cd@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/c6e7c2844420c35b2ae862299b6f9d11a99cf646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/1eb834a2e1cd339522bd294e227db1afcec9b2e7
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/picoscope/package.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/pi/picoscope/package.nix b/pkgs/by-name/pi/picoscope/package.nix
-index faa6999bdbd4..cfb7551e2aa5 100644
---- a/pkgs/by-name/pi/picoscope/package.nix
-+++ b/pkgs/by-name/pi/picoscope/package.nix
-@@ -11,12 +11,12 @@
-   libcap,
-   librsvg,
-   libusb1,
--  makeWrapper,
-   openssl,
-   patchelf,
-   stdenv,
-   systemdMinimal,
-   onetbb,
-+  wrapGAppsHook3,
-   writeTextDir,
- }:
- 
-@@ -27,6 +27,7 @@ let
-   libraryPath = lib.makeLibraryPath libraries;
-   libraries = [
-     gdk-pixbuf
-+    glib
-     glibc
-     gtk3
-     icu
-@@ -39,8 +40,6 @@ let
-     onetbb
-   ];
- 
--  gdkLoadersCache = "${gdk-pixbuf.out}/${gdk-pixbuf.moduleDir}.cache";
--
- in
- stdenv.mkDerivation {
-   pname = "picoscope";
-@@ -56,9 +55,11 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     dpkg
--    makeWrapper
-+    wrapGAppsHook3
-   ];
- 
-+  dontWrapGApps = true;
-+
-   buildInputs = libraries;
- 
-   installPhase = ''
-@@ -78,17 +79,13 @@ stdenv.mkDerivation {
- 
-     # LD_LIBRARY_PATH: not strictly needed for the main exe (rpath already covers it), but required
-     # for dlopened plugins that ignore rpath or use absolute sonames.
--    # GDK_PIXBUF_MODULE_FILE: points gdk-pixbuf to Nix’s loader cache so image loaders (gif/svg/png)
--    # come from our matched version, not the host. This fixes the “g_module_*” symbol errors.
--    # GIO_MODULE_DIR: restricts GIO to GLib’s core modules only (no dconf/gvfs host bleed-through).
-     # SSL_CERT_DIR/SSL_CERT_FILE: Gives OpenSSL a known CA bundle so any HTTPS inside the app works
-     # without querying host paths.
-     makeWrapper $out/lib/PicoScope.GTK $out/bin/picoscope \
-       --set LD_LIBRARY_PATH "$out/lib:${libraryPath}" \
--      --set GDK_PIXBUF_MODULE_FILE "${gdkLoadersCache}" \
--      --set GIO_MODULE_DIR "${glib.out}/lib/gio/modules" \
-       --set SSL_CERT_DIR "${cacert}/etc/ssl/certs" \
--      --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt"
-+      --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-+      ''${gappsWrapperArgs[@]}
-     runHook postInstall
-   '';
- 
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index 606a6e715cc1..e6c1595ae572 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -246,13 +246,17 @@ stdenv.mkDerivation (finalAttrs: {
+         );
+     in
+     {
+-      mod = callPackage ./kernel-modules.nix {
+-        open = false;
+-        nvidia_x11 = finalAttrs.finalPackage;
+-        # build files already patched when building the main package, so no need to patch them again
+-        patches = [ ];
+-        inherit broken;
+-      };
++      mod =
++        if !libsOnly then
++          callPackage ./kernel-modules.nix {
++            open = false;
++            nvidia_x11 = finalAttrs.finalPackage;
++            # build files already patched when building the main package, so no need to patch them again
++            patches = [ ];
++            inherit broken;
++          }
++        else
++          { };
+       open = lib.mapNullable (
+         hash:
+         callPackage ./kernel-modules.nix {
