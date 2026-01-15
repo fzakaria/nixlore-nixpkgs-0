@@ -1,37 +1,51 @@
-From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bazel_8.examples: fix FOD hashes for rust
-Date: Thu, 15 Jan 2026 19:14:08 +0000
-Message-ID: <480453.patch.c755d0024c16@nixpkgs.nixlore.dev>
-In-Reply-To: <480453@nixpkgs.nixlore.dev>
-References: <480453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.6.1 -> 0.7.0
+Date: Thu, 15 Jan 2026 19:14:32 +0000
+Message-ID: <480447.c3756450363@nixpkgs.nixlore.dev>
+In-Reply-To: <480447@nixpkgs.nixlore.dev>
+References: <480447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480453/commits/c755d0024c164adabef2eaf6ae8581d955f9a29b
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480447#issuecomment-3756450363
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazel_8/examples.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bazel_8/examples.nix b/pkgs/by-name/ba/bazel_8/examples.nix
-index d859784b4714..ff71c5ff276f 100644
---- a/pkgs/by-name/ba/bazel_8/examples.nix
-+++ b/pkgs/by-name/ba/bazel_8/examples.nix
-@@ -108,10 +108,10 @@ in
-     bazelVendorDepsFOD = {
-       outputHash =
-         {
--          aarch64-darwin = "sha256-0QtaPtcBljyhiJGwA8ctSpi+UQp/9q/ZoHUHORizmlY=";
--          aarch64-linux = "sha256-zpiwQ8OB8KhY+kxSXlSOd/zmoH1VGYDGgojf4Or04pQ=";
--          x86_64-darwin = "sha256-+tCDSuYkon1DEARwWTYABJbmysSNAK9vy0tCm8YsGjQ=";
--          x86_64-linux = "sha256-wCWSRc20Yr/hdXn8szbhLAX7Oy3G5keyHTTdO0msnks=";
-+          aarch64-darwin = "sha256-mEH4QwsISt8OhBJ+OJt2jMb75OTNzyvK/6YymATf4KQ=";
-+          aarch64-linux = "sha256-2ontSBhkG8NiIcyAopSPRogUK2TtXyh+0N1CN4BuZcQ=";
-+          x86_64-darwin = "sha256-a1cNDUVxBI8WD2P9bXY0cEj8EJKSRNGMzLmksz+NBSw=";
-+          x86_64-linux = "sha256-W9cG+JzU0NVZNpcQaik/sQZPJMAZGQ3/Wl0+5qWodRk=";
-         }
-         .${stdenv.hostPlatform.system};
-       outputHashAlgo = "sha256";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480447`
+Commit: [`d959dbcd80ab394f2e213fe3556f6df5ec70b90b`](https://github.com/NixOS/nixpkgs/commit/d959dbcd80ab394f2e213fe3556f6df5ec70b90b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d959dbcd80ab394f2e213fe3556f6df5ec70b90b..pull/480447/head))
+Merge: [`ed6b9d854e37209bfcea1c7467c1ccefcf92a153`](https://github.com/NixOS/nixpkgs/commit/ed6b9d854e37209bfcea1c7467c1ccefcf92a153)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21042661172
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
