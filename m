@@ -1,15 +1,24 @@
-From: "FrostCoreAlt" <FrostCoreAlt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_025/100]_[Backport_release-25.11]_radicle-httpd:_0.20.0_?= =?utf-8?q?->_0.22.0,_modernize,_=E2=80=A6?=
+Subject: Re: [PATCH 000/100] discord: update sources (0.0.117 -> 0.0.120)
 Date: Thu, 15 Jan 2026 15:34:40 +0000
-Message-ID: <480399.patch.6caae2628204@nixpkgs.nixlore.dev>
+Message-ID: <480399.r3666224516@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/6caae26282040d23e5ec817bed8c76badc9de345
-X-GitHub-Login: FrostCoreAlt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399#pullrequestreview-3666224516
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6caae26282040d23e5ec817bed8c76badc9de345 is a merge and has no patch of its own.]
+Changes requested.
+
+The PR's base branch is set to `master`, but 3928 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
+  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc 2c3e5ec5df46d3aeee2a1da0bfedd74e21f4bf3a
+  git push --force-with-lease
+  ```
