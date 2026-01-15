@@ -1,143 +1,39 @@
-From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/99] headlamp: init at 0.41.0
-Date: Thu, 15 Jan 2026 23:03:58 +0000
-Message-ID: <480510.patch.3711f251d961@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/99] cplay-ng: 5.4.0 -> 5.5.0
+Date: Thu, 15 Jan 2026 23:03:59 +0000
+Message-ID: <480510.patch.58674f3a187c@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/3711f251d961001a94a2ab3ca6d35f831fe94092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/58674f3a187c30d08ca16ecc023a6e3cf8d9f28d
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/headlamp/package.nix | 118 +++++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 pkgs/by-name/he/headlamp/package.nix
+ pkgs/by-name/cp/cplay-ng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/he/headlamp/package.nix b/pkgs/by-name/he/headlamp/package.nix
-new file mode 100644
-index 000000000000..52c90fceba03
---- /dev/null
-+++ b/pkgs/by-name/he/headlamp/package.nix
-@@ -0,0 +1,118 @@
-+{
-+  buildNpmPackage,
-+  headlamp-server,
-+  headlamp-frontend,
-+  electron,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+}:
-+
-+buildNpmPackage {
-+  pname = "headlamp";
-+  inherit (headlamp-server) version src;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  sourceRoot = "${headlamp-server.src.name}/app";
-+
-+  npmDepsHash = "sha256-FcV2ORs96Rj/OyCbBCBo/ZmcwvjDLPKkn0i4m+0gXIE=";
-+
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+
-+  postPatch = ''
-+    chmod u+w ..
-+  '';
-+
-+  npmBuildScript = "compile-electron";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "headlamp";
-+      desktopName = "Headlamp";
-+      comment = "An easy-to-use and extensible Kubernetes web UI";
-+      exec = "headlamp";
-+      icon = "headlamp";
-+      categories = [
-+        "Network"
-+        "System"
-+      ];
-+      startupWMClass = "Headlamp";
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Electron app
-+    install -Dt $out/lib/headlamp/app package.json
-+    install -Dt $out/lib/headlamp/app/build build/main.js build/preload.js
-+
-+    # Production dependencies only
-+    npm prune --omit=dev
-+    rm -rf node_modules/.bin
-+    cp -r node_modules $out/lib/headlamp/app/
-+
-+    # Resources directory (where process.resourcesPath should point)
-+    mkdir -p $out/lib/headlamp/resources
-+    cp -r ${headlamp-frontend} $out/lib/headlamp/resources/frontend
-+    chmod -R u+w $out/lib/headlamp/resources/frontend
-+    ln -s ${headlamp-server}/bin/headlamp-server $out/lib/headlamp/resources/headlamp-server
-+    mkdir -p $out/lib/headlamp/resources/.plugins
-+    cp ${headlamp-server.src}/app/app-build-manifest.json $out/lib/headlamp/resources/
-+
-+    # i18n locales
-+    mkdir -p $out/lib/headlamp/resources/frontend/i18n
-+    cp -r ${headlamp-server.src}/frontend/src/i18n/locales $out/lib/headlamp/resources/frontend/i18n/locales
-+
-+    # Entry point that sets process.resourcesPath before loading the real main
-+    cat > $out/lib/headlamp/app/main.js <<ENTRY
-+    const path = require('path');
-+    const { app } = require('electron');
-+    const resourcesPath = path.resolve(__dirname, '..', 'resources');
-+    Object.defineProperty(process, 'resourcesPath', {
-+      get: () => resourcesPath,
-+      configurable: false,
-+    });
-+    app.setVersion('${headlamp-server.version}');
-+    app.setName('Headlamp');
-+    require('./build/main.js');
-+    ENTRY
-+
-+    # Point package.json main at our wrapper
-+    substituteInPlace $out/lib/headlamp/app/package.json \
-+      --replace-fail '"main": "build/main.js"' '"main": "main.js"'
-+
-+    # Icons
-+    for size in 16 32; do
-+      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
-+      cp ${headlamp-server.src}/frontend/public/favicon-''${size}x''${size}.png $out/share/icons/hicolor/''${size}x''${size}/apps/headlamp.png
-+    done
-+    mkdir -p $out/share/icons/hicolor/192x192/apps
-+    cp ${headlamp-server.src}/frontend/public/android-chrome-192x192.png $out/share/icons/hicolor/192x192/apps/headlamp.png
-+    mkdir -p $out/share/icons/hicolor/512x512/apps
-+    cp ${headlamp-server.src}/frontend/public/android-chrome-512x512.png $out/share/icons/hicolor/512x512/apps/headlamp.png
-+
-+    # Wrapper
-+    mkdir -p $out/bin
-+    makeWrapper ${electron}/bin/electron $out/bin/headlamp \
-+      --add-flags $out/lib/headlamp/app \
-+      --prefix PATH : ${headlamp-server}/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    frontend = headlamp-frontend;
-+  };
-+
-+  meta = headlamp-server.meta // {
-+    mainProgram = "headlamp";
-+  };
-+}
+diff --git a/pkgs/by-name/cp/cplay-ng/package.nix b/pkgs/by-name/cp/cplay-ng/package.nix
+index 6f166680f855..93fde3dd631a 100644
+--- a/pkgs/by-name/cp/cplay-ng/package.nix
++++ b/pkgs/by-name/cp/cplay-ng/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cplay-ng";
+-  version = "5.4.0";
++  version = "5.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xi";
+     repo = "cplay-ng";
+     tag = finalAttrs.version;
+-    hash = "sha256-ob5wX+Q5XKB/fTYG5phLU61imonpk2A/fk5cg/dfr1Y=";
++    hash = "sha256-Pc2cneDGNE8EqRi21h/B25jGUZJteXlGxlRgbzcyVKM=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
