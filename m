@@ -1,24 +1,89 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.nibabel: cleanup, fix on darwin
-Date: Thu, 15 Jan 2026 09:11:12 +0000
-Message-ID: <480291.rc2693559298@nixpkgs.nixlore.dev>
-In-Reply-To: <480291.rc2693548746@nixpkgs.nixlore.dev>
-References: <480291@nixpkgs.nixlore.dev> <480291.rc2693548746@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: kdePackages.syntax-highlighting
+Date: Thu, 15 Jan 2026 09:12:30 +0000
+Message-ID: <480302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480291#discussion_r2693559298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480302
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-> @@ -53,19 +61,20 @@ buildPythonPackage (finalAttrs: {
->    ++ lib.optionals (pythonOlder "3.12") [ importlib-resources ]
->    ++ lib.optionals (pythonOlder "3.13") [ typing-extensions ];
->  
-> -  optional-dependencies = rec {
-> -    all = dicom ++ dicomfs ++ minc2 ++ spm ++ zstd;
-> +  optional-dependencies = lib.fix (self: {
+### Nixpkgs Revision
 
-I can't remember who encouraged me to use it. I think that it is part of the more general motivation to avoid `rec`.
+fb7944c166a3
+
+### Introduction
+
+Building **kdePackages.syntax-highlighting** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A kdePackages.syntax-highlighting && nix-build '<nixpkgs>' -A kdePackages.syntax-highlighting --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#kdePackages.syntax-highlighting && nix build nixpkgs#kdePackages.syntax-highlighting --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A kdePackages.syntax-highlighting)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#kdePackages.syntax-highlighting)
+```
+### Diffoscope log
+```console
+(tbd)
+```
+### Notify maintainers
+
+@NixOS/qt-kde
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480302
