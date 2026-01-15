@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss/nss_latest: Programs not installing
-Date: Thu, 15 Jan 2026 11:39:35 +0000
-Message-ID: <479445.c3754311840@nixpkgs.nixlore.dev>
-In-Reply-To: <479445@nixpkgs.nixlore.dev>
-References: <479445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat: claude-code-router is upgrade to 2.0.0
+Date: Thu, 15 Jan 2026 13:16:13 +0000
+Message-ID: <479429.closed.1768482973@nixpkgs.nixlore.dev>
+In-Reply-To: <479429@nixpkgs.nixlore.dev>
+References: <479429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479445#issuecomment-3754311840
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479429
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea, tbh.
+Closed without merging.
