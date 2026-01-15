@@ -1,87 +1,37 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] buildMozillaMach: use icu 78 for firefox 147 and newer
-Date: Thu, 15 Jan 2026 15:35:08 +0000
-Message-ID: <480399.patch.27ea3681ef53@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] firefox-beta-unwrapped: 146.0b9 -> 147.0b9
+Date: Thu, 15 Jan 2026 15:35:09 +0000
+Message-ID: <480399.patch.b3fa2bc5c3cc@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/27ea3681ef53838ddc57c6cec6f0edcb82b38b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/b3fa2bc5c3cc6f707c2b3c88fe0c065d8267158c
 X-GitHub-Login: FrostCoreAlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2eb8cbeb784198e7970370869f4b34aa777783ba)
+(cherry picked from commit 61f13a9873a9d353892abbcd93d9e152a36600e9)
 ---
- .../networking/mailreaders/thunderbird/packages.nix       | 8 ++++----
- pkgs/build-support/build-mozilla-mach/default.nix         | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index afa4f1ce54f2..046d9d5eaf15 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -4,8 +4,8 @@
-   buildMozillaMach,
-   callPackage,
-   fetchurl,
--  icu73,
-   icu77,
-+  icu78,
-   fetchpatch2,
-   config,
- }:
-@@ -25,8 +25,8 @@ let
-         })
-       ];
-     });
--  icu73' = patchICU icu73;
-   icu77' = patchICU icu77;
-+  icu78' = patchICU icu78;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+index df74e5e63ae3..0b1e6d33d2b2 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+@@ -10,11 +10,11 @@
+ buildMozillaMach rec {
+   pname = "firefox-beta";
+   binaryName = "firefox-beta";
+-  version = "146.0b9";
++  version = "147.0b9";
+   applicationName = "Firefox Beta";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "77a9a4617f3d24f7eff77289e03e53373998ae617f601893be255a1eba85dd81fea5a26976159a25187aada7401ad8da6cbb0b5a3650c4936a7445a3a7f55d42";
++    sha512 = "346beb18a5012349da2f87c82080bf5fa605339db27644bdce4474bd63246dcfa9369e7d95620ee336649ff9c1d28677ff892d2309662a9b6f7ef0f055648c81";
+   };
  
-   common =
-     {
-@@ -49,8 +49,8 @@ let
-         (if lib.versionOlder version "140" then ./no-buildconfig.patch else ./no-buildconfig-tb140.patch)
-       ];
-       extraPassthru = {
--        icu73 = icu73';
-         icu77 = icu77';
-+        icu78 = icu78';
-       };
- 
-       meta = {
-@@ -77,8 +77,8 @@ let
- 
-         pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
- 
--        icu73 = icu73';
-         icu77 = icu77';
-+        icu78 = icu78';
-       };
- 
- in
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 165c6dff66e0..45f1bf6ec8b8 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -74,8 +74,8 @@ in
-   glib,
-   gnum4,
-   gtk3,
--  icu73,
-   icu77, # if you fiddle with the icu parameters, please check Thunderbird's overrides
-+  icu78,
-   libGL,
-   libGLU,
-   libevent,
-@@ -609,7 +609,7 @@ buildStdenv.mkDerivation {
-       libdrm
-     ]
-   ))
--  ++ [ (if (lib.versionAtLeast version "138") then icu77 else icu73) ]
-+  ++ [ (if (lib.versionAtLeast version "147") then icu78 else icu77) ]
-   ++ lib.optional gssSupport libkrb5
-   ++ lib.optional jemallocSupport jemalloc
-   ++ extraBuildInputs;
+   meta = {
