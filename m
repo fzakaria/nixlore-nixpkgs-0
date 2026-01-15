@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] llvmPackages.libllvm: clean up rebuild avoidance
-Date: Thu, 15 Jan 2026 08:48:01 +0000
-Message-ID: <480296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.libllvm: clean up rebuild avoidance
+Date: Thu, 15 Jan 2026 08:48:02 +0000
+Message-ID: <480296.patch.902976cd8821@nixpkgs.nixlore.dev>
+In-Reply-To: <480296@nixpkgs.nixlore.dev>
+References: <480296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480296/commits/902976cd8821a6e2fda94028d80cb5cb831aae27
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #479122.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0ecdff6a06bbd30e40d3acc39f0fd4e98653222d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480296
-base-commit: 3bc25b4dfb9767e3aebc22d30a5b89336b027c1a
+ .../compilers/llvm/common/llvm/default.nix        | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index 1e22dbe24603..79bc113d414f 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -299,17 +299,10 @@ stdenv.mkDerivation (
+           # This was fixed upstream in LLVM 21 with
+           # 88f041f3e05e26617856cc096d2e2864dfaa1c7b, but it’s too
+           # painful to backport all the way.
+-          lib.optionalString
+-            (
+-              lib.versionOlder release_version "21"
+-              ||
+-                # Rebuild avoidance; TODO: clean up on `staging`.
+-                stdenv.hostPlatform.isx86
+-            )
+-            ''
+-              substituteInPlace unittests/TargetParser/Host.cpp \
+-                --replace-fail "getMacOSHostVersion" "DISABLED_getMacOSHostVersion"
+-            ''
++          lib.optionalString (lib.versionOlder release_version "21") ''
++            substituteInPlace unittests/TargetParser/Host.cpp \
++              --replace-fail "getMacOSHostVersion" "DISABLED_getMacOSHostVersion"
++          ''
+         +
+           # This test fails with a `dysmutil` crash; have not yet dug into what's
+           # going on here (TODO(@rrbutani)).
