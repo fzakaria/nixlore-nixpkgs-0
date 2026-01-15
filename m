@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3007.10 -> 3007.11
-Date: Thu, 15 Jan 2026 01:09:58 +0000
-Message-ID: <480131.r3663476979@nixpkgs.nixlore.dev>
-In-Reply-To: <480131@nixpkgs.nixlore.dev>
-References: <480131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 2.40.0 -> 2.42.0
+Date: Thu, 15 Jan 2026 01:14:37 +0000
+Message-ID: <480218.merged.1768439677@nixpkgs.nixlore.dev>
+In-Reply-To: <480218@nixpkgs.nixlore.dev>
+References: <480218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480131#pullrequestreview-3663476979
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480218
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dummy review to trigger merge
+Merged into master as 7ba42d161b62c56bc7742bafb310df06e57ce936.
