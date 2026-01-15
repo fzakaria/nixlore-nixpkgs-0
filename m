@@ -1,28 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.6.6 -> 0.6.7
-Date: Thu, 15 Jan 2026 09:03:15 +0000
-Message-ID: <480277.c3753653868@nixpkgs.nixlore.dev>
-In-Reply-To: <480277@nixpkgs.nixlore.dev>
-References: <480277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.vld: 0.19.0 -> 0.19.1
+Date: Thu, 15 Jan 2026 09:04:56 +0000
+Message-ID: <480287.c3753660114@nixpkgs.nixlore.dev>
+In-Reply-To: <480287@nixpkgs.nixlore.dev>
+References: <480287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480277#issuecomment-3753653868
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480287#issuecomment-3753660114
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivankovnatsky wants to merge this PR.
+## `nixpkgs-review` result for [#480287](https://github.com/NixOS/nixpkgs/pull/480287)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ivankovnatsky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ivankovnatsky is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 480287`
+Commit: [`357e3d10ad35c05fb4c1d5704476e2a65c1d6779`](https://github.com/NixOS/nixpkgs/commit/357e3d10ad35c05fb4c1d5704476e2a65c1d6779) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/357e3d10ad35c05fb4c1d5704476e2a65c1d6779..pull/480287/head))
+Merge: [`d2112b31f7317cab6fe4f03df37cfba32f96f644`](https://github.com/NixOS/nixpkgs/commit/d2112b31f7317cab6fe4f03df37cfba32f96f644)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21024734299
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.vld
+- php83Extensions.vld
+- phpExtensions.vld (php84Extensions.vld)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.vld
+- php83Extensions.vld
+- phpExtensions.vld (php84Extensions.vld)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.vld
+- php83Extensions.vld
+- phpExtensions.vld (php84Extensions.vld)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.vld
+- php83Extensions.vld
+- phpExtensions.vld (php84Extensions.vld)
