@@ -1,37 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/99] commons-io: 2.21.0 -> 2.22.0
-Date: Thu, 15 Jan 2026 23:04:03 +0000
-Message-ID: <480510.patch.64e3c5b23e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/99] gitsign: 0.14.0 -> 0.15.0
+Date: Thu, 15 Jan 2026 23:04:04 +0000
+Message-ID: <480510.patch.e997e52e1e0d@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/64e3c5b23e2b2f2b7abbbe975d162d93defa7348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/e997e52e1e0d9592801da5145928ff6e610f378d
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/commons-io/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gitsign/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/commons-io/package.nix b/pkgs/by-name/co/commons-io/package.nix
-index d287b97d5af1..c940f2db5310 100644
---- a/pkgs/by-name/co/commons-io/package.nix
-+++ b/pkgs/by-name/co/commons-io/package.nix
-@@ -5,12 +5,12 @@
- }:
+diff --git a/pkgs/by-name/gi/gitsign/package.nix b/pkgs/by-name/gi/gitsign/package.nix
+index 0e9e48a0ba0e..43344b4364ef 100644
+--- a/pkgs/by-name/gi/gitsign/package.nix
++++ b/pkgs/by-name/gi/gitsign/package.nix
+@@ -10,15 +10,15 @@
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.21.0";
-+  version = "2.22.0";
-   pname = "commons-io";
+ buildGoModule (finalAttrs: {
+   pname = "gitsign";
+-  version = "0.14.0";
++  version = "0.15.0";
  
-   src = fetchurl {
-     url = "mirror://apache/commons/io/binaries/commons-io-${finalAttrs.version}-bin.tar.gz";
--    hash = "sha256-x2Szn/hbuYWX+8J0ZHV9XAY0L5PQlvtIKpV2MJSic4w=";
-+    hash = "sha256-DQ17WESs+TMizYkp7yG103LZdS8i+XqEkfFrlttoTm8=";
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "gitsign";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-jqWMZATeimmgyb0yD5dzp9h31c9RaClpH2cA+bvhxpg=";
++    hash = "sha256-oY4My+ZmkGWsVL031A01qZGJPSEQURrqFC8qH9WcUiw=";
    };
+-  vendorHash = "sha256-NZvJGexfCjxCQI8R/thv0Z2PaMNSkkGmyPUFJyYxdgM=";
++  vendorHash = "sha256-fjrdQZVXgBvdKQFnmjtLShBHsKNIp5Y/uW7aU2cP1aY=";
  
-   installPhase = ''
+   subPackages = [
+     "."
