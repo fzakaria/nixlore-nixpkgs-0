@@ -1,24 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.12.0 -> 24.13.0
-Date: Thu, 15 Jan 2026 13:39:26 +0000
-Message-ID: <479699.c3754901218@nixpkgs.nixlore.dev>
-In-Reply-To: <479699@nixpkgs.nixlore.dev>
-References: <479699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wingpanel-indicator-ayatana: drop
+Date: Thu, 15 Jan 2026 13:51:10 +0000
+Message-ID: <480034.merged.1768485070@nixpkgs.nixlore.dev>
+In-Reply-To: <480034@nixpkgs.nixlore.dev>
+References: <480034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479699#issuecomment-3754901218
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480034
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I can't reproduce:
-
-```console
-$ nix-build -A pkgs.nodejs_24.passthru.tests
-/nix/store/lb15mng5bl8flcwm54nssbxdrl0rbldm-nodejs-24.13.0-test-version
-$ git rev-parse HEAD                                       
-4cf78ae2a16c1ac23f2a114526de1f9828a4f40f
-$ nix --extra-experimental-features nix-command eval --impure --raw --expr '(import ./. {}).stdenv.hostPlatform.system'
-aarch64-darwin
-```
+Merged into master as da5ef2c956d2e65989e403a618c6d854eed338a6.
