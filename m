@@ -1,15 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 143.0.7499.192-1 -> 144.0.7559.59-1
-Date: Thu, 15 Jan 2026 14:03:14 +0000
-Message-ID: <480213.merged.1768485794@nixpkgs.nixlore.dev>
-In-Reply-To: <480213@nixpkgs.nixlore.dev>
-References: <480213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/pinned:update
+Date: Thu, 15 Jan 2026 14:06:49 +0000
+Message-ID: <480141.rc2694533049@nixpkgs.nixlore.dev>
+In-Reply-To: <480141.patch.28096cc5e3d8@nixpkgs.nixlore.dev>
+References: <480141@nixpkgs.nixlore.dev> <480141.patch.28096cc5e3d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480213
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#discussion_r2694533049
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2d45849a3e974bafc8a16083f80306ed711a50fc.
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+
+`nixos-containers` and its reverse dependencies (`extra-container`) get rebuilt because they depend on `pkgs.path + "/lib"`:
+https://github.com/NixOS/nixpkgs/blob/1412caf7bf9e660f2f962917c14b1ea1c3bc695e/pkgs/by-name/ni/nixos-container/package.nix#L24
