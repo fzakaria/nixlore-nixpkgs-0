@@ -1,31 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.grammarToPlugin: add pname and version and derive name from them
-Date: Thu, 15 Jan 2026 00:48:43 +0000
-Message-ID: <479780.rc2692560053@nixpkgs.nixlore.dev>
-In-Reply-To: <479780.rc2691836350@nixpkgs.nixlore.dev>
-References: <479780@nixpkgs.nixlore.dev> <479780.rc2691836350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] python2Packages: nuke down to 4 packages
+Date: Thu, 15 Jan 2026 00:54:52 +0000
+Message-ID: <479971.r3663445659@nixpkgs.nixlore.dev>
+In-Reply-To: <479971@nixpkgs.nixlore.dev>
+References: <479971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479780#discussion_r2692560053
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479971#pullrequestreview-3663445659
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -314,8 +314,10 @@ let
->        in
->  
->        (toVimPlugin (
-> -        stdenv.mkDerivation {
-> -          name = "nvim-treesitter-grammar-${name}";
-> +        stdenv.mkDerivation (finalAttrs: {
-> +          name = "${finalAttrs.pname}-${finalAttrs.version}";
+Approved.
 
-> We should instead add support for pname to `toVimPlugin`
+Thanks!
+Diff looks good.
 
-Applied patch.
-
-> I am surprised that there is no function in `lib` for the `drv-name` variable.
-
-Most just get it from the final drv which does the combining for us.
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
