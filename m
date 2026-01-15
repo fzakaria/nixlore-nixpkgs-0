@@ -1,52 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.afdko: fix passthru.tests evaluation
-Date: Thu, 15 Jan 2026 12:42:32 +0000
-Message-ID: <480357.c3754561987@nixpkgs.nixlore.dev>
-In-Reply-To: <480357@nixpkgs.nixlore.dev>
-References: <480357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] paperless-ngx: add patches for GHSA-24x5-wp64-9fcc, GHSA-7cq3-mhxq-w946, GHSA-28cf-xvcf-hw6m
+Date: Thu, 15 Jan 2026 12:43:20 +0000
+Message-ID: <480319.c3754566390@nixpkgs.nixlore.dev>
+In-Reply-To: <480319@nixpkgs.nixlore.dev>
+References: <480319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480357#issuecomment-3754561987
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480319#issuecomment-3754566390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480357 --package python3Packages.afdko.tests`
-Commit: `223625fe462d48a8df0803c15b136d8b7d9d1f3a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.afdko.tests.fullTestsuite
-- python3Packages.afdko.tests.fullTestsuite.dist (python3Packages.afdko.tests.fullTestsuite.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.afdko.tests.fullTestsuite
-- python3Packages.afdko.tests.fullTestsuite.dist (python3Packages.afdko.tests.fullTestsuite.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.afdko.tests.fullTestsuite
-- python3Packages.afdko.tests.fullTestsuite.dist (python3Packages.afdko.tests.fullTestsuite.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.afdko.tests.fullTestsuite
-- python3Packages.afdko.tests.fullTestsuite.dist (python3Packages.afdko.tests.fullTestsuite.dist.dist)
+We also lack patches for the other ~3 or so CVEs in the 2.20.X branch.
