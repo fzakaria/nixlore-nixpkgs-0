@@ -1,74 +1,78 @@
 From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/99] headlamp-server: init at 0.41.0
-Date: Thu, 15 Jan 2026 23:03:56 +0000
-Message-ID: <480510.patch.b40974291183@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/99] headlamp-frontend: init at 0.41.0
+Date: Thu, 15 Jan 2026 23:03:57 +0000
+Message-ID: <480510.patch.1780a5156c4f@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/b409742911835ee955d74f75ec23a60677261aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/1780a5156c4f58ba91f4ae61a4dc3a850e4a970e
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/headlamp-server/package.nix | 49 +++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/he/headlamp-server/package.nix
+ pkgs/by-name/he/headlamp-frontend/package.nix | 53 +++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/he/headlamp-frontend/package.nix
 
-diff --git a/pkgs/by-name/he/headlamp-server/package.nix b/pkgs/by-name/he/headlamp-server/package.nix
+diff --git a/pkgs/by-name/he/headlamp-frontend/package.nix b/pkgs/by-name/he/headlamp-frontend/package.nix
 new file mode 100644
-index 000000000000..6cb3ac559dc6
+index 000000000000..191a68b1547c
 --- /dev/null
-+++ b/pkgs/by-name/he/headlamp-server/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/he/headlamp-frontend/package.nix
+@@ -0,0 +1,53 @@
 +{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
++  buildNpmPackage,
++  headlamp-server,
 +}:
 +
-+buildGoModule rec {
-+  pname = "headlamp-server";
-+  version = "0.41.0";
++buildNpmPackage {
++  pname = "headlamp-frontend";
++  inherit (headlamp-server) version src;
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "kubernetes-sigs";
-+    repo = "headlamp";
-+    tag = "v${version}";
-+    hash = "sha256-ZXyE4oPkwimnU2ArOiTCnLxzaI5z/7T/SHS9aqP2DGM=";
++  sourceRoot = "${headlamp-server.src.name}/frontend";
++
++  npmDepsHash = "sha256-cjar6j5Wzh5monp9YxrsrnGDxgjlT+YRFh5mgZcImKI=";
++
++  postPatch = ''
++    chmod -R u+w ../app
++    cp ${headlamp-server.src}/app/package.json ../app/package.json
++    substituteInPlace package.json --replace-fail '"prebuild": "npm run make-version",' ""
++  '';
++
++  preBuild = ''
++    cat > .env <<EOF
++    REACT_APP_HEADLAMP_VERSION=${headlamp-server.version}
++    REACT_APP_HEADLAMP_GIT_VERSION=v${headlamp-server.version}
++    REACT_APP_HEADLAMP_PRODUCT_NAME=Headlamp
++    REACT_APP_ENABLE_REACT_QUERY_DEVTOOLS=false
++    REACT_APP_HEADLAMP_SIDEBAR_DEFAULT_OPEN=true
++    EOF
++  '';
++
++  env = {
++    PUBLIC_URL = "./";
++    NODE_OPTIONS = "--max-old-space-size=8096";
 +  };
 +
-+  modRoot = "backend";
-+
-+  vendorHash = "sha256-JjfB93C97yTbUTUbs7wEB/iFtuRzHzFXGyRHDAec7X8=";
-+
-+  # Don't embed frontend - Electron serves it directly. This also prevents
-+  # the server from auto-opening a browser window.
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/kubernetes-sigs/headlamp/backend/pkg/kubeconfig.Version=${version}"
-+    "-X github.com/kubernetes-sigs/headlamp/backend/pkg/kubeconfig.AppName=Headlamp"
-+  ];
-+
-+  subPackages = [ "cmd" ];
-+
-+  postInstall = ''
-+    mv $out/bin/cmd $out/bin/headlamp-server
++  installPhase = ''
++    runHook preInstall
++    cp -r build $out
++    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "An easy-to-use and extensible Kubernetes web UI";
-+    homepage = "https://headlamp.dev";
-+    changelog = "https://github.com/kubernetes-sigs/headlamp/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dylanmtaylor ];
-+    mainProgram = "headlamp-server";
++    inherit (headlamp-server.meta)
++      description
++      homepage
++      changelog
++      license
++      maintainers
++      ;
 +  };
 +}
