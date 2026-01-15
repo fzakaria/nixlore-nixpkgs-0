@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caio: 0.9.22 -> 0.9.25 (python 3.14 support)
-Date: Wed, 14 Jan 2026 23:47:07 +0000
-Message-ID: <478233.merged.1768434427@nixpkgs.nixlore.dev>
-In-Reply-To: <478233@nixpkgs.nixlore.dev>
-References: <478233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/mkOption: improve mkOption documentation
+Date: Thu, 15 Jan 2026 01:38:15 +0000
+Message-ID: <478096.merged.1768441095@nixpkgs.nixlore.dev>
+In-Reply-To: <478096@nixpkgs.nixlore.dev>
+References: <478096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478233
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478096
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58340aec56028aee5ae3d7cbd8baf79a0ccb9aee.
+Merged into master as f98c9687bc8f8d1bcfef42b061eed751faf9017d.
