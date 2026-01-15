@@ -1,19 +1,27 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "lvitaly" <lvitaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.6.6 -> 0.6.7
-Date: Thu, 15 Jan 2026 08:59:09 +0000
-Message-ID: <480277.r3664536754@nixpkgs.nixlore.dev>
-In-Reply-To: <480277@nixpkgs.nixlore.dev>
-References: <480277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.380 -> 0.0.382
+Date: Thu, 15 Jan 2026 09:00:23 +0000
+Message-ID: <480178.c3753642571@nixpkgs.nixlore.dev>
+In-Reply-To: <480178@nixpkgs.nixlore.dev>
+References: <480178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480277#pullrequestreview-3664536754
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480178#issuecomment-3753642571
+X-GitHub-Login: lvitaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+Command: `nixpkgs-review pr 480178`
+Commit: `1dfd6b1b27e1e11ef529e8291716271a13db9360`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- github-copilot-cli
