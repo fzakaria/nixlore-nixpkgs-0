@@ -1,30 +1,30 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] nextcloud-client: Remove kranzes from maintainers
-Date: Thu, 15 Jan 2026 09:09:17 +0000
-Message-ID: <480301.patch.147683eca083@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] pam_rssh: Remove kranzes from maintainers
+Date: Thu, 15 Jan 2026 09:09:18 +0000
+Message-ID: <480301.patch.3f5f8afdfae0@nixpkgs.nixlore.dev>
 In-Reply-To: <480301@nixpkgs.nixlore.dev>
 References: <480301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/147683eca0837ea91380f1f772ea77cc443f8860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/3f5f8afdfae01562740b3112c8d71d109e8766ce
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nextcloud-client/package.nix | 1 -
+ pkgs/by-name/pa/pam_rssh/package.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
-index 90370188deb9..158e7a1bf286 100644
---- a/pkgs/by-name/ne/nextcloud-client/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-client/package.nix
-@@ -100,7 +100,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://nextcloud.com";
-     license = lib.licenses.gpl2Plus;
+diff --git a/pkgs/by-name/pa/pam_rssh/package.nix b/pkgs/by-name/pa/pam_rssh/package.nix
+index 7924cf482594..984fa6242870 100644
+--- a/pkgs/by-name/pa/pam_rssh/package.nix
++++ b/pkgs/by-name/pa/pam_rssh/package.nix
+@@ -74,7 +74,6 @@ rustPlatform.buildRustPackage rec {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
      maintainers = with lib.maintainers; [
 -      kranzes
-       SuperSandro2000
+       xyenon
      ];
-     platforms = lib.platforms.linux;
+   };
