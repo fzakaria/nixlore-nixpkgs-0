@@ -1,69 +1,53 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "istudyatuni" <istudyatuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioimaplib: patch test code to work on python 3.14
-Date: Thu, 15 Jan 2026 17:15:14 +0000
-Message-ID: <480424.patch.17b8e71cb320@nixpkgs.nixlore.dev>
-In-Reply-To: <480424@nixpkgs.nixlore.dev>
-References: <480424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inlyne: fix build with gcc15
+Date: Thu, 15 Jan 2026 17:18:24 +0000
+Message-ID: <480425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480424/commits/17b8e71cb3206d40ef93f58cd2fe99fd3829db51
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480425
+X-GitHub-Login: istudyatuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed https://github.com/iroco-co/aioimaplib/issues/125
----
- .../python-modules/aioimaplib/default.nix     |  5 ++++
- .../aioimaplib/event-loop.patch               | 25 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioimaplib/event-loop.patch
+## Things done
 
-diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
-index 5d6205362fa5..f26dc63ec141 100644
---- a/pkgs/development/python-modules/aioimaplib/default.nix
-+++ b/pkgs/development/python-modules/aioimaplib/default.nix
-@@ -24,6 +24,11 @@ buildPythonPackage rec {
-     hash = "sha256-njzSpKPis033eLoRKXL538ljyMOB43chslio1wodrKU=";
-   };
- 
-+  patches = [
-+    # https://github.com/iroco-co/aioimaplib/issues/125
-+    ./event-loop.patch
-+  ];
-+
-   build-system = [ poetry-core ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/development/python-modules/aioimaplib/event-loop.patch b/pkgs/development/python-modules/aioimaplib/event-loop.patch
-new file mode 100644
-index 000000000000..616efc6d9001
---- /dev/null
-+++ b/pkgs/development/python-modules/aioimaplib/event-loop.patch
-@@ -0,0 +1,25 @@
-+diff --git a/aioimaplib/imap_testing_server.py b/aioimaplib/imap_testing_server.py
-+index b303aa3..419b808 100644
-+--- a/aioimaplib/imap_testing_server.py
-++++ b/aioimaplib/imap_testing_server.py
-+@@ -198,12 +198,18 @@ class ImapProtocol(asyncio.Protocol):
-+     DEFAULT_QUOTA = 5000
-+ 
-+     def __init__(self, server_state, fetch_chunk_size=0, capabilities=CAPABILITIES,
-+-                 loop=asyncio.get_event_loop()):
-++                 loop=None):
-+         self.uidvalidity = int(datetime.now().timestamp())
-+         self.capabilities = capabilities
-+         self.state_to_send = list()
-+         self.delay_seconds = 0
-+-        self.loop = loop
-++        if loop is None:
-++            try:
-++                self.loop = asyncio.get_running_loop()
-++            except RuntimeError:
-++                self.loop = asyncio.new_event_loop()
-++        else:
-++            self.loop = loop
-+         self.fetch_chunk_size = fetch_chunk_size
-+         self.transport = None
-+         self.server_state = server_state
-\ No newline at end of file
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480425
+base-commit: 8ed887b91f9c6588625634cb431313f7b5dd0f01
