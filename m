@@ -1,182 +1,86 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kwshi" <kwshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keras: 3.13.0 -> 3.13.1
-Date: Thu, 15 Jan 2026 00:51:27 +0000
-Message-ID: <480175.c3752365571@nixpkgs.nixlore.dev>
-In-Reply-To: <480175@nixpkgs.nixlore.dev>
-References: <480175@nixpkgs.nixlore.dev>
+Subject: connman: Segmentation fault when running `connmanctl` interactively
+Date: Thu, 15 Jan 2026 00:52:01 +0000
+Message-ID: <480215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480175#issuecomment-3752365571
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480215
+X-GitHub-Login: kwshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 480175`
-Commit: `73806a397d9f9360f331ed98202e5cecc1230548`
+### Describe the bug
 
----
-### `x86_64-linux`
+Since upgrading to 25.11, I have been unable to run `connmanctl` interactively: every attempt to start it results in
+```
+connmanctl> Segmentation fault         (core dumped) connmanctl
+```
 
-  :white_check_mark: 78 packages built:
+This issue is specific to the interactive mode, so non-interactive commands such as `connmanctl state` or `connmanctl scan wifi` or `connmanctl services` etc. continue to work fine; however, actions that require interactivity such as enabling agent to access a password-protected network are unusable.
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.clu
-- python313Packages.clu.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
-- python313Packages.distrax
-- python313Packages.distrax.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.edward
-- python313Packages.edward.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.keras
-- python313Packages.keras.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python313Packages.mtcnn
-- python313Packages.mtcnn.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-- python313Packages.pytensor
-- python313Packages.pytensor.dist
-- python313Packages.retinaface
-- python313Packages.retinaface.dist
-- python313Packages.rlax
-- python313Packages.rlax.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tensorflow-probability
-- python313Packages.tensorflow-probability.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+The fact that the segmentation fault is specific to interactive mode suggests that the issue might not be in connman per se, but maybe some ABI incompatibility with some readline library being used by `connmanctl`, maybe?
+
+### Steps to reproduce
+
+I've tested this on multiple of my own systems after upgrading to 25.11; if you're interested, you can see my exact configurations here https://git.sr.ht/~kwshi/nixos-configuration.
+
+I have not gotten around to testing this on a fresh live USB system.
+
+### Expected behaviour
+
+Does not crash
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.20260113.2c3e5ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/g17107z4rly7w13gmcsmy68m2g9vxwqz-source`
+
+
+
+### Notify maintainers
+
+
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 72 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
-- python313Packages.distrax
-- python313Packages.distrax.dist
-- python313Packages.edward
-- python313Packages.edward.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.keras
-- python313Packages.keras.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python313Packages.mtcnn
-- python313Packages.mtcnn.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-- python313Packages.pytensor
-- python313Packages.pytensor.dist
-- python313Packages.retinaface
-- python313Packages.retinaface.dist
-- python313Packages.rlax
-- python313Packages.rlax.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tensorflow-probability
-- python313Packages.tensorflow-probability.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480215
