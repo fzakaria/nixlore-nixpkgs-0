@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-msi: 7.0.0 -> 7.1.0
-Date: Thu, 15 Jan 2026 07:26:30 +0000
-Message-ID: <480173.r3664250164@nixpkgs.nixlore.dev>
-In-Reply-To: <480173@nixpkgs.nixlore.dev>
-References: <480173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsPackages.opencode: init at 0.0.1
+Date: Thu, 15 Jan 2026 07:28:31 +0000
+Message-ID: <480269.r3664254848@nixpkgs.nixlore.dev>
+In-Reply-To: <480269@nixpkgs.nixlore.dev>
+References: <480269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480173#pullrequestreview-3664250164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480269#pullrequestreview-3664254848
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module has new runtime deps -> https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-msi_7.1.0/sdk/resources/azure-mgmt-msi/setup.py#L75-L79
+Changes requested.
 
-The update to 2.82.0 of `azure-cli` should be part of this PR as 2.81.0 fails to build if `azure-mgmt-msi` is introduced.
-```bash
-       >   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
-       > ModuleNotFoundError: No module named 'azure.mgmt.msi.v2023_01_31'
-```
+Thanks for your contribution!
+
+I notice upstream author says:
+
+> When this package is a bit more stable I'll package it on MELPA
+
+So they do have a plan for MELPA.  In that case, I think it is better to follow upstream author's decision.  BTW, in case you do not know, when a package is published to MELPA, it will "soon" be included in Nixpkgs automatically.
+
+Maybe you can contact upstream author to let this package be published sooner.
