@@ -1,43 +1,38 @@
-From: "0xgsvs" <0xgsvs@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/99] anchor: 1.0.1 -> 1.0.2
-Date: Thu, 15 Jan 2026 23:04:27 +0000
-Message-ID: <480510.patch.fb61cefcdc38@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/99] jx: 3.16.71 -> 3.17.0
+Date: Thu, 15 Jan 2026 23:04:28 +0000
+Message-ID: <480510.patch.1396b537b7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/fb61cefcdc38b0041cc81f20224cdae23f0fa21c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/1396b537b7f175fa85577dd9231b2a7c241fc05e
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anchor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/jx/jx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/an/anchor/package.nix b/pkgs/by-name/an/anchor/package.nix
-index 9c1adcec8569..d954b6a130b8 100644
---- a/pkgs/by-name/an/anchor/package.nix
-+++ b/pkgs/by-name/an/anchor/package.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/by-name/jx/jx/package.nix b/pkgs/by-name/jx/jx/package.nix
+index b3f40994a4ef..f7c193447d78 100644
+--- a/pkgs/by-name/jx/jx/package.nix
++++ b/pkgs/by-name/jx/jx/package.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "anchor";
--  version = "1.0.1";
-+  version = "1.0.2";
+ buildGoModule rec {
+   pname = "jx";
+-  version = "3.16.71";
++  version = "3.17.0";
  
    src = fetchFromGitHub {
-     owner = "solana-foundation";
-     repo = "anchor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lpLNocNrSWkf/b34PCmUKqFumdo3LcOyGMtN8O2ciEU=";
-+    hash = "sha256-J8q+oNT6x36LlTO/szlkxIcT5oFJ3y8b3YyqwBjDYX8=";
-     fetchSubmodules = true;
+     owner = "jenkins-x";
+     repo = "jx";
+     rev = "v${version}";
+-    sha256 = "sha256-Yc7I5gh9SRXwmKIjuWPK3/cs+rnQ3Nhr1OruIcSu5Vo=";
++    sha256 = "sha256-lQE3caEXPXL9QQDsItOExxBTdqrJQR9x6UcyA2/f+T4=";
    };
  
--  cargoHash = "sha256-Nx5g+X9cPL71Gf9J/Zp5u6H8rrbDQW6KqTc/Ti+mzow=";
-+  cargoHash = "sha256-c+xhJas+SnnUshhpLx+C/4SH0uow/QG/1NlAbz9ePDc=";
- 
-   # Only build the anchor-cli package
-   cargoBuildFlags = [
+   vendorHash = "sha256-1ErjD+1MdbKN4EPaQX0jxNzoN9dB8beH1csdx1IPKl8=";
