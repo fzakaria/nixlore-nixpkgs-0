@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.nix_2_33: init
-Date: Thu, 15 Jan 2026 20:32:52 +0000
-Message-ID: <471463.c3756745008@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 20:35:08 +0000
+Message-ID: <471463.c3756753626@nixpkgs.nixlore.dev>
 In-Reply-To: <471463@nixpkgs.nixlore.dev>
 References: <471463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471463#issuecomment-3756745008
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471463#issuecomment-3756753626
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron, 2.33.1 is tagged and uploaded.
+Thank you!
