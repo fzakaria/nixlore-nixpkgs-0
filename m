@@ -1,31 +1,31 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] edwood: Remove kranzes from maintainers
-Date: Thu, 15 Jan 2026 09:09:10 +0000
-Message-ID: <480301.patch.446e77e1e429@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] grafana-to-ntfy: Remove kranzes from maintainers
+Date: Thu, 15 Jan 2026 09:09:11 +0000
+Message-ID: <480301.patch.791574ffb07f@nixpkgs.nixlore.dev>
 In-Reply-To: <480301@nixpkgs.nixlore.dev>
 References: <480301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/446e77e1e429d1d59ea97ac11e12bbc9f0978aef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/791574ffb07f4fada63354be9acc4cf432bf51a5
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ed/edwood/package.nix | 2 +-
+ pkgs/by-name/gr/grafana-to-ntfy/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ed/edwood/package.nix b/pkgs/by-name/ed/edwood/package.nix
-index f742ab2742e2..69e3b2742f64 100644
---- a/pkgs/by-name/ed/edwood/package.nix
-+++ b/pkgs/by-name/ed/edwood/package.nix
-@@ -46,7 +46,7 @@ buildGoModule rec {
-       mit
-       bsd3
-     ];
+diff --git a/pkgs/by-name/gr/grafana-to-ntfy/package.nix b/pkgs/by-name/gr/grafana-to-ntfy/package.nix
+index fa364ca6d01c..ebeb5534d5b0 100644
+--- a/pkgs/by-name/gr/grafana-to-ntfy/package.nix
++++ b/pkgs/by-name/gr/grafana-to-ntfy/package.nix
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage {
+     homepage = "https://github.com/kittyandrew/grafana-to-ntfy";
+     license = lib.licenses.agpl3Only;
+     platforms = lib.platforms.linux;
 -    maintainers = with lib.maintainers; [ kranzes ];
 +    maintainers = [ ];
-     mainProgram = "edwood";
+     mainProgram = "grafana-to-ntfy";
    };
  }
