@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.51 -> 1.82.54
-Date: Thu, 15 Jan 2026 11:57:37 +0000
-Message-ID: <480346.merged.1768478257@nixpkgs.nixlore.dev>
-In-Reply-To: <480346@nixpkgs.nixlore.dev>
-References: <480346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: always build with chainloading support
+Date: Thu, 15 Jan 2026 11:58:12 +0000
+Message-ID: <480344.c3754383310@nixpkgs.nixlore.dev>
+In-Reply-To: <480344@nixpkgs.nixlore.dev>
+References: <480344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480346
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480344#issuecomment-3754383310
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e1f87183415f135efbbc8c807622bde170a8be.
+Successfully built on aarch64-linux natively, as well as cross-compiling from x86_64-linux to aarch64-linux.
