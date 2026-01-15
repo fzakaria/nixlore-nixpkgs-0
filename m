@@ -2,14 +2,14 @@ From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/vscode: add policy config option
 Date: Thu, 15 Jan 2026 15:28:26 +0000
-Message-ID: <474330.c3755415933@nixpkgs.nixlore.dev>
+Message-ID: <474330.closed.1768490906@nixpkgs.nixlore.dev>
 In-Reply-To: <474330@nixpkgs.nixlore.dev>
 References: <474330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474330#issuecomment-3755415933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474330
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing in favor of other PR
+Closed without merging.
