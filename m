@@ -1,48 +1,31 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "JeffDess" <JeffDess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onetbb: always use hwloc built without CUDA support
-Date: Thu, 15 Jan 2026 23:49:32 +0000
-Message-ID: <480524.patch.73195cf18e18@nixpkgs.nixlore.dev>
-In-Reply-To: <480524@nixpkgs.nixlore.dev>
-References: <480524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openconnect: add update script
+Date: Thu, 15 Jan 2026 23:50:23 +0000
+Message-ID: <480375.rc2696371160@nixpkgs.nixlore.dev>
+In-Reply-To: <480375.rc2696040269@nixpkgs.nixlore.dev>
+References: <480375@nixpkgs.nixlore.dev> <480375.rc2696040269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480524/commits/73195cf18e18b3d89ab358d460b6c2c4642644e8
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480375#discussion_r2696371160
+X-GitHub-Login: JeffDess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
----
- pkgs/by-name/on/onetbb/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+> @@ -55,13 +60,18 @@ stdenv.mkDerivation {
+>      autoreconfHook
+>    ];
+>  
+> +  passthru.updateScript = unstableGitUpdater {
+> +    tagPrefix = "v";
+> +  };
 
-diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
-index 34b43ec46047..d0d874f84998 100644
---- a/pkgs/by-name/on/onetbb/package.nix
-+++ b/pkgs/by-name/on/onetbb/package.nix
-@@ -1,15 +1,20 @@
--{
-+args@{
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
--  hwloc,
-+  hwloc, # Purposefully shadowed below
-   ninja,
-   pkg-config,
-   ctestCheckHook,
- }:
--
-+let
-+  # The behavior of OneTBB does not change if it is built with hwloc with support for CUDA.
-+  # However, the derivation *does* change, causing rebuilds of packages like Nix.
-+  # To avoid these pointless rebuilds, we make sure to always use a version of hwloc with CUDA
-+  # support disabled.
-+  hwloc = args.hwloc.override { enableCuda = false; };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "onetbb";
-   version = "2022.3.0";
+I've tried that first but it does not get the version right. Openconnect repo [has one release](https://gitlab.com/openconnect/openconnect/-/releases) (`v8.10`) and last tag is `v9.12`. `nix-update-scripts` always update like this: 
+
+```diff
+- 9.12-unstable-2025-11-03
++ 8.10-unstable-2025-11-03
+```
+
+`unstableGitUpdater` gets it right and I don't find the extra args to make the former behave. It is worth investigating?
