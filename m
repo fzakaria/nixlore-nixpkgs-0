@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websurfx: 1.24.27 -> 1.24.29
-Date: Thu, 15 Jan 2026 21:16:41 +0000
-Message-ID: <480231.merged.1768511801@nixpkgs.nixlore.dev>
-In-Reply-To: <480231@nixpkgs.nixlore.dev>
-References: <480231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
+Date: Thu, 15 Jan 2026 21:17:17 +0000
+Message-ID: <480395.rc2695990507@nixpkgs.nixlore.dev>
+In-Reply-To: <480395.rc2695812537@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev> <480395.rc2695812537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480231
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2695990507
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ba76c7f0bbf9af05fa6f4d381d1a48669262521.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -53,6 +55,57 @@ jobs:
+> [...]
+> +              basehead: `${targetSha}...${mergedSha}`,
+> +            })
+> +
+> +            // Filter commits that modified ci/pinned.json
+> +            const commitsModifyingPinned = (
+> +              await Promise.all(
+> +                comparison.data.commits.map(async (commit) => {
+> +                  const commitDetails = await github.rest.repos.getCommit({
+
+I think sticking with the rest api is fine here.
