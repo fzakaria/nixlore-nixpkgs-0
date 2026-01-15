@@ -1,30 +1,24 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/32] sshx: Remove kranzes from maintainers
-Date: Thu, 15 Jan 2026 09:09:37 +0000
-Message-ID: <480301.patch.07301d613af5@nixpkgs.nixlore.dev>
-In-Reply-To: <480301@nixpkgs.nixlore.dev>
-References: <480301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nibabel: cleanup, fix on darwin
+Date: Thu, 15 Jan 2026 09:11:12 +0000
+Message-ID: <480291.rc2693559298@nixpkgs.nixlore.dev>
+In-Reply-To: <480291.rc2693548746@nixpkgs.nixlore.dev>
+References: <480291@nixpkgs.nixlore.dev> <480291.rc2693548746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/07301d613af55371fc9e892f105a85f5c145804c
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480291#discussion_r2693559298
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sshx/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+> @@ -53,19 +61,20 @@ buildPythonPackage (finalAttrs: {
+>    ++ lib.optionals (pythonOlder "3.12") [ importlib-resources ]
+>    ++ lib.optionals (pythonOlder "3.13") [ typing-extensions ];
+>  
+> -  optional-dependencies = rec {
+> -    all = dicom ++ dicomfs ++ minc2 ++ spm ++ zstd;
+> +  optional-dependencies = lib.fix (self: {
 
-diff --git a/pkgs/tools/misc/sshx/default.nix b/pkgs/tools/misc/sshx/default.nix
-index 1aeb743ba6af..d4f9d81751df 100644
---- a/pkgs/tools/misc/sshx/default.nix
-+++ b/pkgs/tools/misc/sshx/default.nix
-@@ -43,7 +43,6 @@ let
-           license = lib.licenses.mit;
-           maintainers = with lib.maintainers; [
-             pinpox
--            kranzes
-           ];
-           mainProgram = pname;
-         };
+I can't remember who encouraged me to use it. I think that it is part of the more general motivation to avoid `rec`.
