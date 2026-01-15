@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] discord: update sources (0.0.117 -> 0.0.120)
-Date: Thu, 15 Jan 2026 15:41:37 +0000
-Message-ID: <480399.reopened.1768491697@nixpkgs.nixlore.dev>
-In-Reply-To: <480399@nixpkgs.nixlore.dev>
-References: <480399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidb: 8.5.4 -> 8.5.5
+Date: Thu, 15 Jan 2026 15:42:56 +0000
+Message-ID: <480297.c3755483573@nixpkgs.nixlore.dev>
+In-Reply-To: <480297@nixpkgs.nixlore.dev>
+References: <480297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480297#issuecomment-3755483573
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
