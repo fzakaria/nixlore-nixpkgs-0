@@ -1,28 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.380 -> 0.0.382
+Subject: Re: [PATCH 0/1] nexusmods-app: mark as discontinued upstream
 Date: Thu, 15 Jan 2026 21:30:22 +0000
-Message-ID: <480178.c3756962556@nixpkgs.nixlore.dev>
-In-Reply-To: <480178@nixpkgs.nixlore.dev>
-References: <480178@nixpkgs.nixlore.dev>
+Message-ID: <480338.c3756962605@nixpkgs.nixlore.dev>
+In-Reply-To: <480338@nixpkgs.nixlore.dev>
+References: <480338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480178#issuecomment-3756962556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480338#issuecomment-3756962605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dbreyfogle wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: dbreyfogle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dbreyfogle is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Successfully created backport PR for `release-25.11`:
+- #480485
