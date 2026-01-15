@@ -1,55 +1,48 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.blosc2: disable tests that generate excess threads
-Date: Thu, 15 Jan 2026 00:03:26 +0000
-Message-ID: <480209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.blosc2: disable tests that generate > 5K threads
+Date: Thu, 15 Jan 2026 00:03:27 +0000
+Message-ID: <480209.patch.01c5794095e6@nixpkgs.nixlore.dev>
+In-Reply-To: <480209@nixpkgs.nixlore.dev>
+References: <480209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480209/commits/01c5794095e618fd92f914b36192c76e00411c3a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/Blosc/python-blosc2/issues/556
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/blosc2/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480209
-base-commit: b2e39f5638d1d52c9b78e435a15beb45f49edfc9
+diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
+index 8e835b2e1a37..b0c754f05411 100644
+--- a/pkgs/development/python-modules/blosc2/default.nix
++++ b/pkgs/development/python-modules/blosc2/default.nix
+@@ -76,6 +76,10 @@ buildPythonPackage rec {
+   ]
+   ++ lib.optionals runTorchTests [ torch ];
+ 
++  disabledTestMarks = [
++    "network"
++  ];
++
+   disabledTests = [
+     # attempts external network requests
+     "test_with_remote"
+@@ -85,6 +89,14 @@ buildPythonPackage rec {
+     "test_expand_dims"
+   ];
+ 
++  disabledTestPaths = [
++    # Threads grow without limit
++    # https://github.com/Blosc/python-blosc2/issues/556
++    "tests/ndarray/test_lazyexpr.py"
++    "tests/ndarray/test_lazyexpr_fields.py"
++    "tests/ndarray/test_reductions.py"
++  ];
++
+   passthru.c-blosc2 = c-blosc2;
+ 
+   meta = {
