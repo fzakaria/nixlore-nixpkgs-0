@@ -1,31 +1,30 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/pinned:update
-Date: Thu, 15 Jan 2026 14:45:39 +0000
-Message-ID: <480141.rc2694673767@nixpkgs.nixlore.dev>
-In-Reply-To: <480141.rc2694617591@nixpkgs.nixlore.dev>
-References: <480141@nixpkgs.nixlore.dev> <480141.rc2694617591@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 14:48:05 +0000
+Message-ID: <480141.rc2694681979@nixpkgs.nixlore.dev>
+In-Reply-To: <480141@nixpkgs.nixlore.dev>
+References: <480141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#discussion_r2694673767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#discussion_r2694681979
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -44,15 +45,38 @@ jobs:
-> [...]
->              ci/pinned.json
->  
-> +      - name: Find commit that touched ci/pinned.json
-> +        id: find-pinned-commit
-> +        run: |
-> +          cd untrusted
-> +          # Find all commits between target and merged that touched ci/pinned.json
-> +          COMMITS=$(git log --format=%H ${{ inputs.targetSha }}..${{ inputs.mergedSha }} -- ci/pinned.json)
+> @@ -96,7 +120,9 @@ jobs:
+>        - name: Check out the PR at merged and target commits
+>          uses: ./.github/actions/checkout
+>          with:
+> -          merged-as-untrusted-at: ${{ inputs.mergedSha }}
+> +          # For versioned evals, use the specific commit that touched ci/pinned.json
+> +          # For non-versioned eval, use the merged commit as usual
+> +          merged-as-untrusted-at: ${{ matrix.version != '' && needs.versions.outputs.pinnedCommit || inputs.mergedSha }}
 
-Also be aware of:
+We don't need to explicitly `!= ''`, because an empty string is considered falsy by GHA:
 
-https://github.com/NixOS/nixpkgs/blob/54671be46b6c40328559e3c06b7b31a919455b00/ci/README.md?plain=1#L17-L19
 
-I think this step is trivial enough not to need implementing in JS, so this is more an FYI.
+```suggestion
+          merged-as-untrusted-at: ${{ matrix.version && needs.versions.outputs.pinnedCommit || inputs.mergedSha }}
+```
