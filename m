@@ -1,54 +1,83 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] func: 1.16.2 -> 1.20.1
-Date: Thu, 15 Jan 2026 15:35:11 +0000
-Message-ID: <480399.patch.52d17da0aa86@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] outfox: 0.5.0-pre042 -> 0.5.0-pre043
+Date: Thu, 15 Jan 2026 15:35:12 +0000
+Message-ID: <480399.patch.20f30012b17e@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/52d17da0aa861d12981ed7cab4d3a30bb00c1029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/20f30012b17e4d948708b235a1905f3b2aa07ed2
 X-GitHub-Login: FrostCoreAlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 156b33dcbb522e663485eda769406b858356b762)
+(cherry picked from commit d5d13de0e4d629a14000c926ce05c0ef82f11ac0)
 ---
- pkgs/by-name/fu/func/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ou/outfox/package.nix | 24 ++++++++----------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/fu/func/package.nix b/pkgs/by-name/fu/func/package.nix
-index a2a5b15cd8ef..8bbbd2f9dd96 100644
---- a/pkgs/by-name/fu/func/package.nix
-+++ b/pkgs/by-name/fu/func/package.nix
-@@ -10,24 +10,24 @@
+diff --git a/pkgs/by-name/ou/outfox/package.nix b/pkgs/by-name/ou/outfox/package.nix
+index 5bfe4933dc47..87e594575d35 100644
+--- a/pkgs/by-name/ou/outfox/package.nix
++++ b/pkgs/by-name/ou/outfox/package.nix
+@@ -10,29 +10,22 @@
+   libpulseaudio,
+   makeDesktopItem,
+   makeWrapper,
++  openldap,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "func";
--  version = "1.16.2";
-+  version = "1.20.1";
+ stdenv.mkDerivation rec {
+   pname = "outfox";
+-  version = "0.5.0-pre042";
++  version = "0.5.0-pre043";
  
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "func";
-     tag = "knative-v${finalAttrs.version}";
--    hash = "sha256-nbS7X5WPu+WBtPUKShE5aWve5m2gw2naQQzNeG7pbGM=";
-+    hash = "sha256-SYqkWE7dVFy6stibcWayU2J+oIFIfwNDoK6TzchgBzo=";
-   };
- 
--  vendorHash = "sha256-Gn+nyck/VOwf8iKPeyLvsPWOpfdN/maUcQOLFAU0oic=";
-+  vendorHash = "sha256-F/TQ1QwfQfum1DOY2xrzpTlm7jvuJQUjtBLY6pZfTh8=";
- 
-   subPackages = [ "cmd/func" ];
- 
-   ldflags = [
--    "-X knative.dev/func/pkg/app.vers=v${finalAttrs.version}"
-+    "-X knative.dev/func/pkg/version.Vers=v${finalAttrs.version}"
-     "-X main.date=19700101T000000Z"
--    "-X knative.dev/func/pkg/app.hash=${finalAttrs.version}"
--    "-X knative.dev/func/pkg/app.kver=${finalAttrs.src.tag}"
-+    "-X knative.dev/func/pkg/version.Hash=${finalAttrs.version}"
-+    "-X knative.dev/func/pkg/version.Kver=${finalAttrs.src.tag}"
+   src =
+     {
+-      i686-linux = fetchurl {
+-        url = "https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-042/OutFox-alpha-0.5.0-pre042-Linux-14.04-32bit-i386-i386-legacy-date-20231227.tar.gz";
+-        hash = "sha256-NFjNoqJ7Fq4A7Y0k6oQcWjykV+/b/MiRtJ1p6qlZdjs=";
+-      };
+       x86_64-linux = fetchurl {
+-        url = "https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-042/OutFox-alpha-0.5.0-pre042-Linux-22.04-amd64-current-date-20231224.tar.gz";
+-        hash = "sha256-dW+g/JYav3rUuI+nHDi6rXu/O5KYiEdk/HH82jgOUnI=";
++        url = "https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-043/OutFox-alpha-0.5.0-pre-043-Final-24.04-amd64-current-date-20250907.tar.gz";
++        hash = "sha256-1YN3YCcSluHBUpNRQdh0pJ9R9hTHKBuTSULTKL28OO0=";
+       };
+       aarch64-linux = fetchurl {
+-        url = "https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-042/OutFox-alpha-0.5.0-pre042-Raspberry-Pi-Linux-18.04-arm64-arm64v8-modern-date-20231225.tar.gz";
+-        hash = "sha256-7Qrq6t8KmUSIK4Rskkxw5l4UZ2vsb9/orzPegHySaJ4=";
+-      };
+-      armv7l-linux = fetchurl {
+-        url = "https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-042/OutFox-alpha-0.5.0-pre042-Raspberry-Pi-Linux-14.04-arm32-arm32v7-legacy-date-20231227.tar.gz";
+-        hash = "sha256-PRp7kuqFBRy7nextTCB+/poc+A9AX2EiQphx6aUfT8E=";
++        url = "https://github.com/TeamRizu/OutFox/releases/download/OF5.0.0-043/OutFox-alpha-0.5.0-pre-043-Final-RaspberryPi-debian12-arm64-aarch64-current-date-20250927.tar.gz";
++        hash = "sha256-/E4Keh1J3iytqaq0ziJy9F1mRR3mPbjlGto1Dbct3JM=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+@@ -48,6 +41,7 @@ stdenv.mkDerivation rec {
+     libjack2
+     libglvnd
+     libpulseaudio
++    openldap
    ];
  
-   nativeBuildInputs = [ installShellFiles ];
+   desktop = makeDesktopItem {
+@@ -73,14 +67,12 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Rhythm game engine forked from StepMania";
+     homepage = "https://projectoutfox.com";
+-    changelog = "https://projectoutfox.com/releases/${version}";
++    changelog = "https://github.com/TeamRizu/OutFox/releases/tag/OF5.0.0-043";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+     platforms = [
+       "x86_64-linux"
+-      "i686-linux"
+       "aarch64-linux"
+-      "armv7l-linux"
+     ];
+     maintainers = with lib.maintainers; [ maxwell-lt ];
+     mainProgram = "OutFox";
