@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] lunatask: 2.1.19 -> 2.1.20
-Date: Thu, 15 Jan 2026 14:21:48 +0000
-Message-ID: <480384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatask: 2.1.19 -> 2.1.20
+Date: Thu, 15 Jan 2026 14:21:49 +0000
+Message-ID: <480384.patch.3806ce0cc5fa@nixpkgs.nixlore.dev>
+In-Reply-To: <480384@nixpkgs.nixlore.dev>
+References: <480384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480384/commits/3806ce0cc5fa5485d15bc532a200b4ba3c1c4daf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479806.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 66ae0afd3befd00ed6a2dfe56b1b45f0248e1223)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480384
-base-commit: 2d45849a3e974bafc8a16083f80306ed711a50fc
+ pkgs/by-name/lu/lunatask/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
+index 91177904c71d..09fb0f41470c 100644
+--- a/pkgs/by-name/lu/lunatask/package.nix
++++ b/pkgs/by-name/lu/lunatask/package.nix
+@@ -6,12 +6,12 @@
+ }:
+ 
+ let
+-  version = "2.1.19";
++  version = "2.1.20";
+   pname = "lunatask";
+ 
+   src = fetchurl {
+     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
+-    hash = "sha256-d6FZ7+YVmOZSXwhIcaLCjMjxShvykWGXxAeojp3byNE=";
++    hash = "sha256-9VRBNbvlPCgdFnDR9kPv0p0vPzcS1NZbo/yuxMkZz5A=";
+   };
+ 
+   appimageContents = appimageTools.extract {
