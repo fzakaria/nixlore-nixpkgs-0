@@ -1,58 +1,38 @@
-From: "MortenMunk" <MortenMunk@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Uppaal: add verifyta as output
-Date: Thu, 15 Jan 2026 21:55:41 +0000
-Message-ID: <480353.r3667766807@nixpkgs.nixlore.dev>
-In-Reply-To: <480353@nixpkgs.nixlore.dev>
-References: <480353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.datalad: 1.2.3 -> 1.3.0; fixes, adopt
+Date: Thu, 15 Jan 2026 21:55:52 +0000
+Message-ID: <480476.c3757066616@nixpkgs.nixlore.dev>
+In-Reply-To: <480476@nixpkgs.nixlore.dev>
+References: <480476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480353#pullrequestreview-3667766807
-X-GitHub-Login: MortenMunk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480476#issuecomment-3757066616
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I was not able to run this locally on NixOS without adding some dependencies and linking them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Below is what made it work for me:
+Command: `nixpkgs-review pr 480476`
+Commit: `75f64b9777b9dd603e3203b2d6f931f13200f5cf`
 
-add following as inputs
-```nix
-  autoPatchelfHook,
-  stdenv,
-  libxml2,
-  zlib,
-  openssl,
-```
+---
+### `aarch64-darwin`
 
-add below to nativeBuildInputs
-```nix
-    autoPatchelfHook
-```
+  :white_check_mark: 12 packages built:
 
-add below to buildInputs
-```nix
-    stdenv.cc.cc.lib
-    openssl
-    libxml2
-    zlib
-```
-
-and add following in the install phase, right after ```nix cp -r * $out/lib/uppaal``` that was on line 60
-
-```nix
-    rm -f $out/lib/uppaal/bin/lib/libc.so*
-    rm -f $out/lib/uppaal/bin/lib/libm.so*
-    rm -f $out/lib/uppaal/bin/lib/libgcc_s.so*
-    rm -f $out/lib/uppaal/bin/lib/libstdc++.so*
-    rm -f $out/lib/uppaal/bin/lib/ld-linux.so*
-
-    rm -f $out/lib/uppaal/bin/libcrypto.so*
-    rm -f $out/lib/uppaal/bin/libssl.so*
-```
-
-Just to avoid conflict with the old .so files they bunded with Uppaal..
-
-I would like someone more experienced than me to confirm if above is best practice, but it seemed to make it work for me :+1:
+- datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
+- datalad.dist (python313Packages.datalad.dist)
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+- python314Packages.datalad
+- python314Packages.datalad-gooey
+- python314Packages.datalad-gooey.dist
+- python314Packages.datalad-next
+- python314Packages.datalad-next.dist
+- python314Packages.datalad.dist
