@@ -1,28 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
-Date: Thu, 15 Jan 2026 12:44:51 +0000
-Message-ID: <480095.c3754576437@nixpkgs.nixlore.dev>
-In-Reply-To: <480095@nixpkgs.nixlore.dev>
-References: <480095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pantheon: Start io.elementary.settings-daemon
+Date: Thu, 15 Jan 2026 12:45:35 +0000
+Message-ID: <480075.merged.1768481135@nixpkgs.nixlore.dev>
+In-Reply-To: <480075@nixpkgs.nixlore.dev>
+References: <480075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#issuecomment-3754576437
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480075
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480095 --package shoko.tests`
-Commit: `20cee6e573e31a728b1c50f25c3eafecc36393e7`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- shoko.tests.shoko.default
-- shoko.tests.shoko.withPlugins
+Merged into master as d1de5b71fd5e5f7f021d6fc61b7e9ab0398e7d83.
