@@ -1,59 +1,30 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wivrn: allow building only the client library
-Date: Thu, 15 Jan 2026 05:27:32 +0000
-Message-ID: <480254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wivrn: remove stale cmake flag
+Date: Thu, 15 Jan 2026 05:27:33 +0000
+Message-ID: <480254.patch.96a03ed0e8cb@nixpkgs.nixlore.dev>
+In-Reply-To: <480254@nixpkgs.nixlore.dev>
+References: <480254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480254/commits/96a03ed0e8cbdd59811d758cbf2f819ec6dcdd5a
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `clientLibOnly` argument to only build the OpenXR client library. This could be used to build a 32-bit OpenXR client library while running 64-bit service.
-
-Closes #448128
-
-@PassiveLemon
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wi/wivrn/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480254
-base-commit: c60ea51bdca90fd46d39f5be1b0436652713b4d2
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index 495e1c82c4ec..4fff8ecfad5e 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -157,7 +157,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "WIVRN_FEATURE_STEAMVR_LIGHTHOUSE" true)
+     (lib.cmakeBool "WIVRN_BUILD_CLIENT" false)
+     (lib.cmakeBool "WIVRN_BUILD_DASHBOARD" true)
+-    (lib.cmakeBool "WIVRN_CHECK_CAPSYSNICE" false)
+     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
+     (lib.cmakeFeature "WIVRN_OPENXR_MANIFEST_TYPE" "absolute")
+     (lib.cmakeFeature "OVR_COMPAT_SEARCH_PATH" ovrCompatSearchPaths)
