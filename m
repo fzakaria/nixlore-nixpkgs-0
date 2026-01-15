@@ -1,15 +1,17 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: Pin to GCC 14
-Date: Thu, 15 Jan 2026 14:29:01 +0000
-Message-ID: <479108.c3755156861@nixpkgs.nixlore.dev>
-In-Reply-To: <479108@nixpkgs.nixlore.dev>
-References: <479108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2025.3.1 -> 2025.3.1.1
+Date: Thu, 15 Jan 2026 15:40:54 +0000
+Message-ID: <479506.r3666254176@nixpkgs.nixlore.dev>
+In-Reply-To: <479506@nixpkgs.nixlore.dev>
+References: <479506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479108#issuecomment-3755156861
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479506#pullrequestreview-3666254176
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1. I had to pull this patch in because it was blocking me from updating. (I use `teamspeak3`.) The GCC 14 -> 15 switch hasn't made qtwebengine and my system any less secure than it was before.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
