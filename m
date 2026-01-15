@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemtap-unwrapped: fix 32bit build
-Date: Thu, 15 Jan 2026 10:38:40 +0000
-Message-ID: <480200.c3754099992@nixpkgs.nixlore.dev>
-In-Reply-To: <480200@nixpkgs.nixlore.dev>
-References: <480200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] send: add update script
+Date: Thu, 15 Jan 2026 10:40:30 +0000
+Message-ID: <480329.r3664984639@nixpkgs.nixlore.dev>
+In-Reply-To: <480329@nixpkgs.nixlore.dev>
+References: <480329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480200#issuecomment-3754099992
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480329#pullrequestreview-3664984639
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @trofi who authored the patch.
+Approved.
+
+LGTM, thank you!
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
