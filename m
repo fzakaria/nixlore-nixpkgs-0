@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-git: 1.5.1 -> 1.5.2
-Date: Thu, 15 Jan 2026 16:36:06 +0000
-Message-ID: <480415.patch.0c471f6dec08@nixpkgs.nixlore.dev>
-In-Reply-To: <480415@nixpkgs.nixlore.dev>
-References: <480415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] frigate: migrate from tensorflow to ai-edge-litert
+Date: Thu, 15 Jan 2026 16:36:49 +0000
+Message-ID: <480163.rc2695140162@nixpkgs.nixlore.dev>
+In-Reply-To: <480163.rc2695035155@nixpkgs.nixlore.dev>
+References: <480163@nixpkgs.nixlore.dev> <480163.rc2695035155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480415/commits/0c471f6dec082ca91b3c76a05cb319bb245a20bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163#discussion_r2695140162
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/helm/plugins/helm-git.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -64,6 +64,9 @@ insert_final_newline = unset
+>  end_of_line = unset
+>  trim_trailing_whitespace = unset
+>  
+> +[*.json]
+> +insert_final_newline = unset
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-index d38a8858c733..ad019170b4d2 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "helm-git";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "aslafy-z";
-     repo = "helm-git";
-     rev = "v${version}";
--    sha256 = "sha256-jgHFmANmxDS75k0JQIiT8DDw9nSppw1EZeEWM3jirsg=";
-+    sha256 = "sha256-JSy6bI6XHW4JkXwffbfSFJj46BUqJvRG83sfOi8AcHM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Because `json.dump()` does not add a final newline and other encoders might also not do that. Either way we should not require it and I created that commit in response to a discussion with the nixpkgs-ci team.
