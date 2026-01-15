@@ -1,56 +1,24 @@
-From: "Anton Tetov" <anton@tetov.se>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karakeep: 0.29.3 -> 0.30.0
-Date: Thu, 15 Jan 2026 15:51:33 +0000
-Message-ID: <480402.patch.1dd58f278951@nixpkgs.nixlore.dev>
-In-Reply-To: <480402@nixpkgs.nixlore.dev>
-References: <480402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] radicle-node: 1.5.0 -> 1.6.0, refactor package tests
+Date: Thu, 15 Jan 2026 15:53:16 +0000
+Message-ID: <480403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480402/commits/1dd58f2789515a4df1709e748fa411d1bff1e569
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karakeep/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #480033.
 
-diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-index fc9f04f29589..bc9ffab51974 100644
---- a/pkgs/by-name/ka/karakeep/package.nix
-+++ b/pkgs/by-name/ka/karakeep/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "karakeep";
--  version = "0.29.3";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "karakeep-app";
-     repo = "karakeep";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MmurmQ/z8ME7Y6lpEWGaf7sFRSYhwd8flM4f0GBbUIM=";
-+    hash = "sha256-ZYAjbinVMT0iiqojRxcKwQbvDqYteoExm1Ocppka0Ps=";
-   };
- 
-   patches = [
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     };
- 
-     fetcherVersion = 3;
--    hash = "sha256-LEdI9chVuOli4XiA0VRV9h8L3ho0IRbPsXtAyQM6Du8=";
-+    hash = "sha256-ZCsG+Zjiy3hmROgBKnqxGlJjvIYqAeQMlfXUnNQIsiI=";
-   };
-   buildPhase = ''
-     runHook preBuild
-@@ -150,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
-         package = finalAttrs.finalPackage;
-         # remove hardcoded version if upstream syncs general version with cli
-         # version
--        version = "0.27.1";
-+        version = "0.29.1";
-       };
-     };
-     updateScript = nix-update-script { };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480403
+base-commit: 2d45849a3e974bafc8a16083f80306ed711a50fc
