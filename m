@@ -1,39 +1,54 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] firefox-devedition-unwrapped: 146.0b9 -> 147.0b9
-Date: Thu, 15 Jan 2026 15:35:10 +0000
-Message-ID: <480399.patch.dd532dce87e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] func: 1.16.2 -> 1.20.1
+Date: Thu, 15 Jan 2026 15:35:11 +0000
+Message-ID: <480399.patch.52d17da0aa86@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/dd532dce87e4c3f05338817a623cf837dc429626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/52d17da0aa861d12981ed7cab4d3a30bb00c1029
 X-GitHub-Login: FrostCoreAlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eefb272431eb6ca72dd7fc3e254d53db2d93356a)
+(cherry picked from commit 156b33dcbb522e663485eda769406b858356b762)
 ---
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fu/func/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 2c74b044c326..d76b0fe33ef8 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = "firefox-devedition";
--  version = "146.0b9";
-+  version = "147.0b9";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "6fac88325150620388f49ffe1ba0385216184b98e0faa54e01804292563798a032a8cef375dbc78a41b9ba3e18d1e9258aca5e090bc827f2e7e842f76ee34c25";
-+    sha512 = "66aad9dd7dc427d628fc7994a0e85997d6df0af4e0542f4bbd48dfdfe923e3b10ad6d6322c1eaed40bf30b61dfa5849785e46f7453b9fc6c478a2bb0fed6b93c";
+diff --git a/pkgs/by-name/fu/func/package.nix b/pkgs/by-name/fu/func/package.nix
+index a2a5b15cd8ef..8bbbd2f9dd96 100644
+--- a/pkgs/by-name/fu/func/package.nix
++++ b/pkgs/by-name/fu/func/package.nix
+@@ -10,24 +10,24 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "func";
+-  version = "1.16.2";
++  version = "1.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "knative";
+     repo = "func";
+     tag = "knative-v${finalAttrs.version}";
+-    hash = "sha256-nbS7X5WPu+WBtPUKShE5aWve5m2gw2naQQzNeG7pbGM=";
++    hash = "sha256-SYqkWE7dVFy6stibcWayU2J+oIFIfwNDoK6TzchgBzo=";
    };
  
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+-  vendorHash = "sha256-Gn+nyck/VOwf8iKPeyLvsPWOpfdN/maUcQOLFAU0oic=";
++  vendorHash = "sha256-F/TQ1QwfQfum1DOY2xrzpTlm7jvuJQUjtBLY6pZfTh8=";
+ 
+   subPackages = [ "cmd/func" ];
+ 
+   ldflags = [
+-    "-X knative.dev/func/pkg/app.vers=v${finalAttrs.version}"
++    "-X knative.dev/func/pkg/version.Vers=v${finalAttrs.version}"
+     "-X main.date=19700101T000000Z"
+-    "-X knative.dev/func/pkg/app.hash=${finalAttrs.version}"
+-    "-X knative.dev/func/pkg/app.kver=${finalAttrs.src.tag}"
++    "-X knative.dev/func/pkg/version.Hash=${finalAttrs.version}"
++    "-X knative.dev/func/pkg/version.Kver=${finalAttrs.src.tag}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
