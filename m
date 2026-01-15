@@ -1,72 +1,35 @@
 From: "Johan Thomsen" <write@ownrisk.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] coredns: 1.13.2 -> 1.14.1
-Date: Thu, 15 Jan 2026 12:03:28 +0000
-Message-ID: <480354.patch.f885e0fe55be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coredns: skip test cases that fail due to use of network
+Date: Thu, 15 Jan 2026 12:03:29 +0000
+Message-ID: <480354.patch.f37cd7a9f97c@nixpkgs.nixlore.dev>
 In-Reply-To: <480354@nixpkgs.nixlore.dev>
 References: <480354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480354/commits/f885e0fe55be96b1770b22259fbf81b42e4457ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480354/commits/f37cd7a9f97c39d9cf7f96c8bc0898ed22cc192c
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- go generate requires vendor deps to be present
-- skip the plugin parse transport-test
 ---
- pkgs/by-name/co/coredns/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/coredns/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index 982b34bd4550..2ce01637b83f 100644
+index 2ce01637b83f..dc4d4f26cefe 100644
 --- a/pkgs/by-name/co/coredns/package.nix
 +++ b/pkgs/by-name/co/coredns/package.nix
-@@ -6,7 +6,7 @@
-   installShellFiles,
-   nixosTests,
-   externalPlugins ? [ ],
--  vendorHash ? "sha256-bnNpJgy54wvTST1Jtfbd1ldLJrIzTW62TL7wyHeqz28=",
-+  vendorHash ? "sha256-3cY4Nd2RX5OKnJaQ7StYDsyq27qE1VY4wGaY4wiDeFQ=",
- }:
+@@ -102,6 +102,12 @@ buildGoModule (finalAttrs: {
+     substituteInPlace test/readme_test.go \
+       --replace-fail "TestReadme" "SkipReadme"
  
- let
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "coredns";
--  version = "1.13.2";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "coredns";
-     repo = "coredns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9ggyFixdNy0t4UA8ZxU5oMUzA/8EB/k1jors4f8Q6YE=";
-+    hash = "sha256-WcRX2BCWIQ8e0FYCIAzCdexz+Nl+/kKicQkhEw2AVMs=";
-   };
- 
-   inherit vendorHash;
-@@ -76,9 +76,9 @@ buildGoModule (finalAttrs: {
-     }
-     diff -u plugin.cfg.orig plugin.cfg || true
-     for src in ${toString (attrsToSources externalPlugins)}; do go get $src; done
-+    go mod vendor
-     CC= GOOS= GOARCH= go generate
-     go mod tidy
--    go mod vendor
-   '';
- 
-   modInstallPhase = ''
-@@ -106,6 +106,11 @@ buildGoModule (finalAttrs: {
++    substituteInPlace test/metrics_test.go \
++      --replace-fail "TestMetricsRewriteRequestSize" "SkipMetricsRewriteRequestSize"
++
++    substituteInPlace test/quic_test.go \
++      --replace-fail "TestQUICReloadDoesNotPanic" "SkipQUICReloadDoesNotPanic"
++
+     # this test fails if any external plugins were imported.
      # it's a lint rather than a test of functionality, so it's safe to disable.
      substituteInPlace test/presubmit_test.go \
-       --replace-fail "TestImportOrdering" "SkipImportOrdering"
-+
-+    substituteInPlace plugin/pkg/parse/transport_test.go \
-+      --replace-fail \
-+        "TestTransport" \
-+        "SkipTransport"
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # loopback interface is lo0 on macos
