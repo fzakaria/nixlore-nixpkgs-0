@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imap-tools: 1.11.0 -> 1.11.1
-Date: Thu, 15 Jan 2026 19:43:18 +0000
-Message-ID: <480460.patch.1e3dc605debe@nixpkgs.nixlore.dev>
-In-Reply-To: <480460@nixpkgs.nixlore.dev>
-References: <480460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] paperless-ngx: add patches for GHSA-24x5-wp64-9fcc, GHSA-7cq3-mhxq-w946, GHSA-28cf-xvcf-hw6m
+Date: Thu, 15 Jan 2026 19:43:20 +0000
+Message-ID: <480319.c3756567142@nixpkgs.nixlore.dev>
+In-Reply-To: <480319@nixpkgs.nixlore.dev>
+References: <480319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480460/commits/1e3dc605debe05225a9a09ae53c24adb5fc7a6f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480319#issuecomment-3756567142
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index 033cad18c38a..56aaef013e81 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "1.11.0";
-+  version = "1.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ikvk";
-     repo = "imap_tools";
-     tag = "v${version}";
--    hash = "sha256-8oPiCFoJ0mV7ZnteM9lufIbxwA/7hV91959weEx/e30=";
-+    hash = "sha256-6DvK8X/P6ZksR9k7sd0RJXbFtrk3Zbyt+CT73j/Ej3M=";
-   };
- 
-   build-system = [ setuptools ];
+https://github.com/paperless-ngx/paperless-ngx/commit/9ba1d93e1552ae87d8465d40a72c59dba2d9c03d (https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-6653-vcx4-69mc) is still missing, this one doesn't apply cleanly. I don't know if we want to update 25.11 or whether I should backport that patch
