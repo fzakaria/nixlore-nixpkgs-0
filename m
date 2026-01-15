@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bats: add usage example to longDescription
-Date: Thu, 15 Jan 2026 02:59:12 +0000
-Message-ID: <478728.merged.1768445952@nixpkgs.nixlore.dev>
-In-Reply-To: <478728@nixpkgs.nixlore.dev>
-References: <478728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray-exporter: init at 0.1.9
+Date: Thu, 15 Jan 2026 05:32:56 +0000
+Message-ID: <478936.c3752971602@nixpkgs.nixlore.dev>
+In-Reply-To: <478936@nixpkgs.nixlore.dev>
+References: <478936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478728
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478936#issuecomment-3752971602
+X-GitHub-Login: jqqqqqqqqqq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b60aa6a6826b2503343772eba0fe86b4bb6279f6.
+Anyone want to take a look?
