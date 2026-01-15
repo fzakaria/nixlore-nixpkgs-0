@@ -1,15 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amazon-ion: missing dependencies for c_ext module
-Date: Tue, 13 Jan 2026 20:04:01 +0000
-Message-ID: <461284.c3746342837@nixpkgs.nixlore.dev>
-In-Reply-To: <461284@nixpkgs.nixlore.dev>
-References: <461284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainer-list: drop matrix entries which are not reachable, update snaki's matrix handle
+Date: Thu, 15 Jan 2026 01:13:24 +0000
+Message-ID: <461056.merged.1768439604@nixpkgs.nixlore.dev>
+In-Reply-To: <461056@nixpkgs.nixlore.dev>
+References: <461056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461284#issuecomment-3746342837
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#461391 is merged, so I guess this can be closed?
+Merged into master as 5a3909df683fdcdc7be8c6d3a51c3cb58a0895bb.
