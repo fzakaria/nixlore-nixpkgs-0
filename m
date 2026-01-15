@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: 72 -> 73
-Date: Thu, 15 Jan 2026 01:36:06 +0000
-Message-ID: <464652.merged.1768440966@nixpkgs.nixlore.dev>
-In-Reply-To: <464652@nixpkgs.nixlore.dev>
-References: <464652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.9.1 -> 1.10.1
+Date: Thu, 15 Jan 2026 08:33:00 +0000
+Message-ID: <464870.c3753545661@nixpkgs.nixlore.dev>
+In-Reply-To: <464870@nixpkgs.nixlore.dev>
+References: <464870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464652
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464870#issuecomment-3753545661
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e388b4d38047edb9380c7459b0de6cc3940fd85.
+Updated to the released version, but this still needs Darwin testing.
