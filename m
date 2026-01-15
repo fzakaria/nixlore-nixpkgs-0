@@ -1,47 +1,29 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.jdk: fix fallback to default X11 cursor
-Date: Thu, 15 Jan 2026 17:16:50 +0000
-Message-ID: <479767.c3755993369@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 17:17:47 +0000
+Message-ID: <479767.r3666724056@nixpkgs.nixlore.dev>
 In-Reply-To: <479767@nixpkgs.nixlore.dev>
 References: <479767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#issuecomment-3755993369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#pullrequestreview-3666724056
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I was able to build now locally when skipping `animeko`, but I notice that `pycharm-oss` and `idea-oss` are using quite a significant amount of memory to build. I'm not sure this was the case before, I don't think so?
 
-Command: `nixpkgs-review pr 479767 --skip-package animeko`
-Commit: `cfd5a5e7e8a28c835f46d6e227176f9d0489845c`
+The `oss` packages also run (and show the correct cursor).
 
----
-### `x86_64-linux`
+I personally don't think animeko should block this, if the issue is even caused by this PR, so LGTM!
 
-  :white_check_mark: 21 packages built:
+I started a `nixpkgs-review-gha` run without animeko, to see if aarch64 builds.
 
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.idea-oss
-- jetbrains.jdk
-- jetbrains.jdk-no-jcef
-- jetbrains.jdk-no-jcef-17
-- jetbrains.jdk-no-jcef-17.debug
-- jetbrains.jdk-no-jcef.debug
-- jetbrains.jdk.debug
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.pycharm-oss
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
+Thanks for figuring this out!
+
+pinging @pokon548 if you want to look into animeko.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
