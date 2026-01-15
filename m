@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xiaot-evo" <xiaot-evo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean: fix build with GCC 15
-Date: Thu, 15 Jan 2026 13:26:11 +0000
-Message-ID: <480010.c3754809738@nixpkgs.nixlore.dev>
-In-Reply-To: <480010@nixpkgs.nixlore.dev>
-References: <480010@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ly_1.3.0_=E2=86=92_1.3.1?=
+Date: Thu, 15 Jan 2026 13:28:28 +0000
+Message-ID: <479614.closed.1768483708@nixpkgs.nixlore.dev>
+In-Reply-To: <479614@nixpkgs.nixlore.dev>
+References: <479614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480010#issuecomment-3754809738
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479614
+X-GitHub-Login: xiaot-evo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480010`
-Commit: `7f87b7b795b49aa1f620b67ae42f03dcaa8d7e11`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lean (lean3)
+Closed.
