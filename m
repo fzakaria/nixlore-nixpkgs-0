@@ -1,13 +1,13 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-tools: clangd broken after staging-next 2025-11-02 merge
-Date: Tue, 13 Jan 2026 19:14:44 +0000
-Message-ID: <463367.closed.1768331684@nixpkgs.nixlore.dev>
-In-Reply-To: <463367@nixpkgs.nixlore.dev>
-References: <463367@nixpkgs.nixlore.dev>
+Subject: Re: solarus-quest-editor: Segfaults on startup
+Date: Thu, 15 Jan 2026 18:50:27 +0000
+Message-ID: <463422.closed.1768503027@nixpkgs.nixlore.dev>
+In-Reply-To: <463422@nixpkgs.nixlore.dev>
+References: <463422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463367
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463422
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
