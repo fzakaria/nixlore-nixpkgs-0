@@ -1,15 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Thu, 15 Jan 2026 18:16:43 +0000
-Message-ID: <480395.c3756242601@nixpkgs.nixlore.dev>
-In-Reply-To: <480395@nixpkgs.nixlore.dev>
-References: <480395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.9.1 -> 0.9.2
+Date: Thu, 15 Jan 2026 18:19:05 +0000
+Message-ID: <480422.c3756253414@nixpkgs.nixlore.dev>
+In-Reply-To: <480422@nixpkgs.nixlore.dev>
+References: <480422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#issuecomment-3756242601
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480422#issuecomment-3756253414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, my "run" of the GHA in my head thought it changed every one. Thanks for the clarification.
+@wraithm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wraithm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wraithm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
