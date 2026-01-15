@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/99] svu: 3.4.0 -> 3.4.1
-Date: Thu, 15 Jan 2026 23:04:05 +0000
-Message-ID: <480510.patch.86fb9ad84cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/99] python3Packages.ultralytics-thop: 2.0.18 -> 2.0.19
+Date: Thu, 15 Jan 2026 23:04:06 +0000
+Message-ID: <480510.patch.2faa5fcf9f26@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/86fb9ad84cc46e7c16a07efc90fb40e8bd766d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/2faa5fcf9f26fe535326928548523ada1045b3cd
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/svu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ultralytics-thop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sv/svu/package.nix b/pkgs/by-name/sv/svu/package.nix
-index 9a7602fa6612..d8f3bd569552 100644
---- a/pkgs/by-name/sv/svu/package.nix
-+++ b/pkgs/by-name/sv/svu/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
+index cff90dd11b3f..55d7601dedea 100644
+--- a/pkgs/development/python-modules/ultralytics-thop/default.nix
++++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
+@@ -16,14 +16,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "svu";
--  version = "3.4.0";
-+  version = "3.4.1";
+ buildPythonPackage rec {
+   pname = "ultralytics-thop";
+-  version = "2.0.18";
++  version = "2.0.19";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "caarlos0";
-     repo = "svu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KSNf4FQ7Shh0ggdoy9oFuM6AIoDKMaAO2NlvCFWHW8c=";
-+    hash = "sha256-uU5/BZA5EcIlzwoG42ZjQAkSec1hZ76pTUhK4n7bxBA=";
+     owner = "ultralytics";
+     repo = "thop";
+     tag = "v${version}";
+-    hash = "sha256-Vi3QURIEZaOk/PJFRB+GEFmksvo2ZSkhXe+HQE6yWcU=";
++    hash = "sha256-icBfJagsK2DabMC8xgWNT1o3EdDGL+U2UyIf/LfugYc=";
    };
  
--  vendorHash = "sha256-SWS8P2eJ1lPjPQ4GmvPcHg4II3Dv72b7UbyFg2uRj6g=";
-+  vendorHash = "sha256-qRnPj4Hnf+MH96J4oYRCDBqVthHmnAoNt0CUVZZv0CI=";
- 
-   ldflags = [
-     "-s"
+   build-system = [ setuptools ];
