@@ -1,17 +1,41 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sphinx_8.2.3_=E2=86=92_9.1.0?=
-Date: Thu, 15 Jan 2026 13:36:43 +0000
-Message-ID: <480314.c3754882873@nixpkgs.nixlore.dev>
-In-Reply-To: <480314@nixpkgs.nixlore.dev>
-References: <480314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.publicsuffixlist: 1.0.2.20260109 -> 1.0.2.20260114
+Date: Thu, 15 Jan 2026 13:36:46 +0000
+Message-ID: <480267.c3754883102@nixpkgs.nixlore.dev>
+In-Reply-To: <480267@nixpkgs.nixlore.dev>
+References: <480267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480314#issuecomment-3754882873
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480267#issuecomment-3754883102
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, this time I updated `sphinx` and it seems to have worked: https://github.com/NixOS/nixpkgs/pull/480374
+## `nixpkgs-review` result
 
-@SuperSandro2000 review welcome :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480267`
+Commit: `0fdd159f670ea00841606d36155dee43945456f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- python314Packages.checkdmarc
+- python314Packages.checkdmarc.dist
+- python314Packages.publicsuffixlist
+- python314Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
