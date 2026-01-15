@@ -1,41 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.afdko: fix passthru.tests evaluation
-Date: Thu, 15 Jan 2026 12:30:18 +0000
-Message-ID: <480357.patch.223625fe462d@nixpkgs.nixlore.dev>
-In-Reply-To: <480357@nixpkgs.nixlore.dev>
-References: <480357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.47.0 -> 0.48.0
+Date: Thu, 15 Jan 2026 12:32:47 +0000
+Message-ID: <480250.c3754504643@nixpkgs.nixlore.dev>
+In-Reply-To: <480250@nixpkgs.nixlore.dev>
+References: <480250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480357/commits/223625fe462d48a8df0803c15b136d8b7d9d1f3a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480250#issuecomment-3754504643
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/afdko/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@cybardev wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
-index f5bce5cf9d37..e6ae003b8f7b 100644
---- a/pkgs/development/python-modules/afdko/default.nix
-+++ b/pkgs/development/python-modules/afdko/default.nix
-@@ -21,6 +21,9 @@
-   tqdm,
-   ufonormalizer,
-   ufoprocessor,
-+
-+  # passthru
-+  afdko,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -139,7 +142,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   passthru.tests = {
--    fullTestsuite = finalAttrs.finalPackage.override { runAllTests = true; };
-+    fullTestsuite = afdko.override { runAllTests = true; };
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cybardev is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
