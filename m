@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_likwid:_5.5.0_=E2=86=92_5.?= =?utf-8?q?5.1?=
-Date: Thu, 15 Jan 2026 20:45:11 +0000
-Message-ID: <480472@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_likwid:_5.5.0_=E2=86=92_5.5.1?=
+Date: Thu, 15 Jan 2026 20:45:12 +0000
+Message-ID: <480472.patch.d8d87058742f@nixpkgs.nixlore.dev>
+In-Reply-To: <480472@nixpkgs.nixlore.dev>
+References: <480472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480472/commits/d8d87058742ff1113d5f56d44bc64a2054f5256b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477206.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 807bc42bef7bc0a202481e0823dfa103903c377b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480472
-base-commit: b1bffc3006ecd6cee36ba6beb9009f424c59bd0d
+ pkgs/by-name/li/likwid/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/likwid/package.nix b/pkgs/by-name/li/likwid/package.nix
+index 8c894f42d192..5c877ab22386 100644
+--- a/pkgs/by-name/li/likwid/package.nix
++++ b/pkgs/by-name/li/likwid/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "likwid";
+-  version = "5.5.0";
++  version = "5.5.1";
+ 
+   src = fetchurl {
+     url = "https://ftp.fau.de/pub/likwid/likwid-${version}.tar.gz";
+-    hash = "sha256-aIkk/gE0BwfCwxi3+GfuYPt1G5X0lUvILTofdqOhUFY=";
++    hash = "sha256-JceDDmOyA5b8/DsWrnnDm0IgqG03bOt81pSbX/mR23g=";
+   };
+ 
+   nativeBuildInputs = [ perl ];
