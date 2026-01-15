@@ -1,38 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/99] ddns-go: 6.16.10 -> 6.17.0
-Date: Thu, 15 Jan 2026 23:04:00 +0000
-Message-ID: <480510.patch.df3a40c667de@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/99] grafanaPlugins.grafana-pyroscope-app: 2.0.4 -> 2.0.5
+Date: Thu, 15 Jan 2026 23:04:01 +0000
+Message-ID: <480510.patch.4323a56d2e20@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/df3a40c667deda4d85915f7a10d251dc4f84639f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/4323a56d2e20272d3a8b593b200e5e12f72880e0
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dd/ddns-go/package.nix | 4 ++--
+ .../grafana/plugins/grafana-pyroscope-app/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 57732a549b22..ac1bfc9cd74c 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
+index 699e6b6661e4..28ff69d9a888 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
+@@ -2,8 +2,8 @@
  
- buildGoModule (finalAttrs: {
-   pname = "ddns-go";
--  version = "6.16.10";
-+  version = "6.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = "ddns-go";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-P9jc3MSMzHWQSi5rqaqAlX5/lgF8cNvvZXnsZ/yo5Fk=";
-+    hash = "sha256-si1+L523iXBhH/Jo7zm0M/zT5d/hrZvDTYS4WMaFdSQ=";
-   };
- 
-   vendorHash = "sha256-MbITJ2MxyTNE6LS9rQZ10IVgQuXpmbPf5HQgoy2OuOc=";
+ grafanaPlugin {
+   pname = "grafana-pyroscope-app";
+-  version = "2.0.4";
+-  zipHash = "sha256-merfONOOSaD3KOQkRP7v8J18pemW3dLBf3bz3QpEpiQ=";
++  version = "2.0.5";
++  zipHash = "sha256-bZmGGLw97fWpW0n7isFzdSLGtU43PswBumRXQgqHWuk=";
+   meta = {
+     description = "Integrate seamlessly with Pyroscope, the open-source continuous profiling platform, providing a smooth, query-less experience for browsing and analyzing profiling data";
+     license = lib.licenses.agpl3Only;
