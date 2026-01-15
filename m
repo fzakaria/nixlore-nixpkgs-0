@@ -1,73 +1,106 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "fliiiix" <hi@l33t.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darkice: 1.5 -> 1.6
-Date: Thu, 15 Jan 2026 09:20:03 +0000
-Message-ID: <480307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darkice: 1.5 -> 1.6 and migrate to fetchFromGitHub and finalAttrs
+Date: Thu, 15 Jan 2026 09:20:04 +0000
+Message-ID: <480307.patch.3581e7edcb95@nixpkgs.nixlore.dev>
+In-Reply-To: <480307@nixpkgs.nixlore.dev>
+References: <480307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480307/commits/3581e7edcb9505712c8dd2ce006e70506e987cbd
 X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update to latest release 1.6. Switched to use fetch from github and use finalAttrs.
-Added myself as maintainer.
-```
-/nix/store/mnyg5cfqmpl5gf7yj25l2k4by3vwyc47-darkice-1.6/bin/darkice -h
-DarkIce 1.6 live audio streamer, http://code.google.com/p/darkice/
-Copyright (c) 2000-2007, Tyrell Hungary, http://tyrell.hu/
-Copyright (c) 2008-2013, Akos Maroy and Rafael Diniz
-Copyright (c) 2014-2024, Rafael Diniz and others
-This is free software, and you are welcome to redistribute it 
-under the terms of The GNU General Public License version 3 or
-any later version.
-
-usage: darkice [-v n] -c config.file
-
-options:
-   -c config.file     use configuration file config.file
-                      if not specified, /etc/darkice.cfg is used
-   -v n               verbosity level (0 = silent, 10 = loud)
-   -h                 print this message and exit
-```
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../da/darkice/fix-undeclared-memmove.patch   | 13 ---------
+ pkgs/by-name/da/darkice/package.nix           | 27 ++++++++++---------
+ 2 files changed, 15 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/by-name/da/darkice/fix-undeclared-memmove.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480307
-base-commit: 54671be46b6c40328559e3c06b7b31a919455b00
+diff --git a/pkgs/by-name/da/darkice/fix-undeclared-memmove.patch b/pkgs/by-name/da/darkice/fix-undeclared-memmove.patch
+deleted file mode 100644
+index 9b8baf9701d3..000000000000
+--- a/pkgs/by-name/da/darkice/fix-undeclared-memmove.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/FaacEncoder.cpp b/src/FaacEncoder.cpp
+-index 1100226..3ab1805 100644
+---- a/src/FaacEncoder.cpp
+-+++ b/src/FaacEncoder.cpp
+-@@ -36,7 +36,7 @@
+- // compile the whole file only if faac support configured in
+- #ifdef HAVE_FAAC_LIB
+- 
+--
+-+#include <string.h>
+- 
+- #include "Exception.h"
+- #include "Util.h"
+diff --git a/pkgs/by-name/da/darkice/package.nix b/pkgs/by-name/da/darkice/package.nix
+index 7701433b367a..1a6a8e94226e 100644
+--- a/pkgs/by-name/da/darkice/package.nix
++++ b/pkgs/by-name/da/darkice/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   pkg-config,
+   libjack2,
+   alsa-lib,
+@@ -12,18 +12,25 @@
+   libopus,
+   libvorbis,
+   libsamplerate,
++  autoreconfHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "darkice";
+-  version = "1.5";
++  version = "1.6";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/rafael2k/darkice/releases/download/v${version}/darkice-${version}.tar.gz";
+-    sha256 = "sha256-GLTEVzp8z+CcEJTrV5gVniqYkhBupi11OTP28qdGBY4=";
++  src = fetchFromGitHub {
++    owner = "rafael2k";
++    repo = "darkice";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-THsw7N80hkcKQmU3spUhTEuCHbGw+pkh3MPp5Isnk7c=";
+   };
++  sourceRoot = "source/darkice/trunk";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
+   buildInputs = [
+     libopus
+     libvorbis
+@@ -35,15 +42,11 @@ stdenv.mkDerivation rec {
+     lame
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-fpermissive";
+-
+   configureFlags = [
+     "--with-faac-prefix=${faac}"
+     "--with-lame-prefix=${lame.lib}"
+   ];
+ 
+-  patches = [ ./fix-undeclared-memmove.patch ];
+-
+   enableParallelBuilding = true;
+ 
+   meta = {
+@@ -52,4 +55,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ ikervagyok ];
+   };
+-}
++})
