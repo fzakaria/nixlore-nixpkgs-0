@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: fixup expressions for libcudla and tensorrt-samples's testers
-Date: Thu, 15 Jan 2026 23:51:35 +0000
-Message-ID: <480474.c3757413814@nixpkgs.nixlore.dev>
-In-Reply-To: <480474@nixpkgs.nixlore.dev>
-References: <480474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pnpm_10: 10.26.1 -> 10.28.0
+Date: Thu, 15 Jan 2026 23:52:06 +0000
+Message-ID: <480282.merged.1768521126@nixpkgs.nixlore.dev>
+In-Reply-To: <480282@nixpkgs.nixlore.dev>
+References: <480282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480474#issuecomment-3757413814
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480282
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on `x86_64-linux` and on `aarch64-linux` with a Jetson Orin.
+Merged into release-25.11 as 6023c091ff5c5e412e170527e72cd8262fbf0029.
