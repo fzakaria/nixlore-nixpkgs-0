@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MathisWellmann" <MathisWellmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbdb: 0.56 -> 0.57
-Date: Thu, 15 Jan 2026 10:53:49 +0000
-Message-ID: <478880.c3754157740@nixpkgs.nixlore.dev>
-In-Reply-To: <478880@nixpkgs.nixlore.dev>
-References: <478880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hongdown: init at 0.3.2
+Date: Thu, 15 Jan 2026 10:54:00 +0000
+Message-ID: <478761.rc2693914804@nixpkgs.nixlore.dev>
+In-Reply-To: <478761.rc2693567349@nixpkgs.nixlore.dev>
+References: <478761@nixpkgs.nixlore.dev> <478761.rc2693567349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478880#issuecomment-3754157740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478761#discussion_r2693914804
+X-GitHub-Login: MathisWellmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bfortz wants to merge this PR.
+> diff --git a/pkgs/by-name/ho/hongdown/package.nix b/pkgs/by-name/ho/hongdown/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-POv+XGb7yq+KcaH22uDUiVa7IBErVK0E+DQlpdASoPw=";
+> +  };
+> +  cargoHash = "sha256-8g99laZgguGj7zYwXg4UFK1OxBM4dh3q/aArawZMaXs=";
+> +  meta = {
+> +    description = "Markdown formatter that enforces Hong Minhee's Markdown style conventions";
+> +    mainProgram = "hongdown";
+> +    homepage = "https://github.com/dahlia/hongdown";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: bfortz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bfortz is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Added the line now.
