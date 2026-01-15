@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/99] video-compare: 20260308 -> 20260502
-Date: Thu, 15 Jan 2026 23:04:23 +0000
-Message-ID: <480510.patch.85259194ba52@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/99] stern: 1.33.1 -> 1.34.0
+Date: Thu, 15 Jan 2026 23:04:24 +0000
+Message-ID: <480510.patch.a1f75200d5e7@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/85259194ba521ba565e0a3ec662b6c4f902a11a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/a1f75200d5e7debd06b1b74ed59ca7a03bd829a9
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/video-compare/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/stern/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/video-compare/package.nix b/pkgs/by-name/vi/video-compare/package.nix
-index 9b7b241d64d9..4f67f3fa38dc 100644
---- a/pkgs/by-name/vi/video-compare/package.nix
-+++ b/pkgs/by-name/vi/video-compare/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/st/stern/package.nix b/pkgs/by-name/st/stern/package.nix
+index eed025888a95..0068ba15063a 100644
+--- a/pkgs/by-name/st/stern/package.nix
++++ b/pkgs/by-name/st/stern/package.nix
+@@ -11,16 +11,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "video-compare";
--  version = "20260308";
-+  version = "20260502";
+ buildGoModule (finalAttrs: {
+   pname = "stern";
+-  version = "1.33.1";
++  version = "1.34.0";
  
    src = fetchFromGitHub {
-     owner = "pixop";
-     repo = "video-compare";
-     tag = finalAttrs.version;
--    hash = "sha256-O3udoPzusbP5/BbTES9zeuLm1ZVChGqtmWEiEuKZUfA=";
-+    hash = "sha256-o03WamkeP+6pViDtmDr5yzHzR0A+UvPT9o/bHuxmDbY=";
+     owner = "stern";
+     repo = "stern";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-2GCUPmeSbRg1TE5pD42BiHUwzxqS+9FV9ZYIaZKwNWo=";
++    hash = "sha256-zr3htHOxoE+9LE+nR1Lr9gEYL7M5qBpXFd0RIt9OaS4=";
    };
  
-   postPatch = ''
+-  vendorHash = "sha256-xDkYW542V2M9CvjNBFojRw4KAhcxvlBPVJCndlF+MKw=";
++  vendorHash = "sha256-CN0xMhGusZmA/MGKIjNH6orXcUttfZ+3vNbz2tAnuOo=";
+ 
+   subPackages = [ "." ];
+ 
