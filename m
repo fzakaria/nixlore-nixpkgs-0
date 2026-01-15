@@ -1,19 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.455 -> 4.2.482
-Date: Thu, 15 Jan 2026 20:37:02 +0000
-Message-ID: <480418.r3667474879@nixpkgs.nixlore.dev>
-In-Reply-To: <480418@nixpkgs.nixlore.dev>
-References: <480418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/homebox: set TMPDIR to fix uploading attachments/images
+Date: Thu, 15 Jan 2026 20:38:42 +0000
+Message-ID: <480180.merged.1768509522@nixpkgs.nixlore.dev>
+In-Reply-To: <480180@nixpkgs.nixlore.dev>
+References: <480180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480418#pullrequestreview-3667474879
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480180
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
+Merged into release-25.11 as b1bffc3006ecd6cee36ba6beb9009f424c59bd0d.
