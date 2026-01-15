@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teams/wdz: handle team with external membership
-Date: Thu, 15 Jan 2026 10:11:20 +0000
-Message-ID: <478870.merged.1768471880@nixpkgs.nixlore.dev>
-In-Reply-To: <478870@nixpkgs.nixlore.dev>
-References: <478870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] insync: Make system tray icons work
+Date: Thu, 15 Jan 2026 10:20:37 +0000
+Message-ID: <478691.r3664898517@nixpkgs.nixlore.dev>
+In-Reply-To: <478691@nixpkgs.nixlore.dev>
+References: <478691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478870
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478691#pullrequestreview-3664898517
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0761246dc99c1a61b5ef28ada03d9f8760a20884.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
