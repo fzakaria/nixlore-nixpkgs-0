@@ -1,55 +1,64 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] math-preview: use nodejs_24
-Date: Thu, 15 Jan 2026 23:10:23 +0000
-Message-ID: <480514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] math-preview: use nodejs_24
+Date: Thu, 15 Jan 2026 23:10:24 +0000
+Message-ID: <480514.patch.780e964667dd@nixpkgs.nixlore.dev>
+In-Reply-To: <480514@nixpkgs.nixlore.dev>
+References: <480514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480514/commits/780e964667ddea1a98a4a71ea67c0264781df74c
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Node.js 20.x EOL is approaching, I'd like to be able to remove it from nixpkgs before 26.05 release freeze.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/math-preview/package.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix          |  4 ----
+ 2 files changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480514
-base-commit: 2943652d089e49822d657990b8467370e2a8610f
+diff --git a/pkgs/by-name/ma/math-preview/package.nix b/pkgs/by-name/ma/math-preview/package.nix
+index 12a9149382b5..f7e0ee4af92d 100644
+--- a/pkgs/by-name/ma/math-preview/package.nix
++++ b/pkgs/by-name/ma/math-preview/package.nix
+@@ -6,19 +6,20 @@
+   nodejs,
+ }:
+ 
+-buildNpmPackage rec {
++buildNpmPackage {
+   pname = "math-preview";
+-  version = "5.1.1";
++  version = "5.1.2-unstable-2024-08-01";
+   inherit nodejs;
+ 
+   src = fetchFromGitLab {
+     owner = "matsievskiysv";
+     repo = "math-preview";
+-    rev = "v${version}";
+-    hash = "sha256-P3TZ/D6D2PvwPV6alSrDEQujzgI8DhK4VOuCC0BCIFo=";
++    # FIXME: switch to tag="v${finalAttrs.version}" when upstream eventually cuts a new release.
++    rev = "a2ca3c175468ceaf02bab6cdfd8ef016bda2b98d";
++    hash = "sha256-o7n02aecHWt4Vumj+wdv/yavaVnMuxm8p+Pb+ppDrUE=";
+   };
+ 
+-  npmDepsHash = "sha256-GAPhG3haM9UNdj6tCz8I4j7v6rvNbatdu7NjCeENj3s=";
++  npmDepsHash = "sha256-IzJszTaa8NMGRadRdBetfQXJfyjVKKYveTzbPOr07Sw=";
+   dontNpmBuild = true;
+ 
+   passthru = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e256646fa9b..9888b7e9924f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12890,10 +12890,6 @@ with pkgs;
+     cudaSupport = true;
+   };
+ 
+-  math-preview = callPackage ../by-name/ma/math-preview/package.nix {
+-    nodejs = nodejs_20;
+-  };
+-
+   p4est-sc-dbg = p4est-sc.override { debug = true; };
+ 
+   p4est-dbg = p4est.override { debug = true; };
