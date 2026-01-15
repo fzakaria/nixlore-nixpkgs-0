@@ -1,15 +1,15 @@
-From: "tom-ricci" <tom-ricci@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-caller: drop
-Date: Thu, 15 Jan 2026 03:46:42 +0000
-Message-ID: <446076.c3752784030@nixpkgs.nixlore.dev>
-In-Reply-To: <446076@nixpkgs.nixlore.dev>
-References: <446076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Thu, 15 Jan 2026 21:24:21 +0000
+Message-ID: <446307.c3756935409@nixpkgs.nixlore.dev>
+In-Reply-To: <446307@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446076#issuecomment-3752784030
-X-GitHub-Login: tom-ricci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3756935409
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`proton-caller` does have a fork [here](https://github.com/gtors/proton-caller), with its last commit in 2023 (I assume that's because it doesn't have any bugs that need fixing). Not sure if this is enough of a reason to add it back to nixpkgs, but it would be great to have it back.
+@TornaxO7 looks like the merge commit message's format is getting rejected. I'd squash everything in 1 single commit (or maybe keep the plugins commit separate ?) + rebase on current master
