@@ -1,31 +1,26 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild-ng: avoid copying closure when `target_host` matches `build_host`
-Date: Thu, 15 Jan 2026 14:57:52 +0000
-Message-ID: <480389.patch.610e1e8d4275@nixpkgs.nixlore.dev>
-In-Reply-To: <480389@nixpkgs.nixlore.dev>
-References: <480389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: rewrite
+Date: Thu, 15 Jan 2026 15:05:10 +0000
+Message-ID: <480103.c3755305554@nixpkgs.nixlore.dev>
+In-Reply-To: <480103@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480389/commits/610e1e8d4275367158d9d0e9f82a99fd9a842bfd
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3755305554
+X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Thank you very much @kulczwoj , that's an impressive change. I totally see the advantage of having an auto-updatable version deployed to the home.  From my perspective, not having auto-updates is also an advantage and I would actually like my programs not to modify themselves. It would be great if we could keep a version around, that maintains that behaviour and is read-only. Otherwise the PixInsight related changes look good to me.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index f30ccf90d1ea..d2c5ceace95c 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -224,7 +224,7 @@ def copy_closure(
-         )
- 
-     match (to_host, from_host):
--        case (None, None):
-+        case (x, y) if x == y:
-             return
-         case (Remote(_) as host, None) | (None, Remote(_) as host):
-             nix_copy_closure(host, to=bool(to_host))
+
+Sure. I can add `passthru.immutable` (or `passthru.readOnly`) that will have 
+
+```nix
+      extraBwrapArgs = [
+        ''--ro-bind "${pixinsight}"/opt /opt''
+      ];
+```
+
+and no `extraBwrapArgs`, so it will directly bind-mount as read-only unwrapped installation files from nix store to `/opt`. So this will be a fully-working read-only variant.
