@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.vscode-speech: init at 0.16.0
-Date: Thu, 15 Jan 2026 12:19:24 +0000
-Message-ID: <479991.merged.1768479564@nixpkgs.nixlore.dev>
-In-Reply-To: <479991@nixpkgs.nixlore.dev>
-References: <479991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.12.0 -> 24.13.0
+Date: Thu, 15 Jan 2026 12:30:36 +0000
+Message-ID: <479699.c3754496044@nixpkgs.nixlore.dev>
+In-Reply-To: <479699@nixpkgs.nixlore.dev>
+References: <479699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479991
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479699#issuecomment-3754496044
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e843550a86ba26464a3b7d1893ef841376ee8545.
+Uh: https://hydra.nixos.org/build/319378018/nixlog/1/tail
