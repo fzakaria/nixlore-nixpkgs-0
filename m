@@ -1,15 +1,22 @@
-From: "motheki" <motheki@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.23.1 -> 16.28.0
-Date: Thu, 15 Jan 2026 20:15:43 +0000
-Message-ID: <480463.c3756686176@nixpkgs.nixlore.dev>
-In-Reply-To: <480463@nixpkgs.nixlore.dev>
-References: <480463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
+Date: Thu, 15 Jan 2026 20:17:00 +0000
+Message-ID: <480395.rc2695819276@nixpkgs.nixlore.dev>
+In-Reply-To: <480395@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480463#issuecomment-3756686176
-X-GitHub-Login: motheki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2695819276
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a little new to the contribution process. I apologize if there are further steps that need to be taken.
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -90,6 +90,7 @@ jobs:
+>      with:
+>        artifact-prefix: ${{ inputs.artifact-prefix }}
+>        mergedSha: ${{ needs.prepare.outputs.mergedSha }}
+> +      headSha: ${{ needs.prepare.outputs.mergedSha }}
+
+Alternatively, we could mark `inputs.headSha` as _not_ required in `eval.yml`. Technically, it's only required when `testVersions` is truthy, right?
