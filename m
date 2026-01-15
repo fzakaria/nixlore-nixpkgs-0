@@ -1,27 +1,15 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Thu, 15 Jan 2026 20:20:33 +0000
-Message-ID: <480395.rc2695828776@nixpkgs.nixlore.dev>
-In-Reply-To: <480395.rc2695609000@nixpkgs.nixlore.dev>
-References: <480395@nixpkgs.nixlore.dev> <480395.rc2695609000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: add resolution option for Linux boot entries
+Date: Thu, 15 Jan 2026 20:22:02 +0000
+Message-ID: <480458.c3756708141@nixpkgs.nixlore.dev>
+In-Reply-To: <480458@nixpkgs.nixlore.dev>
+References: <480458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2695828776
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480458#issuecomment-3756708141
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -53,6 +55,57 @@ jobs:
-> [...]
-> +            ).filter((sha) => sha !== null)
-> +
-> +            if (commitsModifyingPinned.length === 0) {
-> +              core.setFailed("Error: ci/pinned.json was not modified in this PR")
-> +              return
-> +            } else if (commitsModifyingPinned.length > 1) {
-> +              core.setFailed(
-> +                `Error: Multiple commits touch ci/pinned.json in this PR:\n${commitsModifyingPinned.join(
-
-This logic probably would be just picking the last commit, though
+I have not tested it. It does scare me. Most of the bad configurations in boot configurations suffer from this effect since you can't rollback the rollback mechanism.
