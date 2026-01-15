@@ -1,17 +1,17 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: 2.31.2 -> 2.31.3
-Date: Thu, 15 Jan 2026 21:50:42 +0000
-Message-ID: <478158.c3757046095@nixpkgs.nixlore.dev>
-In-Reply-To: <478158@nixpkgs.nixlore.dev>
-References: <478158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop coloquinte
+Date: Thu, 15 Jan 2026 22:24:06 +0000
+Message-ID: <478394.r3667888316@nixpkgs.nixlore.dev>
+In-Reply-To: <478394@nixpkgs.nixlore.dev>
+References: <478394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478158#issuecomment-3757046095
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478394#pullrequestreview-3667888316
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does the release include the offending patch
+Approved.
 
-Only the shebang one, nix-shell would still be flaky (since we can't do much about the rcfile issue)
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
