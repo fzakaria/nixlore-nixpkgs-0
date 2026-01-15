@@ -1,37 +1,28 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_likwid:_5.5.0_=E2=86=92_5.5.1?=
-Date: Thu, 15 Jan 2026 20:45:12 +0000
-Message-ID: <480472.patch.d8d87058742f@nixpkgs.nixlore.dev>
-In-Reply-To: <480472@nixpkgs.nixlore.dev>
-References: <480472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.455 -> 4.2.482
+Date: Thu, 15 Jan 2026 20:46:01 +0000
+Message-ID: <480418.c3756790373@nixpkgs.nixlore.dev>
+In-Reply-To: <480418@nixpkgs.nixlore.dev>
+References: <480418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480472/commits/d8d87058742ff1113d5f56d44bc64a2054f5256b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480418#issuecomment-3756790373
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 807bc42bef7bc0a202481e0823dfa103903c377b)
----
- pkgs/by-name/li/likwid/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@zh4ngx wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/likwid/package.nix b/pkgs/by-name/li/likwid/package.nix
-index 8c894f42d192..5c877ab22386 100644
---- a/pkgs/by-name/li/likwid/package.nix
-+++ b/pkgs/by-name/li/likwid/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "likwid";
--  version = "5.5.0";
-+  version = "5.5.1";
- 
-   src = fetchurl {
-     url = "https://ftp.fau.de/pub/likwid/likwid-${version}.tar.gz";
--    hash = "sha256-aIkk/gE0BwfCwxi3+GfuYPt1G5X0lUvILTofdqOhUFY=";
-+    hash = "sha256-JceDDmOyA5b8/DsWrnnDm0IgqG03bOt81pSbX/mR23g=";
-   };
- 
-   nativeBuildInputs = [ perl ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
