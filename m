@@ -1,53 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LucasOe" <LucasOe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone-ui: 3.2.0 -> 3.2.2
-Date: Thu, 15 Jan 2026 01:15:11 +0000
-Message-ID: <480219.patch.33ace18bcabc@nixpkgs.nixlore.dev>
-In-Reply-To: <480219@nixpkgs.nixlore.dev>
-References: <480219@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vscode_1.107.1_=E2=86=92_1.108.1?=
+Date: Thu, 15 Jan 2026 01:15:23 +0000
+Message-ID: <480220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480219/commits/33ace18bcabca58383d50e1eccd874c613c25ac6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480220
+X-GitHub-Login: LucasOe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rclone-ui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/rc/rclone-ui/package.nix b/pkgs/by-name/rc/rclone-ui/package.nix
-index 82f3f69d5e2f..883f053356fe 100644
---- a/pkgs/by-name/rc/rclone-ui/package.nix
-+++ b/pkgs/by-name/rc/rclone-ui/package.nix
-@@ -20,26 +20,26 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rclone-ui";
--  version = "3.2.0";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "rclone-ui";
-     repo = "rclone-ui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-j4smtUCgHRwTlp2wt9xZjkMN7taYvb2QC6NUJD/nHT4=";
-+    hash = "sha256-CQnjwbmVpCTvt9FSmQhYmU+0y+jSsR7bFBbeoZu16a4=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     forceGitDeps = true;
--    hash = "sha256-a0GzIIGmfv2EkfEPsQNXr4XN0CGw172FDb5h19j2trM=";
-+    hash = "sha256-zGgW/WikSVBE1goJ3zTf0ijBUghb+MlzMI+OxiLvzfY=";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-dO7jkxkY1tinR100H1nfi+0JD2amMsA9BFHl7CeXpXI=";
-+  cargoHash = "sha256-nQhZuG3CxoLZwBSbA8I/Ft6HRkdb/5CRrpF6423lsFo=";
- 
-   # Disable tauri bundle updater, can be removed when #389107 is merged
-   patches = [ ./remove_updater.patch ];
+- Unstable (26.05)
+
+### Package name
+
+vscode
+
+### Upstream version
+
+1.108.1
+
+### Nixpkgs version
+
+1.107.1
+
+### Changelog
+
+https://code.visualstudio.com/updates/v1_108
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@eadwu @Synthetica9 @bobby285271 @johnrtitor @JeffLabonte @wetrustinprize
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE.`)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480220
