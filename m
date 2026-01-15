@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: 2.31.2 -> 2.31.3
-Date: Thu, 15 Jan 2026 20:25:10 +0000
-Message-ID: <478158.c3756718289@nixpkgs.nixlore.dev>
-In-Reply-To: <478158@nixpkgs.nixlore.dev>
-References: <478158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazz2: 3.4.0 -> 3.5.0
+Date: Thu, 15 Jan 2026 21:06:23 +0000
+Message-ID: <478294.c3756864130@nixpkgs.nixlore.dev>
+In-Reply-To: <478294@nixpkgs.nixlore.dev>
+References: <478294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478158#issuecomment-3756718289
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478294#issuecomment-3756864130
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One issue: does the release include the offending patch? It appears to do so...
+@NixOS/nixpkgs-merge-bot merge
