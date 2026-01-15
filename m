@@ -1,33 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpd-mpris: 0.4.1 -> 0.4.3
-Date: Thu, 15 Jan 2026 14:31:22 +0000
-Message-ID: <480061.rc2694621237@nixpkgs.nixlore.dev>
-In-Reply-To: <480061.rc2691590098@nixpkgs.nixlore.dev>
-References: <480061@nixpkgs.nixlore.dev> <480061.rc2691590098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coredns: 1.13.2 -> 1.14.1
+Date: Thu, 15 Jan 2026 14:31:57 +0000
+Message-ID: <480354.r3665924651@nixpkgs.nixlore.dev>
+In-Reply-To: <480354@nixpkgs.nixlore.dev>
+References: <480354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480061#discussion_r2694621237
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480354#pullrequestreview-3665924651
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpd-mpris/package.nix b/pkgs/by-name/mp/mpd-mpris/package.nix
-> @@ -2,37 +2,31 @@
-> [...]
-> -  doCheck = false;
-> +  vendorHash = "sha256-ugJEw02jSsfObljDaup31zoQlf2HvwDRUljD7lp7Ys4=";
->  
->    subPackages = [ "cmd/mpd-mpris" ];
->  
-> +  postPatch = ''
-> +    substituteInPlace services/mpd-mpris.service --replace-fail "ExecStart=" "ExecStart=$out/bin/"
-> +    substituteInPlace mpd-mpris.desktop --replace-fail "Exec=" "Exec=$out/bin/"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-On my system, the following:
+Command: `nixpkgs-review pr 480354`
+Commit: `cd18d76125af41be981e0231cb4da7483d14c726`
 
-```
-cat /run/current-system/sw/share/applications/*.desktop | grep 'Exec=' | cut -d= -f2 | grep '^/' | wc -l
-```
+---
+### `aarch64-linux`
 
-Prints `21`, where the total number of `Exec=` lines is `211`. I agree that Nixpkgs is not consistent in this regard, but there's good reason to use relative paths in these desktop files. Let's discuss this more openly in a separate issue, and maybe invite people from discourse.
+  :white_check_mark: 4 packages built:
+
+- coredns
+- coredns.man
+- kuma
+- kuma-experimental
