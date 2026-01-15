@@ -1,33 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/99] grafanaPlugins.grafana-pyroscope-app: 2.0.4 -> 2.0.5
-Date: Thu, 15 Jan 2026 23:04:01 +0000
-Message-ID: <480510.patch.4323a56d2e20@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/99] lazycommit: 1.4.2 -> 1.5.3
+Date: Thu, 15 Jan 2026 23:04:02 +0000
+Message-ID: <480510.patch.f715e3cc9abb@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/4323a56d2e20272d3a8b593b200e5e12f72880e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/f715e3cc9abbfafb3bb8b8ea0070fc0a7c3a5898
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana/plugins/grafana-pyroscope-app/default.nix         | 4 ++--
+ pkgs/by-name/la/lazycommit/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
-index 699e6b6661e4..28ff69d9a888 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/by-name/la/lazycommit/package.nix b/pkgs/by-name/la/lazycommit/package.nix
+index 6435f8f9f2bf..f0252eafaf0d 100644
+--- a/pkgs/by-name/la/lazycommit/package.nix
++++ b/pkgs/by-name/la/lazycommit/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "lazycommit";
+-  version = "1.4.2";
++  version = "1.5.3";
  
- grafanaPlugin {
-   pname = "grafana-pyroscope-app";
--  version = "2.0.4";
--  zipHash = "sha256-merfONOOSaD3KOQkRP7v8J18pemW3dLBf3bz3QpEpiQ=";
-+  version = "2.0.5";
-+  zipHash = "sha256-bZmGGLw97fWpW0n7isFzdSLGtU43PswBumRXQgqHWuk=";
-   meta = {
-     description = "Integrate seamlessly with Pyroscope, the open-source continuous profiling platform, providing a smooth, query-less experience for browsing and analyzing profiling data";
-     license = lib.licenses.agpl3Only;
+   src = fetchFromGitHub {
+     owner = "m7medvision";
+     repo = "lazycommit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tS5jWucT4/1YRAXySUnElEkjaF2+Bl7O3taSzZf2NF0=";
++    hash = "sha256-ygWGR7CNLV5Z9MOl45Y57aay8PYt/5PnYZCJCJy0fFg=";
+   };
+ 
+   vendorHash = "sha256-4OPCUWXxsAnzxsqZPHhjvhxQQf5Knm7nGqrdjH4I4YY=";
