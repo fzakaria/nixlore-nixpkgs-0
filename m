@@ -1,29 +1,62 @@
-From: "gamoutatsumi" <gamoutatsumi@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 548.0.0 -> 552.0.0
-Date: Thu, 15 Jan 2026 06:53:07 +0000
-Message-ID: <480263.c3753145221@nixpkgs.nixlore.dev>
-In-Reply-To: <480263@nixpkgs.nixlore.dev>
-References: <480263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerline-go: 1.25 -> 1.26
+Date: Thu, 15 Jan 2026 06:53:55 +0000
+Message-ID: <480264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480263#issuecomment-3753145221
-X-GitHub-Login: gamoutatsumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480264
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+supersede #480128 
 
-Command: `nixpkgs-review pr 480263`
-Commit: `fb83045c59e76451b068f18bce1206572e4cb3ed`
+Upstream adds a `-version` flag in https://github.com/justjanne/powerline-go/pull/385 and now we need to specify the version in build (`-X github.com/justjanne/powerline-go/powerline.Version=`), otherwise `powerline-go -version` prints "development" instead of actual version
+
+```
+$ ./result/bin/powerline-go -version
+1.26
+```
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cve-bin-tool
-- cve-bin-tool.dist
-- google-cloud-sdk
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480264
+base-commit: 8807adf8510b34c9ea9e962accfbe057ed735fce
