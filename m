@@ -1,42 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 7.14.3 -> 8.0.0
-Date: Thu, 15 Jan 2026 16:55:17 +0000
-Message-ID: <480419.patch.b21672092a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <480419@nixpkgs.nixlore.dev>
-References: <480419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 182 -> 183
+Date: Thu, 15 Jan 2026 16:56:23 +0000
+Message-ID: <480125.c3755900947@nixpkgs.nixlore.dev>
+In-Reply-To: <480125@nixpkgs.nixlore.dev>
+References: <480125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480419/commits/b21672092a8ad9c371d2bc4a05369fdb918d45e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480125#issuecomment-3755900947
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fly/package.nix b/pkgs/by-name/fl/fly/package.nix
-index 94ed692e874a..ed17abbf1141 100644
---- a/pkgs/by-name/fl/fly/package.nix
-+++ b/pkgs/by-name/fl/fly/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "fly";
--  version = "7.14.3";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${version}";
--    hash = "sha256-u7peGYGMFkRO77y43BDT2myfFQDv7xmhq/brVaThZSg=";
-+    hash = "sha256-rJpmFO5kpn9It1j8EKb2ZyMnKQ+n4iCuAVFB8nVk6+k=";
-   };
- 
--  vendorHash = "sha256-32O13ILWApqQ6DoFSXkO6egpZXao3MOuK1FcG+9Muk4=";
-+  vendorHash = "sha256-Ymxe64xtstMKISIHHCY5Z8RX3FxoS/8ocSZomcr4NXA=";
- 
-   subPackages = [ "fly" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480125`
+Commit: [`272cbd8a5e1387839fa2654f5a32a9e2347bb32d`](https://github.com/NixOS/nixpkgs/commit/272cbd8a5e1387839fa2654f5a32a9e2347bb32d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/272cbd8a5e1387839fa2654f5a32a9e2347bb32d..pull/480125/head))
+Merge: [`73b264a5c55939d9db0b5cddda01952ed411dad8`](https://github.com/NixOS/nixpkgs/commit/73b264a5c55939d9db0b5cddda01952ed411dad8)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/21038979373
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- llama-swap
+- llama-swap.wol
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- llama-swap
+- llama-swap.wol
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- llama-swap
+- llama-swap.wol
+
+---
+
+Error logs: `x86_64-darwin`
+
+llama-swap
+<pre>        	Error Trace:	/nix/build/nix-7995-3761478125/source/proxy/process_test.go:529
+        	Error:      	Expected nil, but got: &amp;errors.errorString{s:&quot;health check timed out after 5s&quot;}
+        	Test:       	TestProcess_ReverseProxyPanicIsHandled
+    process_test.go:530:
+        	Error Trace:	/nix/build/nix-7995-3761478125/source/proxy/process_test.go:530
+        	Error:      	Not equal:
+        	            	expected: &quot;ready&quot;
+        	            	actual  : &quot;stopped&quot;
+
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,2 +1,2 @@
+        	            	-(proxy.ProcessState) (len=5) &quot;ready&quot;
+        	            	+(proxy.ProcessState) (len=7) &quot;stopped&quot;
+
+        	Test:       	TestProcess_ReverseProxyPanicIsHandled
+FAIL
+FAIL	github.com/mostlygeek/llama-swap/proxy	25.425s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- llama-swap
+- llama-swap.wol
