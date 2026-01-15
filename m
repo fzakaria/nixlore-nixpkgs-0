@@ -1,19 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove optional builtins prefixes from prelude functions
-Date: Wed, 14 Jan 2026 21:32:15 +0000
-Message-ID: <447403.c3751809989@nixpkgs.nixlore.dev>
-In-Reply-To: <447403@nixpkgs.nixlore.dev>
-References: <447403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-lsp: init at 0.1.18
+Date: Thu, 15 Jan 2026 07:18:00 +0000
+Message-ID: <447175.c3753207708@nixpkgs.nixlore.dev>
+In-Reply-To: <447175@nixpkgs.nixlore.dev>
+References: <447175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447403#issuecomment-3751809989
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447175#issuecomment-3753207708
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we merge this PR this time after sufficient approval, since there has not really been any activity here?
+Would be great to move to latest (0.1.16) and include the cargoHash instead of vendoring the lock file.
 
-Seeing as no one seems to be objecting, I'm happy to re-review and merge once rebased.
-
-FYI #480141 is also pulling in the new nixd linting rules into our ci-pinned nixpkgs, although it looks like we'll be disabling them at first to avoid a treewide cleanup.
+EDIT: will probably be blocked by this https://github.com/amber-lang/amber-lsp/issues/106
