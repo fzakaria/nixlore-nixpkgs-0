@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vinegar: nonfree dependency used
-Date: Thu, 15 Jan 2026 15:39:45 +0000
-Message-ID: <480397.closed.1768491585@nixpkgs.nixlore.dev>
-In-Reply-To: <480397@nixpkgs.nixlore.dev>
-References: <480397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] discord: update sources (0.0.117 -> 0.0.120)
+Date: Thu, 15 Jan 2026 15:41:35 +0000
+Message-ID: <480399.closed.1768491695@nixpkgs.nixlore.dev>
+In-Reply-To: <480399@nixpkgs.nixlore.dev>
+References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480397
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
