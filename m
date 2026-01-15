@@ -1,15 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: kdePackages.syntax-highlighting
-Date: Thu, 15 Jan 2026 09:23:44 +0000
-Message-ID: <480302.c3753730183@nixpkgs.nixlore.dev>
-In-Reply-To: <480302@nixpkgs.nixlore.dev>
-References: <480302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.80.0 -> 0.84.0
+Date: Thu, 15 Jan 2026 09:26:35 +0000
+Message-ID: <480170.c3753740935@nixpkgs.nixlore.dev>
+In-Reply-To: <480170@nixpkgs.nixlore.dev>
+References: <480170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480302#issuecomment-3753730183
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480170#issuecomment-3753740935
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in `build/data/generated/compressed-syntax` the `xml` files have timestamps in the language versions which seems suspect: `<language version="1768468449" kateversion="5.62" name="Jinja/Alerts" section="Other" extensions=""`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480170`
+Commit: `a06b08d56f0ea097ebc7218c5d82d14de6927817`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
