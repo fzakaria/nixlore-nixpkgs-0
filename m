@@ -1,35 +1,58 @@
 From: "Krit Dass" <dasskrit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] maintainers: add krit
-Date: Thu, 15 Jan 2026 18:26:46 +0000
-Message-ID: <480442.patch.ffdb21dbcd86@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] keycloak.plugins.keycloak-secrets-vault-provider: init at 1.0.0
+Date: Thu, 15 Jan 2026 18:26:47 +0000
+Message-ID: <480442.patch.fff8d1accd52@nixpkgs.nixlore.dev>
 In-Reply-To: <480442@nixpkgs.nixlore.dev>
 References: <480442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480442/commits/ffdb21dbcd86031537abf2bc759027d55d0741b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480442/commits/fff8d1accd520bb509a434807fd1b23fe95759a0
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../default.nix                               | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cf8cb77ebca7..8b83a9900d1b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14219,6 +14219,12 @@
-     githubId = 160317;
-     name = "Kristoffer Søholm";
-   };
-+  krit = {
-+    email = "dasskrit@gmail.com";
-+    github = "kritdass";
-+    githubId = 68750861;
-+    name = "Krit Dass";
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
+new file mode 100644
+index 000000000000..dec3efe0ac68
+--- /dev/null
++++ b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
+@@ -0,0 +1,33 @@
++{
++  maven,
++  lib,
++  fetchFromGitHub,
++}:
++maven.buildMavenPackage rec {
++  pname = "keycloak-secrets-vault-provider";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "Nordix";
++    repo = "keycloak-secrets-vault-provider";
++    tag = "v${version}";
++    hash = "sha256-7ttjTm3D+dDiw+00pK4yvDFNCuXFmapPKnOY7vfa2Ac=";
 +  };
-   kritnich = {
-     email = "kritnich@kritni.ch";
-     github = "Kritnich";
++
++  mvnHash = "sha256-AJwt6JnNAffXzazWI2fIUMp5j/Fm5LRhO31bOUOl7g0=";
++
++  mvnParameters = "-Dmaven.test.skip";
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 target/secrets-provider-${version}.jar $out/share/java/keycloak/keycloak-secrets-vault-provider.jar
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/Nordix/keycloak-secrets-vault-provider";
++    description = "Keycloak Vault SPI provider for OpenBao and HashiCorp Vault";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ krit ];
++  };
++}
