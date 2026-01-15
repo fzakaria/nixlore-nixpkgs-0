@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot: 1.17.7 -> 1.17.9
-Date: Thu, 15 Jan 2026 10:15:49 +0000
-Message-ID: <480321.patch.b86961b169bc@nixpkgs.nixlore.dev>
-In-Reply-To: <480321@nixpkgs.nixlore.dev>
-References: <480321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.20 -> 1.1.21
+Date: Thu, 15 Jan 2026 10:15:51 +0000
+Message-ID: <480320.c3754002152@nixpkgs.nixlore.dev>
+In-Reply-To: <480320@nixpkgs.nixlore.dev>
+References: <480320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480321/commits/b86961b169bcf29b909c19c282f7a3d50fbc83fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480320#issuecomment-3754002152
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coroot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/coroot/package.nix b/pkgs/by-name/co/coroot/package.nix
-index 2b1cb397ea57..589344856a93 100644
---- a/pkgs/by-name/co/coroot/package.nix
-+++ b/pkgs/by-name/co/coroot/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "coroot";
--  version = "1.17.7";
-+  version = "1.17.9";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot";
-     rev = "v${version}";
--    hash = "sha256-rfAJIRisLKkS6SuVJFLWjVnTAqbP+axuk3ECJ5n/7ek=";
-+    hash = "sha256-hr1t3WaYEOYnj3Cam2NGgiGD49Vr9HBkz4JmOlJxzQQ=";
-   };
- 
-   vendorHash = "sha256-DCdrE8UYkuUN+rUuxVSGbAnAeLivZ2Xp8xjM+56ZF+A=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480320`
+Commit: `87e77ac52fd070b769f21a9a13f8c943d44d3bca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
