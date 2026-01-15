@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xgsvs" <0xgsvs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/99] asccli: 1.2.5 -> 1.2.7
-Date: Thu, 15 Jan 2026 23:04:26 +0000
-Message-ID: <480510.patch.c94dbaefa391@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/99] anchor: 1.0.1 -> 1.0.2
+Date: Thu, 15 Jan 2026 23:04:27 +0000
+Message-ID: <480510.patch.fb61cefcdc38@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/c94dbaefa3912f0d7eb92c9c0ec249ad418f8cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/fb61cefcdc38b0041cc81f20224cdae23f0fa21c
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asccli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/anchor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/as/asccli/package.nix b/pkgs/by-name/as/asccli/package.nix
-index 650d1ffeba88..5813b00dc2b7 100644
---- a/pkgs/by-name/as/asccli/package.nix
-+++ b/pkgs/by-name/as/asccli/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/an/anchor/package.nix b/pkgs/by-name/an/anchor/package.nix
+index 9c1adcec8569..d954b6a130b8 100644
+--- a/pkgs/by-name/an/anchor/package.nix
++++ b/pkgs/by-name/an/anchor/package.nix
+@@ -6,17 +6,17 @@
  
- buildGoModule (finalAttrs: {
-   pname = "asccli";
--  version = "1.2.5";
-+  version = "1.2.7";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "anchor";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchFromGitHub {
-     owner = "rorkai";
-     repo = "App-Store-Connect-CLI";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-9zGLR+lXxR0ku758wmNlglgUYLXa9p/fsZ4p7a7/+E4=";
-+    hash = "sha256-VGXGm7SA26O2BnidbnSJy9r7sdhHi1ekxaiKoqiW9iw=";
+     owner = "solana-foundation";
+     repo = "anchor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lpLNocNrSWkf/b34PCmUKqFumdo3LcOyGMtN8O2ciEU=";
++    hash = "sha256-J8q+oNT6x36LlTO/szlkxIcT5oFJ3y8b3YyqwBjDYX8=";
+     fetchSubmodules = true;
    };
  
-   vendorHash = "sha256-712Q7KiFQyTDjX4Srhukv3eQ84MRjnQxrpgBfqK2xa4=";
+-  cargoHash = "sha256-Nx5g+X9cPL71Gf9J/Zp5u6H8rrbDQW6KqTc/Ti+mzow=";
++  cargoHash = "sha256-c+xhJas+SnnUshhpLx+C/4SH0uow/QG/1NlAbz9ePDc=";
+ 
+   # Only build the anchor-cli package
+   cargoBuildFlags = [
