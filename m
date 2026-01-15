@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams/ctrl-os: handle team with external membership
-Date: Thu, 15 Jan 2026 08:56:42 +0000
-Message-ID: <478793.c3753629296@nixpkgs.nixlore.dev>
-In-Reply-To: <478793@nixpkgs.nixlore.dev>
-References: <478793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hongdown: init at 0.3.2
+Date: Thu, 15 Jan 2026 09:13:08 +0000
+Message-ID: <478761.rc2693567349@nixpkgs.nixlore.dev>
+In-Reply-To: <478761.patch.d6964203f5af@nixpkgs.nixlore.dev>
+References: <478761@nixpkgs.nixlore.dev> <478761.patch.d6964203f5af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478793#issuecomment-3753629296
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478761#discussion_r2693567349
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ho/hongdown/package.nix b/pkgs/by-name/ho/hongdown/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-POv+XGb7yq+KcaH22uDUiVa7IBErVK0E+DQlpdASoPw=";
+> +  };
+> +  cargoHash = "sha256-8g99laZgguGj7zYwXg4UFK1OxBM4dh3q/aArawZMaXs=";
+> +  meta = {
+> +    description = "Markdown formatter that enforces Hong Minhee's Markdown style conventions";
+> +    mainProgram = "hongdown";
+> +    homepage = "https://github.com/dahlia/hongdown";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-478793-to-release-25.11 origin/release-25.11
-cd .worktree/backport-478793-to-release-25.11
-git switch --create backport-478793-to-release-25.11
-git cherry-pick -x b9900f0f0fd8c76c639dd55708208b5efd009ca1 2967d4ffe0716ce7c74a45d64014c26d7b3a5767
+```suggestion
+    homepage = "https://github.com/dahlia/hongdown";
+    changelog = "https://github.com/dahlia/hongdown/blob/main/CHANGES.md";
 ```
