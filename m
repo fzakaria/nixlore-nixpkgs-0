@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/99] stern: 1.33.1 -> 1.34.0
-Date: Thu, 15 Jan 2026 23:04:24 +0000
-Message-ID: <480510.patch.a1f75200d5e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/99] forgejo-mcp: 2.18.0 -> 2.19.0
+Date: Thu, 15 Jan 2026 23:04:25 +0000
+Message-ID: <480510.patch.ac904cbba2ad@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/a1f75200d5e7debd06b1b74ed59ca7a03bd829a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/ac904cbba2adee14ddea04f6644e43224c0862d1
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://codeberg.org/goern/forgejo-mcp/src/tag/v2.19.0/CHANGELOG.md
 ---
- pkgs/by-name/st/stern/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fo/forgejo-mcp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stern/package.nix b/pkgs/by-name/st/stern/package.nix
-index eed025888a95..0068ba15063a 100644
---- a/pkgs/by-name/st/stern/package.nix
-+++ b/pkgs/by-name/st/stern/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+index 3de0699793e5..e500e2e981d7 100644
+--- a/pkgs/by-name/fo/forgejo-mcp/package.nix
++++ b/pkgs/by-name/fo/forgejo-mcp/package.nix
+@@ -8,13 +8,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "stern";
--  version = "1.33.1";
-+  version = "1.34.0";
+   pname = "forgejo-mcp";
+-  version = "2.18.0";
++  version = "2.19.0";
  
-   src = fetchFromGitHub {
-     owner = "stern";
-     repo = "stern";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2GCUPmeSbRg1TE5pD42BiHUwzxqS+9FV9ZYIaZKwNWo=";
-+    hash = "sha256-zr3htHOxoE+9LE+nR1Lr9gEYL7M5qBpXFd0RIt9OaS4=";
+   src = fetchFromCodeberg {
+     owner = "goern";
+     repo = "forgejo-mcp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KWNRQJHW9+21+azIKjO2ryAPEDS7Ka0BuFnCFIko+FY=";
++    hash = "sha256-5bFqM2SGKexB9DvS6NYeuRZ/xiPGQcKgKf8Il62y09Q=";
    };
  
--  vendorHash = "sha256-xDkYW542V2M9CvjNBFojRw4KAhcxvlBPVJCndlF+MKw=";
-+  vendorHash = "sha256-CN0xMhGusZmA/MGKIjNH6orXcUttfZ+3vNbz2tAnuOo=";
- 
-   subPackages = [ "." ];
- 
+   vendorHash = "sha256-5CV4drUaYKtZ/RoydAatblhsqU8VWYzYByjhcb9KZVY=";
