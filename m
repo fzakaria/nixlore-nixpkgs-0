@@ -1,27 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frigate: migrate from tensorflow to ai-edge-litert
-Date: Thu, 15 Jan 2026 02:24:35 +0000
-Message-ID: <480163.rc2692735866@nixpkgs.nixlore.dev>
-In-Reply-To: <480163.patch.1235bf64d59e@nixpkgs.nixlore.dev>
-References: <480163@nixpkgs.nixlore.dev> <480163.patch.1235bf64d59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nezha: 1.14.12 -> 1.14.14
+Date: Thu, 15 Jan 2026 02:24:39 +0000
+Message-ID: <480234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163#discussion_r2692735866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ai-edge-litert/update.py b/pkgs/development/python-modules/ai-edge-litert/update.py
-> @@ -0,0 +1,87 @@
-> [...]
-> +    )
-> +    releases = metadata["releases"][version]
-> +
-> +    out = {
-> +        "version": version,
-> +        "src": defaultdict(dict),
-> +    }
-> +    for release in releases:
+Bot-based backport to `release-25.11`, triggered by a label in #480182.
 
-skip non-wheel releases
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480234
+base-commit: c16c8831a381e0e58caeb29ae463774d99f5fe03
