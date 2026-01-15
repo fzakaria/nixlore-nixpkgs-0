@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/99] python3Packages.ultralytics-thop: 2.0.18 -> 2.0.19
-Date: Thu, 15 Jan 2026 23:04:06 +0000
-Message-ID: <480510.patch.2faa5fcf9f26@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/99] treemd: 0.5.10 -> 0.5.11
+Date: Thu, 15 Jan 2026 23:04:07 +0000
+Message-ID: <480510.patch.a3e08f72a059@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/2faa5fcf9f26fe535326928548523ada1045b3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/a3e08f72a0596db3175c8368f30e3b9254e1b317
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ultralytics-thop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/treemd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
-index cff90dd11b3f..55d7601dedea 100644
---- a/pkgs/development/python-modules/ultralytics-thop/default.nix
-+++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/by-name/tr/treemd/package.nix b/pkgs/by-name/tr/treemd/package.nix
+index 0107e3a55e9a..1e5db467ed98 100644
+--- a/pkgs/by-name/tr/treemd/package.nix
++++ b/pkgs/by-name/tr/treemd/package.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "ultralytics-thop";
--  version = "2.0.18";
-+  version = "2.0.19";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "treemd";
+-  version = "0.5.10";
++  version = "0.5.11";
  
    src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "thop";
-     tag = "v${version}";
--    hash = "sha256-Vi3QURIEZaOk/PJFRB+GEFmksvo2ZSkhXe+HQE6yWcU=";
-+    hash = "sha256-icBfJagsK2DabMC8xgWNT1o3EdDGL+U2UyIf/LfugYc=";
+     owner = "Epistates";
+     repo = "treemd";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lt1dZW8na89wAcYkkoiNigGz8sh5dcuqoRmdV4M6fCk=";
++    hash = "sha256-XgmyWvJ52QHTFEuBu7gRFnsz+x4A0rHed5Q88A31iDA=";
    };
  
-   build-system = [ setuptools ];
+-  cargoHash = "sha256-mRHB/hJmpjMNrPeqz2ec78AIDvCQ1mbmfAkI+VoSqd0=";
++  cargoHash = "sha256-ePM12BYV1YADtjN/CsLGoyKuRddy8f3fsSfUJewBNyY=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
