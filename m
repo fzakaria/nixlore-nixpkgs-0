@@ -1,30 +1,29 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spatialite-tools: add -lm to fix build with GCC 15
-Date: Thu, 15 Jan 2026 09:14:34 +0000
-Message-ID: <480305.patch.ddb9270a272d@nixpkgs.nixlore.dev>
-In-Reply-To: <480305@nixpkgs.nixlore.dev>
-References: <480305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: rewrite
+Date: Thu, 15 Jan 2026 09:15:11 +0000
+Message-ID: <480103.c3753698639@nixpkgs.nixlore.dev>
+In-Reply-To: <480103@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480305/commits/ddb9270a272d98ff9f8dbf085386f64b70a1e808
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3753698639
+X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spatialite-tools/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spatialite-tools/package.nix b/pkgs/by-name/sp/spatialite-tools/package.nix
-index e7fd11efae7e..bd1bc0bacd45 100644
---- a/pkgs/by-name/sp/spatialite-tools/package.nix
-+++ b/pkgs/by-name/sp/spatialite-tools/package.nix
-@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
- 
-   env = {
-     NIX_LDFLAGS = toString [
-+      "-lm"
-       "-lxml2"
-       (lib.optionalString stdenv.hostPlatform.isDarwin "-liconv")
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480103`
+Commit: `cd9c8a1d73f609afdef9af66051e006658a1b475`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libtensorflow-bin
+- nixpkgs-manual
+- pixinsight
