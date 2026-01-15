@@ -1,17 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: skip platform specific tests
-Date: Thu, 15 Jan 2026 09:39:39 +0000
-Message-ID: <480054.r3664722499@nixpkgs.nixlore.dev>
-In-Reply-To: <480054@nixpkgs.nixlore.dev>
-References: <480054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: change 'format = "other"' to 'pyproject = false'
+Date: Thu, 15 Jan 2026 09:39:59 +0000
+Message-ID: <479880.merged.1768469999@nixpkgs.nixlore.dev>
+In-Reply-To: <479880@nixpkgs.nixlore.dev>
+References: <479880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480054#pullrequestreview-3664722499
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479880
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Merged into master as 27ee9a332f6f7a152c93490d8c89ab9874f8df30.
