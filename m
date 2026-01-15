@@ -1,36 +1,55 @@
-From: "chordtoll" <git@chordtoll.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add chordtoll
-Date: Thu, 15 Jan 2026 07:56:57 +0000
-Message-ID: <480279.patch.fa2323e77fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <480279@nixpkgs.nixlore.dev>
-References: <480279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.numba: unmark disabled
+Date: Thu, 15 Jan 2026 07:59:35 +0000
+Message-ID: <480276.c3753343278@nixpkgs.nixlore.dev>
+In-Reply-To: <480276@nixpkgs.nixlore.dev>
+References: <480276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480279/commits/fa2323e77fa28102819a545e43b57a05d562d9a2
-X-GitHub-Login: chordtoll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480276#issuecomment-3753343278
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 27ec72e63093..328cb633ce54 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4759,6 +4759,13 @@
-     githubId = 803961;
-     name = "Hurshal Patel";
-   };
-+  chordtoll = {
-+    email = "nix@chordtoll.com";
-+    name = "chordtoll";
-+    github = "chordtoll";
-+    githubId = 542193;
-+    keys = [ { fingerprint = "A58D E7C6 C8DA F1F8 922E  4D2A 6F33 950B 4475 5770"; } ];
-+  };
-   chpatrick = {
-     email = "chpatrick@gmail.com";
-     github = "chpatrick";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480276 -p python314Packages.numba`
+Commit: [`8e7ccadf318acda6cf989a94e68b0160f314a6a4`](https://github.com/NixOS/nixpkgs/commit/8e7ccadf318acda6cf989a94e68b0160f314a6a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e7ccadf318acda6cf989a94e68b0160f314a6a4..pull/480276/head))
+Merge: [`fe9f52667dbbf7a7e30de0c23ffd960a18ab244e`](https://github.com/NixOS/nixpkgs/commit/fe9f52667dbbf7a7e30de0c23ffd960a18ab244e)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/21023555266
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.numba
+- python314Packages.numba.dist (python314Packages.numba.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.numba
+- python314Packages.numba.dist (python314Packages.numba.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.numba
+- python314Packages.numba.dist (python314Packages.numba.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.numba
+- python314Packages.numba.dist (python314Packages.numba.dist.dist)
