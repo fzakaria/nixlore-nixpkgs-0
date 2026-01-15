@@ -1,211 +1,410 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] attr: migrate to by-name
-Date: Thu, 15 Jan 2026 16:23:46 +0000
-Message-ID: <480409.patch.f5136d1f5729@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] attr: add darwin support
+Date: Thu, 15 Jan 2026 16:23:47 +0000
+Message-ID: <480409.patch.5640d3eb1e18@nixpkgs.nixlore.dev>
 In-Reply-To: <480409@nixpkgs.nixlore.dev>
 References: <480409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480409/commits/f5136d1f5729d2760ff7a0e83f015b584c062502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480409/commits/5640d3eb1e1828be3d55dd5721ff747f57c8c4ea
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/at/attr/musl.patch             | 27 ++++++++++++
- pkgs/by-name/at/attr/package.nix            | 47 +++++++++++++++++++++
- pkgs/development/libraries/attr/default.nix | 47 ---------------------
- pkgs/development/libraries/attr/musl.patch  | 27 ------------
- pkgs/top-level/all-packages.nix             |  2 -
- 5 files changed, 74 insertions(+), 76 deletions(-)
- create mode 100644 pkgs/by-name/at/attr/musl.patch
- create mode 100644 pkgs/by-name/at/attr/package.nix
- delete mode 100644 pkgs/development/libraries/attr/default.nix
- delete mode 100644 pkgs/development/libraries/attr/musl.patch
+ .../at/attr/darwin-libtool-revision.patch     |  11 +
+ .../at/attr/darwin-version-script.patch       |   8 +
+ pkgs/by-name/at/attr/darwin-xattr.patch       | 306 ++++++++++++++++++
+ pkgs/by-name/at/attr/package.nix              |  17 +-
+ 4 files changed, 339 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/at/attr/darwin-libtool-revision.patch
+ create mode 100644 pkgs/by-name/at/attr/darwin-version-script.patch
+ create mode 100644 pkgs/by-name/at/attr/darwin-xattr.patch
 
-diff --git a/pkgs/by-name/at/attr/musl.patch b/pkgs/by-name/at/attr/musl.patch
+diff --git a/pkgs/by-name/at/attr/darwin-libtool-revision.patch b/pkgs/by-name/at/attr/darwin-libtool-revision.patch
 new file mode 100644
-index 000000000000..818161f15243
+index 000000000000..b1b1e4e9e966
 --- /dev/null
-+++ b/pkgs/by-name/at/attr/musl.patch
-@@ -0,0 +1,27 @@
-+From 8a80d895dfd779373363c3a4b62ecce5a549efb2 Mon Sep 17 00:00:00 2001
-+From: "Haelwenn (lanodan) Monnier" <contact@hacktivis.me>
-+Date: Sat, 30 Mar 2024 10:17:10 +0100
-+Subject: tools/attr.c: Add missing libgen.h include for basename(3)
-+
-+Fixes compilation issue with musl and modern C99 compilers.
-+
-+See: https://bugs.gentoo.org/926294
-+---
-+ tools/attr.c | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/tools/attr.c b/tools/attr.c
-+index f12e4af..6a3c1e9 100644
-+--- a/tools/attr.c
-++++ b/tools/attr.c
-+@@ -28,6 +28,7 @@
-+ #include <errno.h>
-+ #include <string.h>
-+ #include <locale.h>
-++#include <libgen.h>
++++ b/pkgs/by-name/at/attr/darwin-libtool-revision.patch
+@@ -0,0 +1,11 @@
++--- a/configure.ac
+++++ b/configure.ac
++@@ -50,7 +50,7 @@
++ set -- $(IFS=.; echo ${PACKAGE_VERSION})
++ AS_IF([test $# -ne 3 -o ${#1} -gt 1 -o ${#2} -gt 1 -o ${#3} -gt 2],
++ 	[AC_MSG_ERROR([This PACKAGE_VERSION breaks LT_REVISION])])
++-LT_REVISION=$(printf "%d%d%02d" "$1" "$2" "$3")
+++LT_REVISION=$(printf "%d%d%d" "$1" "$2" "$3")
++ AC_SUBST(LT_REVISION)
 + 
-+ #include <attr/attributes.h>
++ AS_CASE([$host_os],
+diff --git a/pkgs/by-name/at/attr/darwin-version-script.patch b/pkgs/by-name/at/attr/darwin-version-script.patch
+new file mode 100644
+index 000000000000..9b8bc983c731
+--- /dev/null
++++ b/pkgs/by-name/at/attr/darwin-version-script.patch
+@@ -0,0 +1,8 @@
++--- a/libattr/Makemodule.am
+++++ b/libattr/Makemodule.am
++@@ -26,5 +26,4 @@
++ endif
++ libattr_la_CFLAGS = -include libattr/libattr.h
++ libattr_la_LDFLAGS = \
++-	-Wl,--version-script,$(top_srcdir)/exports \
++ 	-version-info $(LTVERSION)
+diff --git a/pkgs/by-name/at/attr/darwin-xattr.patch b/pkgs/by-name/at/attr/darwin-xattr.patch
+new file mode 100644
+index 000000000000..b40c694145cf
+--- /dev/null
++++ b/pkgs/by-name/at/attr/darwin-xattr.patch
+@@ -0,0 +1,306 @@
++--- a/libattr/attr_copy_fd.c
+++++ b/libattr/attr_copy_fd.c
++@@ -51,6 +51,16 @@
++ # define my_free(ptr) free (ptr)
++ #endif
 + 
-+-- 
-+cgit v1.1
-+
+++#if defined(__APPLE__)
+++#define fgetxattr4(fd, name, value, size) fgetxattr(fd, name, value, size, 0, 0)
+++#define flistxattr3(fd, name, size) flistxattr(fd, name, size, 0)
+++#define fsetxattr5(fd, name, value, size, flags) fsetxattr(fd, name, value, size, 0, flags)
+++#else
+++#define fgetxattr4 fgetxattr
+++#define flistxattr3 flistxattr
+++#define fsetxattr5 fsetxattr
+++#endif
+++
++ /* Copy extended attributes from src_path to dst_path. If the file
++    has an extended Access ACL (system.posix_acl_access) and that is
++    copied successfully, the file mode permission bits are copied as
++@@ -73,7 +83,7 @@
++ 	if (check == NULL)
++ 		check = attr_copy_check_permissions;
++ 
++-	size = flistxattr (src_fd, NULL, 0);
+++	size = flistxattr3 (src_fd, NULL, 0);
++ 	if (size < 0) {
++ 		if (errno != ENOSYS && errno != ENOTSUP) {
++ 			const char *qpath = quote (ctx, src_path);
++@@ -89,7 +99,7 @@
++ 		ret = -1;
++ 		goto getout;
++ 	}
++-	size = flistxattr (src_fd, names, size);
+++	size = flistxattr3 (src_fd, names, size);
++ 	if (size < 0) {
++ 		const char *qpath = quote (ctx, src_path);
++ 		error (ctx, _("listing attributes of %s"), qpath);
++@@ -108,7 +118,7 @@
++ 		if (!*name || !check(name, ctx))
++ 			continue;
++ 
++-		size = fgetxattr (src_fd, name, NULL, 0);
+++		size = fgetxattr4 (src_fd, name, NULL, 0);
++ 		if (size < 0) {
++ 			const char *qpath = quote (ctx, src_path);
++ 			const char *qname = quote (ctx, name);
++@@ -125,7 +135,7 @@
++ 			error (ctx, "");
++ 			ret = -1;
++ 		}
++-		size = fgetxattr (src_fd, name, value, size);
+++		size = fgetxattr4 (src_fd, name, value, size);
++ 		if (size < 0) {
++ 			const char *qpath = quote (ctx, src_path);
++ 			const char *qname = quote (ctx, name);
++@@ -136,7 +146,7 @@
++ 			ret = -1;
++ 			continue;
++ 		}
++-		if (fsetxattr (dst_fd, name, value, size, 0) != 0) {
+++		if (fsetxattr5 (dst_fd, name, value, size, 0) != 0) {
++ 			if (errno == ENOTSUP)
++ 				setxattr_ENOTSUP++;
++ 			else {
++--- a/libattr/attr_copy_file.c
+++++ b/libattr/attr_copy_file.c
++@@ -51,6 +51,12 @@
++ # define my_free(ptr) free (ptr)
++ #endif
++ 
+++#if defined(__APPLE__)
+++#define lgetxattr(path, name, value, size) getxattr(path, name, value, size, 0, XATTR_NOFOLLOW)
+++#define llistxattr(path, name, size) listxattr(path, name, size, XATTR_NOFOLLOW)
+++#define lsetxattr(path, name, value, size, flags) setxattr(path, name, value, size, 0, flags | XATTR_NOFOLLOW)
+++#endif
+++
++ /* Copy extended attributes from src_path to dst_path. If the file
++    has an extended Access ACL (system.posix_acl_access) and that is
++    copied successfully, the file mode permission bits are copied as
++--- a/libattr/libattr.c
+++++ b/libattr/libattr.c
++@@ -39,6 +39,40 @@
++ #undef roundup
++ #define roundup(x,y) ((((x)+((y)-1))/(y))*(y))
++ 
+++#if defined(__APPLE__)
+++ssize_t getxattr4(const char *path, const char *name, void *value, size_t size) {
+++	return getxattr(path, name, value, size, 0, 0);
+++}
+++ssize_t lgetxattr(const char *path, const char *name, void *value, size_t size) {
+++	return getxattr(path, name, value, size, 0, XATTR_NOFOLLOW);
+++}
+++#define fgetxattr4(fd, name, value, size) fgetxattr(fd, name, value, size, 0, 0)
+++
+++#define listxattr3(path, name, size) listxattr(path, name, size, 0)
+++#define llistxattr(path, name, size) listxattr(path, name, size, XATTR_NOFOLLOW)
+++#define flistxattr3(fd, name, size) flistxattr(fd, name, size, 0)
+++
+++#define removexattr2(path, name) removexattr(path, name, 0)
+++#define lremovexattr(path, name) removexattr(path, name, XATTR_NOFOLLOW)
+++#define fremovexattr2(fd, name) fremovexattr(fd, name, 0)
+++
+++#define setxattr5(path, name, value, size, flags) setxattr(path, name, value, size, 0, flags)
+++#define lsetxattr(path, name, value, size, flags) setxattr(path, name, value, size, 0, flags | XATTR_NOFOLLOW)
+++#define fsetxattr5(fd, name, value, size, flags) fsetxattr(fd, name, value, size, 0, flags)
+++#else
+++#define getxattr4 getxattr
+++#define fgetxattr4 fgetxattr
+++
+++#define listxattr3 listxattr
+++#define flistxattr3 flistxattr
+++
+++#define removexattr2 removexattr
+++#define fremovexattr2 fremovexattr
+++
+++#define setxattr5 setxattr
+++#define fsetxattr5 fsetxattr
+++#endif
+++
++ static const char *user_name = "user.";
++ static const char *secure_name = "security.";
++ static const char *trusted_name = "trusted.";
++@@ -111,7 +145,7 @@
++ 	 int *valuelength, int flags)
++ {
++ 	ssize_t (*get)(const char *, const char *, void *, size_t) =
++-		flags & ATTR_DONTFOLLOW ? lgetxattr : getxattr;
+++		flags & ATTR_DONTFOLLOW ? lgetxattr : getxattr4;
++ 	int c, compat;
++ 	char name[MAXNAMELEN+16];
++ 
++@@ -147,13 +181,13 @@
++ 	for (compat = 0; compat < 2; compat++) {
++ 		if ((c = api_convert(name, attrname, flags, compat)) < 0)
++ 			return c;
++-		c = fgetxattr(fd, name, attrvalue, *valuelength);
+++		c = fgetxattr4(fd, name, attrvalue, *valuelength);
++ 		if (c < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		break;
++ 	}
++ 	if (c < 0 && errno == ERANGE) {
++-		int size = fgetxattr(fd, name, NULL, 0);
+++		int size = fgetxattr4(fd, name, NULL, 0);
++ 		if (size >= 0) {
++ 			*valuelength = size;
++ 			errno = E2BIG;
++@@ -185,7 +219,7 @@
++ 		if (flags & ATTR_DONTFOLLOW)
++ 			c = lsetxattr(path, name, buffer, valuelength, lflags);
++ 		else
++-			c = setxattr(path, name, buffer, valuelength, lflags);
+++			c = setxattr5(path, name, buffer, valuelength, lflags);
++ 		if (c < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		break;
++@@ -209,7 +243,7 @@
++ 	for (compat = 0; compat < 2; compat++) {
++ 		if ((c = api_convert(name, attrname, flags, compat)) < 0)
++ 			return c;
++-		c = fsetxattr(fd, name, buffer, valuelength, lflags);
+++		c = fsetxattr5(fd, name, buffer, valuelength, lflags);
++ 		if (c < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		break;
++@@ -229,7 +263,7 @@
++ 		if (flags & ATTR_DONTFOLLOW)
++ 			c = lremovexattr(path, name);
++ 		else
++-			c = removexattr(path, name);
+++			c = removexattr2(path, name);
++ 		if (c < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		break;
++@@ -246,7 +280,7 @@
++ 	for (compat = 0; compat < 2; compat++) {
++ 		if ((c = api_convert(name, attrname, flags, compat)) < 0)
++ 			return c;
++-		c = fremovexattr(fd, name);
+++		c = fremovexattr2(fd, name);
++ 		if (c < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		break;
++@@ -303,7 +337,7 @@
++ 	if (flags & ATTR_DONTFOLLOW)
++ 		length = llistxattr(path, lbuf, sizeof(lbuf) - 1);
++ 	else
++-		length = listxattr(path, lbuf, sizeof(lbuf) - 1);
+++		length = listxattr3(path, lbuf, sizeof(lbuf) - 1);
++ 	if (length <= 0)
++ 		return length;
++ 	lbuf[length] = 0;  /* not supposed to be necessary */
++@@ -317,7 +351,7 @@
++ 		if (flags & ATTR_DONTFOLLOW)
++ 			vlength = lgetxattr(path, l, NULL, 0);
++ 		else
++-			vlength =  getxattr(path, l, NULL, 0);
+++			vlength =  getxattr4(path, l, NULL, 0);
++ 		if (vlength < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		if (count++ < cursor->opaque[0])
++@@ -351,7 +385,7 @@
++ 	}
++ 	memset(buffer, 0, sizeof(attrlist_t));
++ 
++-	length = flistxattr(fd, lbuf, sizeof(lbuf) - 1);
+++	length = flistxattr3(fd, lbuf, sizeof(lbuf) - 1);
++ 	if (length < 0)
++ 		return length;
++ 	lbuf[length] = 0;  /* not supposed to be necessary */
++@@ -362,7 +396,7 @@
++ 	for (l = lbuf; l != lbuf + length; l = strchr(l, '\0') + 1) {
++ 		if (api_unconvert(name, l, flags))
++ 			continue;
++-		vlength = fgetxattr(fd, l, NULL, 0);
+++		vlength = fgetxattr4(fd, l, NULL, 0);
++ 		if (vlength < 0 && (errno == ENOATTR || errno == ENOTSUP))
++ 			continue;
++ 		if (count++ < cursor->opaque[0])
++--- a/tools/getfattr.c
+++++ b/tools/getfattr.c
++@@ -35,6 +35,25 @@
++ #include "walk_tree.h"
++ #include "misc.h"
++ 
+++#if defined(__APPLE__)
+++ssize_t getxattr4(const char *path, const char *name, void *value, size_t size) {
+++	return getxattr(path, name, value, size, 0, 0);
+++}
+++ssize_t lgetxattr(const char *path, const char *name, void *value, size_t size) {
+++	return getxattr(path, name, value, size, 0, XATTR_NOFOLLOW);
+++}
+++
+++ssize_t listxattr3(const char *path, char *name, size_t size) {
+++	return listxattr(path, name, size, 0);
+++}
+++ssize_t llistxattr(const char *path, char *name, size_t size) {
+++	return listxattr(path, name, size, XATTR_NOFOLLOW);
+++}
+++#else
+++#define getxattr4 getxattr
+++#define listxattr3 listxattr
+++#endif
+++
++ #define CMD_LINE_OPTIONS "n:de:m:hRLP"
++ #define CMD_LINE_SPEC "[-hRLP] [-n name|-d] [-e en] [-m pattern] path..."
++ 
++@@ -83,13 +102,13 @@
++ int do_getxattr(const char *path, const char *name, void *value, size_t size)
++ {
++ 	return ((walk_flags & WALK_TREE_DEREFERENCE) ?
++-		getxattr : lgetxattr)(path, name, value, size);
+++		getxattr4 : lgetxattr)(path, name, value, size);
++ }
++ 
++ int do_listxattr(const char *path, char *list, size_t size)
++ {
++ 	return ((walk_flags & WALK_TREE_DEREFERENCE) ?
++-		listxattr : llistxattr)(path, list, size);
+++		listxattr3 : llistxattr)(path, list, size);
++ }
++ 
++ const char *strerror_ea(int err)
++--- a/tools/setfattr.c
+++++ b/tools/setfattr.c
++@@ -38,6 +38,25 @@
++ #define CMD_LINE_SPEC1 "{-n name} [-v value] [-h] file..."
++ #define CMD_LINE_SPEC2 "{-x name} [-h] file..."
++ 
+++#if defined(__APPLE__)
+++int removexattr2(const char *path, const char *name) {
+++	return removexattr(path, name, 0);
+++}
+++int lremovexattr(const char *path, const char *name) {
+++	return removexattr(path, name, XATTR_NOFOLLOW);
+++}
+++
+++int setxattr5(const char *path, const char *name, const void *value, size_t size, int flags) {
+++	return setxattr(path, name, value, size, 0, flags);
+++}
+++int lsetxattr(const char *path, const char *name, const void *value, size_t size, int flags) {
+++	return setxattr(path, name, value, size, 0, flags | XATTR_NOFOLLOW);
+++}
+++#else
+++#define removexattr2 removexattr
+++#define setxattr5 setxattr
+++#endif
+++
++ static const struct option long_options[] = {
++ 	{ "name",		1, 0, 'n' }, 
++ 	{ "remove",		1, 0, 'x' },
++@@ -90,12 +109,12 @@
++ int do_setxattr(const char *path, const char *name,
++ 		const void *value, size_t size)
++ {
++-	return (opt_deref ? setxattr : lsetxattr)(path, name, value, size, 0);
+++	return (opt_deref ? setxattr5 : lsetxattr)(path, name, value, size, 0);
++ }
++ 
++ int do_removexattr(const char *path, const char *name)
++ {
++-	return (opt_deref ? removexattr : lremovexattr)(path, name);
+++	return (opt_deref ? removexattr2 : lremovexattr)(path, name);
++ }
++ 
++ int restore(const char *filename)
 diff --git a/pkgs/by-name/at/attr/package.nix b/pkgs/by-name/at/attr/package.nix
-new file mode 100644
-index 000000000000..046d19925b44
---- /dev/null
+index 046d19925b44..2527575faa7e 100644
+--- a/pkgs/by-name/at/attr/package.nix
 +++ b/pkgs/by-name/at/attr/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  gettext,
-+}:
-+
-+# Note: this package is used for bootstrapping fetchurl, and thus
-+# cannot use fetchpatch! All mutable patches (generated by GitHub or
-+# cgit) that are needed here should be included directly in Nixpkgs as
-+# files.
-+
-+stdenv.mkDerivation rec {
-+  pname = "attr";
-+  version = "2.5.2";
-+
-+  src = fetchurl {
-+    url = "mirror://savannah/attr/attr-${version}.tar.gz";
-+    sha256 = "sha256-Ob9nRS+kHQlIwhl2AQU/SLPXigKTiXNDMqYwmmgMbIc=";
-+  };
-+
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "out"
-+    "man"
-+    "doc"
-+  ];
-+
-+  nativeBuildInputs = [ gettext ];
-+
-+  patches = [ ./musl.patch ];
-+
-+  postPatch = ''
-+    for script in install-sh include/install-sh; do
-+      patchShebangs $script
-+    done
-+  '';
-+
-+  meta = {
-+    homepage = "https://savannah.nongnu.org/projects/attr/";
-+    description = "Library and tools for manipulating extended attributes";
-+    platforms = lib.platforms.linux;
-+    badPlatforms = lib.platforms.microblaze;
-+    license = lib.licenses.gpl2Plus;
-+  };
-+}
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-deleted file mode 100644
-index 046d19925b44..000000000000
---- a/pkgs/development/libraries/attr/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  gettext,
--}:
--
--# Note: this package is used for bootstrapping fetchurl, and thus
--# cannot use fetchpatch! All mutable patches (generated by GitHub or
--# cgit) that are needed here should be included directly in Nixpkgs as
--# files.
--
--stdenv.mkDerivation rec {
--  pname = "attr";
--  version = "2.5.2";
--
--  src = fetchurl {
--    url = "mirror://savannah/attr/attr-${version}.tar.gz";
--    sha256 = "sha256-Ob9nRS+kHQlIwhl2AQU/SLPXigKTiXNDMqYwmmgMbIc=";
--  };
--
--  outputs = [
--    "bin"
--    "dev"
--    "out"
--    "man"
--    "doc"
--  ];
--
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  autoreconfHook,
+   gettext,
+ }:
+ 
+@@ -27,9 +28,19 @@ stdenv.mkDerivation rec {
+     "doc"
+   ];
+ 
 -  nativeBuildInputs = [ gettext ];
--
++  nativeBuildInputs = [
++    autoreconfHook
++    gettext
++  ];
+ 
 -  patches = [ ./musl.patch ];
--
--  postPatch = ''
--    for script in install-sh include/install-sh; do
--      patchShebangs $script
--    done
--  '';
--
--  meta = {
--    homepage = "https://savannah.nongnu.org/projects/attr/";
--    description = "Library and tools for manipulating extended attributes";
++  patches = [
++    ./musl.patch
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    ./darwin-libtool-revision.patch
++    ./darwin-version-script.patch
++    ./darwin-xattr.patch
++  ];
+ 
+   postPatch = ''
+     for script in install-sh include/install-sh; do
+@@ -40,7 +51,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "https://savannah.nongnu.org/projects/attr/";
+     description = "Library and tools for manipulating extended attributes";
 -    platforms = lib.platforms.linux;
--    badPlatforms = lib.platforms.microblaze;
--    license = lib.licenses.gpl2Plus;
--  };
--}
-diff --git a/pkgs/development/libraries/attr/musl.patch b/pkgs/development/libraries/attr/musl.patch
-deleted file mode 100644
-index 818161f15243..000000000000
---- a/pkgs/development/libraries/attr/musl.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--From 8a80d895dfd779373363c3a4b62ecce5a549efb2 Mon Sep 17 00:00:00 2001
--From: "Haelwenn (lanodan) Monnier" <contact@hacktivis.me>
--Date: Sat, 30 Mar 2024 10:17:10 +0100
--Subject: tools/attr.c: Add missing libgen.h include for basename(3)
--
--Fixes compilation issue with musl and modern C99 compilers.
--
--See: https://bugs.gentoo.org/926294
-----
-- tools/attr.c | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/tools/attr.c b/tools/attr.c
--index f12e4af..6a3c1e9 100644
----- a/tools/attr.c
--+++ b/tools/attr.c
--@@ -28,6 +28,7 @@
-- #include <errno.h>
-- #include <string.h>
-- #include <locale.h>
--+#include <libgen.h>
-- 
-- #include <attr/attributes.h>
-- 
---- 
--cgit v1.1
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ebe89f3fb42d..518fd54b3ab0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6642,8 +6642,6 @@ with pkgs;
- 
-   astal = recurseIntoAttrs (lib.makeScope newScope (callPackage ../development/libraries/astal { }));
- 
--  attr = callPackage ../development/libraries/attr { };
--
-   # Not moved to aliases while we decide if we should split the package again.
-   at-spi2-atk = at-spi2-core;
- 
++    platforms = with lib.platforms; darwin ++ linux;
+     badPlatforms = lib.platforms.microblaze;
+     license = lib.licenses.gpl2Plus;
+   };
