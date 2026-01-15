@@ -1,15 +1,17 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "Ind-E" <Ind-E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.1.14 -> 1.1.20
-Date: Thu, 15 Jan 2026 02:31:42 +0000
-Message-ID: <479993.c3752595836@nixpkgs.nixlore.dev>
-In-Reply-To: <479993@nixpkgs.nixlore.dev>
-References: <479993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
+Date: Thu, 15 Jan 2026 02:37:29 +0000
+Message-ID: <479811.c3752609573@nixpkgs.nixlore.dev>
+In-Reply-To: <479811@nixpkgs.nixlore.dev>
+References: <479811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479993#issuecomment-3752595836
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#issuecomment-3752609573
+X-GitHub-Login: Ind-E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's weird that the build still failed with `error: Invalid DNS result order`, caused by `models-dev`. Is this an expected result? I found that `models-dev` also failed in https://github.com/NixOS/nixpkgs/pull/479617.
+I didn't notice before, but as of version 2.5.0, pandora launcher allows you to override the path to the java binary, making it usable on nixos. I've made an attempt to build the rust package, but I'm running into some issues with graphics libraries. (I don't really know what I'm doing). The crate builds, but I get the following error when running a minecraft installation:
+https://github.com/user-attachments/assets/59cfd8a8-c16c-498b-9d1e-e54e82e87487
+It seems like the maintainer is open to adding an environment variable to make bundling a java installation easier (I think?), so maybe we wait on that for now?
