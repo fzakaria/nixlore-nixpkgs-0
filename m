@@ -1,58 +1,31 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/99] shrikhand: use installFonts, fetch additional formats
-Date: Thu, 15 Jan 2026 23:04:37 +0000
-Message-ID: <480510.patch.c608debbb641@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/99] aliases: update minio_legacy_fs throw to recommend alternatives
+Date: Thu, 15 Jan 2026 23:04:38 +0000
+Message-ID: <480510.patch.2495dc1c52ef@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/c608debbb6416ad5aab01b702ecb608c838f137a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/2495dc1c52ef869ec4558c0edd1cb1ad91d31a64
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shrikhand/package.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sh/shrikhand/package.nix b/pkgs/by-name/sh/shrikhand/package.nix
-index 1e99ebad76ff..173c3b3e6c54 100644
---- a/pkgs/by-name/sh/shrikhand/package.nix
-+++ b/pkgs/by-name/sh/shrikhand/package.nix
-@@ -1,27 +1,22 @@
- {
-   lib,
-   stdenvNoCC,
--  fetchurl,
-+  fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-   pname = "shrikhand";
-   version = "unstable-2016-03-03";
- 
--  src = fetchurl {
--    url = "https://github.com/jonpinhorn/shrikhand/raw/c11c9b0720fba977fad7cb4f339ebacdba1d1394/build/Shrikhand-Regular.ttf";
--    hash = "sha256-wHP1Bwu5Yw3a+RwDOHrmthsnuvwyCV4l6ma5EjA6EMA=";
-+  src = fetchFromGitHub {
-+    owner = "jonpinhorn";
-+    repo = "shrikhand";
-+    rev = "c11c9b0720fba977fad7cb4f339ebacdba1d1394";
-+    hash = "sha256-cxYS99ZZv3FED7pF91VMiKl/M7Dr5TZr/iAiTuReQbQ=";
-   };
- 
--  dontUnpack = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m644 $src $out/share/fonts/truetype/Shrikhand-Regular.ttf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://jonpinhorn.github.io/shrikhand/";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2e8656dbd5d0..2ee4fe6a36fa 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1389,7 +1389,7 @@ mapAliases {
+   minetestclient = throw "'minetestclient' has been renamed to/replaced by 'luanti-client'"; # Converted to throw 2025-10-27
+   minetestserver = throw "'minetestserver' has been renamed to/replaced by 'luanti-server'"; # Converted to throw 2025-10-27
+   miniHttpd = mini-httpd; # Added 2026-02-08
+-  minio_legacy_fs = throw "'minio_legacy_fs' has been removed, migrate your data and use 'minio'"; # Added 2026-02-02
++  minio_legacy_fs = throw "'minio_legacy_fs' has been removed. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data."; # Added 2026-02-02
+   minizincide = warnAlias "'minizincide' has been renamed to 'minizinc-ide'" minizinc-ide; # Added 2026-01-03
+   minizip2 = throw "'minizip2' has been renamed to/replaced by 'minizip-ng'"; # Converted to throw 2025-10-27
+   miru = throw "'miru' has been removed due to lack maintenance"; # Added 2025-08-21
