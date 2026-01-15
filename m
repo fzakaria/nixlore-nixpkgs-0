@@ -1,29 +1,15 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: document systemd-nspawn test containers
-Date: Thu, 15 Jan 2026 07:45:42 +0000
-Message-ID: <479968.rc2693310137@nixpkgs.nixlore.dev>
-In-Reply-To: <479968.rc2691114750@nixpkgs.nixlore.dev>
-References: <479968@nixpkgs.nixlore.dev> <479968.rc2691114750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
+Date: Thu, 15 Jan 2026 07:58:25 +0000
+Message-ID: <479811.c3753336644@nixpkgs.nixlore.dev>
+In-Reply-To: <479811@nixpkgs.nixlore.dev>
+References: <479811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479968#discussion_r2693310137
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#issuecomment-3753336644
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-> @@ -2047,8 +2093,8 @@
->    "test-opt-enableOCR": [
->      "index.html#test-opt-enableOCR"
->    ],
-> -  "test-opt-extraBaseModules": [
-> -    "index.html#test-opt-extraBaseModules"
-> +  "test-opt-extraBaseNodeModules": [
-> +    "index.html#test-opt-extraBaseNodeModules"
-
-Please correct me if I'm wrong, but as I understand it, this will redirect links to the option `extraBaseNodeModules` to the docs for the option `extraBaseModules`.
-
-However, the option has not just been renamed, but there are actually two distinct options, one applying to all machines, one only to the QEMU VM `nodes`. This change is backwards compatible, because anything people entered into `extraBaseModules` will still end up in all the configured `nodes`. Only if they used to put QEMU-specific stuff in there and then also introduce container machines to the same test, something might break.
-
-https://github.com/user-attachments/assets/ea49dc52-73d4-4a35-9b88-2cee3ae8c965
+You probably need to wrap `libGL` and other graphics dependencies. You can take a look on how [prismlauncher](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pr/prismlauncher/package.nix) did it. They provide the `prismlauncher-unwrapped` version with just the built binary and the `prismlauncher` package which uses the output of `prismlauncher-unwrapped` and wraps it with the necessary dependencies (and java).
