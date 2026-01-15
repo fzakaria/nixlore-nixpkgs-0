@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Joelgranados" <Joelgranados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libgda5
-Date: Sun, 11 Jan 2026 02:51:14 +0000
-Message-ID: <433945.closed.1768099874@nixpkgs.nixlore.dev>
-In-Reply-To: <433945@nixpkgs.nixlore.dev>
-References: <433945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
+Date: Thu, 15 Jan 2026 09:58:36 +0000
+Message-ID: <433639.c3753864284@nixpkgs.nixlore.dev>
+In-Reply-To: <433639@nixpkgs.nixlore.dev>
+References: <433639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433945
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#issuecomment-3753864284
+X-GitHub-Login: Joelgranados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping
