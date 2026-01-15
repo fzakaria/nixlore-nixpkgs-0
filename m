@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/99] ultralytics: 8.4.41 -> 8.4.46
-Date: Thu, 15 Jan 2026 23:04:18 +0000
-Message-ID: <480510.patch.0eaa3304a686@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/99] wit-bindgen: 0.56.0 -> 0.57.1
+Date: Thu, 15 Jan 2026 23:04:19 +0000
+Message-ID: <480510.patch.7f7c590ae2b0@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/0eaa3304a6869460541b5970e0e322a1b5fc1c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/7f7c590ae2b0c33c8e57b186e69a722274ae582a
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ultralytics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index c792c463d625..ae11832410bc 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
+index 08861faa22d6..566cac20ca83 100644
+--- a/pkgs/by-name/wi/wit-bindgen/package.nix
++++ b/pkgs/by-name/wi/wit-bindgen/package.nix
+@@ -6,16 +6,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "ultralytics";
--  version = "8.4.41";
-+  version = "8.4.46";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wit-bindgen";
+-  version = "0.56.0";
++  version = "0.57.1";
  
    src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "ultralytics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ad8GuxPhpCRFOz6/0LiDjkqPMq7ooPRLJ6GKDLCfaKc=";
-+    hash = "sha256-yU1aCUGNhbAWASF80qAHCORL/CZy3Cd0Odm7ZYhJAZs=";
+     owner = "bytecodealliance";
+     repo = "wit-bindgen";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-NRiY++H4nJxETdix7dkeybsMqTPzWGUBK2Dnqq/pzuQ=";
++    hash = "sha256-i/SjZPemfs3bxAUVVU0YDZ3Pa+oH38iRTu9/LgWArco=";
    };
  
-   build-system = [ setuptools ];
+-  cargoHash = "sha256-r/ngamXZrZj94kCz3YvCh8IhX68gIpmlzPAhstIgVtk=";
++  cargoHash = "sha256-NuWckpK7P3fKbzoGQbuamJiN30gcBy/Hygv++vUW/xY=";
+ 
+   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
+   # However, GitHub Actions ensures a proper build.
