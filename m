@@ -1,61 +1,112 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Thu, 15 Jan 2026 15:25:23 +0000
-Message-ID: <480395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] actions/checkout: handle ci/pinned.json bump commits
+Date: Thu, 15 Jan 2026 15:25:24 +0000
+Message-ID: <480395.patch.4787f35ede84@nixpkgs.nixlore.dev>
+In-Reply-To: <480395@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395/commits/4787f35ede84f01e57d649ca694070516db8032e
 X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When testVersions is enabled, the version matrix check now evaluates the specific commit that modified ci/pinned.json, rather than the PR head. This allows formatting changes and other modifications to be in the same PR without affecting the hash consistency ratchet check.
-
-The workflow now:
-- Finds the single commit that touched ci/pinned.json
-- Errors if multiple commits modify it
-- Checks out that commit for versioned evaluations
-- Reports which commit was evaluated in the summary
-
-## Things done
-
-- Built on platform:
-  - [] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .github/actions/checkout/action.yml | 46 ++++++++++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480395
-base-commit: 8a4b55519e0388601557e69bd85c3f7033e9dec4
+diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
+index 6009cd121c1e..b70749564c01 100644
+--- a/.github/actions/checkout/action.yml
++++ b/.github/actions/checkout/action.yml
+@@ -7,6 +7,8 @@ inputs:
+     description: "Whether and which SHA to checkout for the merge commit in the ./nixpkgs/untrusted folder."
+   target-as-trusted-at:
+     description: "Whether and which SHA to checkout for the target commit in the ./nixpkgs/trusted folder."
++  untrusted-pin-bump:
++    description: "Commit that bumps ci/pinned.json; when set, ./nixpkgs/untrusted and ./nixpkgs/untrusted-pinned are derived from this commit."
+ 
+ runs:
+   using: composite
+@@ -15,6 +17,7 @@ runs:
+       env:
+         MERGED_SHA: ${{ inputs.merged-as-untrusted-at }}
+         TARGET_SHA: ${{ inputs.target-as-trusted-at }}
++        PIN_BUMP_SHA: ${{ inputs.untrusted-pin-bump }}
+       with:
+         script: |
+           const { spawn } = require('node:child_process')
+@@ -52,13 +55,18 @@ runs:
+             return pinned.pins.nixpkgs.revision
+           }
+ 
++          const pin_bump_sha = process.env.PIN_BUMP_SHA
++
++          // When dealing with a pin bump commit, we need `--depth=2` to view & apply its diff
++          const depth = pin_bump_sha ? 2 : 1
++
+           const commits = [
+             {
+               sha: process.env.MERGED_SHA,
+               path: 'untrusted',
+             },
+             {
+-              sha: await getPinnedSha(process.env.MERGED_SHA),
++              sha: await getPinnedSha(pin_bump_sha || process.env.MERGED_SHA),
+               path: 'untrusted-pinned'
+             },
+             {
+@@ -68,14 +76,17 @@ runs:
+             {
+               sha: await getPinnedSha(process.env.TARGET_SHA),
+               path: 'trusted-pinned'
++            },
++            {
++              sha: pin_bump_sha
+             }
+           ].filter(({ sha }) => Boolean(sha))
+ 
+-          console.log('Checking out the following commits:', commits)
++          console.log('Fetching the following commits:', commits)
+ 
+           // Fetching all commits at once is much faster than doing multiple checkouts.
+           // This would fail without --refetch, because the we had a partial clone before, but changed it above.
+-          await run('git', 'fetch', '--depth=1', '--refetch', 'origin', ...(commits.map(({ sha }) => sha)))
++          await run('git', 'fetch', `--depth=${depth}`, '--refetch', 'origin', ...(commits.map(({ sha }) => sha)))
+ 
+           // Checking out onto tmpfs takes 1s and is faster by at least factor 10x.
+           await run('mkdir', 'nixpkgs')
+@@ -89,8 +100,27 @@ runs:
+           }
+ 
+           // Create all worktrees in parallel.
+-          await Promise.all(commits.map(async ({ sha, path }) => {
+-            await run('git', 'worktree', 'add', join('nixpkgs', path), sha, '--no-checkout')
+-            await run('git', '-C', join('nixpkgs', path), 'sparse-checkout', 'disable')
+-            await run('git', '-C', join('nixpkgs', path), 'checkout', '--progress')
+-          }))
++          await Promise.all(
++            commits
++              .filter(({ path }) => Boolean(path))
++              .map(async ({ sha, path }) => {
++                await run('git', 'worktree', 'add', join('nixpkgs', path), sha, '--no-checkout')
++                await run('git', '-C', join('nixpkgs', path), 'sparse-checkout', 'disable')
++                await run('git', '-C', join('nixpkgs', path), 'checkout', '--progress')
++              })
++          )
++
++          // Apply pin bump to untrusted worktree
++          if (pin_bump_sha) {
++            console.log('Applying untrusted ci/pinned.json bump:', pin_bump_sha)
++            try {
++              await run('git', '-C', join('nixpkgs', 'untrusted'), 'cherry-pick', '--no-commit', pin_bump_sha)
++            } catch {
++              core.setFailed([
++                `Failed to apply ci/pinned.json bump commit ${pin_bump_sha}.`,
++                `This commit does not apply cleanly onto the untrusted base ${process.env.MERGED_SHA}.`,
++                `Please rebase the PR or ensure the pin bump is standalone.`
++              ].join(' '))
++              return
++            }
++          }
