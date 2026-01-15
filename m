@@ -1,31 +1,24 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.clu: disable test that becomes flaky under load
-Date: Thu, 15 Jan 2026 01:28:58 +0000
-Message-ID: <480223.patch.101d53f15674@nixpkgs.nixlore.dev>
-In-Reply-To: <480223@nixpkgs.nixlore.dev>
-References: <480223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] freifunk-meshviewer: 12.8.0 -> 13.0.0
+Date: Thu, 15 Jan 2026 01:29:15 +0000
+Message-ID: <480224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480223/commits/101d53f156747234a72d7afeb4c859abd1323d83
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clu/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #479897.
 
-diff --git a/pkgs/development/python-modules/clu/default.nix b/pkgs/development/python-modules/clu/default.nix
-index 383565e6ea80..459c30bc0691 100644
---- a/pkgs/development/python-modules/clu/default.nix
-+++ b/pkgs/development/python-modules/clu/default.nix
-@@ -69,6 +69,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # AssertionError: [Chex] Assertion assert_trees_all_close failed
-     "test_collection_mixed_async"
-+    # flaky under load
-+    "test_async_execution"
-   ];
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480224
+base-commit: afdd09c4c81e55728eee2b6ca2718f8cec29c79d
