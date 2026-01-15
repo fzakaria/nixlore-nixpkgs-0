@@ -1,86 +1,101 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] keycloak.plugins.keycloak-secrets-vault-provider: add to all-plugins
-Date: Thu, 15 Jan 2026 18:26:50 +0000
-Message-ID: <480442.patch.b624ba2d84bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] keycloak.plugins: make out directory consistent across plugins
+Date: Thu, 15 Jan 2026 18:26:51 +0000
+Message-ID: <480442.patch.781bcf372b51@nixpkgs.nixlore.dev>
 In-Reply-To: <480442@nixpkgs.nixlore.dev>
 References: <480442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480442/commits/b624ba2d84bf7bee8e9a127d450f7a408274ff36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480442/commits/781bcf372b51a6c3ee0dfafc097db9e8903df2df
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                      | 12 ++++++------
- pkgs/by-name/ke/keycloak/all-plugins.nix             |  1 +
- .../keycloak-secrets-vault-provider/default.nix      |  7 ++++---
- 3 files changed, 11 insertions(+), 9 deletions(-)
+ .../ke/keycloak/keycloak-2fa-sms-authenticator/default.nix      | 2 +-
+ pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix        | 2 +-
+ pkgs/by-name/ke/keycloak/keycloak-discord/default.nix           | 2 +-
+ .../ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix  | 2 +-
+ pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix              | 2 +-
+ .../ke/keycloak/keycloak-secrets-vault-provider/default.nix     | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1e447bf935c1..366c29b5aba4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12071,12 +12071,6 @@
-     githubId = 1198065;
-     name = "Jeffrey David Johnson";
-   };
--  jefflabonte = {
--    email = "jean-francois.labonte@brightonlabs.ai";
--    github = "JeffLabonte";
--    githubId = 9425955;
--    name = "Jean-François Labonté";
--  };
-   jefferyoo = {
-     email = "oojefferywm@proton.me";
-     github = "jefferyoo";
-@@ -12084,6 +12078,12 @@
-     name = "Jeffery Oo";
-     keys = [ { fingerprint = "7129 408E 3D97 47EB FCE1  A6D5 1999 2BEC E706 CC59"; } ];
-   };
-+  jefflabonte = {
-+    email = "jean-francois.labonte@brightonlabs.ai";
-+    github = "JeffLabonte";
-+    githubId = 9425955;
-+    name = "Jean-François Labonté";
-+  };
-   jemand771 = {
-     email = "willy@jemand771.net";
-     github = "jemand771";
-diff --git a/pkgs/by-name/ke/keycloak/all-plugins.nix b/pkgs/by-name/ke/keycloak/all-plugins.nix
-index 96e6e248fd96..99f123433053 100644
---- a/pkgs/by-name/ke/keycloak/all-plugins.nix
-+++ b/pkgs/by-name/ke/keycloak/all-plugins.nix
-@@ -14,6 +14,7 @@
-   keycloak-orgs = callPackage ./keycloak-orgs { };
-   keycloak-remember-me-authenticator = callPackage ./keycloak-remember-me-authenticator { };
-   keycloak-restrict-client-auth = callPackage ./keycloak-restrict-client-auth { };
-+  keycloak-secrets-vault-provider = callPackage ./keycloak-secrets-vault-provider { };
-   scim-for-keycloak = callPackage ./scim-for-keycloak { };
-   scim-keycloak-user-storage-spi = callPackage ./scim-keycloak-user-storage-spi { };
- 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-index dec3efe0ac68..a229310c9c8f 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-@@ -16,8 +16,6 @@ maven.buildMavenPackage rec {
- 
-   mvnHash = "sha256-AJwt6JnNAffXzazWI2fIUMp5j/Fm5LRhO31bOUOl7g0=";
- 
--  mvnParameters = "-Dmaven.test.skip";
--
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
+index d910858f0ecb..e456b5f6a83a 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
+@@ -30,7 +30,7 @@ maven.buildMavenPackage rec {
    installPhase = ''
      runHook preInstall
-     install -Dm644 target/secrets-provider-${version}.jar $out/share/java/keycloak/keycloak-secrets-vault-provider.jar
-@@ -28,6 +26,9 @@ maven.buildMavenPackage rec {
-     homepage = "https://github.com/Nordix/keycloak-secrets-vault-provider";
-     description = "Keycloak Vault SPI provider for OpenBao and HashiCorp Vault";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ krit ];
-+    maintainers = with lib.maintainers; [
-+      krit
-+      anish
-+    ];
-   };
- }
+     install -Dm644 sms-authenticator/target/netzbegruenung.sms-authenticator-v${version}.jar \
+-      $out/share/java/keycloak/keycloak-2fa-sms-authenticator.jar
++      $out/keycloak-2fa-sms-authenticator.jar
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix b/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
+index 61f6c1806a0f..2f9d8e722cba 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
+@@ -21,7 +21,7 @@ maven.buildMavenPackage rec {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm444 target/keycloak-config-cli.jar "$out/keycloak-config-cli.jar"
++    install -Dm444 -t "$out" target/keycloak-config-cli.jar
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
+index 0e85c71c99a7..ec9958e45260 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
+@@ -29,7 +29,7 @@ maven.buildMavenPackage rec {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm444 target/keycloak-discord-${version}.jar "$out/keycloak-discord-${version}.jar"
++    install -Dm444 -t "$out" target/keycloak-discord-${version}.jar
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
+index 2e8ecc4c0287..5a2f0bb9afa7 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
+@@ -30,7 +30,7 @@ maven.buildMavenPackage rec {
+   installPhase = ''
+     runHook preInstall
+     install -Dm644 enforce-mfa/target/netzbegruenung.enforce-mfa-v${version}.jar \
+-      $out/share/java/keycloak/keycloak-enforce-mfa-authenticator.jar
++      $out/keycloak-enforce-mfa-authenticator.jar
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
+index 43dfe7918cb6..ec8c0962bc64 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
+@@ -21,7 +21,7 @@ maven.buildMavenPackage rec {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm644 target/keycloak-orgs-${version}.jar $out/share/java/keycloak/keycloak-orgs.jar
++    install -Dm644 -t "$out" target/keycloak-orgs-${version}.jar
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
+index a229310c9c8f..fa1c0f7cbee5 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
+@@ -18,7 +18,7 @@ maven.buildMavenPackage rec {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm644 target/secrets-provider-${version}.jar $out/share/java/keycloak/keycloak-secrets-vault-provider.jar
++    install -Dm644 -t "$out/keycloak-secrets-vault-provider.jar" target/secrets-provider-${version}.jar
+     runHook postInstall
+   '';
+ 
