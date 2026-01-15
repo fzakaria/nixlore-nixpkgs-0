@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.celery: skip tests that check group
-Date: Thu, 15 Jan 2026 02:49:45 +0000
-Message-ID: <473329.c3752644041@nixpkgs.nixlore.dev>
-In-Reply-To: <473329@nixpkgs.nixlore.dev>
-References: <473329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Thu, 15 Jan 2026 03:52:34 +0000
+Message-ID: <473267.rc2692907186@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.patch.dd173a4c8f3b@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.patch.dd173a4c8f3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473329#issuecomment-3752644041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2692907186
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -139,17 +143,47 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  + (
+> +    if (clientLibOnly == true) then
+> +      ''
+> +        rm -rf "$out/share/steamvr-monado/resources/*"
+> +      ''
+> +    else
+> +      ""
+> +  );
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6275
+```suggestion
+```
