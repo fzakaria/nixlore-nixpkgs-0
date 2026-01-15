@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitxray: 1.0.19 -> 1.0.20
-Date: Thu, 15 Jan 2026 14:17:55 +0000
-Message-ID: <480266.c3755112927@nixpkgs.nixlore.dev>
-In-Reply-To: <480266@nixpkgs.nixlore.dev>
-References: <480266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-formatter: 15.6.12 -> 15.7.0
+Date: Thu, 15 Jan 2026 14:18:22 +0000
+Message-ID: <480343.merged.1768486702@nixpkgs.nixlore.dev>
+In-Reply-To: <480343@nixpkgs.nixlore.dev>
+References: <480343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480266#issuecomment-3755112927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480343
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480266`
-Commit: `cf7984a99d7a07faed168016a0bc09ffdee7d5fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gitxray
-- gitxray.dist
+Merged into master as 54671be46b6c40328559e3c06b7b31a919455b00.
