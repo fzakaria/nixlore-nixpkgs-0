@@ -1,86 +1,101 @@
-From: "kwshi" <kwshi@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: connman: Segmentation fault when running `connmanctl` interactively
-Date: Thu, 15 Jan 2026 00:52:01 +0000
-Message-ID: <480215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blosc2: disable tests that generate excess threads
+Date: Thu, 15 Jan 2026 00:53:09 +0000
+Message-ID: <480209.c3752369866@nixpkgs.nixlore.dev>
+In-Reply-To: <480209@nixpkgs.nixlore.dev>
+References: <480209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480215
-X-GitHub-Login: kwshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480209#issuecomment-3752369866
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Since upgrading to 25.11, I have been unable to run `connmanctl` interactively: every attempt to start it results in
-```
-connmanctl> Segmentation fault         (core dumped) connmanctl
-```
-
-This issue is specific to the interactive mode, so non-interactive commands such as `connmanctl state` or `connmanctl scan wifi` or `connmanctl services` etc. continue to work fine; however, actions that require interactivity such as enabling agent to access a password-protected network are unusable.
-
-The fact that the segmentation fault is specific to interactive mode suggests that the issue might not be in connman per se, but maybe some ABI incompatibility with some readline library being used by `connmanctl`, maybe?
-
-### Steps to reproduce
-
-I've tested this on multiple of my own systems after upgrading to 25.11; if you're interested, you can see my exact configurations here https://git.sr.ht/~kwshi/nixos-configuration.
-
-I have not gotten around to testing this on a fresh live USB system.
-
-### Expected behaviour
-
-Does not crash
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.20260113.2c3e5ec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/g17107z4rly7w13gmcsmy68m2g9vxwqz-source`
-
-
-
-### Notify maintainers
-
-
+Command: `nixpkgs-review pr 480209`
+Commit: `01c5794095e618fd92f914b36192c76e00411c3a`
 
 ---
+### `aarch64-darwin`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 75 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/480215
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.h5io
+- python313Packages.h5io.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mayavi
+- python313Packages.mayavi.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python314Packages.apptools
+- python314Packages.apptools.dist
+- python314Packages.blosc2
+- python314Packages.blosc2.dist
+- python314Packages.deepdish
+- python314Packages.deepdish.dist
+- python314Packages.envisage
+- python314Packages.envisage.dist
+- python314Packages.flammkuchen
+- python314Packages.flammkuchen.dist
+- python314Packages.h5io
+- python314Packages.h5io.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.mayavi
+- python314Packages.mayavi.dist
+- python314Packages.mdtraj
+- python314Packages.mdtraj.dist
+- python314Packages.mne
+- python314Packages.mne.dist
+- python314Packages.pandantic
+- python314Packages.pandantic.dist
+- python314Packages.pandas-stubs
+- python314Packages.pandas-stubs.dist
+- python314Packages.pandera
+- python314Packages.pandera.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
+- python314Packages.pyseries
+- python314Packages.pyseries.dist
+- python314Packages.tables
+- python314Packages.tables.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
