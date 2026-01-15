@@ -1,24 +1,54 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] discord: update sources (0.0.117 -> 0.0.120)
-Date: Thu, 15 Jan 2026 15:34:40 +0000
-Message-ID: <480399.r3666224516@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] firefly-iii-data-importer: 1.9.1 -> 2.0.2
+Date: Thu, 15 Jan 2026 15:34:41 +0000
+Message-ID: <480399.patch.e3644344d2ac@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399#pullrequestreview-3666224516
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/e3644344d2ac4c8a6c07dfaba11b89bb55e2a4fd
+X-GitHub-Login: FrostCoreAlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(cherry picked from commit 91c2402b5e67efb912057f8d2162023df8220ff3)
+---
+ pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-The PR's base branch is set to `master`, but 3928 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
-  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc 2c3e5ec5df46d3aeee2a1da0bfedd74e21f4bf3a
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+index 8ad2f83af519..d7e651d17baf 100644
+--- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
++++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "firefly-iii-data-importer";
+-  version = "1.9.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "firefly-iii";
+     repo = "data-importer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AjpzJfer1v7+FLIGEcBJrMxUlda5MwV2ThJuV5MNIxQ=";
++    hash = "sha256-+oc6FJwlixJ6PNQmZoZxUveR3h+zRopptMYm6ef9r/I=";
+   };
+ 
+   buildInputs = [ php84 ];
+@@ -38,12 +38,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   composerStrictValidation = true;
+   strictDeps = true;
+ 
+-  vendorHash = "sha256-7nhoRnKcOnnBt0YxaMEXYHPqDjaCltDnSiCnMDCEq5M=";
++  vendorHash = "sha256-y8tGv5dgGHV2moBgYKSvBoc0SfHvt7HbSrctoAdMQGE=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-as11uXE3qBGz7HIkTEeFLznwevcS+yChETo4ElyRVl8=";
++    hash = "sha256-pslV+UCFblp3gObCh+xDFNvYb/x3Eqz+Z9r+rC6gwXY=";
+   };
+ 
+   composerRepository = php84.mkComposerRepository {
