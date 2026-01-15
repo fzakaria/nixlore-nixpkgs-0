@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-git: 1.5.1 -> 1.5.2
-Date: Thu, 15 Jan 2026 21:29:32 +0000
-Message-ID: <480415.merged.1768512572@nixpkgs.nixlore.dev>
-In-Reply-To: <480415@nixpkgs.nixlore.dev>
-References: <480415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.redhat.ansible: 25.12.3 -> 26.1.0
+Date: Thu, 15 Jan 2026 21:29:51 +0000
+Message-ID: <480275.r3667662134@nixpkgs.nixlore.dev>
+In-Reply-To: <480275@nixpkgs.nixlore.dev>
+References: <480275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480275#pullrequestreview-3667662134
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3300d71764ebb51369a11c370a0cdeb81407fd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
