@@ -1,37 +1,57 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 13.0.4 -> 14.0.0
-Date: Thu, 15 Jan 2026 20:53:51 +0000
-Message-ID: <480404.r3667537119@nixpkgs.nixlore.dev>
-In-Reply-To: <480404@nixpkgs.nixlore.dev>
-References: <480404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shaderc: fix pc file generation
+Date: Thu, 15 Jan 2026 20:55:11 +0000
+Message-ID: <480475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480404#pullrequestreview-3667537119
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480475
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I should have written the proper patch the first time, sorry for that.
 
-Upstream diff and manual inspection of our VM test on http://localhost:3000 look good too.
+Fixes https://github.com/NixOS/nixpkgs/pull/477464#issuecomment-3756420230
 
-Thanks!
+## Things done
 
-~~~shellSession
-$ nix-build -A forgejo.tests --system x86_64-linux
-/nix/store/2v2ww03air7brmv962c96k6ismmlzffy-vm-test-run-forgejo-mysql
-/nix/store/a9qz3xpybr6760ssa5pb9rg18azn3x5f-vm-test-run-forgejo-postgres
-/nix/store/8ymz5xwssbnynjs28pzbq0bcz933qz96-vm-test-run-forgejo-sqlite3
-~~~
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-~~~shellSession
-$ nix-build -A forgejo.tests --system aarch64-linux
-/nix/store/cf748zy8xhwihslf3vh0s421avy4lc5x-vm-test-run-forgejo-mysql
-/nix/store/93m3bqy3vsirm95jwz4cyjmay876mrh5-vm-test-run-forgejo-postgres
-/nix/store/qbkjhz2gbf7w5mmvwcl2iy6zjscpkn84-vm-test-run-forgejo-sqlite3
-~~~
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-PS: Our `/api/v1/version` (but not `/api/forgejo/v1/version`) differs from upstream again, but this is unrelated to this bump.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480475
+base-commit: b1bfca1bda5b6a25100b8b0512938c8159faf573
