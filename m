@@ -1,29 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.jdk: fix fallback to default X11 cursor
-Date: Thu, 15 Jan 2026 17:17:47 +0000
-Message-ID: <479767.r3666724056@nixpkgs.nixlore.dev>
-In-Reply-To: <479767@nixpkgs.nixlore.dev>
-References: <479767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyinfra: 3.4.1 -> 3.6
+Date: Thu, 15 Jan 2026 17:59:25 +0000
+Message-ID: <479736.c3756169059@nixpkgs.nixlore.dev>
+In-Reply-To: <479736@nixpkgs.nixlore.dev>
+References: <479736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#pullrequestreview-3666724056
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479736#issuecomment-3756169059
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I was able to build now locally when skipping `animeko`, but I notice that `pycharm-oss` and `idea-oss` are using quite a significant amount of memory to build. I'm not sure this was the case before, I don't think so?
-
-The `oss` packages also run (and show the correct cursor).
-
-I personally don't think animeko should block this, if the issue is even caused by this PR, so LGTM!
-
-I started a `nixpkgs-review-gha` run without animeko, to see if aarch64 builds.
-
-Thanks for figuring this out!
-
-pinging @pokon548 if you want to look into animeko.
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+I'll leave dropping up to someone else.
