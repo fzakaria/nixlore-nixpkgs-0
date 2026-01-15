@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tuya-device-sharing-sdk: 0.2.8 -> 0.2.9
-Date: Thu, 15 Jan 2026 19:04:19 +0000
-Message-ID: <480451.patch.8c56564945eb@nixpkgs.nixlore.dev>
-In-Reply-To: <480451@nixpkgs.nixlore.dev>
-References: <480451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
+Date: Thu, 15 Jan 2026 19:05:47 +0000
+Message-ID: <480395.rc2695609000@nixpkgs.nixlore.dev>
+In-Reply-To: <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev> <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480451/commits/8c56564945eb374dc9ba062bafeae64c0417b84e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2695609000
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tuya-device-sharing-sdk/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -53,6 +55,57 @@ jobs:
+> [...]
+> +            ).filter((sha) => sha !== null)
+> +
+> +            if (commitsModifyingPinned.length === 0) {
+> +              core.setFailed("Error: ci/pinned.json was not modified in this PR")
+> +              return
+> +            } else if (commitsModifyingPinned.length > 1) {
+> +              core.setFailed(
+> +                `Error: Multiple commits touch ci/pinned.json in this PR:\n${commitsModifyingPinned.join(
 
-diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-index c89f11ded901..8f53a89075d6 100644
---- a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tuya-device-sharing-sdk";
--  version = "0.2.8";
-+  version = "0.2.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tuya";
-     repo = "tuya-device-sharing-sdk";
-     tag = finalAttrs.version;
--    hash = "sha256-uD2Lzs08i/01iEksXpYRGB2lU7I15sQrJLfJZ93+oeY=";
-+    hash = "sha256-kNWg+AXISThwK14ByObUr+/4GMntrZgtEEMNpw/HjLw=";
-   };
- 
-   build-system = [ setuptools ];
+FYI: a PR that modifies _and_ reverts its modifications will bypass this; if `ci/pinned` is not affected by the overall PR diff, then `inputs.testVersions` is unset and this job is not run.
+
+That's not a big deal, and is probably the correct behavior. It just tripped up my testing 😅
