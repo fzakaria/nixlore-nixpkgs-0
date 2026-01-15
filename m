@@ -1,42 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/99] wit-bindgen: 0.56.0 -> 0.57.1
-Date: Thu, 15 Jan 2026 23:04:19 +0000
-Message-ID: <480510.patch.7f7c590ae2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/99] vscode-extensions.illixion.vscode-vibrancy-continued: 1.1.76 -> 1.1.77
+Date: Thu, 15 Jan 2026 23:04:20 +0000
+Message-ID: <480510.patch.acc02f5dffc8@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/7f7c590ae2b0c33c8e57b186e69a722274ae582a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/acc02f5dffc8fff4a3140383791b381232faf19e
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index 08861faa22d6..566cac20ca83 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wit-bindgen";
--  version = "0.56.0";
-+  version = "0.57.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NRiY++H4nJxETdix7dkeybsMqTPzWGUBK2Dnqq/pzuQ=";
-+    hash = "sha256-i/SjZPemfs3bxAUVVU0YDZ3Pa+oH38iRTu9/LgWArco=";
-   };
- 
--  cargoHash = "sha256-r/ngamXZrZj94kCz3YvCh8IhX68gIpmlzPAhstIgVtk=";
-+  cargoHash = "sha256-NuWckpK7P3fKbzoGQbuamJiN30gcBy/Hygv++vUW/xY=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 2fd4eca2ca34..32e537f8d95b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2324,8 +2324,8 @@ let
+         mktplcRef = {
+           name = "vscode-vibrancy-continued";
+           publisher = "illixion";
+-          version = "1.1.76";
+-          hash = "sha256-QMKEFoqOzlSduwjefou1ozt3WbSbeXfxEGj6KMqR3eY=";
++          version = "1.1.77";
++          hash = "sha256-khxajorzIntF2YwKVd6aZ1+doEr2oN4OliBpc7TTB7o=";
+         };
+         meta = {
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=illixion.vscode-vibrancy-continued";
