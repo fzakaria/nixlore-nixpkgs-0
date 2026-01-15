@@ -1,57 +1,55 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meshoptimizer: fix cmakeFlags for optional dependencies
-Date: Thu, 15 Jan 2026 17:24:11 +0000
-Message-ID: <480427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meshoptimizer: fix cmakeFlags for optional dependencies
+Date: Thu, 15 Jan 2026 17:24:12 +0000
+Message-ID: <480427.patch.506a00b67f3d@nixpkgs.nixlore.dev>
+In-Reply-To: <480427@nixpkgs.nixlore.dev>
+References: <480427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480427/commits/506a00b67f3db304a50bf29a77c1fc6f2ca1a021
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At some point in the last few months the flags were changed and webp was added.
+At some point in the last few months the flags were changed and webp was
+added.
 
 Also bump the basis_universal dependency
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/meshoptimizer/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480427
-base-commit: 8ed887b91f9c6588625634cb431313f7b5dd0f01
+diff --git a/pkgs/by-name/me/meshoptimizer/package.nix b/pkgs/by-name/me/meshoptimizer/package.nix
+index b3cc0b98f0c9..b4720cb6444b 100644
+--- a/pkgs/by-name/me/meshoptimizer/package.nix
++++ b/pkgs/by-name/me/meshoptimizer/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  libwebp,
+   nix-update-script,
+ }:
+ 
+@@ -10,8 +11,8 @@ let
+   basis_universal = fetchFromGitHub {
+     owner = "zeux";
+     repo = "basis_universal";
+-    rev = "8903f6d69849fd782b72a551a4dd04a264434e20";
+-    hash = "sha256-o3dCxAAkpMoNkvkM7qD75cPn/obDc/fJ8u7KLPm1G6g=";
++    rev = "88e813c46b3ff42e56ef947b3fa11eeee7a504b0";
++    hash = "sha256-8SQhORPPLBeynlRWjpkXxleo5pgkNmEIjcXbptuo8es=";
+   };
+ in
+ stdenv.mkDerivation rec {
+@@ -34,7 +35,8 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DMESHOPT_BUILD_GLTFPACK=ON"
+-    "-DMESHOPT_BASISU_PATH=${basis_universal}"
++    "-DMESHOPT_GLTFPACK_BASISU_PATH=${basis_universal}"
++    "-DMESHOPT_GLTFPACK_LIBWEBP_PATH=${libwebp.src}"
+   ]
+   ++ lib.optional (!stdenv.hostPlatform.isStatic) "-DMESHOPT_BUILD_SHARED_LIBS:BOOL=ON";
+ 
