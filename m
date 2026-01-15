@@ -1,33 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/99] vscode-extensions.ms-python.black-formatter: 2025.2.0 -> 2026.4.0
-Date: Thu, 15 Jan 2026 23:04:29 +0000
-Message-ID: <480510.patch.794566dbd96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/99] awww: 0.12.0 -> 0.12.1
+Date: Thu, 15 Jan 2026 23:04:30 +0000
+Message-ID: <480510.patch.85b9592f9faa@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/794566dbd96a2d6b20c53d7065741f7067bf70cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/85b9592f9faa796446eab2aae60936720dbcb59d
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/ms-python.black-formatter/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/awww/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
-index 867d56588186..4b9f0d6033c6 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-python";
-     name = "black-formatter";
--    version = "2025.2.0";
--    hash = "sha256-EPtxcp42KunVwVdT/xhVzuwvQ+5VswGNnOZpYXZOP04=";
-+    version = "2026.4.0";
-+    hash = "sha256-lt/68RWEpoBFTBWEsSSb/KL6BRmdt8mELBA1ypb5Pm0=";
+diff --git a/pkgs/by-name/aw/awww/package.nix b/pkgs/by-name/aw/awww/package.nix
+index bae461279c2c..b3fe1dbc5ffc 100644
+--- a/pkgs/by-name/aw/awww/package.nix
++++ b/pkgs/by-name/aw/awww/package.nix
+@@ -15,17 +15,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "awww";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "LGFae";
+     repo = "awww";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bvO+gfuUOVUiBEwAJ5A2RjpysPzCfyXD+DM8piOa1+4=";
++    hash = "sha256-owyQdC2vi0kYC119fzyVQp0J4G0t1n4xXUwryhlBbqA=";
    };
  
-   meta = {
+-  cargoHash = "sha256-4ApaMiVqXD4RlyWFMk2wKsyo37FT/OeVly/H88pF7oc=";
++  cargoHash = "sha256-huw9vzLzXE7eu1ksB6a/SJAtp4xLc2hDb0RHS8O28MY=";
+ 
+   buildInputs = [
+     lz4
