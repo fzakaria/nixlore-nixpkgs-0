@@ -1,29 +1,29 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] libdovi: Remove kranzes from maintainers
-Date: Thu, 15 Jan 2026 09:09:13 +0000
-Message-ID: <480301.patch.5a7abd547f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] libfreeaptx: Remove kranzes from maintainers
+Date: Thu, 15 Jan 2026 09:09:14 +0000
+Message-ID: <480301.patch.1203bf9157d1@nixpkgs.nixlore.dev>
 In-Reply-To: <480301@nixpkgs.nixlore.dev>
 References: <480301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/5a7abd547f2b7e7ec272bbfcbccec519604630f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/1203bf9157d1317dab00b4e76e0168c24755ca0a
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdovi/package.nix | 2 +-
+ pkgs/by-name/li/libfreeaptx/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libdovi/package.nix b/pkgs/by-name/li/libdovi/package.nix
-index ce9f4f123bb8..b1994d4d18dd 100644
---- a/pkgs/by-name/li/libdovi/package.nix
-+++ b/pkgs/by-name/li/libdovi/package.nix
-@@ -47,6 +47,6 @@ rustPlatform.buildRustPackage rec {
-     description = "C library for Dolby Vision metadata parsing and writing";
-     homepage = "https://crates.io/crates/dolby_vision";
-     license = lib.licenses.mit;
+diff --git a/pkgs/by-name/li/libfreeaptx/package.nix b/pkgs/by-name/li/libfreeaptx/package.nix
+index 95496d43c7c2..a0c7f549c9bd 100644
+--- a/pkgs/by-name/li/libfreeaptx/package.nix
++++ b/pkgs/by-name/li/libfreeaptx/package.nix
+@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.lgpl21Plus;
+     homepage = "https://github.com/iamthehorker/libfreeaptx";
+     platforms = lib.platforms.unix;
 -    maintainers = with lib.maintainers; [ kranzes ];
 +    maintainers = [ ];
    };
