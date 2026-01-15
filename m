@@ -1,101 +1,57 @@
-From: "Anish Pallati" <i@anish.land>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] keycloak.plugins: make out directory consistent across plugins
-Date: Thu, 15 Jan 2026 18:26:51 +0000
-Message-ID: <480442.patch.781bcf372b51@nixpkgs.nixlore.dev>
-In-Reply-To: <480442@nixpkgs.nixlore.dev>
-References: <480442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop apeschar
+Date: Thu, 15 Jan 2026 18:27:03 +0000
+Message-ID: <480443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480442/commits/781bcf372b51a6c3ee0dfafc097db9e8903df2df
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480443
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ke/keycloak/keycloak-2fa-sms-authenticator/default.nix      | 2 +-
- pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix        | 2 +-
- pkgs/by-name/ke/keycloak/keycloak-discord/default.nix           | 2 +-
- .../ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix  | 2 +-
- pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix              | 2 +-
- .../ke/keycloak/keycloak-secrets-vault-provider/default.nix     | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
+No [PRs](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Aapeschar) or [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Aapeschar) since 2024. Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
-index d910858f0ecb..e456b5f6a83a 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
-@@ -30,7 +30,7 @@ maven.buildMavenPackage rec {
-   installPhase = ''
-     runHook preInstall
-     install -Dm644 sms-authenticator/target/netzbegruenung.sms-authenticator-v${version}.jar \
--      $out/share/java/keycloak/keycloak-2fa-sms-authenticator.jar
-+      $out/keycloak-2fa-sms-authenticator.jar
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix b/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
-index 61f6c1806a0f..2f9d8e722cba 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-config-cli/default.nix
-@@ -21,7 +21,7 @@ maven.buildMavenPackage rec {
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm444 target/keycloak-config-cli.jar "$out/keycloak-config-cli.jar"
-+    install -Dm444 -t "$out" target/keycloak-config-cli.jar
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-index 0e85c71c99a7..ec9958e45260 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-@@ -29,7 +29,7 @@ maven.buildMavenPackage rec {
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm444 target/keycloak-discord-${version}.jar "$out/keycloak-discord-${version}.jar"
-+    install -Dm444 -t "$out" target/keycloak-discord-${version}.jar
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
-index 2e8ecc4c0287..5a2f0bb9afa7 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
-@@ -30,7 +30,7 @@ maven.buildMavenPackage rec {
-   installPhase = ''
-     runHook preInstall
-     install -Dm644 enforce-mfa/target/netzbegruenung.enforce-mfa-v${version}.jar \
--      $out/share/java/keycloak/keycloak-enforce-mfa-authenticator.jar
-+      $out/keycloak-enforce-mfa-authenticator.jar
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-index 43dfe7918cb6..ec8c0962bc64 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-@@ -21,7 +21,7 @@ maven.buildMavenPackage rec {
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm644 target/keycloak-orgs-${version}.jar $out/share/java/keycloak/keycloak-orgs.jar
-+    install -Dm644 -t "$out" target/keycloak-orgs-${version}.jar
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-index a229310c9c8f..fa1c0f7cbee5 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-@@ -18,7 +18,7 @@ maven.buildMavenPackage rec {
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm644 target/secrets-provider-${version}.jar $out/share/java/keycloak/keycloak-secrets-vault-provider.jar
-+    install -Dm644 -t "$out/keycloak-secrets-vault-provider.jar" target/secrets-provider-${version}.jar
-     runHook postInstall
-   '';
- 
+@apeschar if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480443
+base-commit: dc68d918f50a27d21bed7d27a92cd1d336d69f4e
