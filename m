@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-git: 1.5.1 -> 1.5.2
-Date: Thu, 15 Jan 2026 21:19:50 +0000
-Message-ID: <480415.r3667624185@nixpkgs.nixlore.dev>
-In-Reply-To: <480415@nixpkgs.nixlore.dev>
-References: <480415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
+Date: Thu, 15 Jan 2026 21:20:19 +0000
+Message-ID: <480095.c3756917402@nixpkgs.nixlore.dev>
+In-Reply-To: <480095@nixpkgs.nixlore.dev>
+References: <480095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480415#pullrequestreview-3667624185
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#issuecomment-3756917402
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Tests run properly now! Forgot to update the `pnpmDeps` hash.
