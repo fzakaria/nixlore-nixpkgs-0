@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blosc2: disable tests that generate excess threads
-Date: Thu, 15 Jan 2026 00:07:12 +0000
-Message-ID: <480209.rc2692496314@nixpkgs.nixlore.dev>
-In-Reply-To: <480209.patch.01c5794095e6@nixpkgs.nixlore.dev>
-References: <480209@nixpkgs.nixlore.dev> <480209.patch.01c5794095e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python315: 3.15.0a4 -> 3.15.0a5
+Date: Thu, 15 Jan 2026 00:11:36 +0000
+Message-ID: <480208.merged.1768435896@nixpkgs.nixlore.dev>
+In-Reply-To: <480208@nixpkgs.nixlore.dev>
+References: <480208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480209#discussion_r2692496314
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480208
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
-> @@ -76,6 +76,14 @@ buildPythonPackage rec {
->    ]
->    ++ lib.optionals runTorchTests [ torch ];
->  
-> +  pytestFlags = [
-> +    "--ignore=tests/test_tensor.py"
-> +  ];
-
-Why not adding this one in `disabledTestPaths`?
+Merged into release-25.11 as afdd09c4c81e55728eee2b6ca2718f8cec29c79d.
