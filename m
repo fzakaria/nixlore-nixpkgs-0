@@ -1,15 +1,31 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noise-repellent: 0.2.3 -> 0.2.5
-Date: Thu, 15 Jan 2026 23:30:57 +0000
-Message-ID: <480161.c3757370581@nixpkgs.nixlore.dev>
-In-Reply-To: <480161@nixpkgs.nixlore.dev>
-References: <480161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.homematicip: 2.4.0 -> 2.5.0
+Date: Thu, 15 Jan 2026 23:31:09 +0000
+Message-ID: <480483.c3757370957@nixpkgs.nixlore.dev>
+In-Reply-To: <480483@nixpkgs.nixlore.dev>
+References: <480483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480161#issuecomment-3757370581
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480483#issuecomment-3757370957
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I turned this into a draft since upstream said they would do a new release in a few days: https://github.com/lucianodato/noise-repellent/issues/140#issuecomment-3756377901
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480483`
+Commit: `63e5477e61bebb1de93e824da3a8c5c68975a140`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.homematicip_cloud
+- python313Packages.homematicip
+- python313Packages.homematicip.dist
+- python314Packages.homematicip
+- python314Packages.homematicip.dist
