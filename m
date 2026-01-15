@@ -2,14 +2,14 @@ From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-cursor: 2.3.29 -> 2.3.34
 Date: Thu, 15 Jan 2026 22:06:41 +0000
-Message-ID: <479033.c3757109869@nixpkgs.nixlore.dev>
+Message-ID: <479033.closed.1768514801@nixpkgs.nixlore.dev>
 In-Reply-To: <479033@nixpkgs.nixlore.dev>
 References: <479033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479033#issuecomment-3757109869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479033
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superceded by #480437
+Closed without merging.
