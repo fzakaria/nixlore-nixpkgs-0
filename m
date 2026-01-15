@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "micash545" <micash545@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rpcs3_0.0.38_=E2=86=92_0.0.39?=
+Subject: [PATCH 58/99] chatbox: 1.20.1 -> 1.20.3 (#515754)
 Date: Thu, 15 Jan 2026 23:04:51 +0000
-Message-ID: <480500.c3757306274@nixpkgs.nixlore.dev>
-In-Reply-To: <480500@nixpkgs.nixlore.dev>
-References: <480500@nixpkgs.nixlore.dev>
+Message-ID: <480510.patch.044351b233dc@nixpkgs.nixlore.dev>
+In-Reply-To: <480510@nixpkgs.nixlore.dev>
+References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480500#issuecomment-3757306274
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/044351b233dc420e87281813ead01b398d6593a0
+X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be fixed by https://github.com/NixOS/nixpkgs/pull/478577
+[nixlore: commit 044351b233dc420e87281813ead01b398d6593a0 is a merge and has no patch of its own.]
