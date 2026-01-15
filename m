@@ -1,28 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 3.2.0 -> 3.2.2
-Date: Thu, 15 Jan 2026 09:38:44 +0000
-Message-ID: <480219.c3753785484@nixpkgs.nixlore.dev>
-In-Reply-To: <480219@nixpkgs.nixlore.dev>
-References: <480219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.11 -> 0.0.12
+Date: Thu, 15 Jan 2026 09:39:15 +0000
+Message-ID: <480288.c3753787717@nixpkgs.nixlore.dev>
+In-Reply-To: <480288@nixpkgs.nixlore.dev>
+References: <480288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480219#issuecomment-3753785484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480288#issuecomment-3753787717
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 480288`
+Commit: `67eaea3f3f2fabdb2decfbb874da23d3de26f95e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
