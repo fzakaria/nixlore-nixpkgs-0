@@ -1,17 +1,46 @@
-From: "swagtop" <swagtop@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Thu, 15 Jan 2026 09:41:10 +0000
-Message-ID: <479368.c3753795162@nixpkgs.nixlore.dev>
-In-Reply-To: <479368@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tinygrad: 0.11.0 -> 0.12.0
+Date: Thu, 15 Jan 2026 10:27:33 +0000
+Message-ID: <479427.rc2693825173@nixpkgs.nixlore.dev>
+In-Reply-To: <479427.rc2693376676@nixpkgs.nixlore.dev>
+References: <479427@nixpkgs.nixlore.dev> <479427.rc2693376676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3753795162
-X-GitHub-Login: swagtop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479427#discussion_r2693825173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i already contacted them yesterday and asked about the auto update problem, a proper icon url, a dependency documentation and for the future a standalone server binary, would be nice to have a nix option for the server sometime in the future. idk if i will get a response, until then i will try and the binary patch to disable auto update, but the progress i have right now is that this would then probably be offline only when not on the newest version
+> diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+> @@ -56,72 +58,60 @@
+> [...]
+> -        --replace-fail \
+> -        '"-I/usr/local/cuda/include", "-I/usr/include", "-I/opt/cuda/include"' \
+> -        '"-I${lib.getDev cudaPackages.cuda_cudart}/include/"'
+> -    ''
+> -    + lib.optionalString rocmSupport ''
+> -      substituteInPlace tinygrad/runtime/autogen/hip.py \
+> -        --replace-fail "/opt/rocm/" "${rocmPackages.clr}/"
+> +        # Use the unwrapped variant to enable the "native" features currently unavailable in the sandbox
 
-The icons and .desktop entry are provided with the flatpak. If you unpack the flatpak with ostree you get all of that. I've played around with it in a flake, and everything works really well. https://github.com/swagtop/hytale-flake
+NB: this was there before this PR.
+
+When using the regular (wrapped) `clang`, several tests fail with:
+```
+sym = '__extendhfsf2', libs = []
+
+    def link_sym(sym:str, libs:list[str]) -> int:
+      for lib in libs:
+        try: return unwrap(ctypes.cast(getattr(ctypes.CDLL(ctypes.util.find_library(lib)), sym), ctypes.c_void_p).value)
+        except (OSError, AttributeError): pass
+>     raise RuntimeError(f'Attempting to relocate against an undefined symbol {sym}')
+E     RuntimeError: Attempting to relocate against an undefined symbol __extendhfsf2
+
+tinygrad/runtime/support/elf.py:13: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set
+Warning: supplying the --target x86_64-none-unknown-elf != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+clang: warning: argument unused during compilation: '-fstack-clash-protection' [-Wunused-command-line-argument]
+clang: warning: argument unused during compilation: '--gcc-toolchain=/nix/store/qarrb8yfby1yyypm32vabzgxgq3w41ma-gcc-15.2.0' [-Wunused-command-line-argument]
+```
