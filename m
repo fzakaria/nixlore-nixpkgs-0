@@ -1,51 +1,48 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ragit: init at 0.4.5
-Date: Thu, 15 Jan 2026 23:38:22 +0000
-Message-ID: <479829.c3757386235@nixpkgs.nixlore.dev>
-In-Reply-To: <479829@nixpkgs.nixlore.dev>
-References: <479829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.9.1 -> 0.9.3
+Date: Thu, 15 Jan 2026 23:40:37 +0000
+Message-ID: <479627.c3757391190@nixpkgs.nixlore.dev>
+In-Reply-To: <479627@nixpkgs.nixlore.dev>
+References: <479627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479829#issuecomment-3757386235
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479627#issuecomment-3757391190
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 479829`
-Commit: [`d47840ddf99b2b4d9daff54096b7aa09f4554bfb`](https://github.com/NixOS/nixpkgs/commit/d47840ddf99b2b4d9daff54096b7aa09f4554bfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d47840ddf99b2b4d9daff54096b7aa09f4554bfb..pull/479829/head))
-Merge: [`092d3c8ba8fde0b7c104b87f6762db4860a0b97c`](https://github.com/NixOS/nixpkgs/commit/092d3c8ba8fde0b7c104b87f6762db4860a0b97c)
-
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/21049330578
+Command: `nixpkgs-review pr 479627`
+Commit: `b4ead24fe9dd06c69be6903ab0e272007f638b3c`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ragit
+- md-tui
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- ragit
+- md-tui
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- ragit
+- md-tui
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- ragit
+- md-tui
