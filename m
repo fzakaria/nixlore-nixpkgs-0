@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cudaPackages.libcudla: tidy expression for pre-CUDA 12
-Date: Thu, 15 Jan 2026 20:46:51 +0000
-Message-ID: <480474.patch.9d42b4687c81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cudaPackages.tensorrt-samples.passthru: tidy expression and expose mkTester
+Date: Thu, 15 Jan 2026 20:46:52 +0000
+Message-ID: <480474.patch.99885ce0127c@nixpkgs.nixlore.dev>
 In-Reply-To: <480474@nixpkgs.nixlore.dev>
 References: <480474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480474/commits/9d42b4687c81780b96d2d9f5990e79f5c33149b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480474/commits/99885ce0127c8d4b56d3a09a1c375d46012f0ce6
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/development/cuda-modules/packages/libcudla.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../packages/tensorrt-samples/passthru.nix    | 60 +++++++++----------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/libcudla.nix b/pkgs/development/cuda-modules/packages/libcudla.nix
-index a24a06b80b36..10c81dfbbb40 100644
---- a/pkgs/development/cuda-modules/packages/libcudla.nix
-+++ b/pkgs/development/cuda-modules/packages/libcudla.nix
-@@ -1,7 +1,7 @@
- {
-   backendStdenv,
-   buildRedist,
--  cudaMajorMinorVersion,
-+  cudaOlder,
-   lib,
- }:
- buildRedist {
-@@ -19,7 +19,7 @@ buildRedist {
-   autoPatchelfIgnoreMissingDeps = [
-     "libnvcudla.so"
-   ]
--  ++ lib.optionals (cudaMajorMinorVersion == "11.8") [
-+  ++ lib.optionals (cudaOlder "12") [
-     "libcuda.so.1"
-     "libnvdla_runtime.so"
-   ];
-@@ -27,12 +27,7 @@ buildRedist {
-   platformAssertions = [
-     {
-       message = "Only Xavier (7.2) and Orin (8.7) Jetson devices are supported";
--      assertion =
--        let
--          inherit (backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
--        in
--        hasJetsonCudaCapability
--        -> (lib.subtractLists [ "7.2" "8.7" ] requestedJetsonCudaCapabilities == [ ]);
-+      assertion = lib.subtractLists [ "7.2" "8.7" ] backendStdenv.cudaCapabilities == [ ];
-     }
-   ];
- }
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
+index 6b3481ff6278..a91317465ced 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
+@@ -30,40 +30,40 @@ in
+         }
+     );
+ 
+-  # TODO(@connorbaker): A number of the tests fail with 10.2:
+-  # API Usage Error (Unable to load library: libnvinfer_builder_resource_win.so.10.2.0:
+-  # libnvinfer_builder_resource_win.so.10.2.0: cannot open shared object file: No such file or directory)
++  mkTester =
++    name: cmdArgs:
++    writeShellApplication {
++      name = finalAttrs.name + "-tester-" + name;
++      runtimeInputs = [ finalAttrs.finalPackage ];
++      text = ''
++        ${lib.toShellVar "cmdArgs" cmdArgs}
++        echo "running ''${cmdArgs[*]@Q}"
++        "''${cmdArgs[@]}"
++      '';
++    };
++
+   # TODO(@connorbaker): Add tests for trtexec.
+   testers =
+     let
+-      mkTester =
+-        name: cmdArgs:
+-        writeShellApplication {
+-          name = finalAttrs.name + "-tester-" + name;
+-          runtimeInputs = [ finalAttrs.finalPackage ];
+-          text = ''
+-            ${lib.toShellVar "cmdArgs" cmdArgs}
+-            echo "running ''${cmdArgs[*]@Q}"
+-            "''${cmdArgs[@]}"
+-          '';
+-        };
++      mkTesters = lib.flip import {
++        inherit (finalAttrs.passthru) mkTester sample-data;
++        inherit
++          atLeast
++          backendStdenv
++          finalAttrs
++          lib
++          older
++          ;
++      };
+     in
+-    lib.packagesFromDirectoryRecursive {
+-      callPackage =
+-        path: _:
+-        import path {
+-          inherit (finalAttrs.passthru) sample-data;
+-          inherit
+-            atLeast
+-            backendStdenv
+-            finalAttrs
+-            lib
+-            mkTester
+-            older
+-            ;
+-        };
+-      directory = ./testers;
+-    };
++    # Filter out sets of testers which are completely empty (not available on this architecture, this version, etc.).
++    lib.filterAttrs (_: attrs: attrs != { }) (
++      # Construct all the testers from the filesystem.
++      lib.packagesFromDirectoryRecursive {
++        callPackage = path: _: mkTesters path;
++        directory = ./testers;
++      }
++    );
+ 
+   # Wrap each of the derivations in testers in a runCommand.
+   tests = lib.mapAttrsRecursiveCond (as: !(lib.isDerivation as)) (
