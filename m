@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiosource: init at 1.4
-Date: Wed, 14 Jan 2026 23:06:14 +0000
-Message-ID: <473776.rc2692383267@nixpkgs.nixlore.dev>
-In-Reply-To: <473776.patch.11db24873910@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev> <473776.patch.11db24873910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.11.26 -> 2025.12.24
+Date: Thu, 15 Jan 2026 01:26:13 +0000
+Message-ID: <473863.r3663505657@nixpkgs.nixlore.dev>
+In-Reply-To: <473863@nixpkgs.nixlore.dev>
+References: <473863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2692383267
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473863#pullrequestreview-3663505657
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11035,6 +11018,11 @@
->      githubId = 207392575;
->      name = "Isaac Kabel";
->    };
-> +  ikci = {
-> +    github = "ikcii";
-> +    githubId = 48479629;
-> +    name = "ikci";
-> +  };
-
-This change should be in a separate (first) commit (`maintainers: add ikci`).
+dummy review to trigger merge
