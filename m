@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] paperless-ngx: add patches for GHSA-24x5-wp64-9fcc, GHSA-7cq3-mhxq-w946, GHSA-28cf-xvcf-hw6m
-Date: Thu, 15 Jan 2026 12:43:20 +0000
-Message-ID: <480319.c3754566390@nixpkgs.nixlore.dev>
-In-Reply-To: <480319@nixpkgs.nixlore.dev>
-References: <480319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
+Date: Thu, 15 Jan 2026 12:44:51 +0000
+Message-ID: <480095.c3754576437@nixpkgs.nixlore.dev>
+In-Reply-To: <480095@nixpkgs.nixlore.dev>
+References: <480095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480319#issuecomment-3754566390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#issuecomment-3754576437
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also lack patches for the other ~3 or so CVEs in the 2.20.X branch.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480095 --package shoko.tests`
+Commit: `20cee6e573e31a728b1c50f25c3eafecc36393e7`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- shoko.tests.shoko.default
+- shoko.tests.shoko.withPlugins
