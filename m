@@ -1,27 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Thu, 15 Jan 2026 18:46:05 +0000
-Message-ID: <480395.rc2695555449@nixpkgs.nixlore.dev>
-In-Reply-To: <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
-References: <480395@nixpkgs.nixlore.dev> <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markdownlint-cli2: 0.18.0 -> 0.20.0
+Date: Thu, 15 Jan 2026 18:51:35 +0000
+Message-ID: <480446.rc2695570175@nixpkgs.nixlore.dev>
+In-Reply-To: <480446.patch.f1d1e9c4e7c9@nixpkgs.nixlore.dev>
+References: <480446@nixpkgs.nixlore.dev> <480446.patch.f1d1e9c4e7c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2695555449
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480446#discussion_r2695570175
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -53,6 +55,56 @@ jobs:
-> [...]
-> +            const targetSha = process.env.TARGET_SHA
-> +            const mergedSha = process.env.MERGED_SHA
-> +
-> +            // Compare the two commits to get the list of commits in between
-> +            const comparison = await github.rest.repos.compareCommitsWithBasehead({
-> +              ...context.repo,
-> +              basehead: `${targetSha}...${mergedSha}`
-> +            })
+> diff --git a/pkgs/by-name/ma/markdownlint-cli2/package-lock.json b/pkgs/by-name/ma/markdownlint-cli2/package-lock.json
 
-Ah this is a cleaner solution than what I drafted in https://github.com/NixOS/nixpkgs/pull/480395#issuecomment-3756333870
+```
+$ npm audit
+found 0 vulnerabilities
+```
+
+No known vulnerabilities in the package-lock.json
