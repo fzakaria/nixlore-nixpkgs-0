@@ -1,85 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.jdk: fix fallback to default X11 cursor
-Date: Thu, 15 Jan 2026 19:05:05 +0000
-Message-ID: <479767.c3756415777@nixpkgs.nixlore.dev>
-In-Reply-To: <479767@nixpkgs.nixlore.dev>
-References: <479767@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 19:12:10 +0000
+Message-ID: <479767.rc2695629545@nixpkgs.nixlore.dev>
+In-Reply-To: <479767.patch.cfd5a5e7e8a2@nixpkgs.nixlore.dev>
+References: <479767@nixpkgs.nixlore.dev> <479767.patch.cfd5a5e7e8a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#issuecomment-3756415777
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#discussion_r2695629545
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+> @@ -62,7 +62,7 @@ jdk.overrideAttrs (oldAttrs: rec {
+>      hash = "sha256-P2boCbGB66X8LB4sZHGFO8lqHbv6F4kqGVMGBd9yKu0=";
+>    };
+>  
+> -  env = {
+> +  env = (oldAttrs.env or { }) // {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Note that these parens are redundant, `or` is a very "high precedence" operator, so this is equivalent:
 
-Command: `nixpkgs-review pr 479767 -P animeko`
-Commit: [`cfd5a5e7e8a28c835f46d6e227176f9d0489845c`](https://github.com/NixOS/nixpkgs/commit/cfd5a5e7e8a28c835f46d6e227176f9d0489845c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cfd5a5e7e8a28c835f46d6e227176f9d0489845c..pull/479767/head))
-Merge: [`0aaecd18751207f31fa3cef030a7e133c5fd1e97`](https://github.com/NixOS/nixpkgs/commit/0aaecd18751207f31fa3cef030a7e133c5fd1e97)
-
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/21039435876
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.idea-oss
-- jetbrains.jdk
-- jetbrains.jdk-no-jcef
-- jetbrains.jdk-no-jcef-17
-- jetbrains.jdk-no-jcef-17.debug
-- jetbrains.jdk-no-jcef.debug
-- jetbrains.jdk.debug
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.pycharm-oss
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.idea-oss
-- jetbrains.jdk
-- jetbrains.jdk-no-jcef
-- jetbrains.jdk-no-jcef-17
-- jetbrains.jdk-no-jcef-17.debug
-- jetbrains.jdk-no-jcef.debug
-- jetbrains.jdk.debug
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.pycharm-oss
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```suggestion
+  env = oldAttrs.env or { } // {
+```
