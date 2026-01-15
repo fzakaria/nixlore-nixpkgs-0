@@ -1,20 +1,67 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peertubePlugins, peertubePlugins.akismet: init
-Date: Wed, 14 Jan 2026 19:11:38 +0000
-Message-ID: <474874.c3751169932@nixpkgs.nixlore.dev>
-In-Reply-To: <474874@nixpkgs.nixlore.dev>
-References: <474874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helium: init at 5.1.2
+Date: Thu, 15 Jan 2026 07:52:34 +0000
+Message-ID: <474865.r3664314932@nixpkgs.nixlore.dev>
+In-Reply-To: <474865@nixpkgs.nixlore.dev>
+References: <474865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874#issuecomment-3751169932
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474865#pullrequestreview-3664314932
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good point. Do you think the [module's plugin support](https://github.com/ngi-nix/ngipkgs/blob/4e4cf896b2758507800f69693a2a4349921096b1/projects/PeerTube/services/peertube/module.nix) is in a good state to be included in Nixpkgs?
+Approved.
 
-https://github.com/ngi-nix/projects/issues/1377:
-> This is currently implemented, but needs further improvements that are blocked by https://github.com/Chocobozzz/PeerTube/issues/6428. That issue is blocked by https://github.com/Chocobozzz/PeerTube/pull/6898, which isn't expected to be worked on until at least the end of 2025.
+## `nixpkgs-review` result for [#474865](https://github.com/NixOS/nixpkgs/pull/474865)
 
-It seems that the pnpm switch [did happen](https://github.com/Chocobozzz/PeerTube/pull/6898#issuecomment-3284350450) by the end of 2025, so now https://github.com/Chocobozzz/PeerTube/pull/6548 needs to get worked on again. Once that's done/merged (which the peertube person seems happy to support), the improvements to the ngipkgs module can be made for it to be ready for nixpkgs
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474865`
+Commit: [`c916ab72363cc6f19763def5da948530f22f8881`](https://github.com/NixOS/nixpkgs/commit/c916ab72363cc6f19763def5da948530f22f8881) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c916ab72363cc6f19763def5da948530f22f8881..pull/474865/head))
+Merge: [`047b23397c437075be4ccc72ac95db9836bba5e8`](https://github.com/NixOS/nixpkgs/commit/047b23397c437075be4ccc72ac95db9836bba5e8)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21023438352
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.helium
+- python313Packages.helium.dist
+- python314Packages.helium
+- python314Packages.helium.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
