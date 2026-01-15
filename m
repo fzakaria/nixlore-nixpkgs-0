@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha: 1.14.12 -> 1.14.14
-Date: Thu, 15 Jan 2026 02:26:48 +0000
-Message-ID: <480234.c3752583585@nixpkgs.nixlore.dev>
-In-Reply-To: <480234@nixpkgs.nixlore.dev>
-References: <480234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-alertmanager-receiver: 2025.11.26 -> 2025.12.24
+Date: Thu, 15 Jan 2026 02:27:45 +0000
+Message-ID: <480226.merged.1768444065@nixpkgs.nixlore.dev>
+In-Reply-To: <480226@nixpkgs.nixlore.dev>
+References: <480226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480234#issuecomment-3752583585
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480226
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as d7ca6d09490d619695ec0303e99f69c58114a6e1.
