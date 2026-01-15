@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: refactor to use finalAttrs more consistently
-Date: Thu, 15 Jan 2026 23:16:33 +0000
-Message-ID: <480455.r3668046142@nixpkgs.nixlore.dev>
-In-Reply-To: <480455@nixpkgs.nixlore.dev>
-References: <480455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frodo4: init at 4.5
+Date: Thu, 15 Jan 2026 23:16:51 +0000
+Message-ID: <480501.rc2696301733@nixpkgs.nixlore.dev>
+In-Reply-To: <480501.patch.b245e75e06e7@nixpkgs.nixlore.dev>
+References: <480501@nixpkgs.nixlore.dev> <480501.patch.b245e75e06e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480455#pullrequestreview-3668046142
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480501#discussion_r2696301733
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fr/frodo4/package.nix b/pkgs/by-name/fr/frodo4/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    autoconf
+> +    automake
+> +    pkg-config
+> +    SDL2
+> +    wrapGAppsHook3
+> +  ];
+> +
+> +  configureScript = "./autogen.sh";
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Isn't this script missing ?
