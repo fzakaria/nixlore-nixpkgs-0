@@ -1,19 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "JeffDess" <JeffDess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.24 -> 0.9.25
-Date: Thu, 15 Jan 2026 03:29:52 +0000
-Message-ID: <480051.r3663819645@nixpkgs.nixlore.dev>
-In-Reply-To: <480051@nixpkgs.nixlore.dev>
-References: <480051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: 9.12-unstable-2025-01-14 -> 9.12-unstable-2025-11-03
+Date: Thu, 15 Jan 2026 03:40:26 +0000
+Message-ID: <479930.c3752771476@nixpkgs.nixlore.dev>
+In-Reply-To: <479930@nixpkgs.nixlore.dev>
+References: <479930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480051#pullrequestreview-3663819645
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479930#issuecomment-3752771476
+X-GitHub-Login: JeffDess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM. Would also recommend adding yourself as maintainer and adding an update script in a follow-up PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Yeah, great idea. I've got the update script working on my fork, will submit a new PR when this one merges.
