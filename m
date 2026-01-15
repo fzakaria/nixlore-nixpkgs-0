@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shaderc: fix pc file generation
-Date: Thu, 15 Jan 2026 21:58:10 +0000
-Message-ID: <480475.c3757077413@nixpkgs.nixlore.dev>
-In-Reply-To: <480475@nixpkgs.nixlore.dev>
-References: <480475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.5.1 -> 0.6.1
+Date: Thu, 15 Jan 2026 21:58:20 +0000
+Message-ID: <480439.merged.1768514300@nixpkgs.nixlore.dev>
+In-Reply-To: <480439@nixpkgs.nixlore.dev>
+References: <480439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480475#issuecomment-3757077413
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we send this to staging-not-next? AFAICT ffmpeg is the only failure on next, and it's a lot of rebuilds.
+Merged into master as 220044cc6b59f35c4c481b247ec327d9a566bd2f.
