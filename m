@@ -1,35 +1,38 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
-Date: Thu, 15 Jan 2026 15:23:31 +0000
-Message-ID: <456481.rc2694827463@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 15:31:12 +0000
+Message-ID: <456481.rc2694860008@nixpkgs.nixlore.dev>
 In-Reply-To: <456481.patch.193deb853344@nixpkgs.nixlore.dev>
 References: <456481@nixpkgs.nixlore.dev> <456481.patch.193deb853344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#discussion_r2694827463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#discussion_r2694860008
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-> @@ -170,17 +187,52 @@ module.exports = async ({ github, context, core, dry }) => {
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -97,29 +96,61 @@ async function handleReviewers({
 > [...]
->        (r) =>
-> -        r.user &&
-> -        !r.user.login.endsWith('[bot]') &&
-> -        r.user.type !== 'Bot' &&
-> +        // The `... on User` makes it such that .login only exists for users,
-> +        // but we still need to filter the others out.
-> +        // Accounts could be deleted as well, so don't count them.
-> +        r.user.login &&
+> +    .difference(teams_reached)
+> +  log(
+> +    'reviewers - non_requested_team_reviewers',
+> +    Array.from(non_requested_team_reviewers).join(', '),
+> +  )
+>  
+> -  if (non_requested_reviewers.size === 0) {
+> +  if (non_requested_reviewers.size && non_requested_team_reviewers.size === 0) {
 
-Do we need to check `r.user` is istelf truthy before attempting to access `.login` and `.id`?
+I don't quite follow this.
 
-E.g.
+This if-branch logs "has reviewer changes: false (skipped)" and then skips requesting any reviews. Shouldn't the condition be:
+
+
 ```suggestion
-        r.user &&
-        r.user.login &&
+  if (non_requested_reviewers.size + non_requested_team_reviewers.size === 0) {
 ```
 
-Or is the result guaranteed to have `user` as a non-null non-missing object?
+?
+
+As it stands, it will post the "skipped" log only when `non_requested_reviewers` is _non_-empty and `non_requested_team_reviewers` _is_ empty.
