@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmlhint: 1.7.1 -> 1.8.0
-Date: Thu, 15 Jan 2026 01:33:11 +0000
-Message-ID: <464831.merged.1768440791@nixpkgs.nixlore.dev>
-In-Reply-To: <464831@nixpkgs.nixlore.dev>
-References: <464831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: 72 -> 73
+Date: Thu, 15 Jan 2026 01:36:06 +0000
+Message-ID: <464652.merged.1768440966@nixpkgs.nixlore.dev>
+In-Reply-To: <464652@nixpkgs.nixlore.dev>
+References: <464652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464831
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464652
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6248c8d5ee6d919f3b1ecb7f17cc3d3f9ef534d7.
+Merged into master as 9e388b4d38047edb9380c7459b0de6cc3940fd85.
