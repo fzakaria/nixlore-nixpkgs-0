@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topicctl: 2.0.0 -> 2.0.1
-Date: Thu, 15 Jan 2026 18:59:40 +0000
-Message-ID: <480449.patch.7f07c4157b65@nixpkgs.nixlore.dev>
-In-Reply-To: <480449@nixpkgs.nixlore.dev>
-References: <480449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.7.10 -> 0.8.2
+Date: Thu, 15 Jan 2026 19:00:23 +0000
+Message-ID: <480138.c3756399439@nixpkgs.nixlore.dev>
+In-Reply-To: <480138@nixpkgs.nixlore.dev>
+References: <480138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480449/commits/7f07c4157b65cdc6283fdb06a630e26be158777a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480138#issuecomment-3756399439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topicctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@pilz0 wants to merge this PR.
 
-diff --git a/pkgs/by-name/to/topicctl/package.nix b/pkgs/by-name/to/topicctl/package.nix
-index a11fa855328e..6c6268d6db5b 100644
---- a/pkgs/by-name/to/topicctl/package.nix
-+++ b/pkgs/by-name/to/topicctl/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "topicctl";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "segmentio";
-     repo = "topicctl";
-     rev = "v${version}";
--    sha256 = "sha256-48s15CF6prLoaZjJ77bXNM0Y8ZkFlDTEJUb+DtnbwZY=";
-+    sha256 = "sha256-i7Gu7bk7J8+kG6gWpB+8hyIQs7B3TNQmYvLyQQ0ZGtc=";
-   };
- 
--  vendorHash = "sha256-ltvWWB0Y5arPV8o3bSYHcDf1ZSRRCrPriXklShj/fjo=";
-+  vendorHash = "sha256-aoFMYgyZnXmPg3fjwydGm85WKcT+Jez07a4JX1o3Mmo=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${version}"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: pilz0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pilz0 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
