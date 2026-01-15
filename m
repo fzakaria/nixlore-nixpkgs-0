@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pygmt: 0.17.0 -> 0.18.0
+Subject: Re: [PATCH 0/1] spatialite-tools: add -lm to fix build with GCC 15
 Date: Thu, 15 Jan 2026 13:47:41 +0000
-Message-ID: <480248.merged.1768484861@nixpkgs.nixlore.dev>
-In-Reply-To: <480248@nixpkgs.nixlore.dev>
-References: <480248@nixpkgs.nixlore.dev>
+Message-ID: <480305.merged.1768484861@nixpkgs.nixlore.dev>
+In-Reply-To: <480305@nixpkgs.nixlore.dev>
+References: <480305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480305
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5088525d21f29f450af4549e6d864a4b5b09bf50.
+Merged into master as c2c553393d2b2a9b63c9d24cb0d71ed5509a2ad5.
