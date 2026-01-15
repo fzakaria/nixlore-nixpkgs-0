@@ -1,15 +1,15 @@
 From: "FrostCoreAlt" <FrostCoreAlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_[Backport_release-25.11]_weechatScripts.wee-sla?= =?utf-8?q?ck:_2.11.0_->_2.11.0-u=E2=80=A6?=
-Date: Thu, 15 Jan 2026 15:34:34 +0000
-Message-ID: <480399.patch.35588f29848c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_020/100]_[Backport_release-25.11]_nixfmt:_1.1.0_?= =?utf-8?q?=E2=86=92_1.2.0_(#478392)?=
+Date: Thu, 15 Jan 2026 15:34:35 +0000
+Message-ID: <480399.patch.d8e1312e15b8@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/35588f29848c57ea8ac86699278d2a410dab0adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/d8e1312e15b8eb3ad24a95093b363d7171133d37
 X-GitHub-Login: FrostCoreAlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 35588f29848c57ea8ac86699278d2a410dab0adb is a merge and has no patch of its own.]
+[nixlore: commit d8e1312e15b8eb3ad24a95093b363d7171133d37 is a merge and has no patch of its own.]
