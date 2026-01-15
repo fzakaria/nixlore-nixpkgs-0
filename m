@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsNoGuiHook: fix cross usage for networkd-dispatcher
-Date: Tue, 13 Jan 2026 14:36:49 +0000
-Message-ID: <472023.rc2686707823@nixpkgs.nixlore.dev>
-In-Reply-To: <472023.rc2636879221@nixpkgs.nixlore.dev>
-References: <472023@nixpkgs.nixlore.dev> <472023.rc2636879221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.2.3 -> 2.2.4
+Date: Thu, 15 Jan 2026 00:54:11 +0000
+Message-ID: <471921.merged.1768438451@nixpkgs.nixlore.dev>
+In-Reply-To: <471921@nixpkgs.nixlore.dev>
+References: <471921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472023#discussion_r2686707823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471921
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -918,7 +918,7 @@ with pkgs;
->    };
->  
->    wrapGAppsNoGuiHook = callPackage ../build-support/setup-hooks/wrap-gapps-hook {
-> -    makeWrapper = makeBinaryWrapper;
-> +    makeWrapper = buildPackages.makeBinaryWrapper;
-
-Maybe I mixed some things up while testing this. I don't know anymore. The change got already reverted and I leave it at that for now.
+Merged into master as 0cab71e07342e19edd0355a188561852db522c81.
