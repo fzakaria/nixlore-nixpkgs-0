@@ -1,36 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: fix configure invocation on hostCpuOnly
-Date: Thu, 15 Jan 2026 09:26:58 +0000
-Message-ID: <480309.patch.40c9a9e0aa8c@nixpkgs.nixlore.dev>
-In-Reply-To: <480309@nixpkgs.nixlore.dev>
-References: <480309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luarenamer: init at 5.10.1; shoko: add plugin test
+Date: Thu, 15 Jan 2026 09:28:21 +0000
+Message-ID: <480095.rc2693623748@nixpkgs.nixlore.dev>
+In-Reply-To: <480095.rc2692282924@nixpkgs.nixlore.dev>
+References: <480095@nixpkgs.nixlore.dev> <480095.rc2692282924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480309/commits/40c9a9e0aa8c1b0a9c3fbe3f225aba3b9ac4bf6e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480095#discussion_r2693623748
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was abusing enableFeature to do "--enable-targets=all",
-which is already icky, but it also resulted in "--disable-targets=all",
-which is not a real option.
----
- pkgs/by-name/gd/gdb/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/lu/luarenamer/package.nix b/pkgs/by-name/lu/luarenamer/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    owner = "Mik1ll";
+> +    repo = "LuaRenamer";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-ZN7o9q3APgc7vL+IRpk6Phd0Btpzyqdp53aoGp6sA8o=";
+> +  };
+> +
+> +  patches = [
+> +    ./nozip.patch
 
-diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
-index 8c2aa60df23b..777e90734052 100644
---- a/pkgs/by-name/gd/gdb/package.nix
-+++ b/pkgs/by-name/gd/gdb/package.nix
-@@ -181,7 +181,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (withFeatureAs true "auto-load-safe-path" (builtins.concatStringsSep ":" safePaths))
-     (withFeature enableDebuginfod "debuginfod")
-     (enableFeature (!stdenv.hostPlatform.isMusl) "nls")
--    (enableFeature (!hostCpuOnly) "targets=all")
-+  ]
-+  ++ optional (!hostCpuOnly) "--enable-targets=all"
-+  ++ [
-     (enableFeature (!stdenv.hostPlatform.isStatic) "inprocess-agent")
-   ]
-   # Workaround for Apple Silicon, "--target" must be "faked", see eg: https://github.com/Homebrew/homebrew-core/pull/209753
+Unfortunately there is no way to disable `csproj` targets using command line flags. It seems rather common for patches to remove them entirely here in nixpkgs
