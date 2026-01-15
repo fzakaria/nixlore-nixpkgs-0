@@ -1,21 +1,15 @@
-From: "rajil" <rajil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: livekit: Support for turn_server credentials
-Date: Thu, 15 Jan 2026 00:45:50 +0000
-Message-ID: <480214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 1.14.12 -> 1.14.14
+Date: Thu, 15 Jan 2026 00:46:58 +0000
+Message-ID: <480182.merged.1768438018@nixpkgs.nixlore.dev>
+In-Reply-To: <480182@nixpkgs.nixlore.dev>
+References: <480182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480214
-X-GitHub-Login: rajil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Livekit allows the setup of turn_servers as defined [here](https://github.com/livekit/livekit/blob/541a7d6c5bc20078ef664f068757511d654a356c/config-sample.yaml#L85). Unfortunately, there is no way to specify it using a file. This makes it impossible to use Sops to store the TURN secret.
-
-However livekit does allow the config to be specified using the environment variable LIVEKIT_CONFIG, https://docs.livekit.io/transport/self-hosting/deployment/#configuration
-I am wondering whether it is possible to update the package to use this way of passing the config.
-
-@mgdelacroix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/480214
+Merged into master as ca4a8e8ea806851b73180a2fd98d0f84f8d836db.
