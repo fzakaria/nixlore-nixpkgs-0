@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.565 -> 1.0.581
-Date: Thu, 15 Jan 2026 18:19:04 +0000
-Message-ID: <479912.c3756253335@nixpkgs.nixlore.dev>
-In-Reply-To: <479912@nixpkgs.nixlore.dev>
-References: <479912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: fix fallback to default X11 cursor
+Date: Thu, 15 Jan 2026 18:20:28 +0000
+Message-ID: <479767.c3756258181@nixpkgs.nixlore.dev>
+In-Reply-To: <479767@nixpkgs.nixlore.dev>
+References: <479767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479912#issuecomment-3756253335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#issuecomment-3756258181
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob wants to merge this PR.
+nixpkgs-review-gha still fails, so the memory requirements really seem to be higher. I don't have the time at the moment to directly compare before and after. 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: malob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: malob is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It would be great if we could fix this, since this will probably also prevent the update scripts of the `oss` packages from running and make reviewing IDE updates harder, but I'd still rather merge this to fix the cursor and scaling issues.
