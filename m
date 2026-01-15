@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/99] jj-pre-push: 0.4.0 -> 0.4.4
-Date: Thu, 15 Jan 2026 23:04:08 +0000
-Message-ID: <480510.patch.86cb60e7900a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/99] pkarr: 5.0.2 -> 5.0.5
+Date: Thu, 15 Jan 2026 23:04:09 +0000
+Message-ID: <480510.patch.d8527b960e19@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/86cb60e7900a74389253877c9cd843c915d07c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/d8527b960e1920c843a79700a90f383841efc3b7
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jj/jj-pre-push/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pk/pkarr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-index d5c7ac94e86d..f7e4da042458 100644
---- a/pkgs/by-name/jj/jj-pre-push/package.nix
-+++ b/pkgs/by-name/jj/jj-pre-push/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "jj-pre-push";
--  version = "0.4.0";
-+  version = "0.4.4";
-   pyproject = true;
+diff --git a/pkgs/by-name/pk/pkarr/package.nix b/pkgs/by-name/pk/pkarr/package.nix
+index f1a4cf3686a5..8a34a205be28 100644
+--- a/pkgs/by-name/pk/pkarr/package.nix
++++ b/pkgs/by-name/pk/pkarr/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pkarr";
+-  version = "5.0.2";
++  version = "5.0.5";
  
    src = fetchFromGitHub {
-     owner = "acarapetis";
-     repo = "jj-pre-push";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LULCTpsxTflqWm5ZVFHbnTI/2+4xI9MX4kbAtYzBIAI=";
-+    hash = "sha256-TekLYlx2b+gcf0UzLOqWv2VtwS6etE/uPBQwc99z1Lw=";
+     owner = "pubky";
+     repo = "pkarr";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Sh7ly4jmW7XTizsxGV/iDsWjbhxEEall+dUNkEtYahc=";
++    hash = "sha256-R8wUUWBPgXdQM9CwZS1lxyEC0YQaS5HU6dwKiCmQOaM=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-ikLXNXnU3ysZrB6pcZcusOziBlYM9fCaFvWM6CKe9Zg=";
++  cargoHash = "sha256-pUO+wIWLdSZSRGi/pAVE6+CB5gMG5jBvVXJ7g8WMb40=";
+ 
+   meta = {
+     description = "Public Key Addressable Resource Records (sovereign TLDs) ";
