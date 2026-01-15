@@ -1,51 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zstg" <zstg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.tagoio-sdk: migrate to finalAttrs
-Date: Thu, 15 Jan 2026 07:29:55 +0000
-Message-ID: <480274.patch.ff0b83e18082@nixpkgs.nixlore.dev>
-In-Reply-To: <480274@nixpkgs.nixlore.dev>
-References: <480274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsPackages.opencode: init at 0.0.1
+Date: Thu, 15 Jan 2026 07:32:43 +0000
+Message-ID: <480269.c3753247435@nixpkgs.nixlore.dev>
+In-Reply-To: <480269@nixpkgs.nixlore.dev>
+References: <480269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480274/commits/ff0b83e1808242fc774d20448fca8b50c6219bba
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480269#issuecomment-3753247435
+X-GitHub-Login: zstg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tagoio-sdk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> So they do have a plan for MELPA. In that case, I think it is better to follow upstream author's decision. BTW, in case you do not know, when a package is published to MELPA, it will "soon" be included in Nixpkgs automatically.
+> 
+> Maybe you can contact upstream author to let this package be published sooner.
 
-diff --git a/pkgs/development/python-modules/tagoio-sdk/default.nix b/pkgs/development/python-modules/tagoio-sdk/default.nix
-index a25657e58653..d110c7971dbe 100644
---- a/pkgs/development/python-modules/tagoio-sdk/default.nix
-+++ b/pkgs/development/python-modules/tagoio-sdk/default.nix
-@@ -13,7 +13,7 @@
-   sseclient-py,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tagoio-sdk";
-   version = "5.1.1";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "tago-io";
-     repo = "sdk-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-1sPwwRgMGcT8ZCKkc6nt1XAjz4frw6guVbDN+Ydaa94=";
-   };
- 
-@@ -48,8 +48,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for interacting with Tago.io";
-     homepage = "https://github.com/tago-io/sdk-python";
--    changelog = "https://github.com/tago-io/sdk-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/tago-io/sdk-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+My bad. I will contact the author and request the same. Thanks.
