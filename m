@@ -1,30 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma6: fix xdg-mime
-Date: Thu, 15 Jan 2026 12:53:07 +0000
-Message-ID: <480361.patch.b91d7a6c3d94@nixpkgs.nixlore.dev>
-In-Reply-To: <480361@nixpkgs.nixlore.dev>
-References: <480361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/pinned:update
+Date: Thu, 15 Jan 2026 12:55:38 +0000
+Message-ID: <480141.c3754645430@nixpkgs.nixlore.dev>
+In-Reply-To: <480141@nixpkgs.nixlore.dev>
+References: <480141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480361/commits/b91d7a6c3d944784fd7b8000b0754ab4a3f96547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#issuecomment-3754645430
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktop-managers/plasma6.nix | 1 +
- 1 file changed, 1 insertion(+)
+Eval report LGTM: https://github.com/NixOS/nixpkgs/actions/runs/21031311391?pr=480141#summary-60468411383
 
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index f166fced35e1..4bb3a2b97a14 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -168,6 +168,7 @@ in
-           ffmpegthumbs
-           krdp
-           kconfig # required for xdg-terminal from xdg-utils
-+          qtbase # for qtpaths which is required for xdg-mime from xdg-utils
-         ]
-         ++ lib.optionals config.hardware.sensor.iio.enable [
-           # This is required for autorotation in Plasma 6
+The last update (https://github.com/NixOS/nixpkgs/pull/464869) showed [slightly faster numbers](https://github.com/NixOS/nixpkgs/actions/runs/19665680223/attempts/1#summary-56323267867), implying Nixpkgs itself has grown slower in the last two months, although GHA's performance at the time is also a variable when comparing against the last bump.
+
+The real purpose of the report is to compare how different versions of nix handle the _current_ evaluation. In this regard, we can see `nixVersions.git` and `nixVersions.nix_2_32` in the lead for linux, although `nixVersions.nix_2_31` is slightly faster on darwin. Recent lix versions have comparable performance, except on x86_64-linux.
