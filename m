@@ -1,40 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secretspec: 0.5.1 -> 0.6.1
-Date: Thu, 15 Jan 2026 18:12:46 +0000
-Message-ID: <480439.patch.e85fa41e716f@nixpkgs.nixlore.dev>
-In-Reply-To: <480439@nixpkgs.nixlore.dev>
-References: <480439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2123.4.1 -> 2124
+Date: Thu, 15 Jan 2026 18:13:45 +0000
+Message-ID: <480378.c3756228204@nixpkgs.nixlore.dev>
+In-Reply-To: <480378@nixpkgs.nixlore.dev>
+References: <480378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480439/commits/e85fa41e716f53994ece16c7638ee1bd7a39dc83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480378#issuecomment-3756228204
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/secretspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/secretspec/package.nix b/pkgs/by-name/se/secretspec/package.nix
-index 3b0f2b279223..3c4ed11d30b0 100644
---- a/pkgs/by-name/se/secretspec/package.nix
-+++ b/pkgs/by-name/se/secretspec/package.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "secretspec";
--  version = "0.5.1";
-+  version = "0.6.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-hrjR+4XrvmgnO1EsHNFq9FoBkK2rgJLpAbz4rOnRLHw=";
-+    hash = "sha256-OBIIKoF0WDkLQDVmEQJ8+EyVhFCq1dESgIbAVfNuyBU=";
-   };
- 
--  cargoHash = "sha256-fbxMKz2fIFnqJ0BM5pyYoVrC06ymmBrvTatItfM82po=";
-+  cargoHash = "sha256-y6ayj6FcqZI9VR6bXIKdDKrJTFDxF49ZFXXPnWLG6tQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dbus ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480378`
+Commit: [`500cef1039b32b30b1f13e4522fc466fc0081c6d`](https://github.com/NixOS/nixpkgs/commit/500cef1039b32b30b1f13e4522fc466fc0081c6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/500cef1039b32b30b1f13e4522fc466fc0081c6d..pull/480378/head))
+Merge: [`7da5d52ffb051faff383d0af770d867131dc5cfa`](https://github.com/NixOS/nixpkgs/commit/7da5d52ffb051faff383d0af770d867131dc5cfa)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/21040918125
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- azahar
+
+---
+
+Error logs: `x86_64-darwin`
+
+azahar
+<pre>
+    Qt6::GuiPrivate
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+-- Generating done (8.4s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    QT_OPTIONAL_TOOLS_PATH
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- azahar
+
+---
+
+Error logs: `aarch64-darwin`
+
+azahar
+<pre>
+    Qt6::GuiPrivate
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+-- Generating done (1.1s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    QT_OPTIONAL_TOOLS_PATH
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.</pre>
