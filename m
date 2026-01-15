@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/cgit: make checkExportOkFiles not nullable again
-Date: Thu, 15 Jan 2026 09:40:08 +0000
-Message-ID: <480202.merged.1768470008@nixpkgs.nixlore.dev>
-In-Reply-To: <480202@nixpkgs.nixlore.dev>
-References: <480202@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.python-etcd
+Date: Thu, 15 Jan 2026 09:41:20 +0000
+Message-ID: <480064.c3753795716@nixpkgs.nixlore.dev>
+In-Reply-To: <480064@nixpkgs.nixlore.dev>
+References: <480064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480202
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480064#issuecomment-3753795716
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as cb3f529d4d16f90470571faef5a146394cea6100.
+It fails for us as well. I'll raise a PR to move etcd into `optional-dependencies` which should partially mitigate this issue (at least for folks who don't use it).
