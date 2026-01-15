@@ -1,34 +1,17 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] markdownlint-cli2: add anthonyroussel to maintainers
-Date: Thu, 15 Jan 2026 18:43:44 +0000
-Message-ID: <480446.patch.51dbb7b79ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <480446@nixpkgs.nixlore.dev>
-References: <480446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2123.4.1 -> 2124
+Date: Thu, 15 Jan 2026 18:45:06 +0000
+Message-ID: <480378.c3756349594@nixpkgs.nixlore.dev>
+In-Reply-To: <480378@nixpkgs.nixlore.dev>
+References: <480378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480446/commits/51dbb7b79ae60ab3e25fbe62064d5a21c390593a
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480378#issuecomment-3756349594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/markdownlint-cli2/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ma/markdownlint-cli2/package.nix b/pkgs/by-name/ma/markdownlint-cli2/package.nix
-index 3c4bbda2e511..8ff98716372c 100644
---- a/pkgs/by-name/ma/markdownlint-cli2/package.nix
-+++ b/pkgs/by-name/ma/markdownlint-cli2/package.nix
-@@ -43,7 +43,10 @@ buildNpmPackage rec {
-     description = "Fast, flexible, configuration-based command-line interface for linting Markdown/CommonMark files with the markdownlint library";
-     homepage = "https://github.com/DavidAnson/markdownlint-cli2";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ natsukium ];
-+    maintainers = with lib.maintainers; [
-+      anthonyroussel
-+      natsukium
-+    ];
-     mainProgram = "markdownlint-cli2";
-   };
- }
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6278
