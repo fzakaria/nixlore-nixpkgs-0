@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 2.1.1 -> 2.1.2
-Date: Thu, 15 Jan 2026 13:59:08 +0000
-Message-ID: <480367.c3755019501@nixpkgs.nixlore.dev>
-In-Reply-To: <480367@nixpkgs.nixlore.dev>
-References: <480367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.switchbot-api: 2.9.0 -> 2.10.0
+Date: Thu, 15 Jan 2026 14:00:26 +0000
+Message-ID: <480352.c3755026772@nixpkgs.nixlore.dev>
+In-Reply-To: <480352@nixpkgs.nixlore.dev>
+References: <480352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480367#issuecomment-3755019501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480352#issuecomment-3755026772
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 480367`
-Commit: `c964b70e145289c6fa05b6b4d1dc2065394d7671`
+Command: `nixpkgs-review pr 480352`
+Commit: `fee53cac557e4cdf365deb6fcef00c36cdfbc9ce`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 5 packages built:
 
-- home-assistant-custom-components.homematicip_local
-- python313Packages.aiohomematic
-- python313Packages.aiohomematic-test-support
-- python313Packages.aiohomematic-test-support.dist
-- python313Packages.aiohomematic.dist
-- python314Packages.aiohomematic
-- python314Packages.aiohomematic-test-support
-- python314Packages.aiohomematic-test-support.dist
-- python314Packages.aiohomematic.dist
+- home-assistant-component-tests.switchbot_cloud
+- python313Packages.switchbot-api
+- python313Packages.switchbot-api.dist
+- python314Packages.switchbot-api
+- python314Packages.switchbot-api.dist
