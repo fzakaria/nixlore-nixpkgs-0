@@ -1,31 +1,55 @@
-From: "JeffDess" <JeffDess@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openconnect: add update script
-Date: Thu, 15 Jan 2026 23:50:23 +0000
-Message-ID: <480375.rc2696371160@nixpkgs.nixlore.dev>
-In-Reply-To: <480375.rc2696040269@nixpkgs.nixlore.dev>
-References: <480375@nixpkgs.nixlore.dev> <480375.rc2696040269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nofi: drop
+Date: Thu, 15 Jan 2026 23:50:36 +0000
+Message-ID: <480525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480375#discussion_r2696371160
-X-GitHub-Login: JeffDess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480525
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
-> @@ -55,13 +60,18 @@ stdenv.mkDerivation {
->      autoreconfHook
->    ];
->  
-> +  passthru.updateScript = unstableGitUpdater {
-> +    tagPrefix = "v";
-> +  };
+Archived upstream, see https://github.com/ellsclytn/nofi/
 
-I've tried that first but it does not get the version right. Openconnect repo [has one release](https://gitlab.com/openconnect/openconnect/-/releases) (`v8.10`) and last tag is `v9.12`. `nix-update-scripts` always update like this: 
+## Things done
 
-```diff
-- 9.12-unstable-2025-11-03
-+ 8.10-unstable-2025-11-03
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-`unstableGitUpdater` gets it right and I don't find the extra args to make the former behave. It is worth investigating?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480525
+base-commit: c99ddc6adf1b50bcebc1e21dcc2a637c1d2af344
