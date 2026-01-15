@@ -1,31 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rajil" <rajil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 1.14.12 -> 1.14.14
-Date: Thu, 15 Jan 2026 00:41:27 +0000
-Message-ID: <480182.c3752344498@nixpkgs.nixlore.dev>
-In-Reply-To: <480182@nixpkgs.nixlore.dev>
-References: <480182@nixpkgs.nixlore.dev>
+Subject: livekit: Support for turn_server credentials
+Date: Thu, 15 Jan 2026 00:45:50 +0000
+Message-ID: <480214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480182#issuecomment-3752344498
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480214
+X-GitHub-Login: rajil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+Livekit allows the setup of turn_servers as defined [here](https://github.com/livekit/livekit/blob/541a7d6c5bc20078ef664f068757511d654a356c/config-sample.yaml#L85). Unfortunately, there is no way to specify it using a file. This makes it impossible to use Sops to store the TURN secret.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+However livekit does allow the config to be specified using the environment variable LIVEKIT_CONFIG, https://docs.livekit.io/transport/self-hosting/deployment/#configuration
+I am wondering whether it is possible to update the package to use this way of passing the config.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+@mgdelacroix
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480214
