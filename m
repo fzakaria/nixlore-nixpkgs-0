@@ -1,77 +1,65 @@
-From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
+From: "anglesideangle" <anglesideangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] popura: Drop package
-Date: Thu, 15 Jan 2026 10:30:03 +0000
-Message-ID: <480330.patch.0d9702ca96f2@nixpkgs.nixlore.dev>
-In-Reply-To: <480330@nixpkgs.nixlore.dev>
-References: <480330@nixpkgs.nixlore.dev>
+Subject: Generic nixos/repart-verity options
+Date: Thu, 15 Jan 2026 10:31:18 +0000
+Message-ID: <480331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480330/commits/0d9702ca96f253469d5148b0acd9f6fb15e2a362
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480331
+X-GitHub-Login: anglesideangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is abandoned upstream and only supports old Yggdrasil version.
----
- pkgs/by-name/po/popura/package.nix | 38 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/by-name/po/popura/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/po/popura/package.nix b/pkgs/by-name/po/popura/package.nix
-deleted file mode 100644
-index 8a16a6244949..000000000000
---- a/pkgs/by-name/po/popura/package.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--}:
--
--buildGoModule rec {
--  pname = "popura";
--  version = "0.4.6";
--
--  src = fetchFromGitHub {
--    owner = "popura-network";
--    repo = "popura";
--    rev = "v${version}";
--    hash = "sha256-iCu6/vD4vgn7aGdwK+OB8ib/QwUwoFuxDUs7vqbTZQc=";
--  };
--
--  vendorHash = "sha256-9lQC35yt1S2uch3qgwNfa/1FHy+Qi1D5Jo7DWNMgU9w=";
--
--  ldflags =
--    let
--      pkgSrc = "github.com/yggdrasil-network/yggdrasil-go/src/version";
--    in
--    [
--      "-s"
--      "-w"
--      "-X=${pkgSrc}.buildName=yggdrasil"
--      "-X=${pkgSrc}.buildVersion=${version}"
--    ];
--
--  meta = {
--    description = "Alternative Yggdrasil network client";
--    homepage = "https://github.com/popura-network/popura";
--    license = lib.licenses.lgpl3Only;
--    maintainers = [ ];
--    mainProgram = "yggdrasil";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 983b957f5d2c..9a2481a025d0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1368,6 +1368,7 @@ mapAliases {
-   polipo = throw "'polipo' has been removed as it is unmaintained upstream"; # Added 2025-05-18
-   polypane = throw "'polypane' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-06-25
-   poppler_utils = throw "'poppler_utils' has been renamed to/replaced by 'poppler-utils'"; # Converted to throw 2025-10-27
-+  popura = throw "'popura' is abandoned upstream and in nixpkgs and has been removed"; # Added 2026-01-15
-   posterazor = throw "posterazor was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
-   postgis = throw "'postgis' has been removed. Use 'postgresqlPackages.postgis' instead."; # Added 2025-07-19
-   postgres-lsp = warnAlias "'postgres-lsp' has been renamed to 'postgres-language-server'" postgres-language-server; # Added 2025-10-28
+- Unstable (26.05)
+
+### Describe the proposed module
+
+There currently exists `repart.verityStore` options provided by `nixos/modules/image/repart-verity-store.nix` that are intended for configuring dm-verity with systemd-repart images. It seems there is also ongoing work in #431027 to replace the use of `systemd-veritysetup-generator` with `nix-store-veritysetup-generator`.
+
+Currently, the `repart.verityStore` option is the only supported way to set up dm-verity for an appliance system without plumbing/vendoring the 3 stage intermediate image -> uki -> finalImage part yourself. It would be useful if there was a way of exposing this logic without it being tied to mounting an immutable /nix/store partition. For example, the case I ran into this was with an immutable instead of tmpfs root partition that contains the nix store:
+
+```nix
+image.repart.partitions = {
+  store = {
+    storePaths = [ config.system.build.toplevel ];
+    nixStorePrefix = "/nix/store";
+    repartConfig.Format = "erofs";
+  };
+};
+```
+
+In this case, it would be useful to run `systemd-veritysetup-generator` and configure the kernel command line args to work with a roothash, instead of the usrhash `/usr/nix/store` hack that `repart-verity-store` currently uses.
+
+What is the best way to go about solving this? One possible interface for this would just be two mutually exclusive repart modules (`repart.verityStore` and `repart.verityRoot`) that share building logic, but use `systemd-veritysetup-generator` and `nix-store-veritysetup-generator`, respectively? I can't really think of other configurations that would be valid on an image based nixos system, but perhaps there's a better approach?
+
+### Additional context
+
+Although I haven't contributed to nixpkgs before, I am willing to implement and maintain anything that is needed. This issue is mainly for feedback, since I don't know how to approach this or what would be accepted.
+
+### Notify maintainers
+
+@nikstur
+@WilliButz 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480331
