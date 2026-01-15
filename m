@@ -1,19 +1,17 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: 0.8.0 -> 0.8.1
-Date: Thu, 15 Jan 2026 21:30:47 +0000
-Message-ID: <480481.c3756964571@nixpkgs.nixlore.dev>
-In-Reply-To: <480481@nixpkgs.nixlore.dev>
-References: <480481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-parallel: 0.7.0 -> 0.8.0
+Date: Thu, 15 Jan 2026 21:31:08 +0000
+Message-ID: <480289.r3667667429@nixpkgs.nixlore.dev>
+In-Reply-To: <480289@nixpkgs.nixlore.dev>
+References: <480289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480481#issuecomment-3756964571
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480289#pullrequestreview-3667667429
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fk29g I'm pretty sure you gotta add yourself to the maintainers list
-> via a separate commit on this PR
+Approved.
 
-I didn't think that was necessary for a single version bump patch, but
-I'm happy to help maintain this anyway, so sure :)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
