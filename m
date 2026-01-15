@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask-cli: 0.12.0 -> 0.12.1
-Date: Thu, 15 Jan 2026 15:14:18 +0000
-Message-ID: <480385.merged.1768490058@nixpkgs.nixlore.dev>
-In-Reply-To: <480385@nixpkgs.nixlore.dev>
-References: <480385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: rewrite
+Date: Thu, 15 Jan 2026 15:16:36 +0000
+Message-ID: <480103.c3755358747@nixpkgs.nixlore.dev>
+In-Reply-To: <480103@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3755358747
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c23ef8bf34191f29bf7ec6000b05a417cefb41c8.
+> Note: Publishing standalone libtensorflow packages was dropped in [TensorFlow 2.19.0](https://github.com/tensorflow/tensorflow/releases/tag/v2.19.0), so the binary version used in this package is the latest one.
+
+To me this is a blocker for reintroducing libtensorflow-bin in that way.
