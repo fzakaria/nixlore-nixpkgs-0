@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hextazy: 0.8.3 -> 0.8.4
-Date: Thu, 15 Jan 2026 21:14:12 +0000
-Message-ID: <480222.merged.1768511652@nixpkgs.nixlore.dev>
-In-Reply-To: <480222@nixpkgs.nixlore.dev>
-References: <480222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.5.16 -> 3.5.17
+Date: Thu, 15 Jan 2026 21:14:19 +0000
+Message-ID: <480351.c3756892705@nixpkgs.nixlore.dev>
+In-Reply-To: <480351@nixpkgs.nixlore.dev>
+References: <480351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480222
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480351#issuecomment-3756892705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5f7029cb2184449f4545e9945aaff0490f5de3e.
+@surfaceflinger wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: surfaceflinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: surfaceflinger is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
