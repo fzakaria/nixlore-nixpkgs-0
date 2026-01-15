@@ -1,38 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.datalad: 1.2.3 -> 1.3.0; fixes, adopt
-Date: Thu, 15 Jan 2026 21:55:52 +0000
-Message-ID: <480476.c3757066616@nixpkgs.nixlore.dev>
-In-Reply-To: <480476@nixpkgs.nixlore.dev>
-References: <480476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lunatask: 2.1.19 -> 2.1.20
+Date: Thu, 15 Jan 2026 21:57:18 +0000
+Message-ID: <480384.merged.1768514238@nixpkgs.nixlore.dev>
+In-Reply-To: <480384@nixpkgs.nixlore.dev>
+References: <480384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480476#issuecomment-3757066616
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480384
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480476`
-Commit: `75f64b9777b9dd603e3203b2d6f931f13200f5cf`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- datalad (python313Packages.datalad)
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- datalad.dist (python313Packages.datalad.dist)
-- python313Packages.datalad-next
-- python313Packages.datalad-next.dist
-- python314Packages.datalad
-- python314Packages.datalad-gooey
-- python314Packages.datalad-gooey.dist
-- python314Packages.datalad-next
-- python314Packages.datalad-next.dist
-- python314Packages.datalad.dist
+Merged into release-25.11 as 2ce385a8d6ef9a234d588c3e1ee84c4dde820435.
