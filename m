@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdk8s-cli: 2.203.15 -> 2.203.16
-Date: Thu, 15 Jan 2026 04:25:56 +0000
-Message-ID: <480249.patch.430b4d55823e@nixpkgs.nixlore.dev>
-In-Reply-To: <480249@nixpkgs.nixlore.dev>
-References: <480249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ants: 2.6.4 -> 2.6.5
+Date: Thu, 15 Jan 2026 04:27:16 +0000
+Message-ID: <480169.c3752856168@nixpkgs.nixlore.dev>
+In-Reply-To: <480169@nixpkgs.nixlore.dev>
+References: <480169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480249/commits/430b4d55823ec68991a48723e091e8f9ffe965a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480169#issuecomment-3752856168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdk8s-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@bcdarwin wants to merge this PR.
 
-diff --git a/pkgs/by-name/cd/cdk8s-cli/package.nix b/pkgs/by-name/cd/cdk8s-cli/package.nix
-index 87b3ddf9b65d..4532115e199b 100644
---- a/pkgs/by-name/cd/cdk8s-cli/package.nix
-+++ b/pkgs/by-name/cd/cdk8s-cli/package.nix
-@@ -12,18 +12,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cdk8s-cli";
--  version = "2.203.15";
-+  version = "2.203.16";
- 
-   src = fetchFromGitHub {
-     owner = "cdk8s-team";
-     repo = "cdk8s-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vhTvRsKEzh/m5zoGBXi2sR43pkYTf8WyZ8bN1Eo0o38=";
-+    hash = "sha256-PLdB0f7CMuvArlLfY+7G9UUUTURtiy/nHcgiSZoW01c=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-32Ssu4NTY7JWnTiJASYW0j3fKF2jgKSQRqZluH220+4=";
-+    hash = "sha256-GBkgzzkw5h2eajuIYO3gazDLoYYqc8Bx5NjWs8jVbaM=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: bcdarwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bcdarwin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
