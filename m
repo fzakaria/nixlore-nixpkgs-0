@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frigate: migrate from tensorflow to ai-edge-litert
-Date: Thu, 15 Jan 2026 02:25:11 +0000
-Message-ID: <480163.rc2692736944@nixpkgs.nixlore.dev>
-In-Reply-To: <480163.patch.6259a4d1da7d@nixpkgs.nixlore.dev>
-References: <480163@nixpkgs.nixlore.dev> <480163.patch.6259a4d1da7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha: 1.14.12 -> 1.14.14
+Date: Thu, 15 Jan 2026 02:26:29 +0000
+Message-ID: <480234.r3663659551@nixpkgs.nixlore.dev>
+In-Reply-To: <480234@nixpkgs.nixlore.dev>
+References: <480234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480163#discussion_r2692736944
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480234#pullrequestreview-3663659551
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ai-edge-litert/default.nix b/pkgs/development/python-modules/ai-edge-litert/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +  # optional-dependencies
-> +  lark,
-> +  ml-dtypes
-> +}:
-> +
-> +let
-> +  release = builtins.fromJSON (builtins.readFile ./releases.json);
+Approved.
 
-release.json
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
