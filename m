@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10: 10.26.1 -> 10.28.0
-Date: Thu, 15 Jan 2026 08:02:44 +0000
-Message-ID: <473587.c3753355293@nixpkgs.nixlore.dev>
-In-Reply-To: <473587@nixpkgs.nixlore.dev>
-References: <473587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: use tags instead of rev, remove unnecessary string interpolation
+Date: Thu, 15 Jan 2026 18:04:49 +0000
+Message-ID: <473846.c3756187874@nixpkgs.nixlore.dev>
+In-Reply-To: <473846@nixpkgs.nixlore.dev>
+References: <473846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473587#issuecomment-3753355293
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846#issuecomment-3756187874
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #480282
+Looking for a haskell person to look at https://github.com/NixOS/nixpkgs/pull/473846/commits/ee66ab3d6e5a54e42d4cf58133cc24788b5b7f33 maybe @wolfgangwalther
