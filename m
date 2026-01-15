@@ -1,24 +1,120 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] radicle-node: 1.5.0 -> 1.6.0, refactor package tests
-Date: Thu, 15 Jan 2026 15:53:16 +0000
-Message-ID: <480403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radicle-node: refactor package tests
+Date: Thu, 15 Jan 2026 15:53:17 +0000
+Message-ID: <480403.patch.7e49ab13bbea@nixpkgs.nixlore.dev>
+In-Reply-To: <480403@nixpkgs.nixlore.dev>
+References: <480403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480403/commits/7e49ab13bbeaccfe1bade96bdeb124cb53eafbd1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480033.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 975c94eca21ccd991d221c6752188486309d15a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480403
-base-commit: 2d45849a3e974bafc8a16083f80306ed711a50fc
+ pkgs/by-name/ra/radicle-node/package.nix | 78 +++++++++---------------
+ 1 file changed, 28 insertions(+), 50 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+index ee91336d5ada..1d86b1572395 100644
+--- a/pkgs/by-name/ra/radicle-node/package.nix
++++ b/pkgs/by-name/ra/radicle-node/package.nix
+@@ -7,14 +7,11 @@
+   lib,
+   makeBinaryWrapper,
+   man-db,
+-  nixos,
+   nixosTests,
+   openssh,
+-  radicle-node,
+   runCommand,
+   rustPlatform,
+   stdenv,
+-  testers,
+   xdg-utils,
+   versionCheckHook,
+ }:
+@@ -105,53 +102,34 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   passthru.updateScript = ./update.sh;
+-  passthru.tests =
+-    let
+-      package = radicle-node;
+-    in
+-    {
+-      basic =
+-        runCommand "${package.name}-basic-test"
+-          {
+-            nativeBuildInputs = [
+-              jq
+-              openssh
+-              radicle-node
+-            ];
+-          }
+-          ''
+-            set -e
+-            export RAD_HOME="$PWD/.radicle"
+-            mkdir -p "$RAD_HOME/keys"
+-            ssh-keygen -t ed25519 -N "" -f "$RAD_HOME/keys/radicle" > /dev/null
+-            jq -n '.node.alias |= "nix"' > "$RAD_HOME/config.json"
+-
+-            rad config > /dev/null
+-            rad debug | jq -e '
+-                (.sshVersion | contains("${openssh.version}"))
+-              and
+-                (.gitVersion | contains("${gitMinimal.version}"))
+-            '
+-
+-            touch $out
+-          '';
+-      nixos-build = lib.recurseIntoAttrs {
+-        checkConfig-success =
+-          (nixos {
+-            services.radicle.settings = {
+-              node.alias = "foo";
+-            };
+-          }).config.services.radicle.configFile;
+-        checkConfig-failure =
+-          testers.testBuildFailure
+-            (nixos {
+-              services.radicle.settings = {
+-                node.alias = null;
+-              };
+-            }).config.services.radicle.configFile;
+-      };
+-      nixos-run = nixosTests.radicle;
+-    };
++  passthru.tests = {
++    basic =
++      runCommand "radicle-node-basic-test"
++        {
++          nativeBuildInputs = [
++            jq
++            openssh
++            finalAttrs.finalPackage
++          ];
++        }
++        ''
++          set -e
++          export RAD_HOME="$PWD/.radicle"
++          mkdir -p "$RAD_HOME/keys"
++          ssh-keygen -t ed25519 -N "" -f "$RAD_HOME/keys/radicle" > /dev/null
++          jq -n '.node.alias |= "nix"' > "$RAD_HOME/config.json"
++
++          rad config > /dev/null
++          rad debug | jq -e '
++              (.sshVersion | contains("${openssh.version}"))
++            and
++              (.gitVersion | contains("${gitMinimal.version}"))
++          '
++
++          touch $out
++        '';
++    nixos-run = nixosTests.radicle;
++  };
+ 
+   meta = {
+     description = "Radicle node and CLI for decentralized code collaboration";
