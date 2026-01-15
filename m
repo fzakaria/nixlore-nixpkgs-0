@@ -1,37 +1,32 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] changelogger: reorder meta attributes
-Date: Thu, 15 Jan 2026 15:35:45 +0000
-Message-ID: <480399.patch.77a6ff8fb438@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] changelogger: use tag instead of rev
+Date: Thu, 15 Jan 2026 15:35:46 +0000
+Message-ID: <480399.patch.2f46b367ae61@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/77a6ff8fb4385be1326f8931f303cfc94180de63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399/commits/2f46b367ae61caf7b27d8ffee199710704c55565
 X-GitHub-Login: FrostCoreAlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1fa6a8ea56f1383fee0c35527f8e5693a5f27556)
+(cherry picked from commit 270d2a860875b715b6cea74b45cf4ff1a589e9b2)
 ---
- pkgs/by-name/ch/changelogger/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/changelogger/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ch/changelogger/package.nix b/pkgs/by-name/ch/changelogger/package.nix
-index 007a9826ac85..4d4f00f650ea 100644
+index 4d4f00f650ea..deacb100c080 100644
 --- a/pkgs/by-name/ch/changelogger/package.nix
 +++ b/pkgs/by-name/ch/changelogger/package.nix
-@@ -42,11 +42,11 @@ buildGoModule (finalAttrs: {
-   '';
- 
-   meta = {
-+    changelog = "https://github.com/MarkusFreitag/changelogger/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Tool to manage your changelog file in Markdown";
-     homepage = "https://github.com/MarkusFreitag/changelogger";
--    changelog = "https://github.com/MarkusFreitag/changelogger/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-     mainProgram = "changelogger";
-+    maintainers = [ ];
+@@ -13,7 +13,7 @@ buildGoModule (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "MarkusFreitag";
+     repo = "changelogger";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "sha256-Glup2Y3sGO2hNKFeZXOrffHct2F4Ebn9+f6yOy3pekY=";
    };
- })
+ 
