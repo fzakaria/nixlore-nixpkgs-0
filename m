@@ -1,33 +1,64 @@
-From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
-Date: Thu, 15 Jan 2026 12:29:37 +0000
-Message-ID: <480355.c3754492797@nixpkgs.nixlore.dev>
-In-Reply-To: <480355@nixpkgs.nixlore.dev>
-References: <480355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.afdko: fix passthru.tests evaluation
+Date: Thu, 15 Jan 2026 12:30:17 +0000
+Message-ID: <480357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3754492797
-X-GitHub-Login: GwendalBeaumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480357
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed `openssl_3` system-wide, the error logs changed but the issue remains:
+## Things done
 
+Currently fails to evaluate:
 ```
-Jan 15 13:20:43 maple wpa_supplicant[1220]: wlp0s20f3: Trying to associate with 48:8b:0a:ba:a3:4e (SSID='eduroam' freq=5560 MHz)
-Jan 15 13:20:43 maple kernel: wlp0s20f3: authenticated
-Jan 15 13:20:43 maple kernel: wlp0s20f3: associate with 48:8b:0a:ba:a3:4e (try 1/3)
-Jan 15 13:20:43 maple kernel: wlp0s20f3: associate with 48:8b:0a:ba:a3:4e (try 2/3)
-Jan 15 13:20:43 maple kernel: wlp0s20f3: associate with 48:8b:0a:ba:a3:4e (try 3/3)
-Jan 15 13:20:43 maple kernel: wlp0s20f3: association with 48:8b:0a:ba:a3:4e timed out
-Jan 15 13:20:43 maple wpa_supplicant[1220]: wlp0s20f3: Added BSSID 48:8b:0a:ba:a3:4e into ignore list, ignoring for 10 seconds
-Jan 15 13:20:43 maple wpa_supplicant[1220]: wlp0s20f3: BSSID 48:8b:0a:ba:a3:4e ignore list count incremented to 2, ignoring for 10 seconds
-Jan 15 13:20:44 maple wpa_supplicant[1220]: wlp0s20f3: SME: Trying to authenticate with a0:0f:37:0d:07:ce (SSID='eduroam' freq=5320 MHz)
-Jan 15 13:20:44 maple kernel: wlp0s20f3: authenticate with a0:0f:37:0d:07:ce (local address=hidden)
-Jan 15 13:20:44 maple kernel: wlp0s20f3: send auth to a0:0f:37:0d:07:ce (try 1/3)
-Jan 15 13:20:44 maple wpa_supplicant[1220]: wlp0s20f3: CTRL-EVENT-AUTH-REJECT a0:0f:37:0d:07:ce auth_type=0 auth_transaction=2 status_code=33 ie=dd05[...]
-Jan 15 13:20:44 maple wpa_supplicant[1220]: wlp0s20f3: Added BSSID a0:0f:37:0d:07:ce into ignore list, ignoring for 10 seconds
-Jan 15 13:20:44 maple wpa_supplicant[1220]: wlp0s20f3: BSSID a0:0f:37:0d:07:ce ignore list count incremented to 2, ignoring for 10 seconds
-Jan 15 13:20:44 maple kernel: wlp0s20f3: a0:0f:37:0d:07:ce denied authentication (status 33)
+ error: attribute 'override' missing
+ at /home/gaetan/nix/nixpkgs/pkgs/development/python-modules/afdko/default.nix:142:21:
+    141|   passthru.tests = {
+    142|     fullTestsuite = finalAttrs.finalPackage.override { runAllTests = true; };
+       |                     ^
+    143|   }
 ```
+cc @sternenseemann
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480357
+base-commit: 1272e6aed4e1837d7df33006537da299d677edea
