@@ -1,37 +1,24 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/i18n.inputMethod.ibus: add KDE to NotShowIn for ibusAutostart
-Date: Thu, 15 Jan 2026 20:43:37 +0000
-Message-ID: <480471.patch.cc95c3128ac7@nixpkgs.nixlore.dev>
-In-Reply-To: <480471@nixpkgs.nixlore.dev>
-References: <480471@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_likwid:_5.5.0_=E2=86=92_5.?= =?utf-8?q?5.1?=
+Date: Thu, 15 Jan 2026 20:45:11 +0000
+Message-ID: <480472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480471/commits/cc95c3128ac7cd2293e26124e39eb9036aa8b1d5
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ibus on KDE should not be started automatically in this fashion,
-ibus will pop up an obtrusive notification on start
-asking to be added to KDE's virtual keyboard setting
-instead.
----
- nixos/modules/i18n/input-method/ibus.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477206.
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index aec11b2362fc..eafd949efd73 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -25,7 +25,9 @@ let
-       Type=Application
-       Exec=${ibusPackage}/bin/ibus-daemon --daemonize --xim ${impanel}
-       # GNOME will launch ibus using systemd
--      NotShowIn=GNOME;
-+      # ibus complains loudly when launched from this autoStart file under KDE
-+      # KDE will launch ibus from kwin if enabled in keyboard -> virtual keyboard
-+      NotShowIn=GNOME;KDE;
-     '';
-   };
- in
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480472
+base-commit: b1bffc3006ecd6cee36ba6beb9009f424c59bd0d
