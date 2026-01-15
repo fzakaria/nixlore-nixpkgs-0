@@ -1,19 +1,31 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.37.0 -> 1.37.1
+Subject: [PATCH 07/32] komorebi: Remove kranzes from maintainers
 Date: Thu, 15 Jan 2026 09:09:12 +0000
-Message-ID: <480186.r3664586956@nixpkgs.nixlore.dev>
-In-Reply-To: <480186@nixpkgs.nixlore.dev>
-References: <480186@nixpkgs.nixlore.dev>
+Message-ID: <480301.patch.179a7a2bf564@nixpkgs.nixlore.dev>
+In-Reply-To: <480301@nixpkgs.nixlore.dev>
+References: <480301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480186#pullrequestreview-3664586956
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480301/commits/179a7a2bf564b99322810439ba16876582e27c36
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/by-name/ko/komorebi/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested on x86 Linux 👍
-
-Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
+diff --git a/pkgs/by-name/ko/komorebi/package.nix b/pkgs/by-name/ko/komorebi/package.nix
+index f2f9ed9a14fc..9bc58263357d 100644
+--- a/pkgs/by-name/ko/komorebi/package.nix
++++ b/pkgs/by-name/ko/komorebi/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Beautiful and customizable wallpaper manager for Linux";
+     homepage = "https://github.com/Komorebi-Fork/komorebi";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ kranzes ];
++    maintainers = [ ];
+     platforms = lib.platforms.linux;
+   };
+ })
