@@ -1,17 +1,23 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh-tpm-agent: init
-Date: Thu, 15 Jan 2026 19:35:51 +0000
-Message-ID: <479909.r3667250974@nixpkgs.nixlore.dev>
-In-Reply-To: <479909@nixpkgs.nixlore.dev>
-References: <479909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: fix fallback to default X11 cursor
+Date: Thu, 15 Jan 2026 19:41:05 +0000
+Message-ID: <479767.rc2695712167@nixpkgs.nixlore.dev>
+In-Reply-To: <479767.rc2695629545@nixpkgs.nixlore.dev>
+References: <479767@nixpkgs.nixlore.dev> <479767.rc2695629545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479909#pullrequestreview-3667250974
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479767#discussion_r2695712167
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the good work and reviving the PR!
-Small nitpicks on my old implementation, but nothing major.
-Also, why are the two python packages needed in here, or are they mistakingly added to the PR?
+> diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+> @@ -62,7 +62,7 @@ jdk.overrideAttrs (oldAttrs: rec {
+>      hash = "sha256-P2boCbGB66X8LB4sZHGFO8lqHbv6F4kqGVMGBd9yKu0=";
+>    };
+>  
+> -  env = {
+> +  env = (oldAttrs.env or { }) // {
+
+Noted :) But I still like parens, since they remove all kinds of doubt about eval order for inexperienced nixers like me
