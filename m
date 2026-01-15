@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2123.4.1 -> 2124
-Date: Thu, 15 Jan 2026 18:45:38 +0000
-Message-ID: <480378.c3756351375@nixpkgs.nixlore.dev>
-In-Reply-To: <480378@nixpkgs.nixlore.dev>
-References: <480378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
+Date: Thu, 15 Jan 2026 18:46:05 +0000
+Message-ID: <480395.rc2695555449@nixpkgs.nixlore.dev>
+In-Reply-To: <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev> <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480378#issuecomment-3756351375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2695555449
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -53,6 +55,56 @@ jobs:
+> [...]
+> +            const targetSha = process.env.TARGET_SHA
+> +            const mergedSha = process.env.MERGED_SHA
+> +
+> +            // Compare the two commits to get the list of commits in between
+> +            const comparison = await github.rest.repos.compareCommitsWithBasehead({
+> +              ...context.repo,
+> +              basehead: `${targetSha}...${mergedSha}`
+> +            })
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2736
+Ah this is a cleaner solution than what I drafted in https://github.com/NixOS/nixpkgs/pull/480395#issuecomment-3756333870
