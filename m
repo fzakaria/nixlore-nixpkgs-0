@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] buffer: 0.10.1 -> 0.10.2
-Date: Thu, 15 Jan 2026 01:30:34 +0000
-Message-ID: <480225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buffer: 0.10.1 -> 0.10.2
+Date: Thu, 15 Jan 2026 01:30:35 +0000
+Message-ID: <480225.patch.e494bae8fc76@nixpkgs.nixlore.dev>
+In-Reply-To: <480225@nixpkgs.nixlore.dev>
+References: <480225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480225/commits/e494bae8fc7678f57367cefb474ae67924a372c4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479389.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0fffd9981ac36d74caab41f26644c81a4e7cf157)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480225
-base-commit: afdd09c4c81e55728eee2b6ca2718f8cec29c79d
+ pkgs/by-name/bu/buffer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buffer/package.nix b/pkgs/by-name/bu/buffer/package.nix
+index 2e91c32e236c..149891b0a97e 100644
+--- a/pkgs/by-name/bu/buffer/package.nix
++++ b/pkgs/by-name/bu/buffer/package.nix
+@@ -18,19 +18,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buffer";
+-  version = "0.10.1";
++  version = "0.10.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "cheywood";
+     repo = "buffer";
+     tag = finalAttrs.version;
+-    hash = "sha256-AkgmKMMy3tBgJudJ2Mm8LFV+aE0QbviKxgAJEZ9A3cg=";
++    hash = "sha256-JO/ZvsTWNneyniXm5+0ZTE41zpvMtayxWGdOxYXxxxQ=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-fwXeXaoC/Uh9eMEkRjhpAouxOrlRWX2n2r4pgIe83S0=";
++    hash = "sha256-odCUktrdV66Gyq7gKhrOhlcNNXkgpl4tLCsNgmlG27I=";
+   };
+ 
+   nativeBuildInputs = [
