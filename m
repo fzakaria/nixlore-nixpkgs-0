@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpc-qt: 25.07 -> 26.01
-Date: Thu, 15 Jan 2026 04:43:46 +0000
-Message-ID: <480251.patch.156d27b29738@nixpkgs.nixlore.dev>
-In-Reply-To: <480251@nixpkgs.nixlore.dev>
-References: <480251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.13.0
+Date: Thu, 15 Jan 2026 04:44:21 +0000
+Message-ID: <480243.c3752884206@nixpkgs.nixlore.dev>
+In-Reply-To: <480243@nixpkgs.nixlore.dev>
+References: <480243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480251/commits/156d27b29738559771db1870b721398031727995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480243#issuecomment-3752884206
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpc-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mpc-qt/package.nix b/pkgs/by-name/mp/mpc-qt/package.nix
-index d1e13997f5b8..b650f73842c4 100644
---- a/pkgs/by-name/mp/mpc-qt/package.nix
-+++ b/pkgs/by-name/mp/mpc-qt/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mpc-qt";
--  version = "25.07";
-+  version = "26.01";
- 
-   src = fetchFromGitHub {
-     owner = "mpc-qt";
-     repo = "mpc-qt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-apZR3PgU+Fq1whnWQHhmHPZKAZBKdrVCWaGfu+H7A4s=";
-+    hash = "sha256-tgCdPzolUlp3Cy1ZbDlMQvl/4WcTl86QTZ8F18f0JME=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480243`
+Commit: [`ad1f7bf3fdadd5f54827888c6ce911157c92716a`](https://github.com/NixOS/nixpkgs/commit/ad1f7bf3fdadd5f54827888c6ce911157c92716a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad1f7bf3fdadd5f54827888c6ce911157c92716a..pull/480243/head))
+Merge: [`2b92dd3daec4391796b322e110e5b77b720b373b`](https://github.com/NixOS/nixpkgs/commit/2b92dd3daec4391796b322e110e5b77b720b373b)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/21019950503
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- revive
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- revive
