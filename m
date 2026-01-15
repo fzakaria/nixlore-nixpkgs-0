@@ -1,140 +1,61 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/99] nixseparatedebuginfod2: 1.0.1 -> 2.0.0
-Date: Thu, 15 Jan 2026 23:03:54 +0000
-Message-ID: <480510.patch.6b33c9dcfb21@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/99] wordpressPackages.plugins.so-clean-up-wp-seo: drop
+Date: Thu, 15 Jan 2026 23:03:55 +0000
+Message-ID: <480510.patch.63eae1aea8f3@nixpkgs.nixlore.dev>
 In-Reply-To: <480510@nixpkgs.nixlore.dev>
 References: <480510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/6b33c9dcfb21123b0337e00bac72965e6a14ba0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480510/commits/63eae1aea8f3f068e5653126b77ad6782f6b43a9
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/symphorien/nixseparatedebuginfod2/blob/master/CHANGELOG.md
+Upstream vanished [1] and the author put up an archived version of the
+plugin on GitHub [2] as well as a forum post [3] explaining that the
+plugin is effectively unmaintained.
 
-Modify the module to use systemd activation.
+This package has also been broken on Hydra for a long time [4].
+
+There's no mechanism to add aliases for this package set to notify
+consumers of the removal, so I didn't add one.
+
+[1] https://plugins.svn.wordpress.org/so-clean-up-wp-seo/
+[2] https://github.com/senlin/so-clean-up-wp-seo
+[3] https://wordpress.org/support/topic/from-now-on-only-available-via-github/
+[4] https://hydra.nixos.org/job/nixpkgs/unstable/wordpressPackages.plugins.so-clean-up-wp-seo.x86_64-linux
 ---
- .../development/nixseparatedebuginfod2.nix    | 13 +++++++------
- nixos/tests/nixseparatedebuginfod2.nix        |  3 +--
- .../ni/nixseparatedebuginfod2/package.nix     | 19 ++++++++++++++++---
- 3 files changed, 24 insertions(+), 11 deletions(-)
+ pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ------
+ .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 -
+ 2 files changed, 7 deletions(-)
 
-diff --git a/nixos/modules/services/development/nixseparatedebuginfod2.nix b/nixos/modules/services/development/nixseparatedebuginfod2.nix
-index b91af7bf3c3d..01b0f302b662 100644
---- a/nixos/modules/services/development/nixseparatedebuginfod2.nix
-+++ b/nixos/modules/services/development/nixseparatedebuginfod2.nix
-@@ -7,7 +7,7 @@
- }:
- let
-   cfg = config.services.nixseparatedebuginfod2;
--  url = "127.0.0.1:${toString cfg.port}";
-+  address = "127.0.0.1:${toString cfg.port}";
- in
- {
-   imports = [
-@@ -40,16 +40,16 @@ in
-     };
-   };
-   config = lib.mkIf cfg.enable {
--    systemd.services.nixseparatedebuginfod2 = {
-+    systemd.sockets.nixseparatedebuginfod2 = {
-       wantedBy = [ "multi-user.target" ];
--      path = [ config.nix.package ];
-+      socketConfig.ListenStream = [ address ];
-+    };
-+    systemd.services.nixseparatedebuginfod2 = {
-       serviceConfig = {
-         ExecStart = [
-           (utils.escapeSystemdExecArgs (
-             [
-               (lib.getExe cfg.package)
--              "--listen-address"
--              url
-               "--expiration"
-               cfg.cacheExpirationDelay
-             ]
-@@ -59,6 +59,7 @@ in
-             ]) cfg.substituters)
-           ))
-         ];
-+        Type = "notify";
-         Restart = "on-failure";
-         CacheDirectory = "nixseparatedebuginfod2";
-         DynamicUser = true;
-@@ -101,7 +102,7 @@ in
-       };
-     };
- 
--    environment.debuginfodServers = [ "http://${url}" ];
-+    environment.debuginfodServers = [ "http://${address}" ];
- 
-   };
- }
-diff --git a/nixos/tests/nixseparatedebuginfod2.nix b/nixos/tests/nixseparatedebuginfod2.nix
-index aa35a91971e8..054e0bba5689 100644
---- a/nixos/tests/nixseparatedebuginfod2.nix
-+++ b/nixos/tests/nixseparatedebuginfod2.nix
-@@ -44,8 +44,7 @@
-     start_all()
-     cache.wait_for_unit("nginx.service")
-     cache.wait_for_open_port(80)
--    machine.wait_for_unit("nixseparatedebuginfod2.service")
--    machine.wait_for_open_port(1949)
-+    machine.wait_for_unit("nixseparatedebuginfod2.socket")
- 
-     with subtest("check that the binary cache works"):
-       machine.succeed("nix-store --extra-substituters http://cache --option require-sigs false -r ${pkgs.sl}")
-diff --git a/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix b/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix
-index ef8992be225e..143c4ae6558a 100644
---- a/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix
-+++ b/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix
-@@ -10,24 +10,30 @@
-   elfutils,
-   nix,
-   nixosTests,
-+  systemd,
-+  util-linux,
-+  cacert,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nixseparatedebuginfod2";
--  version = "1.0.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nixseparatedebuginfod2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-INY9mLJ+7i3BoShqFZMELm9aXiDbZkuLyokgm42kEbo=";
-+    hash = "sha256-D327Pz3oHOHgfekXnDRQ0l+GrIcFUK1zcIqzR2Y3zqU=";
-   };
- 
--  cargoHash = "sha256-6JyC0CLGnkbQWp8l27DXZ04Gt0nsNNSBFfcvAQtllE4=";
-+  cargoHash = "sha256-iAhm54jb+5Nv/XG6GYpoEgPjYmBTHvEnnmynFF8D8n4=";
- 
-   buildInputs = [
-     libarchive
-     openssl
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    systemd
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -37,6 +43,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     bubblewrap
-     elfutils
-     nix
-+    util-linux
-+    cacert
-+  ];
-+
-+  # disable systemd feature on non linux
-+  cargoBuildFlags = lib.optionals (!stdenv.hostPlatform.isLinux) [
-+    "--no-default-features"
-   ];
- 
-   env.OPENSSL_NO_VENDOR = "1";
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index f171a22d9f97..56939d40e2a8 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -137,12 +137,6 @@
+     "sha256": "12gh5ih4rkbdcrzdjml9rrlipbp2ymwhwxvr8y7lawmrflsas3r5",
+     "version": "2.0.3"
+   },
+-  "so-clean-up-wp-seo": {
+-    "path": "so-clean-up-wp-seo/tags/4.0.2",
+-    "rev": "3114751",
+-    "sha256": "1kqgmmaw99b164v554siygrxa3z7lxqhn0bwg7s01cm5fdg6i3dl",
+-    "version": "4.0.2"
+-  },
+   "sqlite-database-integration": {
+     "path": "sqlite-database-integration/tags/2.2.17",
+     "rev": "3451878",
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index 0c3b83416b25..5c79cfe09fce 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -22,7 +22,6 @@
+ , "opengraph": "asl20"
+ , "simple-login-captcha": "gpl2Plus"
+ , "simple-mastodon-verification": "gpl2Plus"
+-, "so-clean-up-wp-seo": "gpl3Plus"
+ , "sqlite-database-integration": "gpl2Plus"
+ , "static-mail-sender-configurator": "mit"
+ , "surge": "gpl3Only"
