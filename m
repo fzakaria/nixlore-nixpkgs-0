@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lunatask: 2.1.19 -> 2.1.20
-Date: Thu, 15 Jan 2026 15:28:33 +0000
-Message-ID: <480384.c3755416634@nixpkgs.nixlore.dev>
-In-Reply-To: <480384@nixpkgs.nixlore.dev>
-References: <480384@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_wrapPython_in_nativeBuildInputs_breaks_cross-compilation_(?= =?utf-8?q?=E2=89=8851_affected_packages)?=
+Date: Thu, 15 Jan 2026 15:29:47 +0000
+Message-ID: <480392.c3755422921@nixpkgs.nixlore.dev>
+In-Reply-To: <480392@nixpkgs.nixlore.dev>
+References: <480392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480384#issuecomment-3755416634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480392#issuecomment-3755422921
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zi3m5f wants to merge this PR.
+> > Move python3Packages.wrapPython from nativeBuildInputs to buildInputs. This ensures wrapPythonPrograms uses the host platform's Python interpreter and shell when creating wrapper scripts.
+> 
+> Are we sure this is the right fix? `patch-shebangs.sh` for example is in native, but is cross aware and will use PATH vs HOST_PATH appropriately.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: zi3m5f is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zi3m5f is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Not 100% sure, but I'm also not sure that saying "`patch-shebangs.sh` is in native" is correct - it is a setup hook part of `stdenv`. I was also considering using other substitutions in `wrapPython`'s `wrap.sh` script, but I'm not sure how to do that. I'm open to suggestions of course.
