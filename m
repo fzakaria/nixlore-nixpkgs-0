@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-backup: 0.60.0 -> 0.61.1
-Date: Thu, 15 Jan 2026 20:46:06 +0000
-Message-ID: <480473.patch.1b4034b15f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <480473@nixpkgs.nixlore.dev>
-References: <480473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cudaPackages: fixup expressions for libcudla and tensorrt-samples's testers
+Date: Thu, 15 Jan 2026 20:46:50 +0000
+Message-ID: <480474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480473/commits/1b4034b15f3bf24205b2ca9ce169e5e846fb8f10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480474
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-backup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- The `autoPatchelfIgnoreMissingDeps` for `libcudla` is valid for releases prior to 12.0, not just 11.8.
+- Made `mkTester` available through `tensorrt-samples.passthru` to enable out-of-tree re-use
+- Filtered `tensorrt-samples.passthru.testers` to avoid empty attribute sets
+- Added more conditional inclusion in `tensorrt-samples.passthru.testers` for individual tests (e.g., checking for Xavier/Orin for DLA tester or for 10-series release for BF16)
+- Guarded inclusion of `sample_non_zero_plugin` testers on 10-series release (they are not available earlier)
 
-diff --git a/pkgs/by-name/gi/github-backup/package.nix b/pkgs/by-name/gi/github-backup/package.nix
-index 6190c2d57b4c..c8d800125c50 100644
---- a/pkgs/by-name/gi/github-backup/package.nix
-+++ b/pkgs/by-name/gi/github-backup/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "github-backup";
--  version = "0.60.0";
-+  version = "0.61.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "josegonzalez";
-     repo = "python-github-backup";
-     tag = version;
--    hash = "sha256-dK6qkso5GOV/eZRGcwOCKn8faMuTr7czTvISLioKgVs=";
-+    hash = "sha256-1gUhwZLZ+D1ML5yOifEGVWXpgcLgsligB1+yCkAvX5I=";
-   };
- 
-   build-system = with python3Packages; [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480474
+base-commit: 993a4e740ec431005222c7c609a55032e96feb12
