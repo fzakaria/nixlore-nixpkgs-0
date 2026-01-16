@@ -1,35 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Fri, 16 Jan 2026 15:56:16 +0000
-Message-ID: <480395.rc2699067240@nixpkgs.nixlore.dev>
-In-Reply-To: <480395.rc2696652398@nixpkgs.nixlore.dev>
-References: <480395@nixpkgs.nixlore.dev> <480395.rc2696652398@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.python-etcd
+Date: Fri, 16 Jan 2026 16:04:34 +0000
+Message-ID: <480064.c3760751440@nixpkgs.nixlore.dev>
+In-Reply-To: <480064@nixpkgs.nixlore.dev>
+References: <480064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2699067240
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480064#issuecomment-3760751440
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -96,7 +163,9 @@ jobs:
->        - name: Check out the PR at merged and target commits
->          uses: ./.github/actions/checkout
->          with:
-> -          merged-as-untrusted-at: ${{ inputs.mergedSha }}
-> +          # For versioned evals, use the specific commit that touched ci/pinned.json
-> +          # For non-versioned eval, use the merged commit as usual
-> +          merged-as-untrusted-at: ${{ matrix.version && needs.versions.outputs.ciPinBumpCommit || inputs.mergedSha }}
+This failure occurred after #469041 was merged which included https://github.com/urllib3/urllib3/pull/3622.
 
-Seems to be working: https://github.com/NixOS/nixpkgs/actions/runs/21072023908/job/60604067098?pr=480436
-
-Could you squash into one commit with a co-authored-by?
-
-We could justify "two authors -> two commits", but:
-
-> - Create one commit for each logical unit.
-> - If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case.
-> -- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-
-implies we prefer to squash these kinda "fixup" changes. 🙂
+I've raised a PR to fix and also cleanup Patroni's expression.
