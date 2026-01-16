@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.spacelift-io_spacelift: 1.42.0 -> 1.43.0
-Date: Fri, 16 Jan 2026 22:07:44 +0000
-Message-ID: <480813.r3672922141@nixpkgs.nixlore.dev>
-In-Reply-To: <480813@nixpkgs.nixlore.dev>
-References: <480813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.liberty-parser: 0.0.28 -> 0.0.29
+Date: Fri, 16 Jan 2026 22:08:29 +0000
+Message-ID: <480817.r3672923478@nixpkgs.nixlore.dev>
+In-Reply-To: <480817@nixpkgs.nixlore.dev>
+References: <480817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480813#pullrequestreview-3672922141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480817#pullrequestreview-3672923478
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
