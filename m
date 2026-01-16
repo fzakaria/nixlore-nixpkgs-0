@@ -1,41 +1,48 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] muffin: 6.6.1 -> 6.6.2
-Date: Fri, 16 Jan 2026 15:26:59 +0000
-Message-ID: <480730.patch.5f5f85336687@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xapp-symbolic-icons: 1.0.8 -> 1.0.9
+Date: Fri, 16 Jan 2026 15:27:00 +0000
+Message-ID: <480730.patch.f8f7d804509c@nixpkgs.nixlore.dev>
 In-Reply-To: <480730@nixpkgs.nixlore.dev>
 References: <480730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480730/commits/5f5f85336687371525a99e1d17a724bf7efd3455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480730/commits/f8f7d804509c7d9f954f0b4adf8265ae786d3dfe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/muffin/compare/6.6.1...6.6.2
+https://github.com/xapp-project/xapp-symbolic-icons/compare/1.0.8...1.0.9
 ---
- pkgs/by-name/mu/muffin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xa/xapp-symbolic-icons/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
-index 3222e693173f..95c04f48d5c5 100644
---- a/pkgs/by-name/mu/muffin/package.nix
-+++ b/pkgs/by-name/mu/muffin/package.nix
-@@ -43,7 +43,7 @@
+diff --git a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+index 41a3ce8e1400..1f8f63e8dde1 100644
+--- a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
++++ b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "muffin";
--  version = "6.6.1";
-+  version = "6.6.2";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "xapp-symbolic-icons";
+-  version = "1.0.8";
++  version = "1.0.9";
  
-   outputs = [
-     "out"
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxmint";
-     repo = "muffin";
-     rev = version;
--    hash = "sha256-65XVmSz/p8MYj4vbONCPFG3wdt7sCtHSX9Kg8UcYUf0=";
-+    hash = "sha256-UqN1KFGhjjn0NquOAqYILEn2MPqimTyWbi6dJEALYy8=";
+   src = fetchFromGitHub {
+     owner = "xapp-project";
+     repo = "xapp-symbolic-icons";
+     tag = finalAttrs.version;
+-    hash = "sha256-4Q+FHD3kYJGI4kZThb/ZVheaz8dMze9ZTgz8AFKy3HY=";
++    hash = "sha256-BcatNzhtPZW9EDPZ9FPU+fPDC8l1CVAjcBYJJUNCRZo=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/xapp-project/xapp-symbolic-icons";
+     description = "Set of symbolic icons for GTK applications and projects";
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.lgpl3Plus;
+     platforms = lib.platforms.linux;
+     teams = [ lib.teams.cinnamon ];
+   };
