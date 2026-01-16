@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_random: 3.7.2 -> 3.8.0
-Date: Fri, 16 Jan 2026 12:41:57 +0000
-Message-ID: <480685.patch.ba787f6283ae@nixpkgs.nixlore.dev>
-In-Reply-To: <480685@nixpkgs.nixlore.dev>
-References: <480685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.57.3 -> 4.57.6
+Date: Fri, 16 Jan 2026 12:43:01 +0000
+Message-ID: <480664.c3759863429@nixpkgs.nixlore.dev>
+In-Reply-To: <480664@nixpkgs.nixlore.dev>
+References: <480664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480685/commits/ba787f6283ae60a45a6c34fdc6803bfb32b713b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480664#issuecomment-3759863429
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4203627da60f..a747edca11e8 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -643,13 +643,13 @@
-     "vendorHash": "sha256-ssmAveYUVI8z/1UWNeaMX0qdUewowCHNufJIFMirdVg="
-   },
-   "hashicorp_random": {
--    "hash": "sha256-tdTVqSJmQ6Ht3kdoYMxhoRN+XJqvu8BPVB0VQghcDVs=",
-+    "hash": "sha256-pt36xl5drR1YtXZ6IRqvvO14iINwb/m7MEAAw7RwQTA=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/random",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-random",
--    "rev": "v3.7.2",
-+    "rev": "v3.8.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-jyfzk3vbgZwHlyiFFw1mhD+us/7WNatUQTGN4WsrfgE="
-+    "vendorHash": "sha256-GlkqFg9Bgs+Hi59PYAxqq3YW9ji1qeuX4vz59wQ4pRw="
-   },
-   "hashicorp_tfe": {
-     "hash": "sha256-U58uWRmLMI9XfYT89wfNuwhok+PaWCanz23RjQYyL98=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480664 --package python314Packages.transformers --package python3Packages.transformers`
+Commit: `3323f7ebdb2044b6ff06c0b761ea6705137b5ec4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.transformers
+- python314Packages.transformers.dist (python314Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
