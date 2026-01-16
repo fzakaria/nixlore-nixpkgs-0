@@ -1,31 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ninja: switch from rev to tag
-Date: Fri, 16 Jan 2026 17:51:44 +0000
-Message-ID: <480765.patch.dabc6740cd67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ninja: change substituteInPlace to use --replace-fail option
+Date: Fri, 16 Jan 2026 17:53:10 +0000
+Message-ID: <480765.r3672045167@nixpkgs.nixlore.dev>
 In-Reply-To: <480765@nixpkgs.nixlore.dev>
 References: <480765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480765/commits/dabc6740cd677baa3acce826e68b14cae35c09b4
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480765#pullrequestreview-3672045167
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/ninja/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
-index 543a544ba36e..29196bd5db6a 100644
---- a/pkgs/by-name/ni/ninja/package.nix
-+++ b/pkgs/by-name/ni/ninja/package.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ninja-build";
-     repo = "ninja";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash =
-       {
-         # TODO: Remove Ninja 1.11 as soon as possible.
+This PR improves the robustness of the `ninja` package build process by adding the `--replace-fail` flag to the `substituteInPlace` command in the `postPatch` phase. This ensures that the build will fail explicitly if the string substitution does not occur as expected, rather than silently continuing with potentially incorrect configuration.
+
+**Changes:**
+- Updated `substituteInPlace` command to use `--replace-fail` flag for more reliable error detection
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
