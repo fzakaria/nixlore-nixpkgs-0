@@ -1,25 +1,29 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Fri, 16 Jan 2026 09:12:33 +0000
-Message-ID: <444257.c3758896612@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 09:44:10 +0000
+Message-ID: <444257.c3759068206@nixpkgs.nixlore.dev>
 In-Reply-To: <444257@nixpkgs.nixlore.dev>
 References: <444257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#issuecomment-3758896612
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#issuecomment-3759068206
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `coqPackages` is always going to be a superset of `rocqPackages`.
+> But users of `rocq-prover.withPackages` may still want to use the non-compatible packages which are in `coqPackages` but not `rocqPackages`, right?
 
-Well, at least until coqPackages disappears/stop being maintained which should happen in a few releases (it's just the meaning of "a few" which remains unclear, particularly with the dramatic issues with the dune build system).
+This is the case today where they should use `coqPackages.coq` instead of `rocqPackages.rocq-core`.
 
-> > There is currently nothing in the Nixpkgs manual about Rocq, only Coq.
-> 
-> Yes, that's really unfortunate.
+> So it still seems to me that fundamentally we can just alias `rocq-prover = coq_9_0` or whatever.
 
-I guess we should essentially s/Coq/Rocq/ and add a note telling that coq remains for older versions and coq >= 9.0 is currently a wrapper around rocq + the coq shim.
+If we merge them, then there is not even any point in keeping `coq_9_0` at all. If we merge something, that should be `coqPackages` and `rocqPackages`, but while keeping `coq` and `rocq-core` separate within.
 
-Anyway, I think this PR is already open for way too long and should be merged as is. Any rocq support can come in a subsequent PR.
+>the dramatic issues with the dune build system
+
+What are those? I thought the newest Dune release would have Rocq support?
+
+> Anyway, I think this PR is already open for way too long and should be merged as is. Any rocq support can come in a subsequent PR.
+
+OK, I'll merge.
