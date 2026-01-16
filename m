@@ -1,57 +1,80 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archiver: drop
-Date: Fri, 16 Jan 2026 04:16:40 +0000
-Message-ID: <480586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archiver: drop
+Date: Fri, 16 Jan 2026 04:16:41 +0000
+Message-ID: <480586.patch.fe2b0a3f8489@nixpkgs.nixlore.dev>
+In-Reply-To: <480586@nixpkgs.nixlore.dev>
+References: <480586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480586/commits/fe2b0a3f84890cd476c013b5978d6f5994b75842
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed because it's archived upstream, see https://github.com/mholt/archiver.
-
-closes #480530
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+archived upstream
 ---
+ pkgs/by-name/ar/archiver/package.nix | 41 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/by-name/ar/archiver/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480586
-base-commit: 8dceeb6aed23459b35c8b443d7c08116eeb0fa08
+diff --git a/pkgs/by-name/ar/archiver/package.nix b/pkgs/by-name/ar/archiver/package.nix
+deleted file mode 100644
+index 62f06dce4d8c..000000000000
+--- a/pkgs/by-name/ar/archiver/package.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  buildGoModule,
+-  fetchFromGitHub,
+-  lib,
+-}:
+-
+-buildGoModule rec {
+-  pname = "archiver";
+-  version = "3.5.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "mholt";
+-    repo = "archiver";
+-    tag = "v${version}";
+-    hash = "sha256-l9exOq8QF3WSQ/+WQr0NfPeRQ/R6VQwfT+YS76BBwd8=";
+-  };
+-
+-  vendorHash = "sha256-sTzjTKQ9m5BicDk6M1wR1EU+o9+87DbHCyGoF35Jm/g=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${version}"
+-    "-X main.commit=${src.rev}"
+-    "-X main.date=unknown"
+-  ];
+-
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Easily create & extract archives, and compress & decompress files of various formats";
+-    homepage = "https://github.com/mholt/archiver";
+-    mainProgram = "arc";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kalbasit ];
+-    knownVulnerabilities = [
+-      "CVE-2024-0406"
+-      "Package is unmaintained upstream"
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3f6a458d8389..23f7940555da 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -310,6 +310,7 @@ mapAliases {
+   archi = throw "'archi' has been removed, since its upstream maintainers do not want it packaged"; # Added 2025-11-18
+   archipelago-minecraft = throw "archipelago-minecraft has been removed, as upstream no longer ships minecraft as a default APWorld."; # Added 2025-07-15
+   archivebox = throw "archivebox has been removed, since the packaged version was stuck on django 3."; # Added 2025-08-01
++  archiver = throw "archiver has been removed, as it has been unmaintained upstream since November 2024"; # Added 2026-01-15
+   ardour_7 = throw "ardour_7 has been removed because it relies on gtk2, please use ardour instead."; # Added 2025-10-04
+   argo = throw "'argo' has been renamed to/replaced by 'argo-workflows'"; # Converted to throw 2025-10-27
+   aria = throw "'aria' has been renamed to/replaced by 'aria2'"; # Converted to throw 2025-10-27
