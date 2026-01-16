@@ -1,15 +1,28 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: 2.11.0 -> 2.15.0
-Date: Fri, 16 Jan 2026 02:07:59 +0000
-Message-ID: <471098.merged.1768529279@nixpkgs.nixlore.dev>
-In-Reply-To: <471098@nixpkgs.nixlore.dev>
-References: <471098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
+Date: Fri, 16 Jan 2026 10:05:24 +0000
+Message-ID: <471062.rc2697829602@nixpkgs.nixlore.dev>
+In-Reply-To: <471062.rc2684695828@nixpkgs.nixlore.dev>
+References: <471062@nixpkgs.nixlore.dev> <471062.rc2684695828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471098
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2697829602
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a4da81620953ec6fee0eb38095427d2296e02d4.
+> diff --git a/pkgs/by-name/yo/yosys/plugin-search-dirs.patch b/pkgs/by-name/yo/yosys/plugin-search-dirs.patch
+> @@ -1,45 +0,0 @@
+> [...]
+> --					if (new_path.find(".so") == std::string::npos)
+> --						new_path.append(".so");
+> -+				vector<string> all_dirs;
+> -+				all_dirs.push_back(install_dir);
+> -
+> --					return new_path;
+> --				}().c_str(), RTLD_LAZY|RTLD_LOCAL);
+> -+				char* plugin_dirs = getenv("NIX_YOSYS_PLUGIN_DIRS");
+
+Cool, thanks! :+1: 
+Are you also planning to package yosys-slang?
