@@ -1,30 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-vpc-access: 1.14.0 -> 1.15.0
-Date: Fri, 16 Jan 2026 20:20:23 +0000
-Message-ID: <480633.c3761662465@nixpkgs.nixlore.dev>
-In-Reply-To: <480633@nixpkgs.nixlore.dev>
-References: <480633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.curl(_lwt): init at 0.10.0, mark ocurl as deprecated
+Date: Fri, 16 Jan 2026 20:20:39 +0000
+Message-ID: <480692.rc2699854553@nixpkgs.nixlore.dev>
+In-Reply-To: <480692.patch.0ec268bb40e6@nixpkgs.nixlore.dev>
+References: <480692@nixpkgs.nixlore.dev> <480692.patch.0ec268bb40e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480633#issuecomment-3761662465
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480692#discussion_r2699854553
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -355,6 +355,11 @@ let
+>  
+>          cudf = callPackage ../development/ocaml-modules/cudf { };
+>  
+> +        curl = callPackage ../development/ocaml-modules/curl {
+> +          inherit (pkgs) curl;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480633`
-Commit: `dcfea860a1d6d5a0b3fce8ac980a73ce6efe5781`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.google-cloud-vpc-access
-- python313Packages.google-cloud-vpc-access.dist
-- python314Packages.google-cloud-vpc-access
-- python314Packages.google-cloud-vpc-access.dist
+You also need to fix the input to `ocurl`.
