@@ -1,30 +1,17 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rubyPackages.ruby-lxc: fix build with gcc15
-Date: Fri, 16 Jan 2026 09:59:06 +0000
-Message-ID: <480651.patch.9f4916a9fef5@nixpkgs.nixlore.dev>
-In-Reply-To: <480651@nixpkgs.nixlore.dev>
-References: <480651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.84.0 -> 0.86.0
+Date: Fri, 16 Jan 2026 09:59:08 +0000
+Message-ID: <480597.r3669957178@nixpkgs.nixlore.dev>
+In-Reply-To: <480597@nixpkgs.nixlore.dev>
+References: <480597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480651/commits/9f4916a9fef5cef9d1243021f91f96df77e5b32d
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480597#pullrequestreview-3669957178
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 298f2ff64674..410482616aea 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -1010,6 +1010,7 @@ in
- 
-   ruby-lxc = attrs: {
-     buildInputs = [ lxc ];
-+    env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-   };
- 
-   ruby-terminfo = attrs: {
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
