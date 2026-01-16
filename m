@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yosys: 0.60 -> 0.61
+Subject: [PATCH 0/1] [Backport release-25.11] mattermost: 10.11.9 -> 10.11.10
 Date: Fri, 16 Jan 2026 03:15:07 +0000
-Message-ID: <480573.patch.7cd1ef7aa1a3@nixpkgs.nixlore.dev>
-In-Reply-To: <480573@nixpkgs.nixlore.dev>
-References: <480573@nixpkgs.nixlore.dev>
+Message-ID: <480574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480573/commits/7cd1ef7aa1a3130a10a818ecd62fbe8187b84e65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/yosys/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #480349.
 
-diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-index c4e06f4131bc..c64039f11ece 100644
---- a/pkgs/by-name/yo/yosys/package.nix
-+++ b/pkgs/by-name/yo/yosys/package.nix
-@@ -87,13 +87,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yosys";
--  version = "0.60";
-+  version = "0.61";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo = "yosys";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BVrSq9nWbdu/PIXfwLW7ZkHTz6SrmsqJMSkVa6CsBm8=";
-+    hash = "sha256-dcGC8jmIyULS9n9yoVIUdcZEUKmeMoW8elUTxfdBCVk=";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     postFetch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480574
+base-commit: cbf8c191891caa7baf4958423e076c9ca53a3292
