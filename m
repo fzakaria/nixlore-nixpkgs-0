@@ -1,38 +1,46 @@
-From: =?utf-8?q?Magnus_Fr=C3=BChling?= <skorpy@frankfurt.ccc.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexoptix-app: 5.54.0-latest -> 5.57.0-latest
-Date: Fri, 16 Jan 2026 15:26:09 +0000
-Message-ID: <480729.patch.e0ebb472e191@nixpkgs.nixlore.dev>
-In-Reply-To: <480729@nixpkgs.nixlore.dev>
-References: <480729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Cinnamon updates 2026-01-16
+Date: Fri, 16 Jan 2026 15:26:55 +0000
+Message-ID: <480730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480729/commits/e0ebb472e191974be1ad24c970bc780c287c32b6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480730
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eda6d05b778961c98b3ea7315dc9fee9f6ba82bd)
----
- pkgs/by-name/fl/flexoptix-app/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
-index 84ea563e0fb6..ba599e279228 100644
---- a/pkgs/by-name/fl/flexoptix-app/package.nix
-+++ b/pkgs/by-name/fl/flexoptix-app/package.nix
-@@ -7,12 +7,12 @@
- }:
- let
-   pname = "flexoptix-app";
--  version = "5.54.0-latest";
-+  version = "5.57.0-latest";
- 
-   src = fetchurl {
-     name = "${pname}-${version}.AppImage";
-     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
--    hash = "sha256-RTzVtAd134cKIlHWgP9Yyhu3FgdDSe1fKDGMsctO3x8=";
-+    hash = "sha256-wTrvteIXiCMk4y2JnXodn5o89XJrLGHxOpHmma4SQXY=";
-   };
- 
-   udevRules = fetchurl {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480730
+base-commit: 0d7727e1cf2146f3e5173a7a48464b77c83c46bd
