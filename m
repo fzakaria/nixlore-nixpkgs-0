@@ -1,35 +1,53 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dotnetCorePackages.dotnet_10.packages: add NativeAOT package
-Date: Fri, 16 Jan 2026 14:18:28 +0000
-Message-ID: <480711.patch.62a2814e51a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dotnet-sdk_10: add Microsoft.AspNetCore.App.Internal.Assets to packages
+Date: Fri, 16 Jan 2026 14:18:29 +0000
+Message-ID: <480711.patch.06a9a0b4e405@nixpkgs.nixlore.dev>
 In-Reply-To: <480711@nixpkgs.nixlore.dev>
 References: <480711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480711/commits/62a2814e51a9e705b0507294d6d3586bf3a78a40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480711/commits/06a9a0b4e40552b371d13e9c1903ee084ddcca59
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This packages is already included with the binary SDK.
-
-(cherry picked from commit 90222ce4d43311f6556eae266766e09c2ea18553)
+(cherry picked from commit 5cb866cd72fe54b4a8e3caaf56a6b75a6c2e4ad2)
 ---
- pkgs/development/compilers/dotnet/packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/dotnet/update.sh         | 6 ++++++
+ pkgs/development/compilers/dotnet/versions/10.0.nix | 5 +++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/development/compilers/dotnet/packages.nix b/pkgs/development/compilers/dotnet/packages.nix
-index e805dfa9fea2..2f110ab568d5 100644
---- a/pkgs/development/compilers/dotnet/packages.nix
-+++ b/pkgs/development/compilers/dotnet/packages.nix
-@@ -114,6 +114,9 @@ let
-       (mkPackage "runtime.${targetRid}.Microsoft.NETCore.DotNetHost" runtime.version)
-       (mkPackage "runtime.${targetRid}.Microsoft.NETCore.DotNetHostPolicy" runtime.version)
-       (mkPackage "runtime.${targetRid}.Microsoft.NETCore.DotNetHostResolver" runtime.version)
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast runtime.version "10") [
-+      (mkPackage "Microsoft.NETCore.App.Runtime.NativeAOT.${targetRid}" runtime.version)
-     ];
-   };
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+index 132ea56874bc..2be0a8843ba9 100755
+--- a/pkgs/development/compilers/dotnet/update.sh
++++ b/pkgs/development/compilers/dotnet/update.sh
+@@ -128,6 +128,12 @@ aspnetcore_packages () {
+         Microsoft.AspNetCore.App.Ref
+     )
  
++    if versionAtLeast "$version" 10; then
++        pkgs+=(
++            Microsoft.AspNetCore.App.Internal.Assets
++        )
++    fi
++
+     generate_package_list "$version" '    ' "${pkgs[@]}"
+ }
+ 
+diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
+index b5afc79b4c03..ab60243c61b8 100644
+--- a/pkgs/development/compilers/dotnet/versions/10.0.nix
++++ b/pkgs/development/compilers/dotnet/versions/10.0.nix
+@@ -14,6 +14,11 @@ let
+       version = "10.0.2";
+       hash = "sha512-MeDkxsB9ir694B2z0nIG7ZZ6DISLmbU7aOwCusO6AadYjitxjv+e9TuY1Y0ijwuYNjxukBIj45nF/fCEg6CGHw==";
+     })
++    (fetchNupkg {
++      pname = "Microsoft.AspNetCore.App.Internal.Assets";
++      version = "10.0.2";
++      hash = "sha512-v9Au9ZSo3ZOe77StttCPCtOZkY7xSFXSyyWMR9Y0Kx3ZKegVp4zg7TJwz4osTgQp7EKyXlbDpvjUbgly51XbmA==";
++    })
+     (fetchNupkg {
+       pname = "Microsoft.NETCore.DotNetAppHost";
+       version = "10.0.2";
