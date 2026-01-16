@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.408.0 -> 1.410.0
-Date: Fri, 16 Jan 2026 08:55:13 +0000
-Message-ID: <480600.merged.1768553713@nixpkgs.nixlore.dev>
-In-Reply-To: <480600@nixpkgs.nixlore.dev>
-References: <480600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: 2.6.0 -> 2.6.1
+Date: Fri, 16 Jan 2026 08:57:47 +0000
+Message-ID: <480627.merged.1768553867@nixpkgs.nixlore.dev>
+In-Reply-To: <480627@nixpkgs.nixlore.dev>
+References: <480627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480627
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 364a4f6124e021b583a6ee46de5d4be6f66f0bef.
+Merged into master as a6b8b0f0ceb6d4f5da70808e26c68044099460fd.
