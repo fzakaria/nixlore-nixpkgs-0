@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.35.0 -> 0.36.0
-Date: Fri, 16 Jan 2026 06:58:14 +0000
-Message-ID: <480615.patch.a42eda76357c@nixpkgs.nixlore.dev>
-In-Reply-To: <480615@nixpkgs.nixlore.dev>
-References: <480615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.37.1 -> 0.3.39.1
+Date: Fri, 16 Jan 2026 06:59:14 +0000
+Message-ID: <480607.merged.1768546754@nixpkgs.nixlore.dev>
+In-Reply-To: <480607@nixpkgs.nixlore.dev>
+References: <480607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480615/commits/a42eda76357c4c5698efae14cfaa3110c1b3552c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480607
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocketbase/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index 6ce032ed60c2..6ecc61558cb3 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "pocketbase";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${version}";
--    hash = "sha256-rvEchQfJr4frFOmuKPRcV2dwl97u36tgayJvbm3X7ks=";
-+    hash = "sha256-sl3OsGV6J1kxCW8ter71ACk7BkPZjImIKdcGJOtoEmg=";
-   };
- 
--  vendorHash = "sha256-dNkpHGMtnR0sL9+Fl+NOfyQLJ9AXxgsnV5X9ieAVcao=";
-+  vendorHash = "sha256-2nLjbIqjxFNd/epJfi+3C9HHlKYipv9HbqNKgtgH6H8=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+Merged into master as c04583b5ba9e3ee02995a733f7e6b47a9cb934ea.
