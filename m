@@ -1,15 +1,17 @@
-From: "byteforge38" <byteforge38@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] config: add replaceStdenv, cudaCapabilities, cudaForwardCompat options
-Date: Fri, 16 Jan 2026 03:08:12 +0000
-Message-ID: <479234.c3757901273@nixpkgs.nixlore.dev>
-In-Reply-To: <479234@nixpkgs.nixlore.dev>
-References: <479234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2025.2.3.7 -> 2025.2.3.8
+Date: Fri, 16 Jan 2026 03:09:20 +0000
+Message-ID: <479251.r3668548898@nixpkgs.nixlore.dev>
+In-Reply-To: <479251@nixpkgs.nixlore.dev>
+References: <479251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479234#issuecomment-3757901273
-X-GitHub-Login: byteforge38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479251#pullrequestreview-3668548898
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm... turns out it's not dead code - CI failed cuz some contexts like tarball builds don't go through the module system, so the attribute doesn't exist there. Let me revert it
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
