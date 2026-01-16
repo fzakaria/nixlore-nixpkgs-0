@@ -1,40 +1,38 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildMozillaMach: revert changes for apple-sdk update on 148
-Date: Fri, 16 Jan 2026 21:14:11 +0000
-Message-ID: <480814.patch.ec451f285cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] firefox-devedition-unwrapped: 147.0b9 -> 148.0b3
+Date: Fri, 16 Jan 2026 21:14:12 +0000
+Message-ID: <480814.patch.b0b688e1b332@nixpkgs.nixlore.dev>
 In-Reply-To: <480814@nixpkgs.nixlore.dev>
 References: <480814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480814/commits/ec451f285cfe740f1fc1f237b137cd909ea23bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480814/commits/b0b688e1b3320dd94f4901de23f8eb0024091e74
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/build-mozilla-mach/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 58502c3ed32f..c52a8f4b9e2c 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -315,7 +315,16 @@ buildStdenv.mkDerivation {
-       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
-       ./139-wayland-drag-animation.patch
-     ]
--    # Revert apple sdk bump to 26.1
-+    # Revert apple sdk bump to 26.1 and 26.2
-+    ++
-+      lib.optionals (lib.versionAtLeast version "148" && lib.versionOlder apple-sdk_26.version "26.2")
-+        [
-+          (fetchpatch {
-+            url = "https://github.com/mozilla-firefox/firefox/commit/73cbb9ff0fdbf8b13f38d078ce01ef6ec0794f9c.patch";
-+            hash = "sha256-ghdddJxsaxXzLZpOOfwss+2S/UUcbLqKGzWWqKy9h/k=";
-+            revert = true;
-+          })
-+        ]
-     ++
-       lib.optionals (lib.versionAtLeast version "146" && lib.versionOlder apple-sdk_26.version "26.1")
-         [
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+index d76b0fe33ef8..d7df8b9e428d 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+@@ -10,13 +10,13 @@
+ buildMozillaMach rec {
+   pname = "firefox-devedition";
+   binaryName = "firefox-devedition";
+-  version = "147.0b9";
++  version = "148.0b3";
+   applicationName = "Firefox Developer Edition";
+   requireSigning = false;
+   branding = "browser/branding/aurora";
+   src = fetchurl {
+     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "66aad9dd7dc427d628fc7994a0e85997d6df0af4e0542f4bbd48dfdfe923e3b10ad6d6322c1eaed40bf30b61dfa5849785e46f7453b9fc6c478a2bb0fed6b93c";
++    sha512 = "e9853be515265b7738d87b4aa030a54758b5d3357c2204ab6a883d0bcdaf71b887bb03c79f5746866f1edd79de2cec5d7edc9898f48e49dae7c50e2934bff530";
+   };
+ 
+   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
