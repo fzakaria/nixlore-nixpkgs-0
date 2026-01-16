@@ -1,91 +1,74 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins: update on 2026-01-16
-Date: Fri, 16 Jan 2026 16:38:42 +0000
-Message-ID: <480748.patch.212a25d9e0a1@nixpkgs.nixlore.dev>
-In-Reply-To: <480748@nixpkgs.nixlore.dev>
-References: <480748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet: fix CS7035 error in azure-activedirectory-identitymodel for .NET 9
+Date: Fri, 16 Jan 2026 16:38:56 +0000
+Message-ID: <480750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480748/commits/212a25d9e0a16b3891e5143c7a02bd336aaead2a
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480750
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mime-ext: 25.12.29-unstable-2026-01-07 → 0-unstable-2026-01-12
-  Compare: https://github.com/yazi-rs/plugins/compare/68f7d4898c19dcf50beda251f8143992c3e8371f...75f6f7276fadf306597c2d2b4e264335fa0937cf
-- piper: 25.9.15-unstable-2025-12-31 → 25.9.15-unstable-2026-01-12
-  Compare: https://github.com/yazi-rs/plugins/compare/398796d88fee7bf9c99c4dc29089b865d4f47722...c179ea49753b3a784935986d36b077a6df24bdb3
-- time-travel: 0-unstable-2025-02-14 → 0-unstable-2026-01-16
-  Compare: https://github.com/iynaix/time-travel.yazi/compare/7e0179e15a41a4a42b6d0b5fa6dd240c9b4cf0d2...aaec6e26e525bd146354a5137ec40f1f23257a4e
+## Problem
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
+When building dotnet-sdk_9, the build fails with error CS7035:
+```
+error CS7035: The specified version string '8.0.0.70116' does not conform to the recommended format - major.minor.build.revision
+```
+This error occurs in the azure-activedirectory-identitymodel-extensions-for-dotnet dependency during the source-build-externals step. The issue is that the fourth component of the version number (70116) exceeds the 16-bit limit (65535) for .NET version components.
+
+## Solution
+
+This PR adds a patch file that:
+
+1. Adds a NoWarn=CS7035 parameter to the build flags
+2. Creates a Directory.Build.props file in the azure-activedirectory-identitymodel-extensions-for-dotnet source directory with a NoWarn property
+
+These changes tell the .NET compiler to ignore the CS7035 warning about the version format, allowing the build to proceed while maintaining the original version information.
+
+## Notes
+
+This issue highlights an inconsistency within Microsoft's own ecosystem, where the Azure Active Directory Identity Model Extensions library uses a version format that violates .NET's own versioning constraints (16-bit limit on version components).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix    | 6 +++---
- pkgs/by-name/ya/yazi/plugins/piper/default.nix       | 6 +++---
- pkgs/by-name/ya/yazi/plugins/time-travel/default.nix | 6 +++---
- 3 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix b/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix
-index c2d42627b270..c53d3d92ad0c 100644
---- a/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "mime-ext.yazi";
--  version = "25.12.29-unstable-2026-01-07";
-+  version = "0-unstable-2026-01-12";
- 
-   src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "68f7d4898c19dcf50beda251f8143992c3e8371f";
--    hash = "sha256-6iA/C0dzbLPkEDbdEs8oAnVfG6W+L8/dYyjTuO5euOw=";
-+    rev = "75f6f7276fadf306597c2d2b4e264335fa0937cf";
-+    hash = "sha256-iiV6WSLdc7LPjXr+DRwVKzgJr+0Z8hO2eil5cdAgW4g=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/piper/default.nix b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-index 0fadb0b7f212..e02678dea0a9 100644
---- a/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "piper.yazi";
--  version = "25.9.15-unstable-2025-12-31";
-+  version = "25.9.15-unstable-2026-01-12";
- 
-   src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "398796d88fee7bf9c99c4dc29089b865d4f47722";
--    hash = "sha256-LOQ/0LYVrXsqQjeBeERKQ2M8BwN8xo3yej1mxNHphOU=";
-+    rev = "c179ea49753b3a784935986d36b077a6df24bdb3";
-+    hash = "sha256-0VKoUusTmKVxW8fJkYf0lm17bMjvkN1/tmx7+pNJdWI=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/time-travel/default.nix b/pkgs/by-name/ya/yazi/plugins/time-travel/default.nix
-index da12b23cccaf..ab79131a3c09 100644
---- a/pkgs/by-name/ya/yazi/plugins/time-travel/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/time-travel/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "time-travel.yazi";
--  version = "0-unstable-2025-02-14";
-+  version = "0-unstable-2026-01-16";
- 
-   src = fetchFromGitHub {
-     owner = "iynaix";
-     repo = "time-travel.yazi";
--    rev = "7e0179e15a41a4a42b6d0b5fa6dd240c9b4cf0d2";
--    hash = "sha256-ZZgn5rsBzvZcnDWZfjMBPRg9QUz4FTq5UIPWfnwXHQs=";
-+    rev = "aaec6e26e525bd146354a5137ec40f1f23257a4e";
-+    hash = "sha256-/+KiuGUox763dMQvHl1l3+Ci3vL8NwRuKNu9pi3gjyE=";
-   };
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480750
+base-commit: fc676f83681b90c1108e3f7db4f1dc8494251e51
