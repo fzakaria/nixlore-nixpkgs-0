@@ -1,12 +1,12 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
-Date: Fri, 16 Jan 2026 10:56:35 +0000
-Message-ID: <471712.rc2698042033@nixpkgs.nixlore.dev>
-In-Reply-To: <471712.rc2697997953@nixpkgs.nixlore.dev>
-References: <471712@nixpkgs.nixlore.dev> <471712.rc2697997953@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 10:57:27 +0000
+Message-ID: <471712.rc2698045769@nixpkgs.nixlore.dev>
+In-Reply-To: <471712.rc2697978783@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev> <471712.rc2697978783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2698042033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2698045769
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
