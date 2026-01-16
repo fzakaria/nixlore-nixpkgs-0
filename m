@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-12-17
-Date: Fri, 16 Jan 2026 07:17:29 +0000
-Message-ID: <471587.c3758518110@nixpkgs.nixlore.dev>
-In-Reply-To: <471587@nixpkgs.nixlore.dev>
-References: <471587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
+Date: Fri, 16 Jan 2026 09:53:22 +0000
+Message-ID: <471712.rc2697780785@nixpkgs.nixlore.dev>
+In-Reply-To: <471712.rc2694248273@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev> <471712.rc2694248273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587#issuecomment-3758518110
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2697780785
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request certainly won't merge to stable.  You can backport individual changes if they qualify.  And assuming they're mass rebuilds, you'd target the `staging-25.11` branch, and they would then travel through a `staging-next-25.11` iteration.
+> diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  };
+> +
+> +  patches = [
+> +    # https://github.com/librelane/librelane/pull/844
+> +    (fetchpatch {
+> +      name = "fix-click-comatibility";
+> +      url = "https://github.com/librelane/librelane/pull/844/changes/5b63efc87b42dfaa131544f1f3d5f220118891a2.patch";
+> +      hash = "...";
+
+Done.
