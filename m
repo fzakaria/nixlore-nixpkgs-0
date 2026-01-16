@@ -1,43 +1,39 @@
 From: "Haseeb Majid" <hello@haseebmajid.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] templ: 0.3.960 -> 0.3.977
-Date: Fri, 16 Jan 2026 18:53:56 +0000
-Message-ID: <480784.patch.c9180a41fc79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] templ: enable auto-update with nix-update
+Date: Fri, 16 Jan 2026 18:53:57 +0000
+Message-ID: <480784.patch.8db1d486dd24@nixpkgs.nixlore.dev>
 In-Reply-To: <480784@nixpkgs.nixlore.dev>
 References: <480784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480784/commits/c9180a41fc79b8f45f54099e12597ac8ec7f21ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480784/commits/8db1d486dd2468581901c3ad5812061785d52b4d
 X-GitHub-Login: hmajid2301
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to version 0.3.977.
-
-included changelog:
-
-https://github.com/a-h/templ/releases/tag/v0.3.977
 ---
- pkgs/by-name/te/templ/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/templ/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/te/templ/package.nix b/pkgs/by-name/te/templ/package.nix
-index 8e7202fa05aa..e15296288815 100644
+index e15296288815..e6f7970c4567 100644
 --- a/pkgs/by-name/te/templ/package.nix
 +++ b/pkgs/by-name/te/templ/package.nix
-@@ -6,13 +6,13 @@
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
  
  buildGoModule rec {
-   pname = "templ";
--  version = "0.3.960";
-+  version = "0.3.977";
+@@ -27,6 +28,8 @@ buildGoModule rec {
+     "-extldflags -static"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "a-h";
-     repo = "templ";
-     rev = "v${version}";
--    hash = "sha256-GCbqaRC9KipGdGfgnGjJu04/rJlg+2lgi2vluP05EV4=";
-+    hash = "sha256-KABEveISMy31B4kXoYY5IwFouoI4L9Jco5qMcnpeL2s=";
-   };
- 
-   vendorHash = "sha256-pVZjZCXT/xhBCMyZdR7kEmB9jqhTwRISFp63bQf6w5A=";
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Language for writing HTML user interfaces in Go";
+     homepage = "https://github.com/a-h/templ";
