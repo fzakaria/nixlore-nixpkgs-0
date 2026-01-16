@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versitygw: 1.0.20 -> 1.1.0
-Date: Fri, 16 Jan 2026 11:50:15 +0000
-Message-ID: <480521.merged.1768564215@nixpkgs.nixlore.dev>
-In-Reply-To: <480521@nixpkgs.nixlore.dev>
-References: <480521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: add parser and query dependencies
+Date: Fri, 16 Jan 2026 11:52:54 +0000
+Message-ID: <480516.c3759695733@nixpkgs.nixlore.dev>
+In-Reply-To: <480516@nixpkgs.nixlore.dev>
+References: <480516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480516#issuecomment-3759695733
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81a91f17b4aac8ce4a281ee5b390bd36cf51bc98.
+Using name `dependencies` instead of `requires` does not resolve the main problem, why duplicate the same logic for resolving dependencies for the wrapper and nvim-treesitter? Why wouldn't wrapper handle that?
+
+Because of the symlinkJoin, which is done in _the wrong place_. After https://github.com/NixOS/nixpkgs/pull/479049, we can literally do zero changes to overrides.nix
