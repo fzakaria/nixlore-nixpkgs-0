@@ -1,23 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/alsa: add bluetooth support
-Date: Fri, 16 Jan 2026 19:53:32 +0000
-Message-ID: <475100.rc2699781382@nixpkgs.nixlore.dev>
-In-Reply-To: <475100.rc2699760157@nixpkgs.nixlore.dev>
-References: <475100@nixpkgs.nixlore.dev> <475100.rc2699760157@nixpkgs.nixlore.dev>
+Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
+Date: Fri, 16 Jan 2026 20:57:22 +0000
+Message-ID: <475202.c3761787220@nixpkgs.nixlore.dev>
+In-Reply-To: <475202@nixpkgs.nixlore.dev>
+References: <475202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475100#discussion_r2699781382
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3761787220
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluez-alsa/package.nix b/pkgs/by-name/bl/bluez-alsa/package.nix
-> @@ -16,6 +16,8 @@
->    readline,
->    sbc,
->    python3,
-> +  systemdSupport ? true,
-> +  systemd,
+> I can confirm that the problem occurred to me, and was fixed by downgrading the packages and restarting `wireplumber` `pipewire`, and `pipewire-pulse` systemd units.
 
-Good point: I think so, but I have to check.
+Same. For any newbies like me who don't instinctively know how to do this:
+
+```
+  config.nixpkgs.overlays = [
+    (_final: prev: {
+      # https://github.com/NixOS/nixpkgs/issues/475202
+      wireplumber = prev.wireplumber.overrideAttrs (_old: rec {
+        version = "0.5.12";
+        src = pkgs.fetchFromGitLab {
+          domain = "gitlab.freedesktop.org";
+          owner = "pipewire";
+          repo = "wireplumber";
+          rev = version;
+          hash = "sha256-3LdERBiPXal+OF7tgguJcVXrqycBSmD3psFzn4z5krY=";
+        };
+      });
+    })
+  ];
+```
