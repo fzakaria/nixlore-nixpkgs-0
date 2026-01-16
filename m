@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-stack-client: 0.2.23 -> 0.4.1
-Date: Fri, 16 Jan 2026 07:17:00 +0000
-Message-ID: <480135.r3669292900@nixpkgs.nixlore.dev>
-In-Reply-To: <480135@nixpkgs.nixlore.dev>
-References: <480135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.11 -> 1.24.12
+Date: Fri, 16 Jan 2026 07:17:16 +0000
+Message-ID: <480498.merged.1768547836@nixpkgs.nixlore.dev>
+In-Reply-To: <480498@nixpkgs.nixlore.dev>
+References: <480498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480135#pullrequestreview-3669292900
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480498
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 14fe4bdcb4fe5a8746e125522d16b0947b0224f3.
