@@ -1,15 +1,19 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-papu: 1.2.0 -> 1.2.2
-Date: Fri, 16 Jan 2026 04:18:44 +0000
-Message-ID: <480581.c3758068036@nixpkgs.nixlore.dev>
-In-Reply-To: <480581@nixpkgs.nixlore.dev>
-References: <480581@nixpkgs.nixlore.dev>
+Subject: Re: Ci labels: clearly mark what branch should target prs with label:10.rebuild-nixos-tests
+Date: Fri, 16 Jan 2026 04:27:45 +0000
+Message-ID: <480560.c3758096206@nixpkgs.nixlore.dev>
+In-Reply-To: <480560@nixpkgs.nixlore.dev>
+References: <480560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480581#issuecomment-3758068036
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480560#issuecomment-3758096206
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Currently the label has:
+> 
+> > This PR causes rebuilds for all NixOS tests and should normally target the staging branches.
+
+This already SGTM. Is there a concrete proposal for alternative wording? Is "the staging branches" inaccurate or too vague?
