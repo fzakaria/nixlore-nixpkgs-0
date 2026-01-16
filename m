@@ -1,29 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stuntrally: 2.7 -> 3.3
-Date: Fri, 16 Jan 2026 02:38:57 +0000
-Message-ID: <480568.c3757836652@nixpkgs.nixlore.dev>
-In-Reply-To: <480568@nixpkgs.nixlore.dev>
-References: <480568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docui: drop
+Date: Fri, 16 Jan 2026 02:43:48 +0000
+Message-ID: <480567.r3668503409@nixpkgs.nixlore.dev>
+In-Reply-To: <480567@nixpkgs.nixlore.dev>
+References: <480567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480568#issuecomment-3757836652
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480567#pullrequestreview-3668503409
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480568`
-Commit: `e67ebfeebdd65654e84e055f6858da3f2ae67287`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mygui-next
-- ogre-next_3
-- stuntrally
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
