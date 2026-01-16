@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bwrb: init at 0.1.3
-Date: Fri, 16 Jan 2026 04:41:10 +0000
-Message-ID: <480233.closed.1768538470@nixpkgs.nixlore.dev>
-In-Reply-To: <480233@nixpkgs.nixlore.dev>
-References: <480233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: 1.16.1 -> 1.17.1
+Date: Fri, 16 Jan 2026 04:43:25 +0000
+Message-ID: <480505.merged.1768538605@nixpkgs.nixlore.dev>
+In-Reply-To: <480505@nixpkgs.nixlore.dev>
+References: <480505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480233
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480505
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 54eaa9ba86b3ac4a3bb31c11dc7ae5551ca4f381.
