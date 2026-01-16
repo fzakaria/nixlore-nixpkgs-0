@@ -1,200 +1,32 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "twz123" <twz123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] minimal-bootstrap: Hook up with stdenv
-Date: Fri, 16 Jan 2026 09:11:02 +0000
-Message-ID: <479322.c3758890912@nixpkgs.nixlore.dev>
-In-Reply-To: <479322@nixpkgs.nixlore.dev>
-References: <479322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0s: init at 1.35.2+k0s.0
+Date: Fri, 16 Jan 2026 09:15:51 +0000
+Message-ID: <479140.c3758908089@nixpkgs.nixlore.dev>
+In-Reply-To: <479140@nixpkgs.nixlore.dev>
+References: <479140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322#issuecomment-3758890912
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479140#issuecomment-3758908089
+X-GitHub-Login: twz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> It's correct https://github.com/mrdev023/nixpkgs/blob/254150443f9b8b237ebc0075b37a5a9eb7ed26a8/pkgs/by-name/k0/k0s/package.nix#L33 ? or i need to add also the env variable in above ? I not use Makefile currently, it's okay ?.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Not using the Makefile is okay, of course. It mainly exists for all the code generation and executable-embedding stuff, and the Docker build isolation things. It's up to you to provide the [right ldflags](https://github.com/k0sproject/k0s/blob/v1.34.3+k0s.0/Makefile#L77-L109) and [go tags](https://github.com/k0sproject/k0s/blob/v1.34.3+k0s.0/Makefile#L71), then, and to keep this in sync with upstream. This is a bit tedious, but I guess most Nix packages are doing it that way.
 
-Command: `nixpkgs-review pr 479322 --package tests.stdenv --package pkgsi686Linux.tests.stdenv`
-Commit: `9af441a48f88e609e7440a1b353897c4abfbb8c9`
+This is the relevant go build command line that's generated when running `make DOCKER='' EMBEDDED_BINS_BUILDMODE=none BUILD_GO_LDFLAGS_EXTRA=''` on k0s v1.34.3+k0s.0 (I've stripped some uninteresting parts):
 
----
-### `x86_64-linux`
+```
+CGO_ENABLED=1 go build -tags=osusergo,noembedbins -buildvcs=false -trimpath -ldflags='-w -s -X github.com/k0sproject/k0s/pkg/build.Version=
+v1.34.3+k0s.0 -X github.com/k0sproject/k0s/pkg/build.RuncVersion=1.3.3 -X github.com/k0sproject/k0s/pkg/build.ContainerdVersion=1.7.30 -X github.com/k0sproject/k0s/pkg/build.KubernetesVersion=
+1.34.3 -X github.com/k0sproject/k0s/pkg/build.KineVersion=0.14.6 -X github.com/k0sproject/k0s/pkg/build.EtcdVersion=3.6.7 -X github.com/k0sproject/k0s/pkg/build.KonnectivityVersion=0.33.0 -X "
+github.com/k0sproject/k0s/pkg/build.EulaNotice=" -X github.com/k0sproject/k0s/pkg/telemetry.segmentToken= -X k8s.io/component-base/version.gitVersion=v1.34.3 -X k8s.io/component-base/version.g
+itMajor=1 -X k8s.io/component-base/version.gitMinor=34 -X k8s.io/component-base/version.buildDate=2025-12-18T13:55:09Z -X k8s.io/component-base/version.gitCommit=not_available -X github.com/co
+ntainerd/containerd/version.Version=1.7.30 ' -o 'k0s' main.go
+```
 
-  :white_check_mark: 174 packages built:
+> Okay if i understand good, i need to add all packages manually from source and append this in buildInputs to add it on the path ?
 
-- pkgsi686Linux.tests.stdenv.ensure-no-execve-in-setup-sh
-- pkgsi686Linux.tests.stdenv.hooks.compress-man-pages
-- pkgsi686Linux.tests.stdenv.hooks.make-symlinks-relative
-- pkgsi686Linux.tests.stdenv.hooks.make-symlinks-relative.out2 (pkgsi686Linux.tests.stdenv.hooks.make-symlinks-relative.out2.out2)
-- pkgsi686Linux.tests.stdenv.hooks.move-docs
-- pkgsi686Linux.tests.stdenv.hooks.move-lib64
-- pkgsi686Linux.tests.stdenv.hooks.move-sbin
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- pkgsi686Linux.tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- pkgsi686Linux.tests.stdenv.hooks.patch-shebangs
-- pkgsi686Linux.tests.stdenv.hooks.prune-libtool-files
-- pkgsi686Linux.tests.stdenv.hooks.reproducible-builds
-- pkgsi686Linux.tests.stdenv.hooks.set-source-date-epoch-to-latest
-- pkgsi686Linux.tests.stdenv.outputs-no-out
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.compress-man-pages
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.move-docs
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.move-lib64
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.move-sbin
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.patch-shebangs
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.prune-libtool-files
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.reproducible-builds
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.hooks.set-source-date-epoch-to-latest
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info (pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info.info, pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info.man)
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man (pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man.info, pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man.man)
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-concat-strings-sep
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-concat-to
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-golden-example-structuredAttrs
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-prepend-append-to-var
-- pkgsi686Linux.tests.stdenv.structuredAttrsByDefault.test-structured-env-attrset
-- pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions
-- pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions.info (pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions.info.info, pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions.info.man)
-- pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions.man (pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions.man.info, pkgsi686Linux.tests.stdenv.test-cc-wrapper-substitutions.man.man)
-- pkgsi686Linux.tests.stdenv.test-concat-strings-sep
-- pkgsi686Linux.tests.stdenv.test-concat-to
-- pkgsi686Linux.tests.stdenv.test-env-attrset
-- pkgsi686Linux.tests.stdenv.test-inputDerivation
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-allowedReferences
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-allowedRequisites
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-disallowedReferences
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-disallowedRequisites
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-fixed-output
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-structured
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-structured-allowedReferences
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-structured-allowedRequisites
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-structured-disallowedReferences
-- pkgsi686Linux.tests.stdenv.test-inputDerivation-structured-disallowedRequisites
-- pkgsi686Linux.tests.stdenv.test-prepend-append-to-var
-- pkgsi686Linux.tests.stdenv.test-structured-env-attrset
-- tests.stdenv.ensure-no-execve-in-setup-sh
-- tests.stdenv.hooks.compress-man-pages
-- tests.stdenv.hooks.make-symlinks-relative (tests.stdenv.hooks.make-symlinks-relative.out2)
-- tests.stdenv.hooks.make-symlinks-relative.out2.out2
-- tests.stdenv.hooks.move-docs
-- tests.stdenv.hooks.move-lib64
-- tests.stdenv.hooks.move-sbin
-- tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- tests.stdenv.hooks.patch-shebangs
-- tests.stdenv.hooks.prune-libtool-files
-- tests.stdenv.hooks.reproducible-builds
-- tests.stdenv.hooks.set-source-date-epoch-to-latest
-- tests.stdenv.outputs-no-out
-- tests.stdenv.structuredAttrsByDefault.hooks.compress-man-pages
-- tests.stdenv.structuredAttrsByDefault.hooks.move-docs
-- tests.stdenv.structuredAttrsByDefault.hooks.move-lib64
-- tests.stdenv.structuredAttrsByDefault.hooks.move-sbin
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.patch-shebangs
-- tests.stdenv.structuredAttrsByDefault.hooks.prune-libtool-files
-- tests.stdenv.structuredAttrsByDefault.hooks.reproducible-builds
-- tests.stdenv.structuredAttrsByDefault.hooks.set-source-date-epoch-to-latest
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info (tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info.info, tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.info.man)
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man (tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man.info, tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions.man.man)
-- tests.stdenv.structuredAttrsByDefault.test-concat-strings-sep
-- tests.stdenv.structuredAttrsByDefault.test-concat-to
-- tests.stdenv.structuredAttrsByDefault.test-golden-example-structuredAttrs
-- tests.stdenv.structuredAttrsByDefault.test-prepend-append-to-var
-- tests.stdenv.structuredAttrsByDefault.test-structured-env-attrset
-- tests.stdenv.test-cc-wrapper-substitutions
-- tests.stdenv.test-cc-wrapper-substitutions.info (tests.stdenv.test-cc-wrapper-substitutions.info.info, tests.stdenv.test-cc-wrapper-substitutions.info.man)
-- tests.stdenv.test-cc-wrapper-substitutions.man (tests.stdenv.test-cc-wrapper-substitutions.man.info, tests.stdenv.test-cc-wrapper-substitutions.man.man)
-- tests.stdenv.test-concat-strings-sep
-- tests.stdenv.test-concat-to
-- tests.stdenv.test-env-attrset
-- tests.stdenv.test-inputDerivation
-- tests.stdenv.test-inputDerivation-allowedReferences
-- tests.stdenv.test-inputDerivation-allowedRequisites
-- tests.stdenv.test-inputDerivation-disallowedReferences
-- tests.stdenv.test-inputDerivation-disallowedRequisites
-- tests.stdenv.test-inputDerivation-fixed-output
-- tests.stdenv.test-inputDerivation-structured
-- tests.stdenv.test-inputDerivation-structured-allowedReferences
-- tests.stdenv.test-inputDerivation-structured-allowedRequisites
-- tests.stdenv.test-inputDerivation-structured-disallowedReferences
-- tests.stdenv.test-inputDerivation-structured-disallowedRequisites
-- tests.stdenv.test-prepend-append-to-var
-- tests.stdenv.test-structured-env-attrset
+Yeah, somehow get the executables, and stuff them into k0s's path (probably by wrapping it). Question is if you need to write your own derivations, or if you can somehow use the existing ones (and override them to pin the sources to the k0s versions, or sth like that).
