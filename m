@@ -1,12 +1,12 @@
 From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] speed-dreams: 2.3.0-r8786 -> 2.4.2
-Date: Fri, 16 Jan 2026 02:33:43 +0000
-Message-ID: <479933.c3757825523@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 02:35:50 +0000
+Message-ID: <479933.c3757829898@nixpkgs.nixlore.dev>
 In-Reply-To: <479933@nixpkgs.nixlore.dev>
 References: <479933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479933#issuecomment-3757825523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479933#issuecomment-3757829898
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
