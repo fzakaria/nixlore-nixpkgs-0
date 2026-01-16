@@ -1,15 +1,17 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] nest-cli: 11.0.14 -> 11.0.15
-Date: Fri, 16 Jan 2026 04:40:42 +0000
-Message-ID: <480561.c3758128888@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 04:41:02 +0000
+Message-ID: <480561.r3668815290@nixpkgs.nixlore.dev>
 In-Reply-To: <480561@nixpkgs.nixlore.dev>
 References: <480561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480561#issuecomment-3758128888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480561#pullrequestreview-3668815290
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
