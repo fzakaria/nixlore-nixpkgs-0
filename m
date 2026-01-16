@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add chrjabs to some packages
-Date: Fri, 16 Jan 2026 07:14:58 +0000
-Message-ID: <480315.c3758510003@nixpkgs.nixlore.dev>
-In-Reply-To: <480315@nixpkgs.nixlore.dev>
-References: <480315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-kroki-preprocessor: 0.2.1 -> 0.3.0
+Date: Fri, 16 Jan 2026 07:15:01 +0000
+Message-ID: <480502.c3758510132@nixpkgs.nixlore.dev>
+In-Reply-To: <480502@nixpkgs.nixlore.dev>
+References: <480502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480315#issuecomment-3758510003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480502#issuecomment-3758510132
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,8 +21,11 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
+  - :white_check_mark: Opened by r-ryantm.
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: matthiasbeyer is a maintainer of all touched packages.
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
