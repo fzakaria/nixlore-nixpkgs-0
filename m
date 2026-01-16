@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add chrjabs to some packages
-Date: Fri, 16 Jan 2026 07:23:34 +0000
-Message-ID: <480315.c3758534107@nixpkgs.nixlore.dev>
-In-Reply-To: <480315@nixpkgs.nixlore.dev>
-References: <480315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] discord: update sources (0.0.117 -> 0.0.120)
+Date: Fri, 16 Jan 2026 07:25:13 +0000
+Message-ID: <480399.closed.1768548313@nixpkgs.nixlore.dev>
+In-Reply-To: <480399@nixpkgs.nixlore.dev>
+References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480315#issuecomment-3758534107
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meh
+Closed without merging.
