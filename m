@@ -1,36 +1,55 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandhole: move cmake to nativeBuildInputs
-Date: Fri, 16 Jan 2026 11:07:04 +0000
-Message-ID: <480666.patch.08f11569aab8@nixpkgs.nixlore.dev>
-In-Reply-To: <480666@nixpkgs.nixlore.dev>
-References: <480666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.7 -> 2.1.9
+Date: Fri, 16 Jan 2026 11:16:07 +0000
+Message-ID: <480641.c3759557715@nixpkgs.nixlore.dev>
+In-Reply-To: <480641@nixpkgs.nixlore.dev>
+References: <480641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480666/commits/08f11569aab8565bb2fdfaa1cfffb27e484b32c8
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480641#issuecomment-3759557715
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sandhole/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/sandhole/package.nix b/pkgs/by-name/sa/sandhole/package.nix
-index 7fbd99bc9ea3..0fec93e3eb17 100644
---- a/pkgs/by-name/sa/sandhole/package.nix
-+++ b/pkgs/by-name/sa/sandhole/package.nix
-@@ -24,8 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     echo "fn main() {}" > tests/integration/main.rs
-   '';
- 
--  buildInputs = [ cmake ];
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [
-+    cmake
-+    perl
-+  ];
-+  strictDeps = true;
- 
-   useNextest = true;
-   checkFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480641`
+Commit: [`57ca585d525890c4544a6a9b90cba0c40bd5c289`](https://github.com/NixOS/nixpkgs/commit/57ca585d525890c4544a6a9b90cba0c40bd5c289) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57ca585d525890c4544a6a9b90cba0c40bd5c289..pull/480641/head))
+Merge: [`4f58a9225b083d4dcffe38ab349818f4d23d38e3`](https://github.com/NixOS/nixpkgs/commit/4f58a9225b083d4dcffe38ab349818f4d23d38e3)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21064447922
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
