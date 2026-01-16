@@ -1,27 +1,28 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
-Date: Fri, 16 Jan 2026 09:53:22 +0000
-Message-ID: <471712.rc2697780785@nixpkgs.nixlore.dev>
-In-Reply-To: <471712.rc2694248273@nixpkgs.nixlore.dev>
-References: <471712@nixpkgs.nixlore.dev> <471712.rc2694248273@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 10:00:42 +0000
+Message-ID: <471712.c3759164632@nixpkgs.nixlore.dev>
+In-Reply-To: <471712@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2697780785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3759164632
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    # https://github.com/librelane/librelane/pull/844
-> +    (fetchpatch {
-> +      name = "fix-click-comatibility";
-> +      url = "https://github.com/librelane/librelane/pull/844/changes/5b63efc87b42dfaa131544f1f3d5f220118891a2.patch";
-> +      hash = "...";
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471712`
+Commit: `2c326cb69a706e97de0c9954bf1e2a1199fa5475`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librelane
+- librelane.dist
