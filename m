@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.10.14 -> 0.10.15
-Date: Fri, 16 Jan 2026 01:42:40 +0000
-Message-ID: <480106.c3757702487@nixpkgs.nixlore.dev>
-In-Reply-To: <480106@nixpkgs.nixlore.dev>
-References: <480106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.40.0 -> 1.40.1
+Date: Fri, 16 Jan 2026 01:42:59 +0000
+Message-ID: <480526.c3757703088@nixpkgs.nixlore.dev>
+In-Reply-To: <480526@nixpkgs.nixlore.dev>
+References: <480526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480106#issuecomment-3757702487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480526#issuecomment-3757703088
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered wants to merge this PR.
+@kashw2 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -20,13 +20,12 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a committer.
   - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: qweered is a maintainer of all touched packages.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
 > [!TIP]
-> Maintainers eligible to merge are:
-> - TomaSajt
-
-:x: Pull Request could not be merged (#305350)
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
