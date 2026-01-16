@@ -1,37 +1,15 @@
-From: "crertel" <chris@kedagital.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.3.37.1 -> 0.3.39.1
-Date: Fri, 16 Jan 2026 06:01:10 +0000
-Message-ID: <480607.patch.f49590f12404@nixpkgs.nixlore.dev>
-In-Reply-To: <480607@nixpkgs.nixlore.dev>
-References: <480607@nixpkgs.nixlore.dev>
+Subject: Re: Ci labels: clearly mark what branch should target prs with label:10.rebuild-nixos-tests
+Date: Fri, 16 Jan 2026 06:05:14 +0000
+Message-ID: <480560.c3758328515@nixpkgs.nixlore.dev>
+In-Reply-To: <480560@nixpkgs.nixlore.dev>
+References: <480560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480607/commits/f49590f1240443b1e6b2bd9911196b30085fc8f8
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480560#issuecomment-3758328515
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 847b9f720016..435c0cc4b349 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,10 +7,10 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-darwin = "0.3.37-1";
--  hash_aarch64-darwin = "sha256-RvktWUS12XF5dEn1Uq94vKcZSe89D+xXy6/0tfRVYVU=";
--  version_x86_64-linux = "0.3.37-1";
--  hash_x86_64-linux = "sha256-wNyTEHnxjlXtmLs9yc8p7KRAJX4i5aKSkgjGJuimSJQ=";
-+  version_aarch64-darwin = "0.3.39-1";
-+  hash_aarch64-darwin = "sha256-A3TfbFr4H7NNXo9e7Ro3MkdJ/svF6PyeQT34VnMAs2I=";
-+  version_x86_64-linux = "0.3.39-1";
-+  hash_x86_64-linux = "sha256-XIwJ0Dgc34yKMsx2/eBAbdDz9MyKOCx7YpFtYBFWu0U=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+There is no `staging-nixos` for the stable branches. So "the staging branches" is generally more correct.
