@@ -1,56 +1,90 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] badvpn: drop
-Date: Fri, 16 Jan 2026 00:21:44 +0000
-Message-ID: <480535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] badvpn: drop
+Date: Fri, 16 Jan 2026 00:21:45 +0000
+Message-ID: <480535.patch.3d48c4a6315e@nixpkgs.nixlore.dev>
+In-Reply-To: <480535@nixpkgs.nixlore.dev>
+References: <480535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480535/commits/3d48c4a6315ec7cbbb7ba4e109d426c08147b818
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> *This repository has been archived and is not being maintained by the author any longer.*
-- https://github.com/ambrop72/badvpn (Aug 22, 2021)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/badvpn/package.nix | 52 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 52 deletions(-)
+ delete mode 100644 pkgs/by-name/ba/badvpn/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480535
-base-commit: 29146a9912cf17e98c6535273d35280e9e00e2d2
+diff --git a/pkgs/by-name/ba/badvpn/package.nix b/pkgs/by-name/ba/badvpn/package.nix
+deleted file mode 100644
+index c7cc75de227b..000000000000
+--- a/pkgs/by-name/ba/badvpn/package.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  openssl,
+-  nss,
+-  pkg-config,
+-  nspr,
+-  bash,
+-  debug ? false,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "badvpn";
+-  version = "1.999.130";
+-
+-  src = fetchFromGitHub {
+-    owner = "ambrop72";
+-    repo = "badvpn";
+-    tag = version;
+-    sha256 = "sha256-bLTDpq3ohUP+KooPvhv1/AZfdo0HwB3g9QOuE2E/pmY=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    openssl
+-    nss
+-    nspr
+-  ];
+-
+-  preConfigure = ''
+-    find . -name '*.sh' -exec sed -e 's@#!/bin/sh@${stdenv.shell}@' -i '{}' ';'
+-    find . -name '*.sh' -exec sed -e 's@#!/bin/bash@${bash}/bin/bash@' -i '{}' ';'
+-    cmakeFlagsArray=("-DCMAKE_BUILD_TYPE=" "-DCMAKE_C_FLAGS=-O3 ${
+-      lib.optionalString (!debug) "-DNDEBUG"
+-    }");
+-    sed -e \
+-      's/cmake_minimum_required(VERSION 2[.]8)/cmake_minimum_required(VERSION 3.5)/' \
+-      -i CMakeLists.txt
+-  '';
+-
+-  meta = {
+-    description = "Set of network-related (mostly VPN-related) tools";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ raskin ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index dd9ba3ff6253..33ab80ceee26 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -338,6 +338,7 @@ mapAliases {
+   axmldec = throw "'axmldec' has been removed as it was broken and unmaintained for 8 years"; # Added 2025-05-17
+   backlight-auto = throw "'backlight-auto' has been removed as it relies on Zig 0.12 which has been dropped."; # Added 2025-08-22
+   badtouch = throw "'badtouch' has been renamed to/replaced by 'authoscope'"; # Converted to throw 2025-10-27
++  badvpn = throw "'badvpn' has been removed because it was archived upstream"; # Added 2026-01-16
+   bandwidth = throw "'bandwidth' has been removed due to lack of maintenance"; # Added 2025-09-01
+   banking = saldo; # Added 2025-08-29
+   barrier = throw "'barrier' has been removed as it is unmaintained. Consider 'deskflow' or 'input-leap' instead."; # Added 2025-09-29
