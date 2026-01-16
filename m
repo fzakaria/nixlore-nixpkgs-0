@@ -1,60 +1,42 @@
-From: "kxyang" <kx.yang.apply@outlook.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mihomo-tui: init at 0.2.2
-Date: Fri, 16 Jan 2026 04:36:26 +0000
-Message-ID: <480592.patch.f4482bbc8fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <480592@nixpkgs.nixlore.dev>
-References: <480592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
+Date: Fri, 16 Jan 2026 04:38:13 +0000
+Message-ID: <480593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480592/commits/f4482bbc8fdbfe0b9eb93b16bfd488799beae9a7
-X-GitHub-Login: Oops418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480593
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mihomo-tui/package.nix | 35 ++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/mi/mihomo-tui/package.nix
+Resurrection of #426306
 
-diff --git a/pkgs/by-name/mi/mihomo-tui/package.nix b/pkgs/by-name/mi/mihomo-tui/package.nix
-new file mode 100644
-index 000000000000..cf1f824ab4d9
---- /dev/null
-+++ b/pkgs/by-name/mi/mihomo-tui/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "mihomo-tui";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "potoo0";
-+    repo = "mihomo-tui";
-+    rev = "v${version}";
-+    hash = "sha256-8gWHExzt6f/enQSqgMUA5Y8fEwr7DXx0KfZw6d6xTp4=";
-+  };
-+
-+  cargoHash = "sha256-NH4AX81kwwIAFlGBfPDBgDdLgKdgfnvYmMVzw9ry9D0=";
-+
-+  cargoBuildFlags = [ "--locked" ];
-+
-+  doCheck = false;
-+  RUSTFLAGS = "--cfg tokio_unstable";
-+
-+  meta = {
-+    description = "A simple TUI dashboard for monitoring and managing Mihomo via its REST API";
-+    homepage = "https://github.com/potoo0/mihomo-tui";
-+    changelog = "https://github.com/potoo0/mihomo-tui/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      Oops418
-+    ];
-+    mainProgram = "mihomo-tui";
-+  };
-+}
+The footer has the following problems:
+- It's not consistently added in all PRs, for example backports or those where the template is not used. Inconsistency in a voting skews the results.
+- It's arguably not effective, because people use reactions naturally to interact with PRs anyway. As long as there are multiple different reaction types, what does it mean that one PR has 20 :+1:, but another has 22 :tada:? The latter won't show up in the ranking for :+1:, so at the minimum confusing. Same for :heart:.
+- It's not useful to determine priority as in "higher number of votes should be merged". A PR's quality should be determined independently of votes - when it's good, it will be merged. The currently most upvoted PR has serious issues, so this invites drive-by questions like "Why isn't this merged, given the number of upvotes?".
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480593
+base-commit: 8dceeb6aed23459b35c8b443d7c08116eeb0fa08
