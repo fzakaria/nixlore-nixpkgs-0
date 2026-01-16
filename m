@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-workflows: 1.19.0 -> 1.20.0
-Date: Fri, 16 Jan 2026 15:36:58 +0000
-Message-ID: <480735.patch.d6d944373baf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.google-cloud-workflows: migrate to finalAttrs
+Date: Fri, 16 Jan 2026 15:36:59 +0000
+Message-ID: <480735.patch.d8661e83a268@nixpkgs.nixlore.dev>
 In-Reply-To: <480735@nixpkgs.nixlore.dev>
 References: <480735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480735/commits/d6d944373bafc109bee9b64294a20a6dc9a92acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480735/commits/d8661e83a26854a8137e48201ac0269c4eecb0d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-workflows/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-workflows/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-workflows/default.nix b/pkgs/development/python-modules/google-cloud-workflows/default.nix
-index 39f05e282af1..7345a5a01ad8 100644
+index 7345a5a01ad8..7363c128f02b 100644
 --- a/pkgs/development/python-modules/google-cloud-workflows/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-workflows/default.nix
-@@ -13,13 +13,13 @@
+@@ -11,14 +11,14 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "google-cloud-workflows";
--  version = "1.19.0";
-+  version = "1.20.0";
+   version = "1.20.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "google_cloud_workflows";
-     inherit version;
--    hash = "sha256-SODiguyX82EPPvm3wvRp7tAcArNINmc9c1+WkkKPNHE=";
-+    hash = "sha256-aicI4O1m3L3gtnZ3eslGSKsFKyVTnWyr0SjNJdWxcfQ=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-aicI4O1m3L3gtnZ3eslGSKsFKyVTnWyr0SjNJdWxcfQ=";
    };
  
-   build-system = [ setuptools ];
+@@ -46,8 +46,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python Client for Cloud Workflows";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-workflows";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-workflows-v${version}/packages/google-cloud-workflows/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-workflows-v${finalAttrs.version}/packages/google-cloud-workflows/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
