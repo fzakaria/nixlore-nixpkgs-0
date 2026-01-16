@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nest-cli: 11.0.14 -> 11.0.15
-Date: Fri, 16 Jan 2026 04:41:02 +0000
-Message-ID: <480561.r3668815290@nixpkgs.nixlore.dev>
-In-Reply-To: <480561@nixpkgs.nixlore.dev>
-References: <480561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-papu: 1.2.0 -> 1.2.2
+Date: Fri, 16 Jan 2026 04:41:21 +0000
+Message-ID: <480581.merged.1768538481@nixpkgs.nixlore.dev>
+In-Reply-To: <480581@nixpkgs.nixlore.dev>
+References: <480581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480561#pullrequestreview-3668815290
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Merged into master as 8d114d4a86587d54e367a60cb1f380e6436ac196.
