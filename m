@@ -1,17 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "JeffDess" <JeffDess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.datalad: 1.2.3 -> 1.3.0; fixes, adopt
-Date: Fri, 16 Jan 2026 01:17:28 +0000
-Message-ID: <480476.r3668311609@nixpkgs.nixlore.dev>
-In-Reply-To: <480476@nixpkgs.nixlore.dev>
-References: <480476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openconnect: add update script
+Date: Fri, 16 Jan 2026 01:17:45 +0000
+Message-ID: <480375.rc2696513063@nixpkgs.nixlore.dev>
+In-Reply-To: <480375.rc2694629067@nixpkgs.nixlore.dev>
+References: <480375@nixpkgs.nixlore.dev> <480375.rc2694629067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480476#pullrequestreview-3668311609
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480375#discussion_r2696513063
+X-GitHub-Login: JeffDess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+> @@ -1,8 +1,4 @@
+> -{
+> -  version,
+> -  src,
+> -}:
+> -
+> +_:
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Yep just realized that, it's fixed.
