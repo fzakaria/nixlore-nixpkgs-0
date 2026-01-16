@@ -1,36 +1,34 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] libxml2: fix CVE-2026-0990
-Date: Fri, 16 Jan 2026 23:17:46 +0000
-Message-ID: <480844.patch.11c38aaf923b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] libxml2: fix CVE-2026-0992
+Date: Fri, 16 Jan 2026 23:17:47 +0000
+Message-ID: <480844.patch.071d4031249a@nixpkgs.nixlore.dev>
 In-Reply-To: <480844@nixpkgs.nixlore.dev>
 References: <480844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480844/commits/11c38aaf923b3a15352a01196a25c95f8304379f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480844/commits/071d4031249ac4f13e6446a34a588ce5b519a9cd
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxml2/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/libxml2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index c459aafa171f..7d685b1d9b74 100644
+index 7d685b1d9b74..c2a0b8bb19dd 100644
 --- a/pkgs/development/libraries/libxml2/default.nix
 +++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -40,6 +40,13 @@ let
-         tag = "v${packages.libxml2.version}";
-         hash = "sha256-FUfYMq5xT2i88JdIw9OtSofraUL3yjsyOVund+mfJKQ=";
-       };
-+      extraPatches = [
+@@ -46,6 +46,11 @@ let
+           url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/1961208e958ca22f80a0b4e4c9d71cfa050aa982.patch";
+           hash = "sha256-Df2WLCTsP/ItSzgnVkNjRpLKkBP4xUOXEfCUV9o/Yks=";
+         })
 +        (fetchpatch {
-+          name = "CVE-2026-0990.patch";
-+          url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/1961208e958ca22f80a0b4e4c9d71cfa050aa982.patch";
-+          hash = "sha256-Df2WLCTsP/ItSzgnVkNjRpLKkBP4xUOXEfCUV9o/Yks=";
++          name = "CVE-2026-0992.patch";
++          url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/f75abfcaa419a740a3191e56c60400f3ff18988d.patch";
++          hash = "sha256-an/PpmsncNwim/pe/zsDx9P6jbuCqvr4QSgTokyDvzw=";
 +        })
-+      ];
+       ];
        extraMeta = {
          maintainers = with lib.maintainers; [
-           jtojnar
