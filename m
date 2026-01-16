@@ -1,72 +1,15 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest-cli: fix build on darwin
-Date: Fri, 16 Jan 2026 04:40:08 +0000
-Message-ID: <480595.patch.36dab76948f4@nixpkgs.nixlore.dev>
-In-Reply-To: <480595@nixpkgs.nixlore.dev>
-References: <480595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nest-cli: 11.0.14 -> 11.0.15
+Date: Fri, 16 Jan 2026 04:40:29 +0000
+Message-ID: <480561.c3758128519@nixpkgs.nixlore.dev>
+In-Reply-To: <480561@nixpkgs.nixlore.dev>
+References: <480561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480595/commits/36dab76948f47bee1101f8180ce8e8a769a1317a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480561#issuecomment-3758128519
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/ne/nest-cli/package.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/ne/nest-cli/package.nix b/pkgs/by-name/ne/nest-cli/package.nix
-index 69ca8dd9c586..6cd92cddd5ad 100644
---- a/pkgs/by-name/ne/nest-cli/package.nix
-+++ b/pkgs/by-name/ne/nest-cli/package.nix
-@@ -1,18 +1,20 @@
- {
--  buildNpmPackage,
--  fetchFromGitHub,
-   lib,
-+  stdenv,
-   python3,
-+  clang_20,
-+  buildNpmPackage,
-+  fetchFromGitHub,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "nest-cli";
-   version = "11.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "nestjs";
-     repo = "nest-cli";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-yUDlF5UyRE9UdGhw9HDLDpg1voUMQsIenUZZ4UPhBT4=";
-   };
- 
-@@ -25,17 +27,19 @@ buildNpmPackage rec {
- 
-   nativeBuildInputs = [
-     python3
--  ];
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [ clang_20 ]; # clang_21 breaks gyp builds
- 
-   meta = {
--    homepage = "https://nestjs.com";
-+    changelog = "https://github.com/nestjs/nest-cli/releases/tag/${finalAttrs.version}";
-     description = "CLI tool for Nest applications";
-+    downloadPage = "https://github.com/nestjs/nest-cli";
-+    homepage = "https://nestjs.com";
-     license = lib.licenses.mit;
--    changelog = "https://github.com/nestjs/nest-cli/releases/tag/${version}";
-     mainProgram = "nest";
-     maintainers = with lib.maintainers; [
-       ehllie
-       phanirithvij
-     ];
-   };
--}
-+})
+followup pr fixing the failure https://github.com/NixOS/nixpkgs/pull/480595
