@@ -1,24 +1,19 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ninja: change substituteInPlace to use --replace-fail option
-Date: Fri, 16 Jan 2026 17:53:10 +0000
-Message-ID: <480765.r3672045167@nixpkgs.nixlore.dev>
-In-Reply-To: <480765@nixpkgs.nixlore.dev>
-References: <480765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: move cmake to nativeBuildInputs
+Date: Fri, 16 Jan 2026 17:54:09 +0000
+Message-ID: <480666.c3761162251@nixpkgs.nixlore.dev>
+In-Reply-To: <480666@nixpkgs.nixlore.dev>
+References: <480666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480765#pullrequestreview-3672045167
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480666#issuecomment-3761162251
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+[According to the documentation](https://github.com/NixOS/nixpkgs/blob/7c8cdf6de9d93b72fe3f81b8a09e33ffbac67ee9/doc/stdenv/stdenv.chapter.md?plain=1#L496), `strictDeps` is true by default for the Rust builder:
 
-This PR improves the robustness of the `ninja` package build process by adding the `--replace-fail` flag to the `substituteInPlace` command in the `postPatch` phase. This ensures that the build will fail explicitly if the string substitution does not occur as expected, rather than silently continuing with potentially incorrect configuration.
+> The specialized `build*` functions for dlang, emacs, go, nim, ocaml, python, and rust enable this option by default.
 
-**Changes:**
-- Updated `substituteInPlace` command to use `--replace-fail` flag for more reliable error detection
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Still, it doesn't hurt to make it explicit, so I've gone ahead and done just so.
