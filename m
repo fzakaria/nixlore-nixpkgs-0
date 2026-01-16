@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2025.10.13.00 -> 2026.01.05.00
-Date: Thu, 15 Jan 2026 23:17:03 +0000
-Message-ID: <477363.c3757339113@nixpkgs.nixlore.dev>
-In-Reply-To: <477363@nixpkgs.nixlore.dev>
-References: <477363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slang-server: init at 0.1.5
+Date: Fri, 16 Jan 2026 02:35:32 +0000
+Message-ID: <477132.rc2696644690@nixpkgs.nixlore.dev>
+In-Reply-To: <477132.patch.37a3d807660d@nixpkgs.nixlore.dev>
+References: <477132@nixpkgs.nixlore.dev> <477132.patch.37a3d807660d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477363#issuecomment-3757339113
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477132#discussion_r2696644690
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of these libraries need updating in one go. `watchman`’s update script does it, but I think @r-ryantm doesn’t manage to run it for whatever reason. I guess we should add comments to these packages telling it not to try.
+> diff --git a/pkgs/by-name/sl/slang-server/package.nix b/pkgs/by-name/sl/slang-server/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  buildInputs = [
+> +    boost
+> +    fmt_12
+> +    mimalloc
+> +    catch2_3
+> +  ];
+> +
+> +  cmakeFlags = [ ];
 
-Edit: Oh, this isn’t an @r-ryantm PR though :) You’ll need to run `watchman`’s update script and then probably fix the twenty things they broke this time around.
+remove this line
