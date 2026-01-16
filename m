@@ -1,15 +1,17 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add an disableApps option
-Date: Thu, 15 Jan 2026 16:55:01 +0000
-Message-ID: <472499.c3755887258@nixpkgs.nixlore.dev>
-In-Reply-To: <472499@nixpkgs.nixlore.dev>
-References: <472499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: 2.43.3 -> 2.44.1
+Date: Fri, 16 Jan 2026 09:53:00 +0000
+Message-ID: <472290.r3669923090@nixpkgs.nixlore.dev>
+In-Reply-To: <472290@nixpkgs.nixlore.dev>
+References: <472290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472499#issuecomment-3755887258
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472290#pullrequestreview-3669923090
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, clear. Thanks then, closing here.
+Approved.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
