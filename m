@@ -1,12 +1,12 @@
 From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
-Date: Fri, 16 Jan 2026 04:43:22 +0000
-Message-ID: <480593.r3668818845@nixpkgs.nixlore.dev>
-In-Reply-To: <480593@nixpkgs.nixlore.dev>
-References: <480593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e17gtk: drop
+Date: Fri, 16 Jan 2026 04:50:08 +0000
+Message-ID: <480578.r3668828617@nixpkgs.nixlore.dev>
+In-Reply-To: <480578@nixpkgs.nixlore.dev>
+References: <480578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480593#pullrequestreview-3668818845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480578#pullrequestreview-3668828617
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
