@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ryoppippi" <ryoppippi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-adb-sync: init at 1.4.0
-Date: Fri, 16 Jan 2026 16:24:31 +0000
-Message-ID: <478934.r3671689644@nixpkgs.nixlore.dev>
-In-Reply-To: <478934@nixpkgs.nixlore.dev>
-References: <478934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unocss-language-server: init at 0.1.8
+Date: Fri, 16 Jan 2026 16:58:39 +0000
+Message-ID: <479027.c3760956092@nixpkgs.nixlore.dev>
+In-Reply-To: <479027@nixpkgs.nixlore.dev>
+References: <479027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478934#pullrequestreview-3671689644
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479027#issuecomment-3760956092
+X-GitHub-Login: ryoppippi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please squash into one commit.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+can we merge it?
