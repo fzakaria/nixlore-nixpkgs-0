@@ -1,25 +1,25 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Thu, 15 Jan 2026 23:23:20 +0000
-Message-ID: <444257.c3757353755@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 09:12:33 +0000
+Message-ID: <444257.c3758896612@nixpkgs.nixlore.dev>
 In-Reply-To: <444257@nixpkgs.nixlore.dev>
 References: <444257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#issuecomment-3757353755
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#issuecomment-3758896612
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. So I think we can agree that the end goal is to support these new top-level attributes:
+> `coqPackages` is always going to be a superset of `rocqPackages`.
 
-* `rocq-prover` (a basic Rocq setup that includes `stdlib`)
-* `rocq-prover.withPackages (ps: [...])` (a way to set up Rocq environments with packages)
-* ...maybe some versioned variants, like `rocq-prover_9_0`, `rocq-prover_9_1,`
+Well, at least until coqPackages disappears/stop being maintained which should happen in a few releases (it's just the meaning of "a few" which remains unclear, particularly with the dramatic issues with the dune build system).
 
- But users of `rocq-prover.withPackages` may still want to use the non-compatible packages which are in `coqPackages` but not `rocqPackages`, right? For that reason it seems that `rocq-prover` can't be defined solely in terms of `rocqPackages`, since `coqPackages` is where the Rocq-only packages are combined with the non-compatible packages.
+> > There is currently nothing in the Nixpkgs manual about Rocq, only Coq.
+> 
+> Yes, that's really unfortunate.
 
-So it still seems to me that fundamentally we can just alias `rocq-prover = coq_9_0` or whatever. (May need to do a little work to ensure `stdlib` is available. One way might be to make sure `.withPackages` is "re-entrant", so you can alias `rocq-prover = coq_9_0.withPackages (ps: [ps.stdlib])`, and still allow `rocq-prover.withPackages` to work properly.)
+I guess we should essentially s/Coq/Rocq/ and add a note telling that coq remains for older versions and coq >= 9.0 is currently a wrapper around rocq + the coq shim.
 
-Please let me know if I'm missing something here.
+Anyway, I think this PR is already open for way too long and should be merged as is. Any rocq support can come in a subsequent PR.
