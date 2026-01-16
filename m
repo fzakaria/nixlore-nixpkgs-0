@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arcan: 0.7.0.1 -> 0.7.1
-Date: Sun, 04 Jan 2026 01:04:56 +0000
-Message-ID: <474538.merged.1767488696@nixpkgs.nixlore.dev>
-In-Reply-To: <474538@nixpkgs.nixlore.dev>
-References: <474538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexoptix-app: 5.54.0-latest -> 5.57.0-latest
+Date: Fri, 16 Jan 2026 15:15:43 +0000
+Message-ID: <474539.r3671375438@nixpkgs.nixlore.dev>
+In-Reply-To: <474539@nixpkgs.nixlore.dev>
+References: <474539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474539#pullrequestreview-3671375438
+X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69d335c75dcfa20129f9919417f261f17e03d21e.
+Approved.
+
+Tested and working 👍 .
+
+Reviewed-by: helsinki-Jo <helsinki-Jo@users.noreply.github.com>
