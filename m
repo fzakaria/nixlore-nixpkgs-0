@@ -1,27 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
-Date: Fri, 16 Jan 2026 10:57:27 +0000
-Message-ID: <471712.rc2698045769@nixpkgs.nixlore.dev>
-In-Reply-To: <471712.rc2697978783@nixpkgs.nixlore.dev>
-References: <471712@nixpkgs.nixlore.dev> <471712.rc2697978783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websurfx: init module
+Date: Fri, 16 Jan 2026 11:11:43 +0000
+Message-ID: <471684.c3759537351@nixpkgs.nixlore.dev>
+In-Reply-To: <471684@nixpkgs.nixlore.dev>
+References: <471684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#discussion_r2698045769
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#issuecomment-3759537351
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +          yosys
-> +          abc-verifier
-> +          openroad
-> +          magic-vlsi
-> +          netgen-vlsi
-> +          verilator
-> +          ruby
-> +          klayout
-
-Done.
+Hey, the necessary patch got merged into upstream, so I've updated the package to the latest version here.
