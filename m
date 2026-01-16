@@ -1,51 +1,41 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgformatter: enable tests, add version check, modernize
+Subject: [PATCH 4/5] muffin: 6.6.1 -> 6.6.2
 Date: Fri, 16 Jan 2026 15:26:59 +0000
-Message-ID: <480724.c3760587396@nixpkgs.nixlore.dev>
-In-Reply-To: <480724@nixpkgs.nixlore.dev>
-References: <480724@nixpkgs.nixlore.dev>
+Message-ID: <480730.patch.5f5f85336687@nixpkgs.nixlore.dev>
+In-Reply-To: <480730@nixpkgs.nixlore.dev>
+References: <480730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480724#issuecomment-3760587396
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480730/commits/5f5f85336687371525a99e1d17a724bf7efd3455
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#480724](https://github.com/NixOS/nixpkgs/pull/480724)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 480724`
-Commit: [`2be52a01e49f8664802c3b96b42bf6c2fe4a56f3`](https://github.com/NixOS/nixpkgs/commit/2be52a01e49f8664802c3b96b42bf6c2fe4a56f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2be52a01e49f8664802c3b96b42bf6c2fe4a56f3..pull/480724/head))
-Merge: [`5980442166cde5bdde4b570ee979636178d37386`](https://github.com/NixOS/nixpkgs/commit/5980442166cde5bdde4b570ee979636178d37386)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/21071258555
-
+https://github.com/linuxmint/muffin/compare/6.6.1...6.6.2
 ---
-### `x86_64-linux`
+ pkgs/by-name/mu/muffin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- pgformatter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgformatter
+diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
+index 3222e693173f..95c04f48d5c5 100644
+--- a/pkgs/by-name/mu/muffin/package.nix
++++ b/pkgs/by-name/mu/muffin/package.nix
+@@ -43,7 +43,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "muffin";
+-  version = "6.6.1";
++  version = "6.6.2";
+ 
+   outputs = [
+     "out"
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = "muffin";
+     rev = version;
+-    hash = "sha256-65XVmSz/p8MYj4vbONCPFG3wdt7sCtHSX9Kg8UcYUf0=";
++    hash = "sha256-UqN1KFGhjjn0NquOAqYILEn2MPqimTyWbi6dJEALYy8=";
+   };
+ 
+   patches = [
