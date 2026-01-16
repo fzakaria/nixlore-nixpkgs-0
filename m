@@ -1,12 +1,12 @@
 From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] math-preview: use nodejs_24
-Date: Fri, 16 Jan 2026 23:49:46 +0000
-Message-ID: <480514.rc2700344544@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 23:51:47 +0000
+Message-ID: <480514.rc2700346719@nixpkgs.nixlore.dev>
 In-Reply-To: <480514.rc2700340769@nixpkgs.nixlore.dev>
 References: <480514@nixpkgs.nixlore.dev> <480514.rc2700340769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480514#discussion_r2700344544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480514#discussion_r2700346719
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  npmDepsHash = "sha256-IzJszTaa8NMGRadRdBetfQXJfyjVKKYveTzbPOr07Sw=";
 
-https://github.com/user-attachments/assets/01dfe6bd-1ecb-457a-9321-63ae1cbf2cd2
+Yes, this is no tag, but we have version bump.
