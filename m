@@ -1,31 +1,32 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.arviz-stats: inti at 0.8.0
-Date: Fri, 16 Jan 2026 15:24:43 +0000
-Message-ID: <480728.patch.da4d3bf45574@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.arviz-plots: init at 0.8.0
+Date: Fri, 16 Jan 2026 15:24:44 +0000
+Message-ID: <480728.patch.1b294fb8a65a@nixpkgs.nixlore.dev>
 In-Reply-To: <480728@nixpkgs.nixlore.dev>
 References: <480728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/da4d3bf4557496af430a0ac997ccb3f3df9b6193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/1b294fb8a65ad0a75227640bdc30e319918d2288
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arviz-stats/default.nix    | 106 ++++++++++++++++++
+ .../python-modules/arviz-plots/default.nix    | 121 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/development/python-modules/arviz-stats/default.nix
+ 2 files changed, 123 insertions(+)
+ create mode 100644 pkgs/development/python-modules/arviz-plots/default.nix
 
-diff --git a/pkgs/development/python-modules/arviz-stats/default.nix b/pkgs/development/python-modules/arviz-stats/default.nix
+diff --git a/pkgs/development/python-modules/arviz-plots/default.nix b/pkgs/development/python-modules/arviz-plots/default.nix
 new file mode 100644
-index 000000000000..f3627df9b35d
+index 000000000000..c0f2a3649117
 --- /dev/null
-+++ b/pkgs/development/python-modules/arviz-stats/default.nix
-@@ -0,0 +1,106 @@
++++ b/pkgs/development/python-modules/arviz-plots/default.nix
+@@ -0,0 +1,121 @@
 +{
 +  lib,
++  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
@@ -33,45 +34,47 @@ index 000000000000..f3627df9b35d
 +  flit-core,
 +
 +  # dependencies
-+  numpy,
-+  scipy,
++  arviz-base,
++  arviz-stats,
 +
 +  # optional-dependencies
++  # bokeh
++  bokeh,
 +  # doc
 +  h5netcdf,
 +  jupyter-sphinx,
 +  myst-nb,
 +  myst-parser,
 +  numpydoc,
++  plotly,
 +  sphinx,
 +  sphinx-book-theme,
 +  sphinx-copybutton,
 +  sphinx-design,
-+  # numba
-+  numba,
-+  xarray-einstats,
++  # matplotlib
++  matplotlib,
++  # plotly
++  webcolors,
 +  # test
++  hypothesis,
++  kaleido,
 +  pytest,
 +  pytest-cov,
-+
-+  # xarray
-+  arviz-base,
-+  xarray,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "arviz-stats";
++  pname = "arviz-plots";
 +  version = "0.8.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "arviz-devs";
-+    repo = "arviz-stats";
++    repo = "arviz-plots";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FAZXnKxNb/DPkcpIRJRIzSbthS8Djf75hd5WMxegdhY=";
++    hash = "sha256-x4UoUSKz+MAI082afnGhfoy2ad/hPK89Y1B2oEnxhsg=";
 +  };
 +
 +  build-system = [
@@ -79,67 +82,79 @@ index 000000000000..f3627df9b35d
 +  ];
 +
 +  dependencies = [
-+    numpy
-+    scipy
-+  ];
++    arviz-base
++    arviz-stats
++  ]
++  # Otherwise, import fails with "ModuleNotFoundError: No module named 'xarray_einstats'"
++  ++ arviz-stats.optional-dependencies.xarray;
 +
 +  optional-dependencies = {
++    bokeh = [
++      bokeh
++    ];
 +    doc = [
 +      h5netcdf
 +      jupyter-sphinx
 +      myst-nb
 +      myst-parser
 +      numpydoc
++      plotly
 +      sphinx
-+      # sphinx-autosummary-accessors
 +      sphinx-book-theme
 +      sphinx-copybutton
 +      sphinx-design
 +    ];
-+    numba = [
-+      numba
-+      xarray-einstats
++    matplotlib = [
++      matplotlib
++    ];
++    plotly = [
++      plotly
++      webcolors
 +    ];
 +    test = [
-+      pytest
-+      pytest-cov
-+    ];
-+    test-xarray = [
 +      h5netcdf
++      hypothesis
++      kaleido
 +      pytest
 +      pytest-cov
-+    ];
-+    xarray = [
-+      arviz-base
-+      xarray
-+      xarray-einstats
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "arviz_stats" ];
++  pythonImportsCheck = [ "arviz_plots" ];
++
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # Prevents 'Fatal Python error: Aborted' on darwin during checkPhase
++    MPLBACKEND = "Agg";
++  };
 +
 +  nativeCheckInputs = [
++    bokeh
++    h5netcdf
++    hypothesis
++    matplotlib
++    plotly
 +    pytestCheckHook
++    webcolors
 +  ];
 +
 +  meta = {
-+    description = "Statistical computation and diagnostics for ArviZ";
-+    homepage = "https://github.com/arviz-devs/arviz-stats";
-+    changelog = "https://github.com/arviz-devs/arviz-stats/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "ArviZ modular plotting";
++    homepage = "https://github.com/arviz-devs/arviz-plots";
++    changelog = "https://github.com/arviz-devs/arviz-plots/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16043059c1cf..09ad902c29f4 100644
+index 09ad902c29f4..16cd5cb6ab46 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -964,6 +964,8 @@ self: super: with self; {
  
    arviz-base = callPackage ../development/python-modules/arviz-base { };
  
-+  arviz-stats = callPackage ../development/python-modules/arviz-stats { };
++  arviz-plots = callPackage ../development/python-modules/arviz-plots { };
 +
-   arxiv = callPackage ../development/python-modules/arxiv { };
+   arviz-stats = callPackage ../development/python-modules/arviz-stats { };
  
-   arxiv2bib = callPackage ../development/python-modules/arxiv2bib { };
+   arxiv = callPackage ../development/python-modules/arxiv { };
