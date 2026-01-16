@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26rc1 -> 1.26rc2
-Date: Fri, 16 Jan 2026 07:18:40 +0000
-Message-ID: <480499.merged.1768547920@nixpkgs.nixlore.dev>
-In-Reply-To: <480499@nixpkgs.nixlore.dev>
-References: <480499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-kroki-preprocessor: 0.2.1 -> 0.3.0
+Date: Fri, 16 Jan 2026 07:21:58 +0000
+Message-ID: <480502.merged.1768548118@nixpkgs.nixlore.dev>
+In-Reply-To: <480502@nixpkgs.nixlore.dev>
+References: <480502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480499
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b3e730ce5f69f4084a450808aed8a87446b7945.
+Merged into master as 73bfcdb67cbabf9a578f0b4f49984fc457ef89f5.
