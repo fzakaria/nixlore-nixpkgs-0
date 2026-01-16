@@ -1,15 +1,23 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.67.1 -> 2.72.7
-Date: Fri, 16 Jan 2026 15:17:07 +0000
-Message-ID: <480689.c3760531570@nixpkgs.nixlore.dev>
-In-Reply-To: <480689@nixpkgs.nixlore.dev>
-References: <480689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadical: 2.2.0 -> 3.0.0
+Date: Fri, 16 Jan 2026 15:17:39 +0000
+Message-ID: <480637.rc2698917849@nixpkgs.nixlore.dev>
+In-Reply-To: <480637.r3671386929@nixpkgs.nixlore.dev>
+References: <480637@nixpkgs.nixlore.dev> <480637.r3671386929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480689#issuecomment-3760531570
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480637#discussion_r2698917849
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13094,6 +13094,10 @@ with pkgs;
+>      ocaml = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
+>    };
+>  
+> +  stp = callPackage ../by-name/st/stp/package.nix {
+> +    cadical_2 = cadical.override { version = "2.2.1"; };
+
+We can just do this in a new cadical_2 package.nix
