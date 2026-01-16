@@ -1,17 +1,17 @@
-From: "byteforge38" <byteforge38@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] config: add replaceStdenv, cudaCapabilities, cudaForwardCompat options
-Date: Fri, 16 Jan 2026 14:39:01 +0000
-Message-ID: <479234.c3760311717@nixpkgs.nixlore.dev>
-In-Reply-To: <479234@nixpkgs.nixlore.dev>
-References: <479234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] minimal-bootstrap: Hook up with stdenv
+Date: Fri, 16 Jan 2026 16:11:24 +0000
+Message-ID: <479322.c3760776096@nixpkgs.nixlore.dev>
+In-Reply-To: <479322@nixpkgs.nixlore.dev>
+References: <479322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479234#issuecomment-3760311717
-X-GitHub-Login: byteforge38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322#issuecomment-3760776096
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Mind adding a comment there in the code, then?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done
+https://discourse.nixos.org/t/introducing-determinate-secure-packages/74300/6
