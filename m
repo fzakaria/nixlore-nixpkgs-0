@@ -1,13 +1,13 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Fri, 16 Jan 2026 15:28:41 +0000
-Message-ID: <446307.rc2698960978@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 19:15:23 +0000
+Message-ID: <446307.rc2699680527@nixpkgs.nixlore.dev>
 In-Reply-To: <446307.rc2698838083@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev> <446307.rc2698838083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2698960978
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2699680527
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          cp -f ${cfg.package}/libexec/crowdsec/plugins/notification-slack ${cfg.settings.general.config_paths.data_dir}/plugins/notification-slack
 > +          cp -f ${cfg.package}/libexec/crowdsec/plugins/notification-splunk ${cfg.settings.general.config_paths.data_dir}/plugins/notification-splunk
 
-oh wait @gaelj could it be that we are missing this PR here? https://github.com/NixOS/nixpkgs/pull/445639
+No you're missing the one I submitted to your fork a short while ago
