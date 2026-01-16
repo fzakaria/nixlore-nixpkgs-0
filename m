@@ -1,27 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
-Date: Fri, 16 Jan 2026 03:53:52 +0000
-Message-ID: <473262.rc2696771810@nixpkgs.nixlore.dev>
-In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
-References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 03:54:36 +0000
+Message-ID: <473262.rc2696773733@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.rc2639766327@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.rc2639766327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2696771810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2696773733
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
-> @@ -0,0 +1,55 @@
+> @@ -0,0 +1,63 @@
 > [...]
-> +  pname = "eventsourcingdb";
-> +  version = "1.2.0";
+> +  '';
 > +
-> +  src =
-> +    let
-> +      srcs = {
-> +        x86_64-linux = fetchurl {
-> +          url = "https://web.archive.org/web/20251223112723/https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-amd64";
+> +  meta = with lib; {
+> +    description = "A purpose-built database for event sourcing";
+> +    homepage = "https://eventsourcingdb.io/";
+> +    changelog = "https://docs.eventsourcingdb.io/about-eventsourcingdb/changelog";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.unfree;
 
-They offer Docker images with stable tags. We could look into unpacking that instead of (ab)using the IA as a CDN.
+Please at least add that link as a comment.
