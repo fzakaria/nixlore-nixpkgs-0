@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] cargo-semver-checks: skip platform specific tests
-Date: Fri, 16 Jan 2026 07:12:48 +0000
-Message-ID: <480618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-semver-checks: skip platform specific tests
+Date: Fri, 16 Jan 2026 07:12:49 +0000
+Message-ID: <480618.patch.507f8789afd8@nixpkgs.nixlore.dev>
+In-Reply-To: <480618@nixpkgs.nixlore.dev>
+References: <480618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480618/commits/507f8789afd871c534c2a5fbe7b12536f065d5a9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480054.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit af59e230802e35b2007e247bcfe724c91aad5bf6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480618
-base-commit: 0358ff341a6ab53ae8193ba6072cf1d5295c3b9d
+ pkgs/by-name/ca/cargo-semver-checks/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
+index 9c5470d90d9f..005ba3e2a6f2 100644
+--- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
++++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
+@@ -34,10 +34,8 @@ rustPlatform.buildRustPackage rec {
+     # requires internet access
+     "--skip=detects_target_dependencies"
+     "--skip=query::tests_lints::feature_missing"
+-    # platform specific snapshots
+-    "--skip=query::tests_lints::trait_method_target_feature_removed"
+-    "--skip=query::tests_lints::unsafe_trait_method_requires_more_target_features"
+-    "--skip=query::tests_lints::unsafe_trait_method_target_feature_added"
++    # platform specific tests
++    "--skip=target_feature"
+   ];
+ 
+   preCheck = ''
