@@ -1,33 +1,24 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weather: Move wrapPython from nativeBuildInputs to buildInputs
-Date: Fri, 16 Jan 2026 07:10:14 +0000
-Message-ID: <480617.patch.02ba45a28121@nixpkgs.nixlore.dev>
-In-Reply-To: <480617@nixpkgs.nixlore.dev>
-References: <480617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cargo-semver-checks: skip platform specific tests
+Date: Fri, 16 Jan 2026 07:12:48 +0000
+Message-ID: <480618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480617/commits/02ba45a281218ae7a902d00dfc04478ac5d9f884
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/we/weather/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #480054.
 
-diff --git a/pkgs/by-name/we/weather/package.nix b/pkgs/by-name/we/weather/package.nix
-index bcb6e32a76b2..45caed28d1c6 100644
---- a/pkgs/by-name/we/weather/package.nix
-+++ b/pkgs/by-name/we/weather/package.nix
-@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     installShellFiles
-+  ];
-+
-+  buildInputs = [
-     python3.pkgs.wrapPython
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480618
+base-commit: 0358ff341a6ab53ae8193ba6072cf1d5295c3b9d
