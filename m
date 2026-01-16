@@ -1,51 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.aiomealie: migrate to finalAttrs
-Date: Fri, 16 Jan 2026 20:02:02 +0000
-Message-ID: <480796.patch.ae699577d6fa@nixpkgs.nixlore.dev>
-In-Reply-To: <480796@nixpkgs.nixlore.dev>
-References: <480796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.pynina: 0.3.6 -> 1.0.2
+Date: Fri, 16 Jan 2026 20:02:09 +0000
+Message-ID: <480797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480796/commits/ae699577d6fab92148861c001e7ec60cf50d4d59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480797
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiomealie/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://gitlab.com/DeerMaximum/pynina/-/releases/v1.0.2
 
-diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
-index 7cf20cd20bb3..b892f151da65 100644
---- a/pkgs/development/python-modules/aiomealie/default.nix
-+++ b/pkgs/development/python-modules/aiomealie/default.nix
-@@ -15,7 +15,7 @@
-   yarl,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiomealie";
-   version = "1.2.0";
-   pyproject = true;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-mealie";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Q+8EZHZqbv5IEqhwCKhRPgr1Cfs/zVhLiwFgCZnNcW4=";
-   };
- 
-@@ -50,8 +50,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to interact with Mealie";
-     homepage = "https://github.com/joostlek/python-mealie";
--    changelog = "https://github.com/joostlek/python-mealie/releases/tag/${src.tag}";
-+    changelog = "https://github.com/joostlek/python-mealie/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480797
+base-commit: 30c865416806e4deec6e504178da892995f94908
