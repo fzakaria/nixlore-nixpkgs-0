@@ -1,15 +1,15 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] witr: 0.2.4 -> 0.2.5
-Date: Fri, 16 Jan 2026 11:37:04 +0000
-Message-ID: <480668.c3759645807@nixpkgs.nixlore.dev>
-In-Reply-To: <480668@nixpkgs.nixlore.dev>
-References: <480668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 12.17.0 -> 12.18.0
+Date: Fri, 16 Jan 2026 11:38:52 +0000
+Message-ID: <480635.merged.1768563532@nixpkgs.nixlore.dev>
+In-Reply-To: <480635@nixpkgs.nixlore.dev>
+References: <480635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480668#issuecomment-3759645807
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7fab2dfb39e236e85a19395532d36418f295bd3b.
