@@ -1,37 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.streamlit: 1.52.2 -> 1.53.0
-Date: Fri, 16 Jan 2026 01:50:55 +0000
-Message-ID: <480558.patch.fd353d9446bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.streamlit: migrate to finalAttrs
+Date: Fri, 16 Jan 2026 01:50:56 +0000
+Message-ID: <480558.patch.232a75b8c582@nixpkgs.nixlore.dev>
 In-Reply-To: <480558@nixpkgs.nixlore.dev>
 References: <480558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480558/commits/fd353d9446bccb49217d466d95bb71727bf5121f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480558/commits/232a75b8c582297a426d062c7462d753da34022e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/streamlit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/streamlit/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index fcb33980d7de..f61467d882d3 100644
+index f61467d882d3..a59295d5d6fb 100644
 --- a/pkgs/development/python-modules/streamlit/default.nix
 +++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -27,12 +27,12 @@
+@@ -25,19 +25,17 @@
+   watchdog,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "streamlit";
--  version = "1.52.2";
-+  version = "1.53.0";
+   version = "1.53.0";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZKTdqLxc3Te/1JDpO7U9o1qu+Ub8/Cg6eYDazfFlEIs=";
-+    hash = "sha256-ARQRbTRYny5lK/Ssc1o6ymmAfmWfkvmcmOe2INAAg48=";
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-ARQRbTRYny5lK/Ssc1o6ymmAfmWfkvmcmOe2INAAg48=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [ "packaging" ];
+ 
+@@ -74,7 +72,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://streamlit.io/";
+-    changelog = "https://github.com/streamlit/streamlit/releases/tag/${version}";
++    changelog = "https://github.com/streamlit/streamlit/releases/tag/${finalAttrs.version}";
+     description = "Fastest way to build custom ML tools";
+     mainProgram = "streamlit";
+     maintainers = with lib.maintainers; [
+@@ -83,4 +81,4 @@ buildPythonPackage rec {
+     ];
+     license = lib.licenses.asl20;
+   };
+-}
++})
