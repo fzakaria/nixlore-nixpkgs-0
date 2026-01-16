@@ -1,60 +1,80 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jarowinkler-cpp: drop
-Date: Fri, 16 Jan 2026 03:12:13 +0000
-Message-ID: <480572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jarowinkler-cpp: drop
+Date: Fri, 16 Jan 2026 03:12:14 +0000
+Message-ID: <480572.patch.5fa403a6846d@nixpkgs.nixlore.dev>
+In-Reply-To: <480572@nixpkgs.nixlore.dev>
+References: <480572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480572/commits/5fa403a6846db33f48fd691cc41b31d1b6d45252
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/rapidfuzz/jarowinkler-cpp
-
-Was archived October 2023
-
-From the README:
-> ⚠️ This library was moved into rapidfuzz-cpp and can be found [here](https://github.com/maxbachmann/rapidfuzz-cpp). The implementation in there includes various performance improvements and should be used going forward.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ja/jarowinkler-cpp/package.nix | 42 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ 2 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/ja/jarowinkler-cpp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480572
-base-commit: 274bd3e0ee04016cd523e5f55f50b8b2dc2f1108
+diff --git a/pkgs/by-name/ja/jarowinkler-cpp/package.nix b/pkgs/by-name/ja/jarowinkler-cpp/package.nix
+deleted file mode 100644
+index 80333b4dd390..000000000000
+--- a/pkgs/by-name/ja/jarowinkler-cpp/package.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  catch2_3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "jarowinkler-cpp";
+-  version = "1.0.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "maxbachmann";
+-    repo = "jarowinkler-cpp";
+-    rev = "v${version}";
+-    hash = "sha256-GuwDSCYTfSwqTnzZSft3ufVSKL7255lVvbJhBxKxjJw=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  cmakeFlags = lib.optionals doCheck [
+-    "-DJARO_WINKLER_BUILD_TESTING=ON"
+-  ];
+-
+-  nativeCheckInputs = [
+-    catch2_3
+-  ];
+-
+-  doCheck = true;
+-
+-  meta = {
+-    description = "Fast Jaro and Jaro-Winkler distance";
+-    homepage = "https://github.com/maxbachmann/jarowinkler-cpp";
+-    changelog = "https://github.com/maxbachmann/jarowinkler-cpp/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index dd9ba3ff6253..0d6394d834bc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -808,6 +808,7 @@ mapAliases {
+   jami-client = throw "'jami-client' has been renamed to/replaced by 'jami'"; # Converted to throw 2025-10-27
+   jami-client-qt = throw "'jami-client-qt' has been renamed to/replaced by 'jami-client'"; # Converted to throw 2025-10-27
+   jami-daemon = throw "'jami-daemon' has been renamed to/replaced by 'jami.daemon'"; # Converted to throw 2025-10-27
++  jarowinkler-cpp = throw "'jarowinkler-cpp' has been removed because it was deprecated and archived upstream. Consider using 'rapidfuzz-cpp' instead"; # Added 2026-01-15
+   jdk23 = throw "OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-04
+   jdk23_headless = throw "OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-04
+   jdk24 = throw "OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-10-04
