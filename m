@@ -1,55 +1,80 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cadical: 2.2.0 -> 3.0.0
-Date: Fri, 16 Jan 2026 09:13:54 +0000
-Message-ID: <480637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cadical: 2.2.0 -> 3.0.0
+Date: Fri, 16 Jan 2026 09:13:55 +0000
+Message-ID: <480637.patch.e5e5ff045d52@nixpkgs.nixlore.dev>
+In-Reply-To: <480637@nixpkgs.nixlore.dev>
+References: <480637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480637/commits/e5e5ff045d52d071f0ea6fb73459bc127b79f846
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #475349 as it contains a fix for the `stp` build failure by pinning CaDiCaL to `2.2.1` for `stp`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/cadical/package.nix   | 5 +++--
+ pkgs/by-name/ca/cadical_2/package.nix | 6 ++++++
+ pkgs/by-name/st/stp/package.nix       | 6 +++---
+ 3 files changed, 12 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/ca/cadical_2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480637
-base-commit: 60eb004cf86e0618c587162954278d6866cfa50f
+diff --git a/pkgs/by-name/ca/cadical/package.nix b/pkgs/by-name/ca/cadical/package.nix
+index f3269d749265..7cc3cdf1e68e 100644
+--- a/pkgs/by-name/ca/cadical/package.nix
++++ b/pkgs/by-name/ca/cadical/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   copyPkgconfigItems,
+   makePkgconfigItem,
+-  version ? "2.2.0",
++  version ? "3.0.0",
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +17,8 @@ stdenv.mkDerivation rec {
+     rev = "rel-${version}";
+     hash =
+       {
+-        "2.2.0" = "sha256-6O0lz0YJzk1eJblQ0/f9PnSYqD8WoendIZioQiGUpCg=";
++        "3.0.0" = "sha256-pymbSC6bwQQ0YCtJd3xWZiC22UEkFiKSLObSOnoQj9I=";
++        "2.2.1" = "sha256-dYRaw9DI63Nqz0IJkfQYU4y00KSfq1Xv0xZuL1G15CY=";
+         "2.1.3" = "sha256-W3kO+6nVzkmJXyHJU+NZWP0oatK3gon4EWF1/03rgL4=";
+         "2.0.0" = "sha256-qoeEM9SdpuFuBPeQlCzuhPLcJ+bMQkTUTGiT8QdU8rc=";
+       }
+diff --git a/pkgs/by-name/ca/cadical_2/package.nix b/pkgs/by-name/ca/cadical_2/package.nix
+new file mode 100644
+index 000000000000..657d086ae196
+--- /dev/null
++++ b/pkgs/by-name/ca/cadical_2/package.nix
+@@ -0,0 +1,6 @@
++{
++  cadical,
++  version ? "2.2.1",
++}:
++
++cadical.override { inherit version; }
+diff --git a/pkgs/by-name/st/stp/package.nix b/pkgs/by-name/st/stp/package.nix
+index f6b63167cbd8..45eb1b76ca84 100644
+--- a/pkgs/by-name/st/stp/package.nix
++++ b/pkgs/by-name/st/stp/package.nix
+@@ -15,7 +15,7 @@
+   minisat,
+   cryptominisat,
+   gmp,
+-  cadical,
++  cadical_2,
+   gtest,
+   lit,
+   outputcheck,
+@@ -85,8 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
+       cadicalDependency = symlinkJoin {
+         name = "stp-${finalAttrs.version}-cadical";
+         paths = [
+-          cadical.lib
+-          cadical.dev
++          cadical_2.lib
++          cadical_2.dev
+         ];
+       };
+     in
