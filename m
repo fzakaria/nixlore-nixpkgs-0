@@ -1,50 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.hist: modernize
-Date: Fri, 16 Jan 2026 20:07:58 +0000
-Message-ID: <480798.patch.d61b8887417d@nixpkgs.nixlore.dev>
-In-Reply-To: <480798@nixpkgs.nixlore.dev>
-References: <480798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.riscv-model: init at 0.6.6
+Date: Fri, 16 Jan 2026 20:09:29 +0000
+Message-ID: <480756.c3761621871@nixpkgs.nixlore.dev>
+In-Reply-To: <480756@nixpkgs.nixlore.dev>
+References: <480756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480798/commits/d61b8887417d4fbdd16b325c02363c2a8e1bd005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480756#issuecomment-3761621871
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hist/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hist/default.nix b/pkgs/development/python-modules/hist/default.nix
-index 19705b95ddc5..2db639574d2e 100644
---- a/pkgs/development/python-modules/hist/default.nix
-+++ b/pkgs/development/python-modules/hist/default.nix
-@@ -21,12 +21,12 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-Z7+A4Vuxq5n4nM9liO+jV9FoJtaRBDtyYWXHgzSpBns=";
-   };
- 
--  buildInputs = [
-+  build-system = [
-     hatchling
-     hatch-vcs
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     boost-histogram
-     histoprint
-     numpy
-@@ -37,9 +37,11 @@ buildPythonPackage (finalAttrs: {
-     pytest-mpl
-   ];
- 
-+  pythonImportsCheck = [ "hist" ];
-+
-   meta = {
-     description = "Histogramming for analysis powered by boost-histogram";
--    mainProgram = "hist";
-+    mainProgram = "";
-     homepage = "https://hist.readthedocs.io/";
-     changelog = "https://github.com/scikit-hep/hist/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd3;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480756`
+Commit: `109e19b520f425123489e6a6440fd1296088115a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.riscv-model
+- python313Packages.riscv-model.dist
+- python314Packages.riscv-model
+- python314Packages.riscv-model.dist
