@@ -1,30 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.alibabacloud-openapi-util: 0.2.2 -> 0.2.4
-Date: Fri, 16 Jan 2026 20:17:21 +0000
-Message-ID: <480742.c3761652069@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 20:17:38 +0000
+Message-ID: <480742.r3672572630@nixpkgs.nixlore.dev>
 In-Reply-To: <480742@nixpkgs.nixlore.dev>
 References: <480742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480742#issuecomment-3761652069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480742#pullrequestreview-3672572630
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 480742`
-Commit: `c26a012fd9e25c5dd83406935de9a55d26ba9346`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.alibabacloud-openapi-util
-- python313Packages.alibabacloud-openapi-util.dist
-- python314Packages.alibabacloud-openapi-util
-- python314Packages.alibabacloud-openapi-util.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
