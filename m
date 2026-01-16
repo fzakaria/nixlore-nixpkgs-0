@@ -1,40 +1,27 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "evan-goode" <evan-goode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surge-XT: fix lv2 build
-Date: Fri, 16 Jan 2026 18:11:13 +0000
-Message-ID: <480770.patch.ce7878159a68@nixpkgs.nixlore.dev>
-In-Reply-To: <480770@nixpkgs.nixlore.dev>
-References: <480770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drasl: init at 3.4.2
+Date: Fri, 16 Jan 2026 18:12:42 +0000
+Message-ID: <480696.rc2699510466@nixpkgs.nixlore.dev>
+In-Reply-To: <480696.patch.465d889bc1f8@nixpkgs.nixlore.dev>
+References: <480696@nixpkgs.nixlore.dev> <480696.patch.465d889bc1f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480770/commits/ce7878159a68a502666c4c1b296679a70f0dbd88
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480696#discussion_r2699510466
+X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surge-XT/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/drasl.nix b/nixos/modules/services/web-apps/drasl.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +          "No configuration provided for Drasl. "
+> +          + "Please set `services.drasl.settings` or "
+> +          + "`settings.drasl.settingsFile`.";
+> +      }
+> +    ];
+> +    systemd.services.drasl = {
+> +      description = "Drasl";
+> +      after = [ "network.target" ];
 
-diff --git a/pkgs/by-name/su/surge-XT/package.nix b/pkgs/by-name/su/surge-XT/package.nix
-index d3696a4ef133..82ec458255eb 100644
---- a/pkgs/by-name/su/surge-XT/package.nix
-+++ b/pkgs/by-name/su/surge-XT/package.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "SURGE_SKIP_STANDALONE" (!buildStandalone))
-     (lib.cmakeBool "SURGE_SKIP_VST3" (!buildVST3))
--    (lib.cmakeBool "SURGE_SKIP_LV2" buildLV2)
-+    (lib.cmakeBool "SURGE_BUILD_LV2" buildLV2)
-     (lib.cmakeBool "SURGE_BUILD_CLAP" buildCLAP)
-   ];
- 
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    description = "LV2 & VST3 synthesizer plug-in (previously released as Vember Audio Surge)";
-+    description = "LV2, VST3 & CLAP synthesizer plug-in (previously released as Vember Audio Surge)";
-     homepage = "https://surge-synthesizer.github.io";
-     license = lib.licenses.gpl3;
-     platforms = [ "x86_64-linux" ];
+this should be after `network-online.target` and `nss-lookup.target` too, since Drasl will try to resolve/contact fallback API servers on startup, depending on configuration.
