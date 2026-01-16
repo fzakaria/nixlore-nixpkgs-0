@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Fri, 16 Jan 2026 21:27:11 +0000
-Message-ID: <480816.c3761868685@nixpkgs.nixlore.dev>
-In-Reply-To: <480816@nixpkgs.nixlore.dev>
-References: <480816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.faraday-plugins: 1.25.0 -> 1.27.1
+Date: Fri, 16 Jan 2026 21:27:52 +0000
+Message-ID: <480624.c3761870477@nixpkgs.nixlore.dev>
+In-Reply-To: <480624@nixpkgs.nixlore.dev>
+References: <480624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480816#issuecomment-3761868685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480624#issuecomment-3761870477
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 480816`
-Commit: `4f6ad9a778d22c2ad131cd84c0a228b9168548d6`
+Command: `nixpkgs-review pr 480624`
+Commit: `f9678fefe3512d194195ae7825c1d6386c3cc176`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+  :x: 2 packages failed to build:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-connect.dist
-- python313Packages.mypy-boto3-glacier
-- python313Packages.mypy-boto3-glacier.dist
-- python313Packages.mypy-boto3-resource-explorer-2
-- python313Packages.mypy-boto3-resource-explorer-2.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-connect.dist
-- python314Packages.mypy-boto3-glacier
-- python314Packages.mypy-boto3-glacier.dist
-- python314Packages.mypy-boto3-resource-explorer-2
-- python314Packages.mypy-boto3-resource-explorer-2.dist
-- python314Packages.mypy-boto3-sagemaker
-- python314Packages.mypy-boto3-sagemaker.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+
+  :white_check_mark: 6 packages built:
+
+- faraday-cli
+- faraday-cli.dist
+- python313Packages.faraday-plugins
+- python313Packages.faraday-plugins.dist
+- python314Packages.faraday-plugins
+- python314Packages.faraday-plugins.dist
