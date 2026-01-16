@@ -1,12 +1,12 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.7 -> 2.1.9
-Date: Fri, 16 Jan 2026 09:49:27 +0000
-Message-ID: <480641.c3759099906@nixpkgs.nixlore.dev>
-In-Reply-To: <480641@nixpkgs.nixlore.dev>
-References: <480641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.21 -> 1.1.23
+Date: Fri, 16 Jan 2026 09:49:54 +0000
+Message-ID: <480640.c3759102235@nixpkgs.nixlore.dev>
+In-Reply-To: <480640@nixpkgs.nixlore.dev>
+References: <480640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480641#issuecomment-3759099906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480640#issuecomment-3759102235
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 480641`
-Commit: `57ca585d525890c4544a6a9b90cba0c40bd5c289`
+Command: `nixpkgs-review pr 480640`
+Commit: `f9be55ff585a92180163fc1b7f536b9c00e96a81`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- opencode
