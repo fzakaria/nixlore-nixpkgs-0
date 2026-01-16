@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] discord: update sources (0.0.117 -> 0.0.120)
-Date: Fri, 16 Jan 2026 07:25:13 +0000
-Message-ID: <480399.closed.1768548313@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 07:25:17 +0000
+Message-ID: <480399.reopened.1768548317@nixpkgs.nixlore.dev>
 In-Reply-To: <480399@nixpkgs.nixlore.dev>
 References: <480399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
