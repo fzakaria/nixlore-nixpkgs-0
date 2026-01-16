@@ -1,15 +1,15 @@
-From: "s1idewhist1e" <s1idewhist1e@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hyprland: Use `start-hyprland` for starting hyprland
-Date: Fri, 16 Jan 2026 06:34:17 +0000
-Message-ID: <471800.c3758393798@nixpkgs.nixlore.dev>
-In-Reply-To: <471800@nixpkgs.nixlore.dev>
-References: <471800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2025-12-17
+Date: Fri, 16 Jan 2026 07:17:29 +0000
+Message-ID: <471587.c3758518110@nixpkgs.nixlore.dev>
+In-Reply-To: <471587@nixpkgs.nixlore.dev>
+References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471800#issuecomment-3758393798
-X-GitHub-Login: s1idewhist1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587#issuecomment-3758518110
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also encountering this issue. However when I try to use the flake instead, it gives a warning about being unable to parse the version string.
+This pull request certainly won't merge to stable.  You can backport individual changes if they qualify.  And assuming they're mass rebuilds, you'd target the `staging-25.11` branch, and they would then travel through a `staging-next-25.11` iteration.
