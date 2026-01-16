@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RhydianJenkins" <RhydianJenkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plus42: 1.3.12 -> 1.3.13
-Date: Fri, 16 Jan 2026 08:53:29 +0000
-Message-ID: <480553.c3758829896@nixpkgs.nixlore.dev>
-In-Reply-To: <480553@nixpkgs.nixlore.dev>
-References: <480553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apix: init at 1.0.0
+Date: Fri, 16 Jan 2026 08:59:35 +0000
+Message-ID: <480417.c3758850185@nixpkgs.nixlore.dev>
+In-Reply-To: <480417@nixpkgs.nixlore.dev>
+References: <480417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480553#issuecomment-3758829896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480417#issuecomment-3758850185
+X-GitHub-Login: RhydianJenkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #480634
+@qzylinra As I'm new to nixpkgs, and for my own learning, could I ask what makes this contribution low quality?
