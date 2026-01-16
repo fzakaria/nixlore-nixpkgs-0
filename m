@@ -1,15 +1,17 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 12.17.0 -> 12.18.0
-Date: Fri, 16 Jan 2026 11:26:10 +0000
-Message-ID: <480635.c3759608242@nixpkgs.nixlore.dev>
-In-Reply-To: <480635@nixpkgs.nixlore.dev>
-References: <480635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.7 -> 2.1.9
+Date: Fri, 16 Jan 2026 11:28:05 +0000
+Message-ID: <480641.r3670452116@nixpkgs.nixlore.dev>
+In-Reply-To: <480641@nixpkgs.nixlore.dev>
+References: <480641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480635#issuecomment-3759608242
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480641#pullrequestreview-3670452116
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
