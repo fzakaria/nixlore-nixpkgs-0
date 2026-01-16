@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.48.2 -> 1.49.0
-Date: Fri, 16 Jan 2026 02:37:22 +0000
-Message-ID: <480408.merged.1768531042@nixpkgs.nixlore.dev>
-In-Reply-To: <480408@nixpkgs.nixlore.dev>
-References: <480408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.28.0 -> 4.x
+Date: Fri, 16 Jan 2026 02:37:38 +0000
+Message-ID: <480216.c3757833283@nixpkgs.nixlore.dev>
+In-Reply-To: <480216@nixpkgs.nixlore.dev>
+References: <480216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480216#issuecomment-3757833283
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba0c1b6d76561a52a04421df2ec0eb7ad38dafd2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480216`
+Commit: `79f1b0bb94b96a9a6056d75b3517f831b5ca5777`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- local-ai
