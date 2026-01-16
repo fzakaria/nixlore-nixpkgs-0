@@ -1,53 +1,128 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.curl(_lwt): init at 0.10.0, mark ocurl as deprecated
-Date: Fri, 16 Jan 2026 13:27:29 +0000
-Message-ID: <480692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.curl(_lwt): init at 0.10.0, mark ocurl as deprecated
+Date: Fri, 16 Jan 2026 13:27:30 +0000
+Message-ID: <480692.patch.0ec268bb40e6@nixpkgs.nixlore.dev>
+In-Reply-To: <480692@nixpkgs.nixlore.dev>
+References: <480692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480692/commits/0ec268bb40e654ffbe41bb547052a79f08de16e2
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ocaml-modules/curl/default.nix            | 34 +++++++++++++++++++
+ pkgs/development/ocaml-modules/curl/lwt.nix   | 23 +++++++++++++
+ .../ocaml-modules/ocurl/default.nix           |  2 +-
+ pkgs/top-level/ocaml-packages.nix             |  5 ++-
+ 4 files changed, 62 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/ocaml-modules/curl/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/curl/lwt.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480692
-base-commit: 154d55d78649878684bc797cec119e66cceed8b5
+diff --git a/pkgs/development/ocaml-modules/curl/default.nix b/pkgs/development/ocaml-modules/curl/default.nix
+new file mode 100644
+index 000000000000..4750685328b7
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/curl/default.nix
+@@ -0,0 +1,34 @@
++{
++  buildDunePackage,
++  pkg-config,
++  dune-configurator,
++  fetchurl,
++  lib,
++  curl,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "curl";
++  version = "0.10.0";
++  minimalOCamlVersion = "4.11";
++  src = fetchurl {
++    url = "https://github.com/ygrek/ocurl/releases/download/${finalAttrs.version}/curl-${finalAttrs.version}.tbz";
++    hash = "sha256-wU4hX9p/lCkqdY2a6Q97y8IVZMkZGQBkAR/M3PehKRQ=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ dune-configurator ];
++  propagatedBuildInputs = [
++    curl
++  ];
++
++  checkInputs = [ ];
++  doCheck = true;
++
++  meta = {
++    description = "Bindings to libcurl";
++    homepage = "https://ygrek.org/p/ocurl/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vog ];
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/curl/lwt.nix b/pkgs/development/ocaml-modules/curl/lwt.nix
+new file mode 100644
+index 000000000000..2bed9772d809
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/curl/lwt.nix
+@@ -0,0 +1,23 @@
++{
++  buildDunePackage,
++  curl,
++  lib,
++  lwt,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "curl_lwt";
++  inherit (curl) version src;
++
++  propagatedBuildInputs = [
++    curl
++    lwt
++  ];
++
++  checkInputs = [ ];
++  doCheck = true;
++
++  meta = curl.meta // {
++    description = "Bindings to libcurl (lwt variant)";
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index 625e59ff5bb5..aed74a0360bf 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   createFindlibDestdir = true;
+   meta = {
+-    description = "OCaml bindings to libcurl";
++    description = "OCaml bindings to libcurl (deprecated)";
+     license = lib.licenses.mit;
+     homepage = "http://ygrek.org.ua/p/ocurl/";
+     maintainers = with lib.maintainers; [
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b751fbaebd43..ccf100efe82a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -358,6 +358,9 @@ let
+ 
+         cudf = callPackage ../development/ocaml-modules/cudf { };
+ 
++        curl = callPackage ../development/ocaml-modules/curl { inherit (pkgs) curl; };
++        curl_lwt = callPackage ../development/ocaml-modules/curl/lwt.nix { };
++
+         curly = callPackage ../development/ocaml-modules/curly {
+           inherit (pkgs) curl;
+         };
+@@ -1606,7 +1609,7 @@ let
+ 
+         octavius = callPackage ../development/ocaml-modules/octavius { };
+ 
+-        ocurl = callPackage ../development/ocaml-modules/ocurl { };
++        ocurl = callPackage ../development/ocaml-modules/ocurl { inherit (pkgs) curl; };
+ 
+         odate = callPackage ../development/ocaml-modules/odate { };
+ 
