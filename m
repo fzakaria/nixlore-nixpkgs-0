@@ -1,21 +1,30 @@
-From: "davidkern" <davidkern@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Fri, 16 Jan 2026 01:23:22 +0000
-Message-ID: <476455.c3757641635@nixpkgs.nixlore.dev>
-In-Reply-To: <476455@nixpkgs.nixlore.dev>
-References: <476455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.supabase-functions: init at 2.28.0
+Date: Fri, 16 Jan 2026 17:52:08 +0000
+Message-ID: <476532.c3761155453@nixpkgs.nixlore.dev>
+In-Reply-To: <476532@nixpkgs.nixlore.dev>
+References: <476532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3757641635
-X-GitHub-Login: davidkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476532#issuecomment-3761155453
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've devendored all of the dependencies which are possible, and added documentation for the status of each dependency by tracy version with notes on strategies used and reasons for leaving some of them vendored.
+## `nixpkgs-review` result
 
-The UI scaling issue I saw on Mac for 0.13.1 isn't related to this and I've submitted a PR upstream for that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think this is ready to go, pending any additional changes reviewers would like to see.
+Command: `nixpkgs-review pr 476532`
+Commit: `11db5014dce1a39fdb6349de4cbe5c519c0c34b2`
 
-@nagisa with all the major changes to this I think I've volunteered myself to help keep this maintained if you want.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.supabase-functions
+- python313Packages.supabase-functions.dist
+- python314Packages.supabase-functions
+- python314Packages.supabase-functions.dist
