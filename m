@@ -1,31 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geojson: use finalAttrs
-Date: Fri, 16 Jan 2026 19:34:33 +0000
-Message-ID: <480720.rc2699731896@nixpkgs.nixlore.dev>
-In-Reply-To: <480720.patch.a519179a9e59@nixpkgs.nixlore.dev>
-References: <480720@nixpkgs.nixlore.dev> <480720.patch.a519179a9e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] jetbrains.jdk: fix fallback to default X11 cursor
+Date: Fri, 16 Jan 2026 19:37:06 +0000
+Message-ID: <480793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480720#discussion_r2699731896
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
-> @@ -2,22 +2,25 @@
-> [...]
->      owner = "jazzband";
->      repo = "geojson";
-> -    tag = version;
-> +    tag = finalAttrs.version;
->      hash = "sha256-0p8FW9alcWCSdi66wanS/F9IgO714WIRQIXvg3f9op8=";
->    };
->  
-> +  disabled = pythonAtLeast "3.14";
+Bot-based backport to `release-25.11`, triggered by a label in #479767.
 
-https://github.com/jazzband/geojson/pull/240/changes
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-apparently all tests pass, we can just patch setup.py ?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-but also happy with just disabling
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480793
+base-commit: 4fc081cfc6b71d5a524be3bafad8323929518e26
