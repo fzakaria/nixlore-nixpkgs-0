@@ -1,25 +1,28 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Fri, 16 Jan 2026 10:53:21 +0000
-Message-ID: <480395.rc2698027436@nixpkgs.nixlore.dev>
-In-Reply-To: <480395.rc2696652398@nixpkgs.nixlore.dev>
-References: <480395@nixpkgs.nixlore.dev> <480395.rc2696652398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.8.6 -> 0.8.7
+Date: Fri, 16 Jan 2026 10:53:44 +0000
+Message-ID: <480531.c3759446938@nixpkgs.nixlore.dev>
+In-Reply-To: <480531@nixpkgs.nixlore.dev>
+References: <480531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2698027436
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480531#issuecomment-3759446938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -96,7 +163,9 @@ jobs:
->        - name: Check out the PR at merged and target commits
->          uses: ./.github/actions/checkout
->          with:
-> -          merged-as-untrusted-at: ${{ inputs.mergedSha }}
-> +          # For versioned evals, use the specific commit that touched ci/pinned.json
-> +          # For non-versioned eval, use the merged commit as usual
-> +          merged-as-untrusted-at: ${{ matrix.version && needs.versions.outputs.ciPinBumpCommit || inputs.mergedSha }}
+@EpicEric wants to merge this PR.
 
-Thanks for deep diving into this!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: EpicEric is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
