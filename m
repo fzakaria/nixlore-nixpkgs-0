@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libxml2: unbounded relaxng include recursion leading to stack overflow
-Date: Fri, 16 Jan 2026 21:01:21 +0000
-Message-ID: <480809@nixpkgs.nixlore.dev>
+Subject: Libsoup: out-of-bounds read in libsoup websocket frame processing
+Date: Fri, 16 Jan 2026 21:01:29 +0000
+Message-ID: <480810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480810
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-0989](https://nvd.nist.gov/vuln/detail/CVE-2026-0989)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0015)
-- affected package maintainers: cc @jtojnar, @hraban, @nagy, @lukego, @7c6f434c, @Uthar, @gepbird
+- [CVE-2026-0716](https://nvd.nist.gov/vuln/detail/CVE-2026-0716)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0016)
+- affected package maintainers: cc @bobby285271, @lovek323, @dasj19, @7c6f434c, @jtojnar, @hedning
 
 ## Description
 
-A flaw was identified in the RelaxNG parser of libxml2 related to how external schema inclusions are handled. The parser does not enforce a limit on inclusion depth when resolving nested <include> directives. Specially crafted or overly complex schemas can cause excessive recursion during parsing. This may lead to stack exhaustion and application crashes, creating a denial-of-service risk.
+A flaw was found in libsoup’s WebSocket frame processing when handling incoming messages. If a non-default configuration is used where the maximum incoming payload size is unset, the library may read memory outside the intended bounds. This can cause unintended memory exposure or a crash. Applications using libsoup’s WebSocket support with this configuration may be impacted.
 
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L
 - CVSS version: 3.1
 - Attack vector (AV): NETWORK
 - Attack complexity (AC): HIGH
 - Privileges required (PR): NONE
 - User interaction (UI): NONE
 - Scope (S): UNCHANGED
-- Confidentiality impact (C): NONE
+- Confidentiality impact (C): LOW
 - Integrity impact (I): NONE
 - Availability impact (A): LOW
 
 Affected packages
-- `libxml2` (2.13.8@nixos-25.05, 2.15.1@nixos-unstable)
-- `libxml2_13` (2.13.8@nixos-unstable)
+- `libsoup_3` (3.6.5@nixos-25.05, 3.6.5@nixos-unstable)
+- `libsoup_2_4` (2.74.3@nixos-25.05, 2.74.3@nixos-unstable)
 
 ## Additional comment
 ```
-Fix MR: https://gitlab.gnome.org/GNOME/libxml2/-/merge_requests/374
+Fix MR: https://gitlab.gnome.org/GNOME/libsoup/-/merge_requests/494
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/480809
+GitHub: https://github.com/NixOS/nixpkgs/issues/480810
