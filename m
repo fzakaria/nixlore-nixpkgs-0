@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/activation: builds on remote builders
-Date: Fri, 16 Jan 2026 12:51:58 +0000
-Message-ID: <479747.c3759894832@nixpkgs.nixlore.dev>
-In-Reply-To: <479747@nixpkgs.nixlore.dev>
-References: <479747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coconutbattery: 4.0.4,166 -> 4.2.0,192
+Date: Fri, 16 Jan 2026 15:27:56 +0000
+Message-ID: <479889.r3671440264@nixpkgs.nixlore.dev>
+In-Reply-To: <479889@nixpkgs.nixlore.dev>
+References: <479889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479747#issuecomment-3759894832
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479889#pullrequestreview-3671440264
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixos-activation-doesnt-build-locally-anymore/74361/1
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
