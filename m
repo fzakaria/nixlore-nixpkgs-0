@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highscore-bsnes: 0-unstable-2026-01-06 -> 0-unstable-2026-01-12
-Date: Fri, 16 Jan 2026 22:03:50 +0000
-Message-ID: <480787.r3672913231@nixpkgs.nixlore.dev>
-In-Reply-To: <480787@nixpkgs.nixlore.dev>
-References: <480787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highscore-mgba: 0-unstable-2026-01-02 -> 0-unstable-2026-01-16
+Date: Fri, 16 Jan 2026 22:04:16 +0000
+Message-ID: <480788.r3672914153@nixpkgs.nixlore.dev>
+In-Reply-To: <480788@nixpkgs.nixlore.dev>
+References: <480788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480787#pullrequestreview-3672913231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480788#pullrequestreview-3672914153
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
