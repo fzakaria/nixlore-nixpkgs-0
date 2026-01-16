@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-desktop: use electron-builder, update to electron_39, update license
-Date: Thu, 15 Jan 2026 14:18:38 +0000
-Message-ID: <474644.r3665868780@nixpkgs.nixlore.dev>
-In-Reply-To: <474644@nixpkgs.nixlore.dev>
-References: <474644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: 0.14.1 -> 0.15.2; stalwart-mail.webadmin: 0.1.32 -> 0.1.35
+Date: Fri, 16 Jan 2026 04:29:14 +0000
+Message-ID: <474810.c3758099918@nixpkgs.nixlore.dev>
+In-Reply-To: <474810@nixpkgs.nixlore.dev>
+References: <474810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474644#pullrequestreview-3665868780
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474810#issuecomment-3758099918
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@onny is there anything blocking this from getting merged?
