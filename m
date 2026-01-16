@@ -1,15 +1,21 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.aqua/idea-community/pycharm-community/writerside: drop
-Date: Fri, 16 Jan 2026 11:30:35 +0000
-Message-ID: <478407.c3759625246@nixpkgs.nixlore.dev>
-In-Reply-To: <478407@nixpkgs.nixlore.dev>
-References: <478407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: unify public attribute set and ast
+Date: Fri, 16 Jan 2026 14:39:14 +0000
+Message-ID: <478113.r3671183787@nixpkgs.nixlore.dev>
+In-Reply-To: <478113@nixpkgs.nixlore.dev>
+References: <478113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478407#issuecomment-3759625246
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478113#pullrequestreview-3671183787
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased
+Approved.
+
+> This does make it impossible to have an internal helper function, which could be annoying.
+
+I was wrong. public -> private -> public can still be done where private -> public uses `lib.<public function>`.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
