@@ -1,35 +1,100 @@
 From: "Metehan Yurtseven" <metehan.yurtseven@itsolutions-gg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add metehanyurtseven
-Date: Fri, 16 Jan 2026 22:51:15 +0000
-Message-ID: <480836.patch.23a5f5d5f4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hyprvoice: init at version 1.0.0
+Date: Fri, 16 Jan 2026 22:51:16 +0000
+Message-ID: <480836.patch.7400ec78e8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <480836@nixpkgs.nixlore.dev>
 References: <480836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480836/commits/23a5f5d5f4c49410f51666c23dd5a3fe76628d74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480836/commits/7400ec78e8b45930d88a07e14766824dc94fec16
 X-GitHub-Login: MetehanYurtseven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hy/hyprvoice/package.nix | 75 +++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprvoice/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1ff85863e2a8..0b096ed0ffd7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17035,6 +17035,12 @@
-     github = "metalmatze";
-     githubId = 872251;
-   };
-+  metehanyurtseven = {
-+    email = "metehan.yurtseven@icloud.com";
-+    name = "Metehan Yurtseven";
-+    github = "MetehanYurtseven";
-+    githubId = 11601179;
+diff --git a/pkgs/by-name/hy/hyprvoice/package.nix b/pkgs/by-name/hy/hyprvoice/package.nix
+new file mode 100644
+index 000000000000..9e230da841b8
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprvoice/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  whisper-cpp,
++  pipewire,
++  wl-clipboard,
++  wtype,
++  ydotool,
++  libnotify,
++  withWhisper ? true,
++}:
++buildGoModule (finalAttrs: {
++  pname = "hyprvoice";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "LeonardoTrapani";
++    repo = "hyprvoice";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-geIjm5vChQwO44eSw8E9Tp8d4QkL3IGIdI7Xvpz9Eu8=";
 +  };
-   mevatron = {
-     email = "mevatron@gmail.com";
-     name = "mevatron";
++
++  vendorHash = "sha256-b1IsFlhj+xTQT/4PzL97YjVjjS7TQtcIsbeK3dLOxR4=";
++
++  env.CI = "true";
++
++  nativeCheckInputs = [
++    wl-clipboard
++    wtype
++    ydotool
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd hyprvoice \
++      --bash <($out/bin/hyprvoice completion bash) \
++      --zsh <($out/bin/hyprvoice completion zsh) \
++      --fish <($out/bin/hyprvoice completion fish)
++
++    wrapProgram $out/bin/hyprvoice \
++      --prefix PATH : ${
++        lib.makeBinPath (
++          [
++            pipewire
++            wl-clipboard
++            wtype
++            ydotool
++            libnotify
++          ]
++          ++ lib.optionals withWhisper [ whisper-cpp ]
++        )
++      }
++  '';
++
++  meta = {
++    description = "Voice-powered typing for Hyprland/Wayland";
++    longDescription = ''
++      Press a toggle key, speak, and get instant text input.
++      Built natively for Wayland/Hyprland - no X11 hacks or workarounds,
++      just clean integration with modern Linux desktops.
++    '';
++    homepage = "https://github.com/LeonardoTrapani/hyprvoice";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "hyprvoice";
++    maintainers = with lib.maintainers; [ metehanyurtseven ];
++  };
++})
