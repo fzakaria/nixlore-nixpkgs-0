@@ -1,19 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-translation-layer:_0-unstable-2025-09-1?= =?utf-8?q?4_->_0-unstable-2026-0=E2=80=A6?=
-Date: Fri, 16 Jan 2026 22:40:30 +0000
-Message-ID: <480230.c3762088022@nixpkgs.nixlore.dev>
-In-Reply-To: <480230@nixpkgs.nixlore.dev>
-References: <480230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 580.119.02 -> 580.126.09
+Date: Fri, 16 Jan 2026 22:45:59 +0000
+Message-ID: <480484.c3762106565@nixpkgs.nixlore.dev>
+In-Reply-To: <480484@nixpkgs.nixlore.dev>
+References: <480484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480230#issuecomment-3762088022
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480484#issuecomment-3762106565
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> has someone tested the startup of some android app like newpipe?
-
-I tested. the current version in nixpkgs doesn't work on my computer; this pr's version has similar errors. I am trying to figure out the cause and how to fix it
-
-Does the current version in nixpkgs run some version of newpipe on your computer?
+@NickCao I'll do one better and remove those changes. Didn't realize they slipped in
