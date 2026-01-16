@@ -1,79 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.formulae: 0.5.4 -> 0.6.1
-Date: Fri, 16 Jan 2026 15:24:45 +0000
-Message-ID: <480728.patch.821696437d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.bambi: 0.16.0 -> 0.17.2
+Date: Fri, 16 Jan 2026 15:24:46 +0000
+Message-ID: <480728.patch.fe72e206206d@nixpkgs.nixlore.dev>
 In-Reply-To: <480728@nixpkgs.nixlore.dev>
 References: <480728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/821696437d8235bc9457d1751fb81c16b188e206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/fe72e206206df3a5ba69999230ec22467498a004
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bambinos/formulae/compare/0.5.4...0.6.1
+Diff: https://github.com/bambinos/bambi/compare/0.16.0...0.17.2
 
-Changelog: https://github.com/bambinos/formulae/releases/tag/0.6.1
+Changelog: https://github.com/bambinos/bambi/releases/tag/0.17.2
 ---
- .../python-modules/formulae/default.nix       | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ .../python-modules/bambi/default.nix          | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/formulae/default.nix b/pkgs/development/python-modules/formulae/default.nix
-index b216d05bc19a..bcadd72de408 100644
---- a/pkgs/development/python-modules/formulae/default.nix
-+++ b/pkgs/development/python-modules/formulae/default.nix
-@@ -2,24 +2,31 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   setuptools,
+diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
+index 8a947ff6ce9d..238901ec4cde 100644
+--- a/pkgs/development/python-modules/bambi/default.nix
++++ b/pkgs/development/python-modules/bambi/default.nix
+@@ -9,11 +9,13 @@
    setuptools-scm,
--  pytestCheckHook,
-+
-+  # dependencies
-   numpy,
-+  packaging,
+ 
+   # dependencies
+-  arviz,
++  arviz-plots,
+   formulae,
+   graphviz,
++  matplotlib,
    pandas,
-   scipy,
-+
-+  # tests
-+  pytestCheckHook,
+   pymc,
++  sparse,
+ 
+   # tests
+   blackjax,
+@@ -22,16 +24,16 @@
+   writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "formulae";
--  version = "0.5.4";
-+  version = "0.6.1";
+   pname = "bambi";
+-  version = "0.16.0";
++  version = "0.17.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "bambinos";
-     repo = "formulae";
+     repo = "bambi";
 -    tag = version;
--    hash = "sha256-SSyQa7soIp+wSXX5wek9LG95q7J7K34mztzx01lPiWo=";
+-    hash = "sha256-EKcURfC4IpLGzr5ibzVlUnRHIhwPP+kYYusW9Mk8R/s=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-RrG0jkQAGq04cQ1MY5W0j76++tu7NerLC/HHpVVa5xQ=";
++    hash = "sha256-Vjv62cYDIuTLE7MxRt4Havy7DMOiMTyIixbs4LGFGGs=";
    };
  
    build-system = [
-@@ -29,6 +36,7 @@ buildPythonPackage rec {
+@@ -40,11 +42,13 @@ buildPythonPackage rec {
+   ];
  
    dependencies = [
-     numpy
-+    packaging
+-    arviz
++    arviz-plots
+     formulae
+     graphviz
++    matplotlib
      pandas
-     scipy
+     pymc
++    sparse
    ];
-@@ -51,8 +59,8 @@ buildPythonPackage rec {
+ 
+   optional-dependencies = {
+@@ -124,8 +128,8 @@ buildPythonPackage rec {
    meta = {
-     homepage = "https://bambinos.github.io/formulae";
-     description = "Formulas for mixed-effects models in Python";
--    changelog = "https://github.com/bambinos/formulae/releases/tag/${src.tag}";
-+    changelog = "https://github.com/bambinos/formulae/releases/tag/${finalAttrs.src.tag}";
+     description = "High-level Bayesian model-building interface";
+     homepage = "https://bambinos.github.io/bambi";
+-    changelog = "https://github.com/bambinos/bambi/releases/tag/${src.tag}";
++    changelog = "https://github.com/bambinos/bambi/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ bcdarwin ];
    };
