@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: avoid build failure with large activation script
-Date: Fri, 16 Jan 2026 12:51:58 +0000
-Message-ID: <474379.c3759894742@nixpkgs.nixlore.dev>
-In-Reply-To: <474379@nixpkgs.nixlore.dev>
-References: <474379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terracotta: 0.3.14 -> 0.4.1
+Date: Fri, 16 Jan 2026 15:02:15 +0000
+Message-ID: <474151.merged.1768575735@nixpkgs.nixlore.dev>
+In-Reply-To: <474151@nixpkgs.nixlore.dev>
+References: <474151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474379#issuecomment-3759894742
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474151
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-activation-doesnt-build-locally-anymore/74361/1
+Merged into master as afb10c304183735edbf7b935833a9575ff93d0d8.
