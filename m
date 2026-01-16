@@ -1,29 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mole-cleaner: init at 1.21.0
-Date: Fri, 16 Jan 2026 04:25:05 +0000
-Message-ID: <480523.rc2696854102@nixpkgs.nixlore.dev>
-In-Reply-To: <480523.patch.2783179290cf@nixpkgs.nixlore.dev>
-References: <480523@nixpkgs.nixlore.dev> <480523.patch.2783179290cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frodo4: init at 4.5
+Date: Fri, 16 Jan 2026 04:26:45 +0000
+Message-ID: <480501.rc2696857856@nixpkgs.nixlore.dev>
+In-Reply-To: <480501.patch.b245e75e06e7@nixpkgs.nixlore.dev>
+References: <480501@nixpkgs.nixlore.dev> <480501.patch.b245e75e06e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480523#discussion_r2696854102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480501#discussion_r2696857856
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mole-cleaner/package.nix b/pkgs/by-name/mo/mole-cleaner/package.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/pkgs/by-name/fr/frodo4/package.nix b/pkgs/by-name/fr/frodo4/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "mole-cleaner";
-> +  inherit version;
+> +    wrapGAppsHook3
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "tw93";
-> +    repo = "Mole";
-> +    rev = "V${version}";
+> +  configureScript = "./autogen.sh";
+> +
+> +  meta = {
+> +    homepage = "https://github.com/cebix/frodo4";
+> +    description = "A C64 emulator with emphasis on graphical accuracy";
 
-```suggestion
-    tag = "V${version}";
-```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
