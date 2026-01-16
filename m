@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Magnus_Fr=C3=BChling?= <skorpy@frankfurt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] flexoptix-app: 5.54.0-latest -> 5.57.0-latest
-Date: Fri, 16 Jan 2026 15:26:08 +0000
-Message-ID: <480729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexoptix-app: 5.54.0-latest -> 5.57.0-latest
+Date: Fri, 16 Jan 2026 15:26:09 +0000
+Message-ID: <480729.patch.e0ebb472e191@nixpkgs.nixlore.dev>
+In-Reply-To: <480729@nixpkgs.nixlore.dev>
+References: <480729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480729/commits/e0ebb472e191974be1ad24c970bc780c287c32b6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474539.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eda6d05b778961c98b3ea7315dc9fee9f6ba82bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480729
-base-commit: 66ff6f6e3f012edb616e2d756cabc56389966e03
+ pkgs/by-name/fl/flexoptix-app/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
+index 84ea563e0fb6..ba599e279228 100644
+--- a/pkgs/by-name/fl/flexoptix-app/package.nix
++++ b/pkgs/by-name/fl/flexoptix-app/package.nix
+@@ -7,12 +7,12 @@
+ }:
+ let
+   pname = "flexoptix-app";
+-  version = "5.54.0-latest";
++  version = "5.57.0-latest";
+ 
+   src = fetchurl {
+     name = "${pname}-${version}.AppImage";
+     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
+-    hash = "sha256-RTzVtAd134cKIlHWgP9Yyhu3FgdDSe1fKDGMsctO3x8=";
++    hash = "sha256-wTrvteIXiCMk4y2JnXodn5o89XJrLGHxOpHmma4SQXY=";
+   };
+ 
+   udevRules = fetchurl {
