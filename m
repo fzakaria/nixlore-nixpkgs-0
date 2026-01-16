@@ -1,21 +1,27 @@
-From: "kulczwoj" <kulczwoj@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pixinsight: rewrite
-Date: Fri, 16 Jan 2026 14:07:42 +0000
-Message-ID: <480103.c3760187842@nixpkgs.nixlore.dev>
-In-Reply-To: <480103@nixpkgs.nixlore.dev>
-References: <480103@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 14:24:05 +0000
+Message-ID: <480103.rc2698710523@nixpkgs.nixlore.dev>
+In-Reply-To: <480103.patch.c1e6f51410c8@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev> <480103.patch.c1e6f51410c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3760187842
-X-GitHub-Login: kulczwoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#discussion_r2698710523
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sheepforce I added `enableUpdates` flag to package expression arguments — it controls whether package uses immutable files or mutable deployment; this pattern was the simplest to add, consistent with `cudaSupport` toggle, and most common in `nixpkgs`; to add `passthru.immutable` I could:
-> 
->     1. rewrite to not use `enableUpdates`, but rather custom function like `buildRuntimeEnv` in `steam`, but I think this would be too much overkill for this simple use-case
-> 
->     2. use recursion like `xremap` to self-reference the package — it works and it's a simple addition, but this pattern seems to be very rare in `nixpkgs`, and it leads to misleading package discovery due to recursion (I could call e.g.: `nix-build -A pixinsight.immutable.immutable.unwrapped`)
+> diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
+> @@ -1,176 +1,181 @@
+> [...]
+> +    export LD_LIBRARY_PATH=${libtensorflow-gpu}/lib
+> +    export XLA_FLAGS=--xla_gpu_cuda_data_dir=${cudaPackages.cudatoolkit}
+> +  '';
+> +
+> +  runScript = "/opt/${appname}/bin/${appname}.sh";
+> +
+> +  # Override final package `pixinsight`, while preventing recursion in `passthru`
+> +  overridePkg =
 
-@sheepforce I found a way to easily add variants to passthru without recursion problem, so I added it.
+Does this serve any other purpose than being referenced in passthru? If not, I think a `let` binding under `passthru` would be better.
