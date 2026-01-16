@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp: master-445-860a78e -> master-468-885e62e
-Date: Fri, 16 Jan 2026 14:37:09 +0000
-Message-ID: <475775.merged.1768574229@nixpkgs.nixlore.dev>
-In-Reply-To: <475775@nixpkgs.nixlore.dev>
-References: <475775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
+Date: Fri, 16 Jan 2026 14:45:40 +0000
+Message-ID: <475836.c3760342968@nixpkgs.nixlore.dev>
+In-Reply-To: <475836@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475775
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-3760342968
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc31b9dab6d6f13e335fbf1752a8b11673fd6aae.
+For NixOS tests we now have dedicated support for passing credentials through the hypervisor. Which should be picked up by `ImportCredential`: https://github.com/NixOS/nixpkgs/pull/435886
