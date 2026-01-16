@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.alibabacloud-openapi-util: 0.2.2 -> 0.2.4
-Date: Fri, 16 Jan 2026 16:26:03 +0000
-Message-ID: <480742.patch.ad761a84779f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.alibabacloud-openapi-util: migrate to finalAttrs
+Date: Fri, 16 Jan 2026 16:26:04 +0000
+Message-ID: <480742.patch.c26a012fd9e2@nixpkgs.nixlore.dev>
 In-Reply-To: <480742@nixpkgs.nixlore.dev>
 References: <480742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480742/commits/ad761a84779f070c6f6f4c342dfc30b0530585cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480742/commits/c26a012fd9e25c5dd83406935de9a55d26ba9346
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alibabacloud-openapi-util/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/alibabacloud-openapi-util/default.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/alibabacloud-openapi-util/default.nix b/pkgs/development/python-modules/alibabacloud-openapi-util/default.nix
-index 3724867ec2a7..1658ac3f7335 100644
+index 1658ac3f7335..e612ba35e5f5 100644
 --- a/pkgs/development/python-modules/alibabacloud-openapi-util/default.nix
 +++ b/pkgs/development/python-modules/alibabacloud-openapi-util/default.nix
-@@ -9,13 +9,13 @@
+@@ -7,14 +7,14 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "alibabacloud-openapi-util";
--  version = "0.2.2";
-+  version = "0.2.4";
+   version = "0.2.4";
    pyproject = true;
  
    src = fetchPypi {
      pname = "alibabacloud_openapi_util";
-     inherit version;
--    hash = "sha256-67w5BvVUy0v49RPkPooz6Laj1KDvE2F6DhTD3ajvUqg=";
-+    hash = "sha256-hwIrnct1k6YB96QMppgiesPMt3a1jLewa43H9RCZXDQ=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-hwIrnct1k6YB96QMppgiesPMt3a1jLewa43H9RCZXDQ=";
    };
  
-   build-system = [ setuptools ];
+@@ -36,4 +36,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
