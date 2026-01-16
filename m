@@ -1,26 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.vmr: fix eval for non-gnu linux
-Date: Fri, 16 Jan 2026 22:11:12 +0000
-Message-ID: <480143.rc2700133623@nixpkgs.nixlore.dev>
-In-Reply-To: <480143.rc2699348510@nixpkgs.nixlore.dev>
-References: <480143@nixpkgs.nixlore.dev> <480143.rc2699348510@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-translation-layer:_0-unstable-2025-09-1?= =?utf-8?q?4_->_0-unstable-2026-0=E2=80=A6?=
+Date: Fri, 16 Jan 2026 22:40:30 +0000
+Message-ID: <480230.c3762088022@nixpkgs.nixlore.dev>
+In-Reply-To: <480230@nixpkgs.nixlore.dev>
+References: <480230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480143#discussion_r2700133623
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480230#issuecomment-3762088022
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-> @@ -384,7 +384,9 @@ stdenv.mkDerivation {
->  
->    # https://github.com/NixOS/nixpkgs/issues/38991
->    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-> -  LOCALE_ARCHIVE = lib.optionalString isLinux "${glibcLocales}/lib/locale/locale-archive";
-> +  LOCALE_ARCHIVE = lib.optionalString (
-> +    isLinux && stdenv.hostPlatform.isGnu
+> has someone tested the startup of some android app like newpipe?
 
-unfortunately `lib.meta.availableOn pkgsMusl.stdenv.hostPlatform pkgsMusl.glibcLocales` returns //true//, because `glibcLocales` is set to `null` for non-gnu & `availableOn` returns true for null 🥴
+I tested. the current version in nixpkgs doesn't work on my computer; this pr's version has similar errors. I am trying to figure out the cause and how to fix it
 
-i've updated the conditional to `glibcLocales != null`. i'll check into making the package work with `availableOn` later / in another PR if it looks doable.
+Does the current version in nixpkgs run some version of newpipe on your computer?
