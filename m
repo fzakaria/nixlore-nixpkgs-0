@@ -1,59 +1,93 @@
-From: "wfdewith" <wfdewith@users.noreply.github.com>
+From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/kea: add option to include database CLI tools in PATH
-Date: Fri, 16 Jan 2026 18:06:46 +0000
-Message-ID: <480768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kea: add db output for kea-admin scripts
+Date: Fri, 16 Jan 2026 18:06:47 +0000
+Message-ID: <480768.patch.f48191c7be9d@nixpkgs.nixlore.dev>
+In-Reply-To: <480768@nixpkgs.nixlore.dev>
+References: <480768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768/commits/f48191c7be9d4cbaf4037a951d1af30526f4f376
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kea-admin` uses the `psql` and `mysql` CLI utilities to initialize the Kea database. In some circumstances, the main Kea binaries actually call this tool directly to initialize the database ([code](https://github.com/isc-projects/kea/blob/212031ac1478c9cd80f5cc49d7d568bc257716c5/src/lib/pgsql/pgsql_connection.cc#L213-L246)). That last part tripped me up when I tried to deploy Kea.
-
-I'm not entirely happy about this change because the MySQL closure is pretty large and it is _technically_ not needed if you set up the database correctly beforehand, but it does save a bit of debugging when you run into this problem.
-
-Do we want to add a NixOS test for the database interactions?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+kea-admin uses the psql and mysql CLI utilities to initialize the Kea
+database. In some circumstances, the main Kea binaries actually call
+this tool directly to initialize the database. The PostgreSQL and
+MariaDB derivations are rather large, so we add them to a separate
+output.
 ---
+ pkgs/by-name/ke/kea/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480768
-base-commit: 12ed470109e1127820bf82ea9598680fc63bc272
+diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
+index 687faa31010b..76ca92fb1a0b 100644
+--- a/pkgs/by-name/ke/kea/package.nix
++++ b/pkgs/by-name/ke/kea/package.nix
+@@ -6,6 +6,7 @@
+   # build time
+   bison,
+   flex,
++  makeBinaryWrapper,
+   meson,
+   ninja,
+   pkg-config,
+@@ -20,8 +21,10 @@
+   krb5,
+   withMysql ? stdenv.buildPlatform.system == stdenv.hostPlatform.system,
+   libmysqlclient,
++  mariadb,
+   withPostgresql ? stdenv.buildPlatform.system == stdenv.hostPlatform.system,
+   libpq,
++  postgresql,
+ 
+   # tests
+   nixosTests,
+@@ -29,6 +32,10 @@
+   kea,
+ }:
+ 
++let
++  keaAdminUtils = (lib.optional withMysql mariadb) ++ (lib.optional withPostgresql postgresql);
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kea";
+   version = "3.2.0"; # only even minor versions are stable
+@@ -52,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "doc"
+     "python"
++    "db"
+   ];
+ 
+   mesonFlags = [
+@@ -76,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     bison
+     flex
++    makeBinaryWrapper
+     meson
+     ninja
+     pkg-config
+@@ -106,6 +115,19 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja doc
+   '';
+ 
++  postFixup = ''
++    mkdir -p $db/bin $db/share/kea
++    mv $out/bin/kea-admin $db/bin/
++    mv $out/share/kea/scripts $db/share/kea/
++
++    find $db -type f -exec sed -i 's,${placeholder "out"},${placeholder "db"},g' {} \+
++
++    ${lib.optionalString (keaAdminUtils != [ ]) ''
++      wrapProgramBinary $db/bin/kea-admin \
++          --suffix PATH : ${lib.makeBinPath keaAdminUtils}
++    ''}
++  '';
++
+   passthru.tests = {
+     kea = nixosTests.kea;
+     prefix-delegation = nixosTests.systemd-networkd-ipv6-prefix-delegation;
