@@ -1,17 +1,28 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: add parser and query dependencies
-Date: Fri, 16 Jan 2026 08:25:28 +0000
-Message-ID: <480516.c3758739117@nixpkgs.nixlore.dev>
-In-Reply-To: <480516@nixpkgs.nixlore.dev>
-References: <480516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kompose: 1.37.0 -> 1.38.0
+Date: Fri, 16 Jan 2026 08:27:47 +0000
+Message-ID: <480509.c3758745770@nixpkgs.nixlore.dev>
+In-Reply-To: <480509@nixpkgs.nixlore.dev>
+References: <480509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480516#issuecomment-3758739117
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480509#issuecomment-3758745770
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not just use `passthru.dependencies`, so the wrapper would resolve them, like I planned? We can then revert all changes to `overrides.nix` here
+@vdemeester wants to merge this PR.
 
-(After https://github.com/NixOS/nixpkgs/pull/479049, so the derivations would actually get to the wrapper)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
