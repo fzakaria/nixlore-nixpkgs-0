@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.replaceElemAt: init
-Date: Fri, 16 Jan 2026 09:13:20 +0000
-Message-ID: <477775.c3758899257@nixpkgs.nixlore.dev>
-In-Reply-To: <477775@nixpkgs.nixlore.dev>
-References: <477775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_112-bin: 1.12.3 -> 1.12.4
+Date: Fri, 16 Jan 2026 11:13:35 +0000
+Message-ID: <478023.c3759545551@nixpkgs.nixlore.dev>
+In-Reply-To: <478023@nixpkgs.nixlore.dev>
+References: <478023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477775#issuecomment-3758899257
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478023#issuecomment-3759545551
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/clan-core-changelog-14-01-2026/74356/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478023 --package julia_112-bin`
+Commit: `9436c4fdc02a6f500d0fa3f79e0921432e863da8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- julia_112-bin
