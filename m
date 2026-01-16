@@ -1,15 +1,17 @@
-From: "SymphonySimper" <SymphonySimper@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] figma-agent: 0.3.2-unstable-2024-11-16 -> 0.4.3
-Date: Thu, 15 Jan 2026 15:10:20 +0000
-Message-ID: <468087.c3755331261@nixpkgs.nixlore.dev>
-In-Reply-To: <468087@nixpkgs.nixlore.dev>
-References: <468087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] retroarch: add wrapGAppsHook3
+Date: Fri, 16 Jan 2026 04:14:08 +0000
+Message-ID: <468109.c3758056945@nixpkgs.nixlore.dev>
+In-Reply-To: <468109@nixpkgs.nixlore.dev>
+References: <468109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468087#issuecomment-3755331261
-X-GitHub-Login: SymphonySimper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468109#issuecomment-3758056945
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to disturb, is there a way to get this merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/retroarch-runs-from-emacs-but-not-from-terminal/74343/3
