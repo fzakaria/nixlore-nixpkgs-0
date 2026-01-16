@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.causal-conv1d: fix inverted broken condition
-Date: Fri, 16 Jan 2026 16:25:00 +0000
-Message-ID: <480740.merged.1768580700@nixpkgs.nixlore.dev>
-In-Reply-To: <480740@nixpkgs.nixlore.dev>
-References: <480740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpd-pocket-4-pipewire: init at 0-unstable-2025-04-08
+Date: Fri, 16 Jan 2026 16:25:42 +0000
+Message-ID: <480697.r3671695199@nixpkgs.nixlore.dev>
+In-Reply-To: <480697@nixpkgs.nixlore.dev>
+References: <480697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480740
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480697#pullrequestreview-3671695199
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 666f4afb3e3078e6457b191608cddc9ab15ef809.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
