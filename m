@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chordtoll" <chordtoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: 0.7.2 -> 0.7.3
-Date: Fri, 16 Jan 2026 23:00:25 +0000
-Message-ID: <480833.merged.1768604425@nixpkgs.nixlore.dev>
-In-Reply-To: <480833@nixpkgs.nixlore.dev>
-References: <480833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pyml: patch to remove deprecated header
+Date: Fri, 16 Jan 2026 23:03:50 +0000
+Message-ID: <480840.c3762163926@nixpkgs.nixlore.dev>
+In-Reply-To: <480840@nixpkgs.nixlore.dev>
+References: <480840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480833
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480840#issuecomment-3762163926
+X-GitHub-Login: chordtoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ecfa4fa5fdfe5e32895bb5bc620e278e08b2b12.
+Rereading the guidelines, looks like 1 PR is recommended when updating a second package to fix breakages. Closing this in favor of including both changes in #480840.
