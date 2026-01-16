@@ -1,53 +1,73 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] various: drop darwin workarounds for infrec
-Date: Fri, 16 Jan 2026 04:33:16 +0000
-Message-ID: <480591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] various: drop darwin workarounds for infrec
+Date: Fri, 16 Jan 2026 04:33:17 +0000
+Message-ID: <480591.patch.d3e61ea9b3c3@nixpkgs.nixlore.dev>
+In-Reply-To: <480591@nixpkgs.nixlore.dev>
+References: <480591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480591/commits/d3e61ea9b3c376157661d623154d3448bcd977e4
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resurrection of #456131
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I can't cause infinite recursion by dropping these workarounds, so I
+conclude they're not necessary anymore.
 ---
+ pkgs/development/libraries/libxml2/common.nix | 8 +-------
+ pkgs/top-level/all-packages.nix               | 9 ++-------
+ 2 files changed, 3 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480591
-base-commit: e01fd759266abe11692d3459772be994666ed7f3
+diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
+index 61c40a95ffe3..04d4e6c2dc6e 100644
+--- a/pkgs/development/libraries/libxml2/common.nix
++++ b/pkgs/development/libraries/libxml2/common.nix
+@@ -1,6 +1,5 @@
+ {
+   stdenv,
+-  darwin,
+   lib,
+   pkg-config,
+   autoreconfHook,
+@@ -27,12 +26,7 @@
+   freezeUpdateScript ? false,
+ }:
+ 
+-let
+-  # libxml2 is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
+-  # that does not propagate xcrun.
+-  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+-in
+-stdenv'.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   inherit
+     version
+     src
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61307dd6bcd4..18742fd45a85 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7133,7 +7133,7 @@ with pkgs;
+       null
+     else
+       callPackage ../development/libraries/ncurses {
+-        # ncurses is included in the SDK. Avoid an infinite recursion by using a bootstrap stdenv.
++        # ncurses is included in the SDK. Avoid an infinite recursion with `pkgsStatic` by using a bootstrap stdenv.
+         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+       };
+ 
+@@ -7749,12 +7749,7 @@ with pkgs;
+ 
+   xgboostWithCuda = xgboost.override { cudaSupport = true; };
+ 
+-  zlib = callPackage ../development/libraries/zlib {
+-    stdenv =
+-      # zlib is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
+-      # that does not propagate xcrun.
+-      if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+-  };
++  zlib = callPackage ../development/libraries/zlib { };
+ 
+   inherit
+     (rec {
