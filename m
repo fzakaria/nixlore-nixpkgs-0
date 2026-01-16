@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 12.17.0 -> 12.18.0
-Date: Fri, 16 Jan 2026 11:33:28 +0000
-Message-ID: <480635.c3759633966@nixpkgs.nixlore.dev>
-In-Reply-To: <480635@nixpkgs.nixlore.dev>
-References: <480635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witr: 0.2.4 -> 0.2.5
+Date: Fri, 16 Jan 2026 11:36:54 +0000
+Message-ID: <480668.r3670477952@nixpkgs.nixlore.dev>
+In-Reply-To: <480668@nixpkgs.nixlore.dev>
+References: <480668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480635#issuecomment-3759633966
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480668#pullrequestreview-3670477952
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mariuskimmina wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mariuskimmina is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mariuskimmina is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
