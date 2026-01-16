@@ -1,19 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnishPackages.*: fix meta
-Date: Fri, 16 Jan 2026 22:07:32 +0000
-Message-ID: <480815.r3672921751@nixpkgs.nixlore.dev>
-In-Reply-To: <480815@nixpkgs.nixlore.dev>
-References: <480815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solanum: 0-unstable-2025-12-10 -> 0-unstable-2026-01-11
+Date: Fri, 16 Jan 2026 22:07:33 +0000
+Message-ID: <480812.r3672921787@nixpkgs.nixlore.dev>
+In-Reply-To: <480812@nixpkgs.nixlore.dev>
+References: <480812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480815#pullrequestreview-3672921751
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480812#pullrequestreview-3672921787
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Yep, fails eval otherwise.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
