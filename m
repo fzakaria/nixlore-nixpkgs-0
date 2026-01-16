@@ -1,19 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Fri, 16 Jan 2026 10:33:49 +0000
-Message-ID: <479368.c3759344718@nixpkgs.nixlore.dev>
-In-Reply-To: <479368@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tinygrad: 0.11.0 -> 0.12.0
+Date: Fri, 16 Jan 2026 10:34:51 +0000
+Message-ID: <479427.c3759350092@nixpkgs.nixlore.dev>
+In-Reply-To: <479427@nixpkgs.nixlore.dev>
+References: <479427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-3759344718
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479427#issuecomment-3759350092
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@karol-broda did the Hytale devs give any response about disabling the self updater?
+## `nixpkgs-review` result
 
-Also, would you mind if I push some of the suggested changes above like fixing the update script after the `buildFHSEnv` refactor, allow overriding source, etc?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@liquidnya I think we should leave the `fetchzip` call as it is now and instead check upstream's hash during update as you suggested previously.
+Command: `nixpkgs-review pr 479427 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.tinygrad.gpuCheck`
+Commit: `42d9ac4971357c9c42d746e3de9658cd5bac29d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.tinygrad.gpuCheck
+- python3Packages.tinygrad.gpuCheck.dist (python3Packages.tinygrad.gpuCheck.dist.dist)
