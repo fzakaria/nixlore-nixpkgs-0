@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.setuptools-rust: adjust setupHook inclusion condition
-Date: Fri, 16 Jan 2026 10:25:35 +0000
-Message-ID: <480005.c3759301855@nixpkgs.nixlore.dev>
-In-Reply-To: <480005@nixpkgs.nixlore.dev>
-References: <480005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
+Date: Fri, 16 Jan 2026 10:41:11 +0000
+Message-ID: <479797.c3759383622@nixpkgs.nixlore.dev>
+In-Reply-To: <479797@nixpkgs.nixlore.dev>
+References: <479797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480005#issuecomment-3759301855
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#issuecomment-3759383622
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes https://github.com/NixOS/nixpkgs/issues/480467 though I can't say I understand why; whenever I see references to `targetPlatform` I suspect something is not quite right :P
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-(In particular for my use case, cross-compiled `image.repart` images rely on `buildPackages.black` at build time, which exhibits the bug)
+https://discourse.nixos.org/t/plasma-login-manager/74135/2
