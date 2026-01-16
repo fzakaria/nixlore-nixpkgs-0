@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poutine: 1.0.5 -> 1.0.6
-Date: Fri, 16 Jan 2026 20:52:34 +0000
-Message-ID: <480636.r3672690253@nixpkgs.nixlore.dev>
-In-Reply-To: <480636@nixpkgs.nixlore.dev>
-References: <480636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] komikku: 1.99.0 -> 1.100.0
+Date: Fri, 16 Jan 2026 20:53:07 +0000
+Message-ID: <480743.c3761775111@nixpkgs.nixlore.dev>
+In-Reply-To: <480743@nixpkgs.nixlore.dev>
+References: <480743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480636#pullrequestreview-3672690253
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480743#issuecomment-3761775111
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
