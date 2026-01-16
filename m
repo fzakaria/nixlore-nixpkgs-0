@@ -1,29 +1,24 @@
-From: "kulczwoj" <kulczwoj@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixinsight: rewrite
-Date: Fri, 16 Jan 2026 17:02:01 +0000
-Message-ID: <480103.rc2699284510@nixpkgs.nixlore.dev>
-In-Reply-To: <480103.rc2698710523@nixpkgs.nixlore.dev>
-References: <480103@nixpkgs.nixlore.dev> <480103.rc2698710523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.vmr: fix eval for non-gnu linux
+Date: Fri, 16 Jan 2026 17:23:03 +0000
+Message-ID: <480143.rc2699348510@nixpkgs.nixlore.dev>
+In-Reply-To: <480143.patch.aa1419b760a8@nixpkgs.nixlore.dev>
+References: <480143@nixpkgs.nixlore.dev> <480143.patch.aa1419b760a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#discussion_r2699284510
-X-GitHub-Login: kulczwoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480143#discussion_r2699348510
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
-> @@ -1,176 +1,181 @@
-> [...]
-> +    export LD_LIBRARY_PATH=${libtensorflow-gpu}/lib
-> +    export XLA_FLAGS=--xla_gpu_cuda_data_dir=${cudaPackages.cudatoolkit}
-> +  '';
-> +
-> +  runScript = "/opt/${appname}/bin/${appname}.sh";
-> +
-> +  # Override final package `pixinsight`, while preventing recursion in `passthru`
-> +  overridePkg =
+> diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+> @@ -384,7 +384,9 @@ stdenv.mkDerivation {
+>  
+>    # https://github.com/NixOS/nixpkgs/issues/38991
+>    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+> -  LOCALE_ARCHIVE = lib.optionalString isLinux "${glibcLocales}/lib/locale/locale-archive";
+> +  LOCALE_ARCHIVE = lib.optionalString (
+> +    isLinux && stdenv.hostPlatform.isGnu
 
-Ah, ok. It's fine by me not to have package variants in `passthru`; I added them, because this was what I ad hoc came up with as a way to provide variant without self-updates in my first response that you liked :), so in case you preferred passthru I added it :)
-
-So to keep things simple I'll remove it.
+Perhaps we should just check for null or use `lib.availableOn`?
