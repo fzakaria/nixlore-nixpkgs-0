@@ -1,15 +1,17 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.10.14 -> 0.10.15
-Date: Fri, 16 Jan 2026 01:54:06 +0000
-Message-ID: <480106.c3757728106@nixpkgs.nixlore.dev>
-In-Reply-To: <480106@nixpkgs.nixlore.dev>
-References: <480106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add chrjabs to some packages
+Date: Fri, 16 Jan 2026 01:55:57 +0000
+Message-ID: <480315.r3668394104@nixpkgs.nixlore.dev>
+In-Reply-To: <480315@nixpkgs.nixlore.dev>
+References: <480315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480106#issuecomment-3757728106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480315#pullrequestreview-3668394104
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it would be really nice if all maintainers can merge such small changes, possibly guarded by number of rebuilds
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
