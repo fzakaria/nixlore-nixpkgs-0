@@ -1,19 +1,15 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Fri, 16 Jan 2026 07:52:07 +0000
-Message-ID: <475836.c3758626812@nixpkgs.nixlore.dev>
-In-Reply-To: <475836@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] coreutils: fix binlore synthesis when selinuxSupport is false
+Date: Fri, 16 Jan 2026 10:07:09 +0000
+Message-ID: <475826.c3759199806@nixpkgs.nixlore.dev>
+In-Reply-To: <475826@nixpkgs.nixlore.dev>
+References: <475826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#issuecomment-3758626812
-X-GitHub-Login: eliasvasylenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475826#issuecomment-3759199806
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The semantics of importcredential are quite different, it doesn't take a path it just takes a name (or glob, but we don't want that in the common case that we're configuring a single secret.) It then looks up the cred under well-known search paths.
-
-Which is fine, but doesn't serve the 99% use-case imo of LoadCredential, where a nixos user just wants to pass a secret from some file under their control, without having to read any systemd docs, or even be aware that systems creds are used under the covers.
-
-Even for nixos tests it won't work without rewriting them.
+looks like it has been fixed
