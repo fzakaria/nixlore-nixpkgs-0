@@ -1,12 +1,12 @@
 From: "n" <54501296+2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add standard-imghdr to ocrfeeder dependencies
-Date: Fri, 16 Jan 2026 18:20:22 +0000
-Message-ID: <480775.patch.ab20112d2436@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixpkgs/ocrfeeder: Add standard-imghdr to ocrfeeder dependencies
+Date: Fri, 16 Jan 2026 18:20:23 +0000
+Message-ID: <480775.patch.e8d4226272db@nixpkgs.nixlore.dev>
 In-Reply-To: <480775@nixpkgs.nixlore.dev>
 References: <480775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480775/commits/ab20112d2436940ef221bddf8f1041530ca94e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480775/commits/e8d4226272db1eb2608e61ca61f78ef20a182c18
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
