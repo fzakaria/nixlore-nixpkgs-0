@@ -1,27 +1,15 @@
-From: "Nanamiiiii" <Nanamiiiii@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcardgen: init at v0.10.0
-Date: Fri, 16 Jan 2026 05:29:52 +0000
-Message-ID: <480053.rc2696996994@nixpkgs.nixlore.dev>
-In-Reply-To: <480053.rc2696899268@nixpkgs.nixlore.dev>
-References: <480053@nixpkgs.nixlore.dev> <480053.rc2696899268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] speed-dreams: 2.3.0-r8786 -> 2.4.2
+Date: Fri, 16 Jan 2026 06:02:04 +0000
+Message-ID: <479933.c3758321499@nixpkgs.nixlore.dev>
+In-Reply-To: <479933@nixpkgs.nixlore.dev>
+References: <479933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480053#discussion_r2696996994
-X-GitHub-Login: Nanamiiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479933#issuecomment-3758321499
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tc/tcardgen/package.nix b/pkgs/by-name/tc/tcardgen/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  vendorHash = "sha256-X39L1jDlgdwMALzsVIUBocqxvamrb+M5FZkDCkI5XCc=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  doInstallCheck = true;
-
-removed.
+Can this be moved to pkgs/by-name while you're modernizing it?
