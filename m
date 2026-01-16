@@ -1,87 +1,17 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirv-tools: Enable & run tests
-Date: Fri, 16 Jan 2026 23:05:43 +0000
-Message-ID: <480841.patch.5b0ee6636443@nixpkgs.nixlore.dev>
-In-Reply-To: <480841@nixpkgs.nixlore.dev>
-References: <480841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.42-47 -> 2.42-50, fixes CVE-2026-0915, CVE-2026-0861
+Date: Fri, 16 Jan 2026 23:08:09 +0000
+Message-ID: <480822.c3762175050@nixpkgs.nixlore.dev>
+In-Reply-To: <480822@nixpkgs.nixlore.dev>
+References: <480822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480841/commits/5b0ee66364437e855acd3f6bdf6ab0586b18f392
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480822#issuecomment-3762175050
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirv-tools/package.nix | 34 +++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+Seems good -- is there any particular way you test changes to fundamental packages like this, or just let it rip on Hydra?
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index 241551253cc3..9752e21df8c2 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -2,11 +2,23 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  abseil-cpp,
-   cmake,
-+  ctestCheckHook,
-+  gtest,
-   python3,
-+  re2,
-   spirv-headers,
- }:
- 
-+let
-+  effcee-src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "effcee";
-+    rev = "910ed15722d5d05c9d71ecf36c1a22243cb79b02";
-+    hash = "sha256-l6MbPrPHqpeov4QSO/rmIuPcFqnlLJ5kTusNqZM5mFM=";
-+  };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-tools";
-   version = "1.4.357.0";
-@@ -27,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # description
-   ++ lib.optional stdenv.hostPlatform.isStatic ./no-shared-libs.patch;
- 
-+  # Can't pass this location via flags
-+  postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
-+    ln -vs ${effcee-src} external/effcee
-+  '';
-+
-   outputs = [
-     "out"
-     "lib"
-@@ -38,11 +55,28 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-   ];
- 
-+  nativeCheckInputs = [
-+    ctestCheckHook
-+  ];
-+
-   cmakeFlags = [
-     "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers}"
-     # Avoid blanket -Werror to evade build failures on less
-     # tested compilers.
-     "-DSPIRV_WERROR=OFF"
-+    (lib.cmakeBool "SPIRV_SKIP_TESTS" (!finalAttrs.finalPackage.doCheck))
-+  ]
-+  ++ lib.optionals finalAttrs.finalPackage.doCheck [
-+    (lib.cmakeFeature "absl_SOURCE_DIR" "${abseil-cpp.src}")
-+    (lib.cmakeFeature "GMOCK_DIR" "${gtest.src}")
-+    (lib.cmakeFeature "RE2_SOURCE_DIR" "${re2.src}")
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  disabledTests = lib.optionals (!stdenv.hostPlatform.isLittleEndian) [
-+    # Likely fixed by https://github.com/KhronosGroup/SPIRV-Tools/pull/5302
-+    "spirv-tools-test_spirv_unit_test_tools_objdump"
-   ];
- 
-   meta = {
+EDIT: Would this close #480802 entirely?
