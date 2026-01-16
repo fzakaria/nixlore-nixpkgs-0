@@ -1,28 +1,17 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
-Date: Fri, 16 Jan 2026 10:00:42 +0000
-Message-ID: <471712.c3759164632@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 10:07:04 +0000
+Message-ID: <471712.c3759199384@nixpkgs.nixlore.dev>
 In-Reply-To: <471712@nixpkgs.nixlore.dev>
 References: <471712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3759164632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3759199384
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471712`
-Commit: `2c326cb69a706e97de0c9954bf1e2a1199fa5475`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- librelane
-- librelane.dist
+I applied your suggestions, @GaetanLepage, thanks for reviewing!
+Is there anything left before being ready to merge?
+(Smoke test still passes.)
