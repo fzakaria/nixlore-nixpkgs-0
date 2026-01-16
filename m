@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazelisk: 1.27.0 -> 1.28.0
-Date: Fri, 16 Jan 2026 21:21:58 +0000
-Message-ID: <480557.merged.1768598518@nixpkgs.nixlore.dev>
-In-Reply-To: <480557@nixpkgs.nixlore.dev>
-References: <480557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.airos: 0.6.1 -> 0.6.2
+Date: Fri, 16 Jan 2026 21:23:06 +0000
+Message-ID: <480777.merged.1768598586@nixpkgs.nixlore.dev>
+In-Reply-To: <480777@nixpkgs.nixlore.dev>
+References: <480777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480557
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c22d761d6cccdd3ba376d6e68c36384cc7c329a4.
+Merged into master as e713760456c59bed8e57cd04262bc0cd6168387b.
