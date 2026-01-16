@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] haskellPackages: stackage LTS 24.26 -> LTS 24.27
-Date: Fri, 16 Jan 2026 11:46:44 +0000
-Message-ID: <478767.c3759676813@nixpkgs.nixlore.dev>
-In-Reply-To: <478767@nixpkgs.nixlore.dev>
-References: <478767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uutils-{tar,login,hostname}: init
+Date: Fri, 16 Jan 2026 12:51:57 +0000
+Message-ID: <478872.r3670735981@nixpkgs.nixlore.dev>
+In-Reply-To: <478872@nixpkgs.nixlore.dev>
+References: <478872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767#issuecomment-3759676813
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872#pullrequestreview-3670735981
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for yesod-static: https://github.com/yesodweb/yesod/pull/1898
+Can you add `meta.mainProgram` (where applicable) please?
+Also, consider adding
+```nix
+nativeInstallCheckInputs = [
+  versionCheckHook
+];
+doInstallCheck = true;
+```
+where applicable.
