@@ -1,24 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
-Date: Fri, 16 Jan 2026 21:39:26 +0000
-Message-ID: <479902.rc2700048746@nixpkgs.nixlore.dev>
-In-Reply-To: <479902.rc2691470613@nixpkgs.nixlore.dev>
-References: <479902@nixpkgs.nixlore.dev> <479902.rc2691470613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpp: fix build with GCC 15
+Date: Fri, 16 Jan 2026 23:06:24 +0000
+Message-ID: <479794.c3762170815@nixpkgs.nixlore.dev>
+In-Reply-To: <479794@nixpkgs.nixlore.dev>
+References: <479794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2700048746
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479794#issuecomment-3762170815
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -38,7 +38,9 @@ let
->                enableExecutableProfiling = enableProfiling;
->              };
->              buildProxy = lib.getExe' iserv-proxy.build "iserv-proxy";
-> -            hostProxy = lib.getExe' (overrides iserv-proxy.host) "iserv-proxy-interpreter";
-> +            hostProxy = lib.getExe' (overrides iserv-proxy.host) (
-> +              "iserv-proxy-interpreter" + lib.optionalString stdenv.hostPlatform.isWindows ".exe"
-
-Oooooh that's much better
+On further testing this was actually caused by #475479, the package builds fine as-is with `.override {stdenv = gcc14Stdenv;}`.
