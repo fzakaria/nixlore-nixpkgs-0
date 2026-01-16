@@ -1,60 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cowburrs" <cowburrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.streamlit: migrate to finalAttrs
-Date: Fri, 16 Jan 2026 01:50:56 +0000
-Message-ID: <480558.patch.232a75b8c582@nixpkgs.nixlore.dev>
-In-Reply-To: <480558@nixpkgs.nixlore.dev>
-References: <480558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exo-2: init at 1.1
+Date: Fri, 16 Jan 2026 02:00:13 +0000
+Message-ID: <480559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480558/commits/232a75b8c582297a426d062c7462d753da34022e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480559
+X-GitHub-Login: cowburrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/streamlit/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+exo 2 is a derivative google font of the original exo font. It is used in applications like osu-lazer. Its a modern stylish sleek sans serif font.
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index f61467d882d3..a59295d5d6fb 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -25,19 +25,17 @@
-   watchdog,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "streamlit";
-   version = "1.53.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-ARQRbTRYny5lK/Ssc1o6ymmAfmWfkvmcmOe2INAAg48=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   pythonRelaxDeps = [ "packaging" ];
- 
-@@ -74,7 +72,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://streamlit.io/";
--    changelog = "https://github.com/streamlit/streamlit/releases/tag/${version}";
-+    changelog = "https://github.com/streamlit/streamlit/releases/tag/${finalAttrs.version}";
-     description = "Fastest way to build custom ML tools";
-     mainProgram = "streamlit";
-     maintainers = with lib.maintainers; [
-@@ -83,4 +81,4 @@ buildPythonPackage rec {
-     ];
-     license = lib.licenses.asl20;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480559
+base-commit: cfed934d43b9a4b51c26bce43aaf1183033524d7
