@@ -1,24 +1,29 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_10.vmr: fix eval for non-gnu linux
-Date: Fri, 16 Jan 2026 17:26:23 +0000
-Message-ID: <480143.rc2699359281@nixpkgs.nixlore.dev>
-In-Reply-To: <480143.rc2699348510@nixpkgs.nixlore.dev>
-References: <480143@nixpkgs.nixlore.dev> <480143.rc2699348510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
+Date: Fri, 16 Jan 2026 17:33:55 +0000
+Message-ID: <480395.rc2699390926@nixpkgs.nixlore.dev>
+In-Reply-To: <480395.rc2696652398@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev> <480395.rc2696652398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480143#discussion_r2699359281
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2699390926
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-> @@ -384,7 +384,9 @@ stdenv.mkDerivation {
->  
->    # https://github.com/NixOS/nixpkgs/issues/38991
->    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-> -  LOCALE_ARCHIVE = lib.optionalString isLinux "${glibcLocales}/lib/locale/locale-archive";
-> +  LOCALE_ARCHIVE = lib.optionalString (
-> +    isLinux && stdenv.hostPlatform.isGnu
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -96,7 +163,9 @@ jobs:
+>        - name: Check out the PR at merged and target commits
+>          uses: ./.github/actions/checkout
+>          with:
+> -          merged-as-untrusted-at: ${{ inputs.mergedSha }}
+> +          # For versioned evals, use the specific commit that touched ci/pinned.json
+> +          # For non-versioned eval, use the merged commit as usual
+> +          merged-as-untrusted-at: ${{ matrix.version && needs.versions.outputs.ciPinBumpCommit || inputs.mergedSha }}
 
-I see a couple of other packages that just check != null.
+Trying to address it at https://github.com/NixOS/nixpkgs/pull/480395/commits/176095b532cb2fc2b7fa8da05711d08111611b18 (which we can squash later)
+
+The goal here is:
+1. start with the base commit
+2. cherry pick the pinned.json bump
