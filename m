@@ -1,30 +1,26 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mihomo-tui: init at 0.2.2
-Date: Fri, 16 Jan 2026 06:19:13 +0000
-Message-ID: <480592.rc2697138136@nixpkgs.nixlore.dev>
-In-Reply-To: <480592.patch.f4482bbc8fdb@nixpkgs.nixlore.dev>
-References: <480592@nixpkgs.nixlore.dev> <480592.patch.f4482bbc8fdb@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 06:19:14 +0000
+Message-ID: <480592.r3669113608@nixpkgs.nixlore.dev>
+In-Reply-To: <480592@nixpkgs.nixlore.dev>
+References: <480592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480592#discussion_r2697138136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480592#pullrequestreview-3669113608
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mihomo-tui/package.nix b/pkgs/by-name/mi/mihomo-tui/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A simple TUI dashboard for monitoring and managing Mihomo via its REST API";
-> +    homepage = "https://github.com/potoo0/mihomo-tui";
-> +    changelog = "https://github.com/potoo0/mihomo-tui/blob/${src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      Oops418
+## Pull request overview
 
-Maintainer handle 'Oops418' appears inconsistent with nixpkgs convention. Maintainer handles in nixpkgs typically use lowercase letters with hyphens (e.g., 'oops418' or similar). Verify that this handle exists in maintainers/maintainer-list.nix and matches the expected format.
-```suggestion
-      oops418
-```
+This PR introduces a new package `mihomo-tui` version 0.2.2 to nixpkgs. Mihomo TUI is a terminal user interface client for monitoring and managing Mihomo via its REST API, built using Rust.
+
+**Changes:**
+- Adds a new Rust package definition for mihomo-tui
+- Configures the build with cargo hash, build flags, and tokio_unstable compilation flag
+- Includes package metadata with description, homepage, changelog, license, and maintainer information
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
