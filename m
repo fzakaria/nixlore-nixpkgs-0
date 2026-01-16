@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jetbrains.jdk: fix fallback to default X11 cursor
-Date: Fri, 16 Jan 2026 20:58:19 +0000
-Message-ID: <480793.merged.1768597099@nixpkgs.nixlore.dev>
-In-Reply-To: <480793@nixpkgs.nixlore.dev>
-References: <480793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-workflows: 1.19.0 -> 1.20.0
+Date: Fri, 16 Jan 2026 21:00:33 +0000
+Message-ID: <480735.merged.1768597233@nixpkgs.nixlore.dev>
+In-Reply-To: <480735@nixpkgs.nixlore.dev>
+References: <480735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480793
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480735
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 7be56c4137bde4beb3a4ad526915ff9afe2d4dbf.
+Merged into master as 60e3f5bae7441dd6735375c3e1771e7e80d10d00.
