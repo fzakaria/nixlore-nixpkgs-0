@@ -1,25 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bruno: nixpkgs version looks different compared to downloaded appimage
-Date: Fri, 16 Jan 2026 18:28:15 +0000
-Message-ID: <479819.c3761281403@nixpkgs.nixlore.dev>
-In-Reply-To: <479819@nixpkgs.nixlore.dev>
-References: <479819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: fix loading of spatialite extension
+Date: Fri, 16 Jan 2026 19:14:49 +0000
+Message-ID: <479646.r3672349078@nixpkgs.nixlore.dev>
+In-Reply-To: <479646@nixpkgs.nixlore.dev>
+References: <479646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479819#issuecomment-3761281403
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479646#pullrequestreview-3672349078
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found 2 more difference: a button to change appearance ("paint icon") and promotion of the paid version.
+Approved.
 
-Source built:
+Looks good! Thanks for fixing that.
 
-https://github.com/user-attachments/assets/1f0773f4-ed38-4ddd-ba30-05f4f6cadba7
-
-AppImage:
-
-https://github.com/user-attachments/assets/13fbb83b-3564-4d03-834f-83f1c5ed0990
-
-If this all of these differences are intentional by them, we may want to add a `bruno-bin` package into nixpkgs that just wraps the AppImage.
+Reviewed-by: autra <autra@users.noreply.github.com>
