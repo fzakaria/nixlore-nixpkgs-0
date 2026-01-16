@@ -1,26 +1,60 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "jiezhuzzz" <jiezhuzzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo-tui: init at 0.2.2
-Date: Fri, 16 Jan 2026 06:19:14 +0000
-Message-ID: <480592.r3669113608@nixpkgs.nixlore.dev>
-In-Reply-To: <480592@nixpkgs.nixlore.dev>
-References: <480592@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_prek_0.2.20_=E2=86=92_0.2.28?=
+Date: Fri, 16 Jan 2026 06:19:31 +0000
+Message-ID: <480609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480592#pullrequestreview-3669113608
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480609
+X-GitHub-Login: jiezhuzzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+### Nixpkgs version
 
-This PR introduces a new package `mihomo-tui` version 0.2.2 to nixpkgs. Mihomo TUI is a terminal user interface client for monitoring and managing Mihomo via its REST API, built using Rust.
+- Unstable (26.05)
 
-**Changes:**
-- Adds a new Rust package definition for mihomo-tui
-- Configures the build with cargo hash, build flags, and tokio_unstable compilation flag
-- Includes package metadata with description, homepage, changelog, license, and maintainer information
+### Package name
+
+prek
+
+### Upstream version
+
+0.2.28
+
+### Nixpkgs version
+
+0.2.20
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480609
