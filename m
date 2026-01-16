@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] element-desktop: use electron-builder, update to electron_39, update license
-Date: Fri, 16 Jan 2026 10:37:24 +0000
-Message-ID: <474644.merged.1768559844@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 10:38:09 +0000
+Message-ID: <474644.c3759367514@nixpkgs.nixlore.dev>
 In-Reply-To: <474644@nixpkgs.nixlore.dev>
 References: <474644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474644
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474644#issuecomment-3759367514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65987e9751c9588247976e01ad4c76033506d0a3.
+Successfully created backport PR for `release-25.11`:
+- #480659
