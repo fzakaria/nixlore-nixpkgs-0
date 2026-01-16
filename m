@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-12-30 -> 0-unstable-2026-01-11
-Date: Fri, 16 Jan 2026 23:26:44 +0000
-Message-ID: <480612.c3762205877@nixpkgs.nixlore.dev>
-In-Reply-To: <480612@nixpkgs.nixlore.dev>
-References: <480612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add disable-hooks and enable-hooks options
+Date: Fri, 16 Jan 2026 23:28:59 +0000
+Message-ID: <480839.rc2700320461@nixpkgs.nixlore.dev>
+In-Reply-To: <480839.patch.0420b1de9dff@nixpkgs.nixlore.dev>
+References: <480839@nixpkgs.nixlore.dev> <480839.patch.0420b1de9dff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480612#issuecomment-3762205877
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480839#discussion_r2700320461
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qubitnano wants to merge this PR.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -120,6 +120,26 @@
+>  
+>          package = lib.mkPackageOption pkgs "nvidia-container-toolkit" { };
+>  
+> +        disable-hooks = lib.mkOption {
+> +          type = lib.types.listOf lib.types.str;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: qubitnano is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Why not nonEmptyStr? Same comment for `enable-hooks`.
