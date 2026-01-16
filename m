@@ -1,27 +1,27 @@
 From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pixinsight: rewrite
-Date: Fri, 16 Jan 2026 14:29:26 +0000
-Message-ID: <480103.rc2698729042@nixpkgs.nixlore.dev>
-In-Reply-To: <480103.rc2698710523@nixpkgs.nixlore.dev>
-References: <480103@nixpkgs.nixlore.dev> <480103.rc2698710523@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 14:33:39 +0000
+Message-ID: <480103.rc2698744155@nixpkgs.nixlore.dev>
+In-Reply-To: <480103.rc2698712958@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev> <480103.rc2698712958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#discussion_r2698729042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#discussion_r2698744155
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
-> @@ -1,176 +1,181 @@
+> diff --git a/pkgs/by-name/pi/pixinsight/default.nix b/pkgs/by-name/pi/pixinsight/default.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> +    export LD_LIBRARY_PATH=${libtensorflow-gpu}/lib
-> +    export XLA_FLAGS=--xla_gpu_cuda_data_dir=${cudaPackages.cudatoolkit}
-> +  '';
-> +
-> +  runScript = "/opt/${appname}/bin/${appname}.sh";
-> +
-> +  # Override final package `pixinsight`, while preventing recursion in `passthru`
-> +  overridePkg =
+> +    license = lib.licenses.unfree;
+> +    maintainers = with lib.maintainers; [
+> +      sheepforce
+> +      kulczwoj
+> +    ];
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    hydraPlatforms = [ ];
 
-No, forget about my comment actually. Should have looked at the actual file instead of the large diff. If makes sense like this :smile:
+This has been added here https://github.com/NixOS/nixpkgs/pull/190511 due to issues with nixpkgs-review.
