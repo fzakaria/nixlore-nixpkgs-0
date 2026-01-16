@@ -1,15 +1,24 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: archivers: replace with archives
-Date: Fri, 16 Jan 2026 00:52:00 +0000
-Message-ID: <480530.c3757561810@nixpkgs.nixlore.dev>
-In-Reply-To: <480530@nixpkgs.nixlore.dev>
-References: <480530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixVersions.nix_2_33: init
+Date: Fri, 16 Jan 2026 00:54:51 +0000
+Message-ID: <480542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480530#issuecomment-3757561810
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. I remember trying that one but I don't remember why I decided to remove it from my config. I will try it out again, if it works differently then I will just remove this package from nixpkgs since it will confuse people if it's the same name but works differently.
+Bot-based backport to `release-25.11`, triggered by a label in #471463.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480542
+base-commit: 81a21593008b0e40a8828bda82a3d7b751517c5e
