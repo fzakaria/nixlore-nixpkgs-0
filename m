@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flynt: 1.0.1 -> 1.0.6
-Date: Fri, 16 Jan 2026 07:13:57 +0000
-Message-ID: <480035.c3758507486@nixpkgs.nixlore.dev>
-In-Reply-To: <480035@nixpkgs.nixlore.dev>
-References: <480035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.12.0 -> 24.13.0
+Date: Fri, 16 Jan 2026 07:14:40 +0000
+Message-ID: <479699.c3758509253@nixpkgs.nixlore.dev>
+In-Reply-To: <479699@nixpkgs.nixlore.dev>
+References: <479699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480035#issuecomment-3758507486
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479699#issuecomment-3758509253
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480035`
-Commit: `e9369cf79af35de8459f6c9d38b8b00860183fc4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.flynt
-- python313Packages.flynt.dist
-- python314Packages.flynt
-- python314Packages.flynt.dist
+Passed on the second try, so it's OK I guess.
