@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grummage: init at 2.0.0
-Date: Thu, 15 Jan 2026 05:44:32 +0000
-Message-ID: <470556.c3752994458@nixpkgs.nixlore.dev>
-In-Reply-To: <470556@nixpkgs.nixlore.dev>
-References: <470556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows: 0-unstable-2025-12-07 -> 0-unstable-2026-01-11
+Date: Fri, 16 Jan 2026 04:19:23 +0000
+Message-ID: <470648.c3758069838@nixpkgs.nixlore.dev>
+In-Reply-To: <470648@nixpkgs.nixlore.dev>
+References: <470648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470556#issuecomment-3752994458
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470648#issuecomment-3758069838
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #480257
+@NixOS/nixpkgs-merge-bot merge
