@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.269.0 -> 0.270.0
-Date: Fri, 16 Jan 2026 15:49:39 +0000
-Message-ID: <480698.merged.1768578579@nixpkgs.nixlore.dev>
-In-Reply-To: <480698@nixpkgs.nixlore.dev>
-References: <480698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] coconutbattery: 4.0.4,166 -> 4.2.0,192
+Date: Fri, 16 Jan 2026 15:50:19 +0000
+Message-ID: <480734.merged.1768578619@nixpkgs.nixlore.dev>
+In-Reply-To: <480734@nixpkgs.nixlore.dev>
+References: <480734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480734
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d48f6f60b144e83fe963d755714ab0c10ede96e0.
+Merged into release-25.11 as 55585c0e80f3f105d455c26847123c69a48616f9.
