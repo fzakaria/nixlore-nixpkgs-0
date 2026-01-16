@@ -1,87 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.bambi: 0.16.0 -> 0.17.2
-Date: Fri, 16 Jan 2026 15:24:46 +0000
-Message-ID: <480728.patch.fe72e206206d@nixpkgs.nixlore.dev>
-In-Reply-To: <480728@nixpkgs.nixlore.dev>
-References: <480728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] flexoptix-app: 5.54.0-latest -> 5.57.0-latest
+Date: Fri, 16 Jan 2026 15:26:08 +0000
+Message-ID: <480729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/fe72e206206df3a5ba69999230ec22467498a004
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bambinos/bambi/compare/0.16.0...0.17.2
+Bot-based backport to `release-25.11`, triggered by a label in #474539.
 
-Changelog: https://github.com/bambinos/bambi/releases/tag/0.17.2
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../python-modules/bambi/default.nix          | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
-index 8a947ff6ce9d..238901ec4cde 100644
---- a/pkgs/development/python-modules/bambi/default.nix
-+++ b/pkgs/development/python-modules/bambi/default.nix
-@@ -9,11 +9,13 @@
-   setuptools-scm,
- 
-   # dependencies
--  arviz,
-+  arviz-plots,
-   formulae,
-   graphviz,
-+  matplotlib,
-   pandas,
-   pymc,
-+  sparse,
- 
-   # tests
-   blackjax,
-@@ -22,16 +24,16 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bambi";
--  version = "0.16.0";
-+  version = "0.17.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bambinos";
-     repo = "bambi";
--    tag = version;
--    hash = "sha256-EKcURfC4IpLGzr5ibzVlUnRHIhwPP+kYYusW9Mk8R/s=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Vjv62cYDIuTLE7MxRt4Havy7DMOiMTyIixbs4LGFGGs=";
-   };
- 
-   build-system = [
-@@ -40,11 +42,13 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    arviz
-+    arviz-plots
-     formulae
-     graphviz
-+    matplotlib
-     pandas
-     pymc
-+    sparse
-   ];
- 
-   optional-dependencies = {
-@@ -124,8 +128,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "High-level Bayesian model-building interface";
-     homepage = "https://bambinos.github.io/bambi";
--    changelog = "https://github.com/bambinos/bambi/releases/tag/${src.tag}";
-+    changelog = "https://github.com/bambinos/bambi/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/480729
+base-commit: 66ff6f6e3f012edb616e2d756cabc56389966e03
