@@ -1,19 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.usort: 1.1.1 -> 1.2.0
-Date: Fri, 16 Jan 2026 20:46:21 +0000
-Message-ID: <480805.r3672674049@nixpkgs.nixlore.dev>
-In-Reply-To: <480805@nixpkgs.nixlore.dev>
-References: <480805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trufflehog: 3.92.4 -> 3.92.5
+Date: Fri, 16 Jan 2026 20:51:16 +0000
+Message-ID: <480785.c3761770601@nixpkgs.nixlore.dev>
+In-Reply-To: <480785@nixpkgs.nixlore.dev>
+References: <480785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480805#pullrequestreview-3672674049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480785#issuecomment-3761770601
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 480785`
+Commit: `0199e20d668525852427dc4022e8753df67de016`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog
