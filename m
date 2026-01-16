@@ -1,57 +1,56 @@
-From: "chordtoll" <chordtoll@users.noreply.github.com>
+From: "chordtoll" <git@chordtoll.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.pyml: patch to remove deprecated header
-Date: Fri, 16 Jan 2026 22:54:50 +0000
-Message-ID: <480840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.pyml: patch to remove unused header
+Date: Fri, 16 Jan 2026 22:54:51 +0000
+Message-ID: <480840.patch.cd6322d8c1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <480840@nixpkgs.nixlore.dev>
+References: <480840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480840/commits/cd6322d8c1e3ea815583e226dcfa562c8f18424f
 X-GitHub-Login: chordtoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stdcompat changes in #480830 break this package, since stdcompat.h is no longer present. Add a patch to remove the import, and this and all dependent packages build successfully.
-
-Also updating the source hash, since the upstream appears to have changed it again. Looks like we're still waiting on a response at https://github.com/ocamllibs/pyml/issues/112, so just bumping the hash again for now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/ocaml-modules/pyml/default.nix       |  6 +++++-
+ .../ocaml-modules/pyml/remove-stdcompat.patch         | 11 +++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/ocaml-modules/pyml/remove-stdcompat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480840
-base-commit: 606039ad9da21b003e95b3fd6a8c669d8a50ee9e
+diff --git a/pkgs/development/ocaml-modules/pyml/default.nix b/pkgs/development/ocaml-modules/pyml/default.nix
+index 8f5553ffa59e..23396eb6b437 100644
+--- a/pkgs/development/ocaml-modules/pyml/default.nix
++++ b/pkgs/development/ocaml-modules/pyml/default.nix
+@@ -15,9 +15,13 @@ buildDunePackage rec {
+     owner = "ocamllibs";
+     repo = "pyml";
+     tag = version;
+-    hash = "sha256-WPtmj9EEs7P72OXWJg1syIrbLuh7u4V4W4nyozXmSa0=";
++    hash = "sha256-0Yy5T/S3Npwt0XJmEsdXGg5AXYi9vV9UG9nMSzz/CEc=";
+   };
+ 
++  patches = [
++    ./remove-stdcompat.patch
++  ];
++
+   buildInputs = [
+     utop
+   ];
+diff --git a/pkgs/development/ocaml-modules/pyml/remove-stdcompat.patch b/pkgs/development/ocaml-modules/pyml/remove-stdcompat.patch
+new file mode 100644
+index 000000000000..5d8bdb739f59
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pyml/remove-stdcompat.patch
+@@ -0,0 +1,11 @@
++diff --git a/pyml_stubs.c b/pyml_stubs.c
++index 40e3481..e7826f1 100644
++--- a/pyml_stubs.c
+++++ b/pyml_stubs.c
++@@ -11,7 +11,6 @@
++ #include <stdio.h>
++ #include <stdlib.h>
++ #include <errno.h>
++-#include <stdcompat.h>
++ #include <assert.h>
++ #include "pyml_stubs.h"
