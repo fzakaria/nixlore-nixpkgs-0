@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rauc: 1.15 -> 1.15.1
-Date: Fri, 16 Jan 2026 03:10:53 +0000
-Message-ID: <480571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rauc: 1.15 -> 1.15.1
+Date: Fri, 16 Jan 2026 03:10:54 +0000
+Message-ID: <480571.patch.24914e74f253@nixpkgs.nixlore.dev>
+In-Reply-To: <480571@nixpkgs.nixlore.dev>
+References: <480571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480571/commits/24914e74f253b95726db6dfda22db6b7ada693b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477840.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4d81a6d116acd7460a6b20e2b2b63a54a48ae037)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480571
-base-commit: cbf8c191891caa7baf4958423e076c9ca53a3292
+ pkgs/by-name/ra/rauc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rauc/package.nix b/pkgs/by-name/ra/rauc/package.nix
+index b16bbcf2b63f..7116fc3791f5 100644
+--- a/pkgs/by-name/ra/rauc/package.nix
++++ b/pkgs/by-name/ra/rauc/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rauc";
+-  version = "1.15";
++  version = "1.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rauc";
+     repo = "rauc";
+     rev = "v${version}";
+-    sha256 = "sha256-TnOpWLJREbx707W3W2w1WkMQoV6R2A5+jA4hGIT8V9E=";
++    sha256 = "sha256-aGJj1Vm1gznZBnoGkfbJlhGAUrP5JAMgEL8L+8UL9LY=";
+   };
+ 
+   enableParallelBuilding = true;
