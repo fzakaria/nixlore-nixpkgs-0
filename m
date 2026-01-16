@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add chrjabs to some packages
-Date: Fri, 16 Jan 2026 01:48:19 +0000
-Message-ID: <480315.r3668381879@nixpkgs.nixlore.dev>
-In-Reply-To: <480315@nixpkgs.nixlore.dev>
-References: <480315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.40.0 -> 1.40.1
+Date: Fri, 16 Jan 2026 01:48:22 +0000
+Message-ID: <480526.merged.1768528102@nixpkgs.nixlore.dev>
+In-Reply-To: <480526@nixpkgs.nixlore.dev>
+References: <480526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480315#pullrequestreview-3668381879
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into master as b588a6857448993a8746bd8f758afd07414a528b.
