@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] go_1_24: 1.24.11 -> 1.24.12
-Date: Fri, 16 Jan 2026 07:37:34 +0000
-Message-ID: <480620.merged.1768549054@nixpkgs.nixlore.dev>
-In-Reply-To: <480620@nixpkgs.nixlore.dev>
-References: <480620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: 2.20.0 -> 2.22.0
+Date: Fri, 16 Jan 2026 07:39:24 +0000
+Message-ID: <480596.c3758591116@nixpkgs.nixlore.dev>
+In-Reply-To: <480596@nixpkgs.nixlore.dev>
+References: <480596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480620
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480596#issuecomment-3758591116
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3ff30fe1dec915f95d21654b56eb9cbdedcc5748.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480596`
+Commit: `1bfdf475c71f6bcc7b1061aa728d99df9f13ff4d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wowup-cf
