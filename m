@@ -1,19 +1,17 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlx42: 2.4.1 -> 2.4.2
-Date: Fri, 16 Jan 2026 02:18:43 +0000
-Message-ID: <480413.r3668455936@nixpkgs.nixlore.dev>
-In-Reply-To: <480413@nixpkgs.nixlore.dev>
-References: <480413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logdy: use finalAttrs
+Date: Fri, 16 Jan 2026 02:18:58 +0000
+Message-ID: <480508.r3668456846@nixpkgs.nixlore.dev>
+In-Reply-To: <480508@nixpkgs.nixlore.dev>
+References: <480508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480413#pullrequestreview-3668455936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480508#pullrequestreview-3668456846
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
 
 Reviewed-by: qweered <qweered@users.noreply.github.com>
