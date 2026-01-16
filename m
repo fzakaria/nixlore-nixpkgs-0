@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-16
-Date: Fri, 16 Jan 2026 17:02:42 +0000
-Message-ID: <480748.rc2699286347@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jan 2026 17:03:00 +0000
+Message-ID: <480748.rc2699287256@nixpkgs.nixlore.dev>
 In-Reply-To: <480748.rc2699272838@nixpkgs.nixlore.dev>
 References: <480748@nixpkgs.nixlore.dev> <480748.rc2699272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480748#discussion_r2699286347
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480748#discussion_r2699287256
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-6iA/C0dzbLPkEDbdEs8oAnVfG6W+L8/dYyjTuO5euOw=";
 > +    rev = "75f6f7276fadf306597c2d2b4e264335fa0937cf";
 
-It's based on the commit of the plugin itself.
+Ah, yes. I see [how this is done](https://github.com/NixOS/nixpkgs/blob/c32d8f7fadb382efa9e2e778f8dd4111e8ebd244/pkgs/by-name/ya/yazi/plugins/update.py#L102-L104).
