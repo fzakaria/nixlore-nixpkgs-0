@@ -1,41 +1,35 @@
-From: "jamesbrink" <jamesbrink@users.noreply.github.com>
+From: "James Brink" <brink.james@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mcp-deadmansnitch: init at 1.0.1
-Date: Fri, 16 Jan 2026 16:38:52 +0000
-Message-ID: <480749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jamesbrink
+Date: Fri, 16 Jan 2026 16:38:53 +0000
+Message-ID: <480749.patch.48c6a5d209f4@nixpkgs.nixlore.dev>
+In-Reply-To: <480749@nixpkgs.nixlore.dev>
+References: <480749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480749/commits/48c6a5d209f48ff242d5621ba2c631b1d7d8436c
 X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Add mcp-deadmansnitch, an MCP (Model Context Protocol) server for Dead Man's Snitch cron job monitoring.
-
-- **Version**: 1.0.1
-- **License**: MIT
-- **Homepage**: https://github.com/jamesbrink/mcp-deadmansnitch
-
-### Features
-- Monitor cron jobs and scheduled tasks via Dead Man's Snitch API
-- Integrates with MCP-compatible AI assistants (Claude, etc.)
-- Built on FastMCP framework
-
-## Test plan
-
-- [x] `nix-build -A mcp-deadmansnitch` succeeds
-- [x] Binary runs: `./result/bin/mcp-deadmansnitch` starts MCP server
-- [x] 118 unit tests pass
-- [x] `pythonImportsCheck` passes
-- [x] Code formatted with `nix fmt`
-
-## Notes
-
-- Includes new maintainer entry (jamesbrink) in first commit per contributing guidelines
-- Integration tests disabled as they require `DEADMANSNITCH_API_KEY`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480749
-base-commit: fc676f83681b90c1108e3f7db4f1dc8494251e51
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 68df7f46738a..a64e95776e53 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11748,6 +11748,12 @@
+     github = "james-atkins";
+     githubId = 9221409;
+   };
++  jamesbrink = {
++    name = "James Brink";
++    email = "brink.james@gmail.com";
++    github = "jamesbrink";
++    githubId = 646361;
++  };
+   jamesward = {
+     email = "james@jamesward.com";
+     name = "James Ward";
