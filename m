@@ -1,15 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Fri, 16 Jan 2026 03:08:47 +0000
-Message-ID: <475201.c3757902365@nixpkgs.nixlore.dev>
-In-Reply-To: <475201@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.6.0 -> 0.7.2
+Date: Fri, 16 Jan 2026 17:20:59 +0000
+Message-ID: <475157.r3671910253@nixpkgs.nixlore.dev>
+In-Reply-To: <475157@nixpkgs.nixlore.dev>
+References: <475157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#issuecomment-3757902365
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475157#pullrequestreview-3671910253
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, can we please get this squashed and merged? It would be great to have Davis working again.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
