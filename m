@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: improve package fallbacks
-Date: Fri, 16 Jan 2026 04:19:21 +0000
-Message-ID: <480456.c3758069740@nixpkgs.nixlore.dev>
-In-Reply-To: <480456@nixpkgs.nixlore.dev>
-References: <480456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/pinned:update
+Date: Fri, 16 Jan 2026 04:20:08 +0000
+Message-ID: <480141.c3758071850@nixpkgs.nixlore.dev>
+In-Reply-To: <480141@nixpkgs.nixlore.dev>
+References: <480141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480456#issuecomment-3758069740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480141#issuecomment-3758071850
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Re https://github.com/NixOS/nixpkgs/pull/480141#issuecomment-3754837712
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-480456-to-release-25.11 origin/release-25.11
-cd .worktree/backport-480456-to-release-25.11
-git switch --create backport-480456-to-release-25.11
-git cherry-pick -x 90222ce4d43311f6556eae266766e09c2ea18553 5cb866cd72fe54b4a8e3caaf56a6b75a6c2e4ad2 537368d3cb78bcaab8bf2134c570014fb09e51be cb2ca79bd0ef2c00d5c518c359d8e25bf34f9c28 67d167a0e98951792e9d1b1dab3568e767e1bb15
+
+The failure in `manual-nixpkgs-tests` isn't caused by this PR, but this PR **exposes** a pre-existing issue already present on `master`.
+
+**What it is:**
+The test validates that `doc/manpage-urls.json` contains no broken links, so it necessarily performs live HTTP requests.
+
+**What's broken:**
+The test is already broken on `master`; this usually goes unnoticed because CI has a cached successful build. Bumping the CI-pinned nixpkgs forces a rebuild, which reveals the failure. The same failure reproduces locally (even on `master`) when there is no cache hit, e.g.:
+
 ```
+nix-build doc -A tests
+```
+or
+```
+nix-build ci -A manual-nixpkgs-tests
+```
+
+**Specific error:**
+A network timeout while checking: https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html
+
+This URL is listed in `doc/manpage-urls.json`:
+https://github.com/NixOS/nixpkgs/blob/8807adf8510b34c9ea9e962accfbe057ed735fce/doc/manpage-urls.json#L8
+
+**Broader issue:**
+The test can get out of sync with *its own cached builds*, so unrelated changes can suddenly surface latent failures. This is particularly confusing when the PR itself does not touch `doc/manpage-urls.json`.
+
+**Immediate actions:**
+
+* The test should catch and report unexpected network errors, instead of crashing.
+* CI should probably not run this test as-is; it is inherently flaky and it's already failing on `master`.
+
+**Longer-term consideration:**
+We may want to move this check to `maintainers/scripts` or run it ad-hoc under docs maintenance, rather than as a CI-blocking derivation. That discussion should probably happen in a separate issue with the docs maintainers.
