@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc-qt: 25.07 -> 26.01
-Date: Fri, 16 Jan 2026 19:51:30 +0000
-Message-ID: <480251.merged.1768593090@nixpkgs.nixlore.dev>
-In-Reply-To: <480251@nixpkgs.nixlore.dev>
-References: <480251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.datalad: 1.2.3 -> 1.3.0; fixes, adopt
+Date: Fri, 16 Jan 2026 19:52:25 +0000
+Message-ID: <480476.r3672482593@nixpkgs.nixlore.dev>
+In-Reply-To: <480476@nixpkgs.nixlore.dev>
+References: <480476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480251
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480476#pullrequestreview-3672482593
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea12056d75212c3d64a60e755808631ee37cc997.
+Approved.
+
+Good job. Thanks.
+
+Reviewed-by: renesat <renesat@users.noreply.github.com>
