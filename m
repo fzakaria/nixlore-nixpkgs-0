@@ -1,17 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.8.6 -> 0.8.7
-Date: Fri, 16 Jan 2026 10:18:04 +0000
-Message-ID: <480531.r3670061635@nixpkgs.nixlore.dev>
-In-Reply-To: <480531@nixpkgs.nixlore.dev>
-References: <480531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scribus: 1.7.0 -> 1.7.2
+Date: Fri, 16 Jan 2026 10:25:09 +0000
+Message-ID: <480411.c3759299318@nixpkgs.nixlore.dev>
+In-Reply-To: <480411@nixpkgs.nixlore.dev>
+References: <480411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480531#pullrequestreview-3670061635
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480411#issuecomment-3759299318
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2736
