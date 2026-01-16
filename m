@@ -1,15 +1,25 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] treewide: fix `rec-set-dynamic-attrs`
-Date: Fri, 16 Jan 2026 12:54:36 +0000
-Message-ID: <480096.merged.1768568076@nixpkgs.nixlore.dev>
-In-Reply-To: <480096@nixpkgs.nixlore.dev>
-References: <480096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geojson: fix build for python3.14
+Date: Fri, 16 Jan 2026 12:54:39 +0000
+Message-ID: <480336.rc2698414267@nixpkgs.nixlore.dev>
+In-Reply-To: <480336.rc2694158835@nixpkgs.nixlore.dev>
+References: <480336@nixpkgs.nixlore.dev> <480336.rc2694158835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480096
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480336#discussion_r2698414267
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 66ff6f6e3f012edb616e2d756cabc56389966e03.
+> diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
+> @@ -18,6 +19,14 @@ buildPythonPackage rec {
+>      hash = "sha256-0p8FW9alcWCSdi66wanS/F9IgO714WIRQIXvg3f9op8=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "allow-install-python314";
+> +      url = "https://github.com/jazzband/geojson/pull/240.patch";
+
+It is better indeed! I changed the url.
