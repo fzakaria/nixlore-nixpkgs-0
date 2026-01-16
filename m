@@ -1,11 +1,11 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_haproxy_3.3.0_=E2=86=92_3.3.1?=
-Date: Fri, 16 Jan 2026 23:24:01 +0000
-Message-ID: <480848@nixpkgs.nixlore.dev>
+Subject: Build failure: compiler-rt-libc on x86_64-darwin
+Date: Fri, 16 Jan 2026 23:24:03 +0000
+Message-ID: <480849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480848
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480849
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,87 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 - Unstable (26.05)
 
-### Package name
+### Steps to reproduce
 
-haproxy
+try to build telegram-desktop or materialgram which depend on tg_owt which depend on compiler-rt-libc
 
-### Upstream version
+or build shell-gpt
 
-3.3.1
+### Can Hydra reproduce this build failure?
 
-### Nixpkgs version
+Please select the Hydra Status.
 
-3.3.0
+### Link to Hydra build job
 
-### Changelog
+I don't know how to search on hydra
 
-https://git.haproxy.org/?p=haproxy-3.3.git;a=blob;f=CHANGELOG;h=9d68eb23442e682d82d9ce587acc4d0b1cb38238;hb=9c24c11a6e54ab1c280b43c2756edcb49cf873b1
+### Relevant log output
+
+```console
+RTUbsan.osx.dir/ubsan_type_hash.cpp.o lib/ubsan/CMakeFiles/RTUbsan.osx.dir/ubsan_type_hash_itanium.cpp.o lib/ubsan/CMakeFiles/RTUbsan.osx.dir/ubsan_type_hash_win.cpp.o   && :
+2026-01-16T21:35:48.9614740Z        > Warning: supplying the --target x86_64-apple-macos != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+2026-01-16T21:35:48.9617740Z        > ld: warning: changing Mac Catalyst minOS version from 13.1 to 17.0
+2026-01-16T21:35:48.9618700Z        > ld: -sdk_version may not be used for zippered binaries
+2026-01-16T21:35:48.9619800Z        > clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+2026-01-16T21:35:48.9620870Z        > ninja: build stopped: subcommand failed.
+2026-01-16T21:35:48.9621480Z        For full logs, run:
+2026-01-16T21:35:48.9622350Z          nix log /nix/store/fcbmzh97v6baypqn7bj8vx1b3d0pdrv3-compiler-rt-libc-19.1.7.drv
+2026-01-16T21:35:48.9624290Z error: Cannot build '/nix/store/wy31wk4drwabrmhgbyh47g1ws7yccq4x-clang-wrapper-19.1.7.drv'.
+2026-01-16T21:35:48.9625390Z        Reason: 1 dependency failed.
+2026-01-16T21:35:48.9625920Z        Output paths:
+2026-01-16T21:35:48.9626590Z          /nix/store/6n3skncx5ihhxd5cjzympd4v6p68n2vc-clang-wrapper-19.1.7
+2026-01-16T21:35:48.9628140Z error: Build failed due to failed dependency
+2026-01-16T21:35:48.9629130Z error: Cannot build '/nix/store/mij24dc337782lffck53yj6yxqdwhxvv-stdenv-darwin.drv'.
+2026-01-16T21:35:48.9630120Z        Reason: 1 dependency failed.
+2026-01-16T21:35:48.9630640Z        Output paths:
+2026-01-16T21:35:48.9631230Z          /nix/store/chvwqcg47h38vw55wf82af0m90ml49sb-stdenv-darwin
+2026-01-16T21:35:48.9632030Z error: Build failed due to failed dependency
+2026-01-16T21:35:48.9633170Z error: Cannot build '/nix/store/izx210mifdq95bc9wyai9a4psp6z8isj-tg_owt-0-unstable-2025-06-02.drv'.
+2026-01-16T21:35:48.9634330Z        Reason: 1 dependency failed.
+2026-01-16T21:35:48.9634850Z        Output paths:
+2026-01-16T21:35:48.9635620Z          /nix/store/6v26piz9akik5g5r6pqaacd8p7h137b2-tg_owt-0-unstable-2025-06-02-dev
+2026-01-16T21:35:48.9636900Z          /nix/store/dpd36pmp239brn3hvyann1bcd7przz86-tg_owt-0-unstable-2025-06-02
+2026-01-16T21:35:48.9637880Z error: Build failed due to failed dependency
+```
 
 ### Additional context
 
-HAProxy 3.3.1 download link: https://www.haproxy.org/download/3.3/src/haproxy-3.3.1.tar.gz
+_No response_
 
-Changelog for the record:
-```
-2025/12/19 : 3.3.1
-    - BUG/MEDIUM: mworker/listener: ambiguous use of RX_F_INHERITED with shards
-    - BUG/MINOR: jwt: Missing "case" in switch statement
-    - DOC: configuration: ECH support details
-    - BUG/MEDIUM: connection: fix "bc_settings_streams_limit" typo
-    - BUG/MEDIUM: config: ignore empty args in skipped blocks
-    - DOC: config: mention clearer that the cache's total-max-size is mandatory
-    - DOC: config: reorder the cache section's keywords
-    - BUG/MINOR: quic/ssl: crash in ClientHello callback ssl traces
-    - BUG/MINOR: quic-be: handshake errors without connection stream closure
-    - MINOR: quic: Add useful debugging traces in qc_idle_timer_do_rearm()
-    - MINOR: quic: avoid code duplication in TLS alert callback
-    - BUG/MINOR: quic-be: missing connection stream closure upon TLS alert to send
-    - BUG/MINOR: quic: do not set first the default QUIC curves
-    - BUG/MINOR: ssl: Don't allow to set NULL sni
-    - BUG/MINOR: log: Dump good %B and %U values in logs
-    - BUG/MEDIUM: http-ana: Don't close server connection on read0 in TUNNEL mode
-    - DOC: config: Fix description of the spop mode
-    - DOC: config: Improve spop mode documentation
-    - BUG/MEDIUM: h3: do not access QCS <sd> if not allocated
-    - CLEANUP: mworker/cli: remove useless variable
-    - BUG/MINOR: mworker/cli: 'show proc' is limited by buffer size
-    - MEDIUM: quic: Add connection as argument when qc_new_conn() is called
-    - MINOR: ssl: Add a function to hash SNIs
-    - MINOR: ssl: Store hash of the SNI for cached TLS sessions
-    - MINOR: ssl: Compare hashes instead of SNIs when a session is cached
-    - MINOR: connection/ssl: Store the SNI hash value in the connection itself
-    - MEDIUM: tcpcheck/backend: Get the connection SNI before initializing SSL ctx
-    - BUG/MEDIUM: ssl: Don't reuse TLS session if the connection's SNI differs
-    - MEDIUM: ssl/server: No longer store the SNI of cached TLS sessions
-    - BUG/MEDIUM: ssl: Always check the ALPN after handshake
-    - MINOR: connections: Add a new CO_FL_SSL_NO_CACHED_INFO flag
-    - BUG/MEDIUM: ssl: Don't store the ALPN for check connections
-    - BUG/MEDIUM: ssl: Don't resume session for check connections
-    - BUG/MEDIUM: h3: fix access to QCS <sd> definitely
-    - MINOR: h2/trace: emit a trace of the received RST_STREAM type
-    - BUG/MEDIUM: http-ana: Properly detect client abort when forwarding response (v2)
-    - BUG/MEDIUM: stconn: Don't report abort from SC if read0 was already received
-    - Revert "MINOR: quic: use dynamic cc_algo on bind_conf"
-    - MINOR: quic: define quic_cc_algo as const
-    - MINOR: quic: extract cc-algo parsing in a dedicated function
-    - MINOR: quic: implement cc-algo server keyword
-    - BUG/MINOR: quic-be: Missing keywords array NULL termination
-    - BUG/MEDIUM: quic: Don't try to use hystart if not implemented
-    - BUG/MEDIUM: backend: Do not remove CO_FL_SESS_IDLE in assign_server()
-    - BUG/MEDIUM: mux-h2: synchronize all conditions to create a new backend stream
-```
+### System metadata
+
+TODO
+
 ### Notify maintainers
 
-@vifino
+@RossComputerGuy @alyssais @Ericson2314 @emilazy @lovek323 @rrbutani @sternenseemann
 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
+
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -105,4 +88,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/480848
+GitHub: https://github.com/NixOS/nixpkgs/issues/480849
