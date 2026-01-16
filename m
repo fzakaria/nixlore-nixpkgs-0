@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.compliance-trestle: 3.9.1 -> 3.11.0
-Date: Fri, 16 Jan 2026 19:36:49 +0000
-Message-ID: <480534.merged.1768592209@nixpkgs.nixlore.dev>
-In-Reply-To: <480534@nixpkgs.nixlore.dev>
-References: <480534@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-translation-layer:_0-unstable-2025-09-1?= =?utf-8?q?4_->_0-unstable-2026-0=E2=80=A6?=
+Date: Fri, 16 Jan 2026 19:42:08 +0000
+Message-ID: <480230.c3761531368@nixpkgs.nixlore.dev>
+In-Reply-To: <480230@nixpkgs.nixlore.dev>
+References: <480230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480534
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480230#issuecomment-3761531368
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab54196c819b5c148b666ee16d75ea56a23e8b91.
+has someone tested the startup of some android app like newpipe?
+
+unfortunately i'm a bit busy at the moment and can't review it
