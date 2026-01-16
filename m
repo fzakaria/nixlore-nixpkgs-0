@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.okta_okta: 6.5.3 -> 6.5.4
-Date: Fri, 16 Jan 2026 07:16:41 +0000
-Message-ID: <480619.patch.e264998abc73@nixpkgs.nixlore.dev>
-In-Reply-To: <480619@nixpkgs.nixlore.dev>
-References: <480619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] go_1_24: 1.24.11 -> 1.24.12
+Date: Fri, 16 Jan 2026 07:18:03 +0000
+Message-ID: <480620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480619/commits/e264998abc7303bade7a7a28c71eb76cff97ca58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #480498.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 37a0922b93de..4203627da60f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1004,13 +1004,13 @@
-     "vendorHash": "sha256-ucXmHK7jrahc78nE2cf5p5PPCSNV5DAQ53KM2SfJnjo="
-   },
-   "okta_okta": {
--    "hash": "sha256-844cF3pAIegwOBhCwLmEaKZCGjgPnJry1DduXNfL8mg=",
-+    "hash": "sha256-tihXPwZUyR8vfYRxbmzwrpbcyDxBoW+Zq//rr6CzqRc=",
-     "homepage": "https://registry.terraform.io/providers/okta/okta",
-     "owner": "okta",
-     "repo": "terraform-provider-okta",
--    "rev": "v6.5.3",
-+    "rev": "v6.5.4",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-XW0D9lsSkLyVPZQW+LmXrDoAeeYw337fAmU6GEZcMt0="
-+    "vendorHash": "sha256-V5eM87qIVpHofeM7uKEJREDPGSw7HIWja/JZOp5CnbA="
-   },
-   "oktadeveloper_oktaasa": {
-     "hash": "sha256-2LhxgowqKvDDDOwdznusL52p2DKP+UiXALHcs9ZQd0U=",
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480620
+base-commit: 0358ff341a6ab53ae8193ba6072cf1d5295c3b9d
