@@ -1,39 +1,50 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cinnamon: 6.6.4 -> 6.6.5
-Date: Fri, 16 Jan 2026 15:26:56 +0000
-Message-ID: <480730.patch.9335fc42234d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mint-l-theme: 2.0.5 -> 2.0.6
+Date: Fri, 16 Jan 2026 15:26:57 +0000
+Message-ID: <480730.patch.2b7b54dacde6@nixpkgs.nixlore.dev>
 In-Reply-To: <480730@nixpkgs.nixlore.dev>
 References: <480730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480730/commits/9335fc42234db30ddd869c97186b50eb88c168ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480730/commits/2b7b54dacde60d1083b4f7c75ead443a252a0305
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/6.6.4...6.6.5
+https://github.com/linuxmint/mint-l-theme/compare/112daa4f76ccef08a9c4e3b107957ff862429516...2.0.6
 ---
- pkgs/by-name/ci/cinnamon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mint-l-theme/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon/package.nix b/pkgs/by-name/ci/cinnamon/package.nix
-index 058fb39eff7f..4c0c1d06d1dc 100644
---- a/pkgs/by-name/ci/cinnamon/package.nix
-+++ b/pkgs/by-name/ci/cinnamon/package.nix
-@@ -74,13 +74,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cinnamon";
--  version = "6.6.4";
-+  version = "6.6.5";
+diff --git a/pkgs/by-name/mi/mint-l-theme/package.nix b/pkgs/by-name/mi/mint-l-theme/package.nix
+index a0c89e8f9484..e30eacb2ae15 100644
+--- a/pkgs/by-name/mi/mint-l-theme/package.nix
++++ b/pkgs/by-name/mi/mint-l-theme/package.nix
+@@ -6,16 +6,15 @@
+   python3Packages,
+ }:
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mint-l-theme";
+-  version = "2.0.5";
++  version = "2.0.6";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
-     tag = version;
--    hash = "sha256-K1Saz0WY5Qwb7YF8fcH0yWNK071dFwzxuPZP2MuSvrs=";
-+    hash = "sha256-i+eUSEz6Zgfm8HISSuxQ04lz86Rrp99NWaWAplJCLCs=";
+     repo = "mint-l-theme";
+-    # They don't really do tags, this is just a named commit.
+-    rev = "112daa4f76ccef08a9c4e3b107957ff862429516";
+-    hash = "sha256-Y6rPrEG+Gh2V+TbLDTqVgPSYQMBXWKacYrS1FMzmQVo=";
++    tag = finalAttrs.version;
++    hash = "sha256-Lss8P0L6gxbP88MiTfv3VfOFkvkEUDXIPBoFHPxLWqE=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -43,4 +42,4 @@ stdenvNoCC.mkDerivation {
+     platforms = lib.platforms.linux;
+     teams = [ lib.teams.cinnamon ];
+   };
+-}
++})
