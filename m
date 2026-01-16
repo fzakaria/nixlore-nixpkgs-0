@@ -1,19 +1,48 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: move cmake to nativeBuildInputs
-Date: Fri, 16 Jan 2026 17:54:09 +0000
-Message-ID: <480666.c3761162251@nixpkgs.nixlore.dev>
-In-Reply-To: <480666@nixpkgs.nixlore.dev>
-References: <480666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typesetter: 0.8.4 -> 0.9.1
+Date: Fri, 16 Jan 2026 17:59:34 +0000
+Message-ID: <480665.c3761182917@nixpkgs.nixlore.dev>
+In-Reply-To: <480665@nixpkgs.nixlore.dev>
+References: <480665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480666#issuecomment-3761162251
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480665#issuecomment-3761182917
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[According to the documentation](https://github.com/NixOS/nixpkgs/blob/7c8cdf6de9d93b72fe3f81b8a09e33ffbac67ee9/doc/stdenv/stdenv.chapter.md?plain=1#L496), `strictDeps` is true by default for the Rust builder:
+## `nixpkgs-review` result
 
-> The specialized `build*` functions for dlang, emacs, go, nim, ocaml, python, and rust enable this option by default.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Still, it doesn't hurt to make it explicit, so I've gone ahead and done just so.
+Command: `nixpkgs-review pr 480665`
+Commit: `79a89d2351bf83b11064bc9a02366720f7ec1801`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typesetter
