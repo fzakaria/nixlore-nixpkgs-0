@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mefengl" <mefengl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uutils-{tar,login,hostname}: init
-Date: Fri, 16 Jan 2026 12:51:57 +0000
-Message-ID: <478872.r3670735981@nixpkgs.nixlore.dev>
-In-Reply-To: <478872@nixpkgs.nixlore.dev>
-References: <478872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kamal: 2.8.2 -> 2.10.1
+Date: Fri, 16 Jan 2026 13:31:54 +0000
+Message-ID: <479001.c3760041323@nixpkgs.nixlore.dev>
+In-Reply-To: <479001@nixpkgs.nixlore.dev>
+References: <479001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478872#pullrequestreview-3670735981
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479001#issuecomment-3760041323
+X-GitHub-Login: mefengl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add `meta.mainProgram` (where applicable) please?
-Also, consider adding
-```nix
-nativeInstallCheckInputs = [
-  versionCheckHook
-];
-doInstallCheck = true;
-```
-where applicable.
+@nathanruiz PTAL
