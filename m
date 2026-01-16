@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.arviz-base: init at 0.8.2
-Date: Fri, 16 Jan 2026 15:24:42 +0000
-Message-ID: <480728.patch.edb6420223c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.arviz-stats: inti at 0.8.0
+Date: Fri, 16 Jan 2026 15:24:43 +0000
+Message-ID: <480728.patch.da4d3bf45574@nixpkgs.nixlore.dev>
 In-Reply-To: <480728@nixpkgs.nixlore.dev>
 References: <480728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/edb6420223c6e28f45938697d797d137d6a07f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480728/commits/da4d3bf4557496af430a0ac997ccb3f3df9b6193
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arviz-base/default.nix     | 120 ++++++++++++++++++
+ .../python-modules/arviz-stats/default.nix    | 106 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 122 insertions(+)
- create mode 100644 pkgs/development/python-modules/arviz-base/default.nix
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/development/python-modules/arviz-stats/default.nix
 
-diff --git a/pkgs/development/python-modules/arviz-base/default.nix b/pkgs/development/python-modules/arviz-base/default.nix
+diff --git a/pkgs/development/python-modules/arviz-stats/default.nix b/pkgs/development/python-modules/arviz-stats/default.nix
 new file mode 100644
-index 000000000000..5ff4601940eb
+index 000000000000..f3627df9b35d
 --- /dev/null
-+++ b/pkgs/development/python-modules/arviz-base/default.nix
-@@ -0,0 +1,120 @@
++++ b/pkgs/development/python-modules/arviz-stats/default.nix
+@@ -0,0 +1,106 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,16 +34,10 @@ index 000000000000..5ff4601940eb
 +
 +  # dependencies
 +  numpy,
-+  typing-extensions,
-+  xarray,
++  scipy,
 +
 +  # optional-dependencies
-+  black,
-+  build,
-+  isort,
-+  mypy,
-+  pre-commit,
-+  cloudpickle,
++  # doc
 +  h5netcdf,
 +  jupyter-sphinx,
 +  myst-nb,
@@ -53,27 +47,31 @@ index 000000000000..5ff4601940eb
 +  sphinx-book-theme,
 +  sphinx-copybutton,
 +  sphinx-design,
-+  netcdf4,
++  # numba
++  numba,
++  xarray-einstats,
++  # test
 +  pytest,
 +  pytest-cov,
-+  scipy,
-+  zarr,
++
++  # xarray
++  arviz-base,
++  xarray,
 +
 +  # tests
 +  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "arviz-base";
-+  version = "0.8.2";
++  pname = "arviz-stats";
++  version = "0.8.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "arviz-devs";
-+    repo = "arviz-base";
++    repo = "arviz-stats";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g2DmhYqO9dgvDZwAXXSDFn5wHU0BvxXNgOzk6mmEmsw=";
++    hash = "sha256-FAZXnKxNb/DPkcpIRJRIzSbthS8Djf75hd5WMxegdhY=";
 +  };
 +
 +  build-system = [
@@ -82,23 +80,10 @@ index 000000000000..5ff4601940eb
 +
 +  dependencies = [
 +    numpy
-+    typing-extensions
-+    xarray
++    scipy
 +  ];
 +
 +  optional-dependencies = {
-+    check = [
-+      black
-+      build
-+      # docstub
-+      isort
-+      mypy
-+      pre-commit
-+    ];
-+    ci = [
-+      cloudpickle
-+      pre-commit
-+    ];
 +    doc = [
 +      h5netcdf
 +      jupyter-sphinx
@@ -106,53 +91,54 @@ index 000000000000..5ff4601940eb
 +      myst-parser
 +      numpydoc
 +      sphinx
++      # sphinx-autosummary-accessors
 +      sphinx-book-theme
 +      sphinx-copybutton
 +      sphinx-design
 +    ];
-+    h5netcdf = [
-+      h5netcdf
-+    ];
-+    netcdf4 = [
-+      netcdf4
++    numba = [
++      numba
++      xarray-einstats
 +    ];
 +    test = [
 +      pytest
 +      pytest-cov
-+      scipy
-+      xarray
 +    ];
-+    zarr = [
-+      zarr
++    test-xarray = [
++      h5netcdf
++      pytest
++      pytest-cov
++    ];
++    xarray = [
++      arviz-base
++      xarray
++      xarray-einstats
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "arviz_base" ];
++  pythonImportsCheck = [ "arviz_stats" ];
 +
 +  nativeCheckInputs = [
-+    h5netcdf
-+    netcdf4
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
 +  ];
 +
 +  meta = {
-+    description = "Base ArviZ features and converters";
-+    homepage = "https://github.com/arviz-devs/arviz-base";
-+    changelog = "https://github.com/arviz-devs/arviz-base/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Statistical computation and diagnostics for ArviZ";
++    homepage = "https://github.com/arviz-devs/arviz-stats";
++    changelog = "https://github.com/arviz-devs/arviz-stats/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ed705affa04..16043059c1cf 100644
+index 16043059c1cf..09ad902c29f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -962,6 +962,8 @@ self: super: with self; {
+@@ -964,6 +964,8 @@ self: super: with self; {
  
-   arviz = callPackage ../development/python-modules/arviz { };
+   arviz-base = callPackage ../development/python-modules/arviz-base { };
  
-+  arviz-base = callPackage ../development/python-modules/arviz-base { };
++  arviz-stats = callPackage ../development/python-modules/arviz-stats { };
 +
    arxiv = callPackage ../development/python-modules/arxiv { };
  
