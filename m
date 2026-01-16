@@ -1,31 +1,69 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Fri, 16 Jan 2026 16:11:44 +0000
-Message-ID: <480395.rc2699119665@nixpkgs.nixlore.dev>
-In-Reply-To: <480395.rc2696652398@nixpkgs.nixlore.dev>
-References: <480395@nixpkgs.nixlore.dev> <480395.rc2696652398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] erlang_28: 28.3 -> 28.3.1
+Date: Fri, 16 Jan 2026 16:17:48 +0000
+Message-ID: <480122.c3760802156@nixpkgs.nixlore.dev>
+In-Reply-To: <480122@nixpkgs.nixlore.dev>
+References: <480122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2699119665
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480122#issuecomment-3760802156
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -96,7 +163,9 @@ jobs:
->        - name: Check out the PR at merged and target commits
->          uses: ./.github/actions/checkout
->          with:
-> -          merged-as-untrusted-at: ${{ inputs.mergedSha }}
-> +          # For versioned evals, use the specific commit that touched ci/pinned.json
-> +          # For non-versioned eval, use the merged commit as usual
-> +          merged-as-untrusted-at: ${{ matrix.version && needs.versions.outputs.ciPinBumpCommit || inputs.mergedSha }}
+## `nixpkgs-review` result
 
-Hm. Looking closer, I overlooked an aspect of how this works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Our checkout action is also responsible for checking out the untrusted commit's pinned nixpkgs, and the eval jobs will use _that_ checkout.
+Command: `nixpkgs-review pr 480122 --skip-package mercury --skip-package notmuch-bower`
+Commit: `c943b77b2df1b948ebd92e729e0363c3d7826943`
 
-In my patch we do correctly apply the pin-bumping commit at `nixpkgs/untrusted`, but `nixpkgs/untrusted-pinned` is still the _old_ pinned revision.
+---
+### `x86_64-linux`
 
-We _do_ need to integrate somewhat with the checkout action to resolve this, after all.
+  :white_check_mark: 43 packages built:
+
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- cl
+- couchdb3
+- ejabberd
+- gleam
+- lexical
+- mix2nix
+- next-ls
+- pinchflat
+- protoc-gen-elixir
+- sonic-pi
+- tsung
+- wings
+- yaws
