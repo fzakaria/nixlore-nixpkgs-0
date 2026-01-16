@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] erlang_28: 28.3 -> 28.3.1
-Date: Fri, 16 Jan 2026 16:20:10 +0000
-Message-ID: <480122.c3760810799@nixpkgs.nixlore.dev>
-In-Reply-To: <480122@nixpkgs.nixlore.dev>
-References: <480122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud31: 31.0.12 -> 31.0.13, nextcloud32: 32.0.3 -> 32.0.5, nextcloudPackages: update
+Date: Fri, 16 Jan 2026 16:20:59 +0000
+Message-ID: <480359.r3671673996@nixpkgs.nixlore.dev>
+In-Reply-To: <480359@nixpkgs.nixlore.dev>
+References: <480359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480122#issuecomment-3760810799
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480359#pullrequestreview-3671673996
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no longer going to run review builds for mercury or packages that depend on it. It can take an hour to build, and if you run for multiple systems it can take another hour for nixpkgs-review to assemble the env due to what looks like recursive directory conflicts.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
