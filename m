@@ -1,17 +1,21 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docui: drop
-Date: Fri, 16 Jan 2026 02:43:48 +0000
-Message-ID: <480567.r3668503409@nixpkgs.nixlore.dev>
-In-Reply-To: <480567@nixpkgs.nixlore.dev>
-References: <480567@nixpkgs.nixlore.dev>
+Subject: Re: Ci labels: clearly mark what branch should target prs with label:10.rebuild-nixos-tests
+Date: Fri, 16 Jan 2026 02:50:13 +0000
+Message-ID: <480560.c3757866583@nixpkgs.nixlore.dev>
+In-Reply-To: <480560@nixpkgs.nixlore.dev>
+References: <480560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480567#pullrequestreview-3668503409
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480560#issuecomment-3757866583
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Currently the label has:
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+> This PR causes rebuilds for all NixOS tests and should normally target the staging branches.
+
+Would have been done as part of https://github.com/NixOS/nixpkgs/pull/444973.
+
+cc @NixOS/linux-kernel @wolfgangwalther
