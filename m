@@ -1,36 +1,31 @@
-From: "TorosFanny" <TorosFanny@users.noreply.github.com>
+From: "tf" <kaersagen@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qcad: fix icon attribute in desktop file for proper display
-Date: Fri, 16 Jan 2026 12:02:40 +0000
-Message-ID: <480678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qcad: fix icon attribute in desktop file for proper display
+Date: Fri, 16 Jan 2026 12:02:41 +0000
+Message-ID: <480678.patch.952d7540b887@nixpkgs.nixlore.dev>
+In-Reply-To: <480678@nixpkgs.nixlore.dev>
+References: <480678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480678/commits/952d7540b887570bd7a8026fed61b6ac044d6993
 X-GitHub-Login: TorosFanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Description of changes
-Fix the `Icon` field in `qcad.desktop` to make the application icon display correctly in desktop environments (e.g. GNOME).
-
-The original `Icon` value pointed to a non-standard path/name, which caused the icon to be missing. This patch changes it to `Icon=qcad`, leveraging the system's default icon search paths (the icon file is already installed to `${out}/share/icons/hicolor/scalable/apps/qcad.svg` in the existing build logic).
-
-### Type of change
-- [x] **Packaging/porting change** (no code changes to the upstream software, only fixes to the Nix package configuration)
-
-### Testing done
-1. Built the package locally with `nix build .#qcad`
-2. Verified the patched `qcad.desktop` file: `cat ./result/share/applications/qcad.desktop | grep Icon` outputs `Icon=qcad`
-3. Launched QCAD from the desktop application menu and confirmed the icon displays correctly
-
-### Patch details
-- Only modifies the `Icon` field, no other unintended changes to the desktop file.
-
-### Checklist (for reviewer)
-- [ ] Package builds successfully
-- [ ] Icon displays correctly in desktop environments
-- [ ] No regressions in QCAD functionality
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480678
-base-commit: ce89c6ba5dbb1ec44e73bdef75c6ec30eb4249ff
+ pkgs/applications/misc/qcad/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
+index cd78cf81cb8e..5f3885b34910 100644
+--- a/pkgs/applications/misc/qcad/default.nix
++++ b/pkgs/applications/misc/qcad/default.nix
+@@ -102,7 +102,7 @@ stdenv.mkDerivation rec {
+     install -Dm555 -t $out/lib release/libqcadecmaapi${stdenv.hostPlatform.extensions.sharedLibrary}
+ 
+     install -Dm444 -t $out/share/applications qcad.desktop
+-    install -Dm644 -t $out/share/pixmaps      scripts/qcad_icon.png
++    substituteInPlace $out/share/applications/qcad.desktop --replace 'Icon=org.qcad.QCAD' 'Icon=qcad'
+ 
+     cp -r scripts $out/lib
+     cp -r plugins $out/lib/plugins
