@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: 2.31.2 -> 2.31.3
-Date: Fri, 16 Jan 2026 01:24:26 +0000
-Message-ID: <478158.c3757644736@nixpkgs.nixlore.dev>
-In-Reply-To: <478158@nixpkgs.nixlore.dev>
-References: <478158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.aqua/idea-community/pycharm-community/writerside: drop
+Date: Fri, 16 Jan 2026 01:31:29 +0000
+Message-ID: <478407.r3668345075@nixpkgs.nixlore.dev>
+In-Reply-To: <478407@nixpkgs.nixlore.dev>
+References: <478407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478158#issuecomment-3757644736
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478407#pullrequestreview-3668345075
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side note, we can probably disable the NixOS daemon in most/all NixOS tests. If we do that, can we target master again?
+Approved.
+
+needs rebase
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
