@@ -1,73 +1,28 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] various: drop darwin workarounds for infrec
-Date: Fri, 16 Jan 2026 04:33:17 +0000
-Message-ID: <480591.patch.d3e61ea9b3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <480591@nixpkgs.nixlore.dev>
-References: <480591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-papu: 1.2.0 -> 1.2.2
+Date: Fri, 16 Jan 2026 04:33:39 +0000
+Message-ID: <480581.c3758111539@nixpkgs.nixlore.dev>
+In-Reply-To: <480581@nixpkgs.nixlore.dev>
+References: <480581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480591/commits/d3e61ea9b3c376157661d623154d3448bcd977e4
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480581#issuecomment-3758111539
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't cause infinite recursion by dropping these workarounds, so I
-conclude they're not necessary anymore.
----
- pkgs/development/libraries/libxml2/common.nix | 8 +-------
- pkgs/top-level/all-packages.nix               | 9 ++-------
- 2 files changed, 3 insertions(+), 14 deletions(-)
+@l1npengtul wants to merge this PR.
 
-diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
-index 61c40a95ffe3..04d4e6c2dc6e 100644
---- a/pkgs/development/libraries/libxml2/common.nix
-+++ b/pkgs/development/libraries/libxml2/common.nix
-@@ -1,6 +1,5 @@
- {
-   stdenv,
--  darwin,
-   lib,
-   pkg-config,
-   autoreconfHook,
-@@ -27,12 +26,7 @@
-   freezeUpdateScript ? false,
- }:
- 
--let
--  # libxml2 is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
--  # that does not propagate xcrun.
--  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
--in
--stdenv'.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   inherit
-     version
-     src
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61307dd6bcd4..18742fd45a85 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7133,7 +7133,7 @@ with pkgs;
-       null
-     else
-       callPackage ../development/libraries/ncurses {
--        # ncurses is included in the SDK. Avoid an infinite recursion by using a bootstrap stdenv.
-+        # ncurses is included in the SDK. Avoid an infinite recursion with `pkgsStatic` by using a bootstrap stdenv.
-         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
-       };
- 
-@@ -7749,12 +7749,7 @@ with pkgs;
- 
-   xgboostWithCuda = xgboost.override { cudaSupport = true; };
- 
--  zlib = callPackage ../development/libraries/zlib {
--    stdenv =
--      # zlib is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
--      # that does not propagate xcrun.
--      if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
--  };
-+  zlib = callPackage ../development/libraries/zlib { };
- 
-   inherit
-     (rec {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: l1npengtul is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: l1npengtul is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
