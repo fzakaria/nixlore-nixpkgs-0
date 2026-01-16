@@ -1,70 +1,24 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-review-conductor: init at 1.3.0
-Date: Fri, 16 Jan 2026 15:33:28 +0000
-Message-ID: <480733.patch.9178d2ab4a57@nixpkgs.nixlore.dev>
-In-Reply-To: <480733@nixpkgs.nixlore.dev>
-References: <480733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] coconutbattery: 4.0.4,166 -> 4.2.0,192
+Date: Fri, 16 Jan 2026 15:33:57 +0000
+Message-ID: <480734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480733/commits/9178d2ab4a5782c487040846f95a51c9a1433385
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gh/gh-review-conductor/package.nix        | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-review-conductor/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #479889.
 
-diff --git a/pkgs/by-name/gh/gh-review-conductor/package.nix b/pkgs/by-name/gh/gh-review-conductor/package.nix
-new file mode 100644
-index 000000000000..2efaa6c77a0d
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-review-conductor/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "gh-review-conductor";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "gh-tui-tools";
-+    repo = "gh-review-conductor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gNQmO+Sa9n+hfy5CBSPqSXhHTzZz8D1sLrNqs+z9Rx4=";
-+  };
-+
-+  vendorHash = "sha256-xAOTSdyNRZDKDPnCrvaepBOTDrnHLEA53K5TBxkqbDM=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/gh-tui-tools/gh-review-conductor/cmd.version=${finalAttrs.version}"
-+  ];
-+
-+  # Tests require GitHub authentication and network access
-+  doCheck = false;
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GitHub CLI extension to apply PR review comments and suggestions directly to your local code";
-+    homepage = "https://github.com/gh-tui-tools/gh-review-conductor";
-+    changelog = "https://github.com/gh-tui-tools/gh-review-conductor/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      vdemeester
-+      chmouel
-+    ];
-+    mainProgram = "gh-prreview";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480734
+base-commit: 66ff6f6e3f012edb616e2d756cabc56389966e03
