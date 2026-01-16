@@ -1,36 +1,45 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/nebula: increase timeout
-Date: Fri, 16 Jan 2026 17:43:26 +0000
-Message-ID: <480761.patch.e403c206363f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nebula: 1.10.0 -> 1.10.2
+Date: Fri, 16 Jan 2026 17:43:27 +0000
+Message-ID: <480761.patch.bef68582c68b@nixpkgs.nixlore.dev>
 In-Reply-To: <480761@nixpkgs.nixlore.dev>
 References: <480761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480761/commits/e403c206363f254ffd6531fcd91db012a4d024de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480761/commits/bef68582c68b73dff71ac75d84919f6f541cb38c
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This timeout seems to be a bit tight. Occasionally it causes a test
-failure.
+Changelogs:
+- https://github.com/slackhq/nebula/releases/tag/v1.10.1
+- https://github.com/slackhq/nebula/releases/tag/v1.10.2
 ---
- nixos/tests/nebula/connectivity.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/nebula/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/nebula/connectivity.nix b/nixos/tests/nebula/connectivity.nix
-index e58c4668a241..3e96f613b11f 100644
---- a/nixos/tests/nebula/connectivity.nix
-+++ b/nixos/tests/nebula/connectivity.nix
-@@ -445,8 +445,9 @@ in
-       allowAny.fail("ping -c3 -W1 10.0.100.1")
-       allowAny.fail("ping -c3 -W1 2001:db8::4")
-       ${allowTrafficBetweenV4 "lighthouse" "allowAny"}
--      allowAny.wait_until_succeeds("ping -c1 -W1 10.0.100.1", timeout=10)
--      allowAny.wait_until_succeeds("ping -c1 -W1 10.0.100.4", timeout=10)
-+      allowAny.wait_until_succeeds("ping -c1 -W1 192.168.1.1", timeout=10)
-+      allowAny.wait_until_succeeds("ping -c1 -W1 10.0.100.1", timeout=15)
-+      allowAny.wait_until_succeeds("ping -c1 -W1 10.0.100.4", timeout=15)
-       ${allowTrafficBetweenV6 "lighthouse" "allowAny"}
-       ${allowTrafficBetweenV6 "lighthouse" "allowToLighthouse"}
-       ${allowTrafficBetweenV6 "allowAny" "allowToLighthouse"}
+diff --git a/pkgs/by-name/ne/nebula/package.nix b/pkgs/by-name/ne/nebula/package.nix
+index e77681ae5da6..b474a32fa89d 100644
+--- a/pkgs/by-name/ne/nebula/package.nix
++++ b/pkgs/by-name/ne/nebula/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "nebula";
+-  version = "1.10.0";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "slackhq";
+     repo = "nebula";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-p/2A1ZTBUPvrA8eAgLxjR7NSAfiIEkDcjX0Db8dCmfQ=";
++    hash = "sha256-hDszl6//hFVK79dadz6mBuYMRvwDUerUkPvzD5AcvfA=";
+   };
+ 
+-  vendorHash = "sha256-rod6YDosI9nBf2v6Q/rw/fT9p9N8Zo/lu989UhyL8/s=";
++  vendorHash = "sha256-CNYBqslUXJf3Nls3Lu6PbABhT9wTbIfBZxFkiUW59Kk=";
+ 
+   subPackages = [
+     "cmd/nebula"
