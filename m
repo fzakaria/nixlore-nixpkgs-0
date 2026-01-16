@@ -1,32 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nvdlfw-inspect: disable auto-updates
-Date: Fri, 16 Jan 2026 14:01:48 +0000
-Message-ID: <480702.patch.406b3f3a9d21@nixpkgs.nixlore.dev>
-In-Reply-To: <480702@nixpkgs.nixlore.dev>
-References: <480702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-backend: 0.1.3 -> 0.2.0
+Date: Fri, 16 Jan 2026 14:03:08 +0000
+Message-ID: <480687.c3760169334@nixpkgs.nixlore.dev>
+In-Reply-To: <480687@nixpkgs.nixlore.dev>
+References: <480687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480702/commits/406b3f3a9d21b08d9c61ccc921e5c9171cd1f208
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480687#issuecomment-3760169334
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nvdlfw-inspect/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nvdlfw-inspect/default.nix b/pkgs/development/python-modules/nvdlfw-inspect/default.nix
-index 21a9be48d090..ab7f1db22e2f 100644
---- a/pkgs/development/python-modules/nvdlfw-inspect/default.nix
-+++ b/pkgs/development/python-modules/nvdlfw-inspect/default.nix
-@@ -11,6 +11,9 @@
-   pytestCheckHook,
- }:
- 
-+# nixpkgs-update: no auto update
-+# The bot tries to update the package to the older 0.2 tag
-+
- buildPythonPackage (finalAttrs: {
-   pname = "nvdlfw-inspect";
-   version = "0.2.2";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480687`
+Commit: `be222889b8111b0e3c910ccd660eaca9430f0960`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-backend
