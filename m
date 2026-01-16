@@ -1,15 +1,15 @@
-From: "Panakotta00" <Panakotta00@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magicq: init at 1.9.7.3
-Date: Fri, 16 Jan 2026 03:44:14 +0000
-Message-ID: <479203.c3757983371@nixpkgs.nixlore.dev>
-In-Reply-To: <479203@nixpkgs.nixlore.dev>
-References: <479203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] focus-stack: 1.4 -> 1.5
+Date: Fri, 16 Jan 2026 04:15:22 +0000
+Message-ID: <479134.c3758060286@nixpkgs.nixlore.dev>
+In-Reply-To: <479134@nixpkgs.nixlore.dev>
+References: <479134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479203#issuecomment-3757983371
-X-GitHub-Login: Panakotta00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479134#issuecomment-3758060286
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera  I have now done that, thanks for the guidance ^^
+@NixOS/nixpkgs-merge-bot merge
