@@ -1,27 +1,15 @@
-From: "aorith" <aorith@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet: 2.3.0 -> 2.4.1
-Date: Fri, 16 Jan 2026 17:19:29 +0000
-Message-ID: <480757.c3761037701@nixpkgs.nixlore.dev>
-In-Reply-To: <480757@nixpkgs.nixlore.dev>
-References: <480757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binsider: 0.3.0 -> 0.3.1
+Date: Fri, 16 Jan 2026 17:20:28 +0000
+Message-ID: <480723.merged.1768584028@nixpkgs.nixlore.dev>
+In-Reply-To: <480723@nixpkgs.nixlore.dev>
+References: <480723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480757#issuecomment-3761037701
-X-GitHub-Login: aorith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480757`
-Commit: `19982d162c5645fc961ae031cb02d4d928134106`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- silverbullet
+Merged into master as 7877516bd4a4b6325656c5bd7903872534e27821.
