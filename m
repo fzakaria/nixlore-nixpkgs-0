@@ -1,15 +1,24 @@
-From: "snoweuph" <snoweuph@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_opencloud_3.7.0_=E2=86=92_4.1.0?=
-Date: Sat, 17 Jan 2026 06:14:02 +0000
-Message-ID: <480792.c3762749329@nixpkgs.nixlore.dev>
-In-Reply-To: <480792@nixpkgs.nixlore.dev>
-References: <480792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] asciinema_3: 3.0.1 -> 3.1.0
+Date: Sat, 17 Jan 2026 06:15:21 +0000
+Message-ID: <480924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480792#issuecomment-3762749329
-X-GitHub-Login: snoweuph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-K, so you're saying its prolly better to wait for 26.01 for this changes to go into stable?
+Bot-based backport to `release-25.11`, triggered by a label in #480012.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480924
+base-commit: 72ac591e737060deab2b86d6952babd1f896d7c5
