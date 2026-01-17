@@ -1,17 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stock-tui: init at 0.1.0
-Date: Sat, 17 Jan 2026 22:24:18 +0000
-Message-ID: <480913.r3674784345@nixpkgs.nixlore.dev>
-In-Reply-To: <480913@nixpkgs.nixlore.dev>
-References: <480913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld64: fix zippered binaries
+Date: Sat, 17 Jan 2026 22:26:32 +0000
+Message-ID: <480889.r3674795027@nixpkgs.nixlore.dev>
+In-Reply-To: <480889@nixpkgs.nixlore.dev>
+References: <480889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480913#pullrequestreview-3674784345
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480889#pullrequestreview-3674795027
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The commit that adds yourself as a maintainer must come before the commit that adds the package.
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
