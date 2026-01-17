@@ -1,49 +1,44 @@
 From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/services.blocky: add build time config checking, add kuflier as maintainer
-Date: Sat, 17 Jan 2026 04:01:46 +0000
-Message-ID: <480908.patch.bf3594baabfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.blocky: rename deprecated config options
+Date: Sat, 17 Jan 2026 04:01:47 +0000
+Message-ID: <480908.patch.f92ea7cf54d3@nixpkgs.nixlore.dev>
 In-Reply-To: <480908@nixpkgs.nixlore.dev>
 References: <480908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480908/commits/bf3594baabfef1dbbed534cd34c9c3bf8e8c51fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480908/commits/f92ea7cf54d3abae4e92e3f8bd8ed109fd8bccc5
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/blocky.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ nixos/tests/blocky.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/blocky.nix b/nixos/modules/services/networking/blocky.nix
-index d130e4433a6f..2cd6b28e1293 100644
---- a/nixos/modules/services/networking/blocky.nix
-+++ b/nixos/modules/services/networking/blocky.nix
-@@ -16,6 +16,10 @@ in
- 
-     package = lib.mkPackageOption pkgs "blocky" { };
- 
-+    enableConfigCheck = lib.mkEnableOption "checking the config during build time" // {
-+      default = true;
-+    };
-+
-     settings = lib.mkOption {
-       type = format.type;
-       default = { };
-@@ -80,6 +84,14 @@ in
-         ];
+diff --git a/nixos/tests/blocky.nix b/nixos/tests/blocky.nix
+index a75a210b1581..99ba6bf8b719 100644
+--- a/nixos/tests/blocky.nix
++++ b/nixos/tests/blocky.nix
+@@ -15,15 +15,17 @@
+                 "printer.lan" = "192.168.178.3,2001:0db8:85a3:08d3:1319:8a2e:0370:7344";
+               };
+             };
+-            upstream = {
++            upstreams.groups = {
+               default = [
+                 "8.8.8.8"
+                 "1.1.1.1"
+               ];
+             };
+-            port = 53;
+-            httpPort = 5000;
+-            logLevel = "info";
++            ports = {
++              dns = 53;
++              http = 5000;
++            };
++            log.level = "info";
+           };
+         };
        };
-     };
-+    system.checks = lib.mkIf cfg.enableConfigCheck [
-+      (pkgs.runCommand "check-blocky-config" { } ''
-+        ${lib.getExe cfg.package} --config ${configFile} validate && touch $out
-+      '')
-+    ];
-   };
--  meta.maintainers = with lib.maintainers; [ paepcke ];
-+  meta.maintainers = with lib.maintainers; [
-+    paepcke
-+    kuflierl
-+  ];
- }
