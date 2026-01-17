@@ -1,17 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.6.2 -> 4.6.3
-Date: Sat, 17 Jan 2026 13:23:31 +0000
-Message-ID: <481020.r3674051703@nixpkgs.nixlore.dev>
-In-Reply-To: <481020@nixpkgs.nixlore.dev>
-References: <481020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mautrix-whatsapp: 25.12 -> 26.01
+Date: Sat, 17 Jan 2026 13:23:52 +0000
+Message-ID: <481027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481020#pullrequestreview-3674051703
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481027
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #480962.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481027
+base-commit: 6a14ef8b9580254bedd7907ece6bf2c09a549e56
