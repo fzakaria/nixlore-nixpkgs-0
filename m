@@ -1,33 +1,19 @@
-From: "kulczwoj" <kulczwoj@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixinsight: rewrite
-Date: Sat, 17 Jan 2026 19:16:16 +0000
-Message-ID: <480103.rc2701364256@nixpkgs.nixlore.dev>
-In-Reply-To: <480103.rc2700601248@nixpkgs.nixlore.dev>
-References: <480103@nixpkgs.nixlore.dev> <480103.rc2700601248@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_wrapPython_in_nativeBuildInputs_breaks_cross-compilation_(?= =?utf-8?q?=E2=89=8851_affected_packages)?=
+Date: Sat, 17 Jan 2026 19:35:31 +0000
+Message-ID: <480392.c3764246031@nixpkgs.nixlore.dev>
+In-Reply-To: <480392@nixpkgs.nixlore.dev>
+References: <480392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#discussion_r2701364256
-X-GitHub-Login: kulczwoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480392#issuecomment-3764246031
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
-> @@ -1,176 +1,161 @@
-> [...]
-> -        --yes \
-> -        --install-desktop-dir=$out/share/applications \
-> -        --install-mime-dir=$out/share/mime \
-> -        --install-icons-dir=$out/share/icons/hicolor \
-> -        --no-bin-launcher \
-> -        --no-remove"
-> +  profile = lib.optionalString cudaSupport ''
-> +    export LD_LIBRARY_PATH=${libtensorflow-gpu}/lib
+As the author of one of these packages, I'm fairly sure I just copied my code from some other Python package; I mostly understand the differences between the different buildInputs options as abstract concepts, but it hasn't yet managed to seem intuitive.
 
- 
+I don't have opinions about whether the correct fix is making `wrapPython` cross-aware, so it correctly handles things regardless of where it's used (within reason), or to put the dependencies in the right place. If the fix is to move it from `nativeBuildInputs` to `buildInputs`, however, I think that fix should be made as a single treewide commit to as many affected packages as possible.
 
-> That sounds sensible to me. We don't want the same lib twice in the closure anyway.
-> 
-> Should just patch/patchelf the pixinsight package.
-
-ok; it works fine; the only thing to keep in mind is that it's theoretically possible that removed libtensorflow-cpu files could be reintroduced to mutable runtime location by `PixInsightUpdater` at some point — but in guides for mutable distros ([Kubuntu](https://www.rc-astro.com/gpu-acceleration-for-ai-powered-tools/), [Mint](https://pixinsight.com/forum/index.php?threads/procedure-to-enable-gpu-acceleration-for-bxt-starnet-etc-within-linux-mint-with-a-supported-nvidia-graphics-card.23356/)) and [WSL](https://pixinsight.com/forum/index.php?threads/gpu-acceleration-under-wsl-ubuntu-22-04-and-1-8-9-2-1597.22711/) there is no mention of this being a possibility, so I guess pre-bundled libraries are updated only in major releases; well, it would be pretty bad for a development framework to potentially break people's modules with changing library versions like this
+FWIW, it looks like the reason @Sigmanificient is finding so many packages doing this is `mkPythonDerivation` -- as used by `buildPythonPackage` and `buildPythonApplication` -- always adds `wrapPython` to `nativeBuildInputs`: https://github.com/NixOS/nixpkgs/blob/b331f154e572f6daf3dc399dbc9101117632fd01/pkgs/development/interpreters/python/mk-python-derivation.nix#L292-L297
