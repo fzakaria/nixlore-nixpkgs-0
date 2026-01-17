@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yourdfpy: 0.0.58 -> 0.0.59
-Date: Sat, 17 Jan 2026 10:03:54 +0000
-Message-ID: <480972.patch.33d57d5183d4@nixpkgs.nixlore.dev>
-In-Reply-To: <480972@nixpkgs.nixlore.dev>
-References: <480972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau-lsp: 1.60.0 -> 1.60.1
+Date: Sat, 17 Jan 2026 10:04:06 +0000
+Message-ID: <480921.c3762978870@nixpkgs.nixlore.dev>
+In-Reply-To: <480921@nixpkgs.nixlore.dev>
+References: <480921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480972/commits/33d57d5183d43a2c4cbd911143a15ab270a30e11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480921#issuecomment-3762978870
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yourdfpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/yourdfpy/default.nix b/pkgs/development/python-modules/yourdfpy/default.nix
-index 5647a170f037..fa770f6a243e 100644
---- a/pkgs/development/python-modules/yourdfpy/default.nix
-+++ b/pkgs/development/python-modules/yourdfpy/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "yourdfpy";
--  version = "0.0.58";
-+  version = "0.0.59";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "clemense";
-     repo = "yourdfpy";
-     tag = "v${version}";
--    hash = "sha256-Wi4QcgTOf/1nXWssFtlyRxql8Jg1nNKjEGkWuP+w73g=";
-+    hash = "sha256-9GSDD/RjLGlmuncyH97TqKZrPU8WpmbSKGT7sDKy9FA=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480921`
+Commit: `d85ba99846b09d225b93a9b256eac3a355e3b20a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp
