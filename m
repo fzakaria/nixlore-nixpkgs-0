@@ -1,42 +1,42 @@
-From: "Boris Nagaev" <bnagaev@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.12.16 -> 1.12.17
-Date: Sat, 17 Jan 2026 16:16:39 +0000
-Message-ID: <481079.patch.d4e0b2aa8744@nixpkgs.nixlore.dev>
-In-Reply-To: <481079@nixpkgs.nixlore.dev>
-References: <481079@nixpkgs.nixlore.dev>
+Subject: wlc Path traversal: Unsanitized API slugs in download command
+Date: Sat, 17 Jan 2026 16:18:03 +0000
+Message-ID: <481080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481079/commits/d4e0b2aa874433055a79057210432eeafaa75d70
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481080
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-23535](https://nvd.nist.gov/vuln/detail/CVE-2026-23535)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0027)
+- affected package maintainers: cc @xddxdd, @paperdigits, @NomisIV, @OPNA2608
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 82e534956bb8..9c92099562af 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.12.16";
-+  version = "1.12.17";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-enmT6BnGzEpk9BPB9IZWJctMoe/FiNqYmkiq0d9/m2k=";
-+    hash = "sha256-3dxkoSfXSMID8GVhjyPC2n8UNqOx8IkSkGuFmWZ3TbI=";
-   };
- 
--  vendorHash = "sha256-rs5Jxj75qU47zEH0gbYy0/QUSq3sektaITcefg2Qb78=";
-+  vendorHash = "sha256-p5E3tJiqhgTeE35vVt03Yo9oF3DZPO9hXuKKR6r0V+g=";
- 
-   tags = [
-     "with_quic"
+## Description
+
+wlc is a Weblate command-line client using Weblate's REST API. Prior to 1.17.2, the multi-translation download could write to an arbitrary location when instructed by a crafted server. This vulnerability is fixed in 1.17.2.
+
+CVSS CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): HIGH
+- Privileges required (PR): LOW
+- User interaction (UI): REQUIRED
+- Scope (S): CHANGED
+- Confidentiality impact (C): HIGH
+- Integrity impact (I): HIGH
+- Availability impact (A): HIGH
+
+Affected packages
+- `wlc` (1.15@nixos-25.05, 1.16.1@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/WeblateOrg/wlc/security/advisories/GHSA-mmwx-79f6-67jg
+Upstream patch: https://github.com/WeblateOrg/wlc/commit/216e691c6e50abae97fe2e4e4f21501bf49a585f
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481080
