@@ -1,31 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytibber: 0.34.4 -> 0.35.0
-Date: Sat, 17 Jan 2026 10:53:00 +0000
-Message-ID: <480859.c3763040863@nixpkgs.nixlore.dev>
-In-Reply-To: <480859@nixpkgs.nixlore.dev>
-References: <480859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: move cmake to nativeBuildInputs
+Date: Sat, 17 Jan 2026 10:53:03 +0000
+Message-ID: <480666.c3763041022@nixpkgs.nixlore.dev>
+In-Reply-To: <480666@nixpkgs.nixlore.dev>
+References: <480666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480859#issuecomment-3763040863
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480666#issuecomment-3763041022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@EpicEric wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: EpicEric is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 480859`
-Commit: `c2e88872866b0216ef5f4e81d358040ecf240363`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.tibber
-- python313Packages.pytibber
-- python313Packages.pytibber.dist
-- python314Packages.pytibber
-- python314Packages.pytibber.dist
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
