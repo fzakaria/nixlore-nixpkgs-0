@@ -1,48 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 4.6.2 -> 4.6.3
-Date: Sat, 17 Jan 2026 13:04:13 +0000
-Message-ID: <481020.patch.4a15db1fb540@nixpkgs.nixlore.dev>
-In-Reply-To: <481020@nixpkgs.nixlore.dev>
-References: <481020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] keycloak: 26.5.0 -> 26.5.1
+Date: Sat, 17 Jan 2026 13:09:26 +0000
+Message-ID: <481021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481020/commits/4a15db1fb5408cca5a3b25f45d34ee88b2e28ec3
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-https://www.wireshark.org/security/wnpa-sec-2026-01.html
-https://www.wireshark.org/security/wnpa-sec-2026-02.html
-https://www.wireshark.org/security/wnpa-sec-2026-03.html
-https://www.wireshark.org/security/wnpa-sec-2026-04.html
+Bot-based backport to `release-25.11`, triggered by a label in #480113.
 
-Changes:
-https://www.wireshark.org/docs/relnotes/wireshark-4.6.3.html
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index a965f4734fc5..338fb7055b78 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -58,7 +58,7 @@ assert withQt -> qt6 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "wireshark-${if withQt then "qt" else "cli"}";
--  version = "4.6.2";
-+  version = "4.6.3";
- 
-   outputs = [
-     "out"
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     repo = "wireshark";
-     owner = "wireshark";
-     rev = "v${version}";
--    hash = "sha256-fojQ0D7v6xSDltpL3Y6iIzLj6pRZU/0U0ww+sVaWDZ8=";
-+    hash = "sha256-DthYkAW6UYnsDLQf2h3jgJB8RZoasjREWV1NTtZv7PQ=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/481021
+base-commit: 9b232b1ec7ae8a06c40f262bac15be7a87d47bbd
