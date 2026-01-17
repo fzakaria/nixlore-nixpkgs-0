@@ -1,26 +1,17 @@
-From: "macalimlim" <macalimlim@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: alttab
-Date: Sat, 17 Jan 2026 04:28:17 +0000
-Message-ID: <478315.c3762637635@nixpkgs.nixlore.dev>
-In-Reply-To: <478315@nixpkgs.nixlore.dev>
-References: <478315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] keycloak: 26.4.7 -> 26.5.0
+Date: Sat, 17 Jan 2026 08:47:02 +0000
+Message-ID: <478087.r3673647323@nixpkgs.nixlore.dev>
+In-Reply-To: <478087@nixpkgs.nixlore.dev>
+References: <478087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478315#issuecomment-3762637635
-X-GitHub-Login: macalimlim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478087#pullrequestreview-3673647323
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thegu5 Yes it is. I made a temporary fix based on the suggestions on the GCC issue you 
-referenced.
+Approved.
 
-Put this on `configuration.nix`
-
-```shell
-environment.systemPackages = with pkgs; [
-  (alttab.overrideAttrs (old: {
-    NIX_CFLAGS_COMPILE = "-std=gnu17";
-  }))
-];
-```
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
