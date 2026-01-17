@@ -1,20 +1,33 @@
-From: "kawaz" <kawaz@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authsock-filter: init at 0.1.39
-Date: Sat, 17 Jan 2026 11:24:48 +0000
-Message-ID: <478393.c3763132338@nixpkgs.nixlore.dev>
-In-Reply-To: <478393@nixpkgs.nixlore.dev>
-References: <478393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/console: ensure colors list is empty or contains 16 elements
+Date: Sat, 17 Jan 2026 12:10:53 +0000
+Message-ID: <478427.r3673931484@nixpkgs.nixlore.dev>
+In-Reply-To: <478427@nixpkgs.nixlore.dev>
+References: <478427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478393#issuecomment-3763132338
-X-GitHub-Login: kawaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478427#pullrequestreview-3673931484
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review on #478334!
-I've addressed your suggestions:
-- Fixed tag format to `"v${version}"`
-- Added myself as maintainer
+Approved.
 
-Sorry for the confusion with the duplicate PR - I accidentally closed the original one and couldn't reopen it.
+LGTM.
+
+I've also checked whether we shouldn't allow for an optional `0x` prefix, but it seems that the prefix is implied and appended automatically somewhere down the line - if you do:
+
+```nix
+console.colors = ["0x000000", ...];
+```
+
+... then the kernel gets angry:
+
+```
+Booting kernel: `0x0x' invalid for parameter `vt.default_red'
+```
+
+... so the check looks nice as-is.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
