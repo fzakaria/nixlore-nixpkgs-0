@@ -1,55 +1,69 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-outline: adopt modern best practices
-Date: Sat, 17 Jan 2026 08:40:08 +0000
-Message-ID: <480955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-outline: adopt modern best practices
+Date: Sat, 17 Jan 2026 08:40:09 +0000
+Message-ID: <480955.patch.7a370686b3a6@nixpkgs.nixlore.dev>
+In-Reply-To: <480955@nixpkgs.nixlore.dev>
+References: <480955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480955/commits/7a370686b3a69e20dfea936b8500722c67f90391
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates go-outline to follow current nixpkgs best practices. This brings the package definition up to date with current nixpkgs standards and makes future maintenance easier through automated update scripts.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Use finalAttrs pattern
+- Replace sha256 with hash
+- Add ldflags for binary stripping
+- Add nix-update-script for easier updates
+- Add changelog URL to meta
 ---
+ pkgs/by-name/go/go-outline/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480955
-base-commit: 556b884dd46af58ee0fa7b5b3d16bfd9765cd2d4
+diff --git a/pkgs/by-name/go/go-outline/package.nix b/pkgs/by-name/go/go-outline/package.nix
+index 436497a1a6aa..c9de68b02626 100644
+--- a/pkgs/by-name/go/go-outline/package.nix
++++ b/pkgs/by-name/go/go-outline/package.nix
+@@ -2,9 +2,10 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+-buildGoModule {
++buildGoModule (finalAttrs: {
+   pname = "go-outline";
+   version = "unstable-2021-06-08";
+ 
+@@ -12,16 +13,27 @@ buildGoModule {
+     owner = "ramya-rao-a";
+     repo = "go-outline";
+     rev = "9736a4bde949f321d201e5eaa5ae2bcde011bf00";
+-    sha256 = "sha256-5ns6n1UO9kRSw8iio4dmJDncsyvFeN01bjxHxQ9Fae4=";
++    hash = "sha256-5ns6n1UO9kRSw8iio4dmJDncsyvFeN01bjxHxQ9Fae4=";
+   };
+ 
+   vendorHash = "sha256-jYYtSXdJd2eUc80UfwRRMPcX6tFiXE3LbxV3NAdKVKE=";
+ 
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # go-outline doesn't support --version
++  doInstallCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Utility to extract JSON representation of declarations from a Go source file";
+     mainProgram = "go-outline";
+     homepage = "https://github.com/ramya-rao-a/go-outline";
++    changelog = "https://github.com/ramya-rao-a/go-outline/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ vdemeester ];
+     license = lib.licenses.mit;
+   };
+-}
++})
