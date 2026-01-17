@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cantus: 0.4.1 -> 0.6.1
-Date: Sat, 17 Jan 2026 19:36:05 +0000
-Message-ID: <481130.patch.0d21635e8068@nixpkgs.nixlore.dev>
-In-Reply-To: <481130@nixpkgs.nixlore.dev>
-References: <481130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/acme: fix ReadWritePaths for acme-${domain}.service
+Date: Sat, 17 Jan 2026 19:38:20 +0000
+Message-ID: <481131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481130/commits/0d21635e8068e797595209bf68afec9451fd1f98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481131
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cantus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #473073.
 
-diff --git a/pkgs/by-name/ca/cantus/package.nix b/pkgs/by-name/ca/cantus/package.nix
-index d39300e4557a..fec13b3acec1 100644
---- a/pkgs/by-name/ca/cantus/package.nix
-+++ b/pkgs/by-name/ca/cantus/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "cantus";
--  version = "0.4.1";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "CodedNil";
-     repo = "cantus";
-     tag = version;
--    hash = "sha256-U8a0LcNlaiLdba4z2LUBQkwrOrE/7S9OIQ4JJw1m4Ck=";
-+    hash = "sha256-/gwZqr66rpD7w9EuN03vKRWVH/DYDLUvijEkmrN2E+c=";
-   };
- 
--  cargoHash = "sha256-mpjcX5xuhsqr3Jxva8Oy1tQvM+29N3LHvym76Bs0uhk=";
-+  cargoHash = "sha256-vC/07gvVMH/UATFl7NvJTRLzIOSjrelzINmQ6zUBSos=";
- 
-   nativeBuildInputs = [
-     pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481131
+base-commit: ee958211a7c7f7ab22956dd5b5a2276263c0d9db
