@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] freerdp: 3.17.2 -> 3.18.0
-Date: Sat, 17 Jan 2026 18:13:23 +0000
-Message-ID: <481107.r3674316076@nixpkgs.nixlore.dev>
-In-Reply-To: <481107@nixpkgs.nixlore.dev>
-References: <481107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbox-menu: migrate to pkgs/by-name
+Date: Sat, 17 Jan 2026 18:14:51 +0000
+Message-ID: <481086.rc2701332209@nixpkgs.nixlore.dev>
+In-Reply-To: <481086.rc2701280305@nixpkgs.nixlore.dev>
+References: <481086@nixpkgs.nixlore.dev> <481086.rc2701280305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481107#pullrequestreview-3674316076
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481086#discussion_r2701332209
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openbox-menu/package.nix b/pkgs/by-name/op/openbox-menu/package.nix
+> @@ -1,20 +1,20 @@
+> [...]
+>    pname = "openbox-menu";
+>    version = "0.8.0";
+>  
+>    src = fetchurl {
+> -    url = "https://bitbucket.org/fabriceT/openbox-menu/downloads/${pname}-${version}.tar.bz2";
+> -    sha256 = "1hi4b6mq97y6ajq4hhsikbkk23aha7ikaahm92djw48mgj2f1w8l";
+> +    url = "https://bitbucket.org/fabriceT/openbox-menu/downloads/openbox-menu-${finalAttrs.version}.tar.bz2";
+> +    hash = "sha256-FPHghHwVES6bSBUqNeNRUA0x55pRQ0iwVMafhKtZJMI=";
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Oh sorry; too tired ^^'
