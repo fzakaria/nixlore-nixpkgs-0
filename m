@@ -1,43 +1,42 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/65] python3Packages.flask-mongoengine: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:39 +0000
-Message-ID: <481065.patch.48f7c9fe61d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/65] python3Packages.gentools: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:40 +0000
+Message-ID: <481065.patch.c88c31d4c42b@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/48f7c9fe61d6e228022933221b633b95cb2b381e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/c88c31d4c42b218dce43760564ee9ef7dc062cfb
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/flask-mongoengine/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/gentools/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
-index 1d81c726ae23..10b3531a71d1 100644
---- a/pkgs/development/python-modules/flask-mongoengine/default.nix
-+++ b/pkgs/development/python-modules/flask-mongoengine/default.nix
-@@ -7,10 +7,8 @@
-   flask-wtf,
-   markupsafe,
-   mongoengine,
+diff --git a/pkgs/development/python-modules/gentools/default.nix b/pkgs/development/python-modules/gentools/default.nix
+index 6c2cde3bc597..570fb4b5e8e7 100644
+--- a/pkgs/development/python-modules/gentools/default.nix
++++ b/pkgs/development/python-modules/gentools/default.nix
+@@ -2,10 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  importlib-metadata,
+   poetry-core,
+   pytestCheckHook,
 -  pythonOlder,
-   setuptools,
-   setuptools-scm,
--  typing-extensions,
-   wtforms,
  }:
  
-@@ -38,8 +36,7 @@ buildPythonPackage rec {
-     flask
-     flask-wtf
-     mongoengine
--  ]
--  ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
-+  ];
+ buildPythonPackage rec {
+@@ -22,8 +20,6 @@ buildPythonPackage rec {
  
-   optional-dependencies = {
-     wtf = [
+   nativeBuildInputs = [ poetry-core ];
+ 
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+-
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "gentools" ];
