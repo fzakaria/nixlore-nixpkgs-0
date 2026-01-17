@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] ace-of-penguins: Refactor Update URLs to use HTTPS for ace-of-penguins
-Date: Sat, 17 Jan 2026 07:20:51 +0000
-Message-ID: <480931.closed.1768634451@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 07:20:52 +0000
+Message-ID: <480931.reopened.1768634452@nixpkgs.nixlore.dev>
 In-Reply-To: <480931@nixpkgs.nixlore.dev>
 References: <480931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
