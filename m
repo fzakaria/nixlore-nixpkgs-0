@@ -1,43 +1,44 @@
-From: "Nick Blumenauer" <nicknb@posteo.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeberg-cli: 0.5.1 -> 0.5.4
-Date: Sat, 17 Jan 2026 14:48:29 +0000
-Message-ID: <481045.patch.9891cc362868@nixpkgs.nixlore.dev>
-In-Reply-To: <481045@nixpkgs.nixlore.dev>
-References: <481045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openllm: 0.6.10 -> 0.6.30
+Date: Sat, 17 Jan 2026 14:49:02 +0000
+Message-ID: <481040.c3763952914@nixpkgs.nixlore.dev>
+In-Reply-To: <481040@nixpkgs.nixlore.dev>
+References: <481040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481045/commits/9891cc3628689ce1361c205232a2b893f0da7009
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481040#issuecomment-3763952914
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeberg-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codeberg-cli/package.nix b/pkgs/by-name/co/codeberg-cli/package.nix
-index 7b1565fd93d5..cc5dbc5a705f 100644
---- a/pkgs/by-name/co/codeberg-cli/package.nix
-+++ b/pkgs/by-name/co/codeberg-cli/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "codeberg-cli";
--  version = "0.5.1";
-+  version = "0.5.4";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "Aviac";
-     repo = "codeberg-cli";
-     rev = "v${version}";
--    hash = "sha256-81435dgw7fy4igUN3TYNjRans8uRZ/6TQWBxu0benwU=";
-+    hash = "sha256-o+Jf9JKDGsnSVV8sJcJddZG+9DBn6DB4HfaxLxxwa+U=";
-   };
- 
--  cargoHash = "sha256-1E7UuDbJKrnhMQI6trk7nHkeywCPFg1021pQhRcb4kQ=";
-+  cargoHash = "sha256-HBVswxako/Djv8ayhEfgGVaFWblNn6ngtbQh9jNaxcQ=";
-   nativeBuildInputs = [
-     pkg-config
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481040`
+Commit: `45e07196d21138e46634dcea06080a299dbfa026`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openllm
+- openllm.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openllm
+- openllm.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- openllm
+- openllm.dist
