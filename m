@@ -1,22 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sssd: remove unnecessary capabilities
-Date: Sat, 17 Jan 2026 15:11:30 +0000
-Message-ID: <479292.rc2701212905@nixpkgs.nixlore.dev>
-In-Reply-To: <479292.patch.bcadb5d44f23@nixpkgs.nixlore.dev>
-References: <479292@nixpkgs.nixlore.dev> <479292.patch.bcadb5d44f23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstask: 0.26 -> 1.0.1
+Date: Sat, 17 Jan 2026 17:51:35 +0000
+Message-ID: <479219.merged.1768672295@nixpkgs.nixlore.dev>
+In-Reply-To: <479219@nixpkgs.nixlore.dev>
+References: <479219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479292#discussion_r2701212905
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479219
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-> @@ -157,20 +157,7 @@ in
->            Type = "notify";
->            NotifyAccess = "main";
->            PIDFile = "/run/sssd.pid";
-> -          CapabilityBoundingSet = [
-
-Note: added in https://github.com/NixOS/nixpkgs/pull/420205
+Merged into master as f39f1aac624865cc1a5257ea08406a5bc6369f6f.
