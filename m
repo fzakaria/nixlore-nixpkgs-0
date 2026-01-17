@@ -1,45 +1,45 @@
 From: "RuboGubo" <RuboGubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] build(deps): bump peter-evans/create-pull-request from 7.0.11 to 8.0.0
-Date: Sat, 17 Jan 2026 07:12:16 +0000
-Message-ID: <480931.patch.2b2cedc0153c@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] build(deps): bump korthout/backport-action from 3.4.1 to 4.0.0
+Date: Sat, 17 Jan 2026 07:12:17 +0000
+Message-ID: <480931.patch.d628d622fb20@nixpkgs.nixlore.dev>
 In-Reply-To: <480931@nixpkgs.nixlore.dev>
 References: <480931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480931/commits/2b2cedc0153cd3aacc92af8e007372cd8bae5f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480931/commits/d628d622fb20ce79ce083224cd27bc3c3ce29c9d
 X-GitHub-Login: RuboGubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 7.0.11 to 8.0.0.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/22a9089034f40e5a961c8808d113e2c98fb63676...98357b18bf14b5342f975ff684046ec3b2a07725)
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 3.4.1 to 4.0.0.
+- [Release notes](https://github.com/korthout/backport-action/releases)
+- [Commits](https://github.com/korthout/backport-action/compare/d07416681cab29bf2661702f925f020aaa962997...3634249d418881baa47fd6bae694506145f7a61b)
 
 ---
 updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-version: 8.0.0
+- dependency-name: korthout/backport-action
+  dependency-version: 4.0.0
   dependency-type: direct:production
   update-type: version-update:semver-major
 ...
 
 Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit ae757e2c8592353693f873c68c1991daf2588a05)
+(cherry picked from commit 7e249c37da995ba7101d86410dc045cae306b2b8)
 ---
- .github/workflows/teams.yml | 2 +-
+ .github/workflows/backport.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index b815909c3472..69f03ea1dc03 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -64,7 +64,7 @@ jobs:
-           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index ad45fb65096d..bd4102b56471 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -49,7 +49,7 @@ jobs:
  
-       - name: Create Pull Request
--        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
-+        uses: peter-evans/create-pull-request@98357b18bf14b5342f975ff684046ec3b2a07725 # v8.0.0
+       - name: Create backport PRs
+         id: backport
+-        uses: korthout/backport-action@d07416681cab29bf2661702f925f020aaa962997 # v3.4.1
++        uses: korthout/backport-action@3634249d418881baa47fd6bae694506145f7a61b # v4.0.0
          with:
-           token: ${{ steps.app-token.outputs.token }}
-           add-paths: maintainers/github-teams.json
+           # Config README: https://github.com/korthout/backport-action#backport-action
+           copy_labels_pattern: 'severity:\ssecurity'
