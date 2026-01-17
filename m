@@ -1,15 +1,15 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.macholib: 1.16.3 -> 1.16.4
-Date: Sat, 17 Jan 2026 19:27:39 +0000
-Message-ID: <465091.c3764237214@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 19:28:13 +0000
+Message-ID: <465091.c3764237697@nixpkgs.nixlore.dev>
 In-Reply-To: <465091@nixpkgs.nixlore.dev>
 References: <465091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465091#issuecomment-3764237214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465091#issuecomment-3764237697
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I am pretty sure all of those packages issue caused by upstream.
