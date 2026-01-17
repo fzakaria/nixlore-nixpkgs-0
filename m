@@ -1,33 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lasuite-docs-frontend: 4.2.0 -> 4.4.0
-Date: Sat, 17 Jan 2026 16:18:20 +0000
-Message-ID: <481082.patch.194a70d8f646@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lasuite-docs-collaboration-server: 4.2.0 -> 4.4.0
+Date: Sat, 17 Jan 2026 16:18:21 +0000
+Message-ID: <481082.patch.c93ffd252d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <481082@nixpkgs.nixlore.dev>
 References: <481082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481082/commits/194a70d8f64602401a9e4882d005c702a2889c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481082/commits/c93ffd252d0ccddd90396229ced13ad044c0ac02
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/suitenumerique/docs/blob/v4.4.0/CHANGELOG.md
-https://github.com/suitenumerique/docs/security/advisories/GHSA-4rwv-ghwh-9rv6
-
-Fixes: CVE-2026-22867
 ---
- pkgs/by-name/la/lasuite-docs-frontend/package.nix | 6 +++---
+ .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-index d250ae13ed21..64dbe9867d8a 100644
---- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-@@ -12,20 +12,20 @@
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index cfa99a3af912..a415e4174df0 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -13,20 +13,20 @@
  
  stdenv.mkDerivation rec {
-   pname = "lasuite-docs-frontend";
+   pname = "lasuite-docs-collaboration-server";
 -  version = "4.2.0";
 +  version = "4.4.0";
  
