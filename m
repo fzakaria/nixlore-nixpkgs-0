@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] proxychains-ng: apply patch for CVE-2025-34451
-Date: Sat, 17 Jan 2026 12:03:35 +0000
-Message-ID: <481004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxychains-ng: apply patch for CVE-2025-34451
+Date: Sat, 17 Jan 2026 12:03:36 +0000
+Message-ID: <481004.patch.da1887d8a747@nixpkgs.nixlore.dev>
+In-Reply-To: <481004@nixpkgs.nixlore.dev>
+References: <481004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481004/commits/da1887d8a74732bc08cd96d1b2a74b240d41f699
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #479844.
+Fixes #479074
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1168d1f48d1fc99ed5672af58c88a12641c4cd4d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481004
-base-commit: 7112b4a3b545cef22bdd4d60b035af6b809008ac
+ pkgs/by-name/pr/proxychains-ng/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/pr/proxychains-ng/package.nix b/pkgs/by-name/pr/proxychains-ng/package.nix
+index 51bec90d5f7d..c1fe82b2e7f1 100644
+--- a/pkgs/by-name/pr/proxychains-ng/package.nix
++++ b/pkgs/by-name/pr/proxychains-ng/package.nix
+@@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/rofl0r/proxychains-ng/commit/fffd2532ad34bdf7bf430b128e4c68d1164833c6.patch";
+       hash = "sha256-l3qSFUDMUfVDW1Iw+R2aW/wRz4CxvpR4eOwx9KzuAAo=";
+     })
++    (fetchpatch {
++      name = "CVE-2025-34451.patch";
++      url = "https://github.com/httpsgithu/proxychains-ng/commit/cc005b7132811c9149e77b5e33cff359fc95512e.patch";
++      hash = "sha256-taCNTm3qvBmLSSO0DEBu15tDZ35PDzHGtbZW7nLrRDw=";
++    })
+   ];
+ 
+   configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
