@@ -1,15 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pdns-recursor: 5.2.6 -> 5.2.7
-Date: Sat, 17 Jan 2026 11:52:03 +0000
-Message-ID: <479945.merged.1768650723@nixpkgs.nixlore.dev>
-In-Reply-To: <479945@nixpkgs.nixlore.dev>
-References: <479945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbo-unwrapped: 2.7.3 -> 2.7.6, adopt
+Date: Sat, 17 Jan 2026 11:53:03 +0000
+Message-ID: <480028.c3763263995@nixpkgs.nixlore.dev>
+In-Reply-To: <480028@nixpkgs.nixlore.dev>
+References: <480028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479945
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480028#issuecomment-3763263995
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 7112b4a3b545cef22bdd4d60b035af6b809008ac.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480028`
+Commit: `b5ee38fdee2f3a581b27d553df0787825b1303c0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- gitbutler
+- modrinth-app
+- modrinth-app-unwrapped
+- nixpkgs-manual
+- perses
+- perses.cue
+- turbo
+- turbo-unwrapped
