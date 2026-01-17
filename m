@@ -1,12 +1,12 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lasuite-docs-collaboration-server: 4.1.0 -> 4.2.0
-Date: Sat, 17 Jan 2026 13:35:16 +0000
-Message-ID: <481034.patch.4ed001c29678@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lasuite-docs-frontend: 4.1.0 -> 4.2.0
+Date: Sat, 17 Jan 2026 13:35:17 +0000
+Message-ID: <481034.patch.886e6276837a@nixpkgs.nixlore.dev>
 In-Reply-To: <481034@nixpkgs.nixlore.dev>
 References: <481034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481034/commits/4ed001c296789c9ceb619a19d7176612f4e19be3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481034/commits/886e6276837a9e2120e59100276adc66c6166734
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/suitenumerique/docs/releases/tag/v4.2.0
 https://github.com/suitenumerique/docs/compare/v4.1.0...v4.2.0
-(cherry picked from commit ecda4af6f30e4790ed1756456b88f813b7c5091a)
+(cherry picked from commit ac57c05e28c8eeb5c0cd674c9964a194b2117c69)
 ---
- .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
+ pkgs/by-name/la/lasuite-docs-frontend/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index b40a48c5f2bd..cfa99a3af912 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -13,20 +13,20 @@
+diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+index c58deafdcac1..d250ae13ed21 100644
+--- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+@@ -12,20 +12,20 @@
  
  stdenv.mkDerivation rec {
-   pname = "lasuite-docs-collaboration-server";
+   pname = "lasuite-docs-frontend";
 -  version = "4.1.0";
 +  version = "4.2.0";
  
