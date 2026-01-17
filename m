@@ -1,30 +1,37 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] php85Extensions.openswoole: mark as broken
-Date: Sat, 17 Jan 2026 17:54:44 +0000
-Message-ID: <481104.patch.f8eba64602d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] php85Extensions.grpc: mark as broken
+Date: Sat, 17 Jan 2026 17:54:45 +0000
+Message-ID: <481104.patch.29f933ed1758@nixpkgs.nixlore.dev>
 In-Reply-To: <481104@nixpkgs.nixlore.dev>
 References: <481104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481104/commits/f8eba64602d02e4a687cf70ba1fef145025db569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481104/commits/29f933ed17585ff7746b81d0c45e4c5ffe4a63ae
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/openswoole/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/php-packages/grpc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index f46c8b6a8f9f..2dec6017a672 100644
---- a/pkgs/development/php-packages/openswoole/default.nix
-+++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -35,6 +35,6 @@ buildPecl {
-       You can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.
-     '';
+diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+index 5a5d261633fb..c96c6090a097 100644
+--- a/pkgs/development/php-packages/grpc/default.nix
++++ b/pkgs/development/php-packages/grpc/default.nix
+@@ -3,6 +3,7 @@
+   pkg-config,
+   lib,
+   grpc,
++  php,
+ }:
+ 
+ buildPecl {
+@@ -26,5 +27,6 @@ buildPecl {
+     homepage = "https://github.com/grpc/grpc/tree/master/src/php/ext/grpc";
+     license = lib.licenses.asl20;
      teams = [ lib.teams.php ];
--    broken = lib.versionOlder php.version "8.2";
-+    broken = lib.versionOlder php.version "8.2" || lib.versionAtLeast php.version "8.5";
++    broken = lib.versionAtLeast php.version "8.5";
    };
  }
