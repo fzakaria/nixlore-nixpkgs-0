@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: 1.144.0 -> 1.145.0
-Date: Sat, 17 Jan 2026 13:25:56 +0000
-Message-ID: <479773.merged.1768656356@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 13:26:53 +0000
+Message-ID: <479773.c3763705920@nixpkgs.nixlore.dev>
 In-Reply-To: <479773@nixpkgs.nixlore.dev>
 References: <479773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479773
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479773#issuecomment-3763705920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bc18e13b39aef2167fa57085711fceae5d61855.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-479773-to-release-25.11 origin/release-25.11
+cd .worktree/backport-479773-to-release-25.11
+git switch --create backport-479773-to-release-25.11
+git cherry-pick -x afbcf8cbcc84e232effb54e110a3901de4d208df
+```
