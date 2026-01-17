@@ -1,32 +1,34 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo-lts: 11.0.9 -> 11.0.10
-Date: Sat, 17 Jan 2026 14:36:39 +0000
-Message-ID: <481044.patch.92de2eba4b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo: 14.0.0 -> 14.0.1
+Date: Sat, 17 Jan 2026 14:36:40 +0000
+Message-ID: <481044.patch.10f4ed9ba214@nixpkgs.nixlore.dev>
 In-Reply-To: <481044@nixpkgs.nixlore.dev>
 References: <481044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481044/commits/92de2eba4b7db4bace18812caffc01f76c3f57d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481044/commits/10f4ed9ba21490b95c8dd97daeb09086d96d15f2
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/forgejo/forgejo/releases/tag/v11.0.10
+Changelog: https://codeberg.org/forgejo/forgejo/releases/tag/v14.0.1
 ---
- pkgs/by-name/fo/forgejo/lts.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fo/forgejo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-index 7b6b3636237e..1e7ec7fdfe87 100644
---- a/pkgs/by-name/fo/forgejo/lts.nix
-+++ b/pkgs/by-name/fo/forgejo/lts.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index d4227a77c1f4..71c18e592348 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -1,7 +1,7 @@
  import ./generic.nix {
--  version = "11.0.9";
--  hash = "sha256-1jp0FT/T+j1CAPc99lTRSUd4R4YhgLMjZr4k3jW6ho8=";
-+  version = "11.0.10";
-+  hash = "sha256-vATc7pBOejBfZKNj3WsQeFWr1xKpIB4ODv4TPRrwdg0=";
-   npmDepsHash = "sha256-Qs1aZxgjlsjdxfBpa4pOrwEfDfb/96L49uJd29Ysn/I=";
-   vendorHash = "sha256-TVp4WxrGBlKVaPIbsj4EP/3pt5iseXLY7xIVum71ZXU=";
-   lts = true;
+-  version = "14.0.0";
+-  hash = "sha256-kQaaRwVUYIYTTjWcHKb09CzygDR6lhEbnY3FOsnyYpg=";
+-  npmDepsHash = "sha256-rdlVXdoov3zppDgoLODl22AKCdm+AXiV1O63dmo6trg=";
++  version = "14.0.1";
++  hash = "sha256-nnHpi2mb+QziEtahRVMUt7t+xKiylzLCalh+6ywcP7w=";
++  npmDepsHash = "sha256-gyEr5uNZfBELxbvQeZ48xqtay7ObQL4dQaFO9yPC2Hg=";
+   vendorHash = "sha256-7xgm57IqsFOh3CPwGybPHLLlckGLplJpU7M5upYKBl8=";
+   lts = false;
+   nixUpdateExtraArgs = [
