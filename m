@@ -1,39 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] knot-dns: add knot-resolver-manager_6 to .passthru.tests
-Date: Sat, 17 Jan 2026 14:29:32 +0000
-Message-ID: <481042.patch.c3eacc4bb7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.libknot: 3.5.1 -> 3.5.3
+Date: Sat, 17 Jan 2026 14:29:33 +0000
+Message-ID: <481042.patch.2ac3b2815a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <481042@nixpkgs.nixlore.dev>
 References: <481042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481042/commits/c3eacc4bb7ca9ed5d5ae85a9ec4b22f779ee9f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481042/commits/2ac3b2815a7edbe452bdae78747da2ea44a26171
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07db9279c06c4fca9f3b4468638a048b0bb1bb57)
+(cherry picked from commit 65ac39ad70e653a707115c10ffded3bd361a5374)
 ---
- pkgs/by-name/kn/knot-dns/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index c149b3d7faf3..b047cd0d7d7e 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -27,6 +27,7 @@
-   autoreconfHook,
-   nixosTests,
-   knot-resolver_5,
-+  knot-resolver-manager_6,
-   knot-dns,
-   runCommandLocal,
- }:
-@@ -116,6 +117,7 @@ stdenv.mkDerivation rec {
-     inherit knot-resolver_5;
-   }
-   // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    inherit knot-resolver-manager_6; # not very reliable on non-Linux yet
-     inherit (nixosTests) knot kea;
-     prometheus-exporter = nixosTests.prometheus-exporters.knot;
-     # Some dependencies are very version-sensitive, so the might get dropped
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index ea102d8f55a6..900e6b9e7bed 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "libknot";
+-  version = "3.5.1";
++  version = "3.5.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-O4kMd07Tmiy+q/klMCoeSp23EkZNoKKeuUHMhzn+118=";
++    hash = "sha256-jnJ7xWO29V04Xln8xSZ+ky5ravQ2rEpSRx8Xh6PWbyw=";
+   };
+ 
+   postPatch = ''
