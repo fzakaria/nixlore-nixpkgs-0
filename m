@@ -1,31 +1,27 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.setuptools-rust: fix passthru.tests.pyo3 eval
-Date: Sat, 17 Jan 2026 14:50:26 +0000
-Message-ID: <481046.patch.84883721f4df@nixpkgs.nixlore.dev>
-In-Reply-To: <481046@nixpkgs.nixlore.dev>
-References: <481046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-cli: 0.5.1 -> 0.5.4
+Date: Sat, 17 Jan 2026 14:53:21 +0000
+Message-ID: <481045.c3763960542@nixpkgs.nixlore.dev>
+In-Reply-To: <481045@nixpkgs.nixlore.dev>
+References: <481045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481046/commits/84883721f4dfc611180a4014d9891a91481cca70
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481045#issuecomment-3763960542
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still fails to build.
----
- pkgs/development/python-modules/setuptools-rust/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-index 8f340085ca07..a13c0e7be526 100644
---- a/pkgs/development/python-modules/setuptools-rust/default.nix
-+++ b/pkgs/development/python-modules/setuptools-rust/default.nix
-@@ -59,7 +59,6 @@ buildPythonPackage rec {
- 
-   passthru.tests = {
-     pyo3 = maturin.tests.pyo3.override {
--      format = "setuptools";
-       buildAndTestSubdir = null;
- 
-       nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481045`
+Commit: `24471cb0df1dd05cbde040701dd6f86f14abaf9c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codeberg-cli
