@@ -1,46 +1,45 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/65] python3Packages.aws-xray-sdk: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:22 +0000
-Message-ID: <481065.patch.a76fcffb3842@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/65] python3Packages.azure-mgmt-appcontainers: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:23 +0000
+Message-ID: <481065.patch.b3709af86be1@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/a76fcffb3842c1d210fe30ac9939eb959d5f6b71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/b3709af86be1fad5f32c42c51fa30e045ab24b6e
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aws-xray-sdk/default.nix | 5 +----
+ .../python-modules/azure-mgmt-appcontainers/default.nix      | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-xray-sdk/default.nix b/pkgs/development/python-modules/aws-xray-sdk/default.nix
-index 266299989746..118e249ce4da 100644
---- a/pkgs/development/python-modules/aws-xray-sdk/default.nix
-+++ b/pkgs/development/python-modules/aws-xray-sdk/default.nix
-@@ -7,13 +7,11 @@
-   django,
-   fetchFromGitHub,
-   httpx,
--  importlib-metadata,
-   jsonpickle,
-   pymysql,
-   pytest-asyncio_0,
-   pynamodb,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix b/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix
+index e4b37c63bf29..360bd6c2bcc2 100644
+--- a/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix
+@@ -2,12 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
 -  pythonOlder,
-   requests,
+   azure-common,
+   azure-mgmt-core,
+   isodate,
    setuptools,
-   sqlalchemy,
-@@ -40,8 +38,7 @@ buildPythonPackage rec {
-     jsonpickle
-     requests
-     wrapt
+-  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -28,8 +26,7 @@ buildPythonPackage rec {
+     azure-common
+     azure-mgmt-core
+     isodate
 -  ]
--  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+-  ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
 +  ];
  
-   nativeCheckInputs = [
-     aiohttp
+   # no tests included
+   doCheck = false;
