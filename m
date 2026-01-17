@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.jjui: init at 0-unstable-2026-01-17
-Date: Sat, 17 Jan 2026 14:13:54 +0000
-Message-ID: <481008.r3674136692@nixpkgs.nixlore.dev>
-In-Reply-To: <481008@nixpkgs.nixlore.dev>
-References: <481008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wireshark: 4.6.2 -> 4.6.3
+Date: Sat, 17 Jan 2026 14:14:39 +0000
+Message-ID: <481029.merged.1768659279@nixpkgs.nixlore.dev>
+In-Reply-To: <481029@nixpkgs.nixlore.dev>
+References: <481029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481008#pullrequestreview-3674136692
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481029
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-25.11 as 80c4f9e61bf3b958d35decc5ca48878a3072f3a3.
