@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/32] libdvdnav{,_4_2_1}: move to pkgs/by-name
-Date: Sat, 17 Jan 2026 00:06:39 +0000
-Message-ID: <480855.patch.fac100d6fce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/32] libdvdread{,_4_9_9}: move to pkgs/by-name
+Date: Sat, 17 Jan 2026 00:06:40 +0000
+Message-ID: <480855.patch.4ed18699f7c4@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/fac100d6fce32a10bc20092259598793c16a518b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/4ed18699f7c4dee7de08de2ad3f2b3275f0431dc
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,228 +14,202 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/li/libdvdnav/package.nix         | 30 ++++++++++
- pkgs/by-name/li/libdvdnav_4_2_1/package.nix   | 58 +++++++++++++++++++
- .../development/libraries/libdvdnav/4.2.1.nix | 56 ------------------
- .../libraries/libdvdnav/default.nix           | 30 ----------
- pkgs/top-level/all-packages.nix               |  5 --
- 5 files changed, 88 insertions(+), 91 deletions(-)
- create mode 100644 pkgs/by-name/li/libdvdnav/package.nix
- create mode 100644 pkgs/by-name/li/libdvdnav_4_2_1/package.nix
- delete mode 100644 pkgs/development/libraries/libdvdnav/4.2.1.nix
- delete mode 100644 pkgs/development/libraries/libdvdnav/default.nix
+ pkgs/by-name/li/libdvdread/package.nix        | 43 +++++++++++++++++++
+ pkgs/by-name/li/libdvdread_4_9_9/package.nix  | 32 ++++++++++++++
+ .../libraries/libdvdread/4.9.9.nix            | 32 --------------
+ .../libraries/libdvdread/default.nix          | 43 -------------------
+ pkgs/top-level/all-packages.nix               |  3 --
+ 5 files changed, 75 insertions(+), 78 deletions(-)
+ create mode 100644 pkgs/by-name/li/libdvdread/package.nix
+ create mode 100644 pkgs/by-name/li/libdvdread_4_9_9/package.nix
+ delete mode 100644 pkgs/development/libraries/libdvdread/4.9.9.nix
+ delete mode 100644 pkgs/development/libraries/libdvdread/default.nix
 
-diff --git a/pkgs/by-name/li/libdvdnav/package.nix b/pkgs/by-name/li/libdvdnav/package.nix
+diff --git a/pkgs/by-name/li/libdvdread/package.nix b/pkgs/by-name/li/libdvdread/package.nix
 new file mode 100644
-index 000000000000..5c6e4913ac68
+index 000000000000..4b2bd41af972
 --- /dev/null
-+++ b/pkgs/by-name/li/libdvdnav/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/li/libdvdread/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  meson,
++  ninja,
 +  pkg-config,
-+  libdvdread,
++  libdvdcss,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "libdvdnav";
-+  version = "6.1.1";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libdvdread";
++  version = "7.0.1";
 +
 +  src = fetchurl {
-+    url = "http://get.videolan.org/libdvdnav/${version}/libdvdnav-${version}.tar.bz2";
-+    sha256 = "sha256-wZGnR1lH0yP/doDPksD7G+gjdwGIXzdlbGTQTpjRjUg=";
++    url = "http://get.videolan.org/libdvdread/${finalAttrs.version}/libdvdread-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Lj4EowXBXDljqgOuG5qDwdI5iAAD/PPd6YbTlDNV1Ac=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libdvdread ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [ libdvdcss ];
++
++  mesonFlags = [
++    (lib.mesonEnable "libdvdcss" true)
++  ];
++
++  postInstall = ''
++    ln -s dvdread $out/include/libdvdread
++  '';
 +
 +  meta = {
 +    homepage = "http://dvdnav.mplayerhq.hu/";
-+    description = "Library that implements DVD navigation features such as DVD menus";
++    description = "Library for reading DVDs";
 +    license = lib.licenses.gpl2;
 +    maintainers = [ lib.maintainers.wmertens ];
 +    platforms = lib.platforms.unix;
 +  };
-+
-+  passthru = { inherit libdvdread; };
-+}
-diff --git a/pkgs/by-name/li/libdvdnav_4_2_1/package.nix b/pkgs/by-name/li/libdvdnav_4_2_1/package.nix
++})
+diff --git a/pkgs/by-name/li/libdvdread_4_9_9/package.nix b/pkgs/by-name/li/libdvdread_4_9_9/package.nix
 new file mode 100644
-index 000000000000..2af5f90057a8
+index 000000000000..c1b1e9b3f967
 --- /dev/null
-+++ b/pkgs/by-name/li/libdvdnav_4_2_1/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/li/libdvdread_4_9_9/package.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  pkg-config,
-+  libdvdread_4_9_9,
++  libdvdcss,
 +}:
-+let
-+  libdvdread = libdvdread_4_9_9;
-+in
++
 +stdenv.mkDerivation rec {
-+  pname = "libdvdnav";
-+  version = "4.2.1";
++  pname = "libdvdread";
++  version = "4.9.9";
 +
 +  src = fetchurl {
-+    url = "http://dvdnav.mplayerhq.hu/releases/libdvdnav-${version}.tar.xz";
-+    sha256 = "7fca272ecc3241b6de41bbbf7ac9a303ba25cb9e0c82aa23901d3104887f2372";
++    url = "http://dvdnav.mplayerhq.hu/releases/libdvdread-${version}.tar.xz";
++    sha256 = "d91275471ef69d488b05cf15c60e1cd65e17648bfc692b405787419f47ca424a";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libdvdread ];
++  buildInputs = [ libdvdcss ];
 +
-+  # The upstream supports two configuration workflow:
-+  # one is to generate ./configure via `autoconf`,
-+  # the other is to run ./configure2.
-+  # ./configure2 is a configuration script included in the upstream source
-+  # that supports common "--<name>" flags and generates config.mak and config.h.
-+  # See INSTALL inside the upstream source for detail.
-+  configureScript = "./configure2";
++  NIX_LDFLAGS = "-ldvdcss";
 +
-+  configureFlags = [
-+    "--cc=${stdenv.cc.targetPrefix}cc"
-+    # Let's strip the binaries ourselves,
-+    # as unprefixed `strip` command is not available during cross compilation.
-+    "--disable-strip"
-+  ];
-+
-+  preConfigure = ''
-+    mkdir -p $out
++  postInstall = ''
++    ln -s dvdread $out/include/libdvdread
 +  '';
-+
-+  makeFlags = [
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+    "LD=${stdenv.cc.targetPrefix}ld"
-+    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
-+  ];
 +
 +  meta = {
 +    homepage = "http://dvdnav.mplayerhq.hu/";
-+    description = "Library that implements DVD navigation features such as DVD menus";
-+    mainProgram = "dvdnav-config";
++    description = "Library for reading DVDs";
 +    license = lib.licenses.gpl2;
 +    maintainers = [ lib.maintainers.wmertens ];
 +    platforms = lib.platforms.linux;
 +  };
-+
-+  passthru = { inherit libdvdread; };
 +}
-diff --git a/pkgs/development/libraries/libdvdnav/4.2.1.nix b/pkgs/development/libraries/libdvdnav/4.2.1.nix
+diff --git a/pkgs/development/libraries/libdvdread/4.9.9.nix b/pkgs/development/libraries/libdvdread/4.9.9.nix
 deleted file mode 100644
-index 6b72938f7811..000000000000
---- a/pkgs/development/libraries/libdvdnav/4.2.1.nix
+index c1b1e9b3f967..000000000000
+--- a/pkgs/development/libraries/libdvdread/4.9.9.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
+@@ -1,32 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  pkg-config,
--  libdvdread,
+-  libdvdcss,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "libdvdnav";
--  version = "4.2.1";
+-  pname = "libdvdread";
+-  version = "4.9.9";
 -
 -  src = fetchurl {
--    url = "http://dvdnav.mplayerhq.hu/releases/libdvdnav-${version}.tar.xz";
--    sha256 = "7fca272ecc3241b6de41bbbf7ac9a303ba25cb9e0c82aa23901d3104887f2372";
+-    url = "http://dvdnav.mplayerhq.hu/releases/libdvdread-${version}.tar.xz";
+-    sha256 = "d91275471ef69d488b05cf15c60e1cd65e17648bfc692b405787419f47ca424a";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libdvdread ];
+-  buildInputs = [ libdvdcss ];
 -
--  # The upstream supports two configuration workflow:
--  # one is to generate ./configure via `autoconf`,
--  # the other is to run ./configure2.
--  # ./configure2 is a configuration script included in the upstream source
--  # that supports common "--<name>" flags and generates config.mak and config.h.
--  # See INSTALL inside the upstream source for detail.
--  configureScript = "./configure2";
+-  NIX_LDFLAGS = "-ldvdcss";
 -
--  configureFlags = [
--    "--cc=${stdenv.cc.targetPrefix}cc"
--    # Let's strip the binaries ourselves,
--    # as unprefixed `strip` command is not available during cross compilation.
--    "--disable-strip"
--  ];
--
--  preConfigure = ''
--    mkdir -p $out
+-  postInstall = ''
+-    ln -s dvdread $out/include/libdvdread
 -  '';
--
--  makeFlags = [
--    "AR=${stdenv.cc.targetPrefix}ar"
--    "LD=${stdenv.cc.targetPrefix}ld"
--    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
--  ];
 -
 -  meta = {
 -    homepage = "http://dvdnav.mplayerhq.hu/";
--    description = "Library that implements DVD navigation features such as DVD menus";
--    mainProgram = "dvdnav-config";
+-    description = "Library for reading DVDs";
 -    license = lib.licenses.gpl2;
 -    maintainers = [ lib.maintainers.wmertens ];
 -    platforms = lib.platforms.linux;
 -  };
--
--  passthru = { inherit libdvdread; };
 -}
-diff --git a/pkgs/development/libraries/libdvdnav/default.nix b/pkgs/development/libraries/libdvdnav/default.nix
+diff --git a/pkgs/development/libraries/libdvdread/default.nix b/pkgs/development/libraries/libdvdread/default.nix
 deleted file mode 100644
-index 5c6e4913ac68..000000000000
---- a/pkgs/development/libraries/libdvdnav/default.nix
+index 4b2bd41af972..000000000000
+--- a/pkgs/development/libraries/libdvdread/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,43 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
+-  meson,
+-  ninja,
 -  pkg-config,
--  libdvdread,
+-  libdvdcss,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "libdvdnav";
--  version = "6.1.1";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libdvdread";
+-  version = "7.0.1";
 -
 -  src = fetchurl {
--    url = "http://get.videolan.org/libdvdnav/${version}/libdvdnav-${version}.tar.bz2";
--    sha256 = "sha256-wZGnR1lH0yP/doDPksD7G+gjdwGIXzdlbGTQTpjRjUg=";
+-    url = "http://get.videolan.org/libdvdread/${finalAttrs.version}/libdvdread-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Lj4EowXBXDljqgOuG5qDwdI5iAAD/PPd6YbTlDNV1Ac=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libdvdread ];
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [ libdvdcss ];
+-
+-  mesonFlags = [
+-    (lib.mesonEnable "libdvdcss" true)
+-  ];
+-
+-  postInstall = ''
+-    ln -s dvdread $out/include/libdvdread
+-  '';
 -
 -  meta = {
 -    homepage = "http://dvdnav.mplayerhq.hu/";
--    description = "Library that implements DVD navigation features such as DVD menus";
+-    description = "Library for reading DVDs";
 -    license = lib.licenses.gpl2;
 -    maintainers = [ lib.maintainers.wmertens ];
 -    platforms = lib.platforms.unix;
 -  };
--
--  passthru = { inherit libdvdread; };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b846dff7d42..7baf6687d940 100644
+index 7baf6687d940..9024a74fc447 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7143,11 +7143,6 @@ with pkgs;
+@@ -7143,9 +7143,6 @@ with pkgs;
    libdbusmenu-gtk2 = libdbusmenu.override { gtkVersion = "2"; };
    libdbusmenu-gtk3 = libdbusmenu.override { gtkVersion = "3"; };
  
--  libdvdnav = callPackage ../development/libraries/libdvdnav { };
--  libdvdnav_4_2_1 = callPackage ../development/libraries/libdvdnav/4.2.1.nix {
--    libdvdread = libdvdread_4_9_9;
--  };
+-  libdvdread = callPackage ../development/libraries/libdvdread { };
+-  libdvdread_4_9_9 = callPackage ../development/libraries/libdvdread/4.9.9.nix { };
 -
-   libdvdread = callPackage ../development/libraries/libdvdread { };
-   libdvdread_4_9_9 = callPackage ../development/libraries/libdvdread/4.9.9.nix { };
+   dwarfdump = libdwarf.bin;
  
+   libfm-extra = libfm.override {
