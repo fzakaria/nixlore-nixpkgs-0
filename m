@@ -1,38 +1,17 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.86.0 -> 0.87.0
-Date: Sat, 17 Jan 2026 09:23:22 +0000
-Message-ID: <480965.patch.ed39fbea17c6@nixpkgs.nixlore.dev>
-In-Reply-To: <480965@nixpkgs.nixlore.dev>
-References: <480965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2025-11-08 -> 0-unstable-2026-01-10
+Date: Sat, 17 Jan 2026 09:24:01 +0000
+Message-ID: <480925.r3673670514@nixpkgs.nixlore.dev>
+In-Reply-To: <480925@nixpkgs.nixlore.dev>
+References: <480925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480965/commits/ed39fbea17c65e9007b07f4fb8a69ce4381cb36f
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480925#pullrequestreview-3673670514
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index c972582b243c..06140b708772 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -14,13 +14,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.86.0";
-+  version = "0.87.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-sypqDp67nMnxSmdUs2W8TCmfe2Ye9jO3vXLOpNeqjlI=";
-+    hash = "sha256-XdfB0izL2w5IYLr8RUiP9Dytg6cOONNk9EtVnvzv83k=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
