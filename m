@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slade: 3.2.10 -> 3.2.11
-Date: Sat, 17 Jan 2026 11:42:32 +0000
-Message-ID: <481001.patch.9c00dceb00b4@nixpkgs.nixlore.dev>
-In-Reply-To: <481001@nixpkgs.nixlore.dev>
-References: <481001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-ai: fix gcc15 build
+Date: Sat, 17 Jan 2026 11:45:21 +0000
+Message-ID: <480994.c3763227575@nixpkgs.nixlore.dev>
+In-Reply-To: <480994@nixpkgs.nixlore.dev>
+References: <480994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481001/commits/9c00dceb00b4c178bf2961cd0140c2ce8a98e700
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480994#issuecomment-3763227575
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sl/slade/package.nix b/pkgs/by-name/sl/slade/package.nix
-index 3dd90e566256..321d040a510b 100644
---- a/pkgs/by-name/sl/slade/package.nix
-+++ b/pkgs/by-name/sl/slade/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "slade";
--  version = "3.2.10";
-+  version = "3.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
-     tag = finalAttrs.version;
--    hash = "sha256-r1tfp0NomZEETY41wXIDvZbgCbBFEh4oW0qcnr/t/9E=";
-+    hash = "sha256-kZ6KyhI2oZH0SeymcHge9+rbq/ZGfhKXGdfOlje2zqM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480994`
+Commit: [`9a54ea5da311b4cd61ea94030e122aa1e002f2d1`](https://github.com/NixOS/nixpkgs/commit/9a54ea5da311b4cd61ea94030e122aa1e002f2d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a54ea5da311b4cd61ea94030e122aa1e002f2d1..pull/480994/head))
+Merge: [`a097085d7e432a917917efad0be301a182b14362`](https://github.com/NixOS/nixpkgs/commit/a097085d7e432a917917efad0be301a182b14362)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/21093587855
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lsp-ai
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lsp-ai
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lsp-ai
