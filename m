@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] freerpd: SLD2 -> SDL3, Option for UWAC, 3.18.0 -> 3.19.1, add updateScript, Assign maintainer
-Date: Sat, 17 Jan 2026 18:39:40 +0000
-Message-ID: <481111.c3764196470@nixpkgs.nixlore.dev>
-In-Reply-To: <481111@nixpkgs.nixlore.dev>
-References: <481111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sat, 17 Jan 2026 18:43:04 +0000
+Message-ID: <481112.c3764199058@nixpkgs.nixlore.dev>
+In-Reply-To: <481112@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481111#issuecomment-3764196470
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3764199058
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested remmina with RDP connection (works).
+```
+  dontStrip = true;
+  dontPatchELF = true;
+```
+have been tested in the derivation and don't have any effect.
