@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.42-47 -> 2.42-50, fixes CVE-2026-0915, CVE-2026-0861
-Date: Sat, 17 Jan 2026 15:26:06 +0000
-Message-ID: <480822.c3764013683@nixpkgs.nixlore.dev>
-In-Reply-To: <480822@nixpkgs.nixlore.dev>
-References: <480822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Backport release-25.11] codex: 0.63.0 -> 0.86.0
+Date: Sat, 17 Jan 2026 15:26:26 +0000
+Message-ID: <480963.c3764014254@nixpkgs.nixlore.dev>
+In-Reply-To: <480963@nixpkgs.nixlore.dev>
+References: <480963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480822#issuecomment-3764013683
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480963#issuecomment-3764014254
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As discussed last evening in Matrix, this isn't severe enough to restart the ongoing staging-next. Retargeted to staging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480963`
+Commit: `6294327a3991ab472186d993ab4584cbf9ad66fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
