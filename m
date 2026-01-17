@@ -1,13 +1,13 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fakeroot:_1.37.1.2_=E2=86=92_1.37.2?=
-Date: Sat, 17 Jan 2026 22:56:05 +0000
-Message-ID: <481154.c3764431957@nixpkgs.nixlore.dev>
-In-Reply-To: <481154@nixpkgs.nixlore.dev>
-References: <481154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.xiaomi-ble: 1.4.2 -> 1.5.0
+Date: Sat, 17 Jan 2026 22:57:09 +0000
+Message-ID: <481124.c3764432577@nixpkgs.nixlore.dev>
+In-Reply-To: <481124@nixpkgs.nixlore.dev>
+References: <481124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481154#issuecomment-3764431957
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481124#issuecomment-3764432577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,35 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481154`
-Commit: `ce9e494fcadb640fe08bc8d213e5185c624b4d71`
+Command: `nixpkgs-review pr 481124`
+Commit: `13b1cebd458be0c2b463a8b2748a74bbb7203aad`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- pixinsight
-- python314Packages.sss
-
-  :white_check_mark: 19 packages built:
-
-- apkg
-- apkg.dist
-- apptainer
-- apptainer-overriden-nixos
-- autofs5
-- fakeroot
-- freeipa
-- hylafaxplus
-- nixpkgs-manual
-- python313Packages.sss
-- singularity
-- singularity-overriden-nixos
-- sssd
-- tests.devShellTools.nixos
-- udocker
-- udocker.dist
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-- waydroid-helper
+- home-assistant-component-tests.xiaomi_ble
+- python313Packages.xiaomi-ble
+- python313Packages.xiaomi-ble.dist
+- python314Packages.xiaomi-ble
+- python314Packages.xiaomi-ble.dist
