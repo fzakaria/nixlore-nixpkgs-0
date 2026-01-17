@@ -1,27 +1,15 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "durable-vest" <durable-vest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] math-preview: use nodejs_24
-Date: Fri, 16 Jan 2026 23:51:47 +0000
-Message-ID: <480514.rc2700346719@nixpkgs.nixlore.dev>
-In-Reply-To: <480514.rc2700340769@nixpkgs.nixlore.dev>
-References: <480514@nixpkgs.nixlore.dev> <480514.rc2700340769@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hyprlandPlugins.hy3
+Date: Sat, 17 Jan 2026 00:37:07 +0000
+Message-ID: <480513.c3762376983@nixpkgs.nixlore.dev>
+In-Reply-To: <480513@nixpkgs.nixlore.dev>
+References: <480513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480514#discussion_r2700346719
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480513#issuecomment-3762376983
+X-GitHub-Login: durable-vest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/math-preview/package.nix b/pkgs/by-name/ma/math-preview/package.nix
-> @@ -18,7 +19,15 @@ buildNpmPackage rec {
-> [...]
-> +    # FIXME: remove in next release
-> +    (fetchpatch {
-> +      url = "https://gitlab.com/matsievskiysv/math-preview/-/commit/24ce83f020f4105ddb3d49f466f24736fd60c29a.patch";
-> +      hash = "sha256-6844jGzt3mfr9vwwykjmZ3zablh+aSRxkxSkv6KyWao=";
-> +    })
-> +  ];
-> +
-> +  npmDepsHash = "sha256-IzJszTaa8NMGRadRdBetfQXJfyjVKKYveTzbPOr07Sw=";
-
-Yes, this is no tag, but we have version bump.
+Reproduced locally, full logs https://0x0.st/P8FT.txt
