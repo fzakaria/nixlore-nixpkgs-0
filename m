@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.distributed: 2025.12.0 -> 2026.1.1
-Date: Sat, 17 Jan 2026 03:59:49 +0000
-Message-ID: <480907.patch.a2623b2e7a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.distributed: migrate to finalAttrs
+Date: Sat, 17 Jan 2026 03:59:50 +0000
+Message-ID: <480907.patch.cd91a671920b@nixpkgs.nixlore.dev>
 In-Reply-To: <480907@nixpkgs.nixlore.dev>
 References: <480907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480907/commits/a2623b2e7a97d4d9acb56f0e960297a5fafa8fc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480907/commits/cd91a671920be0933b9128de3033fd3f7af0c3d0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/distributed/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 1e6a92692117..101649f5c17e 100644
+index 101649f5c17e..4da4e8d763d1 100644
 --- a/pkgs/development/python-modules/distributed/default.nix
 +++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -27,14 +27,14 @@
+@@ -25,7 +25,7 @@
+   zict,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "distributed";
--  version = "2025.12.0";
-+  version = "2026.1.1";
+   version = "2026.1.1";
    pyproject = true;
- 
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "dask";
      repo = "distributed";
-     tag = version;
--    hash = "sha256-srFYbAdlnxpxhSVFqd1geOBoD7bbpLNSlAUWNtefokM=";
-+    hash = "sha256-xriIsrdFNSHAO9SmdowXK9uPW06ziz9uGie3PkYncqo=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-xriIsrdFNSHAO9SmdowXK9uPW06ziz9uGie3PkYncqo=";
    };
  
-   build-system = [
+@@ -70,8 +70,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Distributed computation in Python";
+     homepage = "https://distributed.readthedocs.io/";
+-    changelog = "https://github.com/dask/distributed/releases/tag/${src.tag}";
++    changelog = "https://github.com/dask/distributed/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ teh ];
+   };
+-}
++})
