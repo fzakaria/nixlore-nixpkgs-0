@@ -1,15 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kagglehub: 0.3.13 -> 0.4.0
-Date: Sat, 17 Jan 2026 20:16:43 +0000
-Message-ID: <480695.merged.1768681003@nixpkgs.nixlore.dev>
-In-Reply-To: <480695@nixpkgs.nixlore.dev>
-References: <480695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geojson: use finalAttrs
+Date: Sat, 17 Jan 2026 20:18:17 +0000
+Message-ID: <480720.merged.1768681097@nixpkgs.nixlore.dev>
+In-Reply-To: <480720@nixpkgs.nixlore.dev>
+References: <480720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480720
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72160536b49a3deba9f062721e6305bf5da21654.
+Merged into master as 836185cdfa6958684c3dc7443a757baaa38ccb07.
