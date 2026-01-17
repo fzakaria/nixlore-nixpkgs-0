@@ -1,32 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lasuite-docs: 4.2.0 -> 4.4.0
-Date: Sat, 17 Jan 2026 16:18:19 +0000
-Message-ID: <481082.patch.65298275faef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lasuite-docs-frontend: 4.2.0 -> 4.4.0
+Date: Sat, 17 Jan 2026 16:18:20 +0000
+Message-ID: <481082.patch.194a70d8f646@nixpkgs.nixlore.dev>
 In-Reply-To: <481082@nixpkgs.nixlore.dev>
 References: <481082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481082/commits/65298275faefe6e3ccf5a05d73a6c872cefbbc80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481082/commits/194a70d8f64602401a9e4882d005c702a2889c27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/suitenumerique/docs/blob/v4.4.0/CHANGELOG.md
----
- pkgs/by-name/la/lasuite-docs/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+https://github.com/suitenumerique/docs/security/advisories/GHSA-4rwv-ghwh-9rv6
 
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index adb7060169d8..3be6d11eec1d 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -17,12 +17,12 @@ let
-     };
-   };
+Fixes: CVE-2026-22867
+---
+ pkgs/by-name/la/lasuite-docs-frontend/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+index d250ae13ed21..64dbe9867d8a 100644
+--- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+@@ -12,20 +12,20 @@
  
+ stdenv.mkDerivation rec {
+   pname = "lasuite-docs-frontend";
 -  version = "4.2.0";
 +  version = "4.4.0";
+ 
    src = fetchFromGitHub {
      owner = "suitenumerique";
      repo = "docs";
@@ -35,21 +39,12 @@ index adb7060169d8..3be6d11eec1d 100644
 +    hash = "sha256-Cm/Ch7dBKInQYPFGfSlSMLgj8uQR6E3S+6gCFUyvFSU=";
    };
  
-   mail-templates = stdenv.mkDerivation {
-@@ -35,7 +35,7 @@ let
+   sourceRoot = "source/src/frontend";
  
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${src}/src/mail/yarn.lock";
--      hash = "sha256-kwt4vSIiC8NNaKmygl2moV8ft02eB4ylPND4oe9tBUA=";
-+      hash = "sha256-g71OGg0PAo60h0bC+oOyvLvPOCg0pYXuYD8vsR5X9/k=";
-     };
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/src/frontend/yarn.lock";
+-    hash = "sha256-tttq1Tp6BZ30cJJgRBoHaBJesmqhkFNuk9tftitGNVw=";
++    hash = "sha256-JacPecJvdyATea8o1jQOxY9Gzx4kH+HLqE0eq03dzjg=";
+   };
  
-     nativeBuildInputs = [
-@@ -91,6 +91,7 @@ python.pkgs.buildPythonApplication rec {
-       factory-boy
-       gunicorn
-       jsonschema
-+      langfuse
-       lxml
-       markdown
-       mozilla-django-oidc
+   nativeBuildInputs = [
