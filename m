@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/32] gtkspell{2,3}: move to pkgs/by-name
-Date: Sat, 17 Jan 2026 00:06:18 +0000
-Message-ID: <480855.patch.3a9a26bbecbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/32] gupnp{,_1_6}: move to pkgs/by-name
+Date: Sat, 17 Jan 2026 00:06:19 +0000
+Message-ID: <480855.patch.cab519b4047d@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/3a9a26bbecbde097cfae193a100a57227e8a46bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/cab519b4047dcffe9b5a381dd624042e7de1e43f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,323 +14,551 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/gt/gtkspell2/gettext-0.25.patch  | 15 +++++
- pkgs/by-name/gt/gtkspell2/package.nix         | 57 +++++++++++++++++++
- pkgs/by-name/gt/gtkspell3/package.nix         | 55 ++++++++++++++++++
- pkgs/development/libraries/gtkspell/3.nix     | 55 ------------------
- .../libraries/gtkspell/default.nix            | 57 -------------------
- .../libraries/gtkspell/gettext-0.25.patch     | 15 -----
- pkgs/top-level/all-packages.nix               |  4 --
- 7 files changed, 127 insertions(+), 131 deletions(-)
- create mode 100644 pkgs/by-name/gt/gtkspell2/gettext-0.25.patch
- create mode 100644 pkgs/by-name/gt/gtkspell2/package.nix
- create mode 100644 pkgs/by-name/gt/gtkspell3/package.nix
- delete mode 100644 pkgs/development/libraries/gtkspell/3.nix
- delete mode 100644 pkgs/development/libraries/gtkspell/default.nix
- delete mode 100644 pkgs/development/libraries/gtkspell/gettext-0.25.patch
+ ...eclare-header-dependencies-as-public.patch |  55 +++++++++
+ pkgs/by-name/gu/gupnp/package.nix             | 107 ++++++++++++++++++
+ pkgs/by-name/gu/gupnp_1_6/package.nix         |  79 +++++++++++++
+ ...eclare-header-dependencies-as-public.patch |  55 ---------
+ pkgs/development/libraries/gupnp/1.6.nix      |  79 -------------
+ pkgs/development/libraries/gupnp/default.nix  | 107 ------------------
+ pkgs/top-level/all-packages.nix               |   4 -
+ 7 files changed, 241 insertions(+), 245 deletions(-)
+ create mode 100644 pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+ create mode 100644 pkgs/by-name/gu/gupnp/package.nix
+ create mode 100644 pkgs/by-name/gu/gupnp_1_6/package.nix
+ delete mode 100644 pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+ delete mode 100644 pkgs/development/libraries/gupnp/1.6.nix
+ delete mode 100644 pkgs/development/libraries/gupnp/default.nix
 
-diff --git a/pkgs/by-name/gt/gtkspell2/gettext-0.25.patch b/pkgs/by-name/gt/gtkspell2/gettext-0.25.patch
+diff --git a/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch b/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
 new file mode 100644
-index 000000000000..abe8c5446508
+index 000000000000..46a2dae382d2
 --- /dev/null
-+++ b/pkgs/by-name/gt/gtkspell2/gettext-0.25.patch
-@@ -0,0 +1,15 @@
-+diff --git a/configure.ac b/configure.ac
-+index e926833..667a8e6 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -12,6 +12,10 @@ AC_CONFIG_SRCDIR(gtkspell/gtkspell.c)
-+ AM_INIT_AUTOMAKE(AC_PACKAGE_NAME, AC_PACKAGE_VERSION)
-+ AC_CONFIG_HEADERS([config.h])
-+ 
-++AC_CONFIG_MACRO_DIRS([m4])
-++AM_GNU_GETTEXT_VERSION([0.25])
-++AM_GNU_GETTEXT([external])
-++
-+ SPELLER_LIB=-lenchant
-+       
-+ AC_SUBST(SPELLER_LIB)
-diff --git a/pkgs/by-name/gt/gtkspell2/package.nix b/pkgs/by-name/gt/gtkspell2/package.nix
-new file mode 100644
-index 000000000000..3992e67f64c7
---- /dev/null
-+++ b/pkgs/by-name/gt/gtkspell2/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  fetchpatch,
-+  autoreconfHook,
-+  docbook_xsl,
-+  gtk-doc,
-+  intltool,
-+  pkg-config,
-+  aspell,
-+  enchant,
-+  gtk2,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gtkspell";
-+  version = "2.0.16";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/gtkspell/${pname}-${version}.tar.gz";
-+    sha256 = "00hdv28bp72kg1mq2jdz1sdw2b8mb9iclsp7jdqwpck705bdriwg";
-+  };
-+
-+  patches = [
-+    # Fix build with gettext 0.25
-+    ./gettext-0.25.patch
-+    # Build with enchant 2
-+    # https://github.com/archlinux/svntogit-packages/tree/packages/gtkspell/trunk
-+    (fetchpatch {
-+      url = "https://github.com/archlinux/svntogit-packages/raw/17fb30b5196db378c18e7c115f28e97b962b95ff/trunk/enchant-2.diff";
-+      sha256 = "0d9409bnapwzwhnfpz3dvl6qalskqa4lzmhrmciazsypbw3ry5rf";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    docbook_xsl
-+    gtk2 # GLIB_GNU_GETTEXT
-+    gtk-doc
-+    intltool
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aspell
-+    enchant
-+    gtk2
-+  ];
-+
-+  meta = {
-+    description = "Word-processor-style highlighting and replacement of misspelled words";
-+    homepage = "https://gtkspell.sourceforge.net";
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/by-name/gt/gtkspell3/package.nix b/pkgs/by-name/gt/gtkspell3/package.nix
-new file mode 100644
-index 000000000000..0d379530af3a
---- /dev/null
-+++ b/pkgs/by-name/gt/gtkspell3/package.nix
++++ b/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
 @@ -0,0 +1,55 @@
++From a3461f69222ef23b2edd411c5fc8daefea556a2c Mon Sep 17 00:00:00 2001
++From: Jan Tojnar <jtojnar@gmail.com>
++Date: Wed, 20 Oct 2021 20:55:29 +0200
++Subject: [PATCH] pkg-config: Declare header dependencies as public
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++The headers include libsoup and libxml2 headers but those libraries are only
++listed in Requires.private. This does not matter for upstream pkg-config
++because it uses Cflags from libraries in Requires.private as well but as our
++pkg-config is patched to only use Requires.private for static linking.
++
++Let’s add libsoup-2.4 and libxml-2.0 to Requires rather than Requires.private
++to make the reverse dependencies correctly find their headers.
++---
++ libgupnp/meson.build | 2 +-
++ meson.build          | 3 ++-
++ 2 files changed, 3 insertions(+), 2 deletions(-)
++
++diff --git a/libgupnp/meson.build b/libgupnp/meson.build
++index cb8a102..5fda9d8 100644
++--- a/libgupnp/meson.build
+++++ b/libgupnp/meson.build
++@@ -129,7 +129,7 @@ pkg.generate(
++     libgupnp,
++     subdirs: 'gupnp-1.2',
++     name : 'gupnp-1.2',
++-    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2'],
+++    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2', 'libsoup-2.4 >= ' + libsoup_version, 'libxml-2.0'],
++     description : 'GObject-based UPnP library',
++     version : meson.project_version(),
++     filebase : 'gupnp-1.2'
++diff --git a/meson.build b/meson.build
++index 3790bcf..c96a983 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -25,12 +25,13 @@ gssdp_dep = dependency('gssdp-1.2', version : '>= 1.3.0', default_options: ['sni
++ 
++ gio_unix = dependency('gio-unix-2.0', version: '>= 2.44', required: host_machine.system() != 'windows')
++ 
+++libsoup_version = '2.48.0'
++ dependencies = [
++     dependency('glib-2.0', version : '>= ' + glib_version),
++     dependency('gio-2.0', version : '>= ' + glib_version),
++     dependency('gmodule-2.0', version : '>= ' + glib_version),
++     dependency('gobject-2.0', version : '>= ' + glib_version),
++-    dependency('libsoup-2.4', version : '>= 2.48.0'),
+++    dependency('libsoup-2.4', version : '>= ' + libsoup_version),
++     gssdp_dep,
++     dependency('libxml-2.0'),
++ ]
++-- 
++2.33.0
++
+diff --git a/pkgs/by-name/gu/gupnp/package.nix b/pkgs/by-name/gu/gupnp/package.nix
+new file mode 100644
+index 000000000000..74d70e05e5f8
+--- /dev/null
++++ b/pkgs/by-name/gu/gupnp/package.nix
+@@ -0,0 +1,107 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchurl,
-+  gtk3,
-+  aspell,
++  fetchpatch2,
++  meson,
++  ninja,
 +  pkg-config,
-+  enchant,
-+  isocodes,
-+  intltool,
 +  gobject-introspection,
 +  vala,
++  gtk-doc,
++  docbook_xsl,
++  docbook_xml_dtd_412,
++  docbook_xml_dtd_45,
++  glib,
++  gssdp,
++  libsoup_2_4,
++  libxml2,
++  libuuid,
++  gnome,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "gtkspell";
-+  version = "3.0.10";
++  pname = "gupnp";
++  version = "1.4.4";
 +
 +  outputs = [
 +    "out"
 +    "dev"
++  ]
++  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "sha256-N2GxXLBjYh+Efz7/t9djfwMXUA/Ka9oeGQT3OSF1Ch8=";
++  };
++
++  patches = [
++    # Bring .pc file in line with our patched pkg-config.
++    ./0001-pkg-config-Declare-header-dependencies-as-public.patch
++
++    # Unbreak build with Meson 1.2.0
++    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/33
++    (fetchpatch2 {
++      name = "meson-1.2-fix.patch";
++      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/85c0244cfbf933d3e90d50ab68394c68d86f9ed5.patch";
++      hash = "sha256-poDhkEgDTpgGnTbbZLPwx8Alf0h81vmzJyx3izWmDGw=";
++    })
++
++    # Fix build against libxml2 2.11
++    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
++    (fetchpatch2 {
++      name = "libxml2-2.11-fix.patch";
++      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
++      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
++    })
++  ];
++
++  depsBuildBuild = [
++    pkg-config
++  ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    vala
++    gtk-doc
++    docbook_xsl
++    docbook_xml_dtd_412
++    docbook_xml_dtd_45
++  ];
++
++  buildInputs = [
++    libuuid
++  ];
++
++  propagatedBuildInputs = [
++    glib
++    gssdp
++    libsoup_2_4
++    libxml2
++  ];
++
++  mesonFlags = [
++    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
++  ];
++
++  # Bail out! ERROR:../tests/test-bugs.c:168:test_on_timeout: code should not be reached
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = "gupnp";
++      freeze = true;
++    };
++  };
++
++  meta = {
++    homepage = "http://www.gupnp.org/";
++    description = "Implementation of the UPnP specification";
++    mainProgram = "gupnp-binding-tool-1.2";
++    license = lib.licenses.lgpl2Plus;
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/by-name/gu/gupnp_1_6/package.nix b/pkgs/by-name/gu/gupnp_1_6/package.nix
+new file mode 100644
+index 000000000000..f9c9c50a629c
+--- /dev/null
++++ b/pkgs/by-name/gu/gupnp_1_6/package.nix
+@@ -0,0 +1,79 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  meson,
++  ninja,
++  pkg-config,
++  gobject-introspection,
++  vala,
++  gi-docgen,
++  glib,
++  gssdp_1_6,
++  libsoup_3,
++  libxml2,
++  gnome,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gupnp";
++  version = "1.6.9";
++
++  outputs = [
++    "out"
++    "dev"
++    "devdoc"
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/gtkspell/gtkspell3-${version}.tar.xz";
-+    sha256 = "0cjp6xdcnzh6kka42w9g0w2ihqjlq8yl8hjm9wsfnixk6qwgch5h";
++    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor finalAttrs.version}/gupnp-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Lttu42E1WOYvU4c1NoruJxUbfgnU4uLFFgaDPagBhps=";
 +  };
++
++  depsBuildBuild = [
++    pkg-config
++  ];
 +
 +  nativeBuildInputs = [
++    meson
++    ninja
 +    pkg-config
-+    intltool
 +    gobject-introspection
 +    vala
++    gi-docgen
 +  ];
-+  buildInputs = [
-+    aspell
-+    gtk3
-+    enchant
-+    isocodes
-+  ];
-+  propagatedBuildInputs = [ enchant ];
 +
-+  configureFlags = [
-+    "--enable-introspection"
-+    "--enable-vala"
++  propagatedBuildInputs = [
++    glib
++    gssdp_1_6
++    libsoup_3
++    libxml2
 +  ];
++
++  mesonFlags = [
++    "-Dgtk_doc=true"
++  ];
++
++  # On Darwin: Failed to bind socket, Operation not permitted
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      attrPath = "gupnp_1_6";
++      packageName = "gupnp";
++    };
++  };
 +
 +  meta = {
-+    homepage = "https://gtkspell.sourceforge.net/";
-+    description = "Word-processor-style highlighting GtkTextView widget";
-+    license = lib.licenses.gpl2Plus;
++    homepage = "http://www.gupnp.org/";
++    description = "Implementation of the UPnP specification";
++    mainProgram = "gupnp-binding-tool-1.6";
++    license = lib.licenses.lgpl2Plus;
 +    platforms = lib.platforms.unix;
-+    maintainers = [ ];
 +  };
-+}
-diff --git a/pkgs/development/libraries/gtkspell/3.nix b/pkgs/development/libraries/gtkspell/3.nix
++})
+diff --git a/pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch b/pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
 deleted file mode 100644
-index 0d379530af3a..000000000000
---- a/pkgs/development/libraries/gtkspell/3.nix
+index 46a2dae382d2..000000000000
+--- a/pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
 +++ /dev/null
 @@ -1,55 +0,0 @@
+-From a3461f69222ef23b2edd411c5fc8daefea556a2c Mon Sep 17 00:00:00 2001
+-From: Jan Tojnar <jtojnar@gmail.com>
+-Date: Wed, 20 Oct 2021 20:55:29 +0200
+-Subject: [PATCH] pkg-config: Declare header dependencies as public
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-The headers include libsoup and libxml2 headers but those libraries are only
+-listed in Requires.private. This does not matter for upstream pkg-config
+-because it uses Cflags from libraries in Requires.private as well but as our
+-pkg-config is patched to only use Requires.private for static linking.
+-
+-Let’s add libsoup-2.4 and libxml-2.0 to Requires rather than Requires.private
+-to make the reverse dependencies correctly find their headers.
+----
+- libgupnp/meson.build | 2 +-
+- meson.build          | 3 ++-
+- 2 files changed, 3 insertions(+), 2 deletions(-)
+-
+-diff --git a/libgupnp/meson.build b/libgupnp/meson.build
+-index cb8a102..5fda9d8 100644
+---- a/libgupnp/meson.build
+-+++ b/libgupnp/meson.build
+-@@ -129,7 +129,7 @@ pkg.generate(
+-     libgupnp,
+-     subdirs: 'gupnp-1.2',
+-     name : 'gupnp-1.2',
+--    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2'],
+-+    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2', 'libsoup-2.4 >= ' + libsoup_version, 'libxml-2.0'],
+-     description : 'GObject-based UPnP library',
+-     version : meson.project_version(),
+-     filebase : 'gupnp-1.2'
+-diff --git a/meson.build b/meson.build
+-index 3790bcf..c96a983 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -25,12 +25,13 @@ gssdp_dep = dependency('gssdp-1.2', version : '>= 1.3.0', default_options: ['sni
+- 
+- gio_unix = dependency('gio-unix-2.0', version: '>= 2.44', required: host_machine.system() != 'windows')
+- 
+-+libsoup_version = '2.48.0'
+- dependencies = [
+-     dependency('glib-2.0', version : '>= ' + glib_version),
+-     dependency('gio-2.0', version : '>= ' + glib_version),
+-     dependency('gmodule-2.0', version : '>= ' + glib_version),
+-     dependency('gobject-2.0', version : '>= ' + glib_version),
+--    dependency('libsoup-2.4', version : '>= 2.48.0'),
+-+    dependency('libsoup-2.4', version : '>= ' + libsoup_version),
+-     gssdp_dep,
+-     dependency('libxml-2.0'),
+- ]
+--- 
+-2.33.0
+-
+diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
+deleted file mode 100644
+index f9c9c50a629c..000000000000
+--- a/pkgs/development/libraries/gupnp/1.6.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  lib,
 -  fetchurl,
--  gtk3,
--  aspell,
+-  meson,
+-  ninja,
 -  pkg-config,
--  enchant,
--  isocodes,
--  intltool,
 -  gobject-introspection,
 -  vala,
+-  gi-docgen,
+-  glib,
+-  gssdp_1_6,
+-  libsoup_3,
+-  libxml2,
+-  gnome,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "gtkspell";
--  version = "3.0.10";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gupnp";
+-  version = "1.6.9";
 -
 -  outputs = [
 -    "out"
 -    "dev"
+-    "devdoc"
 -  ];
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/gtkspell/gtkspell3-${version}.tar.xz";
--    sha256 = "0cjp6xdcnzh6kka42w9g0w2ihqjlq8yl8hjm9wsfnixk6qwgch5h";
+-    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor finalAttrs.version}/gupnp-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Lttu42E1WOYvU4c1NoruJxUbfgnU4uLFFgaDPagBhps=";
 -  };
+-
+-  depsBuildBuild = [
+-    pkg-config
+-  ];
 -
 -  nativeBuildInputs = [
+-    meson
+-    ninja
 -    pkg-config
--    intltool
 -    gobject-introspection
 -    vala
+-    gi-docgen
 -  ];
--  buildInputs = [
--    aspell
--    gtk3
--    enchant
--    isocodes
--  ];
--  propagatedBuildInputs = [ enchant ];
 -
--  configureFlags = [
--    "--enable-introspection"
--    "--enable-vala"
+-  propagatedBuildInputs = [
+-    glib
+-    gssdp_1_6
+-    libsoup_3
+-    libxml2
 -  ];
+-
+-  mesonFlags = [
+-    "-Dgtk_doc=true"
+-  ];
+-
+-  # On Darwin: Failed to bind socket, Operation not permitted
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  postFixup = ''
+-    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+-    moveToOutput "share/doc" "$devdoc"
+-  '';
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      attrPath = "gupnp_1_6";
+-      packageName = "gupnp";
+-    };
+-  };
 -
 -  meta = {
--    homepage = "https://gtkspell.sourceforge.net/";
--    description = "Word-processor-style highlighting GtkTextView widget";
--    license = lib.licenses.gpl2Plus;
+-    homepage = "http://www.gupnp.org/";
+-    description = "Implementation of the UPnP specification";
+-    mainProgram = "gupnp-binding-tool-1.6";
+-    license = lib.licenses.lgpl2Plus;
 -    platforms = lib.platforms.unix;
--    maintainers = [ ];
 -  };
--}
-diff --git a/pkgs/development/libraries/gtkspell/default.nix b/pkgs/development/libraries/gtkspell/default.nix
+-})
+diff --git a/pkgs/development/libraries/gupnp/default.nix b/pkgs/development/libraries/gupnp/default.nix
 deleted file mode 100644
-index 3992e67f64c7..000000000000
---- a/pkgs/development/libraries/gtkspell/default.nix
+index 74d70e05e5f8..000000000000
+--- a/pkgs/development/libraries/gupnp/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,107 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchurl,
--  fetchpatch,
--  autoreconfHook,
--  docbook_xsl,
--  gtk-doc,
--  intltool,
+-  fetchpatch2,
+-  meson,
+-  ninja,
 -  pkg-config,
--  aspell,
--  enchant,
--  gtk2,
+-  gobject-introspection,
+-  vala,
+-  gtk-doc,
+-  docbook_xsl,
+-  docbook_xml_dtd_412,
+-  docbook_xml_dtd_45,
+-  glib,
+-  gssdp,
+-  libsoup_2_4,
+-  libxml2,
+-  libuuid,
+-  gnome,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gtkspell";
--  version = "2.0.16";
+-  pname = "gupnp";
+-  version = "1.4.4";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ]
+-  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/gtkspell/${pname}-${version}.tar.gz";
--    sha256 = "00hdv28bp72kg1mq2jdz1sdw2b8mb9iclsp7jdqwpck705bdriwg";
+-    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-N2GxXLBjYh+Efz7/t9djfwMXUA/Ka9oeGQT3OSF1Ch8=";
 -  };
 -
 -  patches = [
--    # Fix build with gettext 0.25
--    ./gettext-0.25.patch
--    # Build with enchant 2
--    # https://github.com/archlinux/svntogit-packages/tree/packages/gtkspell/trunk
--    (fetchpatch {
--      url = "https://github.com/archlinux/svntogit-packages/raw/17fb30b5196db378c18e7c115f28e97b962b95ff/trunk/enchant-2.diff";
--      sha256 = "0d9409bnapwzwhnfpz3dvl6qalskqa4lzmhrmciazsypbw3ry5rf";
+-    # Bring .pc file in line with our patched pkg-config.
+-    ./0001-pkg-config-Declare-header-dependencies-as-public.patch
+-
+-    # Unbreak build with Meson 1.2.0
+-    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/33
+-    (fetchpatch2 {
+-      name = "meson-1.2-fix.patch";
+-      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/85c0244cfbf933d3e90d50ab68394c68d86f9ed5.patch";
+-      hash = "sha256-poDhkEgDTpgGnTbbZLPwx8Alf0h81vmzJyx3izWmDGw=";
+-    })
+-
+-    # Fix build against libxml2 2.11
+-    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
+-    (fetchpatch2 {
+-      name = "libxml2-2.11-fix.patch";
+-      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
+-      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
 -    })
 -  ];
 -
--  nativeBuildInputs = [
--    autoreconfHook
--    docbook_xsl
--    gtk2 # GLIB_GNU_GETTEXT
--    gtk-doc
--    intltool
+-  depsBuildBuild = [
 -    pkg-config
 -  ];
 -
--  buildInputs = [
--    aspell
--    enchant
--    gtk2
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    gobject-introspection
+-    vala
+-    gtk-doc
+-    docbook_xsl
+-    docbook_xml_dtd_412
+-    docbook_xml_dtd_45
 -  ];
 -
+-  buildInputs = [
+-    libuuid
+-  ];
+-
+-  propagatedBuildInputs = [
+-    glib
+-    gssdp
+-    libsoup_2_4
+-    libxml2
+-  ];
+-
+-  mesonFlags = [
+-    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+-  ];
+-
+-  # Bail out! ERROR:../tests/test-bugs.c:168:test_on_timeout: code should not be reached
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "gupnp";
+-      freeze = true;
+-    };
+-  };
+-
 -  meta = {
--    description = "Word-processor-style highlighting and replacement of misspelled words";
--    homepage = "https://gtkspell.sourceforge.net";
+-    homepage = "http://www.gupnp.org/";
+-    description = "Implementation of the UPnP specification";
+-    mainProgram = "gupnp-binding-tool-1.2";
+-    license = lib.licenses.lgpl2Plus;
 -    platforms = lib.platforms.unix;
--    license = lib.licenses.gpl2;
 -  };
 -}
-diff --git a/pkgs/development/libraries/gtkspell/gettext-0.25.patch b/pkgs/development/libraries/gtkspell/gettext-0.25.patch
-deleted file mode 100644
-index abe8c5446508..000000000000
---- a/pkgs/development/libraries/gtkspell/gettext-0.25.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/configure.ac b/configure.ac
--index e926833..667a8e6 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -12,6 +12,10 @@ AC_CONFIG_SRCDIR(gtkspell/gtkspell.c)
-- AM_INIT_AUTOMAKE(AC_PACKAGE_NAME, AC_PACKAGE_VERSION)
-- AC_CONFIG_HEADERS([config.h])
-- 
--+AC_CONFIG_MACRO_DIRS([m4])
--+AM_GNU_GETTEXT_VERSION([0.25])
--+AM_GNU_GETTEXT([external])
--+
-- SPELLER_LIB=-lenchant
--       
-- AC_SUBST(SPELLER_LIB)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fbd8c72f28da..9d383e500132 100644
+index 9d383e500132..141ac8b3216f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7016,10 +7016,6 @@ with pkgs;
+@@ -2758,10 +2758,6 @@ with pkgs;
  
-   gtksourceview5 = callPackage ../development/libraries/gtksourceview/5.x.nix { };
+   gup = callPackage ../development/tools/build-managers/gup { };
  
--  gtkspell2 = callPackage ../development/libraries/gtkspell { };
+-  gupnp = callPackage ../development/libraries/gupnp { };
 -
--  gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
+-  gupnp_1_6 = callPackage ../development/libraries/gupnp/1.6.nix { };
 -
-   gwenhywfar = callPackage ../development/libraries/aqbanking/gwenhywfar.nix { };
+   gvm-tools = with python3.pkgs; toPythonApplication gvm-tools;
  
-   hamlib = hamlib_3;
+   gzip = callPackage ../tools/compression/gzip { };
