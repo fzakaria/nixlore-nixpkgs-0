@@ -1,48 +1,89 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] psc: init at 0.3.2
-Date: Sat, 17 Jan 2026 20:29:37 +0000
-Message-ID: <481141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bpf2go: init at 0.20.0
+Date: Sat, 17 Jan 2026 20:29:38 +0000
+Message-ID: <481141.patch.319e0fb14093@nixpkgs.nixlore.dev>
+In-Reply-To: <481141@nixpkgs.nixlore.dev>
+References: <481141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481141/commits/319e0fb140938dcb70466a56c197e991a264fddb
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`psc` (`ps` container) is a fast process scanner that uses eBPF iterators and Google CEL to query system state with precision and full container context.
+bpf2go is a code generator tool from cilium/ebpf that compiles eBPF C
+programs and generates Go bindings for them. It's commonly used by Go
+projects that need to embed eBPF programs.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/cilium/ebpf
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481141
-base-commit: a937176f1ef6d496cc7f0cf80049026dad9c3ce6
+ pkgs/by-name/bp/bpf2go/package.nix | 59 ++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/bp/bpf2go/package.nix
+
+diff --git a/pkgs/by-name/bp/bpf2go/package.nix b/pkgs/by-name/bp/bpf2go/package.nix
+new file mode 100644
+index 000000000000..0d67453ff004
+--- /dev/null
++++ b/pkgs/by-name/bp/bpf2go/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  clang,
++  llvmPackages,
++}:
++
++buildGoModule rec {
++  pname = "bpf2go";
++  version = "0.20.0";
++
++  src = fetchFromGitHub {
++    owner = "cilium";
++    repo = "ebpf";
++    rev = "v${version}";
++    hash = "sha256-rb2fkVF5/fQLzil+Ns8VeeC785kFWLWrDt92VNcMWk0=";
++  };
++
++  vendorHash = "sha256-PEkr+uL/hO2fKYGt+IgRghWFH75mv54uyhi0D3JPhAc=";
++
++  subPackages = [ "cmd/bpf2go" ];
++
++  # Tests require clang and llvm-strip; run via passthru.tests instead
++  doCheck = false;
++
++  passthru.tests.bpf2go = buildGoModule {
++    pname = "bpf2go-tests";
++    inherit version src vendorHash;
++
++    subPackages = [ "cmd/bpf2go" ];
++
++    nativeCheckInputs = [
++      clang
++      llvmPackages.bintools
++    ];
++
++    # eBPF targets don't support -fzero-call-used-regs
++    hardeningDisable = [ "zerocallusedregs" ];
++
++    doCheck = true;
++
++    # TestRun cross-compiles for multiple architectures and needs network access
++    checkFlags = [ "-skip=^TestRun$" ];
++
++    # Don't install anything, just run tests
++    installPhase = "touch $out";
++  };
++
++  meta = {
++    description = "Generate Go bindings for eBPF programs";
++    homepage = "https://github.com/cilium/ebpf";
++    changelog = "https://github.com/cilium/ebpf/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "bpf2go";
++    platforms = lib.platforms.linux;
++  };
++}
