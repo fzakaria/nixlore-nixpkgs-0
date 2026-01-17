@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: 2.91 -> 2.92
-Date: Sat, 17 Jan 2026 09:42:13 +0000
-Message-ID: <480262.c3762955969@nixpkgs.nixlore.dev>
-In-Reply-To: <480262@nixpkgs.nixlore.dev>
-References: <480262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud31: 31.0.12 -> 31.0.13, nextcloud32: 32.0.3 -> 32.0.5, nextcloudPackages: update
+Date: Sat, 17 Jan 2026 09:44:00 +0000
+Message-ID: <480359.c3762957246@nixpkgs.nixlore.dev>
+In-Reply-To: <480359@nixpkgs.nixlore.dev>
+References: <480359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480262#issuecomment-3762955969
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480359#issuecomment-3762957246
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2738
+Taking a look now.
