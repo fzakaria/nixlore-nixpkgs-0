@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
-Date: Sat, 17 Jan 2026 13:32:27 +0000
-Message-ID: <481022.c3763729284@nixpkgs.nixlore.dev>
-In-Reply-To: <481022@nixpkgs.nixlore.dev>
-References: <481022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2025.10 -> 1.2026.1
+Date: Sat, 17 Jan 2026 13:32:36 +0000
+Message-ID: <480976.c3763729967@nixpkgs.nixlore.dev>
+In-Reply-To: <480976@nixpkgs.nixlore.dev>
+References: <480976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#issuecomment-3763729284
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480976#issuecomment-3763729967
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, but no. This is too much work and will not be maintainable long term. Please work with upstream to integrate this.
+Upstream issue: https://github.com/plantuml/plantuml/issues/2481
