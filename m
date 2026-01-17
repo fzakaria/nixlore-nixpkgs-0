@@ -1,17 +1,61 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxruntime: add pythonImportsCheckHook
-Date: Sat, 17 Jan 2026 14:44:02 +0000
-Message-ID: <481039.c3763944149@nixpkgs.nixlore.dev>
-In-Reply-To: <481039@nixpkgs.nixlore.dev>
-References: <481039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.25 -> 0.9.26
+Date: Sat, 17 Jan 2026 14:45:57 +0000
+Message-ID: <480763.c3763946733@nixpkgs.nixlore.dev>
+In-Reply-To: <480763@nixpkgs.nixlore.dev>
+References: <480763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481039#issuecomment-3763944149
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480763#issuecomment-3763946733
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You raise a good point, I think at one point I found that they had moved where the code initialised such that importing actually ran things that were previously deferred until object construction, but my memory and notes from that time are, at this point, long gone.
+## `nixpkgs-review` result
 
-In fact, I will note that the other part of the onnxruntime package disables checks in tests (yes, not import checks) for exactly this reason (https://github.com/NixOS/nixpkgs/blob/e5cef7598665c8af54e3a5a2343b132ce191925b/pkgs/by-name/on/onnxruntime/package.nix#L324)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480763`
+Commit: `91b2a9c53a9681625b91c075640bb1bbe6d58f72`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- openllm
+- openllm.dist
+
+  :white_check_mark: 30 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mistral-vibe
+- mistral-vibe.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python313Packages.prefect, python314Packages.prefect)
+- prefect.dist (python313Packages.prefect.dist, python314Packages.prefect.dist)
+- prek
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- python314Packages.nox
+- python314Packages.nox.dist
+- python314Packages.uv
+- python314Packages.uv.dist
+- uv
