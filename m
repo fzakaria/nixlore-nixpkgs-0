@@ -1,53 +1,33 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird-latest-unwrapped: 146.0.1 -> 147.0
-Date: Sat, 17 Jan 2026 04:37:28 +0000
-Message-ID: <480914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird-latest-unwrapped: 146.0.1 -> 147.0
+Date: Sat, 17 Jan 2026 04:37:29 +0000
+Message-ID: <480914.patch.ee5160715e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <480914@nixpkgs.nixlore.dev>
+References: <480914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480914/commits/ee5160715e3c7de0ada950319ba0453b46a974c7
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480914
-base-commit: dbb388c6bc6c388caa6f4dd8611fa18809c99513
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 046d9d5eaf15..e003a41c56d1 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -86,8 +86,8 @@ rec {
+   thunderbird = thunderbird-latest;
+ 
+   thunderbird-latest = common {
+-    version = "146.0.1";
+-    sha512 = "8a3b2de246c7c597574fce596836c7ef7b24bd21573feb15c308003f34b82335ad865aa0f81b24d1669c8023c0448c0e273a63019aab13356b023c2e8adc2c47";
++    version = "147.0";
++    sha512 = "d04a135f23572123d5cca41c2611704aa06cb81e0226c89c267dc527f59fb0d9d5d8b8a49cd126626c2fd934624c9d2420ae71dd10a912b3011f3342fbaf7511";
+ 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-latest";
