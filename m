@@ -1,35 +1,30 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add openziti's ziti and ziti-edge-tunnel programs
-Date: Sat, 17 Jan 2026 02:02:14 +0000
-Message-ID: <453502.rc2700539729@nixpkgs.nixlore.dev>
-In-Reply-To: <453502.patch.3614333a2120@nixpkgs.nixlore.dev>
-References: <453502@nixpkgs.nixlore.dev> <453502.patch.3614333a2120@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 02:04:41 +0000
+Message-ID: <453502.rc2700543402@nixpkgs.nixlore.dev>
+In-Reply-To: <453502.patch.adb9966a6ef9@nixpkgs.nixlore.dev>
+References: <453502@nixpkgs.nixlore.dev> <453502.patch.adb9966a6ef9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453502#discussion_r2700539729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453502#discussion_r2700543402
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/ziti/package.nix b/pkgs/by-name/zi/ziti/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/zi/ziti-edge-tunnel/package.nix b/pkgs/by-name/zi/ziti-edge-tunnel/package.nix
+> @@ -0,0 +1,133 @@
 > [...]
-> +    "router"
-> +  ];
+> +  version = "1.7.12";
 > +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/openziti/ziti/common/version.Version=v${finalAttrs.version}"
-> +    "-X github.com/openziti/ziti/common/version.Revision=v${finalAttrs.version}"
+> +  src = fetchFromGitHub {
+> +    owner = "openziti";
+> +    repo = "ziti-tunnel-sdk-c";
+> +    rev = "64900406faec1f02f59b73e3cdfd7e8299c40c76";
+> +    hash = "sha256-BOaXrttXDGAAzcGACpX9RQrlxTTdrU8IqdYJtZZY44o=";
+> +    fetchSubmodules = true;
 
 ```suggestion
-    "-X github.com/openziti/ziti/common/version.Version=v${finalAttrs.version}"
-    "-X github.com/openziti/ziti/common/version.Revision=v${finalAttrs.src.rev}"
-    "-X github.com/openziti/ziti/common/version.BuildDate=1970-01-01T00:00:00Z"
 ```
 
-We can set `version.BuildDate` to 1970-01-01 as standard date for reproducible builds.
-
-For `version.Revision`, I think we can use `finalAttrs.src.rev`.
+Looks like there are no git submodules in the repository: https://github.com/openziti/ziti-tunnel-sdk-c/blob/v1.7.12/.gitmodules
