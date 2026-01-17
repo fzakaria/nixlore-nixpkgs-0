@@ -1,34 +1,30 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-style-search: init at 1.1.2
-Date: Sat, 17 Jan 2026 15:53:20 +0000
-Message-ID: <481063.r3674237048@nixpkgs.nixlore.dev>
-In-Reply-To: <481063@nixpkgs.nixlore.dev>
-References: <481063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.8.2.2 -> 1.8.2.3
+Date: Sat, 17 Jan 2026 15:54:59 +0000
+Message-ID: <481062.c3764048942@nixpkgs.nixlore.dev>
+In-Reply-To: <481062@nixpkgs.nixlore.dev>
+References: <481062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481063#pullrequestreview-3674237048
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481062#issuecomment-3764048942
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-This PR adds the `nix-style-search` package to nixpkgs, a TUI (Terminal User Interface) for searching nixpkgs with style. The package is written in Go and built using the standard buildGoModule approach.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Changes:**
-- Added new Go package `nix-style-search` at version 1.1.2
-- Added maintainer `snowflake-hd` to the maintainer list
-
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/ni/nix-style-search/package.nix | New package definition for nix-style-search TUI application |
-| maintainers/maintainer-list.nix | Added snowflake-hd as a new package maintainer |
+Command: `nixpkgs-review pr 481062`
+Commit: `15e68712ee2191d8619da9e1f104f808eff7fcb2`
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 4 packages built:
+
+- apx
+- apx-gui
+- boxbuddy
+- distrobox
