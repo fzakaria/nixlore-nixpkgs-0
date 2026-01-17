@@ -1,49 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsx2: 2.6.0 -> 2.6.2
-Date: Sat, 17 Jan 2026 20:20:31 +0000
-Message-ID: <481139.patch.8df8c46f2d36@nixpkgs.nixlore.dev>
-In-Reply-To: <481139@nixpkgs.nixlore.dev>
-References: <481139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.11] nixos/tandoor-recipes: fix database leak when serving media
+Date: Sat, 17 Jan 2026 20:22:56 +0000
+Message-ID: <481140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481139/commits/8df8c46f2d36ab489983e502144bff0b522d179e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481140
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcsx2/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Backport of https://github.com/NixOS/nixpkgs/pull/427845 and https://github.com/NixOS/nixpkgs/pull/481134
 
-diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
-index f0a334d16b91..605ce75ba928 100644
---- a/pkgs/by-name/pc/pcsx2/package.nix
-+++ b/pkgs/by-name/pc/pcsx2/package.nix
-@@ -35,8 +35,8 @@ let
-   pcsx2_patches = fetchFromGitHub {
-     owner = "PCSX2";
-     repo = "pcsx2_patches";
--    rev = "37b2b6b85dd8a02f3adf5282a7d1aaa3ab493836";
--    hash = "sha256-UkILUj59Mo/pGqe6wfrkJp0h15afyFx0mbZiGcoGkBA=";
-+    rev = "39c64ed2151155a9e7b9cc41129618c1ba0ad04f";
-+    hash = "sha256-C5diPrIXvzOvskKQFjYWOfjQUkb/Omw2IN3K4b3nsK4=";
-   };
- 
-   inherit (qt6)
-@@ -49,13 +49,13 @@ let
- in
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   pname = "pcsx2";
--  version = "2.6.0";
-+  version = "2.6.2";
-   src = fetchFromGitHub {
-     pname = "pcsx2-source";
-     owner = "PCSX2";
-     repo = "pcsx2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v1kSQbJSp7kJNL9KKyLXAsMDjPGIhMraq6ywa7TMq6Y=";
-+    hash = "sha256-cv7En9DgamohWYZPPyL6etaqi/P3yxAuVUQfsZwjIzQ=";
-   };
- 
-   patches = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481140
+base-commit: 77ef7a29d276c6d8303aece3444d61118ef71ac2
