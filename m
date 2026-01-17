@@ -1,51 +1,43 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/65] python3Packages.ormar: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:52 +0000
-Message-ID: <481065.patch.553a70e6e25c@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/65] python3Packages.pep517: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:53 +0000
+Message-ID: <481065.patch.a8bc3071cd4a@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/553a70e6e25ced5690317e0852d7b5599827e738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/a8bc3071cd4a12d8d37a46d5f261257a84e58e76
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ormar/default.nix | 7 -------
+ pkgs/development/python-modules/pep517/default.nix | 7 -------
  1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ormar/default.nix b/pkgs/development/python-modules/ormar/default.nix
-index 9e0ff13a17f7..291bc5fd2ff8 100644
---- a/pkgs/development/python-modules/ormar/default.nix
-+++ b/pkgs/development/python-modules/ormar/default.nix
-@@ -10,7 +10,6 @@
-   fastapi,
-   fetchFromGitHub,
-   httpx,
--  importlib-metadata,
-   mysqlclient,
-   nest-asyncio,
-   orjson,
-@@ -20,9 +19,7 @@
-   pymysql,
-   pytest-asyncio,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/pep517/default.nix b/pkgs/development/python-modules/pep517/default.nix
+index 65f806d6778b..c289334dc2ca 100644
+--- a/pkgs/development/python-modules/pep517/default.nix
++++ b/pkgs/development/python-modules/pep517/default.nix
+@@ -4,9 +4,6 @@
+   fetchPypi,
+   flit-core,
+   tomli,
 -  pythonOlder,
-   sqlalchemy,
--  typing-extensions,
- }:
+-  importlib-metadata,
+-  zipp,
+   pytestCheckHook,
+   setuptools,
+   testpath,
+@@ -28,10 +25,6 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -53,10 +50,6 @@ buildPythonPackage rec {
-     pydantic
-     sqlalchemy
-     psycopg2
+   propagatedBuildInputs = [
+     tomli
 -  ]
 -  ++ lib.optionals (pythonOlder "3.8") [
--    typing-extensions
 -    importlib-metadata
+-    zipp
    ];
  
-   optional-dependencies = {
+   nativeCheckInputs = [
