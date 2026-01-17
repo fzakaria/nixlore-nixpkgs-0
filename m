@@ -1,29 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.exllamav2: init at 0.3.2; python3Packages.exllamav3: init at 0.0.20
+Subject: [PATCH 1/2] python3Packages.neo4j: 6.0.3 -> 6.1.0
 Date: Sat, 17 Jan 2026 21:13:43 +0000
-Message-ID: <481121.rc2701585508@nixpkgs.nixlore.dev>
-In-Reply-To: <481121.patch.75b6cf208226@nixpkgs.nixlore.dev>
-References: <481121@nixpkgs.nixlore.dev> <481121.patch.75b6cf208226@nixpkgs.nixlore.dev>
+Message-ID: <481148.patch.b1a001a2214a@nixpkgs.nixlore.dev>
+In-Reply-To: <481148@nixpkgs.nixlore.dev>
+References: <481148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121#discussion_r2701585508
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481148/commits/b1a001a2214a9f55abdf9c04b23bf0320c70b245
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  };
-> +
-> +  pythonImportsCheck = [ "exllamav3" ];
-> +
-> +  meta = {
-> +    description = "Quantization and inference library for running LLMs locally on modern consumer-class GPUs";
-> +    homepage = "https://github.com/turboderp-org/exllamav3";
-> +    changelog = "https://github.com/turboderp-org/exllamav3/releases/tag/${src.rev}";
+---
+ pkgs/development/python-modules/neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-    changelog = "https://github.com/turboderp-org/exllamav3/releases/tag/${finalAttrs.src.tag}";
-```
+diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
+index 8296ca891374..b39aa1212866 100644
+--- a/pkgs/development/python-modules/neo4j/default.nix
++++ b/pkgs/development/python-modules/neo4j/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "neo4j";
+-  version = "6.0.3";
++  version = "6.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "neo4j";
+     repo = "neo4j-python-driver";
+     tag = version;
+-    hash = "sha256-KhPxwj5MmhNpd4d64dN0d1wOP6nAac/DsRQ8zoT03/A=";
++    hash = "sha256-1Ef9SMJid0q+tI8hceriNu2vsLAyW4Jxt53ifcmi5VA=";
+   };
+ 
+   postPatch = ''
