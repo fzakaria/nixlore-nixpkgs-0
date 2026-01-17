@@ -1,15 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfp: fix cuda stdenv
-Date: Sat, 17 Jan 2026 03:27:31 +0000
-Message-ID: <479919.c3762583784@nixpkgs.nixlore.dev>
-In-Reply-To: <479919@nixpkgs.nixlore.dev>
-References: <479919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema_3: 3.0.1 -> 3.1.0
+Date: Sat, 17 Jan 2026 06:14:37 +0000
+Message-ID: <480012.merged.1768630477@nixpkgs.nixlore.dev>
+In-Reply-To: <480012@nixpkgs.nixlore.dev>
+References: <480012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479919#issuecomment-3762583784
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480012
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zfp is affecting more packages on my system today after nixos-unstable bump. opencv got affected and packages depending on opencv
+Merged into master as ce89c6ba5dbb1ec44e73bdef75c6ec30eb4249ff.
