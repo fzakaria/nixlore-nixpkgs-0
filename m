@@ -1,17 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-tts: init at 1.0.1
-Date: Sat, 17 Jan 2026 10:22:27 +0000
-Message-ID: <479862.r3673740106@nixpkgs.nixlore.dev>
-In-Reply-To: <479862@nixpkgs.nixlore.dev>
-References: <479862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.144.0 -> 1.145.0
+Date: Sat, 17 Jan 2026 10:23:12 +0000
+Message-ID: <479773.r3673741566@nixpkgs.nixlore.dev>
+In-Reply-To: <479773@nixpkgs.nixlore.dev>
+References: <479773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479862#pullrequestreview-3673740106
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479773#pullrequestreview-3673741566
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Looks good, thanks!
+
+I'd let it run on my homeserver for a few more hours and merge this afternoon, OK?
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
