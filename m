@@ -1,163 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/resolved: fix regressions after interface change
-Date: Sat, 17 Jan 2026 01:10:20 +0000
-Message-ID: <480872.patch.d86e8d4da534@nixpkgs.nixlore.dev>
-In-Reply-To: <480872@nixpkgs.nixlore.dev>
-References: <480872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortcircuit-XT: init at unstable-2026-05-15
+Date: Sat, 17 Jan 2026 01:13:25 +0000
+Message-ID: <480866.c3762439271@nixpkgs.nixlore.dev>
+In-Reply-To: <480866@nixpkgs.nixlore.dev>
+References: <480866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480872/commits/d86e8d4da5342d0206b98cf1ae90fe8dd7aba107
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480866#issuecomment-3762439271
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the options being only set when `services.resolved.enable` was
-enabled, they were only available if the host resolver was resolved. That
-broke the resolved config used when initrd networking is enabled.
+## `nixpkgs-review` result
 
-A good indicator that something is wrong is if the config section of
-a module configures the options itself. That means non introspectable
-settings are being put in place.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Additionally DNS= and Domains= need to be space-separated lists. The
-manpage does not indicate that they can be set multiple times.
+Command: `nixpkgs-review pr 480866`
+Commit: [`23492134d776c030c887af20311226723c3ceb94`](https://github.com/NixOS/nixpkgs/commit/23492134d776c030c887af20311226723c3ceb94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23492134d776c030c887af20311226723c3ceb94..pull/480866/head))
+Merge: [`b292561ef89c59154e4896cdeb58d13635cad29f`](https://github.com/NixOS/nixpkgs/commit/b292561ef89c59154e4896cdeb58d13635cad29f)
 
-I decided not to port the LLMNR enablement over, since it never gained
-widespread traction and is generally being phased out in favor of mDNS.
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/21085560664
 
-Fixes: #480964
 ---
- nixos/modules/system/boot/resolved.nix | 89 +++++++++++++++++++-------
- 1 file changed, 67 insertions(+), 22 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index b86e28f81a0a..cc7f1096e8b3 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -10,11 +10,13 @@ let
-   inherit (utils.systemdUtils.unitOptions) unitOption;
- 
-   inherit (lib)
-+    concatStringsSep
-+    elem
-+    isList
-     literalExpression
-     mkIf
-     mkMerge
-     mkOption
--    mkOptionDefault
-     mkOrder
-     mkRenamedOptionModule
-     mkRemovedOptionModule
-@@ -26,7 +28,25 @@ let
- 
-   dnsmasqResolve = config.services.dnsmasq.enable && config.services.dnsmasq.resolveLocalQueries;
- 
--  resolvedConf = settingsToSections cfg.settings;
-+  transformSettings =
-+    settings:
-+    lib.mapAttrs (
-+      key: value:
-+      # concat lists for options that should result in space-separated values
-+      if
-+        elem key [
-+          "DNS"
-+          "Domains"
-+          "FallbackDNS"
-+        ]
-+        && isList value
-+      then
-+        concatStringsSep " " value
-+      else
-+        value
-+    ) settings;
-+
-+  resolvedConf = settingsToSections (transformSettings cfg.settings);
- in
- {
-   imports = [
-@@ -60,22 +80,56 @@ in
-   options = {
-     services.resolved = {
-       enable = lib.mkEnableOption "the Systemd DNS resolver daemon (systemd-resolved)";
-+
-       settings.Resolve = mkOption {
-         description = ''
-           Settings option for systemd-resolved.
-           See {manpage}`resolved.conf(5)` for all available options.
-         '';
--        # Remember to keep this in sync to the actual settings at the bottom of the page.
--        defaultText = literalExpression ''
--          {
--            DNS = config.networking.nameservers;
--            DNSOverTLS = false;
--            DNSSEC = false;
--            Domains = config.networking.search;
--            LLMNR = true;
--          }
--        '';
--        type = types.attrsOf unitOption;
-+        default = { };
-+        type = types.submodule {
-+          freeformType = types.attrsOf unitOption;
-+          options = {
-+            DNS = mkOption {
-+              type = unitOption;
-+              default = config.networking.nameservers;
-+              defaultText = literalExpression "config.networking.nameservers";
-+              description = ''
-+                List of IP addresses to query as recursive DNS resolvers.
-+              '';
-+            };
-+
-+            DNSOverTLS = mkOption {
-+              type = unitOption;
-+              default = false;
-+              description = ''
-+                Whether to use TLS encryption for DNS queries. Requires
-+                nameservers that support DNS-over-TLS.
-+              '';
-+            };
-+
-+            DNSSEC = mkOption {
-+              type = unitOption;
-+              default = false;
-+              description = ''
-+                Whether to validate DNSSEC for DNS lookups.
-+              '';
-+            };
-+
-+            Domains = mkOption {
-+              type = unitOption;
-+              default = config.networking.search;
-+              defaultText = literalExpression "config.networking.search";
-+              example = [
-+                "scope.example.com"
-+                "example.com"
-+              ];
-+              description = ''
-+                List of search domains used to complete unqualified name lookups.
-+              '';
-+            };
-+          };
-+        };
-       };
- 
-     };
-@@ -101,15 +155,6 @@ in
-         }
-       ];
- 
--      # If updating any of these attrs, also update the defaultText above.
--      services.resolved.settings.Resolve = {
--        DNS = config.networking.nameservers;
--        DNSOverTLS = mkOptionDefault false;
--        DNSSEC = mkOptionDefault false;
--        Domains = mkOptionDefault config.networking.search;
--        LLMNR = mkOptionDefault true;
--      };
--
-       users.users.systemd-resolve.group = "systemd-resolve";
- 
-       # add resolve to nss hosts database if enabled and nscd enabled
+  :white_check_mark: 1 package built:
+
+- shortcircuit-XT
