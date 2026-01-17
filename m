@@ -1,22 +1,30 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: remove default inhibitors and add release notes
-Date: Sat, 17 Jan 2026 21:27:05 +0000
-Message-ID: <476820.rc2701615199@nixpkgs.nixlore.dev>
-In-Reply-To: <476820.rc2701359843@nixpkgs.nixlore.dev>
-References: <476820@nixpkgs.nixlore.dev> <476820.rc2701359843@nixpkgs.nixlore.dev>
+Subject: Re: nvidia: unable to resume from suspend
+Date: Sat, 17 Jan 2026 23:14:20 +0000
+Message-ID: <476690.c3764453096@nixpkgs.nixlore.dev>
+In-Reply-To: <476690@nixpkgs.nixlore.dev>
+References: <476690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476820#discussion_r2701615199
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476690#issuecomment-3764453096
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -87,6 +87,8 @@
->    If your SQLite database is corrupted, the migration might fail and require [manual intervention](https://github.com/louislam/uptime-kuma/issues/5281).
->    See the [migration guide](https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2) for more information.
->  
-> +- Switch inhibitors were introduced, which add a pre-switch check that compares a list of strings between the previous and the new generation, and refuses to switch into the new generation when there is a difference between the two lists. This allows to avoid switching into a system when for instance the systemd version changed by adding `config.systemd.package.version` to the switch inhibitors for your system. You can still forcefully switch into any generation by setting `NIXOS_NO_CHECK=1`.
+This happens with 
 
-I'll update this in https://github.com/NixOS/nixpkgs/pull/477800
+`hardware.nvidia.powerManagement.enable = true;`
+
+not with
+
+`hardware.nvidia.powerManagement.enable = false;`.
+
+Since that is the default, it is a user error.
+
+at https://nixos.wiki/wiki/Nvidia it says:
+
+    # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
+    # Enable this if you have graphical corruption issues or application crashes after waking
+    # up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead 
+    # of just the bare essentials.
