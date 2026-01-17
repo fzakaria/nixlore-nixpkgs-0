@@ -1,19 +1,36 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-container: add --use-host-network option
-Date: Sat, 17 Jan 2026 10:41:57 +0000
-Message-ID: <447155.c3763024838@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 12:59:04 +0000
+Message-ID: <447155.c3763598206@nixpkgs.nixlore.dev>
 In-Reply-To: <447155@nixpkgs.nixlore.dev>
 References: <447155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447155#issuecomment-3763024838
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447155#issuecomment-3763598206
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @gepbird Sorry to ping you on this, it's an old PR and has a hard time getting attention.
+Of course.
+Write a simple config to `n8n.nix`:
+```nix
+{
+  nixpkgs.config.allowUnfree = true;
+  services.n8n = {
+    enable = true;
+    openFirewall = true;
+  };
+  system.stateVersion = "26.05";
+}
+```
 
-No problem, I'm happy to review it soon, but I haven't used nixos-container yet nor I'm too familiar with perl.
-
-Can you give me a quickstart to test this, like what do I need to do to start a container?
+Then:
+```bash
+nix build ".#nixos-container"
+sudo ./result/bin/nixos-container create n8n --config-file n8n.nix --use-host-network
+sudo ./result/bin/nixos-container start n8n
+sudo systemctl status container@n8n.service
+curl http://localhost:5678
+sudo ./result/bin/nixos-container destroy n8n
+```
