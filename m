@@ -1,28 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geojson: use finalAttrs
-Date: Sat, 17 Jan 2026 14:19:40 +0000
-Message-ID: <480720.rc2701177971@nixpkgs.nixlore.dev>
-In-Reply-To: <480720.rc2699731896@nixpkgs.nixlore.dev>
-References: <480720@nixpkgs.nixlore.dev> <480720.rc2699731896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.jjui: init at 0-unstable-2026-01-17
+Date: Sat, 17 Jan 2026 14:21:49 +0000
+Message-ID: <481008.rc2701179020@nixpkgs.nixlore.dev>
+In-Reply-To: <481008.rc2701103706@nixpkgs.nixlore.dev>
+References: <481008@nixpkgs.nixlore.dev> <481008.rc2701103706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480720#discussion_r2701177971
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481008#discussion_r2701179020
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
-> @@ -2,22 +2,25 @@
-> [...]
->      owner = "jazzband";
->      repo = "geojson";
-> -    tag = version;
-> +    tag = finalAttrs.version;
->      hash = "sha256-0p8FW9alcWCSdi66wanS/F9IgO714WIRQIXvg3f9op8=";
->    };
->  
-> +  disabled = pythonAtLeast "3.14";
+> diff --git a/pkgs/by-name/ya/yazi/plugins/jjui/default.nix b/pkgs/by-name/ya/yazi/plugins/jjui/default.nix
 
-Already done in https://github.com/NixOS/nixpkgs/pull/480336.
-This PR is just a cleanup now.
+All right. This is still something that I think nixpkgs as a whole should handle better. Until such a time comes, however, doing the less error-prone thing sounds about right. Reverted to the original version without any substitutions.
