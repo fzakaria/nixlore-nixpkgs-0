@@ -1,114 +1,112 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.exllamav2: init at 0.3.2
-Date: Sat, 17 Jan 2026 19:07:16 +0000
-Message-ID: <481121.patch.ffb1019f79c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.exllamav3: init at 0.0.20
+Date: Sat, 17 Jan 2026 19:07:17 +0000
+Message-ID: <481121.patch.75b6cf208226@nixpkgs.nixlore.dev>
 In-Reply-To: <481121@nixpkgs.nixlore.dev>
 References: <481121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121/commits/ffb1019f79c22e4020816db6555487225d5a8673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121/commits/75b6cf20822621600b7db427d767acccf926d73a
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/exllamav2/default.nix      | 107 ++++++++++++++++++
+ .../python-modules/exllamav3/default.nix      | 102 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 109 insertions(+)
- create mode 100644 pkgs/development/python-modules/exllamav2/default.nix
+ 2 files changed, 104 insertions(+)
+ create mode 100644 pkgs/development/python-modules/exllamav3/default.nix
 
-diff --git a/pkgs/development/python-modules/exllamav2/default.nix b/pkgs/development/python-modules/exllamav2/default.nix
+diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
 new file mode 100644
-index 000000000000..9c14dfb1cbaf
+index 000000000000..51caa30ecf13
 --- /dev/null
-+++ b/pkgs/development/python-modules/exllamav2/default.nix
-@@ -0,0 +1,107 @@
++++ b/pkgs/development/python-modules/exllamav3/default.nix
+@@ -0,0 +1,102 @@
 +{
-+  fetchFromGitHub,
 +  lib,
-+  cudaPackages,
++  fetchFromGitHub,
 +  buildPythonPackage,
++  cudaPackages,
 +  nix-update-script,
 +
 +  setuptools,
 +
-+  pybind11,
-+
-+  which,
-+
-+  fastparquet,
 +  flash-attn,
++  formatron,
++  kbnf,
++  marisa-trie,
 +  ninja,
 +  numpy,
-+  pandas,
 +  pillow,
-+  pygments,
-+  regex,
++  pydantic,
++  pyyaml,
 +  rich,
 +  safetensors,
 +  tokenizers,
 +  torch,
-+  websockets,
++  typing-extensions,
 +}:
++let
++  newerThanTuring = lib.filter (version: lib.versionOlder "7.9" version) torch.cudaCapabilities;
++in
 +buildPythonPackage (finalAttrs: {
-+  pname = "exllamav2";
-+  version = "0.3.2";
++  pname = "exllamav3";
++  version = "0.0.20";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "turboderp-org";
-+    repo = "exllamav2";
++    repo = "exllamav3";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WbpbANenOuy6F0qAKVKAmolHjgRKfPxSVud8FZG1TXw=";
++    hash = "sha256-G3PtxKU/J4JEQQOwFmrSWuSr/hA4uyxRci3khXCwEqE=";
 +  };
++
++  pythonRelaxDeps = [
++    "pydantic"
++  ];
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  buildInputs = [
-+    pybind11
-+  ]
-+  ++ lib.optionals torch.cudaSupport [
++  nativeBuildInputs = [
++    ninja
++  ];
++
++  buildInputs = lib.optionals torch.cudaSupport [
++    cudaPackages.cuda_cudart # cuda_runtime.h
 +    cudaPackages.libcusparse # cusparse.h
 +    cudaPackages.libcublas # cublas_v2.h
 +    cudaPackages.libcusolver # cusolverDn.h
 +    cudaPackages.libcurand # curand_kernel.h
-+    cudaPackages.cuda_cudart # cuda_runtime.h
-+  ];
-+
-+  env = lib.optionalAttrs torch.cudaSupport {
-+    CUDA_HOME = lib.getDev cudaPackages.cuda_nvcc;
-+    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" torch.cudaCapabilities;
-+  };
-+
-+  nativeBuildInputs = [
-+    ninja
-+    which
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "numpy" # Wants numpy 1.26.4
 +  ];
 +
 +  dependencies = [
-+    fastparquet
 +    flash-attn
-+    ninja
++    formatron
++    kbnf
++    marisa-trie
 +    numpy
-+    pandas
 +    pillow
-+    pygments
-+    regex
++    pydantic
++    pyyaml
 +    rich
 +    safetensors
 +    tokenizers
 +    torch
-+    websockets
++    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [ "exllamav2" ];
++  env = lib.optionalAttrs torch.cudaSupport {
++    CUDA_HOME = lib.getDev cudaPackages.cuda_nvcc;
++    # exllamav3 only supports turing or newer GPUs
++    # https://github.com/turboderp-org/exllamav3/issues/44
++    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" newerThanTuring;
++  };
++
++  pythonImportsCheck = [ "exllamav3" ];
 +
 +  # Tests require GPU hardware and external model files
 +  doCheck = false;
@@ -116,30 +114,27 @@ index 000000000000..9c14dfb1cbaf
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/turboderp-org/exllamav2";
-+    description = "Inference library for running LLMs locally on modern consumer-class GPUs";
-+    changelog = "https://github.com/turboderp-org/exllamav2/releases/tag/${finalAttrs.src.tag}";
++    description = "Quantization and inference library for running LLMs locally on modern consumer-class GPUs";
++    homepage = "https://github.com/turboderp-org/exllamav3";
++    changelog = "https://github.com/turboderp-org/exllamav3/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    platforms = [
 +      "x86_64-windows"
 +      "x86_64-linux"
 +    ];
-+
-+    # Package requires CUDA or ROCm for functionality
-+    # ROCm support is partially implemented but untested
-+    broken = !torch.cudaSupport;
++    broken = !torch.cudaSupport; # Package requires CUDA for functionality
 +    maintainers = with lib.maintainers; [ BatteredBunny ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb96a9c85bfc..1c87988ef4d3 100644
+index 1c87988ef4d3..f17ebd606486 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5121,6 +5121,8 @@ self: super: with self; {
+@@ -5123,6 +5123,8 @@ self: super: with self; {
  
-   exiv2 = callPackage ../development/python-modules/exiv2 { inherit (pkgs) exiv2; };
+   exllamav2 = callPackage ../development/python-modules/exllamav2 { };
  
-+  exllamav2 = callPackage ../development/python-modules/exllamav2 { };
++  exllamav3 = callPackage ../development/python-modules/exllamav3 { };
 +
    expandvars = callPackage ../development/python-modules/expandvars { };
  
