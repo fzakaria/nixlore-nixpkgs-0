@@ -1,15 +1,63 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redmine: Fails to start after update
-Date: Sat, 17 Jan 2026 19:46:43 +0000
-Message-ID: <481126.c3764262366@nixpkgs.nixlore.dev>
-In-Reply-To: <481126@nixpkgs.nixlore.dev>
-References: <481126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] romdirfs: switch to finalAttrs and modernize fetcher
+Date: Sat, 17 Jan 2026 19:48:32 +0000
+Message-ID: <481133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481126#issuecomment-3764262366
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481133
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wentasah are you able to rollback and validate if PR is the issue?
+This pull request updates the packaging of `romdirfs` in Nixpkgs to use a more modern and maintainable derivation style. The main changes involve switching to the lambda-style argument for `mkDerivation` and updating how source fetching is handled.
+
+Packaging modernization:
+
+* Refactored `romdirfs` package to use the lambda-style argument for `gccStdenv.mkDerivation`, improving maintainability and consistency with current Nixpkgs best practices.
+
+Source fetching improvements:
+
+* Updated the `src` attribute to use the `tag` and `hash` arguments instead of `rev` and `sha256`, aligning with the latest Nix conventions and improving clarity.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481133
+base-commit: 85a965874446d57896a260c2de5a261c9c5dab7b
