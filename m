@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbutils: 018 -> 019
-Date: Sat, 17 Jan 2026 15:27:03 +0000
-Message-ID: <477979.merged.1768663623@nixpkgs.nixlore.dev>
-In-Reply-To: <477979@nixpkgs.nixlore.dev>
-References: <477979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.amqp: 2.1.2 -> 2.2.0
+Date: Sat, 17 Jan 2026 17:00:16 +0000
+Message-ID: <477672.c3764106977@nixpkgs.nixlore.dev>
+In-Reply-To: <477672@nixpkgs.nixlore.dev>
+References: <477672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477979
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477672#issuecomment-3764106977
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 77e0e0420e61725c554ff45e40f1d56c16869c2a.
+@Ma27 or @drupol any chance you could merge this?
