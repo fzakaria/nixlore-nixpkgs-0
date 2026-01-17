@@ -1,13 +1,13 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagmo2: do not split outputs
-Date: Sat, 17 Jan 2026 01:36:46 +0000
-Message-ID: <480871.c3762470845@nixpkgs.nixlore.dev>
-In-Reply-To: <480871@nixpkgs.nixlore.dev>
-References: <480871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irqbalance: 1.9.4-unstable-2025-06-10 -> 1.9.5
+Date: Sat, 17 Jan 2026 01:37:32 +0000
+Message-ID: <480873.c3762471731@nixpkgs.nixlore.dev>
+In-Reply-To: <480873@nixpkgs.nixlore.dev>
+References: <480873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480871#issuecomment-3762470845
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480873#issuecomment-3762471731
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 480871 --package openturns --package pagmo2`
-Commit: `e6d467133240eb9fc809dcdcaca4390301a95ce9`
+Command: `nixpkgs-review pr 480873`
+Commit: `85c763aa90166d697caad3f12c11d64e52d146a7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- openturns
-- pagmo2
+- irqbalance
