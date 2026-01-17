@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/32] libao: move to pkgs/by-name
-Date: Sat, 17 Jan 2026 00:06:28 +0000
-Message-ID: <480855.patch.689ca79d015c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/32] libbap: move to pkgs/by-name
+Date: Sat, 17 Jan 2026 00:06:29 +0000
+Message-ID: <480855.patch.76625e41fbec@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/689ca79d015c0536f396eb97a47aebdfeb1c47d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/76625e41fbec2b75e5a943ce9465d9e4ec21ae59
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,180 +14,142 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/li/libao/package.nix            | 72 ++++++++++++++++++++
- pkgs/development/libraries/libao/default.nix | 71 -------------------
- pkgs/top-level/all-packages.nix              |  4 --
- 3 files changed, 72 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/li/libao/package.nix
- delete mode 100644 pkgs/development/libraries/libao/default.nix
+ pkgs/by-name/li/libbap/package.nix            | 49 ++++++++++++++++++
+ pkgs/development/libraries/libbap/default.nix | 50 -------------------
+ pkgs/top-level/all-packages.nix               | 10 ----
+ 3 files changed, 49 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/li/libbap/package.nix
+ delete mode 100644 pkgs/development/libraries/libbap/default.nix
 
-diff --git a/pkgs/by-name/li/libao/package.nix b/pkgs/by-name/li/libao/package.nix
+diff --git a/pkgs/by-name/li/libbap/package.nix b/pkgs/by-name/li/libbap/package.nix
 new file mode 100644
-index 000000000000..7e19c4782258
+index 000000000000..8b143e3c430b
 --- /dev/null
-+++ b/pkgs/by-name/li/libao/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/li/libbap/package.nix
+@@ -0,0 +1,49 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
 +  autoreconfHook,
-+  pkg-config,
-+  libpulseaudio,
-+  alsa-lib,
-+  libcap,
-+  config,
-+  usePulseAudio ? config.pulseaudio or (lib.meta.availableOn stdenv.hostPlatform libpulseaudio),
++  which,
++  ocaml-ng,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  version = "1.2.2";
-+  pname = "libao";
++stdenv.mkDerivation {
++  pname = "libbap";
++  version = "master-2022-07-13";
 +
-+  # the github mirror is more up to date than downloads.xiph.org
 +  src = fetchFromGitHub {
-+    owner = "xiph";
-+    repo = "libao";
-+    rev = version;
-+    sha256 = "0svgk4sc9kdhcsfyvbvgm5vpbg3sfr6z5rliflrw49v3x2i4vxq5";
++    owner = "BinaryAnalysisPlatform";
++    repo = "bap-bindings";
++    rev = "4d324dd794f8e022e8eddecbb2ae2e7b28173947";
++    hash = "sha256-la47HR+i99ueDEWR91YIXGdKflpE1E0qmmJjeowmGSI=";
 +  };
-+
-+  patches = [
-+    # add header time.h for nanosecond
-+    (fetchpatch {
-+      name = "nanosecond-header.patch";
-+      url = "https://github.com/xiph/libao/commit/1f998f5d6d77674dad01b181811638578ad68242.patch";
-+      hash = "sha256-cvlyhQq1YS4pVya44LfsKD1R6iSOONsHJGRbP5LlanQ=";
-+    })
-+  ];
-+
-+  configureFlags = [
-+    "--disable-broken-oss"
-+    "--enable-alsa-mmap"
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+    "doc"
-+  ];
-+
-+  buildInputs =
-+    [ ]
-+    ++ lib.optional usePulseAudio libpulseaudio
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      alsa-lib
-+      libcap
-+    ];
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
-+    pkg-config
++    which
++  ]
++  ++ (with ocaml-ng.ocamlPackages_4_14; [
++    ocaml
++    findlib
++  ]);
++
++  buildInputs = with ocaml-ng.ocamlPackages_4_14; [
++    bap
++    ctypes
++    ctypes-foreign
 +  ];
 +
++  preInstall = ''
++    mkdir -p $out/lib
++    mkdir -p $out/include
++  '';
++
 +  meta = {
-+    longDescription = ''
-+      Libao is Xiph.org's cross-platform audio library that allows
-+      programs to output audio using a simple API on a wide variety of
-+      platforms.
-+    '';
-+    homepage = "https://xiph.org/ao/";
-+    license = lib.licenses.gpl2;
-+    maintainers = [ ];
-+    platforms = with lib.platforms; unix;
++    homepage = "https://github.com/binaryanalysisplatform/bap-bindings";
++    description = "C library for interacting with BAP";
++    maintainers = [ lib.maintainers.maurer ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.mit;
++    broken = true; # Not compatible with JaneStreet libraries 0.17
 +  };
 +}
-diff --git a/pkgs/development/libraries/libao/default.nix b/pkgs/development/libraries/libao/default.nix
+diff --git a/pkgs/development/libraries/libbap/default.nix b/pkgs/development/libraries/libbap/default.nix
 deleted file mode 100644
-index 9363e18da240..000000000000
---- a/pkgs/development/libraries/libao/default.nix
+index 91957222f168..000000000000
+--- a/pkgs/development/libraries/libbap/default.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  fetchpatch,
+-  bap,
+-  ocaml,
+-  findlib,
+-  ctypes,
+-  ctypes-foreign,
 -  autoreconfHook,
--  pkg-config,
--  libpulseaudio,
--  alsa-lib,
--  libcap,
--  usePulseAudio,
+-  which,
 -}:
 -
--stdenv.mkDerivation rec {
--  version = "1.2.2";
--  pname = "libao";
+-stdenv.mkDerivation {
+-  pname = "libbap";
+-  version = "master-2022-07-13";
 -
--  # the github mirror is more up to date than downloads.xiph.org
 -  src = fetchFromGitHub {
--    owner = "xiph";
--    repo = "libao";
--    rev = version;
--    sha256 = "0svgk4sc9kdhcsfyvbvgm5vpbg3sfr6z5rliflrw49v3x2i4vxq5";
+-    owner = "BinaryAnalysisPlatform";
+-    repo = "bap-bindings";
+-    rev = "4d324dd794f8e022e8eddecbb2ae2e7b28173947";
+-    hash = "sha256-la47HR+i99ueDEWR91YIXGdKflpE1E0qmmJjeowmGSI=";
 -  };
--
--  patches = [
--    # add header time.h for nanosecond
--    (fetchpatch {
--      name = "nanosecond-header.patch";
--      url = "https://github.com/xiph/libao/commit/1f998f5d6d77674dad01b181811638578ad68242.patch";
--      hash = "sha256-cvlyhQq1YS4pVya44LfsKD1R6iSOONsHJGRbP5LlanQ=";
--    })
--  ];
--
--  configureFlags = [
--    "--disable-broken-oss"
--    "--enable-alsa-mmap"
--  ];
--
--  outputs = [
--    "out"
--    "dev"
--    "man"
--    "doc"
--  ];
--
--  buildInputs =
--    [ ]
--    ++ lib.optional usePulseAudio libpulseaudio
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      alsa-lib
--      libcap
--    ];
 -
 -  nativeBuildInputs = [
 -    autoreconfHook
--    pkg-config
+-    which
+-    ocaml
+-    findlib
+-  ];
+-  buildInputs = [
+-    bap
+-    ctypes
+-    ctypes-foreign
 -  ];
 -
+-  preInstall = ''
+-    mkdir -p $out/lib
+-    mkdir -p $out/include
+-  '';
+-
 -  meta = {
--    longDescription = ''
--      Libao is Xiph.org's cross-platform audio library that allows
--      programs to output audio using a simple API on a wide variety of
--      platforms.
--    '';
--    homepage = "https://xiph.org/ao/";
--    license = lib.licenses.gpl2;
--    maintainers = [ ];
--    platforms = with lib.platforms; unix;
+-    homepage = "https://github.com/binaryanalysisplatform/bap-bindings";
+-    description = "C library for interacting with BAP";
+-    maintainers = [ lib.maintainers.maurer ];
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.mit;
+-    broken = true; # Not compatible with JaneStreet libraries 0.17
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4ff0f2b6fc1..7fa419238954 100644
+index 7fa419238954..ae4b00cdb1d3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7126,10 +7126,6 @@ with pkgs;
- 
-   lcms = lcms2;
- 
--  libao = callPackage ../development/libraries/libao {
--    usePulseAudio = config.pulseaudio or (lib.meta.availableOn stdenv.hostPlatform libpulseaudio);
--  };
--
-   libappindicator-gtk2 = libappindicator.override { gtkVersion = "2"; };
+@@ -7130,16 +7130,6 @@ with pkgs;
    libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
    libasn1c = callPackage ../servers/osmocom/libasn1c/default.nix { };
+ 
+-  libbap = callPackage ../development/libraries/libbap {
+-    inherit (ocaml-ng.ocamlPackages_4_14)
+-      bap
+-      ocaml
+-      findlib
+-      ctypes
+-      ctypes-foreign
+-      ;
+-  };
+-
+   libbass = (callPackage ../development/libraries/audio/libbass { }).bass;
+   libbass_fx = (callPackage ../development/libraries/audio/libbass { }).bass_fx;
+   libbassmidi = (callPackage ../development/libraries/audio/libbass { }).bassmidi;
