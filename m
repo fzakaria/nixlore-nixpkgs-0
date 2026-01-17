@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.25 -> 0.9.26
-Date: Sat, 17 Jan 2026 22:02:32 +0000
-Message-ID: <480763.c3764392420@nixpkgs.nixlore.dev>
-In-Reply-To: <480763@nixpkgs.nixlore.dev>
-References: <480763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld64: fix zippered binaries
+Date: Sat, 17 Jan 2026 22:05:34 +0000
+Message-ID: <480889.rc2701707345@nixpkgs.nixlore.dev>
+In-Reply-To: <480889.rc2701651468@nixpkgs.nixlore.dev>
+References: <480889@nixpkgs.nixlore.dev> <480889.rc2701651468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480763#issuecomment-3764392420
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480889#discussion_r2701707345
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481153
+> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+> @@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ./patches/0016-Add-dyldinfo-to-the-ld64-build.patch
+>      ./patches/0017-Fix-dyldinfo-build.patch
+>      ./patches/0018-Use-STL-containers-instead-of-LLVM-containers.patch
+> +    ./patches/0019-Fix-zippered-versions-macos-26.patch
+
+I'd prefer not to deal with the bump at the moment. I believe Randy was planning to take care of it at some point.
