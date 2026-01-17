@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Ind-E" <Ind-E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgoss: allow overriding GOSS_PATH
-Date: Sat, 17 Jan 2026 21:34:03 +0000
-Message-ID: <479563.merged.1768685643@nixpkgs.nixlore.dev>
-In-Reply-To: <479563@nixpkgs.nixlore.dev>
-References: <479563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
+Date: Sat, 17 Jan 2026 21:49:46 +0000
+Message-ID: <479811.c3764381597@nixpkgs.nixlore.dev>
+In-Reply-To: <479811@nixpkgs.nixlore.dev>
+References: <479811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479563
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#issuecomment-3764381597
+X-GitHub-Login: Ind-E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26d5744ee180a69239f6d8f1428f284c08081516.
+ok, I think I finally got it and was able to split into wrapped and unwrapped versions.
+
+Tested on wayland and rootful Xwayland, modded and vanilla. sound works, narrator works.
