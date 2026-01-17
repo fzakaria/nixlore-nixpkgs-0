@@ -1,24 +1,33 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Sat, 17 Jan 2026 00:09:12 +0000
-Message-ID: <458881.rc2700381963@nixpkgs.nixlore.dev>
-In-Reply-To: <458881.rc2682646739@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev> <458881.rc2682646739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: 1.13.4 -> 1.17.1
+Date: Sat, 17 Jan 2026 12:02:04 +0000
+Message-ID: <459046.r3673917906@nixpkgs.nixlore.dev>
+In-Reply-To: <459046@nixpkgs.nixlore.dev>
+References: <459046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2700381963
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459046#pullrequestreview-3673917906
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rust-advisory-db/package.nix b/pkgs/by-name/ru/rust-advisory-db/package.nix
-> @@ -0,0 +1,19 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +}:
-> +fetchFromGitHub {
-> +  pname = "rust-advisory-db";
+Approved.
 
-I have ideas for making rust packages have fine-grained dep tracking, but I currently do not have the motivation to implement it, and would require manual intervention for each package to migrate to it. This is machinery is a good band-aid before something like that comes along.
+Given the approval from a maintainer, moving to merge this.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 459046`
+Commit: `2df118267ae786e3306cd0e30e09d7325d1e68d3`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyroscope
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
