@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.16.1 -> 1.16.2
-Date: Sat, 17 Jan 2026 15:32:31 +0000
-Message-ID: <479657.c3764023789@nixpkgs.nixlore.dev>
-In-Reply-To: <479657@nixpkgs.nixlore.dev>
-References: <479657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
+Date: Sat, 17 Jan 2026 15:41:29 +0000
+Message-ID: <479811.rc2701229949@nixpkgs.nixlore.dev>
+In-Reply-To: <479811.patch.f10f92c23b2c@nixpkgs.nixlore.dev>
+References: <479811@nixpkgs.nixlore.dev> <479811.patch.f10f92c23b2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479657#issuecomment-3764023789
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#discussion_r2701229949
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481059
+> diff --git a/pkgs/by-name/pa/pandoralauncher/package.nix b/pkgs/by-name/pa/pandoralauncher/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +        libxkbcommon
+> +        vulkan-loader
+> +        libGL
+> +        glfw3-minecraft
+> +        xorg.libX11
+> +        xorg.libXcursor
+> +        xorg.libXi
+> +        xorg.libXrender
+
+```suggestion
+        libX11
+        libXcursor
+        libXi
+        libXrender
+```
+
+It's recommended to remove the `xorg` prefix and use them individually (see #479553).
