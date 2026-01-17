@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601161 -> 0.1.202601171
-Date: Sat, 17 Jan 2026 22:53:28 +0000
-Message-ID: <480966.c3764430249@nixpkgs.nixlore.dev>
-In-Reply-To: <480966@nixpkgs.nixlore.dev>
-References: <480966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxruntime: add pythonImportsCheckHook
+Date: Sat, 17 Jan 2026 22:55:59 +0000
+Message-ID: <481039.r3674809115@nixpkgs.nixlore.dev>
+In-Reply-To: <481039@nixpkgs.nixlore.dev>
+References: <481039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480966#issuecomment-3764430249
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481039#pullrequestreview-3674809115
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480966`
-Commit: `567284b45c612f573032eb795b13238bd2226edf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
