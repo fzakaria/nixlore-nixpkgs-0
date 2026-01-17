@@ -1,19 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.6.3 -> 0.7.3
-Date: Sat, 17 Jan 2026 16:52:25 +0000
-Message-ID: <476450.r3674271811@nixpkgs.nixlore.dev>
-In-Reply-To: <476450@nixpkgs.nixlore.dev>
-References: <476450@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hyprland: XDG_CURRENT_DESKTOP set to start-hyprland when starting with UWSM
+Date: Sat, 17 Jan 2026 18:50:39 +0000
+Message-ID: <476375.c3764204852@nixpkgs.nixlore.dev>
+In-Reply-To: <476375@nixpkgs.nixlore.dev>
+References: <476375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476450#pullrequestreview-3674271811
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476375#issuecomment-3764204852
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
+hyprland-uwsm session was returned in #478472
