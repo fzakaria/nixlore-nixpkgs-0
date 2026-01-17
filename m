@@ -1,55 +1,66 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.py-opensonic: 7.0.4 -> 8.1.1
-Date: Sat, 17 Jan 2026 00:13:39 +0000
-Message-ID: <480857.patch.0932137d4dac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] music-assistant: 2.7.3 -> 2.7.5
+Date: Sat, 17 Jan 2026 00:13:40 +0000
+Message-ID: <480857.patch.62249532841b@nixpkgs.nixlore.dev>
 In-Reply-To: <480857@nixpkgs.nixlore.dev>
 References: <480857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480857/commits/0932137d4dac30962f527ef6e400c4d9daf357ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480857/commits/62249532841b99590da98ed23c7240abe1609d95
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/khers/py-opensonic/blob/v8.1.1/CHANGELOG.md
+https://github.com/music-assistant/server/releases/tag/2.7.4
 
-diff: https://github.com/khers/py-opensonic/compare/v7.0.4...v8.1.1
+https://github.com/music-assistant/server/releases/tag/2.7.5
+
+diff: https://github.com/music-assistant/server/compare/2.7.3...2.7.5
 ---
- pkgs/development/python-modules/py-opensonic/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/music-assistant/package.nix   | 4 ++--
+ pkgs/by-name/mu/music-assistant/providers.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-opensonic/default.nix b/pkgs/development/python-modules/py-opensonic/default.nix
-index 63688ca8b028..5a3f34d650dc 100644
---- a/pkgs/development/python-modules/py-opensonic/default.nix
-+++ b/pkgs/development/python-modules/py-opensonic/default.nix
-@@ -3,25 +3,27 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  aiohttp,
-   mashumaro,
-   requests,
- }:
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index 3877924bfac4..fe7ab9c868bb 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -47,14 +47,14 @@ assert
  
- buildPythonPackage rec {
-   pname = "py-opensonic";
--  version = "7.0.4";
-+  version = "8.1.1";
+ python.pkgs.buildPythonApplication rec {
+   pname = "music-assistant";
+-  version = "2.7.3";
++  version = "2.7.5";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "khers";
-     repo = "py-opensonic";
-     tag = "v${version}";
--    hash = "sha256-5wsisIfYW+0uh0khUzt9wKFxBf/ZXVsKpNF/Dcrj2wI=";
-+    hash = "sha256-/P/7ytA0YHuJZEq7KQosPBQM2vo6VAss1G8pTIEswJA=";
+     owner = "music-assistant";
+     repo = "server";
+     tag = version;
+-    hash = "sha256-6D3B88wjfVHvNhNrTDOu77eAkherOqdBVafUhht7okA=";
++    hash = "sha256-iWdOGdmPJO7Pjdn8UjuSOhWnRGBFjmARFsuHmP6IP58=";
    };
  
-   build-system = [ setuptools ];
+   patches = [
+diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+index a40106dec226..0ad1828c4768 100644
+--- a/pkgs/by-name/mu/music-assistant/providers.nix
++++ b/pkgs/by-name/mu/music-assistant/providers.nix
+@@ -1,7 +1,7 @@
+ # Do not edit manually, run ./update-providers.py
  
-   dependencies = [
-+    aiohttp
-     mashumaro
-     requests
-   ];
+ {
+-  version = "2.7.3";
++  version = "2.7.5";
+   providers = {
+     airplay = ps: [
+     ];
+@@ -134,6 +134,7 @@
+     sendspin =
+       ps: with ps; [
+         aiosendspin
++        av
+       ];
+     siriusxm = ps: [
+     ]; # missing sxm
