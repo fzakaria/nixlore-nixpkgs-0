@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: prefer local builds for activation script
-Date: Sat, 17 Jan 2026 11:22:57 +0000
-Message-ID: <480993.c3763125177@nixpkgs.nixlore.dev>
-In-Reply-To: <480993@nixpkgs.nixlore.dev>
-References: <480993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.85.120 -> 1.86.139
+Date: Sat, 17 Jan 2026 11:27:59 +0000
+Message-ID: <480981.merged.1768649279@nixpkgs.nixlore.dev>
+In-Reply-To: <480981@nixpkgs.nixlore.dev>
+References: <480981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480993#issuecomment-3763125177
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480981
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-activation-doesnt-build-locally-anymore/74361/2
+Merged into release-25.11 as 7b63226fd9ad9ed5f65c236f64a018f654f455a1.
