@@ -1,15 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sdbus: 0.14.1.post0 -> 0.14.2
-Date: Sat, 17 Jan 2026 13:54:34 +0000
-Message-ID: <473382.merged.1768658074@nixpkgs.nixlore.dev>
-In-Reply-To: <473382@nixpkgs.nixlore.dev>
-References: <473382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
+Date: Sat, 17 Jan 2026 18:19:03 +0000
+Message-ID: <473262.rc2701334527@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.rc2696771810@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.rc2696771810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473382
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2701334527
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 116ca3255a01c2bc25e6bcf336e0056b2e92114e.
+> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  pname = "eventsourcingdb";
+> +  version = "1.2.0";
+> +
+> +  src =
+> +    let
+> +      srcs = {
+> +        x86_64-linux = fetchurl {
+> +          url = "https://web.archive.org/web/20251223112723/https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-amd64";
+
+Neat, thanks :)
+
+Please use the new URLs then.
