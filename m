@@ -1,39 +1,51 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/65] python3Packages.netcdf4: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:51 +0000
-Message-ID: <481065.patch.3b3e9a58317a@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/65] python3Packages.ormar: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:52 +0000
+Message-ID: <481065.patch.553a70e6e25c@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/3b3e9a58317ad72e2852354c397dad2e8f33c2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/553a70e6e25ced5690317e0852d7b5599827e738
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/netcdf4/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/ormar/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-index ddd8221f021c..07d4d53b75a4 100644
---- a/pkgs/development/python-modules/netcdf4/default.nix
-+++ b/pkgs/development/python-modules/netcdf4/default.nix
-@@ -13,7 +13,6 @@
-   numpy,
-   oldest-supported-numpy,
-   python,
+diff --git a/pkgs/development/python-modules/ormar/default.nix b/pkgs/development/python-modules/ormar/default.nix
+index 9e0ff13a17f7..291bc5fd2ff8 100644
+--- a/pkgs/development/python-modules/ormar/default.nix
++++ b/pkgs/development/python-modules/ormar/default.nix
+@@ -10,7 +10,6 @@
+   fastapi,
+   fetchFromGitHub,
+   httpx,
+-  importlib-metadata,
+   mysqlclient,
+   nest-asyncio,
+   orjson,
+@@ -20,9 +19,7 @@
+   pymysql,
+   pytest-asyncio,
+   pytestCheckHook,
 -  pythonOlder,
-   setuptools-scm,
-   stdenv,
-   wheel,
-@@ -30,7 +29,7 @@ buildPythonPackage {
-   inherit version;
-   pyproject = true;
+   sqlalchemy,
+-  typing-extensions,
+ }:
  
--  disabled = isPyPy || pythonOlder "3.8";
-+  disabled = isPyPy;
+ buildPythonPackage rec {
+@@ -53,10 +50,6 @@ buildPythonPackage rec {
+     pydantic
+     sqlalchemy
+     psycopg2
+-  ]
+-  ++ lib.optionals (pythonOlder "3.8") [
+-    typing-extensions
+-    importlib-metadata
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Unidata";
+   optional-dependencies = {
