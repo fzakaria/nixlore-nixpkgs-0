@@ -1,59 +1,52 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.psalm: 6.13.1 -> 6.14.3
-Date: Sat, 17 Jan 2026 22:36:47 +0000
-Message-ID: <481163.c3764419475@nixpkgs.nixlore.dev>
-In-Reply-To: <481163@nixpkgs.nixlore.dev>
-References: <481163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-lts: 11.0.9 -> 11.0.10, forgejo: 14.0.0 -> 14.0.1
+Date: Sat, 17 Jan 2026 22:40:28 +0000
+Message-ID: <481135.c3764421800@nixpkgs.nixlore.dev>
+In-Reply-To: <481135@nixpkgs.nixlore.dev>
+References: <481135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481163#issuecomment-3764419475
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481135#issuecomment-3764421800
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#481163](https://github.com/NixOS/nixpkgs/pull/481163)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481163`
-Commit: [`df40c9c21a2afa3af68edff0afaaa62de3de1653`](https://github.com/NixOS/nixpkgs/commit/df40c9c21a2afa3af68edff0afaaa62de3de1653) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df40c9c21a2afa3af68edff0afaaa62de3de1653..pull/481163/head))
-Merge: [`11a0d71b6d732cd4e0c014a85a566fe01441d408`](https://github.com/NixOS/nixpkgs/commit/11a0d71b6d732cd4e0c014a85a566fe01441d408)
-
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21101834079
+Command: `nixpkgs-review pr 481135 --additional-package forgejo.tests --additional-package forgejo-lts.tests`
+Commit: `dd0b4cddb1c601f1733e1ea1b0040b232e30aa62`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 10 packages built:
 
-- php82Packages.psalm
-- php83Packages.psalm
-- phpPackages.psalm (php84Packages.psalm)
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 10 packages built:
 
-- php82Packages.psalm
-- php83Packages.psalm
-- phpPackages.psalm (php84Packages.psalm)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- php82Packages.psalm
-- php83Packages.psalm
-- phpPackages.psalm (php84Packages.psalm)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- php82Packages.psalm
-- php83Packages.psalm
-- phpPackages.psalm (php84Packages.psalm)
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.data
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
