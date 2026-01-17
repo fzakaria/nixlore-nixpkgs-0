@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: 2.91 -> 2.92
-Date: Sat, 17 Jan 2026 12:20:49 +0000
-Message-ID: <480262.reopened.1768652449@nixpkgs.nixlore.dev>
-In-Reply-To: <480262@nixpkgs.nixlore.dev>
-References: <480262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: fix build on x86_64-darwin
+Date: Sat, 17 Jan 2026 12:45:22 +0000
+Message-ID: <480255.c3763538724@nixpkgs.nixlore.dev>
+In-Reply-To: <480255@nixpkgs.nixlore.dev>
+References: <480255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480255#issuecomment-3763538724
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thank you for reviewing and merging!
