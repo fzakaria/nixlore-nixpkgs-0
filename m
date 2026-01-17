@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] wireshark: 4.6.2 -> 4.6.3
-Date: Sat, 17 Jan 2026 14:09:04 +0000
-Message-ID: <481029.r3674128678@nixpkgs.nixlore.dev>
-In-Reply-To: <481029@nixpkgs.nixlore.dev>
-References: <481029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] various: move to `pkgs/by-name`
+Date: Sat, 17 Jan 2026 14:11:15 +0000
+Message-ID: <480855.c3763872020@nixpkgs.nixlore.dev>
+In-Reply-To: <480855@nixpkgs.nixlore.dev>
+References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481029#pullrequestreview-3674128678
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855#issuecomment-3763872020
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480855`
+Commit: `a4f2aadf7293f18376ccaaeabff7a0aa3165ec7e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- build2-bootstrap
