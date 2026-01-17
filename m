@@ -1,30 +1,30 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/65] mautrix-telegram: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:56:08 +0000
-Message-ID: <481065.patch.0a28c33c7aee@nixpkgs.nixlore.dev>
-In-Reply-To: <481065@nixpkgs.nixlore.dev>
-References: <481065@nixpkgs.nixlore.dev>
+Subject: FreeRDP has a heap-use-after-free in irp_thread_func
+Date: Sat, 17 Jan 2026 15:57:10 +0000
+Message-ID: <481066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/0a28c33c7aeee70d703ff59282e4fab5cc95507e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481066
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mautrix-telegram/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+- [CVE-2026-22857](https://nvd.nist.gov/vuln/detail/CVE-2026-22857)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0023)
+- affected package maintainers: cc @peterhoeg
 
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index ce006b56011c..3d641de72490 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -26,7 +26,6 @@ in
- python.pkgs.buildPythonPackage rec {
-   pname = "mautrix-telegram";
-   version = "0.15.3";
--  disabled = python.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
+## Description
+
+FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.20.1, a heap use-after-free occurs in irp_thread_func because the IRP is freed by irp->Complete() and then accessed again on the error path. This vulnerability is fixed in 3.20.1.
+
+Affected packages
+- `freerdp` (3.15.0@nixos-25.05, 3.17.2@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4gxq-jhq6-4cr8
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481066
