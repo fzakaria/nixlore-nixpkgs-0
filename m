@@ -1,15 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rancher: 2.12.3 -> 2.13.1
-Date: Fri, 16 Jan 2026 20:27:31 +0000
-Message-ID: <464939.c3761698200@nixpkgs.nixlore.dev>
-In-Reply-To: <464939@nixpkgs.nixlore.dev>
-References: <464939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ccxt: init at 4.5.20
+Date: Sat, 17 Jan 2026 13:54:24 +0000
+Message-ID: <464708.c3763796943@nixpkgs.nixlore.dev>
+In-Reply-To: <464708@nixpkgs.nixlore.dev>
+References: <464708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464939#issuecomment-3761698200
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464708#issuecomment-3763796943
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not using it currently and removed myself as maintainer thought I failed to remove myself as a Reviewer.
+Hello @cybermanu84 , do you plan to continue in integration of ccxt into the nixpkgs? Do you need any help with the required changes? It would be nice to have ccxt included in nixpkgs.
+
+Thanks!
