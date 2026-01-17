@@ -1,15 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/getty: do not conditionalize on console.
-Date: Sat, 17 Jan 2026 14:28:38 +0000
-Message-ID: <480686.c3763919697@nixpkgs.nixlore.dev>
-In-Reply-To: <480686@nixpkgs.nixlore.dev>
-References: <480686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] knot-dns: 3.5.2 -> 3.5.3
+Date: Sat, 17 Jan 2026 14:29:30 +0000
+Message-ID: <481042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480686#issuecomment-3763919697
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pretty sure this is correct.  Honestly I think for clarification we should re-name `console.enable` to `vconsole-setup.enable` or something to avoid these confusions
+Bot-based backport to `release-25.11`, triggered by a label in #480682.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481042
+base-commit: 80c4f9e61bf3b958d35decc5ca48878a3072f3a3
