@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 25.12 -> 26.01
-Date: Sat, 17 Jan 2026 15:19:00 +0000
-Message-ID: <481052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsignal-ffi: 0.86.8 -> 0.86.12
+Date: Sat, 17 Jan 2026 15:19:01 +0000
+Message-ID: <481052.patch.b72de3d3eb88@nixpkgs.nixlore.dev>
+In-Reply-To: <481052@nixpkgs.nixlore.dev>
+References: <481052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481052/commits/b72de3d3eb88f0d622e99d42821d8385f81b44e1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480961.
+ChangeLog:
+* https://github.com/signalapp/libsignal/releases/tag/v0.86.9
+* https://github.com/signalapp/libsignal/releases/tag/v0.86.10
+* https://github.com/signalapp/libsignal/releases/tag/v0.86.11
+* https://github.com/signalapp/libsignal/releases/tag/v0.86.12
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 724228b5be8aa7d74943368be98aaf6191163d4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481052
-base-commit: 1d99a0c32591d3df7f01ac340034df1fac924e1e
+ pkgs/by-name/li/libsignal-ffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
+index 35a236399004..a9fabb98beb8 100644
+--- a/pkgs/by-name/li/libsignal-ffi/package.nix
++++ b/pkgs/by-name/li/libsignal-ffi/package.nix
+@@ -21,14 +21,14 @@ rustPlatform.buildRustPackage rec {
+   pname = "libsignal-ffi";
+   # must match the version used in mautrix-signal
+   # see https://github.com/mautrix/signal/issues/401
+-  version = "0.86.8";
++  version = "0.86.12";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+     owner = "signalapp";
+     repo = "libsignal";
+     tag = "v${version}";
+-    hash = "sha256-+GFuwS4y8yr86ETVIjlz/6HocAamASmBOIjkTLtCIag=";
++    hash = "sha256-XVq1fvhUF0WqSs1lJRCBRuhOW4idY6Nm21UdX4/6TE8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+   env.BORING_BSSL_PATH = "${boringssl-wrapper}";
+   env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+ 
+-  cargoHash = "sha256-uiMct9ygg1c1rQb6RsM2AoibuKCExPy9P75C7jDX8Cs=";
++  cargoHash = "sha256-vat7vjL9HDY/m7CLUJNpU3NZ79nCVHxLO5tEtaEDBnE=";
+ 
+   cargoBuildFlags = [
+     "-p"
