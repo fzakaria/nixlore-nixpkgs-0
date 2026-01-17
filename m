@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dashscope: 1.25.6 -> 1.25.9
-Date: Sat, 17 Jan 2026 17:09:30 +0000
-Message-ID: <481093.patch.c78f774ce5c3@nixpkgs.nixlore.dev>
-In-Reply-To: <481093@nixpkgs.nixlore.dev>
-References: <481093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbox-menu: migrate to pkgs/by-name
+Date: Sat, 17 Jan 2026 17:13:48 +0000
+Message-ID: <481086.rc2701289014@nixpkgs.nixlore.dev>
+In-Reply-To: <481086.rc2701280305@nixpkgs.nixlore.dev>
+References: <481086@nixpkgs.nixlore.dev> <481086.rc2701280305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481093/commits/c78f774ce5c340fa4a9ad9569315d9dbb4ac455a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481086#discussion_r2701289014
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dashscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/op/openbox-menu/package.nix b/pkgs/by-name/op/openbox-menu/package.nix
+> @@ -1,20 +1,20 @@
+> [...]
+>    pname = "openbox-menu";
+>    version = "0.8.0";
+>  
+>    src = fetchurl {
+> -    url = "https://bitbucket.org/fabriceT/openbox-menu/downloads/${pname}-${version}.tar.bz2";
+> -    sha256 = "1hi4b6mq97y6ajq4hhsikbkk23aha7ikaahm92djw48mgj2f1w8l";
+> +    url = "https://bitbucket.org/fabriceT/openbox-menu/downloads/openbox-menu-${finalAttrs.version}.tar.bz2";
+> +    hash = "sha256-FPHghHwVES6bSBUqNeNRUA0x55pRQ0iwVMafhKtZJMI=";
 
-diff --git a/pkgs/development/python-modules/dashscope/default.nix b/pkgs/development/python-modules/dashscope/default.nix
-index 4c495649ff29..685106b24dd3 100644
---- a/pkgs/development/python-modules/dashscope/default.nix
-+++ b/pkgs/development/python-modules/dashscope/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "dashscope";
--  version = "1.25.6";
-+  version = "1.25.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dashscope";
-     repo = "dashscope-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-rArpiEXiy/HVaNYSwONS71d0SucQ9uIbZcvlyaO/EOI=";
-+    hash = "sha256-VR7Auso+0al9qAE3IDFAPl5zIX0Yp9OfJchR+Q9DB1o=";
-   };
- 
-   build-system = [ setuptools ];
+hash is converted to modern SRI hash, same output path with `nix-build -A openbox-menu` and `nix-build -A openbox-menu --check`
