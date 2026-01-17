@@ -1,21 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.6.53 -> 1.6.54
-Date: Sat, 17 Jan 2026 15:11:26 +0000
-Message-ID: <480938.r3674206013@nixpkgs.nixlore.dev>
-In-Reply-To: <480938@nixpkgs.nixlore.dev>
-References: <480938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo-cli: 0.3.0 -> 0.4.0
+Date: Sat, 17 Jan 2026 15:11:36 +0000
+Message-ID: <481050.c3763989019@nixpkgs.nixlore.dev>
+In-Reply-To: <481050@nixpkgs.nixlore.dev>
+References: <481050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480938#pullrequestreview-3674206013
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481050#issuecomment-3763989019
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff LGTM, built (with and without `apngSupport`) on aarch64-linux.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'll backport.
+Command: `nixpkgs-review pr 481050`
+Commit: `cd2625f9f2f915a664a1fc37d7e7c6024a5aa727`
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-cli
