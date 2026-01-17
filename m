@@ -1,74 +1,24 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: force 90 days expiration
-Date: Sat, 17 Jan 2026 17:16:16 +0000
-Message-ID: <481094.patch.5bf1a6f4c979@nixpkgs.nixlore.dev>
-In-Reply-To: <481094@nixpkgs.nixlore.dev>
-References: <481094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netbox: 4.4.8 -> 4.4.9
+Date: Sat, 17 Jan 2026 17:21:53 +0000
+Message-ID: <481095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481094/commits/5bf1a6f4c979046cdcba3d240b2d7a0ce773928f
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should prevent issues like
-<https://github.com/NixOS/nixpkgs/issues/481074> in the future.
+Bot-based backport to `release-25.11`, triggered by a label in #474113.
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../force-90-days-expiration.patch            | 28 +++++++++++++++++++
- pkgs/by-name/si/signal-desktop/package.nix    |  5 +++-
- 2 files changed, 32 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/si/signal-desktop/force-90-days-expiration.patch
-
-diff --git a/pkgs/by-name/si/signal-desktop/force-90-days-expiration.patch b/pkgs/by-name/si/signal-desktop/force-90-days-expiration.patch
-new file mode 100644
-index 000000000000..982ed6eaac8e
---- /dev/null
-+++ b/pkgs/by-name/si/signal-desktop/force-90-days-expiration.patch
-@@ -0,0 +1,28 @@
-+diff --git a/ts/scripts/get-expire-time.node.ts b/ts/scripts/get-expire-time.node.ts
-+index 7938f74d3..9d427977d 100644
-+--- a/ts/scripts/get-expire-time.node.ts
-++++ b/ts/scripts/get-expire-time.node.ts
-+@@ -18,7 +18,7 @@ const buildCreation = unixTimestamp * 1000;
-+ 
-+ // NB: Build expirations are also determined via users' auto-update settings; see
-+ // getExpirationTimestamp
-+-const validDuration = isNotUpdatable(version) ? DAY * 30 : DAY * 90;
-++const validDuration = DAY * 90;
-+ const buildExpiration = buildCreation + validDuration;
-+ 
-+ const localProductionPath = join(
-+diff --git a/ts/util/buildExpiration.std.ts b/ts/util/buildExpiration.std.ts
-+index 530443ec7..26cb03d7c 100644
-+--- a/ts/util/buildExpiration.std.ts
-++++ b/ts/util/buildExpiration.std.ts
-+@@ -70,9 +70,7 @@ export function hasBuildExpired({
-+     return true;
-+   }
-+ 
-+-  const safeExpirationMs = autoDownloadUpdate
-+-    ? NINETY_ONE_DAYS
-+-    : THIRTY_ONE_DAYS;
-++  const safeExpirationMs = NINETY_ONE_DAYS;
-+ 
-+   const buildExpirationDuration = buildExpirationTimestamp - now;
-+   const tooFarIntoFuture = buildExpirationDuration > safeExpirationMs;
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index d07c3b5b51f6..dd52e08b0a4f 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -111,7 +111,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = (lib.optional (!withAppleEmojis) noto-fonts-color-emoji-png);
- 
--  patches = lib.optional (!withAppleEmojis) (
-+  patches = [
-+    ./force-90-days-expiration.patch
-+  ]
-+  ++ lib.optional (!withAppleEmojis) (
-     replaceVars ./replace-apple-emoji-with-noto-emoji.patch {
-       noto-emoji-pngs = "${noto-fonts-color-emoji-png}/share/noto-fonts-color-emoji-png";
-     }
+GitHub: https://github.com/NixOS/nixpkgs/pull/481095
+base-commit: e0ff30e5a97f567ff56189a71b1e4273a8dacf65
