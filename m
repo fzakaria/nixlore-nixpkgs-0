@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kimai: 2.44.0 -> 2.46.0
-Date: Sat, 17 Jan 2026 18:03:25 +0000
-Message-ID: <481106.patch.c35f0b868855@nixpkgs.nixlore.dev>
-In-Reply-To: <481106@nixpkgs.nixlore.dev>
-References: <481106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] freerdp: 3.17.2 -> 3.18.0
+Date: Sat, 17 Jan 2026 18:03:40 +0000
+Message-ID: <481107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481106/commits/c35f0b8688554fdfaf97f52f8da441ad2d68fe97
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481107
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #460945.
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 8e5f8cc7d2fd..a9e734ac226f 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.44.0";
-+  version = "2.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-Y2nLM4OK5FsX4e1o0mar5PizwLsqcFdnq4NISp936gE=";
-+    hash = "sha256-sZjDl3nQ4i5KVnM2fLVvaQxMlE225q7EBkgFmTn+ugc=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-3/LT5HjCpnO3Sz+NshrSMTujtYka0FMyT56qmiEi2t4=";
-+  vendorHash = "sha256-FJaWNlzOIm4hJexgKI8fEmRvBfaa8nxxkg8zJeCz3SU=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481107
+base-commit: 5b044d8c847af5afd496fe9de17896d2f398fef2
