@@ -1,120 +1,134 @@
-From: "Leha44581" <Leha44581@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openturns
-Date: Sat, 17 Jan 2026 13:01:55 +0000
-Message-ID: <481019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: 4.6.2 -> 4.6.3
+Date: Sat, 17 Jan 2026 13:04:12 +0000
+Message-ID: <481020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481019
-X-GitHub-Login: Leha44581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481020
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes:
+https://www.wireshark.org/security/wnpa-sec-2026-01.html
+https://www.wireshark.org/security/wnpa-sec-2026-02.html
+https://www.wireshark.org/security/wnpa-sec-2026-03.html
+https://www.wireshark.org/security/wnpa-sec-2026-04.html
 
-- Unstable (26.05)
+Changes:
+https://www.wireshark.org/docs/relnotes/wireshark-4.6.3.html
 
-### Steps to reproduce
+## Things done
 
-Add `openturns` to your packages list, rebuild
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The last build job was manually cancelled.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-### Link to Hydra build job
+## `nixpkgs-review` result
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.openturns.x86_64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Relevant log output
+Command: `nixpkgs-review pr 481020`
+Commit: `4a15db1fb5408cca5a3b25f45d34ee88b2e28ec3`
 
-```console
-error: builder for '/nix/store/ws29jvhggja4n36sqyq5d53f8v8yiknd-openturns-1.25.1.drv' failed with exit code 1;
-       last 25 log lines:
-       >
-       >     "/nix/store/0vqnbn6cr4qq4rb4r5r96pcajg4yf3dh-pagmo2-2.19.1/include"
-       >
-       >   in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-       >
-       >   * The path was deleted, renamed, or moved to another location.
-       >
-       >   * An install or uninstall procedure did not complete successfully.
-       >
-       >   * The installation package was faulty and references files it does not
-       >   provide.
-       >
-       >
-       > 
-       > -- Generating done (1.7s)
-       > CMake Warning:
-       >   Manually-specified variables were not used by the project:
-       >
-       >     BUILD_TESTING
-       >     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
-       >     SWIG_COMPILE_FLAGS
-       >     USE_SPHINX
-       >
-       > 
-       > CMake Generate step failed.  Build files cannot be regenerated correctly.
-       For full logs, run 'nix log /nix/store/ws29jvhggja4n36sqyq5d53f8v8yiknd-openturns-1.25.1.drv'.
-error: 1 dependencies of derivation '/nix/store/vvakam3q6bv8x9bw2kxkar2nvg0n3wmx-vtk-9.5.2.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4lcj7dl5k4iarv61wp68xxqb8383zrqx-freecad-1.0.2.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1kcpxll9z4cp28kgwmy3bxi6qrw0f7qs-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/kilmspw5wmq0wr9gz8z15g7k6w8rizw0-freecad-1.0.2_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/zzw482izra4l3q0zgz8fdxy0xy2ld1q0-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/j5i48zsaf4cdy4k7j6721j7lcqlg3qzf-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qjx08k03kpgiwlcd7gca4z1jjixj3ixk-dbus-1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qzw5gbi0ry1f7cb53bwpirninszggl6j-unit-accounts-daemon.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/l8krm97sm8hsx45qgxw19dbrzmg9m9fw-X-Restart-Triggers-polkit.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/z1z3ayw1friqfwxpw94kd22gp6gsya79-system_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9fxfxrbzkzs88sk4kxgjqpl3fblvbky0-man-cache.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/913n7bjbadhpz35w2afcqbrf5k5v125j-nixos-system-NixMachine-25.11.20260113.2c3e5ec.drv' failed to build
-```
+---
+### `aarch64-linux`
 
-### Additional context
+  :x: 4 packages failed to build:
 
-_No response_
+- python314Packages.dissect-cobaltstrike
+- python314Packages.dissect-cobaltstrike.dist
+- python314Packages.pyshark
+- python314Packages.pyshark.dist
 
-### System metadata
+  :white_check_mark: 26 packages built:
 
-fetching path input 'path:/nix/store/66jnlvlhlm9pyyn6dcb89zwgwyans2f5-source'
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.3-zen1, NixOS, 25.11 (Xantusia), 25.11.20260112.1327e79`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.3
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/leha44581/.config/nix/nix.conf:/nix/store/0q1kmfiv89x8p7rzh0lfq6y0g7svwycp-plasma-workspace-6.5.4/etc/xdg/nix/nix.conf:/nix/store/sxmd3z68iq281zrz93qwqsj112vlw9zf-kglobalacceld-6.5.4/etc/xdg/nix/nix.conf:/nix/store/5h940qxvbxir5iy5zx6xydqblmdh3zv2-baloo-6.20.0/etc/xdg/nix/nix.conf:/home/leha44581/.config/kdedefaults/nix/nix.conf:/nix/store/0q1kmfiv89x8p7rzh0lfq6y0g7svwycp-plasma-workspace-6.5.4/etc/xdg/nix/nix.conf:/nix/store/sxmd3z68iq281zrz93qwqsj112vlw9zf-kglobalacceld-6.5.4/etc/xdg/nix/nix.conf:/nix/store/5h940qxvbxir5iy5zx6xydqblmdh3zv2-baloo-6.20.0/etc/xdg/nix/nix.conf:/home/leha44581/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/leha44581/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/leha44581/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/leha44581/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/leha44581/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/8qngi4l8i4m5zc12r8gr5qchzckf81d9-lix-2.93.3/share`
- - nixpkgs: `/nix/store/66jnlvlhlm9pyyn6dcb89zwgwyans2f5-source`
-
-
-### Notify maintainers
-
-@gdinh 
+- compactor
+- dbmonster
+- ghost
+- ghost.dist
+- hfinger
+- hfinger.dist
+- ostinato
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.manuf
+- python313Packages.manuf.dist
+- python313Packages.pex-entysec
+- python313Packages.pex-entysec.dist
+- python313Packages.pyshark
+- python313Packages.pyshark.dist
+- python314Packages.manuf
+- python314Packages.manuf.dist
+- python314Packages.pex-entysec
+- python314Packages.pex-entysec.dist
+- termshark
+- tshark (wireshark-cli)
+- tshark.dev (wireshark-cli.dev)
+- wifite2
+- wifite2.dist
+- wireshark (wireshark-qt)
+- wireshark.dev (wireshark-qt.dev)
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-linux`
 
+python314Packages.pyshark
+<pre>ERROR ../tests/test_basic_parsing.py::test_layers[True] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_basic_parsing.py::test_layers[False] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_basic_parsing.py::test_ethernet[True] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_basic_parsing.py::test_ethernet[False] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_basic_parsing.py::test_icmp[True] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_basic_parsing.py::test_icmp[False] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_cap_operations.py::test_packet_callback_called_for_each_packet - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_cap_operations.py::test_apply_on_packet_stops_on_timeout - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_cap_operations.py::test_lazy_loading_of_packets_on_getitem - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_cap_operations.py::test_lazy_loading_of_packet_does_not_recreate_packets - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_cap_operations.py::test_filling_cap_in_increments - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_cap_operations.py::test_iterate_empty_psml_capture - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_can_access_layer[&lt;lambda&gt;0] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_can_access_layer[&lt;lambda&gt;1] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_can_access_layer[&lt;lambda&gt;2] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_can_access_layer[&lt;lambda&gt;3] - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_packet_contains_layer - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_raw_mode - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+ERROR ../tests/test_packet_operations.py::test_frame_info_access - RuntimeError: There is no current event loop in thread &#x27;MainThread&#x27;.
+====== 6 failed, 36 passed, 1 deselected, 37 warnings, 30 errors in 3.79s ======</pre>
 
-### I assert that this issue is relevant for Nixpkgs
+---
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/481019
+GitHub: https://github.com/NixOS/nixpkgs/pull/481020
+base-commit: 81b945e3189304f73cc727cf0b75c8d197373421
