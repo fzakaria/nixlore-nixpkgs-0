@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2025-12-28 -> 0-unstable-2026-01-11
-Date: Sat, 17 Jan 2026 11:31:02 +0000
-Message-ID: <480996.patch.14645005206d@nixpkgs.nixlore.dev>
-In-Reply-To: <480996@nixpkgs.nixlore.dev>
-References: <480996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2025.12 -> 2026.1
+Date: Sat, 17 Jan 2026 11:32:27 +0000
+Message-ID: <480995.r3673875572@nixpkgs.nixlore.dev>
+In-Reply-To: <480995@nixpkgs.nixlore.dev>
+References: <480995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480996/commits/14645005206dafd6d8f6d8c1e9e8fa4fd99474b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480995#pullrequestreview-3673875572
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 4e037875e9f1..7acd06655faf 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-12-28";
-+  version = "0-unstable-2026-01-11";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "1cb6d6c460949b989b7fb1a6d02456a560521366";
--    hash = "sha256-Cq814VegRIWRR0UfRz3xV3pHm4C1701I5BoPRsEi+ZQ=";
-+    rev = "c0eef9bb94eaf9d69f1cc27e2e1964fdb66fb24a";
-+    hash = "sha256-KfnxoyLY8F0jx6h/SGQb5hkTBHgaa0fktE1qM4BKTBc=";
-   };
- 
-   installPhase = ''
+This PR updates the Burp Suite package from version 2025.12 to version 2026.1, following the January 2026 release from PortSwigger.
+
+**Changes:**
+- Updated version from "2025.12" to "2026.1"
+- Updated SHA256 hashes for both Professional and Community editions to match the new release
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
