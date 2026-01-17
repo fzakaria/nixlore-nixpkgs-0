@@ -1,42 +1,39 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/65] python3Packages.gentools: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:40 +0000
-Message-ID: <481065.patch.c88c31d4c42b@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/65] python3Packages.gptcache: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:41 +0000
+Message-ID: <481065.patch.216e84884fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/c88c31d4c42b218dce43760564ee9ef7dc062cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/216e84884fdcc5bf30d8eb3d12c1c1b96fb71dbd
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gentools/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/gptcache/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gentools/default.nix b/pkgs/development/python-modules/gentools/default.nix
-index 6c2cde3bc597..570fb4b5e8e7 100644
---- a/pkgs/development/python-modules/gentools/default.nix
-+++ b/pkgs/development/python-modules/gentools/default.nix
-@@ -2,10 +2,8 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/gptcache/default.nix b/pkgs/development/python-modules/gptcache/default.nix
+index 7b79d8d9d261..2815ecef5615 100644
+--- a/pkgs/development/python-modules/gptcache/default.nix
++++ b/pkgs/development/python-modules/gptcache/default.nix
+@@ -4,7 +4,6 @@
    fetchFromGitHub,
--  importlib-metadata,
-   poetry-core,
-   pytestCheckHook,
+   cachetools,
+   numpy,
 -  pythonOlder,
- }:
+   redis,
+   redis-om,
+   requests,
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "0.1.44";
+   format = "setuptools";
  
- buildPythonPackage rec {
-@@ -22,8 +20,6 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ poetry-core ];
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+-  disabled = pythonOlder "3.8.1";
 -
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "gentools" ];
+   src = fetchFromGitHub {
+     owner = "zilliztech";
+     repo = "GPTCache";
