@@ -1,15 +1,24 @@
-From: "dpk" <dpk@users.noreply.github.com>
+From: "JeffDess" <JeffDess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: Fix support for SQLite (#266761)
-Date: Sat, 17 Jan 2026 14:13:57 +0000
-Message-ID: <480468.c3763884116@nixpkgs.nixlore.dev>
-In-Reply-To: <480468@nixpkgs.nixlore.dev>
-References: <480468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openconnect: add update script
+Date: Sat, 17 Jan 2026 15:51:06 +0000
+Message-ID: <480375.rc2701235096@nixpkgs.nixlore.dev>
+In-Reply-To: <480375.rc2696040269@nixpkgs.nixlore.dev>
+References: <480375@nixpkgs.nixlore.dev> <480375.rc2696040269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480468#issuecomment-3763884116
-X-GitHub-Login: dpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480375#discussion_r2701235096
+X-GitHub-Login: JeffDess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that actually doesn’t explain much … the `sqlite` test passes on my `aarch64-linux` box. On the off chance it is, somehow, architecture-related, I’ll give it a go on `x86_64-linux` if I can get my hands on a suitable machine to try it on.
+> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+> @@ -55,13 +60,18 @@ stdenv.mkDerivation {
+>      autoreconfHook
+>    ];
+>  
+> +  passthru.updateScript = unstableGitUpdater {
+> +    tagPrefix = "v";
+> +  };
+
+We'll stick with `unstableGitUpdater` then.
