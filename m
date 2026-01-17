@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2026.01.06 -> 2026.01.16.post1
-Date: Sat, 17 Jan 2026 22:00:23 +0000
-Message-ID: <481152.merged.1768687223@nixpkgs.nixlore.dev>
-In-Reply-To: <481152@nixpkgs.nixlore.dev>
-References: <481152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uv: 0.9.25 -> 0.9.26
+Date: Sat, 17 Jan 2026 22:02:32 +0000
+Message-ID: <481153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481152
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77ea5d6692d5ab995bf812c5189292f189509cf4.
+Bot-based backport to `release-25.11`, triggered by a label in #480763.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481153
+base-commit: 6b7a1bb4fbab6261890df1181cd30ba0387d2ca1
