@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.20.0 -> 3.20.2
-Date: Sat, 17 Jan 2026 15:58:12 +0000
-Message-ID: <481013.r3674239002@nixpkgs.nixlore.dev>
-In-Reply-To: <481013@nixpkgs.nixlore.dev>
-References: <481013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_opencloud_3.7.0_=E2=86=92_4.1.0?=
+Date: Sat, 17 Jan 2026 16:03:13 +0000
+Message-ID: <480792.c3764057644@nixpkgs.nixlore.dev>
+In-Reply-To: <480792@nixpkgs.nixlore.dev>
+References: <480792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481013#pullrequestreview-3674239002
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480792#issuecomment-3764057644
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+i dont think a partial backport is possible. I will look a bit deeper into the changes, to see, how  urgent it is.
