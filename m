@@ -1,12 +1,12 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
-Date: Sat, 17 Jan 2026 15:41:29 +0000
-Message-ID: <479811.rc2701229949@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 15:45:57 +0000
+Message-ID: <479811.rc2701232171@nixpkgs.nixlore.dev>
 In-Reply-To: <479811.patch.f10f92c23b2c@nixpkgs.nixlore.dev>
 References: <479811@nixpkgs.nixlore.dev> <479811.patch.f10f92c23b2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#discussion_r2701229949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#discussion_r2701232171
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,10 +25,18 @@ Content-Transfer-Encoding: 8bit
 > +        xorg.libXrender
 
 ```suggestion
-        libX11
-        libXcursor
-        libXi
-        libXrender
+        xorg.libXrender
+        # narrator support
+        flite
+
+        # openal
+        alsa-lib
+        libjack2
+        libpulseaudio
+        pipewire
+
+        # oshi
+        udev
 ```
 
-It's recommended to remove the `xorg` prefix and use them individually (see #479553).
+Audio doesn't work otherwise. Also adds narrator support.
