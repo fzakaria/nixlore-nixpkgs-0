@@ -1,52 +1,35 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] music-assistant: 2.7.3 -> 2.7.5, python3Packages.aiosendspin: 1.2.0 -> 2.1.0, python3Packages.py-opensonic: 7.0.4 -> 8.1.1
-Date: Sat, 17 Jan 2026 00:13:36 +0000
-Message-ID: <480857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.aiosendspin: set version
+Date: Sat, 17 Jan 2026 00:13:37 +0000
+Message-ID: <480857.patch.bea9e308a86f@nixpkgs.nixlore.dev>
+In-Reply-To: <480857@nixpkgs.nixlore.dev>
+References: <480857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480857/commits/bea9e308a86f80f21ad33bf5fc1a905fcedfddac
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/server/releases/tag/2.7.4
-
-https://github.com/music-assistant/server/releases/tag/2.7.5
-
-security label because of https://github.com/music-assistant/server/pull/2916
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/480857
-base-commit: 11b31f3e93ba03b30fffd56b7a8bd64e006f4ac2
+ pkgs/development/python-modules/aiosendspin/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
+index 752a8aeaf527..148de20f5905 100644
+--- a/pkgs/development/python-modules/aiosendspin/default.nix
++++ b/pkgs/development/python-modules/aiosendspin/default.nix
+@@ -30,6 +30,12 @@ buildPythonPackage rec {
+     hash = "sha256-3vTEfXeFqouPswRKST/9U7yg9ah7J9m2KAMoxaBZNR0=";
+   };
+ 
++  # https://github.com/Sendspin/aiosendspin/blob/1.2.0/pyproject.toml#L7
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
++  '';
++
+   build-system = [
+     setuptools
+   ];
