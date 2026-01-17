@@ -1,25 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.raylib-python-cffi.tests: fix the eval
-Date: Sat, 17 Jan 2026 23:46:35 +0000
-Message-ID: <480960.rc2701848655@nixpkgs.nixlore.dev>
-In-Reply-To: <480960.patch.77884b9c1b88@nixpkgs.nixlore.dev>
-References: <480960@nixpkgs.nixlore.dev> <480960.patch.77884b9c1b88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] navidrome: 0.58.0 -> 0.59.0
+Date: Sat, 17 Jan 2026 23:48:28 +0000
+Message-ID: <480879.merged.1768693708@nixpkgs.nixlore.dev>
+In-Reply-To: <480879@nixpkgs.nixlore.dev>
+References: <480879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480960#discussion_r2701848655
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480879
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix b/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix
-> @@ -1,9 +1,9 @@
->  {
-> -  src,
->    raylib-python-cffi,
->    writers,
->  }:
->  let
-> +  src = raylib-python-cffi.src;
-
-More a curiosity question than anything, but would something like `inherit (raylib-python-cffi) src;` work or does it cause something weird to happen that I am unaware of?
+Merged into release-25.11 as c022e288c6d73c9b4cc6e4eb933a4d1c0a11f090.
