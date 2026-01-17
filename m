@@ -1,38 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] niv: remove pkgs.nix from the wrapper
-Date: Sat, 17 Jan 2026 11:56:22 +0000
-Message-ID: <481003.patch.aa8111d879c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nvfetcher: remove pkgs.nix from the wrapper
+Date: Sat, 17 Jan 2026 11:56:23 +0000
+Message-ID: <481003.patch.dff47de40bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <481003@nixpkgs.nixlore.dev>
 References: <481003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481003/commits/aa8111d879c542a370b39587065892b00f01b54f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481003/commits/dff47de40bd4052ab46042419b40286a8d175424
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't know what Nix implementation the user prefers and niv mostly
-needs nix-prefetch-url which is stable enough.
+We don't know what Nix implementation the user prefers and nvfetcher
+mostly needs nix-prefetch-url which is stable enough.
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a2ff42270836..b5b66ad75f3e 100644
+index b5b66ad75f3e..aeb5dc1cfe44 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -262,12 +262,7 @@ builtins.intersectAttrs super {
-   ghc-debug-brick = enableSeparateBinOutput super.ghc-debug-brick;
-   nixfmt = enableSeparateBinOutput super.nixfmt;
-   calligraphy = enableSeparateBinOutput super.calligraphy;
--  niv = overrideCabal (drv: {
--    buildTools = (drv.buildTools or [ ]) ++ [ pkgs.buildPackages.makeWrapper ];
--    postInstall = ''
--      wrapProgram ''${!outputBin}/bin/niv --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.nix ]}
--    '';
--  }) (enableSeparateBinOutput (self.generateOptparseApplicativeCompletions [ "niv" ] super.niv));
-+  niv = enableSeparateBinOutput (self.generateOptparseApplicativeCompletions [ "niv" ] super.niv);
-   ghcid = enableSeparateBinOutput super.ghcid;
-   ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (
-     enableSeparateBinOutput super.ormolu
+@@ -1581,7 +1581,6 @@ builtins.intersectAttrs super {
+           wrapProgram "$out/bin/nvfetcher" --prefix 'PATH' ':' "${
+             pkgs.lib.makeBinPath [
+               pkgs.nvchecker
+-              pkgs.nix # nix-prefetch-url
+               pkgs.nix-prefetch-git
+               pkgs.nix-prefetch-docker
+             ]
