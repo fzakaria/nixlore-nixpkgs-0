@@ -1,125 +1,52 @@
-From: "azey" <me@azey.net>
+From: "Maevi" <me@maevi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rke2: add helmJobVersion to linker flags
-Date: Sat, 17 Jan 2026 22:48:06 +0000
-Message-ID: <481167.patch.9d9fb67423b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rke2_1_31: mark as broken and add dummy helmJobVersion
+Date: Sat, 17 Jan 2026 22:48:07 +0000
+Message-ID: <481167.patch.b4e1fca818bf@nixpkgs.nixlore.dev>
 In-Reply-To: <481167@nixpkgs.nixlore.dev>
 References: <481167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481167/commits/9d9fb67423b88db94fa06e98d8d47e7ae93a1534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481167/commits/b4e1fca818bf680de9e08990ff452d385a562c16
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/rancher/rke2/commit/e469fa94299cf37aa374a0530ee706627377fda2
+Although `rke2_1_31` is EOL, we need to define `helmJobVersion` for it
+to avoid evaluation errors with the updated builder. The variable is not
+available for `rke2_1_31`, so an empty string is used.
 
-Related: be4ee5cc75020fc3034e9f236f2227ae0129518e
-(cherry picked from commit c1715b44dce181adef8be3ef54df0c5033c61f24)
+The package still builds but is marked as broken as it has limited
+functionality and failed module tests.
+
+Related: 94d30d89aaf528519a5dd6ffd2614d273b36e2f9
+Not-cherry-picked-because: Package is EOL and removed from unstable
 ---
- .../networking/cluster/rke2/1_32/versions.nix |  1 +
- .../networking/cluster/rke2/1_33/versions.nix |  1 +
- .../networking/cluster/rke2/1_34/versions.nix |  1 +
- .../networking/cluster/rke2/builder.nix       | 36 +++++++++++--------
- .../networking/cluster/rke2/update-script.sh  |  1 +
- 5 files changed, 26 insertions(+), 14 deletions(-)
+ pkgs/applications/networking/cluster/rke2/1_31/versions.nix | 1 +
+ pkgs/applications/networking/cluster/rke2/default.nix       | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/rke2/1_32/versions.nix b/pkgs/applications/networking/cluster/rke2/1_32/versions.nix
-index adec28e0c056..43fade181c94 100644
---- a/pkgs/applications/networking/cluster/rke2/1_32/versions.nix
-+++ b/pkgs/applications/networking/cluster/rke2/1_32/versions.nix
+diff --git a/pkgs/applications/networking/cluster/rke2/1_31/versions.nix b/pkgs/applications/networking/cluster/rke2/1_31/versions.nix
+index 54a5f5dc157c..51fe497442f2 100644
+--- a/pkgs/applications/networking/cluster/rke2/1_31/versions.nix
++++ b/pkgs/applications/networking/cluster/rke2/1_31/versions.nix
 @@ -8,5 +8,6 @@
    pauseVersion = "3.6";
-   ccmVersion = "v1.32.10-0.20251010190908-d439f1a03318-build20251017";
-   dockerizedVersion = "v1.32.10-rke2r1";
+   ccmVersion = "v1.31.14-0.20251010190929-c49b201b7cf5-build20251017";
+   dockerizedVersion = "v1.31.14-rke2r1";
 +  helmJobVersion = "";
    imagesVersions = with builtins; fromJSON (readFile ./images-versions.json);
  }
-diff --git a/pkgs/applications/networking/cluster/rke2/1_33/versions.nix b/pkgs/applications/networking/cluster/rke2/1_33/versions.nix
-index 7bbc0aca001a..01abe5259c9c 100644
---- a/pkgs/applications/networking/cluster/rke2/1_33/versions.nix
-+++ b/pkgs/applications/networking/cluster/rke2/1_33/versions.nix
-@@ -8,5 +8,6 @@
-   pauseVersion = "3.6";
-   ccmVersion = "v1.33.6-0.20251010190850-d6b5244412d1-build20251017";
-   dockerizedVersion = "v1.33.6-rke2r1";
-+  helmJobVersion = "";
-   imagesVersions = with builtins; fromJSON (readFile ./images-versions.json);
- }
-diff --git a/pkgs/applications/networking/cluster/rke2/1_34/versions.nix b/pkgs/applications/networking/cluster/rke2/1_34/versions.nix
-index fb39c241afdd..e5a27a198868 100644
---- a/pkgs/applications/networking/cluster/rke2/1_34/versions.nix
-+++ b/pkgs/applications/networking/cluster/rke2/1_34/versions.nix
-@@ -8,5 +8,6 @@
-   pauseVersion = "3.6";
-   ccmVersion = "v1.34.2-0.20251010190833-cf0d35a732d1-build20251017";
-   dockerizedVersion = "v1.34.2-rke2r1";
-+  helmJobVersion = "";
-   imagesVersions = with builtins; fromJSON (readFile ./images-versions.json);
- }
-diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
-index 63801f9d14f8..52b2baeb8b6f 100644
---- a/pkgs/applications/networking/cluster/rke2/builder.nix
-+++ b/pkgs/applications/networking/cluster/rke2/builder.nix
-@@ -10,6 +10,7 @@ lib:
-   pauseVersion,
-   ccmVersion,
-   dockerizedVersion,
-+  helmJobVersion,
-   imagesVersions,
- }:
+diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+index ca24152930dc..9ed11a691f25 100644
+--- a/pkgs/applications/networking/cluster/rke2/default.nix
++++ b/pkgs/applications/networking/cluster/rke2/default.nix
+@@ -16,6 +16,8 @@ rec {
+       }
+     ) extraArgs).overrideAttrs
+       {
++        # limited functionality due to missing version data
++        meta.broken = true;
+         meta.knownVulnerabilities = [ "rke2_1_31 has reached end-of-life on 2025-11-11" ];
+       };
  
-@@ -76,20 +77,27 @@ buildGoModule (finalAttrs: {
-   # Passing boringcrypto to GOEXPERIMENT variable to build with goboring library
-   GOEXPERIMENT = "boringcrypto";
- 
--  # See: https://github.com/rancher/rke2/blob/e7f87c6dd56fdd76a7dab58900aeea8946b2c008/scripts/build-binary#L27-L38
--  ldflags = [
--    "-w"
--    "-X github.com/k3s-io/k3s/pkg/version.GitCommit=${lib.substring 0 6 rke2Commit}"
--    "-X github.com/k3s-io/k3s/pkg/version.Program=${finalAttrs.pname}"
--    "-X github.com/k3s-io/k3s/pkg/version.Version=v${finalAttrs.version}"
--    "-X github.com/k3s-io/k3s/pkg/version.UpstreamGolang=go${go.version}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultRegistry=docker.io"
--    "-X github.com/rancher/rke2/pkg/images.DefaultEtcdImage=rancher/hardened-etcd:${etcdVersion}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultKubernetesImage=rancher/hardened-kubernetes:${k8sImageTag}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultPauseImage=rancher/mirrored-pause:${pauseVersion}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultRuntimeImage=rancher/rke2-runtime:${dockerizedVersion}"
--    "-X github.com/rancher/rke2/pkg/images.DefaultCloudControllerManagerImage=rancher/rke2-cloud-provider:${ccmVersion}"
--  ];
-+  # https://github.com/rancher/rke2/blob/104ddbf3de65ab5490aedff36df2332d503d90fe/scripts/build-binary#L27-L39
-+  ldflags =
-+    let
-+      K3S_PKG = "github.com/k3s-io/k3s";
-+      HELMCTR_PKG = "github.com/k3s-io/helm-controller";
-+      RKE2_PKG = "github.com/rancher/rke2";
-+    in
-+    [
-+      "-w"
-+      "-X ${K3S_PKG}/pkg/version.GitCommit=${lib.substring 0 6 rke2Commit}"
-+      "-X ${K3S_PKG}/pkg/version.Program=${finalAttrs.pname}"
-+      "-X ${K3S_PKG}/pkg/version.Version=v${finalAttrs.version}"
-+      "-X ${K3S_PKG}/pkg/version.UpstreamGolang=go${go.version}"
-+      "-X ${HELMCTR_PKG}/pkg/controllers/chart.DefaultJobImage=rancher/klipper-helm:${helmJobVersion}"
-+      "-X ${RKE2_PKG}/pkg/images.DefaultRegistry=docker.io"
-+      "-X ${RKE2_PKG}/pkg/images.DefaultEtcdImage=rancher/hardened-etcd:${etcdVersion}"
-+      "-X ${RKE2_PKG}/pkg/images.DefaultKubernetesImage=rancher/hardened-kubernetes:${k8sImageTag}"
-+      "-X ${RKE2_PKG}/pkg/images.DefaultPauseImage=rancher/mirrored-pause:${pauseVersion}"
-+      "-X ${RKE2_PKG}/pkg/images.DefaultRuntimeImage=rancher/rke2-runtime:${dockerizedVersion}"
-+      "-X ${RKE2_PKG}/pkg/images.DefaultCloudControllerManagerImage=rancher/rke2-cloud-provider:${ccmVersion}"
-+    ];
- 
-   tags = [
-     "no_cri_dockerd"
-diff --git a/pkgs/applications/networking/cluster/rke2/update-script.sh b/pkgs/applications/networking/cluster/rke2/update-script.sh
-index fa1023bcdb9a..2290890003b3 100755
---- a/pkgs/applications/networking/cluster/rke2/update-script.sh
-+++ b/pkgs/applications/networking/cluster/rke2/update-script.sh
-@@ -71,6 +71,7 @@ cat << EOF > "${WORKDIR}/1_${MINOR_VERSION}/versions.nix"
-   pauseVersion = "${PAUSE_VERSION}";
-   ccmVersion = "${CCM_VERSION}";
-   dockerizedVersion = "${DOCKERIZED_VERSION}";
-+  helmJobVersion = "${KLIPPERHELM_VERSION}";
-   imagesVersions = with builtins; fromJSON (readFile ./images-versions.json);
- }
- EOF
