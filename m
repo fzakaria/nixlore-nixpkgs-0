@@ -1,47 +1,59 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sylvesterroos" <sylvesterroos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmcfp: 1.4.2 -> 2.0.0
-Date: Sat, 31 Oct 2026 13:49:19 +0000
-Message-ID: <481955.c6544214429@nixpkgs.nixlore.dev>
-In-Reply-To: <481955@nixpkgs.nixlore.dev>
-References: <481955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/immich: include DB port in Postgres DB_URL for unix socket
+Date: Sat, 17 Jan 2026 15:27:22 +0000
+Message-ID: <481056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481955#issuecomment-6544214429
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481056
+X-GitHub-Login: sylvesterroos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+This allows configuring the port of the unix socket using the already defined `port` option. This is useful when the main Postgres instance is running on a non-standard port.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+fixes https://github.com/NixOS/nixpkgs/issues/388806
 
-Command: `nixpkgs-review pr 481955 --eval local`
-Commit: [`d181752b3172f66b464d85b9fb2281617a3187b9`](https://github.com/NixOS/nixpkgs/commit/d181752b3172f66b464d85b9fb2281617a3187b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d181752b3172f66b464d85b9fb2281617a3187b9..pull/481955/head))
-Merge: [`b93735c58224543fb9081312f3b18960d5ef25d9`](https://github.com/NixOS/nixpkgs/commit/b93735c58224543fb9081312f3b18960d5ef25d9)
+Closes #368575
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41205716351/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dssp
-- libmcfp
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- dssp
-- libmcfp
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- dssp
-- libmcfp
+GitHub: https://github.com/NixOS/nixpkgs/pull/481056
+base-commit: f10ad94e40504405022414131517c61a0f30d079
