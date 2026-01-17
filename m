@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/32] keybinder: move to pkgs/by-name
-Date: Sat, 17 Jan 2026 00:06:25 +0000
-Message-ID: <480855.patch.b80de2d7404b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/32] keybinder3: move to pkgs/by-name
+Date: Sat, 17 Jan 2026 00:06:26 +0000
+Message-ID: <480855.patch.1ce9f2340c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/b80de2d7404bce971b73a363f4531508048e6365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/1ce9f2340c9d521f6081975b35d7911d91bd2971
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ke/keybinder/package.nix         | 67 +++++++++++++++++++
- .../libraries/keybinder/default.nix           | 65 ------------------
+ pkgs/by-name/ke/keybinder3/package.nix        | 62 +++++++++++++++++++
+ .../libraries/keybinder3/default.nix          | 60 ------------------
  pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 67 insertions(+), 69 deletions(-)
- create mode 100644 pkgs/by-name/ke/keybinder/package.nix
- delete mode 100644 pkgs/development/libraries/keybinder/default.nix
+ 3 files changed, 62 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/ke/keybinder3/package.nix
+ delete mode 100644 pkgs/development/libraries/keybinder3/default.nix
 
-diff --git a/pkgs/by-name/ke/keybinder/package.nix b/pkgs/by-name/ke/keybinder/package.nix
+diff --git a/pkgs/by-name/ke/keybinder3/package.nix b/pkgs/by-name/ke/keybinder3/package.nix
 new file mode 100644
-index 000000000000..958d32612857
+index 000000000000..7399f3dc0568
 --- /dev/null
-+++ b/pkgs/by-name/ke/keybinder/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/ke/keybinder3/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenv,
@@ -37,69 +37,64 @@ index 000000000000..958d32612857
 +  pkg-config,
 +  gnome-common,
 +  gtk-doc,
-+  gtk2,
-+  lua5_1,
++  gtk3,
++  gtk3-x11,
++  gtk3' ? (if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3),
++  libX11,
++  libXext,
++  libXrender,
 +  gobject-introspection,
 +}:
-+let
-+  lua = lua5_1;
-+in
++
 +stdenv.mkDerivation rec {
-+  pname = "keybinder";
-+  version = "0.3.1";
++  pname = "keybinder3";
++  version = "0.3.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "engla";
++    owner = "kupferlauncher";
 +    repo = "keybinder";
-+    rev = "v${version}";
-+    sha256 = "sha256-elL6DZtzCwAtoyGZYP0jAma6tHPks2KAtrziWtBENGU=";
++    rev = "keybinder-3.0-v${version}";
++    sha256 = "196ibn86j54fywfwwgyh89i9wygm4vh7ls19fn20vrnm6ijlzh9r";
 +  };
 +
++  strictDeps = true;
 +  nativeBuildInputs = [
-+    pkg-config
 +    autoconf
 +    automake
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
 +    libtool
++    pkg-config
 +    gnome-common
 +    gtk-doc
-+    gtk2
-+    lua
++    gobject-introspection
++  ];
++  buildInputs = [
++    gtk3'
++    libX11
++    libXext
++    libXrender
 +  ];
 +
-+  configureFlags = [ "--disable-python" ];
-+
 +  preConfigure = ''
-+    ./autogen.sh --prefix="$out" $configureFlags
++    # NOCONFIGURE fixes 'If you meant to cross compile, use `--host'.'
++    NOCONFIGURE=1 ./autogen.sh --prefix="$out"
++    substituteInPlace ./configure \
++      --replace "dummy pkg-config" 'dummy ''${ac_tool_prefix}pkg-config'
 +  '';
 +
 +  meta = {
 +    description = "Library for registering global key bindings";
-+    longDescription = ''
-+      keybinder is a library for registering global keyboard shortcuts.
-+      Keybinder works with GTK-based applications using the X Window System.
-+
-+      The library contains:
-+
-+      * A C library, ``libkeybinder``
-+      * Gobject-Introspection (gir)  generated bindings
-+      * Lua bindings, ``lua-keybinder``
-+    '';
-+    homepage = "https://github.com/engla/keybinder/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.bjornfor ];
++    homepage = "https://github.com/kupferlauncher/keybinder/";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/development/libraries/keybinder/default.nix b/pkgs/development/libraries/keybinder/default.nix
+diff --git a/pkgs/development/libraries/keybinder3/default.nix b/pkgs/development/libraries/keybinder3/default.nix
 deleted file mode 100644
-index 1c083b5ee98c..000000000000
---- a/pkgs/development/libraries/keybinder/default.nix
+index c1d19455c597..000000000000
+--- a/pkgs/development/libraries/keybinder3/default.nix
 +++ /dev/null
-@@ -1,65 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -110,73 +105,68 @@ index 1c083b5ee98c..000000000000
 -  pkg-config,
 -  gnome-common,
 -  gtk-doc,
--  gtk2,
--  lua,
+-  gtk3,
+-  libX11,
+-  libXext,
+-  libXrender,
 -  gobject-introspection,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "keybinder";
--  version = "0.3.1";
+-  pname = "keybinder3";
+-  version = "0.3.2";
 -
 -  src = fetchFromGitHub {
--    owner = "engla";
+-    owner = "kupferlauncher";
 -    repo = "keybinder";
--    rev = "v${version}";
--    sha256 = "sha256-elL6DZtzCwAtoyGZYP0jAma6tHPks2KAtrziWtBENGU=";
+-    rev = "keybinder-3.0-v${version}";
+-    sha256 = "196ibn86j54fywfwwgyh89i9wygm4vh7ls19fn20vrnm6ijlzh9r";
 -  };
 -
+-  strictDeps = true;
 -  nativeBuildInputs = [
--    pkg-config
 -    autoconf
 -    automake
--    gobject-introspection
--  ];
--
--  buildInputs = [
 -    libtool
+-    pkg-config
 -    gnome-common
 -    gtk-doc
--    gtk2
--    lua
+-    gobject-introspection
+-  ];
+-  buildInputs = [
+-    gtk3
+-    libX11
+-    libXext
+-    libXrender
 -  ];
 -
--  configureFlags = [ "--disable-python" ];
--
 -  preConfigure = ''
--    ./autogen.sh --prefix="$out" $configureFlags
+-    # NOCONFIGURE fixes 'If you meant to cross compile, use `--host'.'
+-    NOCONFIGURE=1 ./autogen.sh --prefix="$out"
+-    substituteInPlace ./configure \
+-      --replace "dummy pkg-config" 'dummy ''${ac_tool_prefix}pkg-config'
 -  '';
 -
 -  meta = {
 -    description = "Library for registering global key bindings";
--    longDescription = ''
--      keybinder is a library for registering global keyboard shortcuts.
--      Keybinder works with GTK-based applications using the X Window System.
--
--      The library contains:
--
--      * A C library, ``libkeybinder``
--      * Gobject-Introspection (gir)  generated bindings
--      * Lua bindings, ``lua-keybinder``
--    '';
--    homepage = "https://github.com/engla/keybinder/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.bjornfor ];
+-    homepage = "https://github.com/kupferlauncher/keybinder/";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5bc82192bba4..621eac15c0e0 100644
+index 621eac15c0e0..1069222a6157 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -7118,10 +7118,6 @@ with pkgs;
  
    json2yaml = haskell.lib.compose.justStaticExecutables haskellPackages.json2yaml;
  
--  keybinder = callPackage ../development/libraries/keybinder {
--    lua = lua5_1;
+-  keybinder3 = callPackage ../development/libraries/keybinder3 {
+-    gtk3 = if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3;
 -  };
 -
-   keybinder3 = callPackage ../development/libraries/keybinder3 {
-     gtk3 = if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3;
-   };
+   libkrb5 = krb5; # TODO(de11n) Try to make krb5 reuse libkrb5 as a dependency
+ 
+   l-smash = callPackage ../development/libraries/l-smash {
