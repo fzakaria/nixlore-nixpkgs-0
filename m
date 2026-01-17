@@ -1,57 +1,50 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/activation: prefer local builds for activation script
-Date: Sat, 17 Jan 2026 11:22:16 +0000
-Message-ID: <480993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/activation: prefer local build
+Date: Sat, 17 Jan 2026 11:22:17 +0000
+Message-ID: <480993.patch.c68bd3a9445b@nixpkgs.nixlore.dev>
+In-Reply-To: <480993@nixpkgs.nixlore.dev>
+References: <480993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480993/commits/c68bd3a9445b63e39452dcb758f4d0a4195e0ffd
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should re-enable local builds for the activation script.
-
 FIX #479747
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/system/activation/activatable-system.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480993
-base-commit: 67a1e6563fff821c548723d66544bdb9b93763d4
+diff --git a/nixos/modules/system/activation/activatable-system.nix b/nixos/modules/system/activation/activatable-system.nix
+index 6513706b2769..7d1028a79a60 100644
+--- a/nixos/modules/system/activation/activatable-system.nix
++++ b/nixos/modules/system/activation/activatable-system.nix
+@@ -49,20 +49,22 @@ in
+   config =
+     let
+       activationScript = lib.getExe (
+-        pkgs.writeShellApplication {
++        (pkgs.writeShellApplication {
+           name = "activate";
+           text = config.system.activationScripts.script;
+           checkPhase = "";
+           bashOptions = [ ];
+-        }
++        }).overrideAttrs
++          { preferLocalBuild = true; }
+       );
+       dryActivationScript = lib.getExe (
+-        pkgs.writeShellApplication {
++        (pkgs.writeShellApplication {
+           name = "dry-activate";
+           text = config.system.dryActivationScript;
+           checkPhase = "";
+           bashOptions = [ ];
+-        }
++        }).overrideAttrs
++          { preferLocalBuild = true; }
+       );
+     in
+     {
