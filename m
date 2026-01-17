@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tinygrad: skip onnx tests on aarch64-linux
-Date: Sat, 17 Jan 2026 23:32:29 +0000
-Message-ID: <481175.c3764473764@nixpkgs.nixlore.dev>
-In-Reply-To: <481175@nixpkgs.nixlore.dev>
-References: <481175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.51.0 -> 1.51.1
+Date: Sat, 17 Jan 2026 23:33:38 +0000
+Message-ID: <481105.c3764475095@nixpkgs.nixlore.dev>
+In-Reply-To: <481105@nixpkgs.nixlore.dev>
+References: <481105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481175#issuecomment-3764473764
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481105#issuecomment-3764475095
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481175`
-Commit: `44ed39b1cd9fcb2e1225503acb7fabb295f11d71`
+Command: `nixpkgs-review pr 481105`
+Commit: `bda92944296b01b3ca9798383da20f3226ad09f3`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- exo
-- exo.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python314Packages.tinygrad
-- python314Packages.tinygrad.dist
+- mongodb-atlas-cli
