@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: 25.12 -> 26.01
+Subject: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 25.12 -> 26.01
 Date: Sat, 17 Jan 2026 15:19:00 +0000
-Message-ID: <480961.c3764002617@nixpkgs.nixlore.dev>
-In-Reply-To: <480961@nixpkgs.nixlore.dev>
-References: <480961@nixpkgs.nixlore.dev>
+Message-ID: <481052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480961#issuecomment-3764002617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481052
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481052
+Bot-based backport to `release-25.11`, triggered by a label in #480961.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481052
+base-commit: 1d99a0c32591d3df7f01ac340034df1fac924e1e
