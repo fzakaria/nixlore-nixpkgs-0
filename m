@@ -1,87 +1,201 @@
-From: "IdaCryze" <IdaCryze@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: naps2: failing to save tiff files
-Date: Sat, 17 Jan 2026 22:08:39 +0000
-Message-ID: <481157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php85: init at 8.5.2
+Date: Sat, 17 Jan 2026 22:10:38 +0000
+Message-ID: <481104.c3764399333@nixpkgs.nixlore.dev>
+In-Reply-To: <481104@nixpkgs.nixlore.dev>
+References: <481104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481157
-X-GitHub-Login: IdaCryze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481104#issuecomment-3764399333
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+### `x86_64-linux`
 
-- Unstable (26.05)
+  :x: 11 packages failed to build:
 
-### Describe the bug
+- php85Extensions.grpc
+- php85Extensions.igbinary
+- php85Extensions.igbinary.dev
+- php85Extensions.imagick
+- php85Extensions.imap
+- php85Extensions.ioncube-loader
+- php85Extensions.openswoole
+- php85Extensions.pdo_sqlsrv
+- php85Extensions.phalcon
+- php85Extensions.swoole
+- php85Packages.psalm
 
-naps2 fails to save tiff files, likely because libtiff is not in the LD_LIBRARY_PATH of naps2 (manually changing that fixes the issue). therefore i would propose adding that to the runtimeDeps attribute.
+  :white_check_mark: 169 packages built:
 
-### Steps to reproduce
-
-1. Scan an image
-2. Try to save that as a TIFF
-
-### Expected behaviour
-
-No error
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-System.InvalidOperationException: Could not load library: "libtiff". Error: 
-   at static NAPS2.Images.Gtk.LibTiff()+() => { } in /build/source/NAPS2.Images.Gtk/LibTiff.cs:line 27
-   at void System.Lazy<T>.ViaFactory(LazyThreadSafetyMode mode)
-   at void System.Lazy<T>.ExecutionAndPublication(LazyHelper executionAndPublication, bool useDefaultConstructor)
-   at T System.Lazy<T>.CreateValue()
-   at T System.Lazy<T>.get_Value()
-   at IntPtr NAPS2.Images.Gtk.LibTiff.LoadFunc<T>() in /build/source/NAPS2.Images.Gtk/LibTiff.cs:line 40
-   at object NAPS2.Images.Gtk.LibTiff+<>c__4<T>.<Load>b__4_0(?)+() => { } in /build/source/NAPS2.Images.Gtk/LibTiff.cs:line 34
-   at TValue NAPS2.Util.CollectionExtensions.Get<TKey, TValue>(Dictionary<TKey, TValue> dict, TKey key, Func<TValue> defaultValue) in /build/source/NAPS2.Internals/Util/CollectionExtensions.cs:line 215
-   at T NAPS2.Images.Gtk.LibTiff.Load<T>() in /build/source/NAPS2.Images.Gtk/LibTiff.cs:line 34
-   at TIFFOpen_d NAPS2.Images.Gtk.LibTiff.get_TIFFOpen() in /build/source/NAPS2.Images.Gtk/LibTiff.cs:line 51
-   at bool NAPS2.Images.Gtk.LibTiffIo.SaveTiff(IList<IMemoryImage> images, string path, TiffCompressionType compression, ProgressHandler progress) in /build/source/NAPS2.Images.Gtk/LibTiffIo.cs:line 19
-   at bool NAPS2.ImportExport.Images.SaveImagesOperation.Start(string fileName, Placeholders placeholders, IList<ProcessedImage> images, ImageSettings imageSettings, string overwriteFile, bool batch)+() => { } [0] in /build/source/NAPS2.Lib/ImportExport/Images/SaveImagesOperation.cs:line 74
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.5, NixOS, 26.05 (Yarara), 26.05.20260116.e4bae1b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2+2`
- - channels(root): `"nixos-23.05"`
- - channels(admin): `""`
- - nixpkgs: `/nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source`
-
-### Notify maintainers
-
-@eliandoran
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/481157
+- php82Extensions.rrd
+- php83Extensions.rrd
+- phpExtensions.rrd (php84Extensions.rrd)
+- php85
+- php85Extensions.amqp
+- php85Extensions.apcu
+- php85Extensions.apcu.dev
+- php85Extensions.ast
+- php85Extensions.bcmath
+- php85Extensions.bcmath.dev
+- php85Extensions.blackfire
+- php85Extensions.bz2
+- php85Extensions.bz2.dev
+- php85Extensions.calendar
+- php85Extensions.calendar.dev
+- php85Extensions.ctype
+- php85Extensions.ctype.dev
+- php85Extensions.curl
+- php85Extensions.curl.dev
+- php85Extensions.dba
+- php85Extensions.dba.dev
+- php85Extensions.decimal
+- php85Extensions.dom
+- php85Extensions.dom.dev
+- php85Extensions.ds
+- php85Extensions.enchant
+- php85Extensions.enchant.dev
+- php85Extensions.event
+- php85Extensions.excimer
+- php85Extensions.exif
+- php85Extensions.exif.dev
+- php85Extensions.ffi
+- php85Extensions.ffi.dev
+- php85Extensions.fileinfo
+- php85Extensions.fileinfo.dev
+- php85Extensions.filter
+- php85Extensions.filter.dev
+- php85Extensions.ftp
+- php85Extensions.ftp.dev
+- php85Extensions.gd
+- php85Extensions.gd.dev
+- php85Extensions.gettext
+- php85Extensions.gettext.dev
+- php85Extensions.gmp
+- php85Extensions.gmp.dev
+- php85Extensions.gnupg
+- php85Extensions.iconv
+- php85Extensions.iconv.dev
+- php85Extensions.inotify
+- php85Extensions.intl
+- php85Extensions.intl.dev
+- php85Extensions.ldap
+- php85Extensions.ldap.dev
+- php85Extensions.luasandbox
+- php85Extensions.mailparse
+- php85Extensions.maxminddb
+- php85Extensions.mbstring
+- php85Extensions.mbstring.dev
+- php85Extensions.memcached
+- php85Extensions.meminfo
+- php85Extensions.memprof
+- php85Extensions.mongodb
+- php85Extensions.msgpack
+- php85Extensions.mysqli
+- php85Extensions.mysqli.dev
+- php85Extensions.mysqlnd
+- php85Extensions.mysqlnd.dev
+- php85Extensions.oci8
+- php85Extensions.openssl
+- php85Extensions.openssl.dev
+- php85Extensions.opentelemetry
+- php85Extensions.pcntl
+- php85Extensions.pcntl.dev
+- php85Extensions.pcov
+- php85Extensions.pdlib
+- php85Extensions.pdo
+- php85Extensions.pdo.dev
+- php85Extensions.pdo_dblib
+- php85Extensions.pdo_dblib.dev
+- php85Extensions.pdo_mysql
+- php85Extensions.pdo_mysql.dev
+- php85Extensions.pdo_oci
+- php85Extensions.pdo_odbc
+- php85Extensions.pdo_odbc.dev
+- php85Extensions.pdo_pgsql
+- php85Extensions.pdo_pgsql.dev
+- php85Extensions.pdo_sqlite
+- php85Extensions.pdo_sqlite.dev
+- php85Extensions.pgsql
+- php85Extensions.pgsql.dev
+- php85Extensions.pinba
+- php85Extensions.posix
+- php85Extensions.posix.dev
+- php85Extensions.protobuf
+- php85Extensions.pspell
+- php85Extensions.rdkafka
+- php85Extensions.readline
+- php85Extensions.readline.dev
+- php85Extensions.redis
+- php85Extensions.relay
+- php85Extensions.rrd
+- php85Extensions.session
+- php85Extensions.session.dev
+- php85Extensions.shmop
+- php85Extensions.shmop.dev
+- php85Extensions.simplexml
+- php85Extensions.simplexml.dev
+- php85Extensions.smbclient
+- php85Extensions.snmp
+- php85Extensions.snmp.dev
+- php85Extensions.snuffleupagus
+- php85Extensions.soap
+- php85Extensions.soap.dev
+- php85Extensions.sockets
+- php85Extensions.sockets.dev
+- php85Extensions.sodium
+- php85Extensions.sodium.dev
+- php85Extensions.spx
+- php85Extensions.sqlite3
+- php85Extensions.sqlite3.dev
+- php85Extensions.sqlsrv
+- php85Extensions.ssh2
+- php85Extensions.systemd
+- php85Extensions.sysvmsg
+- php85Extensions.sysvmsg.dev
+- php85Extensions.sysvsem
+- php85Extensions.sysvsem.dev
+- php85Extensions.sysvshm
+- php85Extensions.sysvshm.dev
+- php85Extensions.tidy
+- php85Extensions.tidy.dev
+- php85Extensions.tokenizer
+- php85Extensions.tokenizer.dev
+- php85Extensions.uuid
+- php85Extensions.uv
+- php85Extensions.vld
+- php85Extensions.wikidiff2
+- php85Extensions.xdebug
+- php85Extensions.xml
+- php85Extensions.xml.dev
+- php85Extensions.xmlreader
+- php85Extensions.xmlreader.dev
+- php85Extensions.xmlwriter
+- php85Extensions.xmlwriter.dev
+- php85Extensions.xsl
+- php85Extensions.xsl.dev
+- php85Extensions.yaml
+- php85Extensions.zend_test
+- php85Extensions.zend_test.dev
+- php85Extensions.zip
+- php85Extensions.zip.dev
+- php85Extensions.zlib
+- php85Extensions.zlib.dev
+- php85Extensions.zstd
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.phpspy
+- php85Packages.phpstan
