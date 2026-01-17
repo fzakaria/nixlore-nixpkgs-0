@@ -1,21 +1,19 @@
-From: "TorosFanny" <TorosFanny@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] qcad: fix icon display with substituteInPlace and clean up redundant code
-Date: Sat, 17 Jan 2026 07:43:55 +0000
-Message-ID: <480937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove normalcea
+Date: Sat, 17 Jan 2026 07:47:24 +0000
+Message-ID: <480930.r3673587328@nixpkgs.nixlore.dev>
+In-Reply-To: <480930@nixpkgs.nixlore.dev>
+References: <480930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480937
-X-GitHub-Login: TorosFanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480930#pullrequestreview-3673587328
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcad: fix icon display with substituteInPlace and clean up redundant code
+Approved.
 
-- Replace the single-line patch with `substituteInPlace` in installPhase (more lightweight, no patch file needed)
-- Fix Icon field in qcad.desktop by replacing 'Icon=org.qcad.QCAD' with 'Icon=qcad'
-- Remove redundant install of qcad_icon.png to pixmaps (unnecessary as SVG icon is already installed to standard hicolor path)
+Thank you for your work.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480937
-base-commit: 62b115397ad52504108116da8e005821e4632185
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
