@@ -1,37 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.optuna: fix matplotlib tests on darwin
-Date: Sat, 17 Jan 2026 10:39:22 +0000
-Message-ID: <480979.patch.34b4be9702d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.dscribe: fix matplotlib tests on darwin
+Date: Sat, 17 Jan 2026 10:39:23 +0000
+Message-ID: <480979.patch.1fcce504d8e7@nixpkgs.nixlore.dev>
 In-Reply-To: <480979@nixpkgs.nixlore.dev>
 References: <480979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480979/commits/34b4be9702d688b8c3297ac755f0958cd093dda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480979/commits/1fcce504d8e781988a2944a02df9a298e3651cce
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/optuna/default.nix         | 31 ++++++-------------
- 1 file changed, 9 insertions(+), 22 deletions(-)
+ .../python-modules/dscribe/default.nix        | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-index ee240ced4d4d..48c9a87e0a8b 100644
---- a/pkgs/development/python-modules/optuna/default.nix
-+++ b/pkgs/development/python-modules/optuna/default.nix
-@@ -84,10 +84,15 @@ buildPythonPackage rec {
-     ];
-   };
+diff --git a/pkgs/development/python-modules/dscribe/default.nix b/pkgs/development/python-modules/dscribe/default.nix
+index 51d7a9498506..28598f530629 100644
+--- a/pkgs/development/python-modules/dscribe/default.nix
++++ b/pkgs/development/python-modules/dscribe/default.nix
+@@ -53,10 +53,15 @@ buildPythonPackage rec {
+     "dscribe.ext"
+   ];
  
--  # grpc tests are racy
+-  # Prevents python from loading dscribe from the current working directory instead of using $out
 -  preCheck = ''
--    sed -i '/"grpc",/d' optuna/testing/storages.py
+-    rm -rf dscribe
 -  '';
 +  preCheck =
-+    # grpc tests are racy
++    # Prevents python from loading dscribe from the current working directory instead of using $out
 +    ''
-+      sed -i '/"grpc",/d' optuna/testing/storages.py
++      rm -rf dscribe
 +    ''
 +    # Prevents 'Fatal Python error: Aborted' on darwin during checkPhase
 +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -39,29 +39,18 @@ index ee240ced4d4d..48c9a87e0a8b 100644
 +    '';
  
    nativeCheckInputs = [
-     addBinToPathHook
-@@ -117,24 +122,6 @@ buildPythonPackage rec {
-     "test_plot_intermediate_values"
-     "test_plot_rank"
-     "test_plot_terminator_improvement"
--
+     pytestCheckHook
+@@ -72,12 +77,7 @@ buildPythonPackage rec {
+       [
+         # AssertionError on a numerical test
+         "test_cell_list"
+-      ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    # Fatal Python error: Aborted
 -    # matplotlib/backend_bases.py", line 2654 in create_with_canvas
--    "test_edf_plot_no_trials"
--    "test_get_timeline_plot"
--    "test_plot_contour"
--    "test_plot_contour_customized_target_name"
--    "test_plot_edf_with_multiple_studies"
--    "test_plot_edf_with_target"
--    "test_plot_parallel_coordinate"
--    "test_plot_parallel_coordinate_customized_target_name"
--    "test_plot_param_importances"
--    "test_plot_param_importances_customized_target_name"
--    "test_plot_param_importances_multiobjective_all_objectives_displayed"
--    "test_plot_slice"
--    "test_plot_slice_customized_target_name"
--    "test_target_is_none_and_study_is_multi_obj"
--    "test_visualizations_with_single_objectives"
-   ];
+-    "test_examples"
+-  ];
++      ];
  
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+   # Broken due to use of missing _get_constraints attr in ase >= 3.26.0
+   # https://github.com/SINGROUP/dscribe/issues/160
