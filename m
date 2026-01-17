@@ -1,59 +1,21 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dioxus-cli: 0.7.2 -> 0.7.3
-Date: Sat, 17 Jan 2026 12:50:17 +0000
-Message-ID: <481015.patch.b4194b4c84a6@nixpkgs.nixlore.dev>
-In-Reply-To: <481015@nixpkgs.nixlore.dev>
-References: <481015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap_ng: 0.8.5 -> 0.9
+Date: Sat, 17 Jan 2026 12:51:34 +0000
+Message-ID: <480926.r3673999607@nixpkgs.nixlore.dev>
+In-Reply-To: <480926@nixpkgs.nixlore.dev>
+References: <480926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481015/commits/b4194b4c84a6e03e9e8f6fe23fe958ff09067023
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480926#pullrequestreview-3673999607
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dioxus-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index d3be3f661a3d..4e6c1d5ac365 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -7,7 +7,7 @@
-   openssl,
-   rustfmt,
-   makeWrapper,
--  wasm-bindgen-cli_0_2_106,
-+  wasm-bindgen-cli_0_2_108,
-   testers,
-   dioxus-cli,
-   withTelemetry ? false,
-@@ -15,15 +15,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dioxus-cli";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchCrate {
-     pname = "dioxus-cli";
-     version = finalAttrs.version;
--    hash = "sha256-VCoTxZKFYkGBCu1X/9US/OCFpp6zc5ojmXWJfzozCxc=";
-+    hash = "sha256-6uG737MNk+wTKqNWgFEd8MsOOvllZLDnIrJPAn5Wjuw=";
-   };
- 
--  cargoHash = "sha256-de8z68uXnrzyxTJY53saJ6hT7rvYbSdsSA/WWQa6nl4=";
-+  cargoHash = "sha256-BdPsdWah/f2pveQViPikIV2riSwjSo+qGOFoP+hHaiM=";
-   buildFeatures = [
-     "no-downloads"
-   ]
-@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     wrapProgram $out/bin/dx \
--      --prefix PATH : ${lib.makeBinPath [ wasm-bindgen-cli_0_2_106 ]}
-+      --prefix PATH : ${lib.makeBinPath [ wasm-bindgen-cli_0_2_108 ]}
-   '';
- 
-   meta = {
+Reading the change log, this release includes capability auditing tool and python things. We do not build python, so those can be ignored. I do wonder though: `--enable-cap-audit` *may* be interesting, the tool does sound useful. However, we can't do that in default `libcap_ng` because `configure: error: cap-audit requires clang, bpftool, libbpf, and libaudit` and at least `libaudit` requires `libcap_ng` and would inf-rec. So enabling `cap-audit` would be a non-default thing in an override interface.
+
+Seeing as neither Python nor `cap-audit` is enabled, this update is basically a no-op. I don't see any issues here, so if you do not want to bother with `cap-audit` immediately then let me know and i'll just merge. Thank you!
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
