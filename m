@@ -1,59 +1,87 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.google-cloud-monitoring: migrate to finalAttrs
-Date: Sat, 17 Jan 2026 07:58:12 +0000
-Message-ID: <480941.patch.43ee9a7498da@nixpkgs.nixlore.dev>
-In-Reply-To: <480941@nixpkgs.nixlore.dev>
-References: <480941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: fix build by relaxing dep
+Date: Sat, 17 Jan 2026 07:58:49 +0000
+Message-ID: <480936.c3762873248@nixpkgs.nixlore.dev>
+In-Reply-To: <480936@nixpkgs.nixlore.dev>
+References: <480936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480941/commits/43ee9a7498da1b68079185cb48ae12d0407a67f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480936#issuecomment-3762873248
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-monitoring/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-index 4ced7442808a..b4af10473aee 100644
---- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-@@ -13,14 +13,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-monitoring";
-   version = "2.29.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_monitoring";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-7tuK/RxOgOjGJDXwXESOnmW+kHJQpm2B5q9ZCXeCZ7Y=";
-   };
- 
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     pytest-asyncio
-   ]
--  ++ optional-dependencies.pandas;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   disabledTests = [
-     # Test requires credentials
-@@ -60,8 +60,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Stackdriver Monitoring API client library";
-     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-monitoring";
--    changelog = "https://github.com/googleapis/google-cloud-python/tree/google-cloud-monitoring-v${version}/packages/google-cloud-monitoring";
-+    changelog = "https://github.com/googleapis/google-cloud-python/tree/google-cloud-monitoring-v${finalAttrs.version}/packages/google-cloud-monitoring";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480936`
+Commit: [`7f3d1e0c3f74ef7c9af1f2b2fc19e6c1afaa3700`](https://github.com/NixOS/nixpkgs/commit/7f3d1e0c3f74ef7c9af1f2b2fc19e6c1afaa3700) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f3d1e0c3f74ef7c9af1f2b2fc19e6c1afaa3700..pull/480936/head))
+Merge: [`6ee56b07e37d0388b43eae2d1ea2d84c5170021a`](https://github.com/NixOS/nixpkgs/commit/6ee56b07e37d0388b43eae2d1ea2d84c5170021a)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/21090818095
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-shell.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-shell.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-shell.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-shell.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
