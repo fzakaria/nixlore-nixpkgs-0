@@ -1,13 +1,13 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fakeroot:_1.37.1.2_=E2=86=92_1.37.2?=
-Date: Sat, 17 Jan 2026 22:48:18 +0000
-Message-ID: <481154.c3764426695@nixpkgs.nixlore.dev>
-In-Reply-To: <481154@nixpkgs.nixlore.dev>
-References: <481154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.25 -> 0.9.26
+Date: Sat, 17 Jan 2026 22:48:36 +0000
+Message-ID: <481153.c3764426919@nixpkgs.nixlore.dev>
+In-Reply-To: <481153@nixpkgs.nixlore.dev>
+References: <481153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481154#issuecomment-3764426695
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481153#issuecomment-3764426919
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,41 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481154`
-Commit: `ce9e494fcadb640fe08bc8d213e5185c624b4d71`
+Command: `nixpkgs-review pr 481153`
+Commit: `69fd7cffd0dd8c328d4b59e585aa113e3cbb3977`
 
 ---
-### `x86_64-darwin`
+### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 30 packages built:
 
-- nixpkgs-manual
-- tests.devShellTools.nixos
-
-  :white_check_mark: 3 packages built:
-
-- apkg
-- apkg.dist
-- fakeroot
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
