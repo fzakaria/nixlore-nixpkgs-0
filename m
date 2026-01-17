@@ -1,39 +1,240 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cookidoo-api: 0.15.0 -> 0.17.2
-Date: Sat, 17 Jan 2026 21:25:58 +0000
-Message-ID: <481150.patch.c3a6c3060be4@nixpkgs.nixlore.dev>
-In-Reply-To: <481150@nixpkgs.nixlore.dev>
-References: <481150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibrePlugins: init
+Date: Sat, 17 Jan 2026 21:32:18 +0000
+Message-ID: <481145.c3764365865@nixpkgs.nixlore.dev>
+In-Reply-To: <481145@nixpkgs.nixlore.dev>
+References: <481145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481150/commits/c3a6c3060be4d45a0b3922e4048a2c40d15708d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481145#issuecomment-3764365865
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cookidoo-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cookidoo-api/default.nix b/pkgs/development/python-modules/cookidoo-api/default.nix
-index 4c019677f204..ab2ca3e6ac49 100644
---- a/pkgs/development/python-modules/cookidoo-api/default.nix
-+++ b/pkgs/development/python-modules/cookidoo-api/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "cookidoo-api";
--  version = "0.15.0";
-+  version = "0.17.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "miaucl";
-     repo = "cookidoo-api";
-     tag = version;
--    hash = "sha256-oMosKW6MjeKPqSjF0+dc7CrNp4/5qlRoEY01HZ4sqog=";
-+    hash = "sha256-3o+UZmS2Mfymqgl7qa1MSani2O/fiEfvQ0GQp7MBOOg=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481145`
+Commit: `bf2648b16dc71bd2a5fb437d71575cb0950c0904`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 49 packages built:
+
+- calibrePlugins.ACE
+- calibrePlugins.ANOBII
+- calibrePlugins.Annotations
+- calibrePlugins.Antikvarium_hu
+- calibrePlugins.AudioBook_Duration
+- calibrePlugins.BOL_NL
+- calibrePlugins.Babelio_db
+- calibrePlugins.Baen
+- calibrePlugins.Biblionet_gr
+- calibrePlugins.Bokus
+- calibrePlugins.CalibreSpy
+- calibrePlugins.Comicvine
+- calibrePlugins.DNB_DE
+- calibrePlugins.DeACSM
+- calibrePlugins.EpubCheck
+- calibrePlugins.EpubMerge
+- calibrePlugins.EpubSplit
+- calibrePlugins.Evrit
+- calibrePlugins.FanFicFare
+- calibrePlugins.FictionDB
+- calibrePlugins.GetFileName
+- calibrePlugins.Goodreads
+- calibrePlugins.Hardcover
+- calibrePlugins.INMONDADORI
+- calibrePlugins.ISFDB3
+- calibrePlugins.Kitapyurdu
+- calibrePlugins.KoboTouchExtended
+- calibrePlugins.LanguageTool
+- calibrePlugins.Legie
+- calibrePlugins.Libri_hu
+- calibrePlugins.LubimyCzytac
+- calibrePlugins.Moly_hu
+- calibrePlugins.MultiColumnSearch
+- calibrePlugins.PDFtoCBZ
+- calibrePlugins.Perrypedia
+- calibrePlugins.Public_gr
+- calibrePlugins.QuarantineAndScrub
+- calibrePlugins.SF-Leihbuch
+- calibrePlugins.ScrambleEbook
+- calibrePlugins.SmartEject
+- calibrePlugins.StoryGraph
+- calibrePlugins.TextDiff
+- calibrePlugins.Unplugged
+- calibrePlugins.Wikidata
+- calibrePlugins.WordDumb
+- calibrePlugins.catawiki
+- calibrePlugins.djvumaker
+- calibrePlugins.pitaval
+- calibrePluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 49 packages built:
+
+- calibrePlugins.ACE
+- calibrePlugins.ANOBII
+- calibrePlugins.Annotations
+- calibrePlugins.Antikvarium_hu
+- calibrePlugins.AudioBook_Duration
+- calibrePlugins.BOL_NL
+- calibrePlugins.Babelio_db
+- calibrePlugins.Baen
+- calibrePlugins.Biblionet_gr
+- calibrePlugins.Bokus
+- calibrePlugins.CalibreSpy
+- calibrePlugins.Comicvine
+- calibrePlugins.DNB_DE
+- calibrePlugins.DeACSM
+- calibrePlugins.EpubCheck
+- calibrePlugins.EpubMerge
+- calibrePlugins.EpubSplit
+- calibrePlugins.Evrit
+- calibrePlugins.FanFicFare
+- calibrePlugins.FictionDB
+- calibrePlugins.GetFileName
+- calibrePlugins.Goodreads
+- calibrePlugins.Hardcover
+- calibrePlugins.INMONDADORI
+- calibrePlugins.ISFDB3
+- calibrePlugins.Kitapyurdu
+- calibrePlugins.KoboTouchExtended
+- calibrePlugins.LanguageTool
+- calibrePlugins.Legie
+- calibrePlugins.Libri_hu
+- calibrePlugins.LubimyCzytac
+- calibrePlugins.Moly_hu
+- calibrePlugins.MultiColumnSearch
+- calibrePlugins.PDFtoCBZ
+- calibrePlugins.Perrypedia
+- calibrePlugins.Public_gr
+- calibrePlugins.QuarantineAndScrub
+- calibrePlugins.SF-Leihbuch
+- calibrePlugins.ScrambleEbook
+- calibrePlugins.SmartEject
+- calibrePlugins.StoryGraph
+- calibrePlugins.TextDiff
+- calibrePlugins.Unplugged
+- calibrePlugins.Wikidata
+- calibrePlugins.WordDumb
+- calibrePlugins.catawiki
+- calibrePlugins.djvumaker
+- calibrePlugins.pitaval
+- calibrePluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 49 packages built:
+
+- calibrePlugins.ACE
+- calibrePlugins.ANOBII
+- calibrePlugins.Annotations
+- calibrePlugins.Antikvarium_hu
+- calibrePlugins.AudioBook_Duration
+- calibrePlugins.BOL_NL
+- calibrePlugins.Babelio_db
+- calibrePlugins.Baen
+- calibrePlugins.Biblionet_gr
+- calibrePlugins.Bokus
+- calibrePlugins.CalibreSpy
+- calibrePlugins.Comicvine
+- calibrePlugins.DNB_DE
+- calibrePlugins.DeACSM
+- calibrePlugins.EpubCheck
+- calibrePlugins.EpubMerge
+- calibrePlugins.EpubSplit
+- calibrePlugins.Evrit
+- calibrePlugins.FanFicFare
+- calibrePlugins.FictionDB
+- calibrePlugins.GetFileName
+- calibrePlugins.Goodreads
+- calibrePlugins.Hardcover
+- calibrePlugins.INMONDADORI
+- calibrePlugins.ISFDB3
+- calibrePlugins.Kitapyurdu
+- calibrePlugins.KoboTouchExtended
+- calibrePlugins.LanguageTool
+- calibrePlugins.Legie
+- calibrePlugins.Libri_hu
+- calibrePlugins.LubimyCzytac
+- calibrePlugins.Moly_hu
+- calibrePlugins.MultiColumnSearch
+- calibrePlugins.PDFtoCBZ
+- calibrePlugins.Perrypedia
+- calibrePlugins.Public_gr
+- calibrePlugins.QuarantineAndScrub
+- calibrePlugins.SF-Leihbuch
+- calibrePlugins.ScrambleEbook
+- calibrePlugins.SmartEject
+- calibrePlugins.StoryGraph
+- calibrePlugins.TextDiff
+- calibrePlugins.Unplugged
+- calibrePlugins.Wikidata
+- calibrePlugins.WordDumb
+- calibrePlugins.catawiki
+- calibrePlugins.djvumaker
+- calibrePlugins.pitaval
+- calibrePluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 49 packages built:
+
+- calibrePlugins.ACE
+- calibrePlugins.ANOBII
+- calibrePlugins.Annotations
+- calibrePlugins.Antikvarium_hu
+- calibrePlugins.AudioBook_Duration
+- calibrePlugins.BOL_NL
+- calibrePlugins.Babelio_db
+- calibrePlugins.Baen
+- calibrePlugins.Biblionet_gr
+- calibrePlugins.Bokus
+- calibrePlugins.CalibreSpy
+- calibrePlugins.Comicvine
+- calibrePlugins.DNB_DE
+- calibrePlugins.DeACSM
+- calibrePlugins.EpubCheck
+- calibrePlugins.EpubMerge
+- calibrePlugins.EpubSplit
+- calibrePlugins.Evrit
+- calibrePlugins.FanFicFare
+- calibrePlugins.FictionDB
+- calibrePlugins.GetFileName
+- calibrePlugins.Goodreads
+- calibrePlugins.Hardcover
+- calibrePlugins.INMONDADORI
+- calibrePlugins.ISFDB3
+- calibrePlugins.Kitapyurdu
+- calibrePlugins.KoboTouchExtended
+- calibrePlugins.LanguageTool
+- calibrePlugins.Legie
+- calibrePlugins.Libri_hu
+- calibrePlugins.LubimyCzytac
+- calibrePlugins.Moly_hu
+- calibrePlugins.MultiColumnSearch
+- calibrePlugins.PDFtoCBZ
+- calibrePlugins.Perrypedia
+- calibrePlugins.Public_gr
+- calibrePlugins.QuarantineAndScrub
+- calibrePlugins.SF-Leihbuch
+- calibrePlugins.ScrambleEbook
+- calibrePlugins.SmartEject
+- calibrePlugins.StoryGraph
+- calibrePlugins.TextDiff
+- calibrePlugins.Unplugged
+- calibrePlugins.Wikidata
+- calibrePlugins.WordDumb
+- calibrePlugins.catawiki
+- calibrePlugins.djvumaker
+- calibrePlugins.pitaval
+- calibrePluginsUpdater
