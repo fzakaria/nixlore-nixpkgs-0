@@ -1,55 +1,38 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncps: 0.6.2 -> 0.6.3
-Date: Sat, 17 Jan 2026 08:14:55 +0000
-Message-ID: <480944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncps: 0.6.2 -> 0.6.3
+Date: Sat, 17 Jan 2026 08:14:56 +0000
+Message-ID: <480944.patch.9be04b7d75ca@nixpkgs.nixlore.dev>
+In-Reply-To: <480944@nixpkgs.nixlore.dev>
+References: <480944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480944/commits/9be04b7d75cae4b5106f1487381be88d8e8ae96c
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kalbasit/ncps/releases/tag/v0.6.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/nc/ncps/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480944
-base-commit: ce89c6ba5dbb1ec44e73bdef75c6ec30eb4249ff
+diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
+index 04ad036ce7ce..cd8cb50b547a 100644
+--- a/pkgs/by-name/nc/ncps/package.nix
++++ b/pkgs/by-name/nc/ncps/package.nix
+@@ -33,13 +33,13 @@ let
+ 
+   finalAttrs = {
+     pname = "ncps";
+-    version = "0.6.2";
++    version = "0.6.3";
+ 
+     src = fetchFromGitHub {
+       owner = "kalbasit";
+       repo = "ncps";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-KJzfvp4Q/h9dT9zt602QTfpxCtwUEW4FCvPIjX9E7aE=";
++      hash = "sha256-7fLtVloiTNOmPoVpESpiSUl7i+5SMLXRHbGPk9SilBc=";
+     };
+ 
+     ldflags = [
