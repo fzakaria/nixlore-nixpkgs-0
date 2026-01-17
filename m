@@ -1,27 +1,28 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drasl: init at 3.4.2
-Date: Sat, 17 Jan 2026 09:11:43 +0000
-Message-ID: <480696.rc2700797866@nixpkgs.nixlore.dev>
-In-Reply-To: <480696.rc2699510466@nixpkgs.nixlore.dev>
-References: <480696@nixpkgs.nixlore.dev> <480696.rc2699510466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.5.2 -> 3.5.3
+Date: Sat, 17 Jan 2026 09:13:50 +0000
+Message-ID: <480755.c3762935668@nixpkgs.nixlore.dev>
+In-Reply-To: <480755@nixpkgs.nixlore.dev>
+References: <480755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480696#discussion_r2700797866
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480755#issuecomment-3762935668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drasl.nix b/nixos/modules/services/web-apps/drasl.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +          "No configuration provided for Drasl. "
-> +          + "Please set `services.drasl.settings` or "
-> +          + "`settings.drasl.settingsFile`.";
-> +      }
-> +    ];
-> +    systemd.services.drasl = {
-> +      description = "Drasl";
-> +      after = [ "network.target" ];
+@L-Trump wants to merge this PR.
 
-Thanks, fixed.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
