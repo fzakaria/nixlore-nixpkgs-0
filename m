@@ -1,28 +1,28 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.liteiclink: init 2025.12
-Date: Sat, 17 Jan 2026 03:05:22 +0000
-Message-ID: <480895.patch.e8ddb61473c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.liteeth: init 2025.12
+Date: Sat, 17 Jan 2026 03:05:23 +0000
+Message-ID: <480895.patch.64f464f0acb0@nixpkgs.nixlore.dev>
 In-Reply-To: <480895@nixpkgs.nixlore.dev>
 References: <480895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480895/commits/e8ddb61473c726271056dda4869998809c0b4e38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480895/commits/64f464f0acb0302586dc960edc866c9b6b8acf53
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/liteiclink/default.nix     | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/liteiclink/default.nix
+ .../python-modules/liteeth/default.nix        | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/liteeth/default.nix
 
-diff --git a/pkgs/development/python-modules/liteiclink/default.nix b/pkgs/development/python-modules/liteiclink/default.nix
+diff --git a/pkgs/development/python-modules/liteeth/default.nix b/pkgs/development/python-modules/liteeth/default.nix
 new file mode 100644
-index 000000000000..46e85e715960
+index 000000000000..39746fe8b45b
 --- /dev/null
-+++ b/pkgs/development/python-modules/liteiclink/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/liteeth/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -30,17 +30,18 @@ index 000000000000..46e85e715960
 +  setuptools,
 +  pyyaml,
 +  litex,
++  liteiclink,
 +}:
 +buildPythonPackage rec {
-+  pname = "liteiclink";
++  pname = "liteeth";
 +  version = "2025.12";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "enjoy-digital";
-+    repo = "liteiclink";
++    repo = "liteeth";
 +    tag = version;
-+    hash = "sha256-hniCGn4+akpEEFcK84H4pxwX8M+Ku/O7MDK8L670aSs=";
++    hash = "sha256-BMkMvp0LlBelkExVJhJO/3aB53Klkmg6rDe1INgz4vM=";
 +  };
 +
 +  build-system = [
@@ -50,11 +51,12 @@ index 000000000000..46e85e715960
 +  dependencies = [
 +    pyyaml
 +    litex
++    liteiclink
 +  ];
 +
 +  meta = {
-+    description = "Small footprint and configurable Inter-Chip communication cores";
-+    homepage = "https://github.com/enjoy-digital/liteiclink";
++    description = "Small footprint and configurable Ethernet core";
++    homepage = "https://github.com/enjoy-digital/liteeth";
 +    license = with lib.licenses; [ bsd2 ];
 +    maintainers = with lib.maintainers; [ RossComputerGuy ];
 +  };
