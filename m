@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] gupnp{,_1_6}: move to pkgs/by-name
-Date: Sat, 17 Jan 2026 00:06:19 +0000
-Message-ID: <480855.patch.cab519b4047d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] hamlib_{3,4}: move to pkgs/by-name
+Date: Sat, 17 Jan 2026 00:06:20 +0000
+Message-ID: <480855.patch.b36cb0cac592@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/cab519b4047dcffe9b5a381dd624042e7de1e43f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/b36cb0cac592be4c7eff62986b52690933b88cdb
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,551 +14,387 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- ...eclare-header-dependencies-as-public.patch |  55 +++++++++
- pkgs/by-name/gu/gupnp/package.nix             | 107 ++++++++++++++++++
- pkgs/by-name/gu/gupnp_1_6/package.nix         |  79 +++++++++++++
- ...eclare-header-dependencies-as-public.patch |  55 ---------
- pkgs/development/libraries/gupnp/1.6.nix      |  79 -------------
- pkgs/development/libraries/gupnp/default.nix  | 107 ------------------
- pkgs/top-level/all-packages.nix               |   4 -
- 7 files changed, 241 insertions(+), 245 deletions(-)
- create mode 100644 pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
- create mode 100644 pkgs/by-name/gu/gupnp/package.nix
- create mode 100644 pkgs/by-name/gu/gupnp_1_6/package.nix
- delete mode 100644 pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
- delete mode 100644 pkgs/development/libraries/gupnp/1.6.nix
- delete mode 100644 pkgs/development/libraries/gupnp/default.nix
+ pkgs/by-name/ha/hamlib_3/package.nix          | 84 +++++++++++++++++++
+ pkgs/by-name/ha/hamlib_4/package.nix          | 84 +++++++++++++++++++
+ pkgs/development/libraries/hamlib/4.nix       | 84 -------------------
+ pkgs/development/libraries/hamlib/default.nix | 84 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 168 insertions(+), 170 deletions(-)
+ create mode 100644 pkgs/by-name/ha/hamlib_3/package.nix
+ create mode 100644 pkgs/by-name/ha/hamlib_4/package.nix
+ delete mode 100644 pkgs/development/libraries/hamlib/4.nix
+ delete mode 100644 pkgs/development/libraries/hamlib/default.nix
 
-diff --git a/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch b/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+diff --git a/pkgs/by-name/ha/hamlib_3/package.nix b/pkgs/by-name/ha/hamlib_3/package.nix
 new file mode 100644
-index 000000000000..46a2dae382d2
+index 000000000000..a2fce7b8511e
 --- /dev/null
-+++ b/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
-@@ -0,0 +1,55 @@
-+From a3461f69222ef23b2edd411c5fc8daefea556a2c Mon Sep 17 00:00:00 2001
-+From: Jan Tojnar <jtojnar@gmail.com>
-+Date: Wed, 20 Oct 2021 20:55:29 +0200
-+Subject: [PATCH] pkg-config: Declare header dependencies as public
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+The headers include libsoup and libxml2 headers but those libraries are only
-+listed in Requires.private. This does not matter for upstream pkg-config
-+because it uses Cflags from libraries in Requires.private as well but as our
-+pkg-config is patched to only use Requires.private for static linking.
-+
-+Let’s add libsoup-2.4 and libxml-2.0 to Requires rather than Requires.private
-+to make the reverse dependencies correctly find their headers.
-+---
-+ libgupnp/meson.build | 2 +-
-+ meson.build          | 3 ++-
-+ 2 files changed, 3 insertions(+), 2 deletions(-)
-+
-+diff --git a/libgupnp/meson.build b/libgupnp/meson.build
-+index cb8a102..5fda9d8 100644
-+--- a/libgupnp/meson.build
-++++ b/libgupnp/meson.build
-+@@ -129,7 +129,7 @@ pkg.generate(
-+     libgupnp,
-+     subdirs: 'gupnp-1.2',
-+     name : 'gupnp-1.2',
-+-    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2'],
-++    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2', 'libsoup-2.4 >= ' + libsoup_version, 'libxml-2.0'],
-+     description : 'GObject-based UPnP library',
-+     version : meson.project_version(),
-+     filebase : 'gupnp-1.2'
-+diff --git a/meson.build b/meson.build
-+index 3790bcf..c96a983 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -25,12 +25,13 @@ gssdp_dep = dependency('gssdp-1.2', version : '>= 1.3.0', default_options: ['sni
-+ 
-+ gio_unix = dependency('gio-unix-2.0', version: '>= 2.44', required: host_machine.system() != 'windows')
-+ 
-++libsoup_version = '2.48.0'
-+ dependencies = [
-+     dependency('glib-2.0', version : '>= ' + glib_version),
-+     dependency('gio-2.0', version : '>= ' + glib_version),
-+     dependency('gmodule-2.0', version : '>= ' + glib_version),
-+     dependency('gobject-2.0', version : '>= ' + glib_version),
-+-    dependency('libsoup-2.4', version : '>= 2.48.0'),
-++    dependency('libsoup-2.4', version : '>= ' + libsoup_version),
-+     gssdp_dep,
-+     dependency('libxml-2.0'),
-+ ]
-+-- 
-+2.33.0
-+
-diff --git a/pkgs/by-name/gu/gupnp/package.nix b/pkgs/by-name/gu/gupnp/package.nix
-new file mode 100644
-index 000000000000..74d70e05e5f8
---- /dev/null
-+++ b/pkgs/by-name/gu/gupnp/package.nix
-@@ -0,0 +1,107 @@
++++ b/pkgs/by-name/ha/hamlib_3/package.nix
+@@ -0,0 +1,84 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchurl,
-+  fetchpatch2,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  gobject-introspection,
-+  vala,
-+  gtk-doc,
-+  docbook_xsl,
-+  docbook_xml_dtd_412,
-+  docbook_xml_dtd_45,
-+  glib,
-+  gssdp,
-+  libsoup_2_4,
++  perl,
++  swig,
++  gd,
++  ncurses,
++  python311,
 +  libxml2,
-+  libuuid,
-+  gnome,
++  tcl,
++  libusb-compat-0_1,
++  pkg-config,
++  boost,
++  libtool,
++  pythonBindings ? true,
++  tclBindings ? true,
++  perlBindings ? stdenv.buildPlatform == stdenv.hostPlatform,
++  buildPackages,
 +}:
-+
++let
++  python3 = python311; # needs distutils and imp
++in
 +stdenv.mkDerivation rec {
-+  pname = "gupnp";
-+  version = "1.4.4";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ]
-+  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
++  pname = "hamlib";
++  version = "3.3";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-N2GxXLBjYh+Efz7/t9djfwMXUA/Ka9oeGQT3OSF1Ch8=";
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "10788mgrhbc57zpzakcxv5aqnr2819pcshml6fbh8zvnkja562y9";
 +  };
 +
-+  patches = [
-+    # Bring .pc file in line with our patched pkg-config.
-+    ./0001-pkg-config-Declare-header-dependencies-as-public.patch
-+
-+    # Unbreak build with Meson 1.2.0
-+    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/33
-+    (fetchpatch2 {
-+      name = "meson-1.2-fix.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/85c0244cfbf933d3e90d50ab68394c68d86f9ed5.patch";
-+      hash = "sha256-poDhkEgDTpgGnTbbZLPwx8Alf0h81vmzJyx3izWmDGw=";
-+    })
-+
-+    # Fix build against libxml2 2.11
-+    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
-+    (fetchpatch2 {
-+      name = "libxml2-2.11-fix.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
-+      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
-+    })
-+  ];
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
++  strictDeps = true;
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +  nativeBuildInputs = [
-+    meson
-+    ninja
++    swig
 +    pkg-config
-+    gobject-introspection
-+    vala
-+    gtk-doc
-+    docbook_xsl
-+    docbook_xml_dtd_412
-+    docbook_xml_dtd_45
-+  ];
++    libtool
++  ]
++  ++ lib.optionals pythonBindings [ python3 ]
++  ++ lib.optionals tclBindings [ tcl ]
++  ++ lib.optionals perlBindings [ perl ];
 +
 +  buildInputs = [
-+    libuuid
-+  ];
-+
-+  propagatedBuildInputs = [
-+    glib
-+    gssdp
-+    libsoup_2_4
++    gd
 +    libxml2
-+  ];
++    libusb-compat-0_1
++    boost
++  ]
++  ++ lib.optionals pythonBindings [
++    python3
++    ncurses
++  ]
++  ++ lib.optionals tclBindings [ tcl ];
 +
-+  mesonFlags = [
-+    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
-+  ];
-+
-+  # Bail out! ERROR:../tests/test-bugs.c:168:test_on_timeout: code should not be reached
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = "gupnp";
-+      freeze = true;
-+    };
-+  };
++  configureFlags = [
++    "CC_FOR_BUILD=${stdenv.cc.targetPrefix}cc"
++  ]
++  ++ lib.optionals perlBindings [ "--with-perl-binding" ]
++  ++ lib.optionals tclBindings [
++    "--with-tcl-binding"
++    "--with-tcl=${tcl}/lib/"
++  ]
++  ++ lib.optionals pythonBindings [ "--with-python-binding" ];
 +
 +  meta = {
-+    homepage = "http://www.gupnp.org/";
-+    description = "Implementation of the UPnP specification";
-+    mainProgram = "gupnp-binding-tool-1.2";
-+    license = lib.licenses.lgpl2Plus;
-+    platforms = lib.platforms.unix;
++    description = "Runtime library to control radio transceivers and receivers";
++    longDescription = ''
++      Hamlib provides a standardized programming interface that applications
++      can use to send the appropriate commands to a radio.
++
++      Also included in the package is a simple radio control program 'rigctl',
++      which lets one control a radio transceiver or receiver, either from
++      command line interface or in a text-oriented interactive interface.
++    '';
++    license = with lib.licenses; [
++      gpl2Plus
++      lgpl2Plus
++    ];
++    homepage = "https://hamlib.sourceforge.net";
++    maintainers = with lib.maintainers; [ relrod ];
++    platforms = with lib.platforms; unix;
 +  };
 +}
-diff --git a/pkgs/by-name/gu/gupnp_1_6/package.nix b/pkgs/by-name/gu/gupnp_1_6/package.nix
+diff --git a/pkgs/by-name/ha/hamlib_4/package.nix b/pkgs/by-name/ha/hamlib_4/package.nix
 new file mode 100644
-index 000000000000..f9c9c50a629c
+index 000000000000..087fab80f324
 --- /dev/null
-+++ b/pkgs/by-name/gu/gupnp_1_6/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/ha/hamlib_4/package.nix
+@@ -0,0 +1,84 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchurl,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  gobject-introspection,
-+  vala,
-+  gi-docgen,
-+  glib,
-+  gssdp_1_6,
-+  libsoup_3,
++  perl,
++  swig,
++  gd,
++  ncurses,
++  python311,
 +  libxml2,
-+  gnome,
++  tcl,
++  libusb-compat-0_1,
++  pkg-config,
++  boost,
++  libtool,
++  pythonBindings ? true,
++  tclBindings ? true,
++  perlBindings ? stdenv.buildPlatform == stdenv.hostPlatform,
++  buildPackages,
 +}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gupnp";
-+  version = "1.6.9";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "devdoc"
-+  ];
++let
++  python3 = python311; # needs distutils and imp
++in
++stdenv.mkDerivation rec {
++  pname = "hamlib";
++  version = "4.6.2";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor finalAttrs.version}/gupnp-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Lttu42E1WOYvU4c1NoruJxUbfgnU4uLFFgaDPagBhps=";
++    url = "mirror://sourceforge/hamlib/hamlib-${version}.tar.gz";
++    hash = "sha256-sqxz9E3RFh6V/e5slSdhRHV2R7+S1/2zae4v5B7Ueug=";
 +  };
 +
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
++  strictDeps = true;
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +  nativeBuildInputs = [
-+    meson
-+    ninja
++    swig
 +    pkg-config
-+    gobject-introspection
-+    vala
-+    gi-docgen
-+  ];
++    libtool
++  ]
++  ++ lib.optionals pythonBindings [ python3 ]
++  ++ lib.optionals tclBindings [ tcl ]
++  ++ lib.optionals perlBindings [ perl ];
 +
-+  propagatedBuildInputs = [
-+    glib
-+    gssdp_1_6
-+    libsoup_3
++  buildInputs = [
++    gd
 +    libxml2
-+  ];
++    libusb-compat-0_1
++    boost
++  ]
++  ++ lib.optionals pythonBindings [
++    python3
++    ncurses
++  ]
++  ++ lib.optionals tclBindings [ tcl ];
 +
-+  mesonFlags = [
-+    "-Dgtk_doc=true"
-+  ];
-+
-+  # On Darwin: Failed to bind socket, Operation not permitted
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      attrPath = "gupnp_1_6";
-+      packageName = "gupnp";
-+    };
-+  };
++  configureFlags = [
++    "CC_FOR_BUILD=${stdenv.cc.targetPrefix}cc"
++  ]
++  ++ lib.optionals perlBindings [ "--with-perl-binding" ]
++  ++ lib.optionals tclBindings [
++    "--with-tcl-binding"
++    "--with-tcl=${tcl}/lib/"
++  ]
++  ++ lib.optionals pythonBindings [ "--with-python-binding" ];
 +
 +  meta = {
-+    homepage = "http://www.gupnp.org/";
-+    description = "Implementation of the UPnP specification";
-+    mainProgram = "gupnp-binding-tool-1.6";
-+    license = lib.licenses.lgpl2Plus;
-+    platforms = lib.platforms.unix;
++    description = "Runtime library to control radio transceivers and receivers";
++    longDescription = ''
++      Hamlib provides a standardized programming interface that applications
++      can use to send the appropriate commands to a radio.
++
++      Also included in the package is a simple radio control program 'rigctl',
++      which lets one control a radio transceiver or receiver, either from
++      command line interface or in a text-oriented interactive interface.
++    '';
++    license = with lib.licenses; [
++      gpl2Plus
++      lgpl2Plus
++    ];
++    homepage = "https://hamlib.sourceforge.net";
++    maintainers = with lib.maintainers; [ relrod ];
++    platforms = with lib.platforms; unix;
 +  };
-+})
-diff --git a/pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch b/pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
++}
+diff --git a/pkgs/development/libraries/hamlib/4.nix b/pkgs/development/libraries/hamlib/4.nix
 deleted file mode 100644
-index 46a2dae382d2..000000000000
---- a/pkgs/development/libraries/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+index 087fab80f324..000000000000
+--- a/pkgs/development/libraries/hamlib/4.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
--From a3461f69222ef23b2edd411c5fc8daefea556a2c Mon Sep 17 00:00:00 2001
--From: Jan Tojnar <jtojnar@gmail.com>
--Date: Wed, 20 Oct 2021 20:55:29 +0200
--Subject: [PATCH] pkg-config: Declare header dependencies as public
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--The headers include libsoup and libxml2 headers but those libraries are only
--listed in Requires.private. This does not matter for upstream pkg-config
--because it uses Cflags from libraries in Requires.private as well but as our
--pkg-config is patched to only use Requires.private for static linking.
--
--Let’s add libsoup-2.4 and libxml-2.0 to Requires rather than Requires.private
--to make the reverse dependencies correctly find their headers.
-----
-- libgupnp/meson.build | 2 +-
-- meson.build          | 3 ++-
-- 2 files changed, 3 insertions(+), 2 deletions(-)
--
--diff --git a/libgupnp/meson.build b/libgupnp/meson.build
--index cb8a102..5fda9d8 100644
----- a/libgupnp/meson.build
--+++ b/libgupnp/meson.build
--@@ -129,7 +129,7 @@ pkg.generate(
--     libgupnp,
--     subdirs: 'gupnp-1.2',
--     name : 'gupnp-1.2',
---    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2'],
--+    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2', 'libsoup-2.4 >= ' + libsoup_version, 'libxml-2.0'],
--     description : 'GObject-based UPnP library',
--     version : meson.project_version(),
--     filebase : 'gupnp-1.2'
--diff --git a/meson.build b/meson.build
--index 3790bcf..c96a983 100644
----- a/meson.build
--+++ b/meson.build
--@@ -25,12 +25,13 @@ gssdp_dep = dependency('gssdp-1.2', version : '>= 1.3.0', default_options: ['sni
-- 
-- gio_unix = dependency('gio-unix-2.0', version: '>= 2.44', required: host_machine.system() != 'windows')
-- 
--+libsoup_version = '2.48.0'
-- dependencies = [
--     dependency('glib-2.0', version : '>= ' + glib_version),
--     dependency('gio-2.0', version : '>= ' + glib_version),
--     dependency('gmodule-2.0', version : '>= ' + glib_version),
--     dependency('gobject-2.0', version : '>= ' + glib_version),
---    dependency('libsoup-2.4', version : '>= 2.48.0'),
--+    dependency('libsoup-2.4', version : '>= ' + libsoup_version),
--     gssdp_dep,
--     dependency('libxml-2.0'),
-- ]
---- 
--2.33.0
--
-diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
-deleted file mode 100644
-index f9c9c50a629c..000000000000
---- a/pkgs/development/libraries/gupnp/1.6.nix
-+++ /dev/null
-@@ -1,79 +0,0 @@
+@@ -1,84 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchurl,
--  meson,
--  ninja,
--  pkg-config,
--  gobject-introspection,
--  vala,
--  gi-docgen,
--  glib,
--  gssdp_1_6,
--  libsoup_3,
--  libxml2,
--  gnome,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "gupnp";
--  version = "1.6.9";
--
--  outputs = [
--    "out"
--    "dev"
--    "devdoc"
--  ];
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor finalAttrs.version}/gupnp-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Lttu42E1WOYvU4c1NoruJxUbfgnU4uLFFgaDPagBhps=";
--  };
--
--  depsBuildBuild = [
--    pkg-config
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    gobject-introspection
--    vala
--    gi-docgen
--  ];
--
--  propagatedBuildInputs = [
--    glib
--    gssdp_1_6
--    libsoup_3
--    libxml2
--  ];
--
--  mesonFlags = [
--    "-Dgtk_doc=true"
--  ];
--
--  # On Darwin: Failed to bind socket, Operation not permitted
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
--  postFixup = ''
--    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
--    moveToOutput "share/doc" "$devdoc"
--  '';
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      attrPath = "gupnp_1_6";
--      packageName = "gupnp";
--    };
--  };
--
--  meta = {
--    homepage = "http://www.gupnp.org/";
--    description = "Implementation of the UPnP specification";
--    mainProgram = "gupnp-binding-tool-1.6";
--    license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.unix;
--  };
--})
-diff --git a/pkgs/development/libraries/gupnp/default.nix b/pkgs/development/libraries/gupnp/default.nix
-deleted file mode 100644
-index 74d70e05e5f8..000000000000
---- a/pkgs/development/libraries/gupnp/default.nix
-+++ /dev/null
-@@ -1,107 +0,0 @@
--{
 -  stdenv,
--  lib,
 -  fetchurl,
--  fetchpatch2,
--  meson,
--  ninja,
--  pkg-config,
--  gobject-introspection,
--  vala,
--  gtk-doc,
--  docbook_xsl,
--  docbook_xml_dtd_412,
--  docbook_xml_dtd_45,
--  glib,
--  gssdp,
--  libsoup_2_4,
+-  perl,
+-  swig,
+-  gd,
+-  ncurses,
+-  python311,
 -  libxml2,
--  libuuid,
--  gnome,
+-  tcl,
+-  libusb-compat-0_1,
+-  pkg-config,
+-  boost,
+-  libtool,
+-  pythonBindings ? true,
+-  tclBindings ? true,
+-  perlBindings ? stdenv.buildPlatform == stdenv.hostPlatform,
+-  buildPackages,
 -}:
--
+-let
+-  python3 = python311; # needs distutils and imp
+-in
 -stdenv.mkDerivation rec {
--  pname = "gupnp";
--  version = "1.4.4";
--
--  outputs = [
--    "out"
--    "dev"
--  ]
--  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
+-  pname = "hamlib";
+-  version = "4.6.2";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-N2GxXLBjYh+Efz7/t9djfwMXUA/Ka9oeGQT3OSF1Ch8=";
+-    url = "mirror://sourceforge/hamlib/hamlib-${version}.tar.gz";
+-    hash = "sha256-sqxz9E3RFh6V/e5slSdhRHV2R7+S1/2zae4v5B7Ueug=";
 -  };
 -
--  patches = [
--    # Bring .pc file in line with our patched pkg-config.
--    ./0001-pkg-config-Declare-header-dependencies-as-public.patch
--
--    # Unbreak build with Meson 1.2.0
--    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/33
--    (fetchpatch2 {
--      name = "meson-1.2-fix.patch";
--      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/85c0244cfbf933d3e90d50ab68394c68d86f9ed5.patch";
--      hash = "sha256-poDhkEgDTpgGnTbbZLPwx8Alf0h81vmzJyx3izWmDGw=";
--    })
--
--    # Fix build against libxml2 2.11
--    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
--    (fetchpatch2 {
--      name = "libxml2-2.11-fix.patch";
--      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
--      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
--    })
--  ];
--
--  depsBuildBuild = [
--    pkg-config
--  ];
--
+-  strictDeps = true;
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
 -  nativeBuildInputs = [
--    meson
--    ninja
+-    swig
 -    pkg-config
--    gobject-introspection
--    vala
--    gtk-doc
--    docbook_xsl
--    docbook_xml_dtd_412
--    docbook_xml_dtd_45
--  ];
+-    libtool
+-  ]
+-  ++ lib.optionals pythonBindings [ python3 ]
+-  ++ lib.optionals tclBindings [ tcl ]
+-  ++ lib.optionals perlBindings [ perl ];
 -
 -  buildInputs = [
--    libuuid
--  ];
--
--  propagatedBuildInputs = [
--    glib
--    gssdp
--    libsoup_2_4
+-    gd
 -    libxml2
--  ];
+-    libusb-compat-0_1
+-    boost
+-  ]
+-  ++ lib.optionals pythonBindings [
+-    python3
+-    ncurses
+-  ]
+-  ++ lib.optionals tclBindings [ tcl ];
 -
--  mesonFlags = [
--    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
--  ];
--
--  # Bail out! ERROR:../tests/test-bugs.c:168:test_on_timeout: code should not be reached
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "gupnp";
--      freeze = true;
--    };
--  };
+-  configureFlags = [
+-    "CC_FOR_BUILD=${stdenv.cc.targetPrefix}cc"
+-  ]
+-  ++ lib.optionals perlBindings [ "--with-perl-binding" ]
+-  ++ lib.optionals tclBindings [
+-    "--with-tcl-binding"
+-    "--with-tcl=${tcl}/lib/"
+-  ]
+-  ++ lib.optionals pythonBindings [ "--with-python-binding" ];
 -
 -  meta = {
--    homepage = "http://www.gupnp.org/";
--    description = "Implementation of the UPnP specification";
--    mainProgram = "gupnp-binding-tool-1.2";
--    license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.unix;
+-    description = "Runtime library to control radio transceivers and receivers";
+-    longDescription = ''
+-      Hamlib provides a standardized programming interface that applications
+-      can use to send the appropriate commands to a radio.
+-
+-      Also included in the package is a simple radio control program 'rigctl',
+-      which lets one control a radio transceiver or receiver, either from
+-      command line interface or in a text-oriented interactive interface.
+-    '';
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-    ];
+-    homepage = "https://hamlib.sourceforge.net";
+-    maintainers = with lib.maintainers; [ relrod ];
+-    platforms = with lib.platforms; unix;
+-  };
+-}
+diff --git a/pkgs/development/libraries/hamlib/default.nix b/pkgs/development/libraries/hamlib/default.nix
+deleted file mode 100644
+index a2fce7b8511e..000000000000
+--- a/pkgs/development/libraries/hamlib/default.nix
++++ /dev/null
+@@ -1,84 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  perl,
+-  swig,
+-  gd,
+-  ncurses,
+-  python311,
+-  libxml2,
+-  tcl,
+-  libusb-compat-0_1,
+-  pkg-config,
+-  boost,
+-  libtool,
+-  pythonBindings ? true,
+-  tclBindings ? true,
+-  perlBindings ? stdenv.buildPlatform == stdenv.hostPlatform,
+-  buildPackages,
+-}:
+-let
+-  python3 = python311; # needs distutils and imp
+-in
+-stdenv.mkDerivation rec {
+-  pname = "hamlib";
+-  version = "3.3";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "10788mgrhbc57zpzakcxv5aqnr2819pcshml6fbh8zvnkja562y9";
+-  };
+-
+-  strictDeps = true;
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [
+-    swig
+-    pkg-config
+-    libtool
+-  ]
+-  ++ lib.optionals pythonBindings [ python3 ]
+-  ++ lib.optionals tclBindings [ tcl ]
+-  ++ lib.optionals perlBindings [ perl ];
+-
+-  buildInputs = [
+-    gd
+-    libxml2
+-    libusb-compat-0_1
+-    boost
+-  ]
+-  ++ lib.optionals pythonBindings [
+-    python3
+-    ncurses
+-  ]
+-  ++ lib.optionals tclBindings [ tcl ];
+-
+-  configureFlags = [
+-    "CC_FOR_BUILD=${stdenv.cc.targetPrefix}cc"
+-  ]
+-  ++ lib.optionals perlBindings [ "--with-perl-binding" ]
+-  ++ lib.optionals tclBindings [
+-    "--with-tcl-binding"
+-    "--with-tcl=${tcl}/lib/"
+-  ]
+-  ++ lib.optionals pythonBindings [ "--with-python-binding" ];
+-
+-  meta = {
+-    description = "Runtime library to control radio transceivers and receivers";
+-    longDescription = ''
+-      Hamlib provides a standardized programming interface that applications
+-      can use to send the appropriate commands to a radio.
+-
+-      Also included in the package is a simple radio control program 'rigctl',
+-      which lets one control a radio transceiver or receiver, either from
+-      command line interface or in a text-oriented interactive interface.
+-    '';
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-    ];
+-    homepage = "https://hamlib.sourceforge.net";
+-    maintainers = with lib.maintainers; [ relrod ];
+-    platforms = with lib.platforms; unix;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d383e500132..141ac8b3216f 100644
+index 141ac8b3216f..cbfe1d0f2057 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2758,10 +2758,6 @@ with pkgs;
+@@ -7015,8 +7015,6 @@ with pkgs;
+   gwenhywfar = callPackage ../development/libraries/aqbanking/gwenhywfar.nix { };
  
-   gup = callPackage ../development/tools/build-managers/gup { };
+   hamlib = hamlib_3;
+-  hamlib_3 = callPackage ../development/libraries/hamlib { };
+-  hamlib_4 = callPackage ../development/libraries/hamlib/4.nix { };
  
--  gupnp = callPackage ../development/libraries/gupnp { };
--
--  gupnp_1_6 = callPackage ../development/libraries/gupnp/1.6.nix { };
--
-   gvm-tools = with python3.pkgs; toPythonApplication gvm-tools;
+   heimdal = callPackage ../development/libraries/kerberos/heimdal.nix { };
  
-   gzip = callPackage ../tools/compression/gzip { };
