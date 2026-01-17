@@ -1,59 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.unstructured-client: migrate to finalAttrs
-Date: Sat, 17 Jan 2026 23:57:43 +0000
-Message-ID: <481182.patch.007e592930ca@nixpkgs.nixlore.dev>
-In-Reply-To: <481182@nixpkgs.nixlore.dev>
-References: <481182@nixpkgs.nixlore.dev>
+Subject: Re: redmine: Fails to start after update
+Date: Sat, 17 Jan 2026 23:59:58 +0000
+Message-ID: <481126.c3764501434@nixpkgs.nixlore.dev>
+In-Reply-To: <481126@nixpkgs.nixlore.dev>
+References: <481126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481182/commits/007e592930caca876146fe3372446e353c9331c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481126#issuecomment-3764501434
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unstructured-client/default.nix       | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+I've just looked into the issue and it does not seem related to Redmine or the recent update. The issue appears with older Redmine versions, fresh installs and Redmine installations updated from an older version to the newest one.
 
-diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
-index 6c3a2e2ebd5f..afec345dacc8 100644
---- a/pkgs/development/python-modules/unstructured-client/default.nix
-+++ b/pkgs/development/python-modules/unstructured-client/default.nix
-@@ -19,7 +19,7 @@
-   typing-inspection,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "unstructured-client";
-   version = "0.42.8";
-   pyproject = true;
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Unstructured-IO";
-     repo = "unstructured-python-client";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-BXHJOkTZdAnpf38WdHugcwYyWuURylbYTjaKoPt7O5A=";
-   };
- 
-@@ -66,15 +66,16 @@ buildPythonPackage rec {
-   enabledTestPaths = [
-     "_test_unstructured_client"
-   ];
-+
-   enabledTests = [
-     "unit"
-   ];
- 
-   meta = {
--    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${src.tag}/RELEASES.md";
-+    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
-     description = "Python Client SDK for Unstructured API";
-     homepage = "https://github.com/Unstructured-IO/unstructured-python-client";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+```
+redmine-pre-start[428876]: LoadError: cannot load such file -- /nix/store/wiw1150ijkm08lp7ai6wvq2vadqzpslq-redmine-6.0.8/share/redmine/config/application (LoadError)
+```
+
+This log line says it. The package symlinks several directories to `/run/redmine`, like this config directory, since the Nix store is read-only and either the NixOS module or Redmine needs access to these directories. However, the directories in /run are usually temporary. They are created at service startup and deleted after service shutdown, but Systemd does not create the `/run/redmine` directory. It is created at the very first startup though when Redmine starts the first time. It's not created the second time, for example when doing `systemctl stop redmine && systemctl start redmine`.
+
+That's what I have figured out so far. So I think the issue is somewhere around Systemd.
