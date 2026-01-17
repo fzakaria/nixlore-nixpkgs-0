@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adam-tj" <adam-tj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-ai: 1.4.375 -> 1.4.380
-Date: Sat, 17 Jan 2026 03:53:09 +0000
-Message-ID: <480906.patch.1f3ca75fea9e@nixpkgs.nixlore.dev>
-In-Reply-To: <480906@nixpkgs.nixlore.dev>
-References: <480906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steam-art-manager: init at 3.12.1
+Date: Sat, 17 Jan 2026 03:54:34 +0000
+Message-ID: <480905.c3762606796@nixpkgs.nixlore.dev>
+In-Reply-To: <480905@nixpkgs.nixlore.dev>
+References: <480905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480906/commits/1f3ca75fea9ed5f74cc37f8380308f4a4880aae5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480905#issuecomment-3762606796
+X-GitHub-Login: adam-tj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-ai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
-index a05702ce1a97..0cdaab7f7201 100644
---- a/pkgs/by-name/fa/fabric-ai/package.nix
-+++ b/pkgs/by-name/fa/fabric-ai/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "fabric-ai";
--  version = "1.4.375";
-+  version = "1.4.380";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "fabric";
-     tag = "v${version}";
--    hash = "sha256-Y8lTYzCQ4ZTTuwijdyY8XKk/4yQn67GzMQFyn34NVZo=";
-+    hash = "sha256-d4WjshFCZtO7414It53yBEmKB+ERhA/Q9KUb8bX7tCk=";
-   };
- 
-   vendorHash = "sha256-147i0ZnNtph5DhaxK330kyUkDA4MBcpzrtIJGBEJHHQ=";
+I have a feeling that some of these tests might be failing because I tried adding myself as a maintainer? Not sure what else could be wrong..
