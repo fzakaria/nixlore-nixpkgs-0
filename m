@@ -1,15 +1,52 @@
 From: "RuboGubo" <RuboGubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_[Backport_release-25.05]_erlang=5F26:_26.2.5.15?= =?utf-8?q?_->_26.2.5.16,_erlang=5F27=E2=80=A6?=
-Date: Sat, 17 Jan 2026 07:12:09 +0000
-Message-ID: <480931.patch.0ce322ac5d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] maintainers/github-teams.json: Automated sync
+Date: Sat, 17 Jan 2026 07:12:10 +0000
+Message-ID: <480931.patch.4843fd5379a1@nixpkgs.nixlore.dev>
 In-Reply-To: <480931@nixpkgs.nixlore.dev>
 References: <480931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480931/commits/0ce322ac5d36c2fd216c6d8f6a633b97ffee2330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480931/commits/4843fd5379a1856a233145207c5cae16d23b6d3e
 X-GitHub-Login: RuboGubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0ce322ac5d36c2fd216c6d8f6a633b97ffee2330 is a merge and has no patch of its own.]
+(cherry picked from commit b76f8b44bced6d4cb1c5c23f0344e084409a6ce7)
+---
+ maintainers/github-teams.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index b258ec009a77..3daa9200dc09 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -56,7 +56,7 @@
+   },
+   "beam": {
+     "description": "Maintain BEAM-related packages and modules.",
+-    "id": 4502493,
++    "id": 15530553,
+     "maintainers": {
+       "happysalada": 5317234
+     },
+@@ -141,7 +141,7 @@
+   },
+   "crystal-lang": {
+     "description": "The Crystal Lang eco-system",
+-    "id": 3806663,
++    "id": 15530580,
+     "maintainers": {
+       "peterhoeg": 722550
+     },
+@@ -731,9 +731,9 @@
+     "description": "Maintain Nixpkgs' in-tree Continuous Integration, including GitHub Actions",
+     "id": 13362067,
+     "maintainers": {
+-      "philiptaron": 43863,
+       "MattSturgeon": 5046562,
+       "Mic92": 96200,
++      "philiptaron": 43863,
+       "zowoq": 59103226
+     },
+     "members": {},
