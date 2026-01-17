@@ -1,28 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tnef: fix `gcc-15` build failure
-Date: Sat, 17 Jan 2026 13:18:59 +0000
-Message-ID: <481023.c3763675138@nixpkgs.nixlore.dev>
-In-Reply-To: <481023@nixpkgs.nixlore.dev>
-References: <481023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dioxus-cli: 0.7.2 -> 0.7.3
+Date: Sat, 17 Jan 2026 13:22:31 +0000
+Message-ID: <481015.c3763689588@nixpkgs.nixlore.dev>
+In-Reply-To: <481015@nixpkgs.nixlore.dev>
+References: <481015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481023#issuecomment-3763675138
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481015#issuecomment-3763689588
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481023`
-Commit: `31939b4a96a60b16187f8498f214e56aee79cd28`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- tnef
+I'll add wasm-bindgen-cli 0.2.108 as part of this PR then. Don't think there's any need to package 0.2.107 until there's a package that needs it.
