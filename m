@@ -1,19 +1,24 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.9.9 -> 0.9.10
-Date: Sat, 17 Jan 2026 22:53:03 +0000
-Message-ID: <481164.r3674808374@nixpkgs.nixlore.dev>
-In-Reply-To: <481164@nixpkgs.nixlore.dev>
-References: <481164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nvidia-container-toolkit: 1.18.0 -> 1.18.1
+Date: Sat, 17 Jan 2026 22:53:35 +0000
+Message-ID: <481170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481164#pullrequestreview-3674808374
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #467116.
 
-Builds and runs fine, thanks!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481170
+base-commit: 6b7a1bb4fbab6261890df1181cd30ba0387d2ca1
