@@ -1,15 +1,15 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: allow automatic creation of a local database
-Date: Sat, 17 Jan 2026 09:57:21 +0000
-Message-ID: <474570.c3762970361@nixpkgs.nixlore.dev>
-In-Reply-To: <474570@nixpkgs.nixlore.dev>
-References: <474570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-auth-ldap: 5.2.0 -> 5.3.0
+Date: Sat, 17 Jan 2026 13:57:03 +0000
+Message-ID: <474633.merged.1768658223@nixpkgs.nixlore.dev>
+In-Reply-To: <474633@nixpkgs.nixlore.dev>
+References: <474633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474570#issuecomment-3762970361
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474633
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas I have been using this on my own server for a week without issues.
+Merged into master as c4b800f12feccd556f2c258194acb5943b6a9216.
