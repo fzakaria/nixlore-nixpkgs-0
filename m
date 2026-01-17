@@ -1,21 +1,29 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tts: broken due to breaking change in transformers dependency
-Date: Sat, 17 Jan 2026 02:45:39 +0000
-Message-ID: <480827.c3762543017@nixpkgs.nixlore.dev>
-In-Reply-To: <480827@nixpkgs.nixlore.dev>
-References: <480827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: init at 1.14.1
+Date: Sat, 17 Jan 2026 02:45:51 +0000
+Message-ID: <480884.c3762543173@nixpkgs.nixlore.dev>
+In-Reply-To: <480884@nixpkgs.nixlore.dev>
+References: <480884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480827#issuecomment-3762543017
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480884#issuecomment-3762543173
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same in `release-25.11`. `tts` package needs update to the latest version ([v0.27.3](https://github.com/idiap/coqui-ai-TTS/releases/tag/v0.27.3) as of now) @Mic92 
+## `nixpkgs-review` result
 
-BTW to repro the issue one doesn't even need to try converting text to speech. `tts --help` fails with the same stacktrace perfectly fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Considering basic functionality is broken, might need a smoke test.
+Command: `nixpkgs-review pr 480884`
+Commit: `40e19186d4e3ddcb2e9c27d174e7de20f60120b1`
 
-Related: https://github.com/NixOS/nixpkgs/issues/456313
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- plezy
+- plezy.debug
+- plezy.pubcache
