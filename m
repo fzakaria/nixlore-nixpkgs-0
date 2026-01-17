@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viq" <viq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] particle-cli: 3.44.1 -> 3.45.0
-Date: Sat, 17 Jan 2026 17:32:30 +0000
-Message-ID: <481097.patch.29033fb5bc58@nixpkgs.nixlore.dev>
-In-Reply-To: <481097@nixpkgs.nixlore.dev>
-References: <481097@nixpkgs.nixlore.dev>
+Subject: Sonarr: freezes due to issue with SQLite version
+Date: Sat, 17 Jan 2026 17:34:38 +0000
+Message-ID: <481098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481097/commits/29033fb5bc58d632d2fcfa27a8dade7bcc8ca05d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481098
+X-GitHub-Login: viq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/particle-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pa/particle-cli/package.nix b/pkgs/by-name/pa/particle-cli/package.nix
-index 7b2f1a9f41aa..a1743386a1ca 100644
---- a/pkgs/by-name/pa/particle-cli/package.nix
-+++ b/pkgs/by-name/pa/particle-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "particle-cli";
--  version = "3.44.1";
-+  version = "3.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "particle-iot";
-     repo = "particle-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l4MzJ57PkNECW2/k7gnVsrHcJtc4vZRsgzUkGz1hQiU=";
-+    hash = "sha256-Hq2flUBStEouVEhYI25fNFK9ohvHfk792vlPa7b3DRA=";
-   };
- 
--  npmDepsHash = "sha256-B9r8wvpIPnLupuhycocJCl5EN63xi1KI5fHT5uQZTzY=";
-+  npmDepsHash = "sha256-rHT8ZLBe3uO1NxrbVBdrh0fn9gvBVq4XE8Gfhcshq/E=";
- 
-   buildInputs = [
-     udev
+- Unstable (26.05)
+
+### Describe the bug
+
+Sonarr regularly freezes, takes less than a day to do so. Process keeps running, `http://127.0.0.1:8989/api/v3/health` responds but `http://127.0.0.1:8989/api/v3/system/status` just hangs, web interface doesn't work. [This comment](https://github.com/Sonarr/Sonarr/issues/8249#issuecomment-3649898919) says that there's an issue with SQLite `3.51` and links to [a commit for `v5`](https://github.com/Sonarr/Sonarr/commit/7dac00d5aac39493c57a0f5e44f6926c0a2e27f5) in which they [pin](https://github.com/Sonarr/Sonarr/commit/7dac00d5aac39493c57a0f5e44f6926c0a2e27f5#diff-39efe68a753eeca71891cf8312fd172c8213616f17279125d1a272d7584b87d3R18) SQLite version to `3.50.4.2`. Reporter of said issue says this fixed things for them.
+
+### Steps to reproduce
+
+Run Sonarr from `unstable` nixpkgs with SQLite backend. Wait a few hours, try to open interface or query `/api/v3/system/status`.
+
+### Expected behaviour
+
+Sonarr continues running
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.65, NixOS, 26.05 (Yarara), 26.05pre928726.e4bae1bd10c9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/yqafm53xxr97mxfgvw04bbk86ak24ag5-nixos/nixos`
+
+
+### Notify maintainers
+
+@purcell @tie @niklaskorz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481098
