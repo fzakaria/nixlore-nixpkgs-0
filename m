@@ -1,47 +1,40 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/65] python3Packages.accupy: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:16 +0000
-Message-ID: <481065.patch.7ed455f17d63@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/65] python3Packages.aiosmtpd: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:17 +0000
+Message-ID: <481065.patch.859ff1335ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/7ed455f17d6384f3a6e44de5ca5885867ee21418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/859ff1335ee766503b50b5a60e9bcbd54ae44c5e
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/accupy/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/aiosmtpd/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
-index 08e7496cd6bb..531249d9d727 100644
---- a/pkgs/development/python-modules/accupy/default.nix
-+++ b/pkgs/development/python-modules/accupy/default.nix
-@@ -3,14 +3,12 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   setuptools,
-   mpmath,
-   numpy,
-   pybind11,
-   pyfma,
-   eigen,
--  importlib-metadata,
+diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
+index 64f60ba0fcd0..9b7b0254bb5d 100644
+--- a/pkgs/development/python-modules/aiosmtpd/default.nix
++++ b/pkgs/development/python-modules/aiosmtpd/default.nix
+@@ -8,7 +8,6 @@
    pytestCheckHook,
-   matplotlib,
-   dufte,
-@@ -40,8 +38,7 @@ buildPythonPackage rec {
-     mpmath
-     numpy
-     pyfma
+   pythonOlder,
+   setuptools,
+-  typing-extensions,
+ 
+   # for passthru.tests
+   django,
+@@ -32,8 +31,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     atpublic
+     attrs
 -  ]
--  ++ lib.optional (pythonOlder "3.8") importlib-metadata;
+-  ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
 +  ];
  
    nativeCheckInputs = [
-     perfplot
+     pytest-mock
