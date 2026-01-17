@@ -1,21 +1,57 @@
-From: "snowflake-hd" <snowflake-hd@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-style-search: init at 1.1.2
-Date: Sat, 17 Jan 2026 18:35:18 +0000
-Message-ID: <481063.c3764193174@nixpkgs.nixlore.dev>
-In-Reply-To: <481063@nixpkgs.nixlore.dev>
-References: <481063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.11] freerpd: SLD2 -> SDL3, Option for UWAC, 3.18.0 -> 3.19.1, add updateScript, Assign maintainer
+Date: Sat, 17 Jan 2026 18:35:40 +0000
+Message-ID: <481111.c3764193509@nixpkgs.nixlore.dev>
+In-Reply-To: <481111@nixpkgs.nixlore.dev>
+References: <481111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481063#issuecomment-3764193174
-X-GitHub-Login: snowflake-hd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481111#issuecomment-3764193509
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Are you sure your package isn't too niche right now to be added to nixpkgs ? See: [Adding a package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)
-> 
-> I’ve thought about this for some time, and from my perspective, it’s a matter of point of view. My current situation is that I initially built it for myself and one other person, which was fine for a while, and I shared the binary file with him. Recently, however, a small group has gathered, and sharing the binary has become exhausting for me, as it’s currently done via a DMS. When looking at the bigger picture, you might be right that it’s a niche project that could be added later on.
-> 
-> Do you have any recommendations on when the “right” moment would be to add it to this repository?
+## `nixpkgs-review` result
 
-By small group I mean about 29 people
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481111`
+Commit: `a7216e0f8e3febf03e767adec0cc7780fbf71bb1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- brutespray
+- budgie-control-center
+- budgie-control-center.debug
+- crowbar
+- crowbar.dist
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdc.debug
+- kdePackages.krdc.dev
+- kdePackages.krdc.devtools
+- kdePackages.krdp
+- kdePackages.krdp.debug
+- kdePackages.krdp.dev
+- kdePackages.krdp.devtools
+- medusa
+- medusa.man
+- nixpkgs-manual
+- phosh
+- phosh-mobile-settings
+- remmina
+- weston
+- winboat
+- x11docker
+- xwayland-run
+- xwayland-run.man
