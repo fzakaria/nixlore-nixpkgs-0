@@ -1,43 +1,44 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/65] python3Packages.pyfma: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:57 +0000
-Message-ID: <481065.patch.5607d644673b@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/65] python3Packages.pytest-isort: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:58 +0000
+Message-ID: <481065.patch.1649b8e020b9@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/5607d644673b711797974fafcf5f8920b586f998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/1649b8e020b910fea9187839a05f2a955ac70962
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyfma/default.nix | 4 +---
+ pkgs/development/python-modules/pytest-isort/default.nix | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfma/default.nix b/pkgs/development/python-modules/pyfma/default.nix
-index 946a5f7892e1..f27b9e8d504a 100644
---- a/pkgs/development/python-modules/pyfma/default.nix
-+++ b/pkgs/development/python-modules/pyfma/default.nix
-@@ -3,11 +3,9 @@
+diff --git a/pkgs/development/python-modules/pytest-isort/default.nix b/pkgs/development/python-modules/pytest-isort/default.nix
+index 9a1e7bfd0e20..70073d214f76 100644
+--- a/pkgs/development/python-modules/pytest-isort/default.nix
++++ b/pkgs/development/python-modules/pytest-isort/default.nix
+@@ -2,12 +2,10 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   fetchpatch,
 -  importlib-metadata,
-   numpy,
-   pybind11,
+   isort,
+   poetry-core,
+   pytest,
    pytestCheckHook,
 -  pythonOlder,
-   setuptools,
  }:
  
-@@ -35,7 +33,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+@@ -26,7 +24,7 @@ buildPythonPackage rec {
  
-   buildInputs = [ pybind11 ];
+   buildInputs = [ pytest ];
  
--  dependencies = [ numpy ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  dependencies = [ numpy ];
+-  propagatedBuildInputs = [ isort ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++  propagatedBuildInputs = [ isort ];
  
    nativeCheckInputs = [ pytestCheckHook ];
  
