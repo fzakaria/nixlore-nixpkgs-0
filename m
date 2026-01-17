@@ -1,93 +1,87 @@
-From: "conao3" <conao3@gmail.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vibe-kanban: init at 0.0.155
-Date: Sat, 17 Jan 2026 14:55:24 +0000
-Message-ID: <481048.patch.82d5bd975ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <481048@nixpkgs.nixlore.dev>
-References: <481048@nixpkgs.nixlore.dev>
+Subject: nixos/lldap: password set in environmentFile is ignored
+Date: Sat, 17 Jan 2026 14:56:31 +0000
+Message-ID: <481049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481048/commits/82d5bd975ed195510888887754c729e5e1938dc8
-X-GitHub-Login: conao3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481049
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vibe-kanban/package.nix | 68 +++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/vi/vibe-kanban/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vi/vibe-kanban/package.nix b/pkgs/by-name/vi/vibe-kanban/package.nix
-new file mode 100644
-index 000000000000..e633c49b259f
---- /dev/null
-+++ b/pkgs/by-name/vi/vibe-kanban/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nodejs,
-+  pnpm,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  makeWrapper,
-+  pkg-config,
-+  sqlite,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "vibe-kanban";
-+  version = "0.0.155";
-+
-+  src = fetchFromGitHub {
-+    owner = "BloopAI";
-+    repo = "vibe-kanban";
-+    tag = "v${version}-20260117094247";
-+    hash = "sha256-5t/mEeeddqygOT7+s+FZ2R08gKsrcbYoxv/1G9bC/XE=";
-+  };
-+
-+  cargoHash = "sha256-RmIjC+URRPnOFncWVTp0nmSf+lfhsQ9dz/4AGeujAnQ=";
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit pname version src;
-+    hash = "sha256-dbOKNE4Q1Z4VjbbrNoShi+/8FdGg4r4a12GkEEH7URw=";
-+    fetcherVersion = 3;
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm
-+    pnpmConfigHook
-+    makeWrapper
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+  ];
-+
-+  doCheck = false;
-+
-+  preBuild = ''
-+    pushd frontend
-+    pnpm build
-+    popd
-+  '';
-+
-+  postInstall = ''
-+    mv $out/bin/server $out/bin/vibe-kanban
-+    wrapProgram $out/bin/vibe-kanban
-+  '';
-+
-+  meta = {
-+    description = "Get 10X more out of Claude Code, Gemini CLI, Codex, Amp and other coding agents";
-+    homepage = "https://vibekanban.com";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ conao3 ];
-+    mainProgram = "vibe-kanban";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+- Stable (25.11)
+
+### Describe the bug
+
+The module checks if an admin password is set by any of
+
+- ldap_user_pass_file
+- ldap_user_pass
+- as a variable defined in environment option
+
+However it can also be in the file defined with the option environmentFile, but this is not checked.
+I couldn't figure out where or with what permissions ldap_user_pass_file needed to have, and didn't want the password to be in the nix store. So environmentFile seemed like a good option for it.
+An assertion failure is triggered by the module.
+
+### Steps to reproduce
+
+Do not set any of the ldap_user_pass_file , ldap_user_pass or environment options, and instead define the admin password as LLDAP_LDAP_USER_PASS=password in a file pointed to by the environmentFile option.
+
+### Expected behaviour
+
+If the LLDAP_LDAP_USER_PASS variable is defined in the environmentFile file, then the assertion should not trigger
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This is related to #438631 and #438857
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 25.11 (Xantusia), 25.11.20260103.30a3c51`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/65lvd2sgh752p580mk6016wdkk3w828j-source`
+
+### Notify maintainers
+
+Not sure who exactly, if anyone, maintains this. But last people to have touch it seem to be
+@ibizaman , @rharish101 , @hesiod 
+Sorry for the ping, but maybe someone can help here? 
+Perhaps the assertion just needs to become a warning?
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481049
