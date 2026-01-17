@@ -1,15 +1,15 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuistash: 0.7.1 -> 0.7.2
-Date: Sat, 17 Jan 2026 21:15:50 +0000
-Message-ID: <480967.c3764351309@nixpkgs.nixlore.dev>
-In-Reply-To: <480967@nixpkgs.nixlore.dev>
-References: <480967@nixpkgs.nixlore.dev>
+Subject: Re: nixos/prometheus-varnish-exporter: Prometheus Varnish Exporter is using old `services.varnish.stateDir` option
+Date: Sat, 17 Jan 2026 21:17:04 +0000
+Message-ID: <480575.c3764352327@nixpkgs.nixlore.dev>
+In-Reply-To: <480575@nixpkgs.nixlore.dev>
+References: <480575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480967#issuecomment-3764351309
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480575#issuecomment-3764352327
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I've opened #481149 to fix this. Please let me know if this patch is not adequate for your needs. I have *not* added any NixOS tests for this, so regressions are possible.
