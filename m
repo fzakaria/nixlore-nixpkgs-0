@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] franz: Add `pipewire` and `libpulseaudio` as dependencies for Franz
-Date: Wed, 14 Jan 2026 14:54:14 +0000
-Message-ID: <429210.merged.1768402454@nixpkgs.nixlore.dev>
-In-Reply-To: <429210@nixpkgs.nixlore.dev>
-References: <429210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vuls: init
+Date: Sat, 17 Jan 2026 08:25:19 +0000
+Message-ID: <429283.closed.1768638319@nixpkgs.nixlore.dev>
+In-Reply-To: <429283@nixpkgs.nixlore.dev>
+References: <429283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429283
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0fe47dac40f1ed5fb070d46e084434432757595.
+Closed without merging.
