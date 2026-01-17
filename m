@@ -1,15 +1,48 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncps: fails, db migration path since v0.5.2 -> v0.6.0 (PR #477912)
-Date: Sat, 17 Jan 2026 10:08:08 +0000
-Message-ID: <480598.closed.1768644488@nixpkgs.nixlore.dev>
-In-Reply-To: <480598@nixpkgs.nixlore.dev>
-References: <480598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.21.0 -> 3.22.0
+Date: Sat, 17 Jan 2026 10:08:18 +0000
+Message-ID: <480971.c3762983229@nixpkgs.nixlore.dev>
+In-Reply-To: <480971@nixpkgs.nixlore.dev>
+References: <480971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480598
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480971#issuecomment-3762983229
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480971`
+Commit: `75dc763daf250a6b234f936b5fcc5ae9a605ffd7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bacon
