@@ -1,30 +1,34 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FreeRDP has a heap-buffer-overflow in ndr_read_uint8Array
-Date: Sat, 17 Jan 2026 15:52:16 +0000
-Message-ID: <481064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-style-search: init at 1.1.2
+Date: Sat, 17 Jan 2026 15:53:20 +0000
+Message-ID: <481063.r3674237048@nixpkgs.nixlore.dev>
+In-Reply-To: <481063@nixpkgs.nixlore.dev>
+References: <481063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481064
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481063#pullrequestreview-3674237048
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-22853](https://nvd.nist.gov/vuln/detail/CVE-2026-22853)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0022)
-- affected package maintainers: cc @peterhoeg
+## Pull request overview
 
-## Description
+This PR adds the `nix-style-search` package to nixpkgs, a TUI (Terminal User Interface) for searching nixpkgs with style. The package is written in Go and built using the standard buildGoModule approach.
 
-FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to 3.20.1, RDPEAR’s NDR array reader does not perform bounds checking on the on‑wire element count and can write past the heap buffer allocated from hints, causing a heap buffer overflow in ndr_read_uint8Array. This vulnerability is fixed in 3.20.1.
+**Changes:**
+- Added new Go package `nix-style-search` at version 1.1.2
+- Added maintainer `snowflake-hd` to the maintainer list
 
-Affected packages
-- `freerdp` (3.15.0@nixos-25.05, 3.17.2@nixos-unstable)
+### Reviewed changes
 
-## Additional comment
-```
-Upstream advisory: https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-47v9-p4gp-w5ch
-```
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/ni/nix-style-search/package.nix | New package definition for nix-style-search TUI application |
+| maintainers/maintainer-list.nix | Added snowflake-hd as a new package maintainer |
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/481064
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
