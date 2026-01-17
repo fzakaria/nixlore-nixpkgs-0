@@ -1,59 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bacon: 3.21.0 -> 3.22.0
-Date: Sat, 17 Jan 2026 09:55:38 +0000
-Message-ID: <480971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bacon: 3.21.0 -> 3.22.0
+Date: Sat, 17 Jan 2026 09:55:39 +0000
+Message-ID: <480971.patch.75dc763daf25@nixpkgs.nixlore.dev>
+In-Reply-To: <480971@nixpkgs.nixlore.dev>
+References: <480971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480971/commits/75dc763daf250a6b234f936b5fcc5ae9a605ffd7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/Canop/bacon/compare/v3.21.0...v3.22.0
+
 Changelog: https://github.com/Canop/bacon/blob/v3.22.0/CHANGELOG.md
-
-cc @FlorianFranzen @matthiasbeyer
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/bacon/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480971
-base-commit: 888361fe406902d87b1072f4a57ceb80982619d0
+diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+index 2ddc6b447ba9..a23065eecdc3 100644
+--- a/pkgs/by-name/ba/bacon/package.nix
++++ b/pkgs/by-name/ba/bacon/package.nix
+@@ -27,16 +27,16 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bacon";
+-  version = "3.21.0";
++  version = "3.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "bacon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mgSFnSnghJvaOrgg1AICNRUGNSrNijL9caDyN8kj8Dw=";
++    hash = "sha256-eHMpzFKweKGI0REPudyy4veFTXDZc+AX626ylSN2yvU=";
+   };
+ 
+-  cargoHash = "sha256-aSLaPirkszoGnAyt9U0LsKXL2IuR6nSInb/KQBVQ69k=";
++  cargoHash = "sha256-nUO9xVQ51dNWB5fxDZBLlzOWNE5HDAh6xYa5OdBPr4M=";
+ 
+   buildFeatures = lib.optionals withSound [
+     "sound"
+@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Background rust code checker";
+     mainProgram = "bacon";
+     homepage = "https://github.com/Canop/bacon";
+-    changelog = "https://github.com/Canop/bacon/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/Canop/bacon/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+       FlorianFranzen
