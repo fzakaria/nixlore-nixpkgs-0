@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waywall: 0.2025.12.30 -> 0.2026.01.11
-Date: Sat, 17 Jan 2026 15:30:51 +0000
-Message-ID: <480998.c3764020998@nixpkgs.nixlore.dev>
-In-Reply-To: <480998@nixpkgs.nixlore.dev>
-References: <480998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.300.3 -> 0.300.4
+Date: Sat, 17 Jan 2026 15:33:00 +0000
+Message-ID: <481054.merged.1768663980@nixpkgs.nixlore.dev>
+In-Reply-To: <481054@nixpkgs.nixlore.dev>
+References: <481054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480998#issuecomment-3764020998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481054
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uku3lig wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: uku3lig is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 5604b05ceca51b7703bbf2e5cdbb966e45f8201a.
