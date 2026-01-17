@@ -1,17 +1,15 @@
-From: "nanokoala" <nanokoala@users.noreply.github.com>
+From: "abdelq" <abdelq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Sat, 17 Jan 2026 00:40:53 +0000
-Message-ID: <442904.r3673275692@nixpkgs.nixlore.dev>
-In-Reply-To: <442904@nixpkgs.nixlore.dev>
-References: <442904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Supporting containers in GitHub runners
+Date: Sat, 17 Jan 2026 16:54:20 +0000
+Message-ID: <442946.closed.1768668860@nixpkgs.nixlore.dev>
+In-Reply-To: <442946@nixpkgs.nixlore.dev>
+References: <442946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#pullrequestreview-3673275692
-X-GitHub-Login: nanokoala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442946
+X-GitHub-Login: abdelq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nanokoala <nanokoala@users.noreply.github.com>
+Closed without merging.
