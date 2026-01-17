@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 2.0.2 -> 2.0.4
-Date: Sat, 17 Jan 2026 16:50:20 +0000
-Message-ID: <480585.c3764098204@nixpkgs.nixlore.dev>
-In-Reply-To: <480585@nixpkgs.nixlore.dev>
-References: <480585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ansible-pylibssh: remove unnecessary patching
+Date: Sat, 17 Jan 2026 16:52:06 +0000
+Message-ID: <480782.merged.1768668726@nixpkgs.nixlore.dev>
+In-Reply-To: <480782@nixpkgs.nixlore.dev>
+References: <480782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480585#issuecomment-3764098204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480782
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481089
+Merged into master as fc48acbf853500d10ec7639443b3b2d24ad89a07.
