@@ -1,43 +1,42 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/65] python3Packages.pg8000: remove superfluous pythonOlder
-Date: Sat, 17 Jan 2026 15:55:54 +0000
-Message-ID: <481065.patch.1a78346a18ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/65] python3Packages.pipdate: remove superfluous pythonOlder
+Date: Sat, 17 Jan 2026 15:55:55 +0000
+Message-ID: <481065.patch.c4c7dfeb3054@nixpkgs.nixlore.dev>
 In-Reply-To: <481065@nixpkgs.nixlore.dev>
 References: <481065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/1a78346a18ad221636b485cfa14be9797a562459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481065/commits/c4c7dfeb3054413656bd795938d8c0d94c500b9d
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pg8000/default.nix | 5 +----
+ pkgs/development/python-modules/pipdate/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index d56bffbf8239..61347f3b20ac 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -2,10 +2,8 @@
-   lib,
+diff --git a/pkgs/development/python-modules/pipdate/default.nix b/pkgs/development/python-modules/pipdate/default.nix
+index 3e9cd16b4b7c..313b63fcca83 100644
+--- a/pkgs/development/python-modules/pipdate/default.nix
++++ b/pkgs/development/python-modules/pipdate/default.nix
+@@ -3,9 +3,7 @@
+   appdirs,
    buildPythonPackage,
    fetchPypi,
 -  importlib-metadata,
-   passlib,
-   python-dateutil,
+   packaging,
 -  pythonOlder,
-   scramp,
-   hatchling,
-   versioningit,
+   requests,
+   rich,
+   setuptools,
 @@ -30,8 +28,7 @@ buildPythonPackage rec {
-     passlib
-     python-dateutil
-     scramp
+     requests
+     rich
+     setuptools
 -  ]
 -  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
 +  ];
  
-   # Tests require a running PostgreSQL instance
+   # Tests require network access and pythonImportsCheck requires configuration file
    doCheck = false;
