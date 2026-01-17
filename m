@@ -1,57 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kguiaddons: fix kdeconnect clipboard crash
-Date: Sat, 17 Jan 2026 13:51:21 +0000
-Message-ID: <481035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kguiaddons: fix kdeconnect clipboard crash
+Date: Sat, 17 Jan 2026 13:51:22 +0000
+Message-ID: <481035.patch.faba2c2510c3@nixpkgs.nixlore.dev>
+In-Reply-To: <481035@nixpkgs.nixlore.dev>
+References: <481035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481035/commits/faba2c2510c33b27bc5ba2baab50e310ca0fa543
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump kguiaddons to fix a crash when kdeconnect messes around with the clipboard.
-
-## Things done
-
-I have verified that kdeconnect is no longer crashing.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/kde/generated/sources/frameworks.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481035
-base-commit: 6706597589e8c23bd246c2deae4e4aca5bffe361
+diff --git a/pkgs/kde/generated/sources/frameworks.json b/pkgs/kde/generated/sources/frameworks.json
+index 9662006aaaf3..1b11d8a02ba0 100644
+--- a/pkgs/kde/generated/sources/frameworks.json
++++ b/pkgs/kde/generated/sources/frameworks.json
+@@ -145,9 +145,9 @@
+     "hash": "sha256-My4749CsKuyOeGQZweh1obM66EuKraMoNjnezMb/1Ng="
+   },
+   "kguiaddons": {
+-    "version": "6.22.0",
+-    "url": "mirror://kde/stable/frameworks/6.22/kguiaddons-6.22.0.tar.xz",
+-    "hash": "sha256-t2Urzr6/yMH9ook8Gu/0E2xYbud//G5YnjY08OVTnu8="
++    "version": "6.22.1",
++    "url": "mirror://kde/stable/frameworks/6.22/kguiaddons-6.22.1.tar.xz",
++    "hash": "sha256-o/WWMtdY753x2uPqQ8it9GFT+aN+Awk48TX6n5gW1bk="
+   },
+   "kholidays": {
+     "version": "6.22.0",
