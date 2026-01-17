@@ -1,57 +1,73 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/drupal: add support for custom pnames
-Date: Sat, 17 Jan 2026 20:02:01 +0000
-Message-ID: <481136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/drupal: add support for custom pnames
+Date: Sat, 17 Jan 2026 20:02:02 +0000
+Message-ID: <481136.patch.8ad47e54a4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <481136@nixpkgs.nixlore.dev>
+References: <481136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481136/commits/8ad47e54a4c9700b06710863d42bfe26988ce7ab
 X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes a bug and enables users to define their own Drupal package with a custom `pname` attribute. In particular, it updates some path names of the derivation that results from `buildComposerProject2`.
-
-When using `buildComposerProject2`, the package gets built at `$out/share/php/<pname>` where `<pname>` is the project's `pname` attribute. The changes here allow that name to be dynamic, without breaking the standard nixpkgs build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/drupal.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481136
-base-commit: 4362fac6703cc0b33156ccb321aa10fce4b4d893
+diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
+index 15bc426037ef..91ab0b773a17 100644
+--- a/nixos/modules/services/web-apps/drupal.nix
++++ b/nixos/modules/services/web-apps/drupal.nix
+@@ -51,10 +51,10 @@ let
+       '';
+ 
+       postInstall = ''
+-        ln -s ${cfg.filesDir} $out/share/php/drupal/sites/default/files
+-        ln -s ${cfg.stateDir}/sites/default/settings.php $out/share/php/drupal/sites/default/settings.php
+-        ln -s ${cfg.modulesDir} $out/share/php/drupal/modules
+-        ln -s ${cfg.themesDir} $out/share/php/drupal/themes
++        ln -s ${cfg.filesDir} $out/share/php/${cfg.package.pname}/sites/default/files
++        ln -s ${cfg.stateDir}/sites/default/settings.php $out/share/php/${cfg.package.pname}/sites/default/settings.php
++        ln -s ${cfg.modulesDir} $out/share/php/${cfg.package.pname}/modules
++        ln -s ${cfg.themesDir} $out/share/php/${cfg.package.pname}/themes
+       '';
+     });
+ 
+@@ -387,7 +387,7 @@ in
+ 
+                 if [ ! -d "${cfg.stateDir}/sites" ]; then
+                   echo "Preparing sites directory..."
+-                  cp -r "${cfg.package}/share/php/drupal/sites" "${cfg.stateDir}"
++                  cp -r "${cfg.package}/share/php/${cfg.package.pname}/sites" "${cfg.stateDir}"
+                 fi
+ 
+                 if [ ! -d "${cfg.filesDir}" ]; then
+@@ -397,7 +397,7 @@ in
+                 fi
+ 
+                 settings_file="${cfg.stateDir}/sites/default/settings.php"
+-                default_settings="${cfg.package}/share/php/drupal/sites/default/default.settings.php"
++                default_settings="${cfg.package}/share/php/${cfg.package.pname}/sites/default/default.settings.php"
+ 
+                 if [ ! -f "$settings_file" ]; then
+                   echo "Preparing settings.php for ${hostName}..."
+@@ -434,7 +434,7 @@ in
+         enable = true;
+         virtualHosts = mapAttrs (hostName: cfg: {
+           serverName = mkDefault hostName;
+-          root = "${pkg hostName cfg}/share/php/drupal";
++          root = "${pkg hostName cfg}/share/php/${cfg.package.pname}";
+           extraConfig = ''
+             index index.php;
+           '';
+@@ -535,7 +535,7 @@ in
+           hostName: cfg:
+           (nameValuePair hostName {
+             extraConfig = ''
+-              root * ${pkg hostName cfg}/share/php/drupal
++              root * ${pkg hostName cfg}/share/php/${cfg.package.pname}
+               file_server
+ 
+               encode zstd gzip
