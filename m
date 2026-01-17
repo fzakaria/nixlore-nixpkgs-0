@@ -1,27 +1,15 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo-cli: 0.3.0 -> 0.4.0
-Date: Sat, 17 Jan 2026 15:11:36 +0000
-Message-ID: <481050.c3763989019@nixpkgs.nixlore.dev>
-In-Reply-To: <481050@nixpkgs.nixlore.dev>
-References: <481050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.42-47 -> 2.42-50, fixes CVE-2026-0915, CVE-2026-0861
+Date: Sat, 17 Jan 2026 15:13:40 +0000
+Message-ID: <480822.merged.1768662820@nixpkgs.nixlore.dev>
+In-Reply-To: <480822@nixpkgs.nixlore.dev>
+References: <480822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481050#issuecomment-3763989019
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480822
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481050`
-Commit: `cd2625f9f2f915a664a1fc37d7e7c6024a5aa727`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- forgejo-cli
+Merged into staging as 9a81b2ace63dfac99bb381b404e901a57968835e.
