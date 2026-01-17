@@ -1,52 +1,53 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] navidrome: 0.58.5 -> 0.59.0
-Date: Sat, 17 Jan 2026 02:03:56 +0000
-Message-ID: <480879.patch.ea5ee9ef212e@nixpkgs.nixlore.dev>
-In-Reply-To: <480879@nixpkgs.nixlore.dev>
-References: <480879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgmatic: 2.0.13 -> 2.1.0
+Date: Sat, 17 Jan 2026 02:12:26 +0000
+Message-ID: <480880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480879/commits/ea5ee9ef212e6e748589efc765d1fea0beace155
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480880
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/navidrome/navidrome/releases/tag/v0.59.0
-(cherry picked from commit bba6fa435f90b2e28812197e71155953a1694b58)
----
- pkgs/by-name/na/navidrome/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index 80f8de22b211..d1529a52d775 100644
---- a/pkgs/by-name/na/navidrome/package.nix
-+++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -19,23 +19,23 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "navidrome";
--  version = "0.58.5";
-+  version = "0.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bb6Ak8coEhN4ny79WgZ4DqzjqLbCr1FW/a3w2gfls2M=";
-+    hash = "sha256-YXyNnjaLgu4FXvgsbbzCOZRIuN96h+KDrXmJe1607JI=";
-   };
- 
--  vendorHash = "sha256-axtXNcduTCmi08kjmGCCgokvHR+uIdpZtnLCSFUIoM4=";
-+  vendorHash = "sha256-FFtTQuXb5GYxZmUiNjZNO6K8QYF0TLH4JU2JmAzZhqQ=";
- 
-   npmRoot = "ui";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/ui";
--    hash = "sha256-X6H3laLaWsI0aqFKIE7IDdWqYuTScI7gcRbcB4wPsKA=";
-+    hash = "sha256-RTye1ZbxLqfkZUvV0NLN7wcRnri3sC5Lfi8RXVG1bLM=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/480880
+base-commit: 13e993d192d31da04704befee540609497cb6809
