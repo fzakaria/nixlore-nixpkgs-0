@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2026-01-16
-Date: Sat, 17 Jan 2026 15:01:40 +0000
-Message-ID: <480746.c3763973329@nixpkgs.nixlore.dev>
-In-Reply-To: <480746@nixpkgs.nixlore.dev>
-References: <480746@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_opencloud_3.7.0_=E2=86=92_4.1.0?=
+Date: Sat, 17 Jan 2026 15:02:40 +0000
+Message-ID: <480792.c3763975339@nixpkgs.nixlore.dev>
+In-Reply-To: <480792@nixpkgs.nixlore.dev>
+References: <480792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480746#issuecomment-3763973329
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480792#issuecomment-3763975339
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm sorry didn't see it used and tried to just remove it. Visiting family atm @GaetanLepage are you able to push a change for me ? Otherwise I can do it later today
+Not certain, but yes, probably better to not backport the breaking change. (The next stable will be in May, so it will be called 26.05.)
 
-Sure, done!
+If your sense is that there are substantial security issues, I would @ NixOS/security to give advice on whether to backport or mark stable as vulnerable. (Alternatively, if it is possible to backport only the non-breaking security fixes as patches, that would work too.)
