@@ -1,13 +1,13 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 2.2.0 -> 3.0.0
-Date: Sat, 17 Jan 2026 16:21:55 +0000
-Message-ID: <480637.c3764074597@nixpkgs.nixlore.dev>
-In-Reply-To: <480637@nixpkgs.nixlore.dev>
-References: <480637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-{devedition,beta}-unwrapped: 147.0b9 -> 148.0b3
+Date: Sat, 17 Jan 2026 16:22:53 +0000
+Message-ID: <480814.c3764075359@nixpkgs.nixlore.dev>
+In-Reply-To: <480814@nixpkgs.nixlore.dev>
+References: <480814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480637#issuecomment-3764074597
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480814#issuecomment-3764075359
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,49 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 480637`
-Commit: `e5e5ff045d52d071f0ea6fb73459bc127b79f846`
+Command: `nixpkgs-review pr 480814`
+Commit: `dd7da344f8e927e961b6772b7562d1aefc086505`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 6 packages built:
 
-- cadical
-- cadical.dev
-- cadical.lib
-- cadical_2
-- cadical_2.dev
-- cadical_2.lib
-- lean4
-- stp (python313Packages.stp)
-- stp.dev (python313Packages.stp.dev)
-- python314Packages.stp
-- python314Packages.stp.dev
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.symbols
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.symbols
