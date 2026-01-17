@@ -1,73 +1,203 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbox-menu: migrate to pkgs/by-name
-Date: Sat, 17 Jan 2026 16:37:43 +0000
-Message-ID: <481086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbox-menu: migrate to pkgs/by-name
+Date: Sat, 17 Jan 2026 16:37:44 +0000
+Message-ID: <481086.patch.4cac24df2a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <481086@nixpkgs.nixlore.dev>
+References: <481086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481086/commits/4cac24df2a0cf5492593f5a3b7dc711c047db9b6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `openbox-menu` to use the new `by-name` directory structure and updates its build environment for consistency and maintainability. The most important changes are:
+This moves openbox-menu to the by-name directory structure:
 
-**Migration and Refactoring:**
+  pkgs/applications/misc/openbox-menu → pkgs/by-name/op/openbox-menu
 
-* The `openbox-menu` package has been moved from `pkgs/applications/misc/openbox-menu/default.nix` to `pkgs/by-name/op/openbox-menu/package.nix`, aligning it with the by-name packaging convention.
+Changes included in this migration:
 
-**Build Environment Updates:**
-
-* The build environment is switched from `stdenv` to `gccStdenv` throughout the package definition, including all relevant references such as `postPatch` and `makeFlags`. This ensures the package consistently uses the GCC toolchain.
-
-* The derivation is updated to use the lambda form (`gccStdenv.mkDerivation (finalAttrs: { ... })`) instead of the legacy `rec` form, improving modern Nix code style.
-
-**Hash and URL Standardization:**
-
-* The `src` attribute now uses the `finalAttrs.version` variable for the URL and updates the hash to the new format, ensuring reproducibility and correctness.
-
-**Package Set Integration:**
-
-* The reference to `openbox-menu` is removed from `pkgs/top-level/all-packages.nix`, as the package is now managed via the by-name mechanism.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- switch from stdenv.mkDerivation to gccStdenv.mkDerivation
+  (matching the previous override in all-packages.nix)
+- update to finalAttrs style
+- convert sha256 to hash = "sha256-…"
+- update references from stdenv.* to gccStdenv.*
+- remove the old all-packages.nix entry
 ---
+ .../misc/openbox-menu/000-enable-svg.patch    | 11 ----
+ .../misc/openbox-menu/default.nix             | 52 -------------------
+ .../op/openbox-menu/000-enable-svg.patch      | 11 ++++
+ pkgs/by-name/op/openbox-menu/package.nix      | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 5 files changed, 63 insertions(+), 67 deletions(-)
+ delete mode 100644 pkgs/applications/misc/openbox-menu/000-enable-svg.patch
+ delete mode 100644 pkgs/applications/misc/openbox-menu/default.nix
+ create mode 100644 pkgs/by-name/op/openbox-menu/000-enable-svg.patch
+ create mode 100644 pkgs/by-name/op/openbox-menu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481086
-base-commit: 60eb004cf86e0618c587162954278d6866cfa50f
+diff --git a/pkgs/applications/misc/openbox-menu/000-enable-svg.patch b/pkgs/applications/misc/openbox-menu/000-enable-svg.patch
+deleted file mode 100644
+index dd6710f5cfc9..000000000000
+--- a/pkgs/applications/misc/openbox-menu/000-enable-svg.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/Makefile.old	2013-12-11 06:39:44.397358610 +0100
+-+++ b/Makefile	2013-12-11 06:39:51.082275037 +0100
+-@@ -7,7 +7,7 @@
+- CFLAGS+=-DWITH_ICONS
+- # Uncomment this line if Openbox can display SVG icons 
+- # Check SVG support with '$ ldd /usr/bin/openbox | grep svg', librsvg must appear..
+--# CFLAGS+=-DWITH_SVG
+-+CFLAGS+=-DWITH_SVG
+- 
+- prefix= /usr/local
+- DESTDIR ?= $(prefix)
+diff --git a/pkgs/applications/misc/openbox-menu/default.nix b/pkgs/applications/misc/openbox-menu/default.nix
+deleted file mode 100644
+index d55359b66401..000000000000
+--- a/pkgs/applications/misc/openbox-menu/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  glib,
+-  gtk2,
+-  menu-cache,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "openbox-menu";
+-  version = "0.8.0";
+-
+-  src = fetchurl {
+-    url = "https://bitbucket.org/fabriceT/openbox-menu/downloads/${pname}-${version}.tar.bz2";
+-    sha256 = "1hi4b6mq97y6ajq4hhsikbkk23aha7ikaahm92djw48mgj2f1w8l";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    glib
+-    gtk2
+-    menu-cache
+-  ];
+-
+-  # Enables SVG support by uncommenting the Makefile
+-  patches = [ ./000-enable-svg.patch ];
+-
+-  # The strip options are not recognized by Darwin.
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    sed -i -e '/strip -s/d' Makefile
+-  '';
+-
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+-
+-  installFlags = [ "prefix=${placeholder "out"}" ];
+-
+-  meta = {
+-    homepage = "http://fabrice.thiroux.free.fr/openbox-menu_en.html";
+-    description = "Dynamic XDG menu generator for Openbox";
+-    longDescription = ''
+-      Openbox-menu is a pipemenu for Openbox window manager. It provides a
+-      dynamic menu listing installed applications. Most of the work is done by
+-      the LXDE library menu-cache.
+-    '';
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = [ lib.maintainers.romildo ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "openbox-menu";
+-  };
+-}
+diff --git a/pkgs/by-name/op/openbox-menu/000-enable-svg.patch b/pkgs/by-name/op/openbox-menu/000-enable-svg.patch
+new file mode 100644
+index 000000000000..dd6710f5cfc9
+--- /dev/null
++++ b/pkgs/by-name/op/openbox-menu/000-enable-svg.patch
+@@ -0,0 +1,11 @@
++--- a/Makefile.old	2013-12-11 06:39:44.397358610 +0100
+++++ b/Makefile	2013-12-11 06:39:51.082275037 +0100
++@@ -7,7 +7,7 @@
++ CFLAGS+=-DWITH_ICONS
++ # Uncomment this line if Openbox can display SVG icons 
++ # Check SVG support with '$ ldd /usr/bin/openbox | grep svg', librsvg must appear..
++-# CFLAGS+=-DWITH_SVG
+++CFLAGS+=-DWITH_SVG
++ 
++ prefix= /usr/local
++ DESTDIR ?= $(prefix)
+diff --git a/pkgs/by-name/op/openbox-menu/package.nix b/pkgs/by-name/op/openbox-menu/package.nix
+new file mode 100644
+index 000000000000..cb2995c4146b
+--- /dev/null
++++ b/pkgs/by-name/op/openbox-menu/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  gccStdenv,
++  fetchurl,
++  pkg-config,
++  glib,
++  gtk2,
++  menu-cache,
++}:
++
++gccStdenv.mkDerivation (finalAttrs: {
++  pname = "openbox-menu";
++  version = "0.8.0";
++
++  src = fetchurl {
++    url = "https://bitbucket.org/fabriceT/openbox-menu/downloads/openbox-menu-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-FPHghHwVES6bSBUqNeNRUA0x55pRQ0iwVMafhKtZJMI=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    glib
++    gtk2
++    menu-cache
++  ];
++
++  # Enables SVG support by uncommenting the Makefile
++  patches = [ ./000-enable-svg.patch ];
++
++  # The strip options are not recognized by Darwin.
++  postPatch = lib.optionalString gccStdenv.hostPlatform.isDarwin ''
++    sed -i -e '/strip -s/d' Makefile
++  '';
++
++  makeFlags = [ "CC=${gccStdenv.cc.targetPrefix}cc" ];
++
++  installFlags = [ "prefix=${placeholder "out"}" ];
++
++  meta = {
++    homepage = "http://fabrice.thiroux.free.fr/openbox-menu_en.html";
++    description = "Dynamic XDG menu generator for Openbox";
++    longDescription = ''
++      Openbox-menu is a pipemenu for Openbox window manager. It provides a
++      dynamic menu listing installed applications. Most of the work is done by
++      the LXDE library menu-cache.
++    '';
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.romildo ];
++    platforms = lib.platforms.unix;
++    mainProgram = "openbox-menu";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 566cb5480b7c..52daaab4b810 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11290,10 +11290,6 @@ with pkgs;
+ 
+   openambit = qt5.callPackage ../applications/misc/openambit { };
+ 
+-  openbox-menu = callPackage ../applications/misc/openbox-menu {
+-    stdenv = gccStdenv;
+-  };
+-
+   openbrf = libsForQt5.callPackage ../applications/misc/openbrf { };
+ 
+   opencpn = callPackage ../applications/misc/opencpn {
