@@ -1,42 +1,19 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mistralai: 1.10.0 -> 1.10.1
-Date: Sat, 17 Jan 2026 00:10:54 +0000
-Message-ID: <480854.c3762286472@nixpkgs.nixlore.dev>
-In-Reply-To: <480854@nixpkgs.nixlore.dev>
-References: <480854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add disable-hooks and enable-hooks options
+Date: Sat, 17 Jan 2026 00:12:14 +0000
+Message-ID: <480839.r3673214784@nixpkgs.nixlore.dev>
+In-Reply-To: <480839@nixpkgs.nixlore.dev>
+References: <480839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480854#issuecomment-3762286472
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480839#pullrequestreview-3673214784
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Have not tested, but looks clean to me.
 
-Command: `nixpkgs-review pr 480854`
-Commit: `56847422a14d4651577300b77cf36a8ac95c220f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.mistralai
-- python313Packages.mistralai.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-- python314Packages.mistralai
-- python314Packages.mistralai.dist
-- vllm
-- vllm.dist
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
