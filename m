@@ -1,19 +1,28 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
-Date: Fri, 16 Jan 2026 16:16:49 +0000
-Message-ID: <471712.c3760798541@nixpkgs.nixlore.dev>
-In-Reply-To: <471712@nixpkgs.nixlore.dev>
-References: <471712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websurfx: init module
+Date: Sat, 17 Jan 2026 14:21:47 +0000
+Message-ID: <471684.rc2701178999@nixpkgs.nixlore.dev>
+In-Reply-To: <471684.rc2698658501@nixpkgs.nixlore.dev>
+References: <471684@nixpkgs.nixlore.dev> <471684.rc2698658501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3760798541
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#discussion_r2701178999
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The commit message and PR name should match the version: `librelane: init at 3.0.0.dev47-unstable-2026-01-12`
-> 
-> Done.
+> diff --git a/nixos/modules/services/web-apps/websurfx.nix b/nixos/modules/services/web-apps/websurfx.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +      Wikipedia = true;
+> +      Yahoo = false;
+> +    };
+> +    proxy = null;
+> +  };
+> +in
+> +{
+> +  config = lib.mkIf cfg.enable {
 
-I changed to librelane: init at 3.0.0.dev47-unstable-2026-01-16, since the patch from today was added.
+I've created an nginx option that handles this internally, without the need of opening a firewall port.
+What do you think?
