@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.oelint-parser: 8.7.0 -> 8.7.2
-Date: Sat, 17 Jan 2026 11:38:03 +0000
-Message-ID: <480911.merged.1768649883@nixpkgs.nixlore.dev>
-In-Reply-To: <480911@nixpkgs.nixlore.dev>
-References: <480911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix rec-set-dynamic-attrs
+Date: Sat, 17 Jan 2026 11:38:35 +0000
+Message-ID: <480803.merged.1768649915@nixpkgs.nixlore.dev>
+In-Reply-To: <480803@nixpkgs.nixlore.dev>
+References: <480803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480911
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480803
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 778abefa7da45405cb421ee72d3e9e092dc40c2a.
+Merged into release-25.05 as 3e3f3c7f9977dc123c23ee21e8085ed63daf8c37.
