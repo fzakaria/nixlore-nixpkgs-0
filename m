@@ -1,55 +1,30 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/facter/graphics/amd: amd gpu uses amdgpu instead of modesetting
-Date: Sat, 17 Jan 2026 12:31:47 +0000
-Message-ID: <481010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/facter/graphics/amd: amd gpu uses amdgpu instead of modesetting
+Date: Sat, 17 Jan 2026 12:31:48 +0000
+Message-ID: <481010.patch.400f21a3620a@nixpkgs.nixlore.dev>
+In-Reply-To: <481010@nixpkgs.nixlore.dev>
+References: <481010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481010/commits/400f21a3620a5ecd4fd2a7f0835500c87686b2e9
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/hardware/facter/graphics/amd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481010
-base-commit: 61412055423a205df43e19eb72b0039ac49c1f9c
+diff --git a/nixos/modules/hardware/facter/graphics/amd.nix b/nixos/modules/hardware/facter/graphics/amd.nix
+index b2ec114677a0..8942151a5c1b 100644
+--- a/nixos/modules/hardware/facter/graphics/amd.nix
++++ b/nixos/modules/hardware/facter/graphics/amd.nix
+@@ -13,6 +13,6 @@ in
+     };
+   };
+   config = lib.mkIf (config.hardware.facter.reportPath != null && cfg.enable) {
+-    services.xserver.videoDrivers = [ "modesetting" ];
++    services.xserver.videoDrivers = [ "amdgpu" ];
+   };
+ }
