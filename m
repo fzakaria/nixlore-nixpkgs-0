@@ -1,53 +1,41 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.regex: 2026.1.15 -> 2026.2.19
-Date: Sat, 17 Jan 2026 16:36:40 +0000
-Message-ID: <481084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.regex: 2026.1.15 -> 2026.2.19
+Date: Sat, 17 Jan 2026 16:36:41 +0000
+Message-ID: <481084.patch.67385a9bd254@nixpkgs.nixlore.dev>
+In-Reply-To: <481084@nixpkgs.nixlore.dev>
+References: <481084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481084/commits/67385a9bd254f128a46dcc9ca8c50fe0c2126444
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/mrabarnett/mrab-regex/compare/2026.1.15...2026.2.19
 ---
+ pkgs/development/python-modules/regex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481084
-base-commit: 458a0cd1cc1405bc0266ad1cff6d26079f59a14a
+diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
+index 9a7e1bbf8cdd..86952f3124cc 100644
+--- a/pkgs/development/python-modules/regex/default.nix
++++ b/pkgs/development/python-modules/regex/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  version = "2026.1.15";
++  version = "2026.2.19";
+ in
+ buildPythonPackage {
+   pname = "regex";
+@@ -18,7 +18,7 @@ buildPythonPackage {
+     owner = "mrabarnett";
+     repo = "mrab-regex";
+     tag = version;
+-    hash = "sha256-siSyt5maiAjeU4LjOLUo82ubsjtNCeRbdwgYu2DdwBE=";
++    hash = "sha256-/Uqq/Z1fwn6TKQ6UfYfOUJ6t7njSZyxTAb1lEXPg5f8=";
+   };
+ 
+   build-system = [ setuptools ];
