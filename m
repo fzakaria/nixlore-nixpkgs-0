@@ -1,48 +1,47 @@
-From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kimai: (re-)enable Composer plugins and asset install; fix running Kimai
-Date: Sat, 17 Jan 2026 18:03:24 +0000
-Message-ID: <481106.patch.fb03911709e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kimai: 2.44.0 -> 2.46.0
+Date: Sat, 17 Jan 2026 18:03:25 +0000
+Message-ID: <481106.patch.c35f0b868855@nixpkgs.nixlore.dev>
 In-Reply-To: <481106@nixpkgs.nixlore.dev>
 References: <481106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481106/commits/fb03911709e826278f53ea622d4aae073d345445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481106/commits/c35f0b8688554fdfaf97f52f8da441ad2d68fe97
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`composerNoPlugins = false` allow plugin from Symphony, Kimai's
-dependency, to create `autoload_runtime.php`. Meanwhile, asset install
-step in `postInstall` script copies certain static assets to its final
-position.
-
-Both were disabled as part of PR 459254 [^1].
-
-[^1]: https://github.com/NixOS/nixpkgs/pull/459254 ("build-support/php:
-      improve PHP builder stability")
 ---
- pkgs/by-name/ki/kimai/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ki/kimai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index b7c2fc536a66..8e5f8cc7d2fd 100644
+index 8e5f8cc7d2fd..a9e734ac226f 100644
 --- a/pkgs/by-name/ki/kimai/package.nix
 +++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -40,6 +40,7 @@ php.buildComposerProject2 (finalAttrs: {
+@@ -7,13 +7,13 @@
  
-   vendorHash = "sha256-3/LT5HjCpnO3Sz+NshrSMTujtYka0FMyT56qmiEi2t4=";
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "kimai";
+-  version = "2.44.0";
++  version = "2.46.0";
  
-+  composerNoPlugins = false;
+   src = fetchFromGitHub {
+     owner = "kimai";
+     repo = "kimai";
+     tag = finalAttrs.version;
+-    hash = "sha256-Y2nLM4OK5FsX4e1o0mar5PizwLsqcFdnq4NISp936gE=";
++    hash = "sha256-sZjDl3nQ4i5KVnM2fLVvaQxMlE225q7EBkgFmTn+ugc=";
+   };
+ 
+   php = php.buildEnv {
+@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-3/LT5HjCpnO3Sz+NshrSMTujtYka0FMyT56qmiEi2t4=";
++  vendorHash = "sha256-FJaWNlzOIm4hJexgKI8fEmRvBfaa8nxxkg8zJeCz3SU=";
+ 
+   composerNoPlugins = false;
    postInstall = ''
-     # Make available the console utility, as Kimai doesn't list this in
-     # composer.json.
-@@ -48,7 +49,7 @@ php.buildComposerProject2 (finalAttrs: {
- 
-     # Install bundled assets. This is normally done in the `composer install`
-     # post-install script, but it's being skipped.
--    # (cd "$out"/share/php/kimai && php ./bin/console assets:install)
-+    (cd "$out"/share/php/kimai && php ./bin/console assets:install)
-   '';
- 
-   passthru.tests = {
