@@ -1,57 +1,28 @@
-From: "snowflake-hd" <david.patrick.gonska@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-style-search: init at 1.1.2
-Date: Sat, 17 Jan 2026 15:51:42 +0000
-Message-ID: <481063.patch.78dfbeb72251@nixpkgs.nixlore.dev>
-In-Reply-To: <481063@nixpkgs.nixlore.dev>
-References: <481063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.23.2 -> 0.23.3
+Date: Sat, 17 Jan 2026 15:52:11 +0000
+Message-ID: <481057.c3764045187@nixpkgs.nixlore.dev>
+In-Reply-To: <481057@nixpkgs.nixlore.dev>
+References: <481057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481063/commits/78dfbeb722518f4c959f122a5e66e87beb18a2cb
-X-GitHub-Login: snowflake-hd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481057#issuecomment-3764045187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-style-search/package.nix | 32 ++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-style-search/package.nix
+@konradmalik wants to merge this PR.
 
-diff --git a/pkgs/by-name/ni/nix-style-search/package.nix b/pkgs/by-name/ni/nix-style-search/package.nix
-new file mode 100644
-index 000000000000..615386b3978a
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-style-search/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+buildGoModule rec {
-+  pname = "nix-style-search";
-+  version = "1.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "snowflake-hd";
-+    repo = "nix-style-search";
-+    rev = "v${version}";
-+    hash = "sha256-GY1u1hdTQHiKdlbiW8OG2/Ks6Gw1DUy9jkDXmkqcPns=";
-+  };
-+
-+  vendorHash = "sha256-NICwZgVyJ9q9Eg0b7vU0QJSkyAaK+BW0fPFGZXtDkbk=";
-+
-+  subPackages = [ "cmd/nix-style-search" ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "TUI for searching nixpkgs with style";
-+    mainProgram = "nix-style-search";
-+    homepage = "https://github.com/snowflake-hd/nix-style-search";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ snowflake-hd ];
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
