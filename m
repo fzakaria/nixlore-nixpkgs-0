@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 6.14.1 -> 6.15.0
-Date: Sat, 17 Jan 2026 16:43:44 +0000
-Message-ID: <481088.patch.d51f8a6ac518@nixpkgs.nixlore.dev>
-In-Reply-To: <481088@nixpkgs.nixlore.dev>
-References: <481088@nixpkgs.nixlore.dev>
+Subject: Re: signal-dekstop: stable version non-functional with "This Version is Expired, please upgrade to use"
+Date: Sat, 17 Jan 2026 16:44:43 +0000
+Message-ID: <481074.c3764093666@nixpkgs.nixlore.dev>
+In-Reply-To: <481074@nixpkgs.nixlore.dev>
+References: <481074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481088/commits/d51f8a6ac51895da5dc6342926595e1c96c3710e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481074#issuecomment-3764093666
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 503ddceaa275..acc91c3e26ce 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "ddns-go";
--  version = "6.14.1";
-+  version = "6.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = "ddns-go";
-     rev = "v${version}";
--    hash = "sha256-c+V+EgJvElL/Ga0z6420E50c59cmjn/IlkfyeATLDFs=";
-+    hash = "sha256-NDIevPRIbRqh97IWk4lCqmjobepVMeG5QFKUJdw9Lyo=";
-   };
- 
--  vendorHash = "sha256-vpdT1apjuMvM6MmQfx1XBQtQznK7oxUjIdkgOXjUF6g=";
-+  vendorHash = "sha256-EGhZyoitQ7l0sQZbono2pKhQZJEnGrennMz453Lrbek=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+The update was merged in https://github.com/NixOS/nixpkgs/pull/478686 but it was picked up for stable only 15 minutes ago. Could you try updating to the current `nixos-25.11`?
