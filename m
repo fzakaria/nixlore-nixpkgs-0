@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/32] hspell: move to pkgs/by-name
-Date: Sat, 17 Jan 2026 00:06:21 +0000
-Message-ID: <480855.patch.ddeb59cfb615@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/32] indicator-application-gtk{2,3}: move to pkgs/by-name
+Date: Sat, 17 Jan 2026 00:06:22 +0000
+Message-ID: <480855.patch.1fa3464e1082@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/ddeb59cfb6156b1566badd85e735296bf4362c5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855/commits/1fa3464e1082ff2d7180048b83aa90e09f2eb609
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,191 +14,362 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/hs/hspell/package.nix            | 58 +++++++++++++++++++
- .../hspell/remove-shared-library-checks.patch | 12 ++++
- pkgs/development/libraries/hspell/default.nix | 58 -------------------
- .../hspell/remove-shared-library-checks.patch | 12 ----
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 70 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/by-name/hs/hspell/package.nix
- create mode 100644 pkgs/by-name/hs/hspell/remove-shared-library-checks.patch
- delete mode 100644 pkgs/development/libraries/hspell/default.nix
- delete mode 100644 pkgs/development/libraries/hspell/remove-shared-library-checks.patch
+ .../in/indicator-application-gtk2/package.nix | 73 +++++++++++++++++
+ .../in/indicator-application-gtk3/package.nix | 80 +++++++++++++++++++
+ .../libraries/indicator-application/gtk2.nix  | 73 -----------------
+ .../libraries/indicator-application/gtk3.nix  | 80 -------------------
+ pkgs/top-level/all-packages.nix               |  7 --
+ 5 files changed, 153 insertions(+), 160 deletions(-)
+ create mode 100644 pkgs/by-name/in/indicator-application-gtk2/package.nix
+ create mode 100644 pkgs/by-name/in/indicator-application-gtk3/package.nix
+ delete mode 100644 pkgs/development/libraries/indicator-application/gtk2.nix
+ delete mode 100644 pkgs/development/libraries/indicator-application/gtk3.nix
 
-diff --git a/pkgs/by-name/hs/hspell/package.nix b/pkgs/by-name/hs/hspell/package.nix
+diff --git a/pkgs/by-name/in/indicator-application-gtk2/package.nix b/pkgs/by-name/in/indicator-application-gtk2/package.nix
 new file mode 100644
-index 000000000000..d63620734862
+index 000000000000..226b1e830fd1
 --- /dev/null
-+++ b/pkgs/by-name/hs/hspell/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/in/indicator-application-gtk2/package.nix
+@@ -0,0 +1,73 @@
 +{
-+  lib,
 +  stdenv,
 +  fetchurl,
-+  perl,
-+  zlib,
-+  buildPackages,
++  lib,
++  file,
++  pkg-config,
++  autoconf,
++  glib,
++  dbus-glib,
++  json-glib,
++  gtk2,
++  libindicator-gtk2,
++  libdbusmenu-gtk2,
++  libappindicator-gtk2,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  name = "${passthru.pname}-${passthru.version}";
-+
-+  passthru = {
-+    pname = "hspell";
-+    version = "1.4";
-+  };
-+
-+  env.PERL_USE_UNSAFE_INC = "1";
++  pname = "indicator-application-gtk2";
++  version = "12.10.0.1";
 +
 +  src = fetchurl {
-+    url = "${meta.homepage}${name}.tar.gz";
-+    hash = "sha256-cxD11YdA0h1tIVwReWWGAu99qXqBa8FJfIdkvpeqvqM=";
++    url = "${meta.homepage}/indicator-application-gtk2/i-a-${version}/+download/indicator-application-${version}.tar.gz";
++    sha256 = "1xqsb6c1pwawabw854f7aybjrgyhc2r1316i9lyjspci51zk5m7v";
 +  };
 +
-+  patches = [ ./remove-shared-library-checks.patch ];
-+  postPatch = "patchShebangs .";
-+  preBuild = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    make CC='${buildPackages.stdenv.cc}/bin/cc -I${lib.getDev buildPackages.zlib}/include -L${buildPackages.zlib}/lib' find_sizes
-+    mv find_sizes find_sizes_build
-+    make clean
-+
-+    substituteInPlace Makefile --replace "./find_sizes" "./find_sizes_build"
-+    substituteInPlace Makefile --replace "ar cr" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar cr"
-+    substituteInPlace Makefile --replace "ranlib" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
-+    substituteInPlace Makefile --replace "STRIP=strip" "STRIP=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
-+  '';
-+  postInstall = ''
-+    patchShebangs --update $out/bin/multispell
-+  '';
 +  nativeBuildInputs = [
-+    perl
-+    zlib
-+  ];
-+  buildInputs = [
-+    perl
-+    zlib
++    pkg-config
++    autoconf
++    dbus-glib # dbus-binding-tool
 +  ];
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  buildInputs = [
++    glib
++    dbus-glib
++    json-glib
++    gtk2
++    libindicator-gtk2
++    libdbusmenu-gtk2
++    libappindicator-gtk2
++  ];
++
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace 'DBUSSERVICEDIR=`$PKG_CONFIG --variable=session_bus_services_dir dbus-1`' \
++                "DBUSSERVICEDIR=$out/share/dbus-1/services"
++    autoconf
++    for f in {configure,ltmain.sh,m4/libtool.m4}; do
++      substituteInPlace $f \
++        --replace /usr/bin/file ${file}/bin/file
++    done
++    substituteInPlace src/Makefile.in \
++      --replace 'applicationlibdir = $(INDICATORDIR)' "applicationlibdir = $out/lib"
++  '';
++
++  configureFlags = [
++    "CFLAGS=-Wno-error"
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++  ];
++
++  installFlags = [
++    "sysconfdir=\${out}/etc"
++    "localstatedir=\${TMPDIR}"
++  ];
 +
 +  meta = {
-+    description = "Hebrew spell checker";
-+    homepage = "http://hspell.ivrix.org.il/";
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.gpl2;
++    description = "Indicator to take menus from applications and place them in the panel (GTK 2 library for Xfce/LXDE)";
++    homepage = "https://launchpad.net/indicators-gtk2";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.msteen ];
 +  };
 +}
-diff --git a/pkgs/by-name/hs/hspell/remove-shared-library-checks.patch b/pkgs/by-name/hs/hspell/remove-shared-library-checks.patch
+diff --git a/pkgs/by-name/in/indicator-application-gtk3/package.nix b/pkgs/by-name/in/indicator-application-gtk3/package.nix
 new file mode 100644
-index 000000000000..b1f2fbe37147
+index 000000000000..447d01713dda
 --- /dev/null
-+++ b/pkgs/by-name/hs/hspell/remove-shared-library-checks.patch
-@@ -0,0 +1,12 @@
-+--- a/Makefile.in	2017-06-22 22:32:50.000000000 +0100
-++++ a/Makefile.in.patched	2024-01-20 21:41:59.135013186 +0000
-+@@ -142,9 +142,6 @@
-+ 	test -d $(DESTDIR)$(INCLUDEDIR) || mkdir -m 755 -p $(DESTDIR)$(INCLUDEDIR)
-+ 	cp hspell.h linginfo.h $(DESTDIR)$(INCLUDEDIR)/
-+ 	chmod 644 $(DESTDIR)$(INCLUDEDIR)/hspell.h $(DESTDIR)$(INCLUDEDIR)/linginfo.h
-+-	test -f libhspell.so.0 && cp libhspell.so.0 $(DESTDIR)$(LIBDIR)/
-+-	test -f libhspell.so.0 && chmod 755 $(DESTDIR)$(LIBDIR)/libhspell.so.0
-+-	test -f libhspell.so.0 && ln -sf libhspell.so.0 $(DESTDIR)$(LIBDIR)/libhspell.so
-+ 
-+ 
-+ ################################################
-diff --git a/pkgs/development/libraries/hspell/default.nix b/pkgs/development/libraries/hspell/default.nix
++++ b/pkgs/by-name/in/indicator-application-gtk3/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenv,
++  fetchbzr,
++  pkg-config,
++  systemd,
++  autoreconfHook,
++  glib,
++  dbus-glib,
++  json-glib,
++  gtk3,
++  libindicator-gtk3,
++  libdbusmenu-gtk3,
++  libappindicator-gtk3,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "indicator-application";
++  version = "12.10.1";
++
++  name = "${pname}-gtk3-${version}";
++
++  src = fetchbzr {
++    url = "https://code.launchpad.net/~indicator-applet-developers/${pname}/trunk.17.04";
++    rev = "260";
++    sha256 = "1f0jdyqqb5g86zdpbcyn16x94yjigsfiv2kf73dvni5rp1vafbq1";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++    dbus-glib # dbus-binding-tool
++  ];
++
++  buildInputs = [
++    glib
++    dbus-glib
++    json-glib
++    systemd
++    gtk3
++    libindicator-gtk3
++    libdbusmenu-gtk3
++    libappindicator-gtk3
++  ];
++
++  postPatch = ''
++    substituteInPlace data/Makefile.am \
++      --replace "/etc/xdg/autostart" "$out/etc/xdg/autostart"
++  '';
++
++  configureFlags = [
++    "CFLAGS=-Wno-error"
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++  ];
++
++  installFlags = [
++    "sysconfdir=\${out}/etc"
++    "localstatedir=\${TMPDIR}"
++  ];
++
++  env = {
++    PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "$(out)/lib/systemd/user";
++    PKG_CONFIG_INDICATOR3_0_4_INDICATORDIR = "$(out)/lib/indicators3/7/";
++  };
++
++  # Upstart is not used in NixOS
++  postFixup = ''
++    rm -rf $out/share/indicator-application/upstart
++    rm -rf $out/share/upstart
++  '';
++
++  meta = {
++    description = "Indicator to take menus from applications and place them in the panel";
++    homepage = "https://launchpad.net/indicator-application";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.msteen ];
++  };
++}
+diff --git a/pkgs/development/libraries/indicator-application/gtk2.nix b/pkgs/development/libraries/indicator-application/gtk2.nix
 deleted file mode 100644
-index d63620734862..000000000000
---- a/pkgs/development/libraries/hspell/default.nix
+index 226b1e830fd1..000000000000
+--- a/pkgs/development/libraries/indicator-application/gtk2.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
--  lib,
 -  stdenv,
 -  fetchurl,
--  perl,
--  zlib,
--  buildPackages,
+-  lib,
+-  file,
+-  pkg-config,
+-  autoconf,
+-  glib,
+-  dbus-glib,
+-  json-glib,
+-  gtk2,
+-  libindicator-gtk2,
+-  libdbusmenu-gtk2,
+-  libappindicator-gtk2,
 -}:
 -
 -stdenv.mkDerivation rec {
--  name = "${passthru.pname}-${passthru.version}";
--
--  passthru = {
--    pname = "hspell";
--    version = "1.4";
--  };
--
--  env.PERL_USE_UNSAFE_INC = "1";
+-  pname = "indicator-application-gtk2";
+-  version = "12.10.0.1";
 -
 -  src = fetchurl {
--    url = "${meta.homepage}${name}.tar.gz";
--    hash = "sha256-cxD11YdA0h1tIVwReWWGAu99qXqBa8FJfIdkvpeqvqM=";
+-    url = "${meta.homepage}/indicator-application-gtk2/i-a-${version}/+download/indicator-application-${version}.tar.gz";
+-    sha256 = "1xqsb6c1pwawabw854f7aybjrgyhc2r1316i9lyjspci51zk5m7v";
 -  };
 -
--  patches = [ ./remove-shared-library-checks.patch ];
--  postPatch = "patchShebangs .";
--  preBuild = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
--    make CC='${buildPackages.stdenv.cc}/bin/cc -I${lib.getDev buildPackages.zlib}/include -L${buildPackages.zlib}/lib' find_sizes
--    mv find_sizes find_sizes_build
--    make clean
--
--    substituteInPlace Makefile --replace "./find_sizes" "./find_sizes_build"
--    substituteInPlace Makefile --replace "ar cr" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar cr"
--    substituteInPlace Makefile --replace "ranlib" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
--    substituteInPlace Makefile --replace "STRIP=strip" "STRIP=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
--  '';
--  postInstall = ''
--    patchShebangs --update $out/bin/multispell
--  '';
 -  nativeBuildInputs = [
--    perl
--    zlib
--  ];
--  buildInputs = [
--    perl
--    zlib
+-    pkg-config
+-    autoconf
+-    dbus-glib # dbus-binding-tool
 -  ];
 -
--  strictDeps = true;
--  __structuredAttrs = true;
+-  buildInputs = [
+-    glib
+-    dbus-glib
+-    json-glib
+-    gtk2
+-    libindicator-gtk2
+-    libdbusmenu-gtk2
+-    libappindicator-gtk2
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-      --replace 'DBUSSERVICEDIR=`$PKG_CONFIG --variable=session_bus_services_dir dbus-1`' \
+-                "DBUSSERVICEDIR=$out/share/dbus-1/services"
+-    autoconf
+-    for f in {configure,ltmain.sh,m4/libtool.m4}; do
+-      substituteInPlace $f \
+-        --replace /usr/bin/file ${file}/bin/file
+-    done
+-    substituteInPlace src/Makefile.in \
+-      --replace 'applicationlibdir = $(INDICATORDIR)' "applicationlibdir = $out/lib"
+-  '';
+-
+-  configureFlags = [
+-    "CFLAGS=-Wno-error"
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
+-  ];
+-
+-  installFlags = [
+-    "sysconfdir=\${out}/etc"
+-    "localstatedir=\${TMPDIR}"
+-  ];
 -
 -  meta = {
--    description = "Hebrew spell checker";
--    homepage = "http://hspell.ivrix.org.il/";
--    platforms = lib.platforms.all;
--    license = lib.licenses.gpl2;
+-    description = "Indicator to take menus from applications and place them in the panel (GTK 2 library for Xfce/LXDE)";
+-    homepage = "https://launchpad.net/indicators-gtk2";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.msteen ];
 -  };
 -}
-diff --git a/pkgs/development/libraries/hspell/remove-shared-library-checks.patch b/pkgs/development/libraries/hspell/remove-shared-library-checks.patch
+diff --git a/pkgs/development/libraries/indicator-application/gtk3.nix b/pkgs/development/libraries/indicator-application/gtk3.nix
 deleted file mode 100644
-index b1f2fbe37147..000000000000
---- a/pkgs/development/libraries/hspell/remove-shared-library-checks.patch
+index 447d01713dda..000000000000
+--- a/pkgs/development/libraries/indicator-application/gtk3.nix
 +++ /dev/null
-@@ -1,12 +0,0 @@
----- a/Makefile.in	2017-06-22 22:32:50.000000000 +0100
--+++ a/Makefile.in.patched	2024-01-20 21:41:59.135013186 +0000
--@@ -142,9 +142,6 @@
-- 	test -d $(DESTDIR)$(INCLUDEDIR) || mkdir -m 755 -p $(DESTDIR)$(INCLUDEDIR)
-- 	cp hspell.h linginfo.h $(DESTDIR)$(INCLUDEDIR)/
-- 	chmod 644 $(DESTDIR)$(INCLUDEDIR)/hspell.h $(DESTDIR)$(INCLUDEDIR)/linginfo.h
---	test -f libhspell.so.0 && cp libhspell.so.0 $(DESTDIR)$(LIBDIR)/
---	test -f libhspell.so.0 && chmod 755 $(DESTDIR)$(LIBDIR)/libhspell.so.0
---	test -f libhspell.so.0 && ln -sf libhspell.so.0 $(DESTDIR)$(LIBDIR)/libhspell.so
-- 
-- 
-- ################################################
+@@ -1,80 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchbzr,
+-  pkg-config,
+-  systemd,
+-  autoreconfHook,
+-  glib,
+-  dbus-glib,
+-  json-glib,
+-  gtk3,
+-  libindicator-gtk3,
+-  libdbusmenu-gtk3,
+-  libappindicator-gtk3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "indicator-application";
+-  version = "12.10.1";
+-
+-  name = "${pname}-gtk3-${version}";
+-
+-  src = fetchbzr {
+-    url = "https://code.launchpad.net/~indicator-applet-developers/${pname}/trunk.17.04";
+-    rev = "260";
+-    sha256 = "1f0jdyqqb5g86zdpbcyn16x94yjigsfiv2kf73dvni5rp1vafbq1";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoreconfHook
+-    dbus-glib # dbus-binding-tool
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    dbus-glib
+-    json-glib
+-    systemd
+-    gtk3
+-    libindicator-gtk3
+-    libdbusmenu-gtk3
+-    libappindicator-gtk3
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace data/Makefile.am \
+-      --replace "/etc/xdg/autostart" "$out/etc/xdg/autostart"
+-  '';
+-
+-  configureFlags = [
+-    "CFLAGS=-Wno-error"
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
+-  ];
+-
+-  installFlags = [
+-    "sysconfdir=\${out}/etc"
+-    "localstatedir=\${TMPDIR}"
+-  ];
+-
+-  env = {
+-    PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "$(out)/lib/systemd/user";
+-    PKG_CONFIG_INDICATOR3_0_4_INDICATORDIR = "$(out)/lib/indicators3/7/";
+-  };
+-
+-  # Upstart is not used in NixOS
+-  postFixup = ''
+-    rm -rf $out/share/indicator-application/upstart
+-    rm -rf $out/share/upstart
+-  '';
+-
+-  meta = {
+-    description = "Indicator to take menus from applications and place them in the panel";
+-    homepage = "https://launchpad.net/indicator-application";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.msteen ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbfe1d0f2057..c8f51059df05 100644
+index c8f51059df05..01b338f2d263 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7027,8 +7027,6 @@ with pkgs;
+@@ -7081,13 +7081,6 @@ with pkgs;
+     libXinerama = xorg.libXinerama;
+   };
  
-   highfive-mpi = highfive.override { hdf5 = hdf5-mpi; };
- 
--  hspell = callPackage ../development/libraries/hspell { };
+-  indicator-application-gtk2 =
+-    callPackage ../development/libraries/indicator-application/gtk2.nix
+-      { };
+-  indicator-application-gtk3 =
+-    callPackage ../development/libraries/indicator-application/gtk3.nix
+-      { };
 -
-   hspellDicts = callPackage ../development/libraries/hspell/dicts.nix { };
- 
-   hunspellDicts = recurseIntoAttrs (callPackages ../by-name/hu/hunspell/dictionaries.nix { });
+   indilib = callPackage ../development/libraries/science/astronomy/indilib { };
+   indi-3rdparty = recurseIntoAttrs (
+     callPackages ../development/libraries/science/astronomy/indilib/indi-3rdparty.nix { }
