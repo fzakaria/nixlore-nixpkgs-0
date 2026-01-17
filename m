@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud31: 31.0.12 -> 31.0.13, nextcloud32: 32.0.3 -> 32.0.5, nextcloudPackages: update
-Date: Sat, 17 Jan 2026 10:45:21 +0000
-Message-ID: <480359.r3673786400@nixpkgs.nixlore.dev>
-In-Reply-To: <480359@nixpkgs.nixlore.dev>
-References: <480359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.85.120 -> 1.86.139
+Date: Sat, 17 Jan 2026 10:46:02 +0000
+Message-ID: <480551.merged.1768646762@nixpkgs.nixlore.dev>
+In-Reply-To: <480551@nixpkgs.nixlore.dev>
+References: <480551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480359#pullrequestreview-3673786400
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480551
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as f6bedf7021ed98ca42e52e9c69635f6ecbba0d7e.
