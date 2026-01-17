@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-unwrapped: 147.0 -> 147.0.1
-Date: Sat, 17 Jan 2026 16:41:38 +0000
-Message-ID: <480922.merged.1768668098@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 16:42:19 +0000
+Message-ID: <480922.c3764091679@nixpkgs.nixlore.dev>
 In-Reply-To: <480922@nixpkgs.nixlore.dev>
 References: <480922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480922
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480922#issuecomment-3764091679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b601cdc385c34a6d8b9cac2d8bd3108faff76090.
+Successfully created backport PR for `release-25.11`:
+- #481087
