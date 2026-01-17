@@ -1,53 +1,68 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "moni-dz" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] contour: 0.6.1.7494 -> 0.6.2.8008
-Date: Sat, 17 Jan 2026 01:51:18 +0000
-Message-ID: <480877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libunicode: 0.6.0 -> 0.7.0
+Date: Sat, 17 Jan 2026 01:51:19 +0000
+Message-ID: <480877.patch.e58534ffcb42@nixpkgs.nixlore.dev>
+In-Reply-To: <480877@nixpkgs.nixlore.dev>
+References: <480877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480877/commits/e58534ffcb4287022ec747bc23eb7d1e9212524d
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+changelog: https://github.com/contour-terminal/libunicode/releases/tag/v0.7.0
 ---
+ pkgs/by-name/li/libunicode/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/480877
-base-commit: 0311983f851d2595566b569841ab876068d6018b
+diff --git a/pkgs/by-name/li/libunicode/package.nix b/pkgs/by-name/li/libunicode/package.nix
+index 5ca5a5f77382..c1cfd06efdf6 100644
+--- a/pkgs/by-name/li/libunicode/package.nix
++++ b/pkgs/by-name/li/libunicode/package.nix
+@@ -7,26 +7,27 @@
+   catch2_3,
+   fmt,
+   python3,
++  simdImplementation ? "none", # see https://github.com/contour-terminal/libunicode/blob/v0.7.0/CMakeLists.txt#L53 for options
+ }:
+ 
+ let
+-  ucd-version = "16.0.0";
++  ucd-version = "17.0.0";
+ 
+   ucd-src = fetchzip {
+     url = "https://www.unicode.org/Public/${ucd-version}/ucd/UCD.zip";
+-    hash = "sha256-GgEYjOLrxxfTAQsc2bpi7ShoAr3up8z7GXXpe+txFuw";
++    hash = "sha256-k2OFy8xPvn+Bboyr1EsmZNeVDOglvk2kSZ+H17YaX60=";
+     stripRoot = false;
+   };
+ in
+ stdenv.mkDerivation (final: {
+   pname = "libunicode";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "contour-terminal";
+     repo = "libunicode";
+-    rev = "v${final.version}";
+-    hash = "sha256-zX33aTQ7Wgl8MABu+o6nA2HWrfXD4zQ9b3NDB+T2saI";
++    tag = "v${final.version}";
++    hash = "sha256-J8qawT1oiUO9xTVEMQvsY0K2NtIfkUq9PoCbFt6wqek=";
+   };
+ 
+   # Fix: set_target_properties Can not find target to add properties to: Catch2, et al.
+@@ -41,7 +42,10 @@ stdenv.mkDerivation (final: {
+     fmt
+   ];
+ 
+-  cmakeFlags = [ "-DLIBUNICODE_UCD_DIR=${ucd-src}" ];
++  cmakeFlags = [
++    (lib.cmakeFeature "LIBUNICODE_SIMD_IMPLEMENTATION" simdImplementation)
++    (lib.cmakeFeature "LIBUNICODE_UCD_DIR" "${ucd-src}")
++  ];
+ 
+   meta = {
+     description = "Modern C++20 Unicode library";
