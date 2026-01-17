@@ -1,17 +1,61 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "sadan4" <sadan4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroterm: 1.0.9 -> 1.0.10
-Date: Sat, 17 Jan 2026 08:34:50 +0000
-Message-ID: <480928.r3673641067@nixpkgs.nixlore.dev>
-In-Reply-To: <480928@nixpkgs.nixlore.dev>
-References: <480928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sqlite_3.51.1_=E2=86=92_3.51.2?=
+Date: Sat, 17 Jan 2026 08:37:22 +0000
+Message-ID: <480948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480928#pullrequestreview-3673641067
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480948
+X-GitHub-Login: sadan4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+- Unstable (26.05)
+
+### Package name
+
+sqlite
+
+### Upstream version
+
+3.51.2
+
+### Nixpkgs version
+
+3.51.1
+
+### Changelog
+
+https://sqlite.org/releaselog/3_51_2.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@np
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/480948
