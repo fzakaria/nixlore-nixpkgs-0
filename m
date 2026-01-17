@@ -1,26 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/kea: add option to include database CLI tools in PATH
-Date: Sat, 17 Jan 2026 15:50:47 +0000
-Message-ID: <480768.rc2701234929@nixpkgs.nixlore.dev>
-In-Reply-To: <480768.patch.f48191c7be9d@nixpkgs.nixlore.dev>
-References: <480768@nixpkgs.nixlore.dev> <480768.patch.f48191c7be9d@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 15:51:28 +0000
+Message-ID: <480768.r3674231722@nixpkgs.nixlore.dev>
+In-Reply-To: <480768@nixpkgs.nixlore.dev>
+References: <480768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768#discussion_r2701234929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768#pullrequestreview-3674231722
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
-> @@ -105,6 +113,11 @@ stdenv.mkDerivation (finalAttrs: {
->    postFixup = ''
->      mkdir -p $python/lib
->      mv $out/lib/python* $python/lib/
-> +
-> +    ${lib.optionalString (keaAdminUtils != [ ]) ''
-> +      wrapProgram $out/bin/kea-admin \
-> +          --suffix PATH : ${lib.makeBinPath keaAdminUtils}
-> +    ''}
+Changes requested.
 
-I think we should build this wrapper conditionally based on choices made in the kea module.
+The total closure size increase is indeed worrying.
+
+The kea closure currently stands at ~231 MiB. And while the PostgreSQL closure is a reasonable ~144 MiB the mariadb closure is a whopping ~782 MiB in size. That's stupidly large, because I don't expect many people to actually run a full database, because that's usually only required for big access networks.
+
+I wondered for a moment if we could infer database usage from the configuration, but we allow passing the config as a file, which would be annoying to interact with. But maybe we could still anchor this with an explicit decision in the module.
