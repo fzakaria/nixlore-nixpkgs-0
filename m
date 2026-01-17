@@ -1,56 +1,35 @@
-From: "snowflake-hd" <snowflake-hd@users.noreply.github.com>
+From: "snowflake-hd" <david.patrick.gonska@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-style-search: init at 1.1.2
-Date: Sat, 17 Jan 2026 15:51:40 +0000
-Message-ID: <481063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add snowflake-hd
+Date: Sat, 17 Jan 2026 15:51:41 +0000
+Message-ID: <481063.patch.f0171660016e@nixpkgs.nixlore.dev>
+In-Reply-To: <481063@nixpkgs.nixlore.dev>
+References: <481063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481063/commits/f0171660016ec3aa41cdeef47d846e9791fe807a
 X-GitHub-Login: snowflake-hd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Initialize nix-style-searcch TUI to the nixpkgs project
-* Adding myself to the maintainers list
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481063
-base-commit: fa3fde27c743fe15cdd1d027795e50dcdb741995
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ef50ebc387ae..2a7a0b0f063c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24754,6 +24754,12 @@
+     github = "SnO2WMaN";
+     githubId = 15155608;
+   };
++  snowflake-hd = {
++    email = "snow.dev.management@gmail.com";
++    github = "snowflake-hd";
++    githubId = 148150165;
++    name = "snowflake-hd";
++  };
+   snpschaaf = {
+     email = "philipe.schaaf@secunet.com";
+     name = "Philippe Schaaf";
