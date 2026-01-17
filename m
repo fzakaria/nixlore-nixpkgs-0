@@ -1,34 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langgraph-runtime-inmem: 0.22.0 -> 0.22.1
-Date: Sat, 17 Jan 2026 10:48:51 +0000
-Message-ID: <480897.c3763033591@nixpkgs.nixlore.dev>
-In-Reply-To: <480897@nixpkgs.nixlore.dev>
-References: <480897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: 0.10.25 -> 0.10.26
+Date: Sat, 17 Jan 2026 10:49:10 +0000
+Message-ID: <480984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480897#issuecomment-3763033591
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480984
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #480920.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 480897`
-Commit: `3ed1848327d12f97a9f813caa65e72721334af90`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-cli.dist
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-runtime-inmem.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/480984
+base-commit: 10a4bbe465cf896eea9492e26b01362422cc6ece
