@@ -1,33 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2025.3.1.4 -> 2025.3.1.5
-Date: Sat, 17 Jan 2026 22:18:54 +0000
-Message-ID: <481159.patch.44578658926a@nixpkgs.nixlore.dev>
-In-Reply-To: <481159@nixpkgs.nixlore.dev>
-References: <481159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fakeroot:_1.37.1.2_=E2=86=92_1.37.2?=
+Date: Sat, 17 Jan 2026 22:19:41 +0000
+Message-ID: <481154.c3764406970@nixpkgs.nixlore.dev>
+In-Reply-To: <481154@nixpkgs.nixlore.dev>
+References: <481154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481159/commits/44578658926a2eedebc6f781c790c6e39d5c55c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481154#issuecomment-3764406970
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 41081b11c66a..310192035247 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -24,8 +24,8 @@ let
-     sha256Hash = "sha256-KHvWVIxNzwdgl9kdqXD5Cpvz58r8pWs2VRyPV3VrJH0=";
-   };
-   latestVersion = {
--    version = "2025.3.1.4"; # "Android Studio Panda 1 | 2025.3.1 Canary 4"
--    sha256Hash = "sha256-5ymB/HKSmi32AWV39+HYmfY11frkNxf2dq8Ld4f9qfA=";
-+    version = "2025.3.1.5"; # "Android Studio Panda 1 | 2025.3.1 Canary 5"
-+    sha256Hash = "sha256-CmM619Itz/0qVSUz6ztZTR93FmEVoUzMJawHwc+Nf8o=";
-   };
- in
- {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481154`
+Commit: `ff27ac45fc347a0b41cef3146ce265ad17125e5e`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.devShellTools.nixos
+
+  :white_check_mark: 4 packages built:
+
+- apkg
+- apkg.dist
+- fakeroot
+- nixpkgs-manual
