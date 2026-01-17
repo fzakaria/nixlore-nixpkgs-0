@@ -1,100 +1,31 @@
-From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linyaps: 1.10.0 -> 1.11.0
-Date: Sat, 17 Jan 2026 15:58:22 +0000
-Message-ID: <481068.patch.d8ec0ebb0c98@nixpkgs.nixlore.dev>
-In-Reply-To: <481068@nixpkgs.nixlore.dev>
-References: <481068@nixpkgs.nixlore.dev>
+Subject: SiYuan Vulnerable to Stored Cross-Site Scripting (XSS) via Unrestricted SVG File Upload
+Date: Sat, 17 Jan 2026 16:03:37 +0000
+Message-ID: <481069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481068/commits/d8ec0ebb0c984f13cf7cbc83b6079832a1b86cf9
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481069
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linyaps/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+- [CVE-2026-23645](https://nvd.nist.gov/vuln/detail/CVE-2026-23645)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0025)
+- affected package maintainers: cc @TomaSajt, @L-Trump
 
-diff --git a/pkgs/by-name/li/linyaps/package.nix b/pkgs/by-name/li/linyaps/package.nix
-index 547fd49e10b9..df7d2c833006 100644
---- a/pkgs/by-name/li/linyaps/package.nix
-+++ b/pkgs/by-name/li/linyaps/package.nix
-@@ -1,6 +1,5 @@
- {
-   fetchFromGitHub,
--  fetchpatch,
-   lib,
-   stdenv,
-   cmake,
-@@ -10,10 +9,11 @@
-   linyaps-box,
-   cli11,
-   curl,
-+  elfutils,
-   gpgme,
-   gtest,
-   libarchive,
--  libelf,
-+  libcap,
-   libsodium,
-   libsysprof-capture,
-   nlohmann_json,
-@@ -24,7 +24,6 @@
-   uncrustify,
-   xz,
-   yaml-cpp,
--  replaceVars,
-   bash,
-   binutils,
-   coreutils,
-@@ -39,13 +38,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linyaps";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenAtom-Linyaps";
-     repo = finalAttrs.pname;
-     tag = finalAttrs.version;
--    hash = "sha256-C5rP6r3V+hxTjM+kmXjS4MnuL6P5wxSVP9nNmlQbcB8=";
-+    hash = "sha256-qPHDAwEQVnHLWGioEfgz11ZWhlEBJynap3a0hgfL050=";
-   };
- 
-   patches = [
-@@ -53,6 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
-+    substituteInPlace apps/ll-cli/src/main.cpp \
-+      --replace-fail "ociRuntimeCLI, { BINDIR }" "ociRuntimeCLI, { \"${lib.getBin linyaps-box}/bin\" }"
-+
-     substituteInPlace apps/ll-init/CMakeLists.txt \
-       --replace-fail "target_link_options(\''${LL_INIT_TARGET} PRIVATE -static -static-libgcc" \
-                      "target_link_options(\''${LL_INIT_TARGET} PRIVATE -static -static-libgcc -L${stdenv.cc.libc.static}/lib"
-@@ -68,10 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     cli11
-     curl
-+    elfutils
-     gpgme
-     gtest
-     libarchive
--    libelf
-+    libcap
-     libsodium
-     libsysprof-capture
-     nlohmann_json
-@@ -92,6 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6Packages.wrapQtAppsHook
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "CPM_LOCAL_PACKAGES_ONLY" true)
-+  ];
-+
-   postInstall = ''
-     # move to the right location for systemd.packages option
-     # https://github.com/NixOS/nixpkgs/blob/85dbfc7aaf52ecb755f87e577ddbe6dbbdbc1054/nixos/modules/system/boot/systemd.nix#L605
+## Description
+
+SiYuan is self-hosted, open source personal knowledge management software. Prior to 3.5.4-dev2, a Stored Cross-Site Scripting (XSS) vulnerability exists in SiYuan Note. The application does not sanitize uploaded SVG files. If a user uploads and views a malicious SVG file (e.g., imported from an untrusted source), arbitrary JavaScript code is executed in the context of their authenticated session. This vulnerability is fixed in 3.5.4-dev2.
+
+Affected packages
+- `siyuan` (3.1.28@nixos-25.05, 3.4.0@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-pcjq-j3mq-jv5j
+Upstream patch: https://github.com/siyuan-note/siyuan/commit/11115da3d0de950593ee4ce375cf7f9018484388
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481069
