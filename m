@@ -1,17 +1,25 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot3: 3.6 -> 3.6.2
-Date: Sun, 18 Jan 2026 18:16:04 +0000
-Message-ID: <480915.c3765566863@nixpkgs.nixlore.dev>
-In-Reply-To: <480915@nixpkgs.nixlore.dev>
-References: <480915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
+Date: Sun, 18 Jan 2026 18:17:21 +0000
+Message-ID: <481022.rc2702616639@nixpkgs.nixlore.dev>
+In-Reply-To: <481022.rc2702369196@nixpkgs.nixlore.dev>
+References: <481022@nixpkgs.nixlore.dev> <481022.rc2702369196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480915#issuecomment-3765566863
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#discussion_r2702616639
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please also mention in pr comment: `Fixes #481009`
+> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
+> @@ -18,6 +19,10 @@ mkKdeDerivation {
+>      (replaceVars ./hardcode-sshfs-path.patch {
+>        sshfs = lib.getExe sshfs;
+>      })
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Fixes macOS build by disabling incompatible D-Bus interfaces, plugins, and tests
+> +    ./darwin-compatibility.patch
 
-Done.
+AFAIK, Windows and macOS builds are done via KDE's package manager named `craft` which contains patches to their own libraries... Maybe kdeconnect has the same story.
