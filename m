@@ -1,40 +1,67 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] libglycin: Use our setup hook for patching vendor directory
-Date: Sun, 18 Jan 2026 17:57:15 +0000
-Message-ID: <481377.patch.7ea919b7bee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] fractal: Use glycin setup hooks
+Date: Sun, 18 Jan 2026 17:57:16 +0000
+Message-ID: <481377.patch.0d016baaa720@nixpkgs.nixlore.dev>
 In-Reply-To: <481377@nixpkgs.nixlore.dev>
 References: <481377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377/commits/7ea919b7bee21eae8f64271297f91d43f4d845a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377/commits/0d016baaa72028568acb4cccf7959af17bf9dcc7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prepare for the imminent removal of the patch.
+Instead of manually setting wrapper variables.
+The `patchVendorHook` ensures the library has bubblewrap properly set.
 ---
- pkgs/by-name/li/libglycin/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/fr/fractal/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index ca0310b0a27f..fb58547f0b5c 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cargo
-     python3
-     rustPlatform.cargoSetupHook
-+    finalAttrs.passthru.patchVendorHook
-   ]
-   ++ lib.optionals withIntrospection [
-     vala
-@@ -89,8 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
+index 57e2d580238e..2aae752c96e6 100644
+--- a/pkgs/by-name/fr/fractal/package.nix
++++ b/pkgs/by-name/fr/fractal/package.nix
+@@ -23,10 +23,10 @@
+   libshumate,
+   wrapGAppsHook4,
+   blueprint-compiler,
+-  bubblewrap,
+   sqlite,
+   xdg-desktop-portal,
+   libseccomp,
++  libglycin,
+   glycin-loaders,
+   libwebp,
+ }:
+@@ -64,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     grass-sass
+     gtk4
++    libglycin.patchVendorHook
+     meson
+     ninja
+     pkg-config
+@@ -79,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   postPatch = ''
--    patch -p2 < ${finalAttrs.passthru.glycin3PathsPatch}
+   buildInputs = [
+     glib
++    libglycin.setupHook
++    glycin-loaders
+     gtk4
+     gtksourceview5
+     lcms2
+@@ -99,13 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
+     gst-plugins-rs
+   ]);
+ 
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
+-      --prefix PATH : "${lib.makeBinPath [ bubblewrap ]}"
+-    )
+-  '';
 -
-     patchShebangs \
-       build-aux/crates-version.py
-   '';
+   env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
+ 
+   passthru = {
