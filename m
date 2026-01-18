@@ -1,17 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.mediawiki.postgresql
-Date: Sun, 18 Jan 2026 15:06:55 +0000
-Message-ID: <480903.c3765389193@nixpkgs.nixlore.dev>
-In-Reply-To: <480903@nixpkgs.nixlore.dev>
-References: <480903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocrfeeder: Add standard-imghdr to ocrfeeder dependencies
+Date: Sun, 18 Jan 2026 15:30:01 +0000
+Message-ID: <480779.rc2702506143@nixpkgs.nixlore.dev>
+In-Reply-To: <480779.rc2702343936@nixpkgs.nixlore.dev>
+References: <480779@nixpkgs.nixlore.dev> <480779.rc2702343936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480903#issuecomment-3765389193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480779#discussion_r2702506143
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have opened an upstream issue for that https://phabricator.wikimedia.org/T414884
+> diff --git a/pkgs/by-name/oc/ocrfeeder/package.nix b/pkgs/by-name/oc/ocrfeeder/package.nix
+> @@ -55,9 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          reportlab
+>          odfpy
+>          pygobject3
+> +        standard-imghdr
+>        ]
+>      ))
+>    ];
+> +
 
-https://github.com/NixOS/nixpkgs/pull/481340
+its really not insane and the prefix is also acceptable, if anything, it only helps understanding where we're merging the PR, you may have a look at other PRs if you're unsure
