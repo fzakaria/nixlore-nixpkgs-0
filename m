@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "stepisptr-t" <stepisptr-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pan: 0.164 -> 0.165
-Date: Sun, 18 Jan 2026 09:42:23 +0000
-Message-ID: <480845.merged.1768729343@nixpkgs.nixlore.dev>
-In-Reply-To: <480845@nixpkgs.nixlore.dev>
-References: <480845@nixpkgs.nixlore.dev>
+Subject: Re: anki: GLib-GIO-ERROR: crashes when importing a file
+Date: Sun, 18 Jan 2026 09:49:07 +0000
+Message-ID: <481053.c3765114561@nixpkgs.nixlore.dev>
+In-Reply-To: <481053@nixpkgs.nixlore.dev>
+References: <481053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480845
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481053#issuecomment-3765114561
+X-GitHub-Login: stepisptr-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32290d1658ba5d368368ab8306c6b5ad2a66e0cb.
+Just chiming in that the exact same thing happened to me today on 25.11 with gnome. I can share other details as well if needed.
