@@ -1,64 +1,24 @@
-From: "Steve Purcell" <steve@sanityinc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-linode: init at 5.4.0
-Date: Sun, 18 Jan 2026 12:49:11 +0000
-Message-ID: <481297.patch.06c6cf5aef36@nixpkgs.nixlore.dev>
-In-Reply-To: <481297@nixpkgs.nixlore.dev>
-References: <481297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gitui: 0.27.0 -> 0.28.0
+Date: Sun, 18 Jan 2026 12:53:46 +0000
+Message-ID: <481298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481297/commits/06c6cf5aef36dc15ac7735530817ab8c302f7a61
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481298
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pulumi/plugins/pulumi-linode/package.nix  | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/pu/pulumi/plugins/pulumi-linode/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #471083.
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-linode/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-linode/package.nix
-new file mode 100644
-index 000000000000..1f73f69d257c
---- /dev/null
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-linode/package.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  mkPulumiPackage,
-+}:
-+mkPulumiPackage rec {
-+  owner = "pulumi";
-+  repo = "pulumi-linode";
-+  version = "5.4.0";
-+  rev = "v${version}";
-+  hash = "sha256-XfZKiGODCncvbHRc4EuwItMWuJyliFxud5GO2X4h1qg=";
-+  vendorHash = "sha256-dabWCYvIvPeHgbDGlgULAyLAARO5IYqYnSkUs5p6/PM=";
-+  cmdGen = "pulumi-tfgen-linode";
-+  cmdRes = "pulumi-resource-linode";
-+  extraLdflags = [
-+    "-X=github.com/pulumi/${repo}/provider/v5/pkg/version.Version=v${version}"
-+  ];
-+  __darwinAllowLocalNetworking = true;
-+  meta = {
-+    description = "Linode Pulumi resource package, providing multi-language access to Linode";
-+    mainProgram = "pulumi-resource-linode";
-+    homepage = "https://github.com/pulumi/pulumi-linode";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ purcell ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2db8fa2657dc..a076f3a14d05 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12760,6 +12760,8 @@ self: super: with self; {
- 
-   pulumi-hcloud = pkgs.pulumiPackages.pulumi-hcloud.sdks.python;
- 
-+  pulumi-linode = pkgs.pulumiPackages.pulumi-linode.sdks.python;
-+
-   pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
- 
-   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481298
+base-commit: d2164b1fd91b638c688dec5612cf70fbb2586466
