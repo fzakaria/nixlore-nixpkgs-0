@@ -1,29 +1,24 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Sun, 18 Jan 2026 11:11:49 +0000
-Message-ID: <481112.rc2702327252@nixpkgs.nixlore.dev>
-In-Reply-To: <481112.rc2702033867@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev> <481112.rc2702033867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mobilizon: 5.2.0 -> 5.2.2
+Date: Sun, 18 Jan 2026 11:13:50 +0000
+Message-ID: <481282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702327252
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-> @@ -103,485 +91,38 @@ assert lib.asserts.assertMsg (
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://gnu/grub/grub-${version}.tar.xz";
-> +    hash = "sha256-vI08c1NbiDjYyOJlTXPtxOaujIrNtF1d9dyaFUdEbUM=";
->    };
-> 
->    patches = [
->      ./fix-bash-completion.patch
-> -    ./add-hidden-menu-entries.patch
+Bot-based backport to `release-25.11`, triggered by a label in #479172.
 
-Sorry. I wasn't aware you didn't want anything to do with GRUB. 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I just pressed the shiny blue "Request review" button on all of the suggestions. I'll be a bit more careful next time.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481282
+base-commit: f2e79ad7eb68ffdfb4697d9a38ec3038acc23a48
