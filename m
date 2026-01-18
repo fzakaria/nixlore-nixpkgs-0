@@ -1,28 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sjasmplus: 1.21.0 -> 1.21.1
-Date: Sun, 18 Jan 2026 11:50:58 +0000
-Message-ID: <481058.c3765209629@nixpkgs.nixlore.dev>
-In-Reply-To: <481058@nixpkgs.nixlore.dev>
-References: <481058@nixpkgs.nixlore.dev>
+Subject: Libxml2: libxml2: denial of service via uncontrolled recursion in xml catalog processing
+Date: Sun, 18 Jan 2026 11:51:22 +0000
+Message-ID: <481291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481058#issuecomment-3765209629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481291
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@electrified wants to merge this PR.
+- [CVE-2026-0990](https://nvd.nist.gov/vuln/detail/CVE-2026-0990)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0029)
+- affected package maintainers: cc @jtojnar, @hraban, @nagy, @lukego, @7c6f434c, @Uthar, @gepbird
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: electrified is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: electrified is a maintainer of all touched packages.
+## Description
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+A flaw was found in libxml2, an XML parsing library. This uncontrolled recursion vulnerability occurs in the xmlCatalogXMLResolveURI function when an XML catalog contains a delegate URI entry that references itself. A remote attacker could exploit this configuration-dependent issue by providing a specially crafted XML catalog, leading to infinite recursion and call stack exhaustion. This ultimately results in a segmentation fault, causing a Denial of Service (DoS) by crashing affected applications.
+
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): HIGH
+- Privileges required (PR): NONE
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): NONE
+- Integrity impact (I): NONE
+- Availability impact (A): HIGH
+
+Affected packages
+- `libxml2` (2.13.8@nixos-25.05, 2.15.1@nixos-unstable)
+- `libxml2_13` (2.13.8@nixos-unstable)
+
+## Additional comment
+```
+Upstream issue: https://gitlab.gnome.org/GNOME/libxml2/-/issues/1018
+Upstream patch: https://gitlab.gnome.org/GNOME/libxml2/-/commit/1961208e958ca22f80a0b4e4c9d71cfa050aa982
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481291
