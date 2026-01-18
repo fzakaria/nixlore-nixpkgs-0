@@ -1,25 +1,17 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] rke2: update all packages
-Date: Sun, 18 Jan 2026 21:02:05 +0000
-Message-ID: <481167.rc2702722793@nixpkgs.nixlore.dev>
-In-Reply-To: <481167.patch.b4e1fca818bf@nixpkgs.nixlore.dev>
-References: <481167@nixpkgs.nixlore.dev> <481167.patch.b4e1fca818bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp{,-headless}: fix `updateScript` shell script
+Date: Sun, 18 Jan 2026 21:03:38 +0000
+Message-ID: <481417.c3765744509@nixpkgs.nixlore.dev>
+In-Reply-To: <481417@nixpkgs.nixlore.dev>
+References: <481417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481167#discussion_r2702722793
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481417#issuecomment-3765744509
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
-> @@ -50,6 +52,6 @@ rec {
->    ) extraArgs;
->  
->    # Automatically set by update script
-> -  rke2_stable = rke2_1_33;
-> +  rke2_stable = rke2_1_34;
+> I thought about that too. I guess it's an assumption that the last segment will always be `0` (and iirc, it is indeed `0` on every release so far). I don't think that should be the case, though.
 
-I'm not sure if this should be changed. I think we changed it in the past, but now I'm wondering whether this is surprising for users on a stable release branch.
-
-What do you think?
+Yeah, I'm guessing it's for hotfixes, in which case we definitely shouldn't make that assumption
