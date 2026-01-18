@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: Use pytest assertion rewriting
-Date: Sun, 18 Jan 2026 03:42:13 +0000
-Message-ID: <474613.reopened.1768707733@nixpkgs.nixlore.dev>
-In-Reply-To: <474613@nixpkgs.nixlore.dev>
-References: <474613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 2.7.2 -> 4.0.4
+Date: Sun, 18 Jan 2026 10:21:19 +0000
+Message-ID: <474813.c3765140484@nixpkgs.nixlore.dev>
+In-Reply-To: <474813@nixpkgs.nixlore.dev>
+References: <474813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474613
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474813#issuecomment-3765140484
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474813 --package bundler`
+Commit: `138491fedada64414ca8274b5911b11b2d1fe038`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- bundler
