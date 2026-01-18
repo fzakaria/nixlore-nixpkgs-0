@@ -1,27 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgt-calc: 1.13.0 -> 1.14.0
-Date: Sun, 18 Jan 2026 22:38:11 +0000
-Message-ID: <481386.rc2702782022@nixpkgs.nixlore.dev>
-In-Reply-To: <481386.patch.57671d17f212@nixpkgs.nixlore.dev>
-References: <481386@nixpkgs.nixlore.dev> <481386.patch.57671d17f212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selfci: init at 0-unstable-2026-01-17
+Date: Sun, 18 Jan 2026 22:38:23 +0000
+Message-ID: <481172.rc2702782175@nixpkgs.nixlore.dev>
+In-Reply-To: <481172.rc2702035458@nixpkgs.nixlore.dev>
+References: <481172@nixpkgs.nixlore.dev> <481172.rc2702035458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481386#discussion_r2702782022
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481172#discussion_r2702782175
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cg/cgt-calc/package.nix b/pkgs/by-name/cg/cgt-calc/package.nix
-> @@ -1,22 +1,38 @@
+> diff --git a/pkgs/by-name/se/selfci/package.nix b/pkgs/by-name/se/selfci/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +      (fetchpatch {
-> +        url = "https://github.com/KapJI/capital-gains-calculator/commit/ec7155c1256b876d5906a3885656489e9fdd798c.patch";
-> +        hash = "sha256-pfGHSKuDRF0T1hP7kpRC285limd1voqLXcXCP7mAD3s=";
-> +      })
-> +    ];
->    };
->  
-> +  patchPhase = ''
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "selfci";
+> +  version = "0-unstable-2026-01-17";
+> +
+> +  src = fetchgit {
+> +    url = "https://radicle.dpc.pw/z2tDzYbAXxTQEKTGFVwiJPajkbeDU.git";
 
-Please use `pythonRelaxDeps`.
+Are there any plans to add to Nixpkgs a `fetchRadicle` function that will actually use this protocol directly to download sources?
