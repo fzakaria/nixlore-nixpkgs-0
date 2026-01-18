@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shadow: Use capabilities for new[ug]idmap
-Date: Sun, 18 Jan 2026 03:41:09 +0000
-Message-ID: <461172.reopened.1768707669@nixpkgs.nixlore.dev>
-In-Reply-To: <461172@nixpkgs.nixlore.dev>
-References: <461172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove exec bit from files that don't need it
+Date: Sun, 18 Jan 2026 18:14:07 +0000
+Message-ID: <461314.c3765565190@nixpkgs.nixlore.dev>
+In-Reply-To: <461314@nixpkgs.nixlore.dev>
+References: <461314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314#issuecomment-3765565190
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6290
