@@ -1,93 +1,63 @@
-From: "K900" <me@0upti.me>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libinput: condition the X11 bits on X11 actually being enabled
-Date: Sun, 18 Jan 2026 19:47:13 +0000
-Message-ID: <481409.patch.098260877e13@nixpkgs.nixlore.dev>
-In-Reply-To: <481409@nixpkgs.nixlore.dev>
-References: <481409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] various: switch to finalAttrs pattern #1
+Date: Sun, 18 Jan 2026 19:47:47 +0000
+Message-ID: <481410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481409/commits/098260877e139fd0a7886c498005dffea041dda8
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481410
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/libinput.nix | 59 ++++++++++----------
- 1 file changed, 31 insertions(+), 28 deletions(-)
+This pull request refactors multiple Nix package definitions to use the `finalAttrs` argument in `stdenv.mkDerivation` instead of the previous `rec` form. This change improves consistency and future-proofs the codebase for upcoming Nixpkgs conventions. Additionally, all references to package attributes such as `version`, `src`, and related fields are updated to reference `finalAttrs`. Some desktop item definitions are also clarified for explicitness.
 
-diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
-index 1cae86827d73..7cfce7651b54 100644
---- a/nixos/modules/services/hardware/libinput.nix
-+++ b/nixos/modules/services/hardware/libinput.nix
-@@ -431,39 +431,42 @@ in
-     };
-   };
- 
--  config = lib.mkIf cfg.enable {
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable {
-+      services.udev.packages = [ pkgs.libinput.out ];
-+    })
- 
--    services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
-+    (lib.mkIf (cfg.enable && config.services.xserver.enable) {
-+      services.xserver.modules = [ pkgs.xorg.xf86inputlibinput ];
- 
--    environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
-+      # for man pages
-+      environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
- 
--    environment.etc =
--      let
--        cfgPath = "X11/xorg.conf.d/40-libinput.conf";
--      in
--      {
--        ${cfgPath} = {
--          source = pkgs.xorg.xf86inputlibinput.out + "/share/" + cfgPath;
-+      environment.etc =
-+        let
-+          cfgPath = "X11/xorg.conf.d/40-libinput.conf";
-+        in
-+        {
-+          ${cfgPath} = {
-+            source = pkgs.xorg.xf86inputlibinput.out + "/share/" + cfgPath;
-+          };
-         };
--      };
--
--    services.udev.packages = [ pkgs.libinput.out ];
--
--    services.xserver.inputClassSections = [
--      (mkX11ConfigForDevice "mouse" "Pointer")
--      (mkX11ConfigForDevice "touchpad" "Touchpad")
--    ];
- 
--    assertions = [
--      # already present in synaptics.nix
--      /*
--        {
--          assertion = !config.services.xserver.synaptics.enable;
--          message = "Synaptics and libinput are incompatible, you cannot enable both (in services.xserver).";
--        }
--      */
--    ];
-+      services.xserver.inputClassSections = [
-+        (mkX11ConfigForDevice "mouse" "Pointer")
-+        (mkX11ConfigForDevice "touchpad" "Touchpad")
-+      ];
- 
--  };
-+      assertions = [
-+        # already present in synaptics.nix
-+        /*
-+          {
-+            assertion = !config.services.xserver.synaptics.enable;
-+            message = "Synaptics and libinput are incompatible, you cannot enable both (in services.xserver).";
-+          }
-+        */
-+      ];
-+    })
-+  ];
- 
- }
+Key changes by theme:
+
+**Refactor to `finalAttrs` and attribute usage:**
+- All affected package files now use `stdenv.mkDerivation (finalAttrs: { ... })` instead of `stdenv.mkDerivation rec { ... }`.
+
+- All references to attributes such as `version`, `src`, and related fields inside the derivation are now accessed via `finalAttrs`, e.g., `${finalAttrs.version}` instead of `${version}`.
+
+**Desktop item and metadata improvements:**
+- In `abaddon`, desktop item fields are now set explicitly to string literals rather than referencing variables, providing clearer intent and reducing ambiguity.
+
+**Consistency and cleanup:**
+- All files now end the derivation with `})` instead of `}` to match the new argument style.
+
+These changes are largely mechanical but important for long-term maintainability and compatibility with evolving Nixpkgs best practices.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481410
+base-commit: e4f148c357b23cfdb966a3da9a811b644f810bcf
