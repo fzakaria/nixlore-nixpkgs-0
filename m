@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsop: 0.9.2 -> 0.9.3
-Date: Sun, 18 Jan 2026 11:08:40 +0000
-Message-ID: <481281.patch.e9a3c00592e4@nixpkgs.nixlore.dev>
-In-Reply-To: <481281@nixpkgs.nixlore.dev>
-References: <481281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sun, 18 Jan 2026 11:11:49 +0000
+Message-ID: <481112.rc2702327252@nixpkgs.nixlore.dev>
+In-Reply-To: <481112.rc2702033867@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev> <481112.rc2702033867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481281/commits/e9a3c00592e4d7cb9b743e190699b2c347a52994
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702327252
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+> @@ -103,485 +91,38 @@ assert lib.asserts.assertMsg (
+> [...]
+> +  src = fetchurl {
+> +    url = "mirror://gnu/grub/grub-${version}.tar.xz";
+> +    hash = "sha256-vI08c1NbiDjYyOJlTXPtxOaujIrNtF1d9dyaFUdEbUM=";
+>    };
+> 
+>    patches = [
+>      ./fix-bash-completion.patch
+> -    ./add-hidden-menu-entries.patch
 
-diff --git a/pkgs/by-name/rs/rsop/package.nix b/pkgs/by-name/rs/rsop/package.nix
-index c09ce45d476a..6ff92c7fe5ba 100644
---- a/pkgs/by-name/rs/rsop/package.nix
-+++ b/pkgs/by-name/rs/rsop/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rsop";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "heiko";
-     repo = "rsop";
-     rev = "rsop/v${version}";
--    hash = "sha256-rjlkXiG96TbAt7JLbEC/ExKAOfMpGbTc/ZXjLSXN3lw=";
-+    hash = "sha256-eP3jh5TIhMHDWnttnYvBre/tfzxajLNGtInWNiFAPiw=";
-   };
- 
--  cargoHash = "sha256-6o/JF25KJIKYtdeC9/ezAdwLk2GOGCu2r2FSLGxGzeY=";
-+  cargoHash = "sha256-vmxqpOABd7S/htX8bbThyvfOSBY9f1CjX0gY9NQVHss=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Sorry. I wasn't aware you didn't want anything to do with GRUB. 
+
+I just pressed the shiny blue "Request review" button on all of the suggestions. I'll be a bit more careful next time.
