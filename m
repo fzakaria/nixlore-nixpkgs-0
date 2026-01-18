@@ -1,15 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.resolved: incorrectly generates the configuration file
-Date: Sun, 18 Jan 2026 01:57:08 +0000
-Message-ID: <480964.closed.1768701428@nixpkgs.nixlore.dev>
-In-Reply-To: <480964@nixpkgs.nixlore.dev>
-References: <480964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot3: 3.6 -> 3.6.2
+Date: Sun, 18 Jan 2026 02:09:13 +0000
+Message-ID: <480915.rc2701973308@nixpkgs.nixlore.dev>
+In-Reply-To: <480915.patch.ef3d0ccd3266@nixpkgs.nixlore.dev>
+References: <480915@nixpkgs.nixlore.dev> <480915.patch.ef3d0ccd3266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480964
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480915#discussion_r2701973308
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/godot/3/mono/update-glue-version.sh b/pkgs/development/tools/godot/3/mono/update-glue-version.sh
+> @@ -27,7 +27,7 @@ steam-run "$gddir"/Godot_v$gdversion-stable_mono_x11_64/Godot_v$gdversion-stable
+>  # Extract the glue version.
+>  glueversion=$(grep -Po '(?<=get_cs_glue_version\(\) \{ return )[0-9]+(?=; \})' "$gluedir"/mono_glue.gen.cpp)
+> 
+> -patchdir=./patches/gen_cs_glue_version.py/
+> +patchdir="$(dirname -- "$0")/patches/gen_cs_glue_version.py/"
+
+I don't really understand this.  Is this the same as using `$PWD`?
