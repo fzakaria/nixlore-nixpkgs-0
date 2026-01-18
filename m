@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.magic-wormhole: 0.21.1 -> 0.22.0
-Date: Sun, 18 Jan 2026 18:11:04 +0000
-Message-ID: <476748.closed.1768759864@nixpkgs.nixlore.dev>
-In-Reply-To: <476748@nixpkgs.nixlore.dev>
-References: <476748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusesoc: 2.2.1 -> 2.4.5; enable tests
+Date: Sun, 18 Jan 2026 18:55:09 +0000
+Message-ID: <476946.merged.1768762509@nixpkgs.nixlore.dev>
+In-Reply-To: <476946@nixpkgs.nixlore.dev>
+References: <476946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476748
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 61f3737eec3ca9c7722e1be66fa6f212336b6aab.
