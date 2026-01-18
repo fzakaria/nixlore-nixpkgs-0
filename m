@@ -1,13 +1,13 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_108: init at 0.2.108
-Date: Sun, 18 Jan 2026 17:15:13 +0000
-Message-ID: <481361.c3765510646@nixpkgs.nixlore.dev>
-In-Reply-To: <481361@nixpkgs.nixlore.dev>
-References: <481361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concessio: 0.1.10 -> 0.2.1
+Date: Sun, 18 Jan 2026 17:17:26 +0000
+Message-ID: <481365.c3765512714@nixpkgs.nixlore.dev>
+In-Reply-To: <481365@nixpkgs.nixlore.dev>
+References: <481365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481361#issuecomment-3765510646
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481365#issuecomment-3765512714
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 481361`
-Commit: [`cd2ebcc6c3fc9dac8e50d3f0ee29dbdfd3fbfd4e`](https://github.com/NixOS/nixpkgs/commit/cd2ebcc6c3fc9dac8e50d3f0ee29dbdfd3fbfd4e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd2ebcc6c3fc9dac8e50d3f0ee29dbdfd3fbfd4e..pull/481361/head))
-Merge: [`448c5bfcc0180e0f1a574a64a566cb697bce4b85`](https://github.com/NixOS/nixpkgs/commit/448c5bfcc0180e0f1a574a64a566cb697bce4b85)
+Command: `nixpkgs-review pr 481365`
+Commit: [`fffcaadeceac75f9de3eee146d6cf87639a8b0b7`](https://github.com/NixOS/nixpkgs/commit/fffcaadeceac75f9de3eee146d6cf87639a8b0b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fffcaadeceac75f9de3eee146d6cf87639a8b0b7..pull/481365/head))
+Merge: [`4c0271e1dbc94369238376b815ee968d90778368`](https://github.com/NixOS/nixpkgs/commit/4c0271e1dbc94369238376b815ee968d90778368)
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/21115307067
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21115519126
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- wasm-bindgen-cli_0_2_108
+- concessio
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- wasm-bindgen-cli_0_2_108
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- wasm-bindgen-cli_0_2_108
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- wasm-bindgen-cli_0_2_108
+- concessio
