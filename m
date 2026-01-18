@@ -1,82 +1,32 @@
-From: "ryoppippi" <1560508+ryoppippi@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gwq: init at 0.0.11
-Date: Sun, 18 Jan 2026 13:54:53 +0000
-Message-ID: <481315.patch.ac802be86ad5@nixpkgs.nixlore.dev>
-In-Reply-To: <481315@nixpkgs.nixlore.dev>
-References: <481315@nixpkgs.nixlore.dev>
+Subject: Dask distributed Vulnerable to Remote Code Execution via Jupyter Proxy and Dashboard
+Date: Sun, 18 Jan 2026 13:55:17 +0000
+Message-ID: <481316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481315/commits/ac802be86ad5fa06f6b34733755abca1ce426d10
-X-GitHub-Login: ryoppippi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481316
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gw/gwq/package.nix | 57 +++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/gw/gwq/package.nix
+- [CVE-2026-23528](https://nvd.nist.gov/vuln/detail/CVE-2026-23528)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0032)
+- affected package maintainers: cc @teh, @cameroncuttingedge
 
-diff --git a/pkgs/by-name/gw/gwq/package.nix b/pkgs/by-name/gw/gwq/package.nix
-new file mode 100644
-index 000000000000..2a8b7a60f47b
---- /dev/null
-+++ b/pkgs/by-name/gw/gwq/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  installShellFiles,
-+  testers,
-+  writableTmpDirAsHomeHook,
-+  gwq,
-+}:
-+
-+buildGoModule rec {
-+  pname = "gwq";
-+  version = "0.0.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "d-kuro";
-+    repo = "gwq";
-+    tag = "v${version}";
-+    hash = "sha256-T9G/sbI7P2I2yXNdX95SIr7Mzx87Z5oaqZmb6Y3Fooc=";
-+  };
-+
-+  vendorHash = "sha256-c1vq9yETUYfY2BoXSEmRZj/Ceetu0NkIoVCM3wYy5iY=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/d-kuro/gwq/cmd.version=${version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd gwq \
-+      --bash <($out/bin/gwq completion bash) \
-+      --fish <($out/bin/gwq completion fish) \
-+      --zsh <($out/bin/gwq completion zsh)
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = gwq;
-+  };
-+
-+  meta = {
-+    description = "Git worktree manager with fuzzy finder";
-+    homepage = "https://github.com/d-kuro/gwq";
-+    changelog = "https://github.com/d-kuro/gwq/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ryoppippi ];
-+    mainProgram = "gwq";
-+  };
-+}
+## Description
+
+Dask distributed is a distributed task scheduler for Dask. Prior to 2026.1.0, when Jupyter Lab, jupyter-server-proxy, and Dask distributed are all run together, it is possible to craft a URL which will result in code being executed by Jupyter due to a cross-side-scripting (XSS) bug in the Dask dashboard. It is possible for attackers to craft a phishing URL that assumes Jupyter Lab and Dask may be running on localhost and using default ports. If a user clicks on the malicious link it will open an error page in the Dask Dashboard via the Jupyter Lab proxy which will cause code to be executed by the default Jupyter Python kernel. This vulnerability is fixed in 2026.1.0.
+
+Affected packages
+- `python312Packages.distributed` (2025.3.0@nixos-25.05, 2025.11.0@nixos-unstable)
+- `python313Packages.distributed` (2025.3.0@nixos-25.05, 2025.11.0@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/dask/distributed/security/advisories/GHSA-c336-7962-wfj2
+Upstream fix: https://github.com/dask/distributed/commit/ab72092a8a938923c2bb51a2cd14ca26614827fa
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481316
