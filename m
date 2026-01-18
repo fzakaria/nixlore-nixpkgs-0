@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot3: 3.6 -> 3.6.2
-Date: Sun, 18 Jan 2026 13:29:56 +0000
-Message-ID: <480915.c3765293621@nixpkgs.nixlore.dev>
-In-Reply-To: <480915@nixpkgs.nixlore.dev>
-References: <480915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add mio
+Date: Sun, 18 Jan 2026 13:35:28 +0000
+Message-ID: <480862.r3675482199@nixpkgs.nixlore.dev>
+In-Reply-To: <480862@nixpkgs.nixlore.dev>
+References: <480862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480915#issuecomment-3765293621
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480862#pullrequestreview-3675482199
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also mention in pr comment: `Fixes #481009`
+Approved.
+
+Reviewed-by: SohamG <SohamG@users.noreply.github.com>
