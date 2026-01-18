@@ -1,27 +1,54 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: better test and tmpdir resolution
-Date: Sun, 18 Jan 2026 14:33:39 +0000
-Message-ID: <481321.rc2702466762@nixpkgs.nixlore.dev>
-In-Reply-To: <481321.rc2702461223@nixpkgs.nixlore.dev>
-References: <481321@nixpkgs.nixlore.dev> <481321.rc2702461223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocrfeeder: add missing imghdr module
+Date: Sun, 18 Jan 2026 14:34:41 +0000
+Message-ID: <481335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481321#discussion_r2702466762
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481335
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
-> @@ -25,13 +27,37 @@ in
-> [...]
-> +        --header 'Authorization: {token}' \
-> +        --data '{{\"name\":\"testitem\",\"locationID\":\"{location_id}\"}}' \
-> +      ")
-> +      item_id = json.loads(item)["id"]
-> +      node.succeed(f"curl --request POST --fail 'http://localhost:${port}/api/v1/items/{item_id}/attachments' \
-> +        --header 'Authorization: {token}' \
-> +        --form 'file=test;type=text/plain;filename=test.txt' \
-> +        --form name=test.txt \
 
-I checked out the git commit with the test (before HBOX_STORAGE_CONN_STRING gets changed), and ran the test. It succeeds. Then I removed TMPDIR, and watched the test fail. Good. But I don't understand what it uploads as an attachment, as I don't see "test" or "test.txt" anywhere except for the upload.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481335
+base-commit: fb5a4b26401829d68c83e0e92b221f1b4447e4cc
