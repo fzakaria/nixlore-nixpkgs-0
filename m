@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.51.1 -> 3.51.2
-Date: Sun, 18 Jan 2026 23:02:28 +0000
-Message-ID: <481458.closed.1768777348@nixpkgs.nixlore.dev>
-In-Reply-To: <481458@nixpkgs.nixlore.dev>
-References: <481458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: init at 0.13.0
+Date: Sun, 18 Jan 2026 23:03:33 +0000
+Message-ID: <481313.rc2702798612@nixpkgs.nixlore.dev>
+In-Reply-To: <481313.patch.d3be39d92c00@nixpkgs.nixlore.dev>
+References: <481313@nixpkgs.nixlore.dev> <481313.patch.d3be39d92c00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481458
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481313#discussion_r2702798612
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/tt/ttl/package.nix b/pkgs/by-name/tt/ttl/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  installShellFiles,
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+
+these are typically ordered by apparition except for lib, which appears first
