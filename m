@@ -1,26 +1,59 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "bVdCreations" <bVdCreations@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: add parser and query dependencies
-Date: Sun, 18 Jan 2026 13:19:06 +0000
-Message-ID: <480516.rc2702407527@nixpkgs.nixlore.dev>
-In-Reply-To: <480516.patch.c9d3c1646321@nixpkgs.nixlore.dev>
-References: <480516@nixpkgs.nixlore.dev> <480516.patch.c9d3c1646321@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tuxedo-drivers: incompatibility with unstable?
+Date: Sun, 18 Jan 2026 13:20:03 +0000
+Message-ID: <480391.c3765285626@nixpkgs.nixlore.dev>
+In-Reply-To: <480391@nixpkgs.nixlore.dev>
+References: <480391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480516#discussion_r2702407527
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480391#issuecomment-3765285626
+X-GitHub-Login: bVdCreations
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -86,11 +92,22 @@ let
->      let
->        selectedGrammars = f (tree-sitter.builtGrammars // builtGrammars);
->  
-> -      grammarPlugins = map grammarToPlugin selectedGrammars;
-> +      collectDeps =
-> +        plugin:
-> +        let
-> +          deps = plugin.dependencies or [ ];
+I have the same issue.
+This commit e1c11f9d3d63c3a18c7f3feb2c34c4b5243e1169 is what gives me problems
 
-I still do not like the fact that this is needed. After https://github.com/NixOS/nixpkgs/pull/479049, the changes here can be limited to only adding support for dependencies in `buildQueries` (2 lines change, excluding tabulation). But I won't block this PR because of that, seeing that my PR doesn't get attention
+Error logs:
+`error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'nixos-system-tuxedo-26.05.20260116.e4bae1b'
+         whose name attribute is located at /nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source/pkgs/stdenv/generic/make-derivation.nix:541:13
+
+       … while evaluating attribute 'buildCommand' of derivation 'nixos-system-tuxedo-26.05.20260116.e4bae1b'
+         at /nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source/nixos/modules/system/activation/top-level.nix:69:7:
+           68|       passAsFile = [ "extraDependencies" ];
+           69|       buildCommand = systemBuilder;
+             |       ^
+           70|
+
+       … while evaluating the option `environment.etc."systemd/system".source':
+
+       … while evaluating the option `systemd.units."systemd-udevd.service".text':
+
+       … while evaluating definitions from `/nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source/nixos/modules/system/boot/systemd.nix':
+
+       … while evaluating the option `systemd.services.systemd-udevd.unitConfig':
+
+       … while evaluating definitions from `/nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source/nixos/modules/system/boot/systemd.nix':
+
+       … while evaluating the option `systemd.services.systemd-udevd.restartTriggers':
+
+       … while evaluating definitions from `/nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source/nixos/modules/services/hardware/udev.nix':
+
+       … while evaluating the option `environment.etc."udev/rules.d".source':
+
+       … while evaluating the option `services.udev.packages':
+
+       … while evaluating definitions from `/nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source/nixos/modules/hardware/tuxedo-drivers.nix':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: expected a list but found a set: { charging-priority = «thunk»; charging-profile = «thunk»; fn-lock = «thunk»; }`
