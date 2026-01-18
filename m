@@ -1,93 +1,26 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "KirisameLonnet" <KirisameLonnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: 2.26.1 -> 2.27.1
-Date: Sun, 18 Jan 2026 18:14:23 +0000
-Message-ID: <480794.c3765565461@nixpkgs.nixlore.dev>
-In-Reply-To: <480794@nixpkgs.nixlore.dev>
-References: <480794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
+Date: Sun, 18 Jan 2026 18:14:24 +0000
+Message-ID: <481022.rc2702614918@nixpkgs.nixlore.dev>
+In-Reply-To: <481022.rc2702369196@nixpkgs.nixlore.dev>
+References: <481022@nixpkgs.nixlore.dev> <481022.rc2702369196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480794#issuecomment-3765565461
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#discussion_r2702614918
+X-GitHub-Login: KirisameLonnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
+> @@ -18,6 +19,10 @@ mkKdeDerivation {
+>      (replaceVars ./hardcode-sshfs-path.patch {
+>        sshfs = lib.getExe sshfs;
+>      })
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Fixes macOS build by disabling incompatible D-Bus interfaces, plugins, and tests
+> +    ./darwin-compatibility.patch
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 480794`
-Commit: [`f9bd34e115793bfbe125aaaab1132896d2f2f487`](https://github.com/NixOS/nixpkgs/commit/f9bd34e115793bfbe125aaaab1132896d2f2f487) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9bd34e115793bfbe125aaaab1132896d2f2f487..pull/480794/head))
-Merge: [`a729ac8f33d738c57426a2a17760a8d0aebbe803`](https://github.com/NixOS/nixpkgs/commit/a729ac8f33d738c57426a2a17760a8d0aebbe803)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/21116220735
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-480794-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/76l48ma0xrvsnqcy16an6s5w1mshydnp-netbird-dashboard-2.27.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-480794-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/90isyf7m9w4b8h1awncd4d1vyr28s6wa-netbird-dashboard-2.27.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-480794-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/w06gkcsfrxabds3az4kcnf6knssbiy5p-netbird-dashboard-2.27.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-480794-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/hvvrlpcxkknkf75hg1fc2rkgafyqds4k-netbird-dashboard-2.27.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- netbird-dashboard
+Good idea, lol. The KDE community isn't quite as active as Nix, so it might take some time to get a response, but I'll reach out to them anyway.
+The support status for KDE Connect is currently ambiguous: they provide an app bundle but still label as "unofficially supported." They might not be care with our circumstances
