@@ -1,26 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow configuring gmp when cross compiling
-Date: Sun, 18 Jan 2026 15:19:39 +0000
-Message-ID: <481162.rc2702498847@nixpkgs.nixlore.dev>
-In-Reply-To: <481162.rc2702293679@nixpkgs.nixlore.dev>
-References: <481162@nixpkgs.nixlore.dev> <481162.rc2702293679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tests: fix some release references
+Date: Sun, 18 Jan 2026 15:22:09 +0000
+Message-ID: <481345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481162#discussion_r2702498847
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481345
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -50,7 +50,9 @@
->    # If enabled, GHC will be built with the GPL-free but slightly slower native
->    # bignum backend instead of the faster but GPLed gmp backend.
->    enableNativeBignum ?
-> -    !(lib.meta.availableOn stdenv.hostPlatform gmp && lib.meta.availableOn stdenv.targetPlatform gmp)
-> +    !(lib.meta.availableOn stdenv.hostPlatform gmp)
-> +    || !(lib.meta.availableOn stdenv.targetPlatform gmp)
-> +    || stdenv.targetPlatform.isStatic
+Fix some references after merging #435000. The first one is https://github.com/NixOS/nixpkgs/pull/435000#discussion_r2702490799, the second one I'm not sure whether it's needed - but it probably can't hurt.
 
-I don't have a strong opinion myself. I did it this way based on https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2553884343 but whatever consensus you guys reach works for me. 
-Current status is that we don't allow gmp for static builds because they're considered cross. More specifically, we allow `enableNativeBignum` but then skip the `--with-gmp` flags, so this seemed like the smallest relaxing of constraints that made it consistent and caused static TH to build
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481345
+base-commit: 8daa5f27288a0362db473adf651fbd7bef4a5c42
