@@ -1,258 +1,690 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/ncps: Migrate to a config file
-Date: Sun, 18 Jan 2026 02:38:46 +0000
-Message-ID: <481209.patch.447eb14a6c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/ncps: Implement a new test with locking over PostgreSQL
+Date: Sun, 18 Jan 2026 02:38:47 +0000
+Message-ID: <481209.patch.530e5c788259@nixpkgs.nixlore.dev>
 In-Reply-To: <481209@nixpkgs.nixlore.dev>
 References: <481209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481209/commits/447eb14a6c3e8f509b0355af1f2739a081672444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481209/commits/530e5c78825961ba4d561e266441bd3e244fc4fe
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The existing test is locking over Redis. The new test works in the same
+way but uses PostgreSQL for locking instead.
 ---
- nixos/modules/services/networking/ncps.nix | 201 +++++++++++----------
- 1 file changed, 101 insertions(+), 100 deletions(-)
+ nixos/tests/all-tests.nix        |   3 +-
+ nixos/tests/ncps-ha-pg-redis.nix | 218 +++++++++++++++++++++++++++++++
+ nixos/tests/ncps-ha-pg.nix       | 196 +++++++++++++++++++++++++++
+ nixos/tests/ncps-ha.nix          | 218 -------------------------------
+ 4 files changed, 416 insertions(+), 219 deletions(-)
+ create mode 100644 nixos/tests/ncps-ha-pg-redis.nix
+ create mode 100644 nixos/tests/ncps-ha-pg.nix
+ delete mode 100644 nixos/tests/ncps-ha.nix
 
-diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index 49bfe28bde6e..96f557edd41f 100644
---- a/nixos/modules/services/networking/ncps.nix
-+++ b/nixos/modules/services/networking/ncps.nix
-@@ -18,119 +18,110 @@ let
-   ];
- 
-   ncpsWrapper = pkgs.writeShellScript "ncps-wrapper" ''
-+    ${lib.optionalString (cfg.cache.secretKeyPath != null) ''
-+      export CACHE_SECRET_KEY_PATH="$CREDENTIALS_DIRECTORY/secretKey"
-+    ''}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 10a337e441fe..ed08e308eed0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1039,7 +1039,8 @@ in
+     imports = [ ./ncps.nix ];
+     defaults.services.ncps.cache.storage.local = "/path/to/ncps";
+   };
+-  ncps-ha = runTest ./ncps-ha.nix;
++  ncps-ha-pg = runTest ./ncps-ha-pg.nix;
++  ncps-ha-pg-redis = runTest ./ncps-ha-pg-redis.nix;
+   ndppd = runTest ./ndppd.nix;
+   nebula-lighthouse-service = runTest ./nebula-lighthouse-service.nix;
+   nebula.connectivity = runTest ./nebula/connectivity.nix;
+diff --git a/nixos/tests/ncps-ha-pg-redis.nix b/nixos/tests/ncps-ha-pg-redis.nix
+new file mode 100644
+index 000000000000..4bf5c6832ab8
+--- /dev/null
++++ b/nixos/tests/ncps-ha-pg-redis.nix
+@@ -0,0 +1,218 @@
++{
++  lib,
++  pkgs,
++  ...
++}:
++let
++  # s3 creds
++  bucket = "ncps";
++  region = "us-west-1";
++  accessKey = builtins.toFile "minio-access-key" "easy-key";
++  secretKey = builtins.toFile "minio-secret-key" "easy-secret";
 +
-     ${lib.optionalString (cfg.cache.storage.s3 != null) ''
-       export CACHE_STORAGE_S3_ACCESS_KEY_ID="$(cat "$CREDENTIALS_DIRECTORY/s3AccessKeyId")"
-       export CACHE_STORAGE_S3_SECRET_ACCESS_KEY="$(cat "$CREDENTIALS_DIRECTORY/s3SecretAccessKey")"
-     ''}
- 
--    ${lib.optionalString (cfg.cache.redis != null && cfg.cache.redis.passwordFile != null) ''
--      export CACHE_REDIS_PASSWORD="$(cat "$CREDENTIALS_DIRECTORY/redisPassword")"
--    ''}
-+    ${lib.optionalString (cfg.cache.redis != null) (
-+      if cfg.cache.redis.passwordFile != null then
-+        ''export CACHE_REDIS_PASSWORD="$(cat "$CREDENTIALS_DIRECTORY/redisPassword")"''
-+      else if cfg.cache.redis.password != null then
-+        ''export CACHE_REDIS_PASSWORD="${cfg.cache.redis.password}"''
-+      else
-+        ""
-+    )}
- 
-     ${lib.optionalString (cfg.cache.databaseURLFile != null) ''
-       export CACHE_DATABASE_URL="$(cat "$CREDENTIALS_DIRECTORY/databaseURL")"
-     ''}
- 
--    exec ${lib.getExe cfg.package} "$@"
-+    exec ${lib.getExe cfg.package} --config "${configFile}" "$@"
-   '';
- 
--  globalFlags = lib.concatStringsSep " " (
--    [ "--log-level='${cfg.logLevel}'" ]
--    ++ (lib.optionals cfg.openTelemetry.enable (
--      [
--        "--otel-enabled"
--      ]
--      ++ (lib.optional (
--        cfg.openTelemetry.grpcURL != null
--      ) "--otel-grpc-url='${cfg.openTelemetry.grpcURL}'")
--    ))
--    ++ (lib.optional cfg.prometheus.enable "--prometheus-enabled")
--    ++ (lib.optional (!cfg.analytics.reporting.enable) "--analytics-reporting-enabled=false")
--    ++ (lib.optional cfg.analytics.reporting.samples "--analytics-reporting-samples")
--  );
-+  settings = {
-+    log.level = cfg.logLevel;
-+    opentelemetry = lib.optionalAttrs cfg.openTelemetry.enable {
-+      enabled = true;
-+      grpc-url = cfg.openTelemetry.grpcURL;
-+    };
-+    prometheus = lib.optionalAttrs cfg.prometheus.enable {
-+      enabled = true;
-+    };
-+    analytics.reporting = {
-+      enabled = cfg.analytics.reporting.enable;
-+      samples = cfg.analytics.reporting.samples;
-+    };
-+    server.addr = cfg.server.addr;
-+    cache = {
-+      allow-delete-verb = cfg.cache.allowDeleteVerb;
-+      allow-put-verb = cfg.cache.allowPutVerb;
-+      hostname = cfg.cache.hostName;
-+      database-url = cfg.cache.databaseURL;
-+      database.pool = {
-+        max-open-conns = cfg.cache.database.pool.maxOpenConns;
-+        max-idle-conns = cfg.cache.database.pool.maxIdleConns;
-+      };
-+      max-size = cfg.cache.maxSize;
-+      lru = {
-+        schedule = cfg.cache.lru.schedule;
-+        timezone = cfg.cache.lru.scheduleTimeZone;
-+      };
-+      sign-narinfo = cfg.cache.signNarinfo;
-+      storage =
-+        if cfg.cache.storage.s3 != null then
-+          {
-+            s3 = {
-+              bucket = cfg.cache.storage.s3.bucket;
-+              endpoint = cfg.cache.storage.s3.endpoint;
-+              region = cfg.cache.storage.s3.region;
-+              force-path-style = cfg.cache.storage.s3.forcePathStyle;
-+            };
-+          }
-+        else
-+          {
-+            local = cfg.cache.storage.local;
-+          };
-+      temp-path = cfg.cache.tempPath;
-+      netrc-file = cfg.netrcFile;
-+      upstream = {
-+        urls = cfg.cache.upstream.urls;
-+        public-keys = cfg.cache.upstream.publicKeys;
-+        dialer-timeout = cfg.cache.upstream.dialerTimeout;
-+        response-header-timeout = cfg.cache.upstream.responseHeaderTimeout;
-+      };
-+      lock = {
-+        backend = cfg.cache.lock.backend;
-+        redis.key-prefix = cfg.cache.lock.redisKeyPrefix;
-+        postgres.key-prefix = cfg.cache.lock.postgresKeyPrefix;
-+        download-lock-ttl = cfg.cache.lock.downloadTTL;
-+        lru-lock-ttl = cfg.cache.lock.lruTTL;
-+        retry = {
-+          max-attempts = cfg.cache.lock.retry.maxAttempts;
-+          initial-delay = cfg.cache.lock.retry.initialDelay;
-+          max-delay = cfg.cache.lock.retry.maxDelay;
-+          jitter = cfg.cache.lock.retry.jitter;
++  # pg creds
++  postgresPassword = "easypwd";
++
++  # redis creds
++  redisPassword = "easypwd";
++
++  initMinio = pkgs.writeShellScriptBin "init-minio.sh" ''
++    set -euo pipefail
++
++    mc alias set local "http://127.0.0.1:9000" minioadmin minioadmin
++    mc mb local/${bucket}
++    mc admin user svcacct add --access-key "$(cat ${accessKey})" --secret-key "$(cat ${secretKey})" local minioadmin
++  '';
++
++  ncpsAttrs = hostname: {
++    services.ncps = {
++      enable = true;
++
++      analytics.reporting.enable = false;
++
++      cache = {
++        hostName = hostname;
++
++        databaseURL = "postgres://ncps:${lib.escapeURL postgresPassword}@postgres:5432/ncps?sslmode=disable";
++
++        lock.backend = "redis";
++
++        secretKeyPath = builtins.toString (
++          pkgs.writeText "ncps-cache-key" "ncps:dcrGsrku0KvltFhrR5lVIMqyloAdo0y8vYZOeIFUSLJS2IToL7dPHSSCk/fi+PJf8EorpBn8PU7MNhfvZoI8mA=="
++        );
++
++        redis = {
++          addresses = [ "redis:6379" ];
++          passwordFile = builtins.toFile "redis-password" redisPassword;
 +        };
-+        allow-degraded-mode = cfg.cache.lock.allowDegradedMode;
++
++        storage.s3 = {
++          inherit bucket region;
++
++          endpoint = "http://minio:9000";
++
++          accessKeyIdPath = accessKey;
++          secretAccessKeyPath = secretKey;
++        };
++
++        upstream = {
++          urls = [ "http://harmonia:5000" ];
++          publicKeys = [
++            "cache.example.com-1:eIGQXcGQpc00x6/XFcyacLEUmC07u4RAEHt5Y8vdglo="
++          ];
++        };
 +      };
-+      redis = lib.optionalAttrs (cfg.cache.redis != null) {
-+        addrs = cfg.cache.redis.addresses;
-+        db = cfg.cache.redis.database;
-+        username = cfg.cache.redis.username;
-+        use-tls = cfg.cache.redis.useTLS;
-+        pool-size = cfg.cache.redis.poolSize;
++    };
++
++    networking.firewall.allowedTCPPorts = [ 8501 ];
++  };
++in
++{
++  name = "ncps-storage-s3";
++  meta = with lib.maintainers; {
++    maintainers = [
++      aciceri
++      kalbasit
++    ];
++  };
++
++  nodes = {
++    client0 = {
++      nix.settings = {
++        substituters = lib.mkForce [ "http://ncps0:8501" ];
++        trusted-public-keys = lib.mkForce [
++          "ncps:UtiE6C+3Tx0kgpP34vjyX/BKK6QZ/D1OzDYX72aCPJg="
++        ];
++      };
++    };
++
++    client1 = {
++      nix.settings = {
++        substituters = lib.mkForce [ "http://ncps1:8501" ];
++        trusted-public-keys = lib.mkForce [
++          "ncps:UtiE6C+3Tx0kgpP34vjyX/BKK6QZ/D1OzDYX72aCPJg="
++        ];
++      };
++    };
++
++    harmonia = {
++      services.harmonia = {
++        enable = true;
++        signKeyPaths = [
++          (pkgs.writeText "cache-key" "cache.example.com-1:9FhO0w+7HjZrhvmzT1VlAZw4OSAlFGTgC24Seg3tmPl4gZBdwZClzTTHr9cVzJpwsRSYLTu7hEAQe3ljy92CWg==")
++        ];
++        settings.priority = 35;
++      };
++
++      networking.firewall.allowedTCPPorts = [ 5000 ];
++      system.extraDependencies = [ pkgs.emptyFile ];
++    };
++
++    minio = {
++      services.minio = {
++        inherit region;
++
++        enable = true;
++      };
++
++      networking.firewall.allowedTCPPorts = [ 9000 ];
++      environment.systemPackages = [
++        pkgs.minio-client
++        initMinio
++      ];
++    };
++
++    ncps0 = lib.mkMerge [
++      (ncpsAttrs "ncps0")
++      {
++        services.ncps.cache.databaseURL = lib.mkForce null;
++        services.ncps.cache.databaseURLFile = builtins.toFile "db-url" "postgres://ncps:${lib.escapeURL postgresPassword}@postgres:5432/ncps?sslmode=disable";
++      }
++    ];
++    ncps1 = ncpsAttrs "ncps1";
++
++    postgres = {
++      services.postgresql = {
++        enable = true;
++        enableTCPIP = true;
++        authentication = ''
++          host all all all scram-sha-256
++        '';
++        initialScript = pkgs.writeText "init-postgres.sql" ''
++          CREATE DATABASE "ncps" WITH ENCODING = 'UTF8';
++          CREATE ROLE "ncps" WITH LOGIN PASSWORD '${
++            builtins.replaceStrings [ "'" ] [ "''" ] postgresPassword
++          }';
++          ALTER DATABASE "ncps" OWNER TO "ncps";
++        '';
++      };
++
++      networking.firewall.allowedTCPPorts = [ 5432 ];
++    };
++
++    redis = {
++      services.redis.servers.ncps = {
++        enable = true;
++        openFirewall = true;
++        port = 6379;
++        requirePass = redisPassword;
++        bind = null;
 +      };
 +    };
 +  };
- 
--  serveFlags = lib.concatStringsSep " " (
--    [
--      "--cache-hostname='${cfg.cache.hostName}'"
--      "--cache-lock-backend='${cfg.cache.lock.backend}'"
--      "--cache-temp-path='${cfg.cache.tempPath}'"
--      "--server-addr='${cfg.server.addr}'"
--    ]
--    ++ (lib.optional (cfg.cache.databaseURL != null) "--cache-database-url='${cfg.cache.databaseURL}'")
--    ++ (lib.optional (cfg.cache.database.pool.maxOpenConns != 0)
--      "--cache-database-pool-max-open-conns='${builtins.toString cfg.cache.database.pool.maxOpenConns}'"
--    )
--    ++ (lib.optional (cfg.cache.database.pool.maxIdleConns != 0)
--      "--cache-database-pool-max-idle-conns='${builtins.toString cfg.cache.database.pool.maxIdleConns}'"
-+  configFile = pkgs.writeText "ncps-config.json" (
-+    builtins.toJSON (
-+      lib.filterAttrsRecursive (_: v: v != null && v != { } && v != "" && v != [ ]) settings
-     )
--    ++ (lib.optionals (cfg.cache.redis != null) (
--      [
--        "--cache-redis-db='${builtins.toString cfg.cache.redis.database}'"
--        "--cache-redis-pool-size='${builtins.toString cfg.cache.redis.poolSize}'"
--      ]
--      ++ (lib.forEach cfg.cache.redis.addresses (addr: "--cache-redis-addrs='${addr}'"))
--      ++ (lib.optional (
--        cfg.cache.redis.username != null
--      ) "--cache-redis-username='${cfg.cache.redis.username}'")
--      ++ (lib.optional (
--        cfg.cache.redis.password != null
--      ) "--cache-redis-password='${cfg.cache.redis.password}'")
--      ++ (lib.optional cfg.cache.redis.useTLS "--cache-redis-use-tls")
--    ))
--    ++ (lib.optional (
--      cfg.cache.storage.s3 == null
--    ) "--cache-storage-local='${cfg.cache.storage.local}'")
--    ++ (lib.optionals (cfg.cache.storage.s3 != null) (
--      [
--        "--cache-storage-s3-bucket='${cfg.cache.storage.s3.bucket}'"
--        "--cache-storage-s3-endpoint='${cfg.cache.storage.s3.endpoint}'"
--      ]
--      ++ (lib.optional cfg.cache.storage.s3.forcePathStyle "--cache-storage-s3-force-path-style")
--      ++ (lib.optional (
--        cfg.cache.storage.s3.region != null
--      ) "--cache-storage-s3-region='${cfg.cache.storage.s3.region}'")
--    ))
--    ++ (lib.optional cfg.cache.allowDeleteVerb "--cache-allow-delete-verb")
--    ++ (lib.optional cfg.cache.allowPutVerb "--cache-allow-put-verb")
--    ++ (lib.optional (cfg.cache.maxSize != null) "--cache-max-size='${cfg.cache.maxSize}'")
--    ++ (lib.optionals (cfg.cache.lru.schedule != null) [
--      "--cache-lru-schedule='${cfg.cache.lru.schedule}'"
--      "--cache-lru-schedule-timezone='${cfg.cache.lru.scheduleTimeZone}'"
--    ])
--    ++ (lib.optional (
--      cfg.cache.lock.redisKeyPrefix != "ncps:lock:"
--    ) "--cache-lock-redis-key-prefix='${cfg.cache.lock.redisKeyPrefix}'")
--    ++ (lib.optional (
--      cfg.cache.lock.postgresKeyPrefix != "ncps:lock:"
--    ) "--cache-lock-postgres-key-prefix='${cfg.cache.lock.postgresKeyPrefix}'")
--    ++ (lib.optional (
--      cfg.cache.lock.downloadTTL != "5m0s"
--    ) "--cache-lock-download-ttl='${cfg.cache.lock.downloadTTL}'")
--    ++ (lib.optional (
--      cfg.cache.lock.lruTTL != "30m0s"
--    ) "--cache-lock-lru-ttl='${cfg.cache.lock.lruTTL}'")
--    ++ (lib.optional (
--      cfg.cache.lock.retry.maxAttempts != 3
--    ) "--cache-lock-retry-max-attempts='${builtins.toString cfg.cache.lock.retry.maxAttempts}'")
--    ++ (lib.optional (
--      cfg.cache.lock.retry.initialDelay != "100ms"
--    ) "--cache-lock-retry-initial-delay='${cfg.cache.lock.retry.initialDelay}'")
--    ++ (lib.optional (
--      cfg.cache.lock.retry.maxDelay != "2s"
--    ) "--cache-lock-retry-max-delay='${cfg.cache.lock.retry.maxDelay}'")
--    ++ (lib.optional (!cfg.cache.lock.retry.jitter) "--cache-lock-retry-jitter='false'")
--    ++ (lib.optional cfg.cache.lock.allowDegradedMode "--cache-lock-allow-degraded-mode")
--    ++ (lib.optional (cfg.cache.secretKeyPath != null) "--cache-secret-key-path='%d/secretKey'")
--    ++ (lib.optional (!cfg.cache.signNarinfo) "--cache-sign-narinfo='false'")
--    ++ (lib.optional (
--      cfg.cache.upstream.dialerTimeout != null
--    ) "--cache-upstream-dialer-timeout='${cfg.cache.upstream.dialerTimeout}'")
--    ++ (lib.optional (
--      cfg.cache.upstream.responseHeaderTimeout != null
--    ) "--cache-upstream-response-header-timeout='${cfg.cache.upstream.responseHeaderTimeout}'")
--    ++ (lib.forEach cfg.cache.upstream.publicKeys (pk: "--cache-upstream-public-key='${pk}'"))
--    ++ (lib.forEach cfg.cache.upstream.urls (url: "--cache-upstream-url='${url}'"))
--    ++ (lib.optional (cfg.netrcFile != null) "--netrc-file='${cfg.netrcFile}'")
-   );
- 
-   isSqlite = cfg.cache.databaseURL != null && lib.strings.hasPrefix "sqlite:" cfg.cache.databaseURL;
-@@ -300,6 +291,16 @@ in
-             description = ''
-               Lock backend to use: 'local' (single instance), 'redis'
-               (distributed), 'postgres' (distributed, requires PostgreSQL).
 +
-+              Advisory Locks and Connection Pools: If you use PostgreSQL as
-+              your distributed lock backend, each active lock consumes a
-+              dedicated connection from the pool. A single request can consume
-+              up to 3 connections simultaneously.
++  testScript =
++    { nodes, ... }:
++    let
++      narinfoName =
++        (lib.strings.removePrefix "/nix/store/" (
++          lib.strings.removeSuffix "-empty-file" pkgs.emptyFile.outPath
++        ))
++        + ".narinfo";
 +
-+              To avoid deadlocks under concurrent load, ensure
-+              {option}`services.ncps.cache.database.pool.maxOpenConns` is
-+              significantly higher than your expected concurrency (at least
-+              50-100 is recommended).
-             '';
-           };
- 
-@@ -691,7 +692,7 @@ in
- 
-       serviceConfig = lib.mkMerge [
-         {
--          ExecStart = "${ncpsWrapper} ${globalFlags} serve ${serveFlags}";
-+          ExecStart = "${ncpsWrapper} serve";
-           User = "ncps";
-           Group = "ncps";
-           Restart = "on-failure";
++      narinfoNameChars = lib.strings.stringToCharacters narinfoName;
++
++      narinfoPath = lib.concatStringsSep "/" [
++        (builtins.head nodes.minio.services.minio.dataDir)
++        bucket
++        "store/narinfo"
++        (lib.lists.elemAt narinfoNameChars 0)
++        ((lib.lists.elemAt narinfoNameChars 0) + (lib.lists.elemAt narinfoNameChars 1))
++        narinfoName
++        "xl.meta"
++      ];
++    in
++    ''
++      harmonia.start()
++      minio.start()
++      postgres.start()
++      redis.start()
++
++      minio.wait_for_unit("minio.service")
++
++      minio.wait_until_succeeds("init-minio.sh")
++
++      postgres.wait_for_unit("postgresql.service")
++      redis.wait_for_unit("redis-ncps.service")
++
++      redis.wait_until_succeeds("redis-cli -h redis -p 6379 -a '${redisPassword}' ping")
++
++      start_all()
++
++      harmonia.wait_for_unit("harmonia.service")
++
++      ncps0.wait_for_unit("ncps.service")
++      ncps1.wait_for_unit("ncps.service")
++
++      client0.wait_until_succeeds("curl -f http://ncps0:8501/ | grep '\"hostname\":\"${toString nodes.ncps0.services.ncps.cache.hostName}\"' >&2")
++      client1.wait_until_succeeds("curl -f http://ncps1:8501/ | grep '\"hostname\":\"${toString nodes.ncps1.services.ncps.cache.hostName}\"' >&2")
++
++      client0.succeed("cat /etc/nix/nix.conf >&2")
++      client0.succeed("nix-store --realise ${pkgs.emptyFile}")
++
++      client1.succeed("cat /etc/nix/nix.conf >&2")
++      client1.succeed("nix-store --realise ${pkgs.emptyFile}")
++
++      minio.succeed("cat ${narinfoPath} >&2")
++    '';
++}
+diff --git a/nixos/tests/ncps-ha-pg.nix b/nixos/tests/ncps-ha-pg.nix
+new file mode 100644
+index 000000000000..45bb7a14b7a5
+--- /dev/null
++++ b/nixos/tests/ncps-ha-pg.nix
+@@ -0,0 +1,196 @@
++{
++  lib,
++  pkgs,
++  ...
++}:
++let
++  # s3 creds
++  bucket = "ncps";
++  region = "us-west-1";
++  accessKey = builtins.toFile "minio-access-key" "easy-key";
++  secretKey = builtins.toFile "minio-secret-key" "easy-secret";
++
++  # pg creds
++  postgresPassword = "easypwd";
++
++  initMinio = pkgs.writeShellScriptBin "init-minio.sh" ''
++    set -euo pipefail
++
++    mc alias set local "http://127.0.0.1:9000" minioadmin minioadmin
++    mc mb local/${bucket}
++    mc admin user svcacct add --access-key "$(cat ${accessKey})" --secret-key "$(cat ${secretKey})" local minioadmin
++  '';
++
++  ncpsAttrs = hostname: {
++    services.ncps = {
++      enable = true;
++
++      analytics.reporting.enable = false;
++
++      cache = {
++        hostName = hostname;
++
++        databaseURL = "postgres://ncps:${lib.escapeURL postgresPassword}@postgres:5432/ncps?sslmode=disable";
++
++        lock.backend = "postgres";
++
++        secretKeyPath = builtins.toString (
++          pkgs.writeText "ncps-cache-key" "ncps:dcrGsrku0KvltFhrR5lVIMqyloAdo0y8vYZOeIFUSLJS2IToL7dPHSSCk/fi+PJf8EorpBn8PU7MNhfvZoI8mA=="
++        );
++
++        storage.s3 = {
++          inherit bucket region;
++
++          endpoint = "http://minio:9000";
++
++          accessKeyIdPath = accessKey;
++          secretAccessKeyPath = secretKey;
++        };
++
++        upstream = {
++          urls = [ "http://harmonia:5000" ];
++          publicKeys = [
++            "cache.example.com-1:eIGQXcGQpc00x6/XFcyacLEUmC07u4RAEHt5Y8vdglo="
++          ];
++        };
++      };
++    };
++
++    networking.firewall.allowedTCPPorts = [ 8501 ];
++  };
++in
++{
++  name = "ncps-storage-s3";
++  meta = with lib.maintainers; {
++    maintainers = [
++      aciceri
++      kalbasit
++    ];
++  };
++
++  nodes = {
++    client0 = {
++      nix.settings = {
++        substituters = lib.mkForce [ "http://ncps0:8501" ];
++        trusted-public-keys = lib.mkForce [
++          "ncps:UtiE6C+3Tx0kgpP34vjyX/BKK6QZ/D1OzDYX72aCPJg="
++        ];
++      };
++    };
++
++    client1 = {
++      nix.settings = {
++        substituters = lib.mkForce [ "http://ncps1:8501" ];
++        trusted-public-keys = lib.mkForce [
++          "ncps:UtiE6C+3Tx0kgpP34vjyX/BKK6QZ/D1OzDYX72aCPJg="
++        ];
++      };
++    };
++
++    harmonia = {
++      services.harmonia = {
++        enable = true;
++        signKeyPaths = [
++          (pkgs.writeText "cache-key" "cache.example.com-1:9FhO0w+7HjZrhvmzT1VlAZw4OSAlFGTgC24Seg3tmPl4gZBdwZClzTTHr9cVzJpwsRSYLTu7hEAQe3ljy92CWg==")
++        ];
++        settings.priority = 35;
++      };
++
++      networking.firewall.allowedTCPPorts = [ 5000 ];
++      system.extraDependencies = [ pkgs.emptyFile ];
++    };
++
++    minio = {
++      services.minio = {
++        inherit region;
++
++        enable = true;
++      };
++
++      networking.firewall.allowedTCPPorts = [ 9000 ];
++      environment.systemPackages = [
++        pkgs.minio-client
++        initMinio
++      ];
++    };
++
++    ncps0 = lib.mkMerge [
++      (ncpsAttrs "ncps0")
++      {
++        services.ncps.cache.databaseURL = lib.mkForce null;
++        services.ncps.cache.databaseURLFile = builtins.toFile "db-url" "postgres://ncps:${lib.escapeURL postgresPassword}@postgres:5432/ncps?sslmode=disable";
++      }
++    ];
++    ncps1 = ncpsAttrs "ncps1";
++
++    postgres = {
++      services.postgresql = {
++        enable = true;
++        enableTCPIP = true;
++        authentication = ''
++          host all all all scram-sha-256
++        '';
++        initialScript = pkgs.writeText "init-postgres.sql" ''
++          CREATE DATABASE "ncps" WITH ENCODING = 'UTF8';
++          CREATE ROLE "ncps" WITH LOGIN PASSWORD '${
++            builtins.replaceStrings [ "'" ] [ "''" ] postgresPassword
++          }';
++          ALTER DATABASE "ncps" OWNER TO "ncps";
++        '';
++      };
++
++      networking.firewall.allowedTCPPorts = [ 5432 ];
++    };
++  };
++
++  testScript =
++    { nodes, ... }:
++    let
++      narinfoName =
++        (lib.strings.removePrefix "/nix/store/" (
++          lib.strings.removeSuffix "-empty-file" pkgs.emptyFile.outPath
++        ))
++        + ".narinfo";
++
++      narinfoNameChars = lib.strings.stringToCharacters narinfoName;
++
++      narinfoPath = lib.concatStringsSep "/" [
++        (builtins.head nodes.minio.services.minio.dataDir)
++        bucket
++        "store/narinfo"
++        (lib.lists.elemAt narinfoNameChars 0)
++        ((lib.lists.elemAt narinfoNameChars 0) + (lib.lists.elemAt narinfoNameChars 1))
++        narinfoName
++        "xl.meta"
++      ];
++    in
++    ''
++      harmonia.start()
++      minio.start()
++      postgres.start()
++
++      minio.wait_for_unit("minio.service")
++
++      minio.wait_until_succeeds("init-minio.sh")
++
++      postgres.wait_for_unit("postgresql.service")
++
++      start_all()
++
++      harmonia.wait_for_unit("harmonia.service")
++
++      ncps0.wait_for_unit("ncps.service")
++      ncps1.wait_for_unit("ncps.service")
++
++      client0.wait_until_succeeds("curl -f http://ncps0:8501/ | grep '\"hostname\":\"${toString nodes.ncps0.services.ncps.cache.hostName}\"' >&2")
++      client1.wait_until_succeeds("curl -f http://ncps1:8501/ | grep '\"hostname\":\"${toString nodes.ncps1.services.ncps.cache.hostName}\"' >&2")
++
++      client0.succeed("cat /etc/nix/nix.conf >&2")
++      client0.succeed("nix-store --realise ${pkgs.emptyFile}")
++
++      client1.succeed("cat /etc/nix/nix.conf >&2")
++      client1.succeed("nix-store --realise ${pkgs.emptyFile}")
++
++      minio.succeed("cat ${narinfoPath} >&2")
++    '';
++}
+diff --git a/nixos/tests/ncps-ha.nix b/nixos/tests/ncps-ha.nix
+deleted file mode 100644
+index 4bf5c6832ab8..000000000000
+--- a/nixos/tests/ncps-ha.nix
++++ /dev/null
+@@ -1,218 +0,0 @@
+-{
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-let
+-  # s3 creds
+-  bucket = "ncps";
+-  region = "us-west-1";
+-  accessKey = builtins.toFile "minio-access-key" "easy-key";
+-  secretKey = builtins.toFile "minio-secret-key" "easy-secret";
+-
+-  # pg creds
+-  postgresPassword = "easypwd";
+-
+-  # redis creds
+-  redisPassword = "easypwd";
+-
+-  initMinio = pkgs.writeShellScriptBin "init-minio.sh" ''
+-    set -euo pipefail
+-
+-    mc alias set local "http://127.0.0.1:9000" minioadmin minioadmin
+-    mc mb local/${bucket}
+-    mc admin user svcacct add --access-key "$(cat ${accessKey})" --secret-key "$(cat ${secretKey})" local minioadmin
+-  '';
+-
+-  ncpsAttrs = hostname: {
+-    services.ncps = {
+-      enable = true;
+-
+-      analytics.reporting.enable = false;
+-
+-      cache = {
+-        hostName = hostname;
+-
+-        databaseURL = "postgres://ncps:${lib.escapeURL postgresPassword}@postgres:5432/ncps?sslmode=disable";
+-
+-        lock.backend = "redis";
+-
+-        secretKeyPath = builtins.toString (
+-          pkgs.writeText "ncps-cache-key" "ncps:dcrGsrku0KvltFhrR5lVIMqyloAdo0y8vYZOeIFUSLJS2IToL7dPHSSCk/fi+PJf8EorpBn8PU7MNhfvZoI8mA=="
+-        );
+-
+-        redis = {
+-          addresses = [ "redis:6379" ];
+-          passwordFile = builtins.toFile "redis-password" redisPassword;
+-        };
+-
+-        storage.s3 = {
+-          inherit bucket region;
+-
+-          endpoint = "http://minio:9000";
+-
+-          accessKeyIdPath = accessKey;
+-          secretAccessKeyPath = secretKey;
+-        };
+-
+-        upstream = {
+-          urls = [ "http://harmonia:5000" ];
+-          publicKeys = [
+-            "cache.example.com-1:eIGQXcGQpc00x6/XFcyacLEUmC07u4RAEHt5Y8vdglo="
+-          ];
+-        };
+-      };
+-    };
+-
+-    networking.firewall.allowedTCPPorts = [ 8501 ];
+-  };
+-in
+-{
+-  name = "ncps-storage-s3";
+-  meta = with lib.maintainers; {
+-    maintainers = [
+-      aciceri
+-      kalbasit
+-    ];
+-  };
+-
+-  nodes = {
+-    client0 = {
+-      nix.settings = {
+-        substituters = lib.mkForce [ "http://ncps0:8501" ];
+-        trusted-public-keys = lib.mkForce [
+-          "ncps:UtiE6C+3Tx0kgpP34vjyX/BKK6QZ/D1OzDYX72aCPJg="
+-        ];
+-      };
+-    };
+-
+-    client1 = {
+-      nix.settings = {
+-        substituters = lib.mkForce [ "http://ncps1:8501" ];
+-        trusted-public-keys = lib.mkForce [
+-          "ncps:UtiE6C+3Tx0kgpP34vjyX/BKK6QZ/D1OzDYX72aCPJg="
+-        ];
+-      };
+-    };
+-
+-    harmonia = {
+-      services.harmonia = {
+-        enable = true;
+-        signKeyPaths = [
+-          (pkgs.writeText "cache-key" "cache.example.com-1:9FhO0w+7HjZrhvmzT1VlAZw4OSAlFGTgC24Seg3tmPl4gZBdwZClzTTHr9cVzJpwsRSYLTu7hEAQe3ljy92CWg==")
+-        ];
+-        settings.priority = 35;
+-      };
+-
+-      networking.firewall.allowedTCPPorts = [ 5000 ];
+-      system.extraDependencies = [ pkgs.emptyFile ];
+-    };
+-
+-    minio = {
+-      services.minio = {
+-        inherit region;
+-
+-        enable = true;
+-      };
+-
+-      networking.firewall.allowedTCPPorts = [ 9000 ];
+-      environment.systemPackages = [
+-        pkgs.minio-client
+-        initMinio
+-      ];
+-    };
+-
+-    ncps0 = lib.mkMerge [
+-      (ncpsAttrs "ncps0")
+-      {
+-        services.ncps.cache.databaseURL = lib.mkForce null;
+-        services.ncps.cache.databaseURLFile = builtins.toFile "db-url" "postgres://ncps:${lib.escapeURL postgresPassword}@postgres:5432/ncps?sslmode=disable";
+-      }
+-    ];
+-    ncps1 = ncpsAttrs "ncps1";
+-
+-    postgres = {
+-      services.postgresql = {
+-        enable = true;
+-        enableTCPIP = true;
+-        authentication = ''
+-          host all all all scram-sha-256
+-        '';
+-        initialScript = pkgs.writeText "init-postgres.sql" ''
+-          CREATE DATABASE "ncps" WITH ENCODING = 'UTF8';
+-          CREATE ROLE "ncps" WITH LOGIN PASSWORD '${
+-            builtins.replaceStrings [ "'" ] [ "''" ] postgresPassword
+-          }';
+-          ALTER DATABASE "ncps" OWNER TO "ncps";
+-        '';
+-      };
+-
+-      networking.firewall.allowedTCPPorts = [ 5432 ];
+-    };
+-
+-    redis = {
+-      services.redis.servers.ncps = {
+-        enable = true;
+-        openFirewall = true;
+-        port = 6379;
+-        requirePass = redisPassword;
+-        bind = null;
+-      };
+-    };
+-  };
+-
+-  testScript =
+-    { nodes, ... }:
+-    let
+-      narinfoName =
+-        (lib.strings.removePrefix "/nix/store/" (
+-          lib.strings.removeSuffix "-empty-file" pkgs.emptyFile.outPath
+-        ))
+-        + ".narinfo";
+-
+-      narinfoNameChars = lib.strings.stringToCharacters narinfoName;
+-
+-      narinfoPath = lib.concatStringsSep "/" [
+-        (builtins.head nodes.minio.services.minio.dataDir)
+-        bucket
+-        "store/narinfo"
+-        (lib.lists.elemAt narinfoNameChars 0)
+-        ((lib.lists.elemAt narinfoNameChars 0) + (lib.lists.elemAt narinfoNameChars 1))
+-        narinfoName
+-        "xl.meta"
+-      ];
+-    in
+-    ''
+-      harmonia.start()
+-      minio.start()
+-      postgres.start()
+-      redis.start()
+-
+-      minio.wait_for_unit("minio.service")
+-
+-      minio.wait_until_succeeds("init-minio.sh")
+-
+-      postgres.wait_for_unit("postgresql.service")
+-      redis.wait_for_unit("redis-ncps.service")
+-
+-      redis.wait_until_succeeds("redis-cli -h redis -p 6379 -a '${redisPassword}' ping")
+-
+-      start_all()
+-
+-      harmonia.wait_for_unit("harmonia.service")
+-
+-      ncps0.wait_for_unit("ncps.service")
+-      ncps1.wait_for_unit("ncps.service")
+-
+-      client0.wait_until_succeeds("curl -f http://ncps0:8501/ | grep '\"hostname\":\"${toString nodes.ncps0.services.ncps.cache.hostName}\"' >&2")
+-      client1.wait_until_succeeds("curl -f http://ncps1:8501/ | grep '\"hostname\":\"${toString nodes.ncps1.services.ncps.cache.hostName}\"' >&2")
+-
+-      client0.succeed("cat /etc/nix/nix.conf >&2")
+-      client0.succeed("nix-store --realise ${pkgs.emptyFile}")
+-
+-      client1.succeed("cat /etc/nix/nix.conf >&2")
+-      client1.succeed("nix-store --realise ${pkgs.emptyFile}")
+-
+-      minio.succeed("cat ${narinfoPath} >&2")
+-    '';
+-}
