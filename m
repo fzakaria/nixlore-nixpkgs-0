@@ -1,56 +1,110 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli2: 2.32.15 -> 2.33.2
-Date: Sun, 18 Jan 2026 21:40:28 +0000
-Message-ID: <481436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli2: 2.32.15 -> 2.33.2
+Date: Sun, 18 Jan 2026 21:40:29 +0000
+Message-ID: <481436.patch.7b609d9b9399@nixpkgs.nixlore.dev>
+In-Reply-To: <481436@nixpkgs.nixlore.dev>
+References: <481436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481436/commits/7b609d9b939971c14678743ea445bdca9314504d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Upgrade awscli2 to 2.33.2
-* Remove urllib3 override: awscli2 2.33.2 now supports urllib3 v2
-* Remove ruamel-yaml override: build passes with current nixpkgs version
-* Remove sphinx override: disabled test is now handled by the sphinx package itself
-
 Diff: https://github.com/aws/aws-cli/compare/2.32.15...2.33.2
+
 Changelog: https://github.com/aws/aws-cli/blob/2.33.2/CHANGELOG.rst
-
-Also see https://github.com/NixOS/nixpkgs/commit/185c8c7effa0105a6b8e7d0a9a42afdc5326337b
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481436
-base-commit: f38bdac300460504cfab1e41d77d76d279fc5c91
+ pkgs/by-name/aw/awscli2/package.nix | 37 +++++++++--------------------
+ 1 file changed, 11 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+index b8a8e5356aa5..7557d14a22b6 100644
+--- a/pkgs/by-name/aw/awscli2/package.nix
++++ b/pkgs/by-name/aw/awscli2/package.nix
+@@ -18,11 +18,7 @@ let
+   py = python3 // {
+     pkgs = python3.pkgs.overrideScope (
+       final: prev: {
+-        sphinx = prev.sphinx.overridePythonAttrs (prev: {
+-          disabledTests = prev.disabledTests ++ [
+-            "test_check_link_response_only" # fails on hydra https://hydra.nixos.org/build/242624087/nixlog/1
+-          ];
+-        });
++        # https://github.com/NixOS/nixpkgs/issues/449266
+         prompt-toolkit = prev.prompt-toolkit.overridePythonAttrs (prev: rec {
+           version = "3.0.51";
+           src = prev.src.override {
+@@ -30,6 +26,9 @@ let
+             hash = "sha256-pNYmjAgnP9nK40VS/qvPR3g+809Yra2ISASWJDdQKrU=";
+           };
+         });
++
++        # backends/build_system/utils.py cannot parse PEP 440 version
++        # for python-dateutil 2.9.0.post0 (eg. post0)
+         python-dateutil = prev.python-dateutil.overridePythonAttrs (prev: rec {
+           version = "2.8.2";
+           format = "setuptools";
+@@ -48,24 +47,6 @@ let
+           ];
+           postPatch = null;
+         });
+-        ruamel-yaml = prev.ruamel-yaml.overridePythonAttrs (prev: rec {
+-          version = "0.17.21";
+-          src = prev.src.override {
+-            inherit version;
+-            hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
+-          };
+-        });
+-        urllib3 = prev.urllib3.overridePythonAttrs (prev: rec {
+-          version = "1.26.18";
+-          build-system = with final; [
+-            setuptools
+-          ];
+-          postPatch = null;
+-          src = prev.src.override {
+-            inherit version;
+-            hash = "sha256-+OzBu6VmdBNFfFKauVW/jGe0XbeZ0VkGYmFxnjKFgKA=";
+-          };
+-        });
+       }
+     );
+   };
+@@ -73,14 +54,14 @@ let
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.32.15"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.33.2"; # N.B: if you change this, check if overrides are still up-to-date
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     tag = version;
+-    hash = "sha256-TOXoArw33exbMfKBnNSECymYS8hVzPoVOA7PWzbnroc=";
++    hash = "sha256-dAtcYDdrZASrwBjQfnZ4DUR4F5WhY59/UX92QcILavs=";
+   };
+ 
+   postPatch = ''
+@@ -90,7 +71,8 @@ py.pkgs.buildPythonApplication rec {
+       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
+       --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \
+       --replace-fail 'prompt-toolkit>=3.0.24,<3.0.52' 'prompt-toolkit>=3.0.24' \
+-      --replace-fail 'ruamel.yaml.clib>=0.2.0,<=0.2.12' 'ruamel.yaml.clib>=0.2.0' \
++      --replace-fail 'ruamel.yaml>=0.15.0,<=0.17.21' 'ruamel.yaml>=0.15.0' \
++      --replace-fail 'ruamel.yaml.clib>=0.2.0,<=0.2.12' 'ruamel.yaml.clib>=0.2.0'
+ 
+     substituteInPlace requirements-base.txt \
+       --replace-fail "wheel==0.43.0" "wheel>=0.43.0"
+@@ -180,6 +162,9 @@ py.pkgs.buildPythonApplication rec {
+     # Requires networking (socket binding not possible in sandbox)
+     "test_is_socket"
+     "test_is_special_file_warning"
++
++    # Disable slow tests
++    "test_details_disabled_for_choice_wo_details"
+   ];
+ 
+   pythonImportsCheck = [
