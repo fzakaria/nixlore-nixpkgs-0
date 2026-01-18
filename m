@@ -1,48 +1,57 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/influxdb: add timeouts to ensure quick fail
-Date: Sun, 18 Jan 2026 15:45:06 +0000
-Message-ID: <481350.patch.027ca6d83bcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/influxdb: rename default config section: cluster -> coordinator
+Date: Sun, 18 Jan 2026 15:45:07 +0000
+Message-ID: <481350.patch.33a06a6ff32b@nixpkgs.nixlore.dev>
 In-Reply-To: <481350@nixpkgs.nixlore.dev>
 References: <481350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481350/commits/027ca6d83bcdb742a4ffba4d6cf30a1a3f812597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481350/commits/33a06a6ff32bbcbf9b21e14cc3c7188afca965ac
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds some timeout values to the test to ensure the test won't need to rely on external timeout values as much.
----
- nixos/tests/influxdb.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Influxdb currently gives the following warning on every start:
 
-diff --git a/nixos/tests/influxdb.nix b/nixos/tests/influxdb.nix
-index c66792ab76e4..5da5a8573cc9 100644
---- a/nixos/tests/influxdb.nix
-+++ b/nixos/tests/influxdb.nix
-@@ -18,20 +18,20 @@
+```
+deprecated config option [cluster] replaced with [coordinator]; [cluster] will not be supported in a future release
+```
+
+Fix this by renaming the cluster section accordingly.
+
+Removed the `shard-writer-timeout` setting. It seems to have been a thing in v0.9 but has been missing in the manual from v1.0 on.
+
+Added an assertion because influxdb won't start if both sections are present.
+---
+ nixos/modules/services/databases/influxdb.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/influxdb.nix b/nixos/modules/services/databases/influxdb.nix
+index bb07dd16bb58..626960f8fb74 100644
+--- a/nixos/modules/services/databases/influxdb.nix
++++ b/nixos/modules/services/databases/influxdb.nix
+@@ -69,8 +69,7 @@ in
+                 wal-partition-flush-delay = "2s";
+               };
  
-     start_all()
+-              cluster = mkAllOptionDefault {
+-                shard-writer-timeout = "5s";
++              coordinator = mkAllOptionDefault {
+                 write-timeout = "5s";
+               };
  
--    one.wait_for_unit("influxdb.service")
-+    one.wait_for_unit("influxdb.service", timeout=30)
+@@ -157,6 +156,13 @@ in
  
-     # create database
-     one.succeed(
--        "curl -XPOST http://localhost:8086/query --data-urlencode 'q=CREATE DATABASE test'"
-+        "curl --max-time 15 -XPOST http://localhost:8086/query --data-urlencode 'q=CREATE DATABASE test'"
-     )
+   config = lib.mkIf config.services.influxdb.enable {
  
-     # write some points and run simple query
-     out = one.succeed(
--        "curl -XPOST 'http://localhost:8086/write?db=test' --data-binary 'cpu_load_short,host=server01,region=us-west value=0.64 1434055562000000000'"
-+        "curl --max-time 15 -XPOST 'http://localhost:8086/write?db=test' --data-binary 'cpu_load_short,host=server01,region=us-west value=0.64 1434055562000000000'"
-     )
- 
-     qv = "SELECT value FROM cpu_load_short WHERE region='us-west'"
--    cmd = f'curl -GET "http://localhost:8086/query?db=test" --data-urlencode {shlex.quote("q="+ qv)}'
-+    cmd = f'curl --max-time 15 -GET "http://localhost:8086/query?db=test" --data-urlencode {shlex.quote("q="+ qv)}'
-     out = one.succeed(cmd)
- 
-     assert "2015-06-11T20:46:02Z" in out
++    assertions = [
++      {
++        assertion = !(cfg.settings ? cluster);
++        message = "services.influxdb.settings.cluster was renamed to services.influxdb.settings.coordinator";
++      }
++    ];
++
+     systemd.tmpfiles.rules = [
+       "d '${cfg.dataDir}' 0770 ${cfg.user} ${cfg.group} - -"
+     ];
