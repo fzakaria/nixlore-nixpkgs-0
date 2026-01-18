@@ -1,28 +1,52 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dbmate: 2.28.0 -> 2.29.3; fixes, adopt
-Date: Sun, 18 Jan 2026 23:24:52 +0000
-Message-ID: <481462.c3765869191@nixpkgs.nixlore.dev>
-In-Reply-To: <481462@nixpkgs.nixlore.dev>
-References: <481462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
+Date: Sun, 18 Jan 2026 23:25:55 +0000
+Message-ID: <481464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481462#issuecomment-3765869191
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The wrapper was using a makeWrapper targeting the buildPlatform
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a leftover from a fix I did before I converted luaPackages to use makeScopeWithSplicing
 
-Command: `nixpkgs-review pr 481462`
-Commit: `886dd2dc5ed1a9e0769c5e5ef7bdf1c4b28ffa8f`
+Fixes: https://github.com/NixOS/nixpkgs/issues/481454
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dbmate
-- ncps
+GitHub: https://github.com/NixOS/nixpkgs/pull/481464
+base-commit: 49213403e38ca893cafc83571d05bebbb782ff89
