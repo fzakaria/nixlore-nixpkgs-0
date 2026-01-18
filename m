@@ -1,55 +1,40 @@
-From: "catuhana" <catuhana@users.noreply.github.com>
+From: "tuhana" <tuhana.cat+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rygel: 45.0 -> 45.1
-Date: Sun, 18 Jan 2026 14:44:37 +0000
-Message-ID: <481337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rygel: 45.0 -> 45.1
+Date: Sun, 18 Jan 2026 14:44:38 +0000
+Message-ID: <481337.patch.ae56d4b37157@nixpkgs.nixlore.dev>
+In-Reply-To: <481337@nixpkgs.nixlore.dev>
+References: <481337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481337/commits/ae56d4b371573256052c6890aaa1c86f0c149792
 X-GitHub-Login: catuhana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separated from #481300
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ry/rygel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481337
-base-commit: f9325572784b480c9d85611871de1e6dac59dca8
+diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
+index f854150b842f..786575107ba7 100644
+--- a/pkgs/by-name/ry/rygel/package.nix
++++ b/pkgs/by-name/ry/rygel/package.nix
+@@ -38,7 +38,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rygel";
+-  version = "45.0";
++  version = "45.1";
+ 
+   # TODO: split out lib
+   outputs = [
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/rygel/${lib.versions.major finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-gmZ7kC/AZy5kz5HrcnpwE3qP3+ej2aTBWLD0sfxwCII=";
++    hash = "sha256-zzhuKA2Or5tmd6L0i6eEhMcqCVVNXFjFHNh/pZRWF8g=";
+   };
+ 
+   patches = [
