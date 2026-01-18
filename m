@@ -1,17 +1,17 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages: export MPLBACKEND to Agg to fix matplotlib tests on darwin
-Date: Sun, 18 Jan 2026 12:42:13 +0000
-Message-ID: <480979.r3675456658@nixpkgs.nixlore.dev>
-In-Reply-To: <480979@nixpkgs.nixlore.dev>
-References: <480979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
+Date: Sun, 18 Jan 2026 12:42:19 +0000
+Message-ID: <481022.c3765251311@nixpkgs.nixlore.dev>
+In-Reply-To: <481022@nixpkgs.nixlore.dev>
+References: <481022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480979#pullrequestreview-3675456658
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#issuecomment-3765251311
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> But macOS build for kdeconnect is officially supported
 
-Reviewed-by: phiadaarr <phiadaarr@users.noreply.github.com>
+Then we need to get this building the way upstream does.
