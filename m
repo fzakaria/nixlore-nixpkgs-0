@@ -1,12 +1,12 @@
 From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 18 Jan 2026 14:14:01 +0000
-Message-ID: <446307.rc2702450549@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 15:22:18 +0000
+Message-ID: <446307.rc2702500797@nixpkgs.nixlore.dev>
 In-Reply-To: <446307.rc2701273037@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev> <446307.rc2701273037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2702450549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2702500797
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      services.crowdsec.settings.general = rec {
 
-That's a neat idea! Let me cook
+What happens with values which are not allowed to be updated?
+If we use your "pipelilne" then the user could overwrite the `simulation_path` for example although it's generated at the same time.
