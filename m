@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/readline: init
-Date: Sun, 18 Jan 2026 03:40:06 +0000
-Message-ID: <441801.closed.1768707606@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 03:40:07 +0000
+Message-ID: <441801.reopened.1768707607@nixpkgs.nixlore.dev>
 In-Reply-To: <441801@nixpkgs.nixlore.dev>
 References: <441801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
