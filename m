@@ -1,22 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "kenshineto" <kenshineto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.23.1 -> 16.28.0
-Date: Sun, 18 Jan 2026 14:32:21 +0000
-Message-ID: <480463.c3765357008@nixpkgs.nixlore.dev>
-In-Reply-To: <480463@nixpkgs.nixlore.dev>
-References: <480463@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
+Date: Sun, 18 Jan 2026 14:42:22 +0000
+Message-ID: <480355.c3765366378@nixpkgs.nixlore.dev>
+In-Reply-To: <480355@nixpkgs.nixlore.dev>
+References: <480355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480463#issuecomment-3765357008
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3765366378
+X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit in your new PR doesn't contain any changes.
-
-A simpler solution here would have been to use `git rebase` followed by a `git push --force-with-lease`.
-
-In our case, we only care about the latest commit so it would have been something like:
-`git rebase -i HEAD~1`, then you would use `reword`, `git rebase --continue` to finish the rebase and `git push --force-with-lease` to push your renamed commit.
-
-For your new PR, you should apply the same changes as you did in this PR, stage them and simply use `git commit --amend`.
+I am also able to reproduce this issue, though installing `openssl_3` system-wide for me did not resolve the OpenSSL tls errors in the wpa_supplicant logs. I also tried with a overlay, having `wpa_supplicant` be build with `openssl_3` instead of `openssl`, and that did not fix the problem nor remove the tls error logs for me. :\
