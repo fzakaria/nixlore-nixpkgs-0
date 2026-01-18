@@ -1,17 +1,23 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: update MEDIA_ROOT remediation docs
-Date: Sun, 18 Jan 2026 00:23:07 +0000
-Message-ID: <481134.rc2701886061@nixpkgs.nixlore.dev>
-In-Reply-To: <481134.patch.dafae86e9d93@nixpkgs.nixlore.dev>
-References: <481134@nixpkgs.nixlore.dev> <481134.patch.dafae86e9d93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: use config.nix.package
+Date: Sun, 18 Jan 2026 00:23:13 +0000
+Message-ID: <481114.rc2701886080@nixpkgs.nixlore.dev>
+In-Reply-To: <481114.rc2701880574@nixpkgs.nixlore.dev>
+References: <481114@nixpkgs.nixlore.dev> <481114.rc2701880574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481134#discussion_r2701886061
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481114#discussion_r2701886080
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -148,7 +150,7 @@ let
+>          ''
+>            export NIX_STORE_DIR=$TMPDIR/store
+>            export NIX_STATE_DIR=$TMPDIR/state
+> -          ${pkgs.buildPackages.nix}/bin/nix-instantiate \
+> +          nix-instantiate \
 
-The removed keys should be appended to the list of the new key that you want it to redirect to.
+This would break cross builds unfortunately, the nix used here has to run on the build machine rather than the host.
