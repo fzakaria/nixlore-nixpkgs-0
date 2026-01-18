@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove normalcea
-Date: Sun, 18 Jan 2026 16:10:37 +0000
-Message-ID: <480930.merged.1768752637@nixpkgs.nixlore.dev>
-In-Reply-To: <480930@nixpkgs.nixlore.dev>
-References: <480930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-shell: 4.0.0 -> 4.1.1
+Date: Sun, 18 Jan 2026 16:13:24 +0000
+Message-ID: <480932.c3765451117@nixpkgs.nixlore.dev>
+In-Reply-To: <480932@nixpkgs.nixlore.dev>
+References: <480932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480930
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480932#issuecomment-3765451117
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e224a003f7ace290d501a0ed7c037545abf4a6a1.
+A new tag has been pushed https://github.com/noctalia-dev/noctalia-shell/releases/tag/v4.1.1.
