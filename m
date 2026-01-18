@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.155 -> 0.0.156
-Date: Sun, 18 Jan 2026 09:23:53 +0000
-Message-ID: <481222.c3765095455@nixpkgs.nixlore.dev>
-In-Reply-To: <481222@nixpkgs.nixlore.dev>
-References: <481222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.aioswitcher: disable failing test on Python 3.14
+Date: Sun, 18 Jan 2026 09:27:51 +0000
+Message-ID: <481266.c3765098150@nixpkgs.nixlore.dev>
+In-Reply-To: <481266@nixpkgs.nixlore.dev>
+References: <481266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481222#issuecomment-3765095455
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481266#issuecomment-3765098150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,51 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481222`
-Commit: `5fccd5bc60b5f36783607228dbb95fbafdbe84f6`
+Command: `nixpkgs-review pr 481266`
+Commit: `563562d157a293abc0861503bc1db2cf77545622`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-- python314Packages.disposable-email-domains
-- python314Packages.disposable-email-domains.dist
-- weblate
-- weblate.dist
-- weblate.static
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-- python314Packages.disposable-email-domains
-- python314Packages.disposable-email-domains.dist
-- weblate
-- weblate.dist
-- weblate.static
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-- python314Packages.disposable-email-domains
-- python314Packages.disposable-email-domains.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-- python314Packages.disposable-email-domains
-- python314Packages.disposable-email-domains.dist
+- python314Packages.aioswitcher
+- python314Packages.aioswitcher.dist
