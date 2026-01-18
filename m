@@ -1,27 +1,31 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lynis: Package version (3.1.6) doesnt match actual program version (3.1.5)
-Date: Sun, 18 Jan 2026 16:13:10 +0000
-Message-ID: <481309.c3765450881@nixpkgs.nixlore.dev>
-In-Reply-To: <481309@nixpkgs.nixlore.dev>
-References: <481309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sun, 18 Jan 2026 16:14:13 +0000
+Message-ID: <481112.rc2702537169@nixpkgs.nixlore.dev>
+In-Reply-To: <481112.rc2702480919@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev> <481112.rc2702480919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481309#issuecomment-3765450881
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702537169
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce, but it seems like this is only an issue with the "new" cli of which I don't know enough to be helpful.
+> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+> @@ -702,6 +222,11 @@ stdenv.mkDerivation rec {
+>    ++ lib.optionals xenPvhSupport [
+>      "--with-platform=xen_pvh"
+>      "--target=${xenPvhSystemsBuild.${stdenv.hostPlatform.system}.target}"
+> +  ]
+> +  ++ lib.optionals corebootSupport [
+> +    "--with-platform=coreboot"
+> +    "--enable-boot-time"
+> +    "--disable-werror"
 
-```sh
-$ nix-shell -p lynis
-this path will be fetched (0.21 MiB download, 1.55 MiB unpacked):
-  /nix/store/qjrr91indypyw712lcgbqm33f6510x3z-lynis-3.1.6
-copying path '/nix/store/qjrr91indypyw712lcgbqm33f6510x3z-lynis-3.1.6' from 'https://cache.nixos.org'...
+I copypasted what Coreboot did.
 
-[nix-shell:~]$ lynis --version
-3.1.6
-```
+Reviewing the flags again, you are correct about `--disable-werror`.
+It might be preferrable for `--enable-boot-time` to stay since they are helpful when diagnosing loading issues.
 
-*Edit: the difference seems to be that the old cli was using nixpkgs 25.11 and the new cli was using unstable.*
+I've pushed the changes now.
