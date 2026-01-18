@@ -1,27 +1,27 @@
-From: "djedlajn" <djedlajn@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mole-cleaner: init at 1.21.0
-Date: Sun, 18 Jan 2026 13:43:50 +0000
-Message-ID: <480523.rc2702424117@nixpkgs.nixlore.dev>
-In-Reply-To: <480523.rc2702368674@nixpkgs.nixlore.dev>
-References: <480523@nixpkgs.nixlore.dev> <480523.rc2702368674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: add parser and query dependencies
+Date: Sun, 18 Jan 2026 14:11:16 +0000
+Message-ID: <480516.rc2702445306@nixpkgs.nixlore.dev>
+In-Reply-To: <480516.rc2702404969@nixpkgs.nixlore.dev>
+References: <480516@nixpkgs.nixlore.dev> <480516.rc2702404969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480523#discussion_r2702424117
-X-GitHub-Login: djedlajn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480516#discussion_r2702445306
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mole-cleaner/package.nix b/pkgs/by-name/mo/mole-cleaner/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
+> @@ -136,22 +171,26 @@ def update_grammars():
 > [...]
-> +
-> +    # Install pre-built Go binaries
-> +    tar -xzf ${binaries.${stdenvNoCC.hostPlatform.system}} -C $out/libexec/mole
-> +
-> +    # Create wrapper in bin
-> +    mkdir -p $out/bin
-> +    makeWrapper $out/libexec/mole/mole $out/bin/mole \
-> +      --prefix PATH : "${
+> -  parsers = {
+> +  parsers = rec {
+>  """
+>  
+>      # Process parsers in parallel for better performance
+>      with ThreadPoolExecutor(max_workers=5) as executor:
+> -        for generated in executor.map(process_parser_info, parsers_info):
+> +        for generated in executor.map(lambda p: process_parser_info(p, parsers_map), parsers_info):
 
-Sorry for a lot of back and forth. I'm new so I'm still figuring out how to properly bundle and package stuff. Hopefully the changes are okay now 🤞. Thanks for looking at this.
+This actually doesn't work, reverted it
