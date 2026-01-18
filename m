@@ -1,15 +1,26 @@
-From: "TorosFanny" <TorosFanny@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qcad: fix icon display with substituteInPlace and clean up redundant code
-Date: Sun, 18 Jan 2026 11:38:19 +0000
-Message-ID: <480937.c3765199837@nixpkgs.nixlore.dev>
-In-Reply-To: <480937@nixpkgs.nixlore.dev>
-References: <480937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocrfeeder: Add standard-imghdr to ocrfeeder dependencies
+Date: Sun, 18 Jan 2026 11:38:59 +0000
+Message-ID: <480779.rc2702343936@nixpkgs.nixlore.dev>
+In-Reply-To: <480779.patch.2c41b2a180a1@nixpkgs.nixlore.dev>
+References: <480779@nixpkgs.nixlore.dev> <480779.patch.2c41b2a180a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480937#issuecomment-3765199837
-X-GitHub-Login: TorosFanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480779#discussion_r2702343936
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-为什么不是呢
+> diff --git a/pkgs/by-name/oc/ocrfeeder/package.nix b/pkgs/by-name/oc/ocrfeeder/package.nix
+> @@ -55,9 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          reportlab
+>          odfpy
+>          pygobject3
+> +        standard-imghdr
+>        ]
+>      ))
+>    ];
+> +
+
+Please remove this unneeded newline.
