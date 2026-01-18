@@ -1,27 +1,27 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argononed: unstable-2022-03-25 -> 0.4.1-unstable-2025-12-26
-Date: Sun, 18 Jan 2026 13:49:59 +0000
-Message-ID: <481187.rc2702428678@nixpkgs.nixlore.dev>
-In-Reply-To: <481187.rc2702419536@nixpkgs.nixlore.dev>
-References: <481187@nixpkgs.nixlore.dev> <481187.rc2702419536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: always --update --host shebangs
+Date: Sun, 18 Jan 2026 13:50:17 +0000
+Message-ID: <481311.rc2702428870@nixpkgs.nixlore.dev>
+In-Reply-To: <481311.rc2702425057@nixpkgs.nixlore.dev>
+References: <481311@nixpkgs.nixlore.dev> <481311.rc2702425057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481187#discussion_r2702428678
-X-GitHub-Login: TheColorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481311#discussion_r2702428870
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argononed/fix-hardcoded-reboot-poweroff-paths.patch b/pkgs/by-name/ar/argononed/fix-hardcoded-reboot-poweroff-paths.patch
-> @@ -1,18 +1,18 @@
+> diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+> @@ -101,8 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> - #else
-> -     log_message(LOG_INFO,"Daemon Ready");
-> +@@ -665,13 +665,13 @@
-> +         {
-> +             log_message(LOG_DEBUG, "EXEC REBOOT");
-> +             sync();
-> +-            system("/sbin/reboot");
-> ++            system("/run/current-system/sw/bin/reboot");
+>    # necessary for FreeBSD code path in configure
+> +  #
+> +  # Specifically, `wcurl` is distributed to $bin, so should be patched with
+> +  # host's runtimeShell. This is done before patching the rest of the scripts
+> +  # because patchShebangs doesn't patch already patched scripts.
+>    postPatch = ''
+>      substituteInPlace ./config.guess --replace-fail /usr/bin/uname uname
+> +    patchShebangs --host scripts/wcurl
 
-Definitely agree with this
+I also just found out about `--update` https://github.com/NixOS/nixpkgs/blob/4dc836c9eca733803434d7b2b89a96deb50c4b9e/pkgs/build-support/setup-hooks/patch-shebangs.sh#L19 which will update shebangs even if they already point to the store
