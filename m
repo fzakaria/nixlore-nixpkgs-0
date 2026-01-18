@@ -1,17 +1,15 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: init at 1.14.1
-Date: Sat, 17 Jan 2026 23:56:17 +0000
-Message-ID: <480884.r3674872369@nixpkgs.nixlore.dev>
-In-Reply-To: <480884@nixpkgs.nixlore.dev>
-References: <480884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.49.0 -> 3.51.0
+Date: Sun, 18 Jan 2026 00:01:25 +0000
+Message-ID: <481011.merged.1768694485@nixpkgs.nixlore.dev>
+In-Reply-To: <481011@nixpkgs.nixlore.dev>
+References: <481011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480884#pullrequestreview-3674872369
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481011
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Non-exhaustive review, haven't looked at the update script yet.
+Merged into master as 21530c2e5f21ee7fe0a7d1023d959b2fa40233d4.
