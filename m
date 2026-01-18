@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "catuhana" <catuhana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: add bin output
-Date: Sun, 18 Jan 2026 14:46:55 +0000
-Message-ID: <481217.c3765370373@nixpkgs.nixlore.dev>
-In-Reply-To: <481217@nixpkgs.nixlore.dev>
-References: <481217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] at-spi2-core: 2.58.2 -> 2.58.3
+Date: Sun, 18 Jan 2026 14:48:37 +0000
+Message-ID: <481300.c3765371748@nixpkgs.nixlore.dev>
+In-Reply-To: <481300@nixpkgs.nixlore.dev>
+References: <481300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481217#issuecomment-3765370373
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481300#issuecomment-3765371748
+X-GitHub-Login: catuhana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Rygel is now separated to #481337, and this branch now only updates `at-spi2-core`, as the other ones you've mentioned are already updated.
