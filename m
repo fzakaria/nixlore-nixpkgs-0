@@ -1,38 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "alirezamirsepassi" <alirezamirsepassi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.datalad: 1.2.3 -> 1.3.0; fixes, adopt
-Date: Sun, 18 Jan 2026 18:37:47 +0000
-Message-ID: <480476.c3765589953@nixpkgs.nixlore.dev>
-In-Reply-To: <480476@nixpkgs.nixlore.dev>
-References: <480476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.1.0 -> 2.2.0
+Date: Sun, 18 Jan 2026 18:44:51 +0000
+Message-ID: <480406.c3765596401@nixpkgs.nixlore.dev>
+In-Reply-To: <480406@nixpkgs.nixlore.dev>
+References: <480406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480476#issuecomment-3765589953
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480406#issuecomment-3765596401
+X-GitHub-Login: alirezamirsepassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480476`
-Commit: `eb8cef78ab91a834ca18e470a416cea03b7b3353`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- datalad (python313Packages.datalad)
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- datalad.dist (python313Packages.datalad.dist)
-- python313Packages.datalad-next
-- python313Packages.datalad-next.dist
-- python314Packages.datalad
-- python314Packages.datalad-gooey
-- python314Packages.datalad-gooey.dist
-- python314Packages.datalad-next
-- python314Packages.datalad-next.dist
-- python314Packages.datalad.dist
+@gepbird could you add backport to 25.11 labels please?
