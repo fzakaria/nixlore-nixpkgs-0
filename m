@@ -1,25 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
-Date: Sun, 18 Jan 2026 12:20:19 +0000
-Message-ID: <481022.rc2702369196@nixpkgs.nixlore.dev>
-In-Reply-To: <481022.patch.cbc9766a69bd@nixpkgs.nixlore.dev>
-References: <481022@nixpkgs.nixlore.dev> <481022.patch.cbc9766a69bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] various: move to `pkgs/by-name`
+Date: Sun, 18 Jan 2026 12:22:11 +0000
+Message-ID: <480855.rc2702370622@nixpkgs.nixlore.dev>
+In-Reply-To: <480855.rc2701446749@nixpkgs.nixlore.dev>
+References: <480855@nixpkgs.nixlore.dev> <480855.rc2701446749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#discussion_r2702369196
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855#discussion_r2702370622
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
-> @@ -18,6 +19,10 @@ mkKdeDerivation {
->      (replaceVars ./hardcode-sshfs-path.patch {
->        sshfs = lib.getExe sshfs;
->      })
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Fixes macOS build by disabling incompatible D-Bus interfaces, plugins, and tests
-> +    ./darwin-compatibility.patch
+> diff --git a/pkgs/by-name/ke/keybinder3/package.nix b/pkgs/by-name/ke/keybinder3/package.nix
+> @@ -37,7 +38,7 @@ stdenv.mkDerivation rec {
+>      gobject-introspection
+>    ];
+>    buildInputs = [
+> -    gtk3
+> +    (if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3)
 
-How does upstream achieve this?
+This sounds like a nice solution. I think the only remaining downside compared to all-packages.nix is it's possible to use the "unmodified" `gtk3` by accident, but I don't think it should be a blocker, the only fix I see now is the alternative `overrides.nix` next to `package.nix` which you mentioned in your RFC.
+
+What's your opinion @emilazy (https://github.com/NixOS/nixpkgs/pull/474456#issuecomment-3734811572), do you think this pattern could be used for other packages to combat the by-name limitations?
