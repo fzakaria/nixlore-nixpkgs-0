@@ -1,50 +1,47 @@
-From: "motheki" <motheki@users.noreply.github.com>
+From: "Trevor Opiyo" <driest.gravels_0j@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eas-cli: 16.23.1 -> 16.28.0
-Date: Sun, 18 Jan 2026 03:50:15 +0000
-Message-ID: <481219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eas-cli: 16.23.1 -> 16.28.0
+Date: Sun, 18 Jan 2026 03:50:16 +0000
+Message-ID: <481219.patch.116604f47f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <481219@nixpkgs.nixlore.dev>
+References: <481219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481219/commits/116604f47f8b348379d6c79e7646297a4fb2a2f9
 X-GitHub-Login: motheki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for eas-cli from 16.23.1 to 16.28.0
+eas-cli: 16.23.1 -> 16.28.0
 
-[Changelog.](https://github.com/expo/eas-cli/releases)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Formatting
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481219
-base-commit: a1110d6b42c837edbf6660a509ad659ebe723329
+ pkgs/by-name/ea/eas-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
+index 42b49c8c0576..99055b943342 100644
+--- a/pkgs/by-name/ea/eas-cli/package.nix
++++ b/pkgs/by-name/ea/eas-cli/package.nix
+@@ -10,18 +10,18 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "eas-cli";
+-  version = "16.23.1";
++  version = "16.28.0";
+ 
+   src = fetchFromGitHub {
+     owner = "expo";
+     repo = "eas-cli";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-hMUDtl5lMAZzlvPdzO7J3JTw0B5/fjssuqQlg1MUO3w=";
++    hash = "sha256-/1E26CDD+vXR6/v9zOFOcJEuU/evUSVovQwnuyoV4SA=";
+   };
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock"; # Point to the root lockfile
+-    hash = "sha256-ybctj6TgW9JluDIsSaNm18wUXSBPuIT45te5HoQuz5s=";
++    hash = "sha256-W2FuU4J28/qtXUa+eqirpc7bjRdL1fk6mgGxR50icYI=";
+   };
+ 
+   nativeBuildInputs = [
