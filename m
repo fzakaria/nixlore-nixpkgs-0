@@ -1,36 +1,34 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] various: lib usage improvements - prefer more specialized functions over folds
-Date: Sun, 18 Jan 2026 13:37:27 +0000
-Message-ID: <455792.rc2702419974@nixpkgs.nixlore.dev>
-In-Reply-To: <455792.patch.991a1aefce58@nixpkgs.nixlore.dev>
-References: <455792@nixpkgs.nixlore.dev> <455792.patch.991a1aefce58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl-language-server: bump to 68b4062 to fix build with Rust 1.89
+Date: Sun, 18 Jan 2026 15:47:13 +0000
+Message-ID: <455776.c3765426022@nixpkgs.nixlore.dev>
+In-Reply-To: <455776@nixpkgs.nixlore.dev>
+References: <455776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455792#discussion_r2702419974
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455776#issuecomment-3765426022
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/testing/tap-support.nix b/pkgs/development/ruby-modules/testing/tap-support.nix
-> @@ -21,7 +21,7 @@ in
->      ''
->        TAP version 13
->        1..${toString (length reports)}''
-> -    + (foldl' (l: r: l + "\n" + r) "" (map testLine (withIndexes reports)))
-> +    + (concatStringsSep "\n" (map testLine (withIndexes reports)))
+## `nixpkgs-review` result
 
-This removes the leading newline, so it will be joined by the previous line:
-```console
-nix-repl> (''
-            TAP version 13
-            1..10''
-          + (lib.foldl' (l: r: l + "\n" + r) "" [ "foo" "bar" ]))
-"TAP version 13\n1..10\nfoo\nbar"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-nix-repl> (''
-            TAP version 13
-            1..10''
-          + (lib.concatStringsSep "\n" [ "foo" "bar" ]))
-"TAP version 13\n1..10foo\nbar"
-```
+Command: `nixpkgs-review pr 455776`
+Commit: `8f256b816e8e5c0d7b7d7b2a79c830eee2911f8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kcl-language-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kcl-language-server
