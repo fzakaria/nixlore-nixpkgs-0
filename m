@@ -1,48 +1,84 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envdiff: init at 0.2.1
-Date: Sun, 18 Jan 2026 19:00:18 +0000
-Message-ID: <481387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envdiff: init at 0.2.1
+Date: Sun, 18 Jan 2026 19:00:19 +0000
+Message-ID: <481387.patch.d713a4791fff@nixpkgs.nixlore.dev>
+In-Reply-To: <481387@nixpkgs.nixlore.dev>
+References: <481387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387/commits/d713a4791fffc3f91dbfb06ce02c1658dc9eacda
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Init package [envdiff](https://github.com/GBerghoff/envdiff)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481387
-base-commit: 91cc6751b181ec9a237aecb6f0466f6f91e47e00
+ pkgs/by-name/en/envdiff/package.nix | 59 +++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/en/envdiff/package.nix
+
+diff --git a/pkgs/by-name/en/envdiff/package.nix b/pkgs/by-name/en/envdiff/package.nix
+new file mode 100644
+index 000000000000..7bff10a821c7
+--- /dev/null
++++ b/pkgs/by-name/en/envdiff/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++  installShellFiles,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "envdiff";
++  version = "0.2.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "GBerghoff";
++    repo = "envdiff";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0XOUk9C5xOM+4530HoU43yfAnSW/Uw1MMln8DJI/fWc=";
++  };
++
++  vendorHash = "sha256-FQBp6kd/rOKdfleOrfW/gEbyTjGQhdDKhkFvLFFqyq0=";
++
++  ldflags = [
++    "-s"
++    "-X=main.version=${finalAttrs.version}"
++  ];
++
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Shells out to `sysctl` (/usr/sbin) which is not available in the sandbox:
++    # MemoryGB should be positive
++    "-skip=^TestSystemCollector_Collect$"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd envdiff \
++      --bash <($out/bin/envdiff completion bash) \
++      --fish <($out/bin/envdiff completion fish) \
++      --zsh <($out/bin/envdiff completion zsh)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cli tool to snapshot and diff environments - helping find the differences that matter";
++    homepage = "https://github.com/GBerghoff/envdiff";
++    changelog = "https://github.com/GBerghoff/envdiff/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "envdiff";
++  };
++})
