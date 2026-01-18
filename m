@@ -1,16 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Seperate libreoffice help into its own package
-Date: Sun, 18 Jan 2026 16:37:10 +0000
-Message-ID: <481360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-01-09 -> 0-unstable-2026-01-17
+Date: Sun, 18 Jan 2026 16:41:49 +0000
+Message-ID: <481334.r3675583752@nixpkgs.nixlore.dev>
+In-Reply-To: <481334@nixpkgs.nixlore.dev>
+References: <481334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481360
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481334#pullrequestreview-3675583752
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the libreoffice takes 1.4GB on my system and the help files take more than 800MB. Though there is a `withHelp` option, it requires a rebuild of this large package to disable it. It would be better to seperate the help files into its own package and bundle it with the main program in the wrapper.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/481360
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
