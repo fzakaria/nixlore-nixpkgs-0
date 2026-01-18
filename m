@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orbvis: 0.3.2 -> 0.3.3
-Date: Sun, 18 Jan 2026 17:27:50 +0000
-Message-ID: <481369.patch.8b636a169e14@nixpkgs.nixlore.dev>
-In-Reply-To: <481369@nixpkgs.nixlore.dev>
-References: <481369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 7704 -> 7767
+Date: Sun, 18 Jan 2026 17:28:33 +0000
+Message-ID: <481224.c3765522815@nixpkgs.nixlore.dev>
+In-Reply-To: <481224@nixpkgs.nixlore.dev>
+References: <481224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481369/commits/8b636a169e14de90c8a6e57d5453663daf40c8b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481224#issuecomment-3765522815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orbvis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@yuannan wants to merge this PR.
 
-diff --git a/pkgs/by-name/or/orbvis/package.nix b/pkgs/by-name/or/orbvis/package.nix
-index 4b356e652eaa..6099bb5b8ba5 100644
---- a/pkgs/by-name/or/orbvis/package.nix
-+++ b/pkgs/by-name/or/orbvis/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "orbvis";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "wojciech-graj";
-     repo = "orbvis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kPbRhm+HymY6DuR4JgE6qTTYKGIqVxvwxtveu7dOOO0=";
-+    hash = "sha256-U19kslgAULBBFozK5KUtew6KRsFeJ4+h8bL9cXmnzso=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yuannan is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
