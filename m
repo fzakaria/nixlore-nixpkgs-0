@@ -1,19 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcdreforged: 2.15.6 -> 2.15.7
-Date: Sun, 18 Jan 2026 10:10:33 +0000
-Message-ID: <481245.r3675371364@nixpkgs.nixlore.dev>
-In-Reply-To: <481245@nixpkgs.nixlore.dev>
-References: <481245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mask: 0.11.6 -> 0.11.7
+Date: Sun, 18 Jan 2026 10:13:32 +0000
+Message-ID: <481272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481245#pullrequestreview-3675371364
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #479018.
 
-LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481272
+base-commit: f2e79ad7eb68ffdfb4697d9a38ec3038acc23a48
