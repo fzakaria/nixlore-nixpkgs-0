@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editline: 1.17.1-unstable-2025-05-24 -> 2.1.0
-Date: Sun, 18 Jan 2026 03:40:53 +0000
-Message-ID: <453935.reopened.1768707653@nixpkgs.nixlore.dev>
-In-Reply-To: <453935@nixpkgs.nixlore.dev>
-References: <453935@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.aotriton is failing on hydra due to ENOSPC
+Date: Sun, 18 Jan 2026 04:21:48 +0000
+Message-ID: <453992.closed.1768710108@nixpkgs.nixlore.dev>
+In-Reply-To: <453992@nixpkgs.nixlore.dev>
+References: <453992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453992
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
