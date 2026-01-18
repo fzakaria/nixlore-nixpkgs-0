@@ -1,29 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argononed: unstable-2022-03-25 -> 0.4.1-unstable-2025-12-26
-Date: Sun, 18 Jan 2026 13:38:03 +0000
-Message-ID: <481187.rc2702420343@nixpkgs.nixlore.dev>
-In-Reply-To: <481187.patch.16e573154e87@nixpkgs.nixlore.dev>
-References: <481187@nixpkgs.nixlore.dev> <481187.patch.16e573154e87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosdns: 5.3.3 -> 5.3.4
+Date: Sun, 18 Jan 2026 13:38:13 +0000
+Message-ID: <481253.c3765300718@nixpkgs.nixlore.dev>
+In-Reply-To: <481253@nixpkgs.nixlore.dev>
+References: <481253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481187#discussion_r2702420343
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481253#issuecomment-3765300718
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argononed/package.nix b/pkgs/by-name/ar/argononed/package.nix
-> @@ -5,16 +5,15 @@
->    dtc,
->    installShellFiles,
->  }:
-> -
->  stdenv.mkDerivation {
->    pname = "argononed";
-> -  version = "unstable-2022-03-26";
-> +  version = "unstable-2025-12-26";
+@Moraxyc wants to merge this PR.
 
-Versions must start with a digit, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
-```suggestion
-  version = "0-unstable-2025-12-26";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
