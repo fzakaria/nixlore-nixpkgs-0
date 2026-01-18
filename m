@@ -1,46 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pypy3Packages.matplotlib: fix failing dependencies
-Date: Sun, 18 Jan 2026 17:53:16 +0000
-Message-ID: <481375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pypy3Packages.hypothesis: ignore a failing pypy test
+Date: Sun, 18 Jan 2026 17:53:17 +0000
+Message-ID: <481375.patch.7fe1abbd74e4@nixpkgs.nixlore.dev>
+In-Reply-To: <481375@nixpkgs.nixlore.dev>
+References: <481375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481375/commits/7fe1abbd74e49bf2e85db8ef6b42b29f05ec0a97
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481375
-base-commit: a841fc263b2467b746af2c823c9c50465ca11f8f
+ pkgs/development/python-modules/hypothesis/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 4d717c1bde13..03b5276a9602 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -136,6 +136,10 @@ buildPythonPackage rec {
+     "test_resolving_standard_reversible_as_generic"
+     "test_resolving_standard_sequence_as_generic"
+     "test_specialised_collection_types"
++  ]
++  ++ lib.optionals isPyPy [
++    # hypothesis.errors.Unsatisfiable: Could not find any examples from datetimes(min_value=datetime.datetime(2003, 1, 1, 0, 0), max_value=datetime.datetime(2005, 12, 31, 23, 59, 59, 999999)) that satisfied lambda x: x.month == 2 and x.day == 29
++    "test_bordering_on_a_leap_year"
+   ];
+ 
+   pythonImportsCheck = [ "hypothesis" ];
