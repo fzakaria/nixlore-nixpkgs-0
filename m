@@ -1,47 +1,39 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/43] python3Packages.openapi-spec-validator: remove superfluous pythonOlder
-Date: Sun, 18 Jan 2026 14:28:07 +0000
-Message-ID: <481332.patch.ca5186caabd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/43] python3Packages.paddle-bfloat: remove superfluous pythonOlder
+Date: Sun, 18 Jan 2026 14:28:08 +0000
+Message-ID: <481332.patch.465d0d8295fc@nixpkgs.nixlore.dev>
 In-Reply-To: <481332@nixpkgs.nixlore.dev>
 References: <481332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481332/commits/ca5186caabd72a1c86a697e640856a9beafd0fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481332/commits/465d0d8295fcb0fcc43c363ca4d8dbe3ebb21c8f
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openapi-spec-validator/default.nix        | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/paddle-bfloat/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-index 5b875a0571bb..10d82f26212c 100644
---- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-@@ -1,14 +1,12 @@
- {
+diff --git a/pkgs/development/python-modules/paddle-bfloat/default.nix b/pkgs/development/python-modules/paddle-bfloat/default.nix
+index 07b1eaf62686..506330be24f7 100644
+--- a/pkgs/development/python-modules/paddle-bfloat/default.nix
++++ b/pkgs/development/python-modules/paddle-bfloat/default.nix
+@@ -2,7 +2,6 @@
    lib,
    buildPythonPackage,
+   fetchPypi,
 -  pythonOlder,
-   fetchFromGitHub,
+   pythonAtLeast,
+   numpy,
+ }:
+@@ -27,7 +26,7 @@ buildPythonPackage {
+       --replace "Py_TYPE(&NPyBfloat16_Descr) = &PyArrayDescr_Type" "Py_SET_TYPE(&NPyBfloat16_Descr, &PyArrayDescr_Type)"
+   '';
  
-   # build-system
-   poetry-core,
+-  disabled = pythonOlder "3.9" || pythonAtLeast "3.12";
++  disabled = pythonAtLeast "3.12";
  
-   # propagates
--  importlib-resources,
-   jsonschema,
-   jsonschema-path,
-   lazy-object-proxy,
-@@ -39,8 +37,7 @@ buildPythonPackage rec {
-     jsonschema-path
-     lazy-object-proxy
-     openapi-schema-validator
--  ]
--  ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
-+  ];
+   propagatedBuildInputs = [ numpy ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
