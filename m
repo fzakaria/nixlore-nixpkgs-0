@@ -1,31 +1,29 @@
-From: "Alexander Makarov" <i@kremovtort.ru>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 1.1.23 -> 1.1.25
-Date: Sun, 18 Jan 2026 18:12:27 +0000
-Message-ID: <481380.patch.2602a4a36149@nixpkgs.nixlore.dev>
-In-Reply-To: <481380@nixpkgs.nixlore.dev>
-References: <481380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crossmacro: init at 0.9.6
+Date: Sun, 18 Jan 2026 18:14:12 +0000
+Message-ID: <481216.rc2702614816@nixpkgs.nixlore.dev>
+In-Reply-To: <481216.patch.78c93bb2867e@nixpkgs.nixlore.dev>
+References: <481216@nixpkgs.nixlore.dev> <481216.patch.78c93bb2867e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481380/commits/2602a4a361491632f4b14578eb1acb0b9662f028
-X-GitHub-Login: kremovtort
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481216#discussion_r2702614816
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/cr/crossmacro-daemon/package.nix b/pkgs/by-name/cr/crossmacro-daemon/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +buildDotnetModule rec {
+> +  pname = "crossmacro-daemon";
+> +  version = "0.9.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "alper-han";
+> +    repo = "CrossMacro";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 0ead4f13d7c4..b62877f6a9ad 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.1.23";
-+  version = "1.1.25";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
+```suggestion
+    tag = "v${version}";
+```
