@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.garth: 0.5.20 -> 0.5.21
-Date: Sun, 18 Jan 2026 17:24:57 +0000
-Message-ID: <479058.merged.1768757097@nixpkgs.nixlore.dev>
-In-Reply-To: <479058@nixpkgs.nixlore.dev>
-References: <479058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: add updateScript
+Date: Sun, 18 Jan 2026 17:26:59 +0000
+Message-ID: <479289.rc2702586324@nixpkgs.nixlore.dev>
+In-Reply-To: <479289.patch.548e5bd535ab@nixpkgs.nixlore.dev>
+References: <479289@nixpkgs.nixlore.dev> <479289.patch.548e5bd535ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479058
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2702586324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae90b9d374706d7c6d037c8aba8c23c6cbd2171.
+> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
+> @@ -1,51 +1,83 @@
+> [...]
+> +
+>      install -Dm755 snell-server $out/bin/snell-server
+> +
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = writeShellScript "update-snell-server" ''
+> +    latestVersion=$(${lib.getExe curl} --fail --silent https://kb.nssurge.com/surge-knowledge-base/release-notes/snell | ${lib.getExe gnugrep} --only-matching --extended-regexp 'snell-server-v[0-9]+\.[0-9]+\.[0-9]+' | ${lib.getExe gnused} 's/snell-server-v//' | ${lib.getExe' coreutils "sort"} --version-sort | ${lib.getExe' coreutils "tail"} --lines=1)
+
+I would highly recommend to expand PATH once with all tools and lib.makeBinPath to increase readability
