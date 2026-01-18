@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow configuring gmp when cross compiling
-Date: Sun, 18 Jan 2026 16:58:54 +0000
-Message-ID: <481162.c3765495047@nixpkgs.nixlore.dev>
-In-Reply-To: <481162@nixpkgs.nixlore.dev>
-References: <481162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_fde_boot_pw: init at 0.1
+Date: Sun, 18 Jan 2026 17:01:27 +0000
+Message-ID: <481342.c3765497572@nixpkgs.nixlore.dev>
+In-Reply-To: <481342@nixpkgs.nixlore.dev>
+References: <481342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481162#issuecomment-3765495047
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481342#issuecomment-3765497572
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think if we are going to flip the default for any platforms we'll need to add another subset next to `native-bignum`, so the gmp code path can still be accessed in a reasonable way.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/automatically-unlocking-the-gnome-keyring-using-luks-key-with-greetd-and-hyprland/54260/12
