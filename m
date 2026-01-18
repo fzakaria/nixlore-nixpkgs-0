@@ -1,15 +1,15 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugstalker: 0.3.1 -> 0.4.1
-Date: Sun, 18 Jan 2026 19:32:01 +0000
-Message-ID: <476348.c3765652107@nixpkgs.nixlore.dev>
-In-Reply-To: <476348@nixpkgs.nixlore.dev>
-References: <476348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
+Date: Sun, 18 Jan 2026 19:32:54 +0000
+Message-ID: <476518.c3765653192@nixpkgs.nixlore.dev>
+In-Reply-To: <476518@nixpkgs.nixlore.dev>
+References: <476518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476348#issuecomment-3765652107
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#issuecomment-3765653192
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'll update to 0.4.0 once the new rust version reaches master.
+Also, can you please make the `maintainer-list.nix` edit in a separate commit before the package init commit as described [here](https://github.com/NixOS/nixpkgs/blob/ea17f27c985c844affcfaaa73884d90d3fc6943c/maintainers/README.md#how-to-become-a-maintainer)?
