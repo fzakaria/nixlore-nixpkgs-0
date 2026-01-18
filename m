@@ -1,19 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hid-fanatecff: Init at 0.2.2
-Date: Sun, 18 Jan 2026 18:06:18 +0000
-Message-ID: <434560.rc2702610358@nixpkgs.nixlore.dev>
-In-Reply-To: <434560.patch.0faf4787f665@nixpkgs.nixlore.dev>
-References: <434560@nixpkgs.nixlore.dev> <434560.patch.0faf4787f665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-builder: remove dns hack
+Date: Sun, 18 Jan 2026 21:40:27 +0000
+Message-ID: <434893.c3765776139@nixpkgs.nixlore.dev>
+In-Reply-To: <434893@nixpkgs.nixlore.dev>
+References: <434893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434560#discussion_r2702610358
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434893#issuecomment-3765776139
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
-
-```suggestion
-      --replace-fail '/bin/sh' '${lib.getExe bashNonInteractive}'
-```
+@orivej @Aleksanaa it's been 5 months for this PR. How can we make it move forward?
