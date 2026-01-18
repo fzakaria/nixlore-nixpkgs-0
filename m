@@ -1,17 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] nixos/sshguard: fix, various improvements, add nixos tests
-Date: Sun, 18 Jan 2026 08:49:47 +0000
-Message-ID: <453278.c3765069463@nixpkgs.nixlore.dev>
-In-Reply-To: <453278@nixpkgs.nixlore.dev>
-References: <453278@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 11:23:44 +0000
+Message-ID: <453278.rc2702334327@nixpkgs.nixlore.dev>
+In-Reply-To: <453278.patch.043df2261195@nixpkgs.nixlore.dev>
+References: <453278@nixpkgs.nixlore.dev> <453278.patch.043df2261195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278#issuecomment-3765069463
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278#discussion_r2702334327
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any advice on a cheap way to check sshguard works?
+> diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
+> @@ -95,80 +74,250 @@ in
+> [...]
+> +        # The sshguard ipsets must exist before we invoke
+> +        # iptables. sshguard creates the ipsets after startup if
+> +        # necessary, but if we let sshguard do it, we can't reliably add
+> +        # the iptables rules because postStart races with the creation
+> +        # of the ipsets. So instead, we create both the ipsets and
+> +        # firewall rules before sshguard starts.
+> +        ExecStartPre =
+> +          lib.optionals config.networking.firewall.enable [
 
-You could just check out the list of intruders after a while, it's supposed to be at `/var/lib/sshguard/blacklist.db`. But these days, it seems like SSH itself has its own system to block off or at least timeout intruders, so even when enabling SSHGuard for SSH you might not find any entries there. SSHGuard can be used for multiple types of services, you might see it be more active on the other ones. I explicitly disabled SSH's protection in the test to verify that SSHGuard does what it is supposed to.
+It would be great to have this whole `ExecStartPre` to be only done if `config.networking.firewall.enable && config.networking.nftables.enable`. Else it throws iptables in the mix without any use.
+
+And writing this comment: Isn't `config.networking.firewall.enable` superfluous or could even be explicitly set by the module? Because if you don't have the firewall, there is no use in having sshguard running
