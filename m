@@ -1,21 +1,31 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapNeovim: symlink treesitter grammars in the wrapper
-Date: Sun, 18 Jan 2026 18:09:17 +0000
-Message-ID: <479049.c3765560843@nixpkgs.nixlore.dev>
-In-Reply-To: <479049@nixpkgs.nixlore.dev>
-References: <479049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: init at 0.8.3
+Date: Sun, 18 Jan 2026 18:09:37 +0000
+Message-ID: <478977.rc2702612192@nixpkgs.nixlore.dev>
+In-Reply-To: <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
+References: <478977@nixpkgs.nixlore.dev> <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479049#issuecomment-3765560843
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478977#discussion_r2702612192
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Surprisingly, derivations from that file didn't change after this PR.
-> 
-> You only changed passthru 😸 This is as expected (but, to be fair, surprising without that context, and there was a chance it could have affected at least the pkgs.neovim drv)
+> diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +    export LUA_INCLUDE_DIR=${luajit}/include/luajit-2.1
+> +    export LUA_LIB_DIR=${luajit}/lib
+> +    export PKG_CONFIG_PATH="${luajit}/lib/pkgconfig:$PKG_CONFIG_PATH"
+> +  '';
+> +
+> +  # Pass variables to make
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}/opt/zapret2"
 
-Not really, I meant that derivations from that test file did not change, because symlinkJoin was the same
+The makefile doesn't use `PREFIX` so this does nothing. I would suggest instead to avoid the whole `opt/zapret2` thing completely and instead only install necessary files:
 
-Also, no idea why there is a rebuild on vimPluginsUpdater, I don't see it locally
+```suggestion
+    "TGT=${placeholder "out"}/bin"
+```
