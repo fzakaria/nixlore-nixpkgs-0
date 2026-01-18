@@ -1,19 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Sun, 18 Jan 2026 15:03:25 +0000
-Message-ID: <481112.c3765385664@nixpkgs.nixlore.dev>
-In-Reply-To: <481112@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: move qmodule.pri to $dev too
+Date: Sun, 18 Jan 2026 15:04:35 +0000
+Message-ID: <481338.c3765386850@nixpkgs.nixlore.dev>
+In-Reply-To: <481338@nixpkgs.nixlore.dev>
+References: <481338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3765385664
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481338#issuecomment-3765386850
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since GRUB releng has historically been pretty bad/regression‐filled, and this is the first release in a few years, we should be conservative with testing before merging this, especially as we move towards not using GRUB on the ISO and for any new installs and maintaining it for compatibility.
+> What does this actually achieve?
 
-Indeed, I want this to be thoroughly tested.
-
-It seems to work just fine as a coreboot payload on my distro, although I don't know why some modules are not built anymore.
+It avoids having `qt6.qtbase.out` depend on `pkg-config`, and makes only `qt6.qtbase.dev` depend on `pkg-config`. In a cross compilation context, the dependency of `qt6.qtbase.out` on `pkg-config` is very expensive, as the latter pulls build platform Bash and more.
