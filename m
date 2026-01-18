@@ -1,78 +1,48 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.23.12-unstable-2026-01-15 -> 0.23.13
-Date: Sun, 18 Jan 2026 21:27:45 +0000
-Message-ID: <481433.patch.0016f9a953d0@nixpkgs.nixlore.dev>
-In-Reply-To: <481433@nixpkgs.nixlore.dev>
-References: <481433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] maintainers: add figsoda
+Date: Sun, 18 Jan 2026 21:28:59 +0000
+Message-ID: <481434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481433/commits/0016f9a953d0f3bd0017ba0268661a3c8d5f47e0
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481434
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.13-beta
----
- pkgs/by-name/fr/freetube/package.nix             |  9 ++++-----
- .../by-name/fr/freetube/patch-build-script.patch | 16 ++++++++--------
- 2 files changed, 12 insertions(+), 13 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index 49cdbdf5ffd6..26ed6654cbb2 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -20,14 +20,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.23.12-unstable-2026-01-15";
-+  version = "0.23.13";
- 
-   src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
--    # tag = "v${finalAttrs.version}-beta";
--    rev = "e110a4b603e0f5f275d210aea005698a0d4b26ad";
--    hash = "sha256-kq6twf7ce2987iHtwikPzolzzbxr1xcoirqUGpPG4V8=";
-+    tag = "v${finalAttrs.version}-beta";
-+    hash = "sha256-vnqrl/2hxL0RQbLHkgRntyTRSWmhMM7hOi31r4pKCgs=";
-   };
- 
-   # Darwin requires writable Electron dist
-@@ -50,7 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-E6D2Uo06MAcnOKy00e5JoLdKQOeGVr7y7Lu6rZ1F82M=";
-+    hash = "sha256-sM9CkDnATSEUf/uuUyT4JuRmjzwa1WzIyNYEw69MPtU=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/fr/freetube/patch-build-script.patch b/pkgs/by-name/fr/freetube/patch-build-script.patch
-index 91aa139eed4c..0e8baf9d4e3a 100644
---- a/pkgs/by-name/fr/freetube/patch-build-script.patch
-+++ b/pkgs/by-name/fr/freetube/patch-build-script.patch
-@@ -1,13 +1,13 @@
--diff --git a/_scripts/ebuilder.config.mjs b/_scripts/ebuilder.config.mjs
--index 55e72b227..d218f5ac4 100644
----- a/_scripts/ebuilder.config.mjs
--+++ b/_scripts/ebuilder.config.mjs
--@@ -2,6 +2,8 @@ import packageDetails from '../package.json' with { type: 'json' }
-+diff --git a/_scripts/ebuilder.config.js b/_scripts/ebuilder.config.js
-+index 14d0d9df1..c5fc569c8 100644
-+--- a/_scripts/ebuilder.config.js
-++++ b/_scripts/ebuilder.config.js
-+@@ -1,6 +1,8 @@
-+ const { name, productName } = require('../package.json')
-  
-- /** @type {import('electron-builder').Configuration} */
-- export default {
-+ const config = {
- +  electronVersion: "@electron-version@",
- +  electronDist: "electron-dist",
--   appId: `io.freetubeapp.${packageDetails.name}`,
-+   appId: `io.freetubeapp.${name}`,
-    copyright: 'Copyleft © 2020-2025 freetubeapp@protonmail.com',
-    // asar: false,
+I want to come back as a maintainer. I have continued work on nurl and nix-init and will hopefully be able to release new versions for them soon. I don't plan on picking up all the packages I have maintained in the past, but I will try to keep my nix-community projects maintained.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481434
+base-commit: f38bdac300460504cfab1e41d77d76d279fc5c91
