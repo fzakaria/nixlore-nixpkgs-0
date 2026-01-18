@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] fluxcd: 2.7.3 -> 2.7.5
-Date: Sun, 18 Jan 2026 18:44:37 +0000
-Message-ID: <478811.merged.1768761877@nixpkgs.nixlore.dev>
-In-Reply-To: <478811@nixpkgs.nixlore.dev>
-References: <478811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.5.1 -> 0.6.4
+Date: Sun, 18 Jan 2026 18:49:11 +0000
+Message-ID: <478802.merged.1768762151@nixpkgs.nixlore.dev>
+In-Reply-To: <478802@nixpkgs.nixlore.dev>
+References: <478802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478802
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c006e80236dc31a396b017c066b99fac2b26c373.
+Merged into master as 65885280294fdb48ea1e9e543276ee22cbc6a664.
