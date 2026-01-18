@@ -1,26 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.144.0 -> 1.145.0
-Date: Sun, 18 Jan 2026 17:38:12 +0000
-Message-ID: <479773.rc2702593277@nixpkgs.nixlore.dev>
-In-Reply-To: <479773.patch.afbcf8cbcc84@nixpkgs.nixlore.dev>
-References: <479773@nixpkgs.nixlore.dev> <479773.patch.afbcf8cbcc84@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch fails with "no such user" errors when using nixos-init & userborn & mutable OverlayFS /etc
+Date: Sun, 18 Jan 2026 19:35:59 +0000
+Message-ID: <480020.c3765657009@nixpkgs.nixlore.dev>
+In-Reply-To: <480020@nixpkgs.nixlore.dev>
+References: <480020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479773#discussion_r2702593277
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480020#issuecomment-3765657009
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-> @@ -80,8 +78,11 @@ python3Packages.buildPythonApplication rec {
->        pydantic
->        pymacaroons
->        pyopenssl
-> +      pyparsing
-> +      pyrsistent
->        pyyaml
->        service-identity
-> +      setuptools-rust
+> Are you observing this when switching from a mutable /etc to an immutable /etc?
 
-Why's it moved to dependencies? This is breaking the build of plugins.
+Nope, I switching from an immutable /etc to a mutable one. What could I do to diagnose this?
