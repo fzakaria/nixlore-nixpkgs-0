@@ -1,31 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Sun, 18 Jan 2026 16:14:13 +0000
-Message-ID: <481112.rc2702537169@nixpkgs.nixlore.dev>
-In-Reply-To: <481112.rc2702480919@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev> <481112.rc2702480919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: install shell completion
+Date: Sun, 18 Jan 2026 16:15:50 +0000
+Message-ID: <481348.r3675571750@nixpkgs.nixlore.dev>
+In-Reply-To: <481348@nixpkgs.nixlore.dev>
+References: <481348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702537169
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481348#pullrequestreview-3675571750
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-> @@ -702,6 +222,11 @@ stdenv.mkDerivation rec {
->    ++ lib.optionals xenPvhSupport [
->      "--with-platform=xen_pvh"
->      "--target=${xenPvhSystemsBuild.${stdenv.hostPlatform.system}.target}"
-> +  ]
-> +  ++ lib.optionals corebootSupport [
-> +    "--with-platform=coreboot"
-> +    "--enable-boot-time"
-> +    "--disable-werror"
+Approved.
 
-I copypasted what Coreboot did.
-
-Reviewing the flags again, you are correct about `--disable-werror`.
-It might be preferrable for `--enable-boot-time` to stay since they are helpful when diagnosing loading issues.
-
-I've pushed the changes now.
+Reviewed-by: teto <teto@users.noreply.github.com>
