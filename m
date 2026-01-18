@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.105.4 -> 1.111
-Date: Sun, 18 Jan 2026 06:26:18 +0000
-Message-ID: <481237.patch.734612503a1f@nixpkgs.nixlore.dev>
-In-Reply-To: <481237@nixpkgs.nixlore.dev>
-References: <481237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charles: fix desktop icons and mime integration
+Date: Sun, 18 Jan 2026 06:30:04 +0000
+Message-ID: <481233.c3764973651@nixpkgs.nixlore.dev>
+In-Reply-To: <481233@nixpkgs.nixlore.dev>
+References: <481233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481237/commits/734612503a1fb3bdb0ae9c1e734665f2d69793de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481233#issuecomment-3764973651
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/user-attachments/assets/c7ca6be3-1986-4706-a48c-447a88910f75
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 72e31aeac710..b322ba8b8749 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -39,13 +39,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.105.4";
-+  version = "1.111";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m3rpvp7Lqs9RUEYwtxHjfNv0ByCWEVrtGvQFtzreMI4=";
-+    hash = "sha256-5H0D4FN/VJ9Ch/LJXek6tNodIiVe8CP3jsxqDUYGq3U=";
-   };
- 
-   enableParallelBuilding = true;
+Tested and ready for review
