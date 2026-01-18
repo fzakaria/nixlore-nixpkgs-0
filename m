@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsshd: 0.1.5 -> 0.1.6
-Date: Sun, 18 Jan 2026 08:20:00 +0000
-Message-ID: <481240.merged.1768724400@nixpkgs.nixlore.dev>
-In-Reply-To: <481240@nixpkgs.nixlore.dev>
-References: <481240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charles: fix desktop icons and mime integration
+Date: Sun, 18 Jan 2026 08:20:52 +0000
+Message-ID: <481233.rc2702215927@nixpkgs.nixlore.dev>
+In-Reply-To: <481233.patch.3a6f91205bee@nixpkgs.nixlore.dev>
+References: <481233@nixpkgs.nixlore.dev> <481233.patch.3a6f91205bee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481240
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481233#discussion_r2702215927
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c96a4994215c0285825a9d22f4a0e9daf571ef00.
+> diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
+> @@ -21,6 +21,7 @@ let
+>        ...
+>      }@attrs:
+>      let
+> +      iconName = "charles-proxy" + lib.optionalString (lib.versionAtLeast version "5.0") "5";
+
+nit: even though iconName is used on line 81/83 it's always set to `charles-proxy` due to that being version <= 4 so this var is probably un-necessary, you just need it on line 35.
