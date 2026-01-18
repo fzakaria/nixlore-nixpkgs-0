@@ -1,31 +1,24 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use AWS CLI v2
-Date: Sun, 18 Jan 2026 23:09:59 +0000
-Message-ID: <481457.c3765853873@nixpkgs.nixlore.dev>
-In-Reply-To: <481457@nixpkgs.nixlore.dev>
-References: <481457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] halide: 19.0.0 -> 21.0.0
+Date: Sun, 18 Jan 2026 23:12:07 +0000
+Message-ID: <481268.rc2702803895@nixpkgs.nixlore.dev>
+In-Reply-To: <481268.rc2702796236@nixpkgs.nixlore.dev>
+References: <481268@nixpkgs.nixlore.dev> <481268.rc2702796236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481457#issuecomment-3765853873
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481268#discussion_r2702803895
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test fetchs3 with awscli2 :heavy_check_mark: 
+> diff --git a/pkgs/by-name/ha/halide/package.nix b/pkgs/by-name/ha/halide/package.nix
+> @@ -1,10 +1,9 @@
+>  {
+> -  stdenv,
+> -  llvmPackages,
+>    lib,
+> +  stdenv,
+> +  llvmPackages_19,
 
-```nix
-simple = testers.invalidateFetcherByDrvHash fetchs3 {
-  s3url = "s3://[secret]/README.md";
-  hash = "sha256-[secret]";
-  credentials = {
-    access_key_id = "[secret]";
-    secret_access_key = "[secret]";
-    session_token = "[secret]";
-  };
-};
-```
-
-correctly downloads the file.
-
-Unfortunately, we don't have a simple way to write a simple automated test for the `fetchs3` fetcher because S3 buckets are supposed to be private. But we can write a test with this fetcher while running a minimal S3 server.
+Indeed, I didn't check after updating to 21.0.0.
