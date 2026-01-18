@@ -1,102 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snell: add updateScript
-Date: Sun, 18 Jan 2026 06:21:03 +0000
-Message-ID: <479289.c3764968117@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 07:22:26 +0000
+Message-ID: <479289.c3765008480@nixpkgs.nixlore.dev>
 In-Reply-To: <479289@nixpkgs.nixlore.dev>
 References: <479289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#issuecomment-3764968117
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#issuecomment-3765008480
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{
-  lib,
-  stdenv,
-  fetchurl,
-  unzip,
-  upx,
-  autoPatchelfHook,
-  curl,
-  gnugrep,
-  gnused,
-  coreutils,
-  nix-update,
-}:
+## `nixpkgs-review` result
 
-stdenv.mkDerivation (finalAttrs: {
-  pname = "snell-server";
-  version = "5.0.1";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-  src =
-    let
-      selectSystem =
-        attrs:
-        attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-      arch = selectSystem {
-        aarch64-linux = "aarch64";
-        x86_64-linux = "amd64";
-      };
-    in
-    fetchurl {
-      url = "https://dl.nssurge.com/snell/snell-server-v${finalAttrs.version}-linux-${arch}.zip";
-      hash = selectSystem {
-        aarch64-linux = "sha256-LxeL9axGjOGhMEVO+kCgYD+75OR+zEiAqYn0q8f4JM8=";
-        x86_64-linux = "sha256-m+ocK541tzsxY0hWwE0Yw5MHK55dzeajJ4HYuPkIxTk=";
-      };
-    };
+Command: `nixpkgs-review pr 479289`
+Commit: [`eec0b170bf9b3603f65e950aef53849f1e7d2221`](https://github.com/NixOS/nixpkgs/commit/eec0b170bf9b3603f65e950aef53849f1e7d2221) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eec0b170bf9b3603f65e950aef53849f1e7d2221..pull/479289/head))
+Merge: [`6ffb828cdf5c6878e02156b954524f04aa007b58`](https://github.com/NixOS/nixpkgs/commit/6ffb828cdf5c6878e02156b954524f04aa007b58)
 
-  nativeBuildInputs = [
-    unzip
-    upx
-    autoPatchelfHook
-  ];
+Logs: https://github.com/mlyxshi/nixpkgs-review-gha/actions/runs/21107964567
 
-  buildInputs = [
-    (lib.getLib stdenv.cc.cc)
-  ];
+---
+### `x86_64-linux`
 
-  unpackPhase = ''
-    runHook preUnpack
+  :white_check_mark: 1 package built:
 
-    unzip $src
-    upx -d snell-server
+- snell
 
-    runHook postUnpack
-  '';
+---
+### `aarch64-linux`
 
-  installPhase = ''
-    runHook preInstall
+  :white_check_mark: 1 package built:
 
-    install -Dm755 snell-server $out/bin/snell-server
-
-    runHook postInstall
-  '';
-
-  passthru.updateScript = writeShellScript "update-snell-server" ''
-    latestVersion=$(${lib.getExe curl} --fail --silent https://kb.nssurge.com/surge-knowledge-base/release-notes/snell | ${lib.getExe gnugrep} --only-matching --extended-regexp 'snell-server-v[0-9]+\.[0-9]+\.[0-9]+' | ${lib.getExe gnused} 's/snell-server-v//' | ${lib.getExe' coreutils "sort"} --version-sort | ${lib.getExe' coreutils "tail"} --lines=1)
-    if [[ "$latestVersion" == "$UPDATE_NIX_OLD_VERSION" ]]; then exit 0; fi
-    ${lib.getExe nix-update} pkgsCross.gnu64.snell --version "$latestVersion"
-    ${lib.getExe nix-update} pkgsCross.aarch64-multiplatform.snell --version skip
-  '';
-
-  meta = {
-    description = "Lean encrypted proxy protocol";
-    homepage = "https://kb.nssurge.com/surge-knowledge-base/release-notes/snell";
-    license = lib.licenses.unfree;
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    platforms = [
-      "aarch64-linux"
-      "x86_64-linux"
-    ];
-    maintainers = with lib.maintainers; [
-      mlyxshi
-    ];
-    mainProgram = "snell-server";
-  };
-})
-
-```
+- snell
