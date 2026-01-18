@@ -1,53 +1,43 @@
 From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
-Date: Sun, 18 Jan 2026 01:14:48 +0000
-Message-ID: <478650.c3764560601@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 02:41:01 +0000
+Message-ID: <478650.c3764771329@nixpkgs.nixlore.dev>
 In-Reply-To: <478650@nixpkgs.nixlore.dev>
 References: <478650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3764560601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3764771329
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+remove   "-DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+add this patch https://github.com/mio-19/nurpkgs/blob/main/pkgs/musescore-evolution/musescore-evolution-pch-fix.patch
 
-Command: `nixpkgs-review pr 478650`
-Commit: `f4dd43a01e3344aaed62baa94ecaf33f3c1291d6`
+now error is on install stage
 
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- musescore-evolution
-
----
-
-Error logs: `aarch64-darwin`
-
-musescore-evolution
-<pre>   25 | void CocoaBridge::observeDarkModeSwitches(std::function&lt;void()&gt; f)
-      |                                           ~~~~~^
-/nix/var/nix/builds/nix-build-musescore-evolution-3.7.0-unstable-20260112.drv-0/b/source/mscore/macos/cocoabridge.mm:64:39: error: unknown type name &#x27;QString&#x27;; did you mean &#x27;NSString&#x27;?
-   64 | void CocoaBridge::addRecentFile(const QString&amp; path)
-      |                                       ^~~~~~~
-      |                                       NSString
-/nix/store/1b9inc48934yzc0m2w8j9sbva9svqhfy-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSTextAlternatives.h:17:8: note: &#x27;NSString&#x27; declared here
-   17 | @class NSString;
-      |        ^
-/nix/var/nix/builds/nix-build-musescore-evolution-3.7.0-unstable-20260112.drv-0/b/source/mscore/macos/cocoabridge.mm:64:19: error: out-of-line definition of &#x27;addRecentFile&#x27; does not match any declaration in &#x27;CocoaBridge&#x27;
-   64 | void CocoaBridge::addRecentFile(const QString&amp; path)
-      |                   ^~~~~~~~~~~~~
-/nix/var/nix/builds/nix-build-musescore-evolution-3.7.0-unstable-20260112.drv-0/b/source/mscore/macos/cocoabridge.h:23:7: note: CocoaBridge defined here
-   23 | class CocoaBridge {
-      |       ^~~~~~~~~~~
-/nix/var/nix/builds/nix-build-musescore-evolution-3.7.0-unstable-20260112.drv-0/b/source/mscore/macos/cocoabridge.mm:66:107: error: &#x27;NSString&#x27; does not have a member named &#x27;toNSString&#x27;
-   66 |     [[NSDocumentController sharedDocumentController] noteNewRecentDocumentURL:[NSURL fileURLWithPath:path.toNSString()]];
-      |                                                                                                      ~~~~ ^
-6 errors generated.
-ninja: build stopped: subcommand failed.</pre>
+```
+gcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/FreeSans.ttf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/mscoreTab.ttf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/mscore-BC.ttf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/BravuraText.otf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/LelandText.otf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/PetalumaText.otf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/PetalumaScript.otf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/FinaleMaestroText-Regular.otf
+       > -- Installing: /nix/store/f309vga351zn0jzbi1lmvqvwgcwnqipp-musescore-evolution-3.7.0-unstable-20260112/mscore.app/Contents/Resources/fonts/FinaleBroadwayText.otf
+       > CMake Error at main/cmake_install.cmake:87 (file):
+       >   file INSTALL cannot find
+       >   "/nix/var/nix/builds/nix-23674-3256290402/qtbase-bebdfd5/$(out)/$(qtQmlPrefix)":
+       >   No such file or directory.
+       > Call Stack (most recent call first):
+       >   cmake_install.cmake:77 (include)
+       >
+       >
+       > FAILED: [code=1] CMakeFiles/install.util
+       > cd /nix/var/nix/builds/nix-build-musescore-evolution-3.7.0-unstable-20260112.drv-0/b/source/build && /nix/store/syg57akx2cvcc8kamsravsxf1gypwvlv-cmake-4.1.2/bin/cmake -P cmake_install.cmake
+       > ninja: build stopped: subcommand failed.
+       For full logs, run 'nix log /nix/store/6kx2bfmvyzvqaqd4zw7n2jm968f86mnh-musescore-evolution-3.7.0-unstable-20260112.drv'.
+```
