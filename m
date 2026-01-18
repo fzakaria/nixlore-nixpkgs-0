@@ -1,30 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-postgres: 3.0.2 -> 3.0.4
-Date: Sun, 18 Jan 2026 17:03:15 +0000
-Message-ID: <481127.c3765499335@nixpkgs.nixlore.dev>
-In-Reply-To: <481127@nixpkgs.nixlore.dev>
-References: <481127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop rembo10
+Date: Sun, 18 Jan 2026 17:05:11 +0000
+Message-ID: <481363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481127#issuecomment-3765499335
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481363
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Reasons
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Last commented in [May 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Arembo10)
+- Hasn't created any PRs / Issues since [July 2025](https://github.com/NixOS/nixpkgs/issues?q=author%3Arembo10)
+- About 52 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Arembo10%20-commenter%3Arembo10%20-author%3Arembo10%20-reviewed-by%3Arembo10) PRs / Issues
 
-Command: `nixpkgs-review pr 481127`
-Commit: `a53450d09f6ad1a647f394434922e7f930686f03`
+See [lossing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You still seem to be active on GitHub so if you still plan to maintain packages actively in `nixpkgs`, let me know so I can close the PR :)
+## Packages 
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] headphones
+- [ ] sickgear
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-postgres.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/481363
+base-commit: bcfeef0b39e40dfc60991577432535c922f69a4a
