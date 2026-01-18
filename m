@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: don't pass local flake evaluation flags to remote builders
-Date: Sun, 18 Jan 2026 03:42:01 +0000
-Message-ID: <474413.closed.1768707721@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 03:42:02 +0000
+Message-ID: <474413.reopened.1768707722@nixpkgs.nixlore.dev>
 In-Reply-To: <474413@nixpkgs.nixlore.dev>
 References: <474413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
