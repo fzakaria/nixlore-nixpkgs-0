@@ -1,38 +1,56 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charles: fix desktop icons and mime integration
-Date: Sun, 18 Jan 2026 05:59:22 +0000
-Message-ID: <481233.rc2702146631@nixpkgs.nixlore.dev>
-In-Reply-To: <481233.patch.3a6f91205bee@nixpkgs.nixlore.dev>
-References: <481233@nixpkgs.nixlore.dev> <481233.patch.3a6f91205bee@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: set CGO_ENABLED=0
+Date: Sun, 18 Jan 2026 06:05:01 +0000
+Message-ID: <481234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481233#discussion_r2702146631
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481234
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
-> @@ -73,8 +74,15 @@ let
-> [...]
-> +          for size in 16 32 48 64 128 256 512; do
-> +            install -Dm644 icon/charles_icon$size.png $out/share/icons/hicolor/''${size}x''${size}/apps/${iconName}.png
-> +          done
-> +          install -Dm644 icon/charles_icon.svg $out/share/icons/hicolor/scalable/apps/${iconName}.svg
-> +        else
-> +          mkdir -p $out/share/icons
-> +          cp -r icon $out/share/icons/hicolor
-> +        fi
+The upstream publishes static binaries:
+https://github.com/SagerNet/sing-box/releases/
 
-The version comparison uses a hardcoded string "3.12.3" instead of using the version variable directly. This approach is fragile because if the charles3 package is updated to a different version in the future (e.g., 3.12.4), this condition will no longer match. Consider using a more robust version comparison like `lib.versionOlder version "4.0"` to check if it's any Charles 3.x version, which would be more maintainable.
-```suggestion
-        ${if lib.versionOlder version "4.0" then ''
-        for size in 16 32 48 64 128 256 512; do
-          install -Dm644 icon/charles_icon$size.png $out/share/icons/hicolor/''${size}x''${size}/apps/${iconName}.png
-        done
-        install -Dm644 icon/charles_icon.svg $out/share/icons/hicolor/scalable/apps/${iconName}.svg
-        '' else ''
-        mkdir -p $out/share/icons
-        cp -r icon $out/share/icons/hicolor
-        ''}
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481234
+base-commit: eb21d125ad9ecc1f42f46b09677b87627964a500
