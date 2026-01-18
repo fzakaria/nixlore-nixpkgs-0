@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snell: add updateScript
-Date: Sun, 18 Jan 2026 17:26:59 +0000
-Message-ID: <479289.rc2702586324@nixpkgs.nixlore.dev>
-In-Reply-To: <479289.patch.548e5bd535ab@nixpkgs.nixlore.dev>
-References: <479289@nixpkgs.nixlore.dev> <479289.patch.548e5bd535ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxsmm: ensure gcc15 compatibility
+Date: Sun, 18 Jan 2026 17:29:08 +0000
+Message-ID: <479357.merged.1768757348@nixpkgs.nixlore.dev>
+In-Reply-To: <479357@nixpkgs.nixlore.dev>
+References: <479357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2702586324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479357
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
-> @@ -1,51 +1,83 @@
-> [...]
-> +
->      install -Dm755 snell-server $out/bin/snell-server
-> +
->      runHook postInstall
->    '';
->  
-> +  passthru.updateScript = writeShellScript "update-snell-server" ''
-> +    latestVersion=$(${lib.getExe curl} --fail --silent https://kb.nssurge.com/surge-knowledge-base/release-notes/snell | ${lib.getExe gnugrep} --only-matching --extended-regexp 'snell-server-v[0-9]+\.[0-9]+\.[0-9]+' | ${lib.getExe gnused} 's/snell-server-v//' | ${lib.getExe' coreutils "sort"} --version-sort | ${lib.getExe' coreutils "tail"} --lines=1)
-
-I would highly recommend to expand PATH once with all tools and lib.makeBinPath to increase readability
+Merged into master as 54bfc109d7c6b1fbc2f412613e3d1925ead4216a.
