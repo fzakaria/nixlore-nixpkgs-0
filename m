@@ -1,15 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
-Date: Sun, 18 Jan 2026 06:41:46 +0000
-Message-ID: <477665.c3764980839@nixpkgs.nixlore.dev>
-In-Reply-To: <477665@nixpkgs.nixlore.dev>
-References: <477665@nixpkgs.nixlore.dev>
+Subject: Re: davis: fails to launch on x86_64-linux
+Date: Sun, 18 Jan 2026 10:15:58 +0000
+Message-ID: <478020.c3765136427@nixpkgs.nixlore.dev>
+In-Reply-To: <478020@nixpkgs.nixlore.dev>
+References: <478020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-3764980839
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478020#issuecomment-3765136427
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-hardware` 's PR opened at https://github.com/NixOS/nixos-hardware/pull/1737
+Could you test again now that #475201 has been merged ?
