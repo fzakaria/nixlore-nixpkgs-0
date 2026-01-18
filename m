@@ -1,137 +1,60 @@
-From: =?utf-8?b?R2VvZmZyZXkg4oCcRnJvZ2V5ZeKAnSBQcmV1ZCdob21tZQ==?= <geoffrey@frogeye.fr>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfait: init at 1.2.1
-Date: Sun, 18 Jan 2026 22:45:17 +0000
-Message-ID: <481455.patch.6ba2f8642bfd@nixpkgs.nixlore.dev>
-In-Reply-To: <481455@nixpkgs.nixlore.dev>
-References: <481455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh-agent-mux: init at v0.2.0
+Date: Sun, 18 Jan 2026 22:45:42 +0000
+Message-ID: <481456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455/commits/6ba2f8642bfd9026dce89a6341c3ef844600d0cd
-X-GitHub-Login: GeoffreyFrogeye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481456
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfait/package.nix | 98 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/cf/cfait/package.nix
+https://github.com/overhacked/ssh-agent-mux
 
-diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
-new file mode 100644
-index 000000000000..6b3539ae995c
---- /dev/null
-+++ b/pkgs/by-name/cf/cfait/package.nix
-@@ -0,0 +1,98 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromCodeberg,
-+  pkg-config,
-+  aws-lc,
-+  oniguruma,
-+  zstd,
-+  makeWrapper,
-+  cacert,
-+  wayland,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  vulkan-loader,
-+  dbus,
-+  zenity,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cfait";
-+  version = "1.2.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "trougnouf";
-+    repo = "cfait";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Y5O6+bsfoNC52+YTgptfH8Rv7IORN/m2MwzXh39ofXk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+  buildInputs = [
-+    aws-lc
-+    oniguruma
-+    zstd
-+  ];
-+  nativeCheckInputs = [
-+    cacert
-+  ];
-+
-+  cargoHash = "sha256-t+Ppfw+Zx1fXOksm9IXxrvR6Qoy9bhuEVGtcwrTwD00=";
-+  buildFeatures = [ "gui" ];
-+
-+  outputs = [
-+    "out"
-+    "gui"
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $gui/bin
-+    mv $out/bin/cfait-gui $gui/bin/cfait-gui
-+
-+    install -Dm0644 assets/cfait.desktop -t $gui/share/applications
-+    install -Dm0644 assets/cfait.svg -t $gui/share/icons/hicolor/scalable/apps
-+  '';
-+  # libs are required at runtime only for cfait-gui since they use dlopen
-+  postFixup = ''
-+    patchelf $gui/bin/cfait-gui --add-rpath "${
-+      lib.makeLibraryPath [
-+        # For winit
-+        wayland
-+        libx11
-+        libxcursor
-+        libxi
-+        libxkbcommon
-+        # For hardware acceleration
-+        vulkan-loader
-+        # For notifications (zenity is a fallback)
-+        dbus
-+      ]
-+    }"
-+    wrapProgram $gui/bin/cfait-gui \
-+        --prefix PATH ":" ${lib.makeBinPath [ zenity ]}
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v(.+)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "CalDAV task manager for power users";
-+    homepage = "https://codeberg.org/trougnouf/cfait";
-+    changelog = "https://codeberg.org/trougnouf/cfait/src/tag/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ geoffreyfrogeye ];
-+    mainProgram = "cfait";
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 16f763fffbec..ef08762bfb77 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1750,6 +1750,8 @@ with pkgs;
- 
-   blacken-docs = with python3Packages; toPythonApplication blacken-docs;
- 
-+  cfait-gui = lib.addMetaAttrs { mainProgram = "cfait-gui"; } cfait.gui;
-+
-   cffconvert = python3Packages.toPythonApplication python3Packages.cffconvert;
- 
-   aiovban-pyaudio = python3Packages.toPythonApplication python3Packages.aiovban-pyaudio;
+### `ssh-agent-mux` - Combine keys from multiple SSH agents into a single agent socket
+
+Numerous types of SSH agents exist, such as the [1Password SSH agent](https://developer.1password.com/docs/ssh/agent/), which allows access to private keys in shared vaults, or [yubikey-agent](https://github.com/FiloSottile/yubikey-agent), allowing seamless access to private keys stored on [YubiKey](https://www.yubico.com/products/) cryptography devices. The `ssh` command allows using only one agent at-a-time, requiring you to configure per-server [`IdentityAgent`](https://www.mankier.com/5/ssh_config#IdentityAgent) settings or change the `SSH_AUTH_SOCK` environment variable depending on which agent you wish to use.
+
+`ssh-agent-mux` combines multiple agents' keys into a single agent, allowing you to configure an SSH client just once. Provide all "upstream" SSH agents' `SSH_AUTH_SOCK` paths in the `ssh-agent-mux` [configuration](#configuration) and [run](#usage) `ssh-agent-mux` via your login scripts or OS's user service manager. Point your SSH configuration at `ssh-agent-mux`'s socket, and it will offer all available public keys from upstream agents as available for authentication.
+
+## Features
+
+* Simple TOML configuration syntax
+* [systemd](https://systemd.io/) and [launchd](https://en.wikipedia.org/wiki/Launchd) user service manager integration
+* [`session-bind@openssh.com` extension](https://github.com/openssh/openssh-portable/blob/46e52fdae08b89264a0b23f94391c2bf637def34/PROTOCOL.agent) pass-through support for agents that support key usage constraints
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481456
+base-commit: bc57a611ec4825238b37800941a0d2211dedabbc
