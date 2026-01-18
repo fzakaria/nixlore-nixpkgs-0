@@ -1,31 +1,25 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/initrd-network: fix defaultText rendering of udhcpc.enable option in search
-Date: Sun, 18 Jan 2026 10:30:30 +0000
-Message-ID: <481276.patch.5ba0f87669d1@nixpkgs.nixlore.dev>
-In-Reply-To: <481276@nixpkgs.nixlore.dev>
-References: <481276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: allow configuring gmp when cross compiling
+Date: Sun, 18 Jan 2026 10:32:35 +0000
+Message-ID: <481162.rc2702293679@nixpkgs.nixlore.dev>
+In-Reply-To: <481162.patch.b6af0dc28ee0@nixpkgs.nixlore.dev>
+References: <481162@nixpkgs.nixlore.dev> <481162.patch.b6af0dc28ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481276/commits/5ba0f87669d1dce34055dcfb549ecb9b8ba56a65
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481162#discussion_r2702293679
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/initrd-network.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -50,7 +50,9 @@
+>    # If enabled, GHC will be built with the GPL-free but slightly slower native
+>    # bignum backend instead of the faster but GPLed gmp backend.
+>    enableNativeBignum ?
+> -    !(lib.meta.availableOn stdenv.hostPlatform gmp && lib.meta.availableOn stdenv.targetPlatform gmp)
+> +    !(lib.meta.availableOn stdenv.hostPlatform gmp)
+> +    || !(lib.meta.availableOn stdenv.targetPlatform gmp)
+> +    || stdenv.targetPlatform.isStatic
 
-diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-index 179297619367..652815a2d6fd 100644
---- a/nixos/modules/system/boot/initrd-network.nix
-+++ b/nixos/modules/system/boot/initrd-network.nix
-@@ -89,7 +89,7 @@ in
- 
-     boot.initrd.network.udhcpc.enable = mkOption {
-       default = config.networking.useDHCP && !config.boot.initrd.systemd.enable;
--      defaultText = "networking.useDHCP";
-+      defaultText = lib.literalExpression "config.networking.useDHCP";
-       type = types.bool;
-       description = ''
-         Enables the udhcpc service during stage 1 of the boot process. This
+This is a bad change. It is possible to build statically with GMP enabled and this may even be useful sometimes. It is also not a problem legally per se, you just have to ensure that it is possible for users to relink the resulting executable with another version of GMP. This is ostensibly possible when providing the user with the Nix expressions via overriding etc.
