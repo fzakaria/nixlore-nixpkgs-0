@@ -1,29 +1,29 @@
 From: "alper-han" <89567766+alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] crossmacro: init at 0.9.6
-Date: Sun, 18 Jan 2026 03:32:06 +0000
-Message-ID: <481216.patch.15a34a2fa335@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] crossmacro-daemon: init at 0.9.6
+Date: Sun, 18 Jan 2026 03:32:07 +0000
+Message-ID: <481216.patch.78c93bb2867e@nixpkgs.nixlore.dev>
 In-Reply-To: <481216@nixpkgs.nixlore.dev>
 References: <481216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481216/commits/15a34a2fa335b2472a30957f6722bcaacfffc7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481216/commits/78c93bb2867e1b9582611a1288a5e552b9fccff8
 X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crossmacro/deps.json   | 218 +++++++++++++++++++++++++
- pkgs/by-name/cr/crossmacro/package.nix | 105 ++++++++++++
- 2 files changed, 323 insertions(+)
- create mode 100644 pkgs/by-name/cr/crossmacro/deps.json
- create mode 100644 pkgs/by-name/cr/crossmacro/package.nix
+ pkgs/by-name/cr/crossmacro-daemon/deps.json   | 218 ++++++++++++++++++
+ pkgs/by-name/cr/crossmacro-daemon/package.nix |  71 ++++++
+ 2 files changed, 289 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crossmacro-daemon/deps.json
+ create mode 100644 pkgs/by-name/cr/crossmacro-daemon/package.nix
 
-diff --git a/pkgs/by-name/cr/crossmacro/deps.json b/pkgs/by-name/cr/crossmacro/deps.json
+diff --git a/pkgs/by-name/cr/crossmacro-daemon/deps.json b/pkgs/by-name/cr/crossmacro-daemon/deps.json
 new file mode 100644
 index 000000000000..6d172f70917d
 --- /dev/null
-+++ b/pkgs/by-name/cr/crossmacro/deps.json
++++ b/pkgs/by-name/cr/crossmacro-daemon/deps.json
 @@ -0,0 +1,218 @@
 +[
 +  {
@@ -243,43 +243,28 @@ index 000000000000..6d172f70917d
 +  }
 +
 +]
-diff --git a/pkgs/by-name/cr/crossmacro/package.nix b/pkgs/by-name/cr/crossmacro/package.nix
+diff --git a/pkgs/by-name/cr/crossmacro-daemon/package.nix b/pkgs/by-name/cr/crossmacro-daemon/package.nix
 new file mode 100644
-index 000000000000..b076dd651952
+index 000000000000..9e93a307206a
 --- /dev/null
-+++ b/pkgs/by-name/cr/crossmacro/package.nix
-@@ -0,0 +1,105 @@
++++ b/pkgs/by-name/cr/crossmacro-daemon/package.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
++  stdenv,
 +  buildDotnetModule,
 +  dotnetCorePackages,
 +  fetchFromGitHub,
 +  nix-update-script,
-+  fontconfig,
-+  freetype,
-+  expat,
-+  libx11,
-+  libice,
-+  libsm,
-+  libxi,
-+  libxcursor,
-+  libxext,
-+  libxrandr,
-+  libxrender,
-+  libxfixes,
-+  libxtst,
-+  libglvnd,
-+  mesa,
-+  wayland,
-+  libxkbcommon,
-+  glib,
-+  icu,
-+  openssl,
++  autoPatchelfHook,
++  clang,
++  patchelf,
++  systemd,
 +  zlib,
 +}:
 +
 +buildDotnetModule rec {
-+  pname = "crossmacro";
++  pname = "crossmacro-daemon";
 +  version = "0.9.6";
 +
 +  src = fetchFromGitHub {
@@ -289,68 +274,49 @@ index 000000000000..b076dd651952
 +    hash = "sha256-6Cc1mC34l+4dUPD1LAYxlXxzNF76l4HoOmbqTdTJVk0=";
 +  };
 +
-+  projectFile = "src/CrossMacro.UI/CrossMacro.UI.csproj";
++  projectFile = "src/CrossMacro.Daemon/CrossMacro.Daemon.csproj";
 +  nugetDeps = ./deps.json;
 +
 +  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++  dotnet-runtime = null;
 +
-+  executables = [ "CrossMacro.UI" ];
++  selfContainedBuild = true;
++  executables = [ "CrossMacro.Daemon" ];
 +  buildType = "Release";
 +
-+  dotnetFlags = [
-+    "-p:SelfContained=false"
-+    "-p:Version=${version}"
++  nativeBuildInputs = [
++    autoPatchelfHook
++    clang
++    patchelf
 +  ];
 +
-+  runtimeDeps = [
++  buildInputs = [
++    systemd
 +    zlib
-+    icu
-+    openssl
-+    fontconfig
-+    freetype
-+    expat
-+    libx11
-+    libice
-+    libsm
-+    libxi
-+    libxcursor
-+    libxext
-+    libxrandr
-+    libxrender
-+    libxfixes
-+    libxtst
-+    glib
-+    libglvnd
-+    mesa
-+    wayland
-+    libxkbcommon
 +  ];
++
++  dotnetFlags = [ "-p:Version=${version}" ];
 +
 +  postInstall = ''
-+    install -Dm644 scripts/assets/CrossMacro.desktop $out/share/applications/crossmacro.desktop
++    install -Dm644 scripts/assets/org.crossmacro.policy \
++      $out/share/polkit-1/actions/org.crossmacro.policy
 +
-+    for size in 16 32 48 64 128 256 512; do
-+      install -Dm644 src/CrossMacro.UI/Assets/icons/''${size}x''${size}/apps/crossmacro.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/crossmacro.png
-+    done
-+
-+    install -Dm644 scripts/assets/io.github.alper-han.CrossMacro.metainfo.xml \
-+      $out/share/metainfo/io.github.alper-han.CrossMacro.metainfo.xml
-+
-+    mkdir -p $out/bin
-+    ln -sf $out/bin/CrossMacro.UI $out/bin/crossmacro
++    install -Dm644 scripts/assets/50-crossmacro.rules \
++      $out/share/polkit-1/rules.d/50-crossmacro.rules
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf --add-needed libsystemd.so.0 $out/lib/crossmacro-daemon/CrossMacro.Daemon
 +  '';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Cross-platform mouse and keyboard macro recorder and player";
++    description = "Privileged input daemon for CrossMacro";
 +    homepage = "https://github.com/alper-han/CrossMacro";
 +    changelog = "https://github.com/alper-han/CrossMacro/releases/tag/v${version}";
 +    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.linux;
-+    mainProgram = "crossmacro";
++    mainProgram = "CrossMacro.Daemon";
 +    maintainers = with lib.maintainers; [ alper-han ];
 +  };
 +}
