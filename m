@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] server-box: 1.0.1276 -> 1.0.1291
-Date: Sun, 18 Jan 2026 20:06:33 +0000
-Message-ID: <481413.c3765693222@nixpkgs.nixlore.dev>
-In-Reply-To: <481413@nixpkgs.nixlore.dev>
-References: <481413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crossmacro: init at 0.9.6
+Date: Sun, 18 Jan 2026 20:06:56 +0000
+Message-ID: <481216.c3765693566@nixpkgs.nixlore.dev>
+In-Reply-To: <481216@nixpkgs.nixlore.dev>
+References: <481216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481413#issuecomment-3765693222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481216#issuecomment-3765693566
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks for the feedback @SuperSandro2000
