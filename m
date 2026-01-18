@@ -1,27 +1,27 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wrapNeovim: symlink treesitter grammars in the wrapper
-Date: Sun, 18 Jan 2026 15:53:23 +0000
-Message-ID: <479049.c3765431925@nixpkgs.nixlore.dev>
-In-Reply-To: <479049@nixpkgs.nixlore.dev>
-References: <479049@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 15:56:38 +0000
+Message-ID: <479049.rc2702524996@nixpkgs.nixlore.dev>
+In-Reply-To: <479049.rc2702514175@nixpkgs.nixlore.dev>
+References: <479049@nixpkgs.nixlore.dev> <479049.rc2702514175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479049#issuecomment-3765431925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479049#discussion_r2702524996
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+> @@ -200,12 +201,26 @@ let
+> [...]
+> +
+>            allPython3Dependencies =
+>              ps: lib.flatten (map (plugin: (plugin.python3Dependencies or (_: [ ])) ps) allPlugins);
+>            python3Env = python3.withPackages allPython3Dependencies;
+>  
+> -          packdirStart = vimFarm "pack/${packageName}/start" "packdir-start" allPlugins;
+> +          partitionGrammars = lib.partition (
+> +            p: p.isTreesitterGrammar or false || p.isTreesitterQuery or false
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479049`
-Commit: `eadca93f21c3e52443a5b339db9fb084f8adcdfa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
+I have indeed!
