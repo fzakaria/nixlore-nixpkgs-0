@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keychron-udev-rules: 23-10-2025 -> 0-unstable-2026-01-07
-Date: Sun, 18 Jan 2026 17:23:31 +0000
-Message-ID: <477917.merged.1768757011@nixpkgs.nixlore.dev>
-In-Reply-To: <477917@nixpkgs.nixlore.dev>
-References: <477917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 6.0-alpha.3 -> 6.0-alpha.4
+Date: Sun, 18 Jan 2026 17:34:03 +0000
+Message-ID: <477819.merged.1768757643@nixpkgs.nixlore.dev>
+In-Reply-To: <477819@nixpkgs.nixlore.dev>
+References: <477819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477917
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae4698b1f02fdcc8617e3c284b4e1d8b5e672d01.
+Merged into master as 973699e2d569aeddd3f6622d059b843bd3100f75.
