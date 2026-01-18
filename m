@@ -1,17 +1,15 @@
-From: "Ind-E" <Ind-E@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
-Date: Sun, 18 Jan 2026 05:48:25 +0000
-Message-ID: <479811.c3764946381@nixpkgs.nixlore.dev>
-In-Reply-To: <479811@nixpkgs.nixlore.dev>
-References: <479811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: create native-messaging-hosts file for use with a nixpkgs tor browser
+Date: Sun, 18 Jan 2026 06:09:51 +0000
+Message-ID: <479758.c3764960935@nixpkgs.nixlore.dev>
+In-Reply-To: <479758@nixpkgs.nixlore.dev>
+References: <479758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#issuecomment-3764946381
-X-GitHub-Login: Ind-E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479758#issuecomment-3764960935
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've bundled java and set the FORCE_EXTERNAL_JAVA environment variable, so it'll work out of the box.
-
-In my (inexperienced) opinion, this is now ready to merge
+I tried without this PR for Tor Browser and I can access databases. So not quite sure what the point of this PR is
