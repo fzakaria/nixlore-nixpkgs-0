@@ -1,209 +1,152 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] libglycin: Add setup hook for patching Rust vendor directory
-Date: Sun, 18 Jan 2026 17:57:13 +0000
-Message-ID: <481377.patch.c68c6af86cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] libglycin: Introduce setup hook for adding loader paths to wrapper
+Date: Sun, 18 Jan 2026 17:57:14 +0000
+Message-ID: <481377.patch.1def69720c0c@nixpkgs.nixlore.dev>
 In-Reply-To: <481377@nixpkgs.nixlore.dev>
 References: <481377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377/commits/c68c6af86cd171134c4014f0f5554890c585c6f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377/commits/1def69720c0ca26c3f3238622f8c535a2ba764a7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glycin rust library searches `bwrap` on path. This would require every reverse dependency to add `bubblewrap` to its `PATH`, which would be quite annoying to ensure. Especially when libraries start using glycin.
+This setup hook discovers glycin loaders in the inputs list it is placed into, and adds them to `gappsWrapperArgs`. This should simplify glycin-dependent programs’ expressions.
 
-We provide `passthru.glycinPathsPatch` to perform source-level hardcoding but that doesn't work with apps that use `rustPlatform.cargoSetupHook` since it assumes a setup where snapshots of GNOME sources already contain vendored Rust dependencies under `vendor/`.
+Just add `libglycin.setupHook` (for Rust programs) or `libglycin` (for other languages) to `buildInputs`. The latter will also pull in the setup hook.
 
-The setup hook instead provides a much more flexible approach that uses the `$cargoDepsCopy` variable provided by `cargoSetupHook`, which points to the local, modifiable copy of Cargo dependencies, to patch `src/sandbox.rs` just like `glycinPathsPatch`. If `$cargoDepsCopy` is not found, then the old behavior is used where Cargo dependencies are assumed to be under `vendor/`.
-
-Additionally, the patch requires modifying `Cargo.lock` when using `rustPlatform.fetchCargoVendor`. The setup hook fixes that as well.
-
-Rust programs just need to add `libglycin.patchVendorHook` and it should take care of this.
+Note, the setup hook needs to go to the `buildInputs` since we cannot have a different offset when used as standalone hook instead of propagated from `libglycin`. We chose `hostOffset` to make it work with the proper placement of `libglycin` in `buildInputs`.
 
 Co-authored-by: Seth Flynn <getchoo@tuta.io>
 Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- doc/hooks/index.md                            |  1 +
- doc/hooks/libglycin.section.md                | 44 +++++++++++++++++++
- doc/redirects.json                            | 15 +++++++
- pkgs/by-name/li/libglycin/package.nix         | 16 +++++++
- .../by-name/li/libglycin/patch-vendor-hook.sh | 38 ++++++++++++++++
- 5 files changed, 114 insertions(+)
- create mode 100644 doc/hooks/libglycin.section.md
- create mode 100644 pkgs/by-name/li/libglycin/patch-vendor-hook.sh
+ doc/hooks/libglycin.section.md            | 15 +++++++++------
+ doc/languages-frameworks/gnome.section.md |  2 ++
+ doc/redirects.json                        |  9 +++++++++
+ pkgs/by-name/li/libglycin/package.nix     |  2 ++
+ pkgs/by-name/li/libglycin/path-hook.sh    | 18 ++++++++++++++++++
+ 5 files changed, 40 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/li/libglycin/path-hook.sh
 
-diff --git a/doc/hooks/index.md b/doc/hooks/index.md
-index cd769cec0373..e7b5972c84d7 100644
---- a/doc/hooks/index.md
-+++ b/doc/hooks/index.md
-@@ -22,6 +22,7 @@ haredo.section.md
- installShellFiles.section.md
- julec.section.md
- just.section.md
-+libglycin.section.md
- libiconv.section.md
- libxml2.section.md
- meson.section.md
 diff --git a/doc/hooks/libglycin.section.md b/doc/hooks/libglycin.section.md
-new file mode 100644
-index 000000000000..a758c1f08d7f
---- /dev/null
+index a758c1f08d7f..48c52e1b4036 100644
+--- a/doc/hooks/libglycin.section.md
 +++ b/doc/hooks/libglycin.section.md
-@@ -0,0 +1,44 @@
-+# libglycin {#libglycin-hooks}
-+
-+[Glycin](https://gitlab.gnome.org/GNOME/glycin) is a library for sandboxed and extendable image loading.
-+
-+For most applications using it, individual image formats are loaded through binaries provided by `glycin-loaders`. The paths of these loaders must be injected into the environment, e.g. using [`wrapGAppsHook`](#ssec-gnome-hooks).
-+
-+[]{#libglycin-patch-vendor-hook} Additionally, for Rust projects `glycin` Rust crate itself requires a patch to become self-contained. `libglycin.patchVendorHook` will do that. This is not needed for projects using the ELF library from `libglycin` package.
-+
-+## Example code snippet {#libglycin-hooks-example-code-snippet}
-+
-+```nix
-+{
-+  lib,
-+  rustPlatform,
-+  libglycin,
-+  glycin-loaders,
-+  wrapGAppsHook4,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  # ...
-+
-+  cargoHash = "...";
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook4
-+    libglycin.patchVendorHook
+@@ -2,7 +2,7 @@
+ 
+ [Glycin](https://gitlab.gnome.org/GNOME/glycin) is a library for sandboxed and extendable image loading.
+ 
+-For most applications using it, individual image formats are loaded through binaries provided by `glycin-loaders`. The paths of these loaders must be injected into the environment, e.g. using [`wrapGAppsHook`](#ssec-gnome-hooks).
++[]{#libglycin-setup-hook} For most applications using it, individual image formats are loaded through binaries provided by `glycin-loaders`. The paths of these loaders must be injected into the environment, e.g. using [`wrapGAppsHook`](#ssec-gnome-hooks). `libglycin.setupHook` will do that.
+ 
+ []{#libglycin-patch-vendor-hook} Additionally, for Rust projects `glycin` Rust crate itself requires a patch to become self-contained. `libglycin.patchVendorHook` will do that. This is not needed for projects using the ELF library from `libglycin` package.
+ 
+@@ -27,11 +27,10 @@ rustPlatform.buildRustPackage {
+     libglycin.patchVendorHook
+   ];
+ 
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
+-    )
+-  '';
++  buildInputs = [
++    libglycin.setupHook
++    glycin-loaders
 +  ];
+ 
+   # ...
+ }
+@@ -42,3 +41,7 @@ rustPlatform.buildRustPackage {
+ ### `glycinCargoDepsPath` {#glycin-cargo-deps-path}
+ 
+ Path to a directory containing the `glycin` crate to patch. Defaults to the crate directory created by `cargoSetupHook`, or `./vendor/`.
 +
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
-+    )
-+  '';
++### `dontWrapGlycinLoaders` {#glycin-dont-wrap}
 +
-+  # ...
-+}
-+```
++Disable adding the Glycin loaders path `XDG_DATA_DIRS` with `wrapGAppsHook`.
+diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
+index 252f7ea3dea7..ecfda62b5700 100644
+--- a/doc/languages-frameworks/gnome.section.md
++++ b/doc/languages-frameworks/gnome.section.md
+@@ -129,6 +129,8 @@ The hooks do the following:
+ 
+ - []{#ssec-gnome-hooks-gst-grl-plugins} Setup hooks of `gst_all_1.gstreamer` and `grilo` will populate the `GST_PLUGIN_SYSTEM_PATH_1_0` and `GRL_PLUGIN_PATH` variables, respectively, which will then be added to the wrapper by `wrapGApps*` hook.
+ 
++- []{#ssec-gnome-hooks-libglycin} `libglycin`'s [setup hook](#libglycin-setup-hook) will populate `XDG_DATA_DIRS` with the path to the loaders.
 +
-+## Variables controlling glycin-loaders {#libglycin-hook-variables-controlling}
-+
-+### `glycinCargoDepsPath` {#glycin-cargo-deps-path}
-+
-+Path to a directory containing the `glycin` crate to patch. Defaults to the crate directory created by `cargoSetupHook`, or `./vendor/`.
+ You can also pass additional arguments to `makeWrapper` using `gappsWrapperArgs` in `preFixup` hook:
+ 
+ ```nix
 diff --git a/doc/redirects.json b/doc/redirects.json
-index cbff4ea2f226..31896397c31f 100644
+index 31896397c31f..4bb444117189 100644
 --- a/doc/redirects.json
 +++ b/doc/redirects.json
-@@ -2468,6 +2468,21 @@
-   "setup-hook-gdk-pixbuf": [
-     "index.html#setup-hook-gdk-pixbuf"
+@@ -2471,6 +2471,9 @@
+   "libglycin-hooks": [
+     "index.html#libglycin-hooks"
    ],
-+  "libglycin-hooks": [
-+    "index.html#libglycin-hooks"
++  "libglycin-setup-hook": [
++    "index.html#libglycin-setup-hook"
 +  ],
-+  "libglycin-patch-vendor-hook": [
-+    "index.html#libglycin-patch-vendor-hook"
-+  ],
-+  "libglycin-hooks-example-code-snippet": [
-+    "index.html#libglycin-hooks-example-code-snippet"
-+  ],
-+  "libglycin-hook-variables-controlling": [
-+    "index.html#libglycin-hook-variables-controlling"
-+  ],
-+  "glycin-cargo-deps-path": [
-+    "index.html#glycin-cargo-deps-path"
+   "libglycin-patch-vendor-hook": [
+     "index.html#libglycin-patch-vendor-hook"
+   ],
+@@ -2483,6 +2486,9 @@
+   "glycin-cargo-deps-path": [
+     "index.html#glycin-cargo-deps-path"
+   ],
++  "glycin-dont-wrap": [
++    "index.html#glycin-dont-wrap"
 +  ],
    "ghc": [
      "index.html#ghc"
    ],
+@@ -3173,6 +3179,9 @@
+   "ssec-gnome-hooks-gst-grl-plugins": [
+     "index.html#ssec-gnome-hooks-gst-grl-plugins"
+   ],
++  "ssec-gnome-hooks-libglycin": [
++    "index.html#ssec-gnome-hooks-libglycin"
++  ],
+   "ssec-gnome-updating": [
+     "index.html#ssec-gnome-updating"
+   ],
 diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index 85036a505e75..137e8aa9eaff 100644
+index 137e8aa9eaff..ca0310b0a27f 100644
 --- a/pkgs/by-name/li/libglycin/package.nix
 +++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
-+  makeSetupHook,
-   meson,
-   ninja,
-   pkg-config,
-@@ -18,6 +19,8 @@
-   gnome,
-   replaceVars,
-   bubblewrap,
-+  jq,
-+  moreutils,
-   common-updater-scripts,
-   _experimental-update-script-combinators,
-   buildPackages,
-@@ -127,6 +130,19 @@ stdenv.mkDerivation (finalAttrs: {
-     glycin3PathsPatch = replaceVars ./fix-glycin-3-paths.patch {
-       bwrap = "${bubblewrap}/bin/bwrap";
-     };
-+
-+    patchVendorHook =
-+      makeSetupHook
-+        {
-+          name = "glycinPatchVendorHook";
-+        }
-+        (
-+          replaceVars ./patch-vendor-hook.sh {
-+            bwrap = "${bubblewrap}/bin/bwrap";
-+            jq = "${jq}/bin/jq";
-+            sponge = "${moreutils}/bin/sponge";
-+          }
-+        );
-   };
+@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "devdoc"
+   ];
  
-   meta = {
-diff --git a/pkgs/by-name/li/libglycin/patch-vendor-hook.sh b/pkgs/by-name/li/libglycin/patch-vendor-hook.sh
++  setupHook = ./path-hook.sh;
++
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+diff --git a/pkgs/by-name/li/libglycin/path-hook.sh b/pkgs/by-name/li/libglycin/path-hook.sh
 new file mode 100644
-index 000000000000..1ba389614f2e
+index 000000000000..19de8ecfbec2
 --- /dev/null
-+++ b/pkgs/by-name/li/libglycin/patch-vendor-hook.sh
-@@ -0,0 +1,38 @@
-+libglycinPatchVendorHook() {
-+  echo "executing libglycinPatchVendorHook"
-+
-+  local glycinPath
-+
-+  if [[ -z ${glycinCargoDepsPath:-} ]]; then
-+    # When cargoSetupHook is used, `cargoDepsCopy` would be set and preferred.
-+    # Otherwise, fallback to vendor/
-+    local cargoDepsPath=${cargoDepsCopy:-vendor}
++++ b/pkgs/by-name/li/libglycin/path-hook.sh
+@@ -0,0 +1,18 @@
++find_glycin_loader_paths() {
++  if [ -d "$1/share/glycin-loaders" ]; then
++    addToSearchPath NIX_GLYCIN_LOADER_PATHS $1/share
 +  fi
-+
-+  while read -r path; do
-+    # Ensure the paths we're patching exist (and that this crate probably isn't something like glycin-utils)
-+    if [[ -f $path/src/sandbox.rs ]]; then
-+      glycinPath="$path"
-+      break
-+    fi
-+  done < <(find "$cargoDepsPath" -type d -name 'glycin*')
-+
-+  if [[ -z ${glycinPath:-} ]]; then
-+    echo >&2 "error: glycin was not found within the cargo dependencies at '$cargoDepsPath'."
-+    echo >&2 "are you sure libglycin.patchVendorHook is still required?"
-+    exit 1
-+  fi
-+  echo "patching glycin crate at '$glycinPath'"
-+
-+  substituteInPlace "$glycinPath/src/sandbox.rs" \
-+    --replace-fail '"bwrap"' '"@bwrap@"'
-+
-+  # Replace hash of file we patch in vendored glycin.
-+  @jq@ \
-+    --arg hash "$(sha256sum "$glycinPath/src/sandbox.rs" | cut -d' ' -f 1)" \
-+    '.files."src/sandbox.rs" = $hash' \
-+    "$glycinPath/.cargo-checksum.json" |
-+    @sponge@ "$glycinPath/.cargo-checksum.json"
 +}
 +
-+prePatchHooks+=(libglycinPatchVendorHook)
++addEnvHooks "$hostOffset" find_glycin_loader_paths
++
++glycinLoadersWrapperArgsHook() {
++  echo "executing glycinLoadersWrapperArgsHook"
++  if [[ -n "$NIX_GLYCIN_LOADER_PATHS" ]]; then
++    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$NIX_GLYCIN_LOADER_PATHS")
++  fi
++}
++
++if [[ -z ${dontWrapGlycinLoaders:-} ]]; then
++  preFixupPhases+=(glycinLoadersWrapperArgsHook)
++fi
