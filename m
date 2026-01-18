@@ -1,27 +1,29 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: better test and tmpdir resolution
-Date: Sun, 18 Jan 2026 15:30:24 +0000
-Message-ID: <481321.rc2702506398@nixpkgs.nixlore.dev>
-In-Reply-To: <481321.rc2702461223@nixpkgs.nixlore.dev>
-References: <481321@nixpkgs.nixlore.dev> <481321.rc2702461223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sun, 18 Jan 2026 15:30:50 +0000
+Message-ID: <481112.rc2702506662@nixpkgs.nixlore.dev>
+In-Reply-To: <481112.rc2702480187@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev> <481112.rc2702480187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481321#discussion_r2702506398
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702506662
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
-> @@ -25,13 +27,37 @@ in
+> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+> @@ -103,485 +92,36 @@ assert lib.asserts.assertMsg (
 > [...]
-> +        --header 'Authorization: {token}' \
-> +        --data '{{\"name\":\"testitem\",\"locationID\":\"{location_id}\"}}' \
-> +      ")
-> +      item_id = json.loads(item)["id"]
-> +      node.succeed(f"curl --request POST --fail 'http://localhost:${port}/api/v1/items/{item_id}/attachments' \
-> +        --header 'Authorization: {token}' \
-> +        --form 'file=test;type=text/plain;filename=test.txt' \
-> +        --form name=test.txt \
+> -      hash = "sha256-oSRhWWVraitoVDqGlFOVzdCkaNqFGOHLjJu75CSc388=";
+> -    })
+> -    (fetchpatch {
+> -      name = "64_fs_sfs_check_if_allocated_memory_is_NULL.patch";
+> -      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=e3c578a56f9294e286b6028ca7c1def997a17b15";
+> -      hash = "sha256-7tvFbmjWmWmmRykQjMvZV6IYlhSS8oNR7YfaO5XXAfU=";
+> -    })
+> +    # This commit messes up the linking stage of kernel.img, doing the complete opposite of its goal.
 
-The first form content is the file content, and the second one is the remote filename. So the content of the file is 'test', which has been read from local file 'test.txt, and which will get uploaded into the file 'test.txt' on the server.
+> Has this been reported upstream? If so, please link.
+
+ grub won't work if we don't do this btw
