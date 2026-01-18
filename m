@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gforth
-Date: Sun, 18 Jan 2026 03:08:26 +0000
-Message-ID: <476251.closed.1768705706@nixpkgs.nixlore.dev>
-In-Reply-To: <476251@nixpkgs.nixlore.dev>
-References: <476251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: add MinGW cross-compilation support
+Date: Sun, 18 Jan 2026 05:10:18 +0000
+Message-ID: <476314.c3764921045@nixpkgs.nixlore.dev>
+In-Reply-To: <476314@nixpkgs.nixlore.dev>
+References: <476314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476251
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476314#issuecomment-3764921045
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing given lack of response to https://github.com/NixOS/nixpkgs/pull/478115#pullrequestreview-3640202893.
