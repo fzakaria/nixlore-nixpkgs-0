@@ -1,15 +1,35 @@
-From: "catuhana" <catuhana@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] at-spi2-core: 2.58.2 -> 2.58.3
-Date: Sun, 18 Jan 2026 13:44:01 +0000
-Message-ID: <481300.c3765305813@nixpkgs.nixlore.dev>
-In-Reply-To: <481300@nixpkgs.nixlore.dev>
-References: <481300@nixpkgs.nixlore.dev>
+Subject: Moodle: external cohort search service leaks system cohort data
+Date: Sun, 18 Jan 2026 13:44:16 +0000
+Message-ID: <481312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481300#issuecomment-3765305813
-X-GitHub-Login: catuhana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481312
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't think this would cause mass-rebuild but it did. Should I change the target branch?
+- [CVE-2025-62395](https://nvd.nist.gov/vuln/detail/CVE-2025-62395)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0030)
+
+## Description
+
+A flaw in the cohort search web service allowed users with permissions in lower contexts to access cohort information from the system context, revealing restricted administrative data.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): LOW
+- Privileges required (PR): LOW
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): LOW
+- Integrity impact (I): NONE
+- Availability impact (A): NONE
+
+Affected packages
+- `moodle` (5.0@nixos-25.05, 5.0.2@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481312
