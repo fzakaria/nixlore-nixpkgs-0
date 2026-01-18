@@ -1,17 +1,15 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix unsubstituted placeholders in `.desktop`
-Date: Sun, 18 Jan 2026 22:13:10 +0000
-Message-ID: <481440.r3675800199@nixpkgs.nixlore.dev>
-In-Reply-To: <481440@nixpkgs.nixlore.dev>
-References: <481440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: update MEDIA_ROOT remediation docs
+Date: Sun, 18 Jan 2026 22:13:45 +0000
+Message-ID: <481134.merged.1768774425@nixpkgs.nixlore.dev>
+In-Reply-To: <481134@nixpkgs.nixlore.dev>
+References: <481134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481440#pullrequestreview-3675800199
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481134
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: networkException <networkException@users.noreply.github.com>
+Merged into master as 815c3bf1d2019b7b2e5fe2d625059dd9dca54a81.
