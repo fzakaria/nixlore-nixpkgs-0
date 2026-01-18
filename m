@@ -1,62 +1,101 @@
-From: "mow44" <mow44@proton.me>
+From: "AcidDemon" <AcidDemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_openloco:_25.11_=E2=86=92_25.12?=
-Date: Sun, 18 Jan 2026 13:28:25 +0000
-Message-ID: <481308.patch.a807122bfb7b@nixpkgs.nixlore.dev>
-In-Reply-To: <481308@nixpkgs.nixlore.dev>
-References: <481308@nixpkgs.nixlore.dev>
+Subject: lynis: Package version (3.1.6) doesnt match actual program version (3.1.5)
+Date: Sun, 18 Jan 2026 13:29:04 +0000
+Message-ID: <481309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481308/commits/a807122bfb7be9d026cd16493348c1d3108b3fa1
-X-GitHub-Login: mow44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481309
+X-GitHub-Login: AcidDemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://openloco.io/news/2025/12/openloco-v25.12.html
----
- pkgs/games/openloco/default.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/games/openloco/default.nix b/pkgs/games/openloco/default.nix
-index f6eea70832b1..b4a85cb32abb 100644
---- a/pkgs/games/openloco/default.nix
-+++ b/pkgs/games/openloco/default.nix
-@@ -22,26 +22,31 @@ let
-   };
- 
-   openloco-objects = fetchurl {
--    url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v0.1.5/objects.zip";
--    sha256 = "fe8943fabad8eb07cebab5354589abd7e798a705f7993bb4d9dab2122b4fe96e";
-+    url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v0.1.6/objects.zip";
-+    sha256 = "4cea1ab77131650b5475b489445ce65c275b3a23b921456afda4d9c5c83e580c";
-   };
- 
- in
- stdenv.mkDerivation rec {
-   pname = "openloco";
--  version = "25.11";
-+  version = "25.12";
- 
-   src = fetchFromGitHub {
-     owner = "OpenLoco";
-     repo = "OpenLoco";
-     tag = "v${version}";
--    hash = "sha256-ohHTa5ow6wiq0GajqLcOwL9mnjocw+Od93SEaxCR2C0=";
-+    hash = "sha256-kne9G+GKbfDJDAI4DDxWFQKK7zp2FhX/rL2ws7iqXKE=";
-   };
- 
-   postPatch = ''
--    # the upstream build process determines the version tag from git; since we
--    # are not using a git checkout, we patch it manually
--    sed -i '/#define OPENLOCO_NAME "OpenLoco"/a#define OPENLOCO_VERSION_TAG "${version}"' src/OpenLoco/src/Version.cpp
-+    # the upstream build process determines the version tag, branch
-+    # and commit hash from git; since we are not using a git checkout,
-+    # we patch it manually
-+    sed -i '/#define OPENLOCO_NAME "OpenLoco"/a\
-+    #define OPENLOCO_VERSION_TAG "${version}"\
-+    #define OPENLOCO_BRANCH "master"\
-+    #define OPENLOCO_COMMIT_SHA1_SHORT "b79ace0"'\
-+      src/Version/include/OpenLoco/Version.hpp
- 
-     # prefetch sfl header sources
-     grep -q 'GIT_TAG \+${sfl-src.tag}' thirdparty/CMakeLists.txt
+- Unstable (26.05)
+
+### Describe the bug
+
+The lynis package metadata claims version 3.1.6, but the actual PROGRAM_VERSION inside the script is still 3.1.5.
+
+### Steps to reproduce
+
+````nix
+# Check nix package version
+nix eval nixpkgs#lynis.version
+# Returns: "3.1.6"
+
+# Check actual program version
+lynis --version
+# Returns: 3.1.5
+
+# Verify in source
+grep "PROGRAM_VERSION" $(nix path-info nixpkgs#lynis)/libexec/lynis
+# Returns: PROGRAM_VERSION="3.1.5"
+````
+
+### Expected behaviour
+
+Package version and PROGRAM_VERSION in the script should match
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+nix eval nixpkgs#lynis.version
+"3.1.6"
+
+lynis --version
+3.1.5
+
+grep "PROGRAM_VERSION" $(nix path-info nixpkgs#lynis)/libexec/lynis
+    PROGRAM_VERSION="3.1.5"
+    PROGRAM_AC=$(echo ${PROGRAM_VERSION} | awk '{ print $1 }' | sed 's/[.]//g')
+        printf "\n${WHITE}[ ${PROGRAM_NAME} ${PROGRAM_VERSION} ]${NORMAL}\n\n################################################################################\n  ${PROGRAM_LICENSE}\n\n  ${PROGRAM_COPYRIGHT}\n  ${PROGRAM_EXTRAINFO}\n################################################################################\n\n"
+    if [ ${LOGTEXT} -eq 1 ]; then echo "${CDATE} Starting ${PROGRAM_NAME} ${PROGRAM_VERSION} with PID ${OURPID}, build date ${PROGRAM_RELEASE_DATE}" > ${LOGFILE}; fi
+    Report "lynis_version=${PROGRAM_VERSION}"
+        echo "  Program version:           ${PROGRAM_VERSION}"
+    LogText "Program version:           ${PROGRAM_VERSION}"
+    LogText "${PROGRAM_NAME} ${PROGRAM_VERSION}"
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.64, NixOS, 26.05 (Yarara), 26.05.20260116.e4bae1b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+2`
+ - nixpkgs: `/nix/store/kfcxqcxb9hcq6x33sg4cmwakbb1ifwg9-source`
+
+### Notify maintainers
+
+@ryneeverett 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481309
