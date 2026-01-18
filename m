@@ -1,31 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp-cuda: master-468-885e62e -> master-475-2efd199
-Date: Sun, 18 Jan 2026 22:35:15 +0000
-Message-ID: <474238.c3765822735@nixpkgs.nixlore.dev>
-In-Reply-To: <474238@nixpkgs.nixlore.dev>
-References: <474238@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ibus march, mtune
+Date: Sun, 18 Jan 2026 23:26:04 +0000
+Message-ID: <474411.c3765870250@nixpkgs.nixlore.dev>
+In-Reply-To: <474411@nixpkgs.nixlore.dev>
+References: <474411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474238#issuecomment-3765822735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474411#issuecomment-3765870250
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adrlau wants to merge this PR.
+I'm running into the same issue and I'm also using a custom `localSystem.gcc.arch = "znver1";` but I don't see what this issue has to do with march/mtune.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: adrlau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: adrlau is a maintainer of all touched packages.
+`march` and `mtune` are not supposed to affect how software works, except in terms of performance. It will usually cause issues with software that expects too much floating point precision, even though C doesn't guarantee such precision. Such software also tends to fail to build on ARM64, because floating point precision is also lower on that architecture. But otherwise speaking, `march` and `mtune` should not cause any observable effects.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+As far as I can see, the error here is the following:
+```
+install: cannot create regular file '/nix/store/7x9a2vzzx8wzjzkyqnq1nnr65kvscbdn-ibus-1.5.33/lib/python3.13/site-packages/gi/overrides/IBus.py': File exists
+```
+That is, `ibus` is trying to install a python file that already exists. So the `ibus` build system seems to contain a bug in the `install` rule, probably because it contains a race condition.
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+A workaround for this might be to set the following flag in the `ibus` derivation:
+
+```Nix
+enableParallelInstalling = false;
+```
