@@ -1,15 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "staslyakhov" <staslyakhov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wowup-cf: 2.20.0 -> 2.22.0
-Date: Sun, 18 Jan 2026 19:03:29 +0000
-Message-ID: <481176.closed.1768763009@nixpkgs.nixlore.dev>
-In-Reply-To: <481176@nixpkgs.nixlore.dev>
-References: <481176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add staslyakhov
+Date: Sun, 18 Jan 2026 19:04:13 +0000
+Message-ID: <481389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481176
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481389
+X-GitHub-Login: staslyakhov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+* Add staslyakhov to maintainers list
+* Add staslyakhov to list of `chipsec` maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481389
+base-commit: 169e12371b6100dfc2e558be4860a6314b9a0cee
