@@ -1,23 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot3: 3.6 -> 3.6.2
-Date: Sun, 18 Jan 2026 22:50:05 +0000
-Message-ID: <480915.rc2702789846@nixpkgs.nixlore.dev>
-In-Reply-To: <480915.rc2701973308@nixpkgs.nixlore.dev>
-References: <480915@nixpkgs.nixlore.dev> <480915.rc2701973308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.V8: fix build by pinning nodejs to nodejs_22
+Date: Sun, 18 Jan 2026 23:11:31 +0000
+Message-ID: <480896.c3765855412@nixpkgs.nixlore.dev>
+In-Reply-To: <480896@nixpkgs.nixlore.dev>
+References: <480896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480915#discussion_r2702789846
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480896#issuecomment-3765855412
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/3/mono/update-glue-version.sh b/pkgs/development/tools/godot/3/mono/update-glue-version.sh
-> @@ -27,7 +27,7 @@ steam-run "$gddir"/Godot_v$gdversion-stable_mono_x11_64/Godot_v$gdversion-stable
->  # Extract the glue version.
->  glueversion=$(grep -Po '(?<=get_cs_glue_version\(\) \{ return )[0-9]+(?=; \})' "$gluedir"/mono_glue.gen.cpp)
-> 
-> -patchdir=./patches/gen_cs_glue_version.py/
-> +patchdir="$(dirname -- "$0")/patches/gen_cs_glue_version.py/"
+## `nixpkgs-review` result
 
-I'm not comfortable approving this without input from the package maintainers.  It's unrelated to the update.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480896`
+Commit: `7a5f8418dee306e83e817eb2f968b399f6311a78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jasp-desktop
