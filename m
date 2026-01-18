@@ -1,27 +1,17 @@
-From: "20Finger-Squared" <20Finger-Squared@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwm: init module
-Date: Sun, 18 Jan 2026 19:22:47 +0000
-Message-ID: <470575.rc2702660878@nixpkgs.nixlore.dev>
-In-Reply-To: <470575.rc2702146914@nixpkgs.nixlore.dev>
-References: <470575@nixpkgs.nixlore.dev> <470575.rc2702146914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dbusmock: 0.36.0 -> 0.37.2
+Date: Sun, 18 Jan 2026 19:36:25 +0000
+Message-ID: <471043.rc2702669978@nixpkgs.nixlore.dev>
+In-Reply-To: <471043.patch.8d6eca2c9087@nixpkgs.nixlore.dev>
+References: <471043@nixpkgs.nixlore.dev> <471043.patch.8d6eca2c9087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470575#discussion_r2702660878
-X-GitHub-Login: 20Finger-Squared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471043#discussion_r2702669978
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dwm/module.nix b/nixos/modules/programs/dwm/module.nix
-> @@ -0,0 +1,619 @@
-> [...]
-> +            argument = ''"#005577"'';
-> +          }
-> +          {
-> +            flag = "-sf";
-> +            argument = ''"#eeeeee"'';
-> +          }
-> +        ];
-> +        example = ''
+> diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
 
-how would you like me to commit these changes?
+This is redundant.
