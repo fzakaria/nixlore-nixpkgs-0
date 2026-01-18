@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.1.6 -> 26.1.8
-Date: Sun, 18 Jan 2026 13:03:05 +0000
-Message-ID: <481180.c3765268787@nixpkgs.nixlore.dev>
-In-Reply-To: <481180@nixpkgs.nixlore.dev>
-References: <481180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 0.6.3 -> 0.7.1
+Date: Sun, 18 Jan 2026 13:03:08 +0000
+Message-ID: <481287.c3765268824@nixpkgs.nixlore.dev>
+In-Reply-To: <481287@nixpkgs.nixlore.dev>
+References: <481287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481180#issuecomment-3765268787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481287#issuecomment-3765268824
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
