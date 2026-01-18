@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usb-modeswitch: fix systemd service
-Date: Sun, 18 Jan 2026 18:49:00 +0000
-Message-ID: <481179.c3765600048@nixpkgs.nixlore.dev>
-In-Reply-To: <481179@nixpkgs.nixlore.dev>
-References: <481179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.22.56 -> 1.22.58
+Date: Sun, 18 Jan 2026 18:51:16 +0000
+Message-ID: <481368.r3675663618@nixpkgs.nixlore.dev>
+In-Reply-To: <481368@nixpkgs.nixlore.dev>
+References: <481368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481179#issuecomment-3765600048
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481368#pullrequestreview-3675663618
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/is-it-possible-to-patch-package-nix-from-github-pr-in-override-overlay/74446/1
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
