@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-lts: 11.0.9 -> 11.0.10, forgejo: 14.0.0 -> 14.0.1
-Date: Sun, 18 Jan 2026 00:58:37 +0000
-Message-ID: <481135.r3674947223@nixpkgs.nixlore.dev>
-In-Reply-To: <481135@nixpkgs.nixlore.dev>
-References: <481135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.neo4j: 6.0.3 -> 6.1.0
+Date: Sun, 18 Jan 2026 00:58:56 +0000
+Message-ID: <481148.merged.1768697936@nixpkgs.nixlore.dev>
+In-Reply-To: <481148@nixpkgs.nixlore.dev>
+References: <481148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481135#pullrequestreview-3674947223
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 38294447d9248846c1497fd31d4f66489b4448a1.
