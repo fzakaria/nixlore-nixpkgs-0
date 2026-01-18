@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.setproctitle: disable crashing tests on Darwin
-Date: Sun, 18 Jan 2026 20:29:34 +0000
-Message-ID: <481408.closed.1768768174@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 20:29:35 +0000
+Message-ID: <481408.reopened.1768768175@nixpkgs.nixlore.dev>
 In-Reply-To: <481408@nixpkgs.nixlore.dev>
 References: <481408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
