@@ -1,27 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: better test and tmpdir resolution
-Date: Sun, 18 Jan 2026 14:26:02 +0000
-Message-ID: <481321.rc2702461223@nixpkgs.nixlore.dev>
-In-Reply-To: <481321.patch.d152c92d2733@nixpkgs.nixlore.dev>
-References: <481321@nixpkgs.nixlore.dev> <481321.patch.d152c92d2733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghq: enable tests
+Date: Sun, 18 Jan 2026 14:26:06 +0000
+Message-ID: <481317.rc2702461286@nixpkgs.nixlore.dev>
+In-Reply-To: <481317.patch.3e50c1650861@nixpkgs.nixlore.dev>
+References: <481317@nixpkgs.nixlore.dev> <481317.patch.3e50c1650861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481321#discussion_r2702461223
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481317#discussion_r2702461286
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
-> @@ -25,13 +27,37 @@ in
-> [...]
-> +        --header 'Authorization: {token}' \
-> +        --data '{{\"name\":\"testitem\",\"locationID\":\"{location_id}\"}}' \
-> +      ")
-> +      item_id = json.loads(item)["id"]
-> +      node.succeed(f"curl --request POST --fail 'http://localhost:${port}/api/v1/items/{item_id}/attachments' \
-> +        --header 'Authorization: {token}' \
-> +        --form 'file=test;type=text/plain;filename=test.txt' \
-> +        --form name=test.txt \
+> diff --git a/pkgs/by-name/gh/ghq/package.nix b/pkgs/by-name/gh/ghq/package.nix
+> @@ -3,6 +3,7 @@
+>    stdenv,
+>    buildGoModule,
+>    fetchFromGitHub,
+> +  git,
 
-Doesn't this refer to a non-existing file? If so, I'd expect the test to fail, and presuming it doesn't, I'm afraid this doesn't actually verify that attachment upload succeeds.
+We do not need the full `git` package here. I recommend using `gitMinimal`.
+
+```suggestion
+  gitMinimal,
+```
