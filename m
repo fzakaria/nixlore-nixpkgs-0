@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/udev/hwdbBin: fix creation of hwdb.bin when no hwdb files...
-Date: Sun, 18 Jan 2026 03:41:35 +0000
-Message-ID: <467459.closed.1768707695@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 03:41:36 +0000
+Message-ID: <467459.reopened.1768707696@nixpkgs.nixlore.dev>
 In-Reply-To: <467459@nixpkgs.nixlore.dev>
 References: <467459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
