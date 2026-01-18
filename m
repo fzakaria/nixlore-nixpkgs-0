@@ -1,15 +1,30 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
-Date: Sun, 18 Jan 2026 19:32:54 +0000
-Message-ID: <476518.c3765653192@nixpkgs.nixlore.dev>
-In-Reply-To: <476518@nixpkgs.nixlore.dev>
-References: <476518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.supabase-functions: init at 2.28.0
+Date: Sun, 18 Jan 2026 19:41:10 +0000
+Message-ID: <476532.rc2702672970@nixpkgs.nixlore.dev>
+In-Reply-To: <476532.patch.6f9df4031e0d@nixpkgs.nixlore.dev>
+References: <476532@nixpkgs.nixlore.dev> <476532.patch.6f9df4031e0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#issuecomment-3765653192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476532#discussion_r2702672970
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, can you please make the `maintainer-list.nix` edit in a separate commit before the package init commit as described [here](https://github.com/NixOS/nixpkgs/blob/ea17f27c985c844affcfaaa73884d90d3fc6943c/maintainers/README.md#how-to-become-a-maintainer)?
+> diff --git a/pkgs/development/python-modules/supabase-functions/default.nix b/pkgs/development/python-modules/supabase-functions/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  pname = "supabase-functions";
+> +  version = "2.27.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "supabase";
+> +    repo = "supabase-py";
+> +    rev = "v${version}";
+
+
+```suggestion
+    tag = "v${version}";
+```
