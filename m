@@ -1,42 +1,38 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lurk: add version checking
-Date: Sun, 18 Jan 2026 18:04:58 +0000
-Message-ID: <481378.patch.8c5e6c15081a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lurk: add update script
+Date: Sun, 18 Jan 2026 18:04:59 +0000
+Message-ID: <481378.patch.3f61fb528c72@nixpkgs.nixlore.dev>
 In-Reply-To: <481378@nixpkgs.nixlore.dev>
 References: <481378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481378/commits/8c5e6c15081a5e7fdecc250c8a5f70c566652b81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481378/commits/3f61fb528c72106048727a2ecc06eb0730f9f2e1
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lurk/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/lu/lurk/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/lu/lurk/package.nix b/pkgs/by-name/lu/lurk/package.nix
-index 71952012f16e..8f36a05f6361 100644
+index 8f36a05f6361..ad43e981d6b0 100644
 --- a/pkgs/by-name/lu/lurk/package.nix
 +++ b/pkgs/by-name/lu/lurk/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
    fetchpatch,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -31,6 +32,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/bin/ls' 'ls'
-   '';
+@@ -38,6 +39,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+   versionCheckProgramArg = "--version";
  
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      changelog = "https://github.com/jakwai01/lurk/releases/tag/v${finalAttrs.version}";
