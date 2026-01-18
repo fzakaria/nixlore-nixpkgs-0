@@ -1,37 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: 8.2.2 -> 8.3.0
-Date: Sun, 18 Jan 2026 22:44:17 +0000
-Message-ID: <481451.c3765830367@nixpkgs.nixlore.dev>
-In-Reply-To: <481451@nixpkgs.nixlore.dev>
-References: <481451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envdiff: init at 0.2.1
+Date: Sun, 18 Jan 2026 22:44:48 +0000
+Message-ID: <481387.rc2702786292@nixpkgs.nixlore.dev>
+In-Reply-To: <481387.patch.d713a4791fff@nixpkgs.nixlore.dev>
+References: <481387@nixpkgs.nixlore.dev> <481387.patch.d713a4791fff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481451#issuecomment-3765830367
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387#discussion_r2702786292
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/en/envdiff/package.nix b/pkgs/by-name/en/envdiff/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
+> +      --bash <($out/bin/${finalAttrs.meta.mainProgram} completion bash) \
+> +      --fish <($out/bin/${finalAttrs.meta.mainProgram} completion fish) \
+> +      --zsh <($out/bin/${finalAttrs.meta.mainProgram} completion zsh)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 481451`
-Commit: [`49e968c900e35edaaa6c889edf10f5393b452740`](https://github.com/NixOS/nixpkgs/commit/49e968c900e35edaaa6c889edf10f5393b452740) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49e968c900e35edaaa6c889edf10f5393b452740..pull/481451/head))
-Merge: [`a0c7e2c78c65311cd25660298d538a64651c3629`](https://github.com/NixOS/nixpkgs/commit/a0c7e2c78c65311cd25660298d538a64651c3629)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/21119785717
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nzbhydra2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nzbhydra2
+afaik the current meta is to hardcode these instead of using mainProgram like this
