@@ -1,47 +1,133 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosmium: 2.22.0 -> 2.23.0
-Date: Sun, 18 Jan 2026 19:55:31 +0000
-Message-ID: <481414.patch.da39cd874e73@nixpkgs.nixlore.dev>
-In-Reply-To: <481414@nixpkgs.nixlore.dev>
-References: <481414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-api-python-client: 2.185 -> 2.188
+Date: Sun, 18 Jan 2026 19:55:56 +0000
+Message-ID: <481400.c3765681889@nixpkgs.nixlore.dev>
+In-Reply-To: <481400@nixpkgs.nixlore.dev>
+References: <481400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481414/commits/da39cd874e7340a4bbe5eb616ba63a4d42efec14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481400#issuecomment-3765681889
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libosmium/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libosmium/package.nix b/pkgs/by-name/li/libosmium/package.nix
-index dffca35acfcb..f1d66a8fb58e 100644
---- a/pkgs/by-name/li/libosmium/package.nix
-+++ b/pkgs/by-name/li/libosmium/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libosmium";
--  version = "2.22.0";
-+  version = "2.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "osmcode";
-     repo = "libosmium";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b4jdPh6lJ/ALPVblDt16Nabx9ZL8MW8/roI+NqTZshU=";
-+    hash = "sha256-VYNNp7czQgIvPhYxXlPaY/qlVxoZZ6CiJXWrHW+zAD8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -34,8 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    # Fix the build with CMake 4.
--    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-     (lib.cmakeBool "INSTALL_GDALCPP" true)
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481400`
+Commit: `8846bbd409b35220453de0d281a33d46eb5276bb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 107 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist
+- beancount_2 (python313Packages.beancount_2)
+- beancount_2.dist (python313Packages.beancount_2.dist)
+- calibre-web
+- calibre-web.dist
+- certbot-full
+- gam
+- gam.dist
+- gcalcli
+- gcalcli.dist
+- gcp-scanner
+- gcp-scanner.dist
+- git-annex-remote-googledrive
+- git-annex-remote-googledrive.dist
+- goobook
+- goobook.dist
+- gpt-cli
+- gpt-cli.dist
+- gyb
+- lbdb
+- lieer
+- lieer.dist
+- openllm
+- openllm.dist
+- parsedmarc
+- parsedmarc.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- prowler
+- prowler.dist
+- py-wacz (python313Packages.wacz)
+- py-wacz.dist (python313Packages.wacz.dist)
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.bugwarrior
+- python313Packages.bugwarrior.dist
+- python313Packages.certbot-dns-google
+- python313Packages.certbot-dns-google.dist
+- python313Packages.drivelib
+- python313Packages.drivelib.dist
+- python313Packages.firebase-admin
+- python313Packages.firebase-admin.dist
+- python313Packages.flyingsquid
+- python313Packages.flyingsquid.dist
+- python313Packages.frictionless
+- python313Packages.frictionless.dist
+- python313Packages.gcsa
+- python313Packages.gcsa.dist
+- python313Packages.google-api-python-client
+- python313Packages.google-api-python-client.dist
+- python313Packages.google-generativeai
+- python313Packages.google-generativeai.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.pgmpy
+- python313Packages.pgmpy.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- python314Packages.beancount_2
+- python314Packages.beancount_2.dist
+- python314Packages.bugwarrior
+- python314Packages.bugwarrior.dist
+- python314Packages.certbot-dns-google
+- python314Packages.certbot-dns-google.dist
+- python314Packages.drivelib
+- python314Packages.drivelib.dist
+- python314Packages.flyingsquid
+- python314Packages.flyingsquid.dist
+- python314Packages.gcsa
+- python314Packages.gcsa.dist
+- python314Packages.google-api-python-client
+- python314Packages.google-api-python-client.dist
+- python314Packages.google-generativeai
+- python314Packages.google-generativeai.dist
+- python314Packages.great-tables
+- python314Packages.great-tables.dist
+- python314Packages.instructor
+- python314Packages.instructor.dist
+- python314Packages.pgmpy
+- python314Packages.pgmpy.dist
+- python314Packages.shiny
+- python314Packages.shiny.dist
+- shell-gpt
+- shell-gpt.dist
