@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.multicore-magic: 2.3.1 -> 2.3.2
-Date: Sun, 18 Jan 2026 19:36:10 +0000
-Message-ID: <481403.patch.48fe28e5bfc3@nixpkgs.nixlore.dev>
-In-Reply-To: <481403@nixpkgs.nixlore.dev>
-References: <481403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mago: 1.0.0-beta.14 -> 1.0.3
+Date: Sun, 18 Jan 2026 19:36:40 +0000
+Message-ID: <481404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481403/commits/48fe28e5bfc31be818e0f2e2c4d57adb57497694
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/multicore-magic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #475647.
 
-diff --git a/pkgs/development/ocaml-modules/multicore-magic/default.nix b/pkgs/development/ocaml-modules/multicore-magic/default.nix
-index 358e3aed57ea..c8bd30b95544 100644
---- a/pkgs/development/ocaml-modules/multicore-magic/default.nix
-+++ b/pkgs/development/ocaml-modules/multicore-magic/default.nix
-@@ -10,11 +10,11 @@
- 
- buildDunePackage rec {
-   pname = "multicore-magic";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-multicore/multicore-magic/releases/download/${version}/multicore-magic-${version}.tbz";
--    hash = "sha256-Adcgi9yfEhhygbBK04H6N9ozg3O6JJWrXrD1MxUcGV8=";
-+    hash = "sha256-jY1wqCOq4c4EMDgIQqqIHErIONJFyvJ+0P8ld1CHF18=";
-   };
- 
-   doCheck = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481404
+base-commit: 26e52f454951516a573eb7f8406fa11936a2832c
