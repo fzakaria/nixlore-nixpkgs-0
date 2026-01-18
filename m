@@ -1,17 +1,40 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crossmacro: init at 0.9.6
-Date: Sun, 18 Jan 2026 20:25:02 +0000
-Message-ID: <481216.c3765709491@nixpkgs.nixlore.dev>
-In-Reply-To: <481216@nixpkgs.nixlore.dev>
-References: <481216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmium: 2.22.0 -> 2.23.0
+Date: Sun, 18 Jan 2026 20:28:52 +0000
+Message-ID: <481414.r3675752403@nixpkgs.nixlore.dev>
+In-Reply-To: <481414@nixpkgs.nixlore.dev>
+References: <481414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481216#issuecomment-3765709491
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481414#pullrequestreview-3675752403
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied all suggestions. Force pushes were for treefmt fix and CI flaky failure.
+Approved.
 
-Thanks for the review!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481414`
+Commit: `87801fd61460ab60b357cf9f4ab7e22439773ec5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- libosmium
+- nixpkgs-manual
+- nominatim
+- nominatim.dist
+- osm2pgsql
+- osmium-tool
+- python313Packages.pyosmium
+- python313Packages.pyosmium.dist
+- python314Packages.pyosmium
+- python314Packages.pyosmium.dist
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
