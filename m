@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Alja=C5=BE_Mur_Er=C5=BEen?= <aljaz@erzen.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] zensical: init at 0.0.15
-Date: Sun, 18 Jan 2026 00:04:17 +0000
-Message-ID: <481183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aljazerzen
+Date: Sun, 18 Jan 2026 00:04:18 +0000
+Message-ID: <481183.patch.e95c9742a001@nixpkgs.nixlore.dev>
+In-Reply-To: <481183@nixpkgs.nixlore.dev>
+References: <481183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481183/commits/e95c9742a0018fe64b80010da75143651d06805f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #460052.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3f3d97297f8639a6a1f4f8ed7a72c2792298edd1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481183
-base-commit: 0be16e628bf696d718f652262668040ed1d1b5fa
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 43eaa108f3c0..f67af84e0922 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1321,6 +1321,12 @@
+     githubId = 8614547;
+     name = "Ali Caglayan";
+   };
++  aljazerzen = {
++    email = "aljaz@erzen.si";
++    github = "aljazerzen";
++    githubId = 11072061;
++    name = "Aljaž Mur Eržen";
++  };
+   alkasm = {
+     email = "alexreynolds00@gmail.com";
+     github = "alkasm";
