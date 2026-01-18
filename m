@@ -1,41 +1,35 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libsoup: heap use-after-free in libsoup message queue handling during http/2 read completion
-Date: Sun, 18 Jan 2026 14:21:15 +0000
-Message-ID: <481322@nixpkgs.nixlore.dev>
+Subject: Libxslt: type confusion in exsltfuncresultcompfunction of libxslt
+Date: Sun, 18 Jan 2026 14:21:18 +0000
+Message-ID: <481323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481323
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-12105](https://nvd.nist.gov/vuln/detail/CVE-2025-12105)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0034)
-- affected package maintainers: cc @bobby285271, @7c6f434c, @jtojnar, @lovek323, @dasj19, @hedning
+- [CVE-2025-11731](https://nvd.nist.gov/vuln/detail/CVE-2025-11731)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0035)
 
 ## Description
 
-A flaw was found in the asynchronous message queue handling of the libsoup library, widely used by GNOME and WebKit-based applications to manage HTTP/2 communications. When network operations are aborted at specific timing intervals, an internal message queue item may be freed twice due to missing state synchronization. This leads to a use-after-free memory access, potentially crashing the affected application. Attackers could exploit this behavior remotely by triggering specific HTTP/2 read and cancel sequences, resulting in a denial-of-service condition.
+A flaw was found in the exsltFuncResultComp() function of libxslt, which handles EXSLT <func:result> elements during stylesheet parsing. Due to improper type handling, the function may treat an XML document node as a regular XML element node, resulting in a type confusion. This can cause unexpected memory reads and potential crashes. While difficult to exploit, the flaw could lead to application instability or denial of service.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:L
 - CVSS version: 3.1
 - Attack vector (AV): NETWORK
-- Attack complexity (AC): LOW
+- Attack complexity (AC): HIGH
 - Privileges required (PR): NONE
-- User interaction (UI): NONE
+- User interaction (UI): REQUIRED
 - Scope (S): UNCHANGED
 - Confidentiality impact (C): NONE
 - Integrity impact (I): NONE
-- Availability impact (A): HIGH
+- Availability impact (A): LOW
 
 Affected packages
-- `libsoup_3` (3.6.5@nixos-25.05, 3.6.5@nixos-unstable)
-
-## Additional comment
-```
-Upstream fix: https://gitlab.gnome.org/GNOME/libsoup/-/commit/9ba1243a24e442fa5ec44684617a4480027da960
-```
+- `libxslt` (1.1.43@nixos-25.05, 1.1.43@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/481322
+GitHub: https://github.com/NixOS/nixpkgs/issues/481323
