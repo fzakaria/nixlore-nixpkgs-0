@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ffmpeg-progress-yield: 1.0.5 -> 1.1.1
-Date: Sun, 18 Jan 2026 11:35:06 +0000
-Message-ID: <481288.patch.d688045edd56@nixpkgs.nixlore.dev>
-In-Reply-To: <481288@nixpkgs.nixlore.dev>
-References: <481288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sun, 18 Jan 2026 11:41:55 +0000
+Message-ID: <481112.rc2702345794@nixpkgs.nixlore.dev>
+In-Reply-To: <481112.rc2701905072@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev> <481112.rc2701905072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481288/commits/d688045edd56000a8a96ad73c29f6a343501fc52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702345794
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ffmpeg-progress-yield/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+> @@ -109,480 +97,19 @@ assert lib.asserts.assertMsg (
+> [...]
+> -      name = "gnulib_Add_patch_to_allow_GRUB_w_GCC-15_compile_1_2.patch";
+> -      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=ac1512b872af8567b408518a7efa01607a0219ae";
+> -      hash = "sha256-deyp6Yatlgv86bYMt7WcWhKg8J6StDPUEy4UPHqJYIc=";
+> -    })
+> +    ./fix-linker.patch
+> +
+> +    ### This patch may need to be rebased, or is unnecessary in 2.14
+> +    # ./add-hidden-menu-entries.patch
 
-diff --git a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-index 9524059c7784..79037bcbb491 100644
---- a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-+++ b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "ffmpeg-progress-yield";
--  version = "1.0.5";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "slhck";
-     repo = "ffmpeg-progress-yield";
-     tag = "v${version}";
--    hash = "sha256-L3q0Tyh0e1qBV13NRlFxjS/39uKfJWVeN/AGXH+Jss8=";
-+    hash = "sha256-lAnTDA8YAqT7ZtRyxTtEZ8vK/OSz6mhpFXy6LURsU3E=";
-   };
- 
-   build-system = [ uv-build ];
+I've resolved the merge conflicts.
+
+Hidden menu entries seem to work now.
+
+Example of a hidden menu entry:
+
+```
+hiddenentry "kinder bueno mega fun toy surprise" --hotkey="z" {
+  halt
+}
+```
+In this example pressing the "Z" key will shut down your machine.
