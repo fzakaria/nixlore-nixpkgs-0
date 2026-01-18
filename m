@@ -1,56 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] python3Packages.roman-numerals: migrate to finalAttrs
-Date: Sun, 18 Jan 2026 01:18:04 +0000
-Message-ID: <481193.patch.12e3f3f5020e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] python3Packages.hypothesis: drop docs
+Date: Sun, 18 Jan 2026 01:18:05 +0000
+Message-ID: <481193.patch.ae4f627a9282@nixpkgs.nixlore.dev>
 In-Reply-To: <481193@nixpkgs.nixlore.dev>
 References: <481193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481193/commits/12e3f3f5020ee5d85695cfd5baf4f061b8a78640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481193/commits/ae4f627a92822fd14c127e039a89da3e84b88e26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/roman-numerals/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+They were in passthru to save on dependencies, but that means they don't
+get built anymore, so in hindsight they haven't been maintained for a
+long time now.
 
-diff --git a/pkgs/development/python-modules/roman-numerals/default.nix b/pkgs/development/python-modules/roman-numerals/default.nix
-index ba261d9ca6fc..0360ef4b7909 100644
---- a/pkgs/development/python-modules/roman-numerals/default.nix
-+++ b/pkgs/development/python-modules/roman-numerals/default.nix
-@@ -6,7 +6,7 @@
+The way forward is to Use https://hypothesis.readthedocs.io/en/latest/
+instead.
+---
+ .../python-modules/hypothesis/default.nix     | 30 -------------------
+ 1 file changed, 30 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 4d717c1bde13..308beef19694 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -10,15 +10,9 @@
+   doCheck ? true,
    pytestCheckHook,
+   pytest-xdist,
+-  python,
+   sortedcontainers,
+-  stdenv,
+   pythonAtLeast,
+   pythonOlder,
+-  sphinxHook,
+-  sphinx-rtd-theme,
+-  sphinx-hoverxref,
+-  sphinx-codeautolink,
+   tzdata,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "roman-numerals";
-   version = "4.1.0";
-   pyproject = true;
-@@ -14,11 +14,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "AA-Turner";
-     repo = "roman-numerals";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-v+aPIcsggjRJ3l6Xfw97b3zcqpyWNY4XWy2+5aWyitY=";
-   };
+@@ -140,30 +134,6 @@ buildPythonPackage rec {
  
--  sourceRoot = "${src.name}/python";
-+  sourceRoot = "${finalAttrs.src.name}/python";
+   pythonImportsCheck = [ "hypothesis" ];
  
-   build-system = [ flit-core ];
- 
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
+-  passthru = {
+-    doc = stdenv.mkDerivation {
+-      # Forge look and feel of multi-output derivation as best as we can.
+-      #
+-      # Using 'outputs = [ "doc" ];' breaks a lot of assumptions.
+-      pname = "${pname}-doc";
+-      inherit src version;
+-
+-      postInstallSphinx = ''
+-        mv $out/share/doc/* $out/share/doc/python$pythonVersion-$pname-$version
+-      '';
+-
+-      nativeBuildInputs = [
+-        sphinxHook
+-        sphinx-rtd-theme
+-        sphinx-hoverxref
+-        sphinx-codeautolink
+-      ];
+-
+-      inherit (python) pythonVersion;
+-      inherit meta;
+-    };
+-  };
+-
    meta = {
-     description = "Manipulate roman numerals";
-     homepage = "https://github.com/AA-Turner/roman-numerals/";
--    changelog = "https://github.com/AA-Turner/roman-numerals/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/AA-Turner/roman-numerals/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     license = lib.licenses.cc0;
-     platforms = lib.platforms.all;
-   };
--}
-+})
+     description = "Library for property based testing";
+     mainProgram = "hypothesis";
