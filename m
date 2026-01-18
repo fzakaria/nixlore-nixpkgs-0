@@ -1,31 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 25.12.2.54-stable -> 25.12.3.21-stable
-Date: Sun, 18 Jan 2026 21:53:40 +0000
-Message-ID: <480497.c3765786469@nixpkgs.nixlore.dev>
-In-Reply-To: <480497@nixpkgs.nixlore.dev>
-References: <480497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
+Date: Sun, 18 Jan 2026 21:59:07 +0000
+Message-ID: <480395.rc2702757222@nixpkgs.nixlore.dev>
+In-Reply-To: <480395.patch.4787f35ede84@nixpkgs.nixlore.dev>
+References: <480395@nixpkgs.nixlore.dev> <480395.patch.4787f35ede84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480497#issuecomment-3765786469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2702757222
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thevar1able wants to merge this PR.
+> diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
+> @@ -68,14 +76,17 @@ runs:
+> [...]
+> +            },
+> +            {
+> +              sha: pin_bump_sha
+>              }
+>            ].filter(({ sha }) => Boolean(sha))
+>  
+> -          console.log('Checking out the following commits:', commits)
+> +          console.log('Fetching out the following commits:', commits)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thevar1able is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Whoops, I had a typo here:
+```suggestion
+          console.log('Fetching the following commits:', commits)
+```
