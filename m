@@ -1,17 +1,17 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add mio
-Date: Sun, 18 Jan 2026 13:35:28 +0000
-Message-ID: <480862.r3675482199@nixpkgs.nixlore.dev>
-In-Reply-To: <480862@nixpkgs.nixlore.dev>
-References: <480862@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.codediff-nvim: Issues with libvscode
+Date: Sun, 18 Jan 2026 13:46:21 +0000
+Message-ID: <480629.c3765307945@nixpkgs.nixlore.dev>
+In-Reply-To: <480629@nixpkgs.nixlore.dev>
+References: <480629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480862#pullrequestreview-3675482199
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480629#issuecomment-3765307945
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure why me, don't really have time right now
 
-Reviewed-by: SohamG <SohamG@users.noreply.github.com>
+CC @NixOS/neovim
