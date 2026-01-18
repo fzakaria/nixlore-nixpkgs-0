@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-cim: fix build with CFLAG
-Date: Sun, 18 Jan 2026 16:56:46 +0000
-Message-ID: <479896.merged.1768755406@nixpkgs.nixlore.dev>
-In-Reply-To: <479896@nixpkgs.nixlore.dev>
-References: <479896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.translate-toolkit: 3.17.5 -> 3.18.0
+Date: Sun, 18 Jan 2026 17:01:29 +0000
+Message-ID: <480019.closed.1768755689@nixpkgs.nixlore.dev>
+In-Reply-To: <480019@nixpkgs.nixlore.dev>
+References: <480019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479896
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480019
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ac980f2b4e8a3884ae5d85ace6bf0ea233a7e61.
+Closed without merging.
