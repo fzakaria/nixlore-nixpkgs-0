@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove exec bit from files that don't need it
-Date: Sun, 18 Jan 2026 18:14:07 +0000
-Message-ID: <461314.c3765565190@nixpkgs.nixlore.dev>
-In-Reply-To: <461314@nixpkgs.nixlore.dev>
-References: <461314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vpp: init module
+Date: Sun, 18 Jan 2026 18:14:08 +0000
+Message-ID: <461159.c3765565223@nixpkgs.nixlore.dev>
+In-Reply-To: <461159@nixpkgs.nixlore.dev>
+References: <461159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314#issuecomment-3765565190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461159#issuecomment-3765565223
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
