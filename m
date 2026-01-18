@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.40 -> 1.41
-Date: Sun, 18 Jan 2026 20:22:26 +0000
-Message-ID: <481355.r3675749609@nixpkgs.nixlore.dev>
-In-Reply-To: <481355@nixpkgs.nixlore.dev>
-References: <481355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: install shell completion
+Date: Sun, 18 Jan 2026 20:22:34 +0000
+Message-ID: <481348.merged.1768767754@nixpkgs.nixlore.dev>
+In-Reply-To: <481348@nixpkgs.nixlore.dev>
+References: <481348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481355#pullrequestreview-3675749609
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481348
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good on x86_64-linux, the dependent R package works too. Now checking build on other platforms.
+Merged into master as e2914ac84a61a66deb81fb389c963a7bc339bd60.
