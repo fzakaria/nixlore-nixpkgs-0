@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Sat, 17 Jan 2026 08:46:26 +0000
-Message-ID: <475836.rc2700783785@nixpkgs.nixlore.dev>
-In-Reply-To: <475836@nixpkgs.nixlore.dev>
-References: <475836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpdump: 4.99.5 -> 4.99.6
+Date: Sun, 18 Jan 2026 01:42:37 +0000
+Message-ID: <475591.merged.1768700557@nixpkgs.nixlore.dev>
+In-Reply-To: <475591@nixpkgs.nixlore.dev>
+References: <475591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2700783785
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475591
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-> @@ -918,4 +932,203 @@ rec {
-> [...]
-> +    The option may also be instantiated with an attribute set, in which case the
-> +    `name` may be given to override the default, and `encrypted` may be set to
-> +    indicate that the credential was encrypted with `systemd-creds`.
-> +
-> +    One of the following attributes may also be defined: `path` as a path to a file
-> +    containing the secret, which is then loaded into the service with
-> +    `LoadCredential[Encrypted]`; `data` as the raw secret bytes, in which case the
-> +    secret is loaded into the service with `SetCredential[Encrypted]`. `reference` as
-
-I think `reference` has been replaced by `rename`
+Merged into master as d113fbbeded12f472016e72e45057031c2e5650c.
