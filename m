@@ -1,25 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
-Date: Sun, 18 Jan 2026 18:03:58 +0000
-Message-ID: <481022.rc2702609030@nixpkgs.nixlore.dev>
-In-Reply-To: <481022.rc2702369196@nixpkgs.nixlore.dev>
-References: <481022@nixpkgs.nixlore.dev> <481022.rc2702369196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: 2.20.0 -> 2.22.0
+Date: Sun, 18 Jan 2026 18:08:59 +0000
+Message-ID: <480596.merged.1768759739@nixpkgs.nixlore.dev>
+In-Reply-To: <480596@nixpkgs.nixlore.dev>
+References: <480596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#discussion_r2702609030
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480596
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
-> @@ -18,6 +19,10 @@ mkKdeDerivation {
->      (replaceVars ./hardcode-sshfs-path.patch {
->        sshfs = lib.getExe sshfs;
->      })
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Fixes macOS build by disabling incompatible D-Bus interfaces, plugins, and tests
-> +    ./darwin-compatibility.patch
-
-So, go talk to upstream and ask?
+Merged into master as 3c78059d2fa4e5de7329e664ee1c6f3e94a2eebb.
