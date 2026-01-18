@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-zsh: drop
-Date: Sun, 18 Jan 2026 09:05:47 +0000
-Message-ID: <480858.merged.1768727147@nixpkgs.nixlore.dev>
-In-Reply-To: <480858@nixpkgs.nixlore.dev>
-References: <480858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-network-connectivity: 2.11.0 -> 2.12.0
+Date: Sun, 18 Jan 2026 09:06:05 +0000
+Message-ID: <480605.merged.1768727165@nixpkgs.nixlore.dev>
+In-Reply-To: <480605@nixpkgs.nixlore.dev>
+References: <480605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480858
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480605
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346c4ed4bde31a63d716d9ce1d64da65c0a249a4.
+Merged into master as 05f775d1582892109d097672c916df1dfd29ec50.
