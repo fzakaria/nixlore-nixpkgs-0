@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.55 -> 7.59
-Date: Sun, 18 Jan 2026 15:41:47 +0000
-Message-ID: <471333.c3765421293@nixpkgs.nixlore.dev>
-In-Reply-To: <471333@nixpkgs.nixlore.dev>
-References: <471333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycwd: init at 0-unstable-2025-07-09
+Date: Sun, 18 Jan 2026 21:05:48 +0000
+Message-ID: <471436.c3765747012@nixpkgs.nixlore.dev>
+In-Reply-To: <471436@nixpkgs.nixlore.dev>
+References: <471436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471333#issuecomment-3765421293
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471436#issuecomment-3765747012
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilian wants to merge this PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ilian is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6291
