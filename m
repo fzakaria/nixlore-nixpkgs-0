@@ -1,15 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iterable-io: 1.0.0 -> 1.0.1
-Date: Sun, 18 Jan 2026 17:36:29 +0000
-Message-ID: <478745.closed.1768757789@nixpkgs.nixlore.dev>
-In-Reply-To: <478745@nixpkgs.nixlore.dev>
-References: <478745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: init at 0.8.3
+Date: Sun, 18 Jan 2026 17:36:36 +0000
+Message-ID: <478977.rc2702592357@nixpkgs.nixlore.dev>
+In-Reply-To: <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
+References: <478977@nixpkgs.nixlore.dev> <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478745
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478977#discussion_r2702592357
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +  '';
+> +
+> +  # Set environment variables for the build
+> +  preBuild = ''
+> +    export LUA_INCLUDE_DIR=${luajit}/include/luajit-2.1
+> +    export LUA_LIB_DIR=${luajit}/lib
+> +    export PKG_CONFIG_PATH="${luajit}/lib/pkgconfig:$PKG_CONFIG_PATH"
+> +  '';
+
+With the latest v0.8.6 these aren't necessary, and it builds fine for me without them
+
+
+```suggestion
+```
