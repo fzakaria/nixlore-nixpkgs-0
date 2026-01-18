@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pyfa: 2.65.2 -> 2.65.4
-Date: Sun, 18 Jan 2026 05:42:57 +0000
-Message-ID: <481231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyfa: 2.65.2 -> 2.65.4
+Date: Sun, 18 Jan 2026 05:42:58 +0000
+Message-ID: <481231.patch.f0d5e6ed2a00@nixpkgs.nixlore.dev>
+In-Reply-To: <481231@nixpkgs.nixlore.dev>
+References: <481231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481231/commits/f0d5e6ed2a001a38e53162408004f9b10a6068c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480970.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 772443df67c7f82de1701710c030c5be13852a41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481231
-base-commit: 207da30b8b0aef0960e53a2fb3da78f3b6e89772
+ pkgs/by-name/py/pyfa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index fd068e38e525..8cbfa685838f 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -11,7 +11,7 @@
+   copyDesktopItems,
+ }:
+ let
+-  version = "2.65.2";
++  version = "2.65.4";
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit version;
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "pyfa-org";
+     repo = "Pyfa";
+     tag = "v${version}";
+-    hash = "sha256-W3HQ6x9WXYXCczVj+3MBhEnkoDgJUJ6oZal1N4iDjdg=";
++    hash = "sha256-dBJmtKZD2MvQjLhz2Jcn/ldAEbo0wllXDItQu5pyrW8=";
+   };
+ 
+   desktopItems = [
