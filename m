@@ -1,29 +1,34 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zapret2: init at 0.8.3
-Date: Sun, 18 Jan 2026 18:13:10 +0000
-Message-ID: <478977.rc2702614186@nixpkgs.nixlore.dev>
-In-Reply-To: <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
-References: <478977@nixpkgs.nixlore.dev> <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 18:16:05 +0000
+Message-ID: <478977.c3765566881@nixpkgs.nixlore.dev>
+In-Reply-To: <478977@nixpkgs.nixlore.dev>
+References: <478977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478977#discussion_r2702614186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478977#issuecomment-3765566881
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +    }
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Anti-DPI software for bypassing DPI systems";
-> +    homepage = "https://github.com/bol-van/zapret2";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
+## `nixpkgs-review` result
 
-~~Would be nice to have Darwin support~~, if you just set the make target to `if stdenv.hostPlatform.isLinux then "systemd" else "bsd"` and use `lib.optionals` for all the Linux libraries and `lib.optionalString` for the Linux installation stuff, it works on Darwin
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-edit: zapret2 doesn't have tpws, so Darwin is a dead end, but it would still apply to other BSD's
+Command: `nixpkgs-review pr 478977`
+Commit: `84d4b1cc2bb0888f0cf41544f8c8d7689a0fab21`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zapret2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zapret2
