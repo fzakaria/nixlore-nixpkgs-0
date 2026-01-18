@@ -1,78 +1,27 @@
-From: "Niklas Thorild" <niklas@thorild.se>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qidi-studio: init at 2.04.01.11
-Date: Sun, 18 Jan 2026 15:28:23 +0000
-Message-ID: <481347.patch.ff39b8bb2983@nixpkgs.nixlore.dev>
-In-Reply-To: <481347@nixpkgs.nixlore.dev>
-References: <481347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: better test and tmpdir resolution
+Date: Sun, 18 Jan 2026 15:30:24 +0000
+Message-ID: <481321.rc2702506398@nixpkgs.nixlore.dev>
+In-Reply-To: <481321.rc2702461223@nixpkgs.nixlore.dev>
+References: <481321@nixpkgs.nixlore.dev> <481321.rc2702461223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481347/commits/ff39b8bb29830443637fe4b8d3427bb3ab8e4555
-X-GitHub-Login: niklasthorild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481321#discussion_r2702506398
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qi/qidi-studio/package.nix | 53 +++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/qi/qidi-studio/package.nix
+> diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
+> @@ -25,13 +27,37 @@ in
+> [...]
+> +        --header 'Authorization: {token}' \
+> +        --data '{{\"name\":\"testitem\",\"locationID\":\"{location_id}\"}}' \
+> +      ")
+> +      item_id = json.loads(item)["id"]
+> +      node.succeed(f"curl --request POST --fail 'http://localhost:${port}/api/v1/items/{item_id}/attachments' \
+> +        --header 'Authorization: {token}' \
+> +        --form 'file=test;type=text/plain;filename=test.txt' \
+> +        --form name=test.txt \
 
-diff --git a/pkgs/by-name/qi/qidi-studio/package.nix b/pkgs/by-name/qi/qidi-studio/package.nix
-new file mode 100644
-index 000000000000..dea95d34063b
---- /dev/null
-+++ b/pkgs/by-name/qi/qidi-studio/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  appimageTools,
-+  fetchurl,
-+  webkitgtk_4_1,
-+  lib,
-+  makeWrapper,
-+}:
-+let
-+  pname = "qidi-studio";
-+  version = "2.04.01.11";
-+
-+  src = fetchurl {
-+    url = "https://github.com/QIDITECH/QIDIStudio/releases/download/v${version}/QIDIStudio_v0${version}_Ubuntu24.AppImage";
-+    hash = "sha256-+Uj0S4BOASST+3MqcFNdW1dBQeMxNC5btMUiNVxFs3g=";
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit version pname src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+  extraPkgs = pkgs: [
-+    webkitgtk_4_1
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/QIDIStudio.desktop $out/share/applications/QIDIStudio.desktop
-+    install -m 444 -D ${appimageContents}/QIDIStudio.png \
-+      $out/share/icons/hicolor/scalable/apps/QIDIStudio.png
-+    substituteInPlace $out/share/applications/QIDIStudio.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=qidi-studio'
-+    wrapProgram "$out/bin/qidi-studio" \
-+      --set-default WEBKIT_DISABLE_COMPOSITING_MODE 0 \
-+      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 0
-+  '';
-+
-+  meta = {
-+    description = "Slicer for QIDI 3D Printers, based on Bambu Studio";
-+    longDescription = ''
-+      QIDI Studio is a professional 3D printer slicing software, which is perfectly compatible with all printers and 3D printing filaments of QIDI Technology.
-+      Multi-platform support, simple inerface, easy to use, complate functions, easy to learn 3D printing.
-+    '';
-+    homepage = "https://github.com/QIDITECH/QIDIStudio";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [ niklasthorild ];
-+    mainProgram = "qidi-studio";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+The first form content is the file content, and the second one is the remote filename. So the content of the file is 'test', which has been read from local file 'test.txt, and which will get uploaded into the file 'test.txt' on the server.
