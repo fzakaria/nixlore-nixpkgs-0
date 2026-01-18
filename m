@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cook-cli: 0.19.3 -> 0.20.0
-Date: Sun, 18 Jan 2026 20:51:18 +0000
-Message-ID: <481426.patch.c058b4b210d7@nixpkgs.nixlore.dev>
-In-Reply-To: <481426@nixpkgs.nixlore.dev>
-References: <481426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.40 -> 1.41
+Date: Sun, 18 Jan 2026 20:55:11 +0000
+Message-ID: <481355.c3765736261@nixpkgs.nixlore.dev>
+In-Reply-To: <481355@nixpkgs.nixlore.dev>
+References: <481355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481426/commits/c058b4b210d7c27c3c02691075bbb2eb96f96d92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481355#issuecomment-3765736261
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cook-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
-index 180a539a1a34..c9fdc2b3b86d 100644
---- a/pkgs/by-name/co/cook-cli/package.nix
-+++ b/pkgs/by-name/co/cook-cli/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "cook-cli";
--  version = "0.19.3";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "cooklang";
-     repo = "cookcli";
-     rev = "v${version}";
--    hash = "sha256-qfsyEHQnOfJYqgZi5QxiGJX1pbXx7oR7qzBEwTYH7oY=";
-+    hash = "sha256-kGjeyw3E6hYcEOcGugW+mgvXGJ38pFp+z9vAMJqPTVE=";
-   };
- 
--  cargoHash = "sha256-xQTMxas5gO17DvNXvxdJ03Rhd4kaJPBf+GikbCE1fWI=";
-+  cargoHash = "sha256-SUnpv53UQiawGNdQLJCjpxzmbMV8eZq2ycRMnWJxVLc=";
- 
-   # Build without the self-updating feature
-   buildNoDefaultFeatures = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481355`
+Commit: [`3c09aaf0b56a2feae74998b594f040f845477f1e`](https://github.com/NixOS/nixpkgs/commit/3c09aaf0b56a2feae74998b594f040f845477f1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c09aaf0b56a2feae74998b594f040f845477f1e..pull/481355/head))
+Merge: [`7cd1d3f6de6c6bfa848037a86a21bda3496a197c`](https://github.com/NixOS/nixpkgs/commit/7cd1d3f6de6c6bfa848037a86a21bda3496a197c)
+
+Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/21118018029
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- quantlib
+- quantlib.dev
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- quantlib
+- quantlib.dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- quantlib
+- quantlib.dev
