@@ -1,15 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
-Date: Sun, 18 Jan 2026 21:14:35 +0000
-Message-ID: <481429.merged.1768770875@nixpkgs.nixlore.dev>
-In-Reply-To: <481429@nixpkgs.nixlore.dev>
-References: <481429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.11.1 -> 4.11.2
+Date: Sun, 18 Jan 2026 21:16:58 +0000
+Message-ID: <481194.c3765756434@nixpkgs.nixlore.dev>
+In-Reply-To: <481194@nixpkgs.nixlore.dev>
+References: <481194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481429
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481194#issuecomment-3765756434
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c9be354c13336049936d86b4d506d421e6903b75.
+@Mynacol wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Mynacol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Mynacol is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
