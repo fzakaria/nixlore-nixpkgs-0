@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jetbrains-runner: 3.0.6 -> 3.0.7
-Date: Sun, 18 Jan 2026 18:32:59 +0000
-Message-ID: <481371.c3765583513@nixpkgs.nixlore.dev>
-In-Reply-To: <481371@nixpkgs.nixlore.dev>
-References: <481371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htgettoken: 2.5 -> 2.6
+Date: Sun, 18 Jan 2026 18:39:28 +0000
+Message-ID: <481376.r3675655270@nixpkgs.nixlore.dev>
+In-Reply-To: <481376@nixpkgs.nixlore.dev>
+References: <481376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481371#issuecomment-3765583513
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481376#pullrequestreview-3675655270
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
