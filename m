@@ -1,19 +1,15 @@
-From: "mushrowan" <mushrowan@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: filter-repo options
-Date: Sun, 18 Jan 2026 12:55:54 +0000
-Message-ID: <481100.r3675463040@nixpkgs.nixlore.dev>
-In-Reply-To: <481100@nixpkgs.nixlore.dev>
-References: <481100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argononed: unstable-2022-03-25 -> 0.4.1-unstable-2025-12-26
+Date: Sun, 18 Jan 2026 12:56:10 +0000
+Message-ID: <481187.closed.1768740970@nixpkgs.nixlore.dev>
+In-Reply-To: <481187@nixpkgs.nixlore.dev>
+References: <481187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481100#pullrequestreview-3675463040
-X-GitHub-Login: mushrowan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481187
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good, thanks :)
-
-Reviewed-by: mushrowan <mushrowan@users.noreply.github.com>
+Closed without merging.
