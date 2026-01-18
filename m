@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] at-spi2-core: 2.58.2 -> 2.58.3
-Date: Sun, 18 Jan 2026 14:33:08 +0000
-Message-ID: <481300.c3765357827@nixpkgs.nixlore.dev>
-In-Reply-To: <481300@nixpkgs.nixlore.dev>
-References: <481300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: better test and tmpdir resolution
+Date: Sun, 18 Jan 2026 14:33:39 +0000
+Message-ID: <481321.rc2702466762@nixpkgs.nixlore.dev>
+In-Reply-To: <481321.rc2702461223@nixpkgs.nixlore.dev>
+References: <481321@nixpkgs.nixlore.dev> <481321.rc2702461223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481300#issuecomment-3765357827
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481321#discussion_r2702466762
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. For minor releases, we typically split packages that can go to master (rygel only, here) into a separate PR so that it can land faster.
+> diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
+> @@ -25,13 +27,37 @@ in
+> [...]
+> +        --header 'Authorization: {token}' \
+> +        --data '{{\"name\":\"testitem\",\"locationID\":\"{location_id}\"}}' \
+> +      ")
+> +      item_id = json.loads(item)["id"]
+> +      node.succeed(f"curl --request POST --fail 'http://localhost:${port}/api/v1/items/{item_id}/attachments' \
+> +        --header 'Authorization: {token}' \
+> +        --form 'file=test;type=text/plain;filename=test.txt' \
+> +        --form name=test.txt \
 
-Also xdg-user-dirs-gtk is already updated in https://github.com/NixOS/nixpkgs/pull/476719 and libadwaita in https://github.com/NixOS/nixpkgs/pull/477100 (both still in staging).
-
-Also, if you use the GNOME update script in commit mode, it will insert changes link into the commit message:
-
-```
-nix-shell maintainers/scripts/update.nix --arg predicate '(path: pkg: builtins.any (team: team.shortName or "" == "GNOME") pkg.meta.teams or [])' --argstr order reverse-topological --argstr commit true --argstr keep-going true
-```
+I checked out the git commit with the test (before HBOX_STORAGE_CONN_STRING gets changed), and ran the test. It succeeds. Then I removed TMPDIR, and watched the test fail. Good. But I don't understand what it uploads as an attachment, as I don't see "test" or "test.txt" anywhere except for the upload.
