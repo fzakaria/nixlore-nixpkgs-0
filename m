@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.setproctitle: disable crashing tests on Darwin
-Date: Sun, 18 Jan 2026 19:49:59 +0000
-Message-ID: <481408.reopened.1768765799@nixpkgs.nixlore.dev>
-In-Reply-To: <481408@nixpkgs.nixlore.dev>
-References: <481408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle_9: 9.2.1 -> 9.3.0
+Date: Sun, 18 Jan 2026 19:50:04 +0000
+Message-ID: <481402.r3675724923@nixpkgs.nixlore.dev>
+In-Reply-To: <481402@nixpkgs.nixlore.dev>
+References: <481402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481408
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481402#pullrequestreview-3675724923
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Diff lgtm, I'd appreciate another review before merging
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
