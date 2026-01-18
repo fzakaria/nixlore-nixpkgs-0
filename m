@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: always --update --host shebangs
-Date: Sun, 18 Jan 2026 13:45:08 +0000
-Message-ID: <481311.rc2702425057@nixpkgs.nixlore.dev>
-In-Reply-To: <481311@nixpkgs.nixlore.dev>
-References: <481311@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 13:46:40 +0000
+Message-ID: <481311.rc2702426268@nixpkgs.nixlore.dev>
+In-Reply-To: <481311.rc2702425057@nixpkgs.nixlore.dev>
+References: <481311@nixpkgs.nixlore.dev> <481311.rc2702425057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481311#discussion_r2702425057
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481311#discussion_r2702426268
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      substituteInPlace ./config.guess --replace-fail /usr/bin/uname uname
 > +    patchShebangs --host scripts/wcurl
 
-Shouldn't this be done in postInstall/preFixup?
+> Shouldn't this be done in postInstall/preFixup?
+
+As written in the comment above, it has to be done before the shebangs are patched for the build platform, so I think there's no choice but to do it here.
