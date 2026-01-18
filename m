@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: add parser and query dependencies
-Date: Sun, 18 Jan 2026 15:32:02 +0000
-Message-ID: <480516.rc2702507618@nixpkgs.nixlore.dev>
-In-Reply-To: <480516.rc2702404969@nixpkgs.nixlore.dev>
-References: <480516@nixpkgs.nixlore.dev> <480516.rc2702404969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop ilian
+Date: Sun, 18 Jan 2026 15:32:53 +0000
+Message-ID: <480517.c3765413217@nixpkgs.nixlore.dev>
+In-Reply-To: <480517@nixpkgs.nixlore.dev>
+References: <480517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480516#discussion_r2702507618
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480517#issuecomment-3765413217
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
-> @@ -136,22 +171,26 @@ def update_grammars():
-> [...]
-> -  parsers = {
-> +  parsers = rec {
->  """
->  
->      # Process parsers in parallel for better performance
->      with ThreadPoolExecutor(max_workers=5) as executor:
-> -        for generated in executor.map(process_parser_info, parsers_info):
-> +        for generated in executor.map(lambda p: process_parser_info(p, parsers_map), parsers_info):
-
-Oh, right, this is `map`, not `submit`. Then, using a lambda is the proper way
+@marcin-serwin I plan to contribute more in the near future so let's close this PR.
