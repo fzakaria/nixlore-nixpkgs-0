@@ -1,35 +1,52 @@
 From: "Bart Nagel" <bart@tremby.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tremby
-Date: Sun, 18 Jan 2026 07:59:15 +0000
-Message-ID: <481255.patch.ab8a906c0f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snapmixer: init at 2.3.3
+Date: Sun, 18 Jan 2026 07:59:16 +0000
+Message-ID: <481255.patch.1595e6b0c319@nixpkgs.nixlore.dev>
 In-Reply-To: <481255@nixpkgs.nixlore.dev>
 References: <481255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481255/commits/ab8a906c0f1b04d153c3bd911368e1a0b1726a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481255/commits/1595e6b0c31954f80564674d6839f50f73dfdd9a
 X-GitHub-Login: tremby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sn/snapmixer/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/sn/snapmixer/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ef50ebc387ae..1c922c5dc383 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -26981,6 +26981,12 @@
-     githubId = 207457;
-     name = "Matthieu Chevrier";
-   };
-+  tremby = {
-+    email = "bart@tremby.net";
-+    github = "tremby";
-+    githubId = 199635;
-+    name = "Bart Nagel";
+diff --git a/pkgs/by-name/sn/snapmixer/package.nix b/pkgs/by-name/sn/snapmixer/package.nix
+new file mode 100644
+index 000000000000..b2e9c7754cd8
+--- /dev/null
++++ b/pkgs/by-name/sn/snapmixer/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "snapmixer";
++  version = "2.3.3";
++
++  src = fetchFromGitHub {
++    owner = "tremby";
++    repo = "snapmixer";
++    rev = "v${version}";
++    hash = "sha256-xykkYt2WC4mIEynk3wbl+Z7zc2549k/uaTKdeZF9mkQ=";
 +  };
-   trepetti = {
-     email = "trepetti@cs.columbia.edu";
-     github = "trepetti";
++
++  cargoHash = "sha256-5jjp6huS3JN49PhlYiCMsQOh3nAVZ90OmaDpuWkv83U=";
++
++  meta = with lib; {
++    description = "Text-mode volume mixer for Snapcast";
++    homepage = "https://github.com/tremby/snapmixer";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tremby ];
++    mainProgram = "snapmixer";
++  };
++}
