@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jjui: 0.9.9 -> 0.9.10
-Date: Sun, 18 Jan 2026 08:51:25 +0000
-Message-ID: <481197.merged.1768726285@nixpkgs.nixlore.dev>
-In-Reply-To: <481197@nixpkgs.nixlore.dev>
-References: <481197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rns: 1.1.2 -> 1.1.3
+Date: Sun, 18 Jan 2026 08:52:13 +0000
+Message-ID: <481203.r3675335901@nixpkgs.nixlore.dev>
+In-Reply-To: <481203@nixpkgs.nixlore.dev>
+References: <481203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481197
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481203#pullrequestreview-3675335901
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9db5e96e4612d5fa7602c6950b9ba53fd0d146de.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
