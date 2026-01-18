@@ -1,48 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: move setuptools-rust back to build-system
-Date: Sun, 18 Jan 2026 17:47:52 +0000
-Message-ID: <481373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: move setuptools-rust back to build-system
+Date: Sun, 18 Jan 2026 17:47:53 +0000
+Message-ID: <481373.patch.222f13192300@nixpkgs.nixlore.dev>
+In-Reply-To: <481373@nixpkgs.nixlore.dev>
+References: <481373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481373/commits/222f131923003c991dc47b190acf0d34a56baaf6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Per https://github.com/element-hq/synapse/blob/27223a349c0cb5268782dc07b20f3450580165dc/pyproject.toml#L87, setuptools-rust, despite being in dependencies, should actually be in build-system. And this is causing build failure of synapse plugins.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481373
-base-commit: fef8c21ff7b88b7088e88dd57518a638b2d3ec68
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 3317a0b118ea..c15411e0183f 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
+     with python3Packages;
+     [
+       poetry-core
++      setuptools-rust
+     ]
+     ++ [
+       rustPlatform.maturinBuildHook
+@@ -51,7 +52,7 @@ python3Packages.buildPythonApplication rec {
+     libiconv
+   ];
+ 
+-  pythonRemoveDeps = [ "setuptools_rust" ];
++  pythonRemoveDeps = [ "setuptools-rust" ];
+ 
+   dependencies =
+     with python3Packages;
+@@ -82,7 +83,6 @@ python3Packages.buildPythonApplication rec {
+       pyrsistent
+       pyyaml
+       service-identity
+-      setuptools-rust
+       signedjson
+       sortedcontainers
+       treq
