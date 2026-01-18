@@ -1,15 +1,16 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concessio: 0.1.10 -> 0.2.1
-Date: Sun, 18 Jan 2026 16:32:23 +0000
-Message-ID: <481103.closed.1768753943@nixpkgs.nixlore.dev>
-In-Reply-To: <481103@nixpkgs.nixlore.dev>
-References: <481103@nixpkgs.nixlore.dev>
+Subject: Seperate libreoffice help into its own package
+Date: Sun, 18 Jan 2026 16:37:10 +0000
+Message-ID: <481360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481103
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481360
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Currently the libreoffice takes 1.4GB on my system and the help files take more than 800MB. Though there is a `withHelp` option, it requires a rebuild of this large package to disable it. It would be better to seperate the help files into its own package and bundle it with the main program in the wrapper.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481360
