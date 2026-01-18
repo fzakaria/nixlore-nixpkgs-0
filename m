@@ -1,41 +1,48 @@
-From: "Arian van Putten" <arian@arianvp.me>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] spire: add nixos tests to passthru
-Date: Sun, 18 Jan 2026 22:25:47 +0000
-Message-ID: <481447.patch.be8c4c2a60ab@nixpkgs.nixlore.dev>
-In-Reply-To: <481447@nixpkgs.nixlore.dev>
-References: <481447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pokefinder: 4.2.1 -> 4.3.1
+Date: Sun, 18 Jan 2026 22:25:53 +0000
+Message-ID: <481448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481447/commits/be8c4c2a60ab4741671aa427fa24d27d26a44b79
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481448
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spire/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.3.1
 
-diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-index c2566041e239..2f0770f2a841 100644
---- a/pkgs/by-name/sp/spire/package.nix
-+++ b/pkgs/by-name/sp/spire/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nixosTests,
-   openssl,
- }:
- 
-@@ -85,6 +86,10 @@ buildGoModule (finalAttrs: {
-     runHook postInstallCheck
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) spire;
-+  };
-+
-   meta = {
-     description = "SPIFFE Runtime Environment";
-     homepage = "https://spiffe.io/";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481448
+base-commit: 57a7f39a10c91e82db14e1dcd4cebc58b438a561
