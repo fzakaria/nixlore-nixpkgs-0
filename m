@@ -1,19 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `luaPackages` are not spliced correctly
-Date: Sun, 18 Jan 2026 23:21:42 +0000
-Message-ID: <481454.c3765866438@nixpkgs.nixlore.dev>
-In-Reply-To: <481454@nixpkgs.nixlore.dev>
-References: <481454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.13.5 -> 1.13.9
+Date: Sun, 18 Jan 2026 23:22:39 +0000
+Message-ID: <481460.c3765867270@nixpkgs.nixlore.dev>
+In-Reply-To: <481460@nixpkgs.nixlore.dev>
+References: <481460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481454#issuecomment-3765866438
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481460#issuecomment-3765867270
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made luaPackages use makeScopeWithSplicing in https://github.com/nixos/nixpkgs/commit/ec35f6341bc64bea3cfd4f384085c6c28f3590b8
+## `nixpkgs-review` result
 
-A month before that I fixed an eval failure on cross in luaPackages in https://github.com/nixos/nixpkgs/commit/4a257755460272f8a2287c7afdcd4f332a9c44fb
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Now that fix should be removed and the issue will be resolved
+Command: `nixpkgs-review pr 481460`
+Commit: `66551f5cea8e96c1e94a9097fba8c7fbe8c53699`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf
