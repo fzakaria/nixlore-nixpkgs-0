@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.18.4 -> 6.18.5
-Date: Sun, 18 Jan 2026 18:48:12 +0000
-Message-ID: <480762.merged.1768762092@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 18:48:53 +0000
+Message-ID: <480762.c3765599924@nixpkgs.nixlore.dev>
 In-Reply-To: <480762@nixpkgs.nixlore.dev>
 References: <480762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480762
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480762#issuecomment-3765599924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4823c1e1e48935ba4f0b6ae9cb006a083c33e456.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-480762-to-release-25.11 origin/release-25.11
+cd .worktree/backport-480762-to-release-25.11
+git switch --create backport-480762-to-release-25.11
+git cherry-pick -x 6b3e3e666b12e9177ed515ae67ab25f0908449e7
+```
