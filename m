@@ -1,27 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add SPIRE NixOS Module
-Date: Sun, 18 Jan 2026 22:57:15 +0000
-Message-ID: <481447.rc2702794375@nixpkgs.nixlore.dev>
-In-Reply-To: <481447.patch.e5d8795180eb@nixpkgs.nixlore.dev>
-References: <481447@nixpkgs.nixlore.dev> <481447.patch.e5d8795180eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: init at 0.13.0
+Date: Sun, 18 Jan 2026 22:57:33 +0000
+Message-ID: <481313.c3765841455@nixpkgs.nixlore.dev>
+In-Reply-To: <481313@nixpkgs.nixlore.dev>
+References: <481313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481447#discussion_r2702794375
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481313#issuecomment-3765841455
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/spire.nix b/nixos/tests/spire.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +    agent = {
-> +      virtualisation.credentials = {
-> +        "spire.join_token".source = "./join_token";
-> +        "spire.trust_bundle".source = "./trust_bundle";
-> +      };
-> +
-> +      systemd.services.spire-agent.serviceConfig.ImportCredential = [
+## `nixpkgs-review` result
 
-I'm wondering i we should move this into the NixOS module.  systemd credentials to pass join tokens to agents is very useful
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481313`
+Commit: `193514652e0317c5f377b6c103191d023af51fdd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ttl
