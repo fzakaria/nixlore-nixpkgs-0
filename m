@@ -1,42 +1,26 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: broken TLS options for threaded LDAPS
-Date: Sun, 18 Jan 2026 13:48:11 +0000
-Message-ID: <481314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argononed: unstable-2022-03-25 -> 0.4.1-unstable-2025-12-26
+Date: Sun, 18 Jan 2026 13:48:21 +0000
+Message-ID: <481187.rc2702427414@nixpkgs.nixlore.dev>
+In-Reply-To: <481187.rc2702420343@nixpkgs.nixlore.dev>
+References: <481187@nixpkgs.nixlore.dev> <481187.rc2702420343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481314
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481187#discussion_r2702427414
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-14017](https://nvd.nist.gov/vuln/detail/CVE-2025-14017)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0031)
+> diff --git a/pkgs/by-name/ar/argononed/package.nix b/pkgs/by-name/ar/argononed/package.nix
+> @@ -5,16 +5,15 @@
+>    dtc,
+>    installShellFiles,
+>  }:
+> -
+>  stdenv.mkDerivation {
+>    pname = "argononed";
+> -  version = "unstable-2022-03-26";
+> +  version = "unstable-2025-12-26";
 
-## Description
-
-When doing multi-threaded LDAPS transfers (LDAP over TLS) with libcurl,
-changing TLS options in one thread would inadvertently change them globally
-and therefore possibly also affect other concurrently setup transfers.
-
-Disabling certificate verification for a specific transfer could
-unintentionally disable the feature for other threads as well.
-
-CVSS CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N
-- CVSS version: 3.1
-- Attack vector (AV): LOCAL
-- Attack complexity (AC): HIGH
-- Privileges required (PR): NONE
-- User interaction (UI): REQUIRED
-- Scope (S): UNCHANGED
-- Confidentiality impact (C): HIGH
-- Integrity impact (I): HIGH
-- Availability impact (A): NONE
-
-Affected packages
-- `curl` (8.14.1@nixos-25.05)
-- `curlFull` (8.14.1@nixos-25.05, 8.17.0@nixos-unstable)
-- `curlMinimal` (8.14.1@nixos-25.05, 8.17.0@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/481314
+The last release before this commit was 0.4.1, so I've called it `0.4.1-unstable-2025-12-26`, I'm assuming the guidelines don't mean that it should have been `0.4-unstable-2025-12-26`.
