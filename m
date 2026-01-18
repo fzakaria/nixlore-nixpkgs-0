@@ -1,67 +1,48 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/influxdb: rename default config section: cluster -> coordinator; nixos/tests/influxdb: add timeouts to ensure quick fail
-Date: Sun, 18 Jan 2026 15:45:05 +0000
-Message-ID: <481350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/influxdb: add timeouts to ensure quick fail
+Date: Sun, 18 Jan 2026 15:45:06 +0000
+Message-ID: <481350.patch.027ca6d83bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <481350@nixpkgs.nixlore.dev>
+References: <481350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481350/commits/027ca6d83bcdb742a4ffba4d6cf30a1a3f812597
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Influxdb currently gives the following warning on every start:
-```
-deprecated config option [cluster] replaced with [coordinator]; [cluster] will not be supported in a future release
-```
-Fix this by renaming the cluster section accordingly.
-
-Removed the `shard-writer-timeout` setting. It seems to have been a thing in [v0.9](https://archive.docs.influxdata.com/influxdb/v0.9/administration/config/#shard-writer-timeout-5s) but has been missing in the manual from [v1.0](https://archive.docs.influxdata.com/influxdb/v1.0/administration/config/) (like the cluster section as a whole).
-
-The current docs for the coordinator section can be found [here](https://docs.influxdata.com/influxdb/v1/administration/config/#coordinator).
-
-Added an assertion because influxdb won't start if both sections are present. An automatic rename with a warning would be nicer but i think that isn't easily done with a freeform settings option and it probably won't affect that many users (if any) so it's probably acceptable to do it this way.
-
-I've also adjusted the timeout settings of the test because i noticed that the `one.wait_for_unit("influxdb.service")` could take quite a while if influxdb didn't start (in my case due to testing what happens if both sections are present).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This adds some timeout values to the test to ensure the test won't need to rely on external timeout values as much.
 ---
+ nixos/tests/influxdb.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481350
-base-commit: 218df4029fc491b5786e91a3dd29be99033dd62f
+diff --git a/nixos/tests/influxdb.nix b/nixos/tests/influxdb.nix
+index c66792ab76e4..5da5a8573cc9 100644
+--- a/nixos/tests/influxdb.nix
++++ b/nixos/tests/influxdb.nix
+@@ -18,20 +18,20 @@
+ 
+     start_all()
+ 
+-    one.wait_for_unit("influxdb.service")
++    one.wait_for_unit("influxdb.service", timeout=30)
+ 
+     # create database
+     one.succeed(
+-        "curl -XPOST http://localhost:8086/query --data-urlencode 'q=CREATE DATABASE test'"
++        "curl --max-time 15 -XPOST http://localhost:8086/query --data-urlencode 'q=CREATE DATABASE test'"
+     )
+ 
+     # write some points and run simple query
+     out = one.succeed(
+-        "curl -XPOST 'http://localhost:8086/write?db=test' --data-binary 'cpu_load_short,host=server01,region=us-west value=0.64 1434055562000000000'"
++        "curl --max-time 15 -XPOST 'http://localhost:8086/write?db=test' --data-binary 'cpu_load_short,host=server01,region=us-west value=0.64 1434055562000000000'"
+     )
+ 
+     qv = "SELECT value FROM cpu_load_short WHERE region='us-west'"
+-    cmd = f'curl -GET "http://localhost:8086/query?db=test" --data-urlencode {shlex.quote("q="+ qv)}'
++    cmd = f'curl --max-time 15 -GET "http://localhost:8086/query?db=test" --data-urlencode {shlex.quote("q="+ qv)}'
+     out = one.succeed(cmd)
+ 
+     assert "2015-06-11T20:46:02Z" in out
