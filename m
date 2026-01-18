@@ -1,17 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stock-tui: init at 0.1.0
-Date: Sun, 18 Jan 2026 05:51:58 +0000
-Message-ID: <480913.r3675257931@nixpkgs.nixlore.dev>
-In-Reply-To: <480913@nixpkgs.nixlore.dev>
-References: <480913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add mio
+Date: Sun, 18 Jan 2026 06:50:28 +0000
+Message-ID: <480862.c3764986038@nixpkgs.nixlore.dev>
+In-Reply-To: <480862@nixpkgs.nixlore.dev>
+References: <480862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480913#pullrequestreview-3675257931
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480862#issuecomment-3764986038
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please update the PR title and the commit message to be `stock-tui: init at 0.1.0`.
+I agree w.r.t. speed-dreams
