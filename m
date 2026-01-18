@@ -1,52 +1,23 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] concessio: 0.1.10 -> 0.2.1
-Date: Sun, 18 Jan 2026 17:11:09 +0000
-Message-ID: <481365.patch.fffcaadeceac@nixpkgs.nixlore.dev>
-In-Reply-To: <481365@nixpkgs.nixlore.dev>
-References: <481365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sun, 18 Jan 2026 17:11:21 +0000
+Message-ID: <481112.rc2702576126@nixpkgs.nixlore.dev>
+In-Reply-To: <481112.rc2702541889@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev> <481112.rc2702541889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481365/commits/fffcaadeceac75f9de3eee146d6cf87639a8b0b7
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#discussion_r2702576126
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/concessio/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+> @@ -721,7 +249,7 @@ stdenv.mkDerivation rec {
+>      sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
+>      # just adding bash to buildInputs wasn't enough to fix the shebang
+>      substituteInPlace $out/lib/grub/*/modinfo.sh \
+> -      --replace ${buildPackages.bash} "/usr/bin/bash"
+> +      --replace-quiet ${buildPackages.bash} "/usr/bin/bash"
 
-diff --git a/pkgs/by-name/co/concessio/package.nix b/pkgs/by-name/co/concessio/package.nix
-index c8fa52d89ce4..f7b95b14a577 100644
---- a/pkgs/by-name/co/concessio/package.nix
-+++ b/pkgs/by-name/co/concessio/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  blueprint-compiler,
-   desktop-file-utils,
-   fetchFromGitHub,
-   gjs,
-@@ -17,18 +18,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "concessio";
--  version = "0.1.10";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ronniedroid";
-     repo = "concessio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GDiwpErxz6GiYajcRBOnX0RO1jeaSmpLLxqEsB3nJLA=";
-+    hash = "sha256-vPHL46mZj6idIv9VXY73jrcA2GEpPdG5hn0ZzAZjo6A=";
-   };
- 
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-+    blueprint-compiler
-     desktop-file-utils
-     gjs
-     glib # For `glib-compile-schema`
+After pondering a while about this, I might suspect this could be related to a small issue regarding missing modules
