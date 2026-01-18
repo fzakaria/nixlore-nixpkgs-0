@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 146.0.1-1 -> 147.0-1
-Date: Sun, 18 Jan 2026 13:58:18 +0000
-Message-ID: <480744.merged.1768744698@nixpkgs.nixlore.dev>
-In-Reply-To: <480744@nixpkgs.nixlore.dev>
-References: <480744@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.mediawiki.postgresql
+Date: Sun, 18 Jan 2026 14:06:52 +0000
+Message-ID: <480903.c3765327033@nixpkgs.nixlore.dev>
+In-Reply-To: <480903@nixpkgs.nixlore.dev>
+References: <480903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480903#issuecomment-3765327033
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f424a67936d238bcdc13ec0c05e5002000f1b95f.
+TIL: MediaWiki has a PostgreSQL test
