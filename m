@@ -1,201 +1,81 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] php85: init at 8.5.2
-Date: Sun, 18 Jan 2026 12:14:39 +0000
-Message-ID: <481104.c3765228888@nixpkgs.nixlore.dev>
-In-Reply-To: <481104@nixpkgs.nixlore.dev>
-References: <481104@nixpkgs.nixlore.dev>
+Subject: Build failure: listmonk
+Date: Sun, 18 Jan 2026 12:17:43 +0000
+Message-ID: <481294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481104#issuecomment-3765228888
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481294
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 481104`
-Commit: `1c614d75004b9eb1ecda6ddeb959c4f544403de5`
+### Steps to reproduce
+
+There is a hash mismatch after bumping the version.
+
+- This can be triggered by building the package with nix, or using `nix shell nixpkgs#listmonk`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/319343111
+
+### Relevant log output
+
+```console
+~ ❯ nix shell nixpkgs#listmonk                                                        [13:10]
+error: hash mismatch in fixed-output derivation '/nix/store/x41gy31daak1bkvvrgi1aizdwgx84fhx-source.drv':
+         specified: sha256-qfFspzAbb+wCv0rVasfgEVUgbFuFLR1ouT3LeWyKShQ=
+            got:    sha256-FUhmbp4P9zQFlSf3ss17zs4ZaPUi0CbVceq3ZJeIXBY=
+error: Cannot build '/nix/store/dblpa53mvrzs64py3xkc0sw3raam9kff-listmonk-6.0.0.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/gl5m7q7k7zw7ymxvj4hbz0bm8176cv6z-listmonk-6.0.0
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20260116.be5afa0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/0ifymf9815ip761b3qqily7nysipb0x1-source`
+
+### Notify maintainers
+
+@RaitoBezarius @hrenard
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- php85Extensions.imagick
 
-  :white_check_mark: 171 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- php82Extensions.rrd
-- php83Extensions.rrd
-- phpExtensions.rrd (php84Extensions.rrd)
-- php85
-- php85Extensions.amqp
-- php85Extensions.apcu
-- php85Extensions.apcu.dev
-- php85Extensions.ast
-- php85Extensions.bcmath
-- php85Extensions.bcmath.dev
-- php85Extensions.blackfire
-- php85Extensions.bz2
-- php85Extensions.bz2.dev
-- php85Extensions.calendar
-- php85Extensions.calendar.dev
-- php85Extensions.ctype
-- php85Extensions.ctype.dev
-- php85Extensions.curl
-- php85Extensions.curl.dev
-- php85Extensions.dba
-- php85Extensions.dba.dev
-- php85Extensions.decimal
-- php85Extensions.dom
-- php85Extensions.dom.dev
-- php85Extensions.ds
-- php85Extensions.enchant
-- php85Extensions.enchant.dev
-- php85Extensions.event
-- php85Extensions.excimer
-- php85Extensions.exif
-- php85Extensions.exif.dev
-- php85Extensions.ffi
-- php85Extensions.ffi.dev
-- php85Extensions.fileinfo
-- php85Extensions.fileinfo.dev
-- php85Extensions.filter
-- php85Extensions.filter.dev
-- php85Extensions.ftp
-- php85Extensions.ftp.dev
-- php85Extensions.gd
-- php85Extensions.gd.dev
-- php85Extensions.gettext
-- php85Extensions.gettext.dev
-- php85Extensions.gmp
-- php85Extensions.gmp.dev
-- php85Extensions.gnupg
-- php85Extensions.iconv
-- php85Extensions.iconv.dev
-- php85Extensions.imap
-- php85Extensions.inotify
-- php85Extensions.intl
-- php85Extensions.intl.dev
-- php85Extensions.ldap
-- php85Extensions.ldap.dev
-- php85Extensions.luasandbox
-- php85Extensions.mailparse
-- php85Extensions.maxminddb
-- php85Extensions.mbstring
-- php85Extensions.mbstring.dev
-- php85Extensions.memcached
-- php85Extensions.meminfo
-- php85Extensions.memprof
-- php85Extensions.mongodb
-- php85Extensions.msgpack
-- php85Extensions.mysqli
-- php85Extensions.mysqli.dev
-- php85Extensions.mysqlnd
-- php85Extensions.mysqlnd.dev
-- php85Extensions.oci8
-- php85Extensions.openssl
-- php85Extensions.openssl.dev
-- php85Extensions.opentelemetry
-- php85Extensions.pcntl
-- php85Extensions.pcntl.dev
-- php85Extensions.pcov
-- php85Extensions.pdlib
-- php85Extensions.pdo
-- php85Extensions.pdo.dev
-- php85Extensions.pdo_dblib
-- php85Extensions.pdo_dblib.dev
-- php85Extensions.pdo_mysql
-- php85Extensions.pdo_mysql.dev
-- php85Extensions.pdo_oci
-- php85Extensions.pdo_odbc
-- php85Extensions.pdo_odbc.dev
-- php85Extensions.pdo_pgsql
-- php85Extensions.pdo_pgsql.dev
-- php85Extensions.pdo_sqlite
-- php85Extensions.pdo_sqlite.dev
-- php85Extensions.pgsql
-- php85Extensions.pgsql.dev
-- php85Extensions.pinba
-- php85Extensions.posix
-- php85Extensions.posix.dev
-- php85Extensions.protobuf
-- php85Extensions.pspell
-- php85Extensions.rdkafka
-- php85Extensions.readline
-- php85Extensions.readline.dev
-- php85Extensions.redis
-- php85Extensions.relay
-- php85Extensions.rrd
-- php85Extensions.session
-- php85Extensions.session.dev
-- php85Extensions.shmop
-- php85Extensions.shmop.dev
-- php85Extensions.simplexml
-- php85Extensions.simplexml.dev
-- php85Extensions.smbclient
-- php85Extensions.snmp
-- php85Extensions.snmp.dev
-- php85Extensions.snuffleupagus
-- php85Extensions.soap
-- php85Extensions.soap.dev
-- php85Extensions.sockets
-- php85Extensions.sockets.dev
-- php85Extensions.sodium
-- php85Extensions.sodium.dev
-- php85Extensions.spx
-- php85Extensions.sqlite3
-- php85Extensions.sqlite3.dev
-- php85Extensions.sqlsrv
-- php85Extensions.ssh2
-- php85Extensions.systemd
-- php85Extensions.sysvmsg
-- php85Extensions.sysvmsg.dev
-- php85Extensions.sysvsem
-- php85Extensions.sysvsem.dev
-- php85Extensions.sysvshm
-- php85Extensions.sysvshm.dev
-- php85Extensions.tidy
-- php85Extensions.tidy.dev
-- php85Extensions.tokenizer
-- php85Extensions.tokenizer.dev
-- php85Extensions.uuid
-- php85Extensions.uv
-- php85Extensions.vld
-- php85Extensions.wikidiff2
-- php85Extensions.xdebug
-- php85Extensions.xml
-- php85Extensions.xml.dev
-- php85Extensions.xmlreader
-- php85Extensions.xmlreader.dev
-- php85Extensions.xmlwriter
-- php85Extensions.xmlwriter.dev
-- php85Extensions.xsl
-- php85Extensions.xsl.dev
-- php85Extensions.yaml
-- php85Extensions.zend_test
-- php85Extensions.zend_test.dev
-- php85Extensions.zip
-- php85Extensions.zip.dev
-- php85Extensions.zlib
-- php85Extensions.zlib.dev
-- php85Extensions.zstd
-- php85Packages.castor
-- php85Packages.composer
-- php85Packages.composer-local-repo-plugin
-- php85Packages.cyclonedx-php-composer
-- php85Packages.grumphp
-- php85Packages.phan
-- php85Packages.phing
-- php85Packages.phive
-- php85Packages.php-codesniffer
-- php85Packages.php-cs-fixer
-- php85Packages.php-parallel-lint
-- php85Packages.phpinsights
-- php85Packages.phpmd
-- php85Packages.phpspy
-- php85Packages.phpstan
-- php85Packages.psalm
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481294
