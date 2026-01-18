@@ -1,90 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] python3Packages.readthedocs-sphinx-ext: remove
-Date: Sun, 18 Jan 2026 01:17:55 +0000
-Message-ID: <481193.patch.1526aef0726e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] python3Packages.sphinx-autodoc-typehints: sphinx 9.0 compat
+Date: Sun, 18 Jan 2026 01:17:56 +0000
+Message-ID: <481193.patch.e96004bd8cf1@nixpkgs.nixlore.dev>
 In-Reply-To: <481193@nixpkgs.nixlore.dev>
 References: <481193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481193/commits/1526aef0726e2fb5dfbacedbb76212099670e79c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481193/commits/e96004bd8cf113f5d937ab7819fbf73d425bad5e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not compatible with Sphinx 9.0 and archived since April 2025.
 ---
- .../readthedocs-sphinx-ext/default.nix        | 37 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
+ .../python-modules/sphinx-autodoc-typehints/default.nix     | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix b/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
-deleted file mode 100644
-index c373c4b69d8f..000000000000
---- a/pkgs/development/python-modules/readthedocs-sphinx-ext/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  setuptools,
--  requests,
--  pytestCheckHook,
--  mock,
--  sphinx,
--}:
--
--buildPythonPackage rec {
--  pname = "readthedocs-sphinx-ext";
--  version = "2.2.5";
--  pyproject = true;
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-7l/VuZ258MGAsjlsvOUoqjZnGVG5UmuwJy2/zlUXvSc=";
--  };
--
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [ requests ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    mock
--    sphinx
--  ];
--
--  meta = {
--    description = "Sphinx extension for Read the Docs overrides";
--    homepage = "https://github.com/rtfd/readthedocs-sphinx-ext";
--    license = lib.licenses.mit;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 79ce8b39a32e..4daab36e2a2c 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -427,6 +427,7 @@ mapAliases {
-   radio_beam = throw "'radio_beam' has been renamed to/replaced by 'radio-beam'"; # Converted to throw 2025-10-29
-   random-user-agent = throw "random-user-agent has been removed as it was abandoned upstream in 2018; use fake-useragent instead"; # Added 2025-10-17
-   readme_renderer = throw "'readme_renderer' has been renamed to/replaced by 'readme-renderer'"; # Converted to throw 2025-10-29
-+  readthedocs-sphinx-ext = throw "'readthedocs-sphinx-ext' has been removed because it was archived upstream."; # added 2025-12-03
-   recursivePthLoader = throw "'recursivePthLoader' has been renamed to/replaced by 'recursive-pth-loader'"; # Converted to throw 2025-10-29
-   repeated_test = throw "'repeated_test' has been renamed to/replaced by 'repeated-test'"; # Converted to throw 2025-10-29
-   repoze_lru = throw "'repoze_lru' has been renamed to/replaced by 'repoze-lru'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2bac4e6b23b9..1aedf878ed71 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16258,8 +16258,6 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+index dd4a5debced6..2740ace1f9e1 100644
+--- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
++++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+@@ -23,6 +23,12 @@ buildPythonPackage {
+     hash = "sha256-X81KPreqiUJMHi4yvtymbtw4NnVpyRaagPSz6TQXH9s=";
+   };
  
-   readme-renderer = callPackage ../development/python-modules/readme-renderer { };
++  postPatch = ''
++    # https://github.com/tox-dev/sphinx-autodoc-typehints/issues/586
++    substituteInPlace src/sphinx_autodoc_typehints/__init__.py \
++      --replace-fail "sphinx.ext.autodoc.mock" "sphinx.ext.autodoc._dynamic._mock"
++  '';
++
+   pythonRelaxDeps = [ "sphinx" ];
  
--  readthedocs-sphinx-ext = callPackage ../development/python-modules/readthedocs-sphinx-ext { };
--
-   realtime = callPackage ../development/python-modules/realtime { };
- 
-   rebulk = callPackage ../development/python-modules/rebulk { };
+   build-system = [
