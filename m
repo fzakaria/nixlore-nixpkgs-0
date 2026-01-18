@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.13.5 -> 1.13.9
-Date: Sun, 18 Jan 2026 23:22:39 +0000
-Message-ID: <481460.c3765867270@nixpkgs.nixlore.dev>
-In-Reply-To: <481460@nixpkgs.nixlore.dev>
-References: <481460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.onnxscript: init at 0.5.7
+Date: Sun, 18 Jan 2026 23:24:25 +0000
+Message-ID: <481422.c3765868805@nixpkgs.nixlore.dev>
+In-Reply-To: <481422@nixpkgs.nixlore.dev>
+References: <481422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481460#issuecomment-3765867270
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481422#issuecomment-3765868805
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481460`
-Commit: `66551f5cea8e96c1e94a9097fba8c7fbe8c53699`
+Command: `nixpkgs-review pr 481422 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.onnxscript --package python314Packages.onnxscript`
+Commit: `c1d35df2f07e7d9c4962770ad10d6752833b2a32`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- windsurf
+- python314Packages.onnxscript
+- python314Packages.onnxscript.dist (python314Packages.onnxscript.dist.dist)
+- python3Packages.onnxscript
+- python3Packages.onnxscript.dist (python3Packages.onnxscript.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.onnxscript
+- python314Packages.onnxscript.dist (python314Packages.onnxscript.dist.dist)
+- python3Packages.onnxscript
+- python3Packages.onnxscript.dist (python3Packages.onnxscript.dist.dist)
