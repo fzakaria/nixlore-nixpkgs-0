@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-zj-58: fix build
-Date: Sun, 18 Jan 2026 02:58:29 +0000
-Message-ID: <481014.merged.1768705109@nixpkgs.nixlore.dev>
-In-Reply-To: <481014@nixpkgs.nixlore.dev>
-References: <481014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tnef: fix `gcc-15` build failure
+Date: Sun, 18 Jan 2026 03:02:59 +0000
+Message-ID: <481023.merged.1768705379@nixpkgs.nixlore.dev>
+In-Reply-To: <481023@nixpkgs.nixlore.dev>
+References: <481023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481023
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eebe011af38239a97770f24d77552a6d912537e.
+Merged into master as 4e5e284c8ece79c4d7310ea5d85990941b04971e.
