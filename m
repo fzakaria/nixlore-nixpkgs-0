@@ -1,51 +1,43 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-api-python-client: 2.185 -> 2.188
-Date: Sun, 18 Jan 2026 19:28:52 +0000
-Message-ID: <481400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-api-python-client: 2.185.0 -> 2.188.0
+Date: Sun, 18 Jan 2026 19:28:53 +0000
+Message-ID: <481400.patch.076b927a9235@nixpkgs.nixlore.dev>
+In-Reply-To: <481400@nixpkgs.nixlore.dev>
+References: <481400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481400/commits/076b927a9235002925c7f4a6f32d9d1a76aad2a2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Version bump includes `postFetch` to remove `docs` which were triggering hash differences between Darwin and Linux.
-2. Migrated to `finalAttrs`
-
-Supersedes #477051
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481400
-base-commit: 5ac140891b059cc14051352c2419a4f5b20aea49
+ .../python-modules/google-api-python-client/default.nix   | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index 54360a12fd12..49dd7ecafe50 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -12,14 +12,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-api-python-client";
+-  version = "2.185.0";
++  version = "2.188.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "google-api-python-client";
+     tag = "v${version}";
+-    hash = "sha256-uItN7P6tZTxEHfma+S0p4grRRnAaIhuTezvJzWjvkfE=";
++    hash = "sha256-uNvsWCfoT+wp6UnbDP5QS7Os2FnEsTzusdGZ9lD/LwY=";
++    # Remove mixed-case files that cause hash differences between platforms
++    postFetch = ''
++      rm -rf $out/docs/
++    '';
+   };
+ 
+   build-system = [ setuptools ];
