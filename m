@@ -1,71 +1,73 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JulianGro" <JulianGro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
-Date: Sun, 18 Jan 2026 23:32:07 +0000
-Message-ID: <481464.rc2702856030@nixpkgs.nixlore.dev>
-In-Reply-To: <481464.rc2702852996@nixpkgs.nixlore.dev>
-References: <481464@nixpkgs.nixlore.dev> <481464.rc2702852996@nixpkgs.nixlore.dev>
+Subject: appimage-run: sets QT_PLUGIN_PATH
+Date: Sun, 18 Jan 2026 23:34:18 +0000
+Message-ID: <481467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#discussion_r2702856030
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481467
+X-GitHub-Login: JulianGro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+### Nixpkgs version
 
-> I think it was added there mistakenly and the author thought it was necessary?
+- Stable (25.11)
 
-But it uses `wrapProgram` just like `wrapPython`... I also tried this diff:
+### Describe the bug
 
-```diff
-diff --git i/pkgs/development/interpreters/lua-5/build-luarocks-package.nix w/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-index 736c9463521f..d207c56bec27 100644
---- i/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-+++ w/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   lua,
-   wrapLua,
-+  makeWrapper,
-   luarocks_bootstrap,
-   writeTextFile,
- 
-@@ -98,6 +99,7 @@ let
-         nativeBuildInputs = [
-           lua # for lua.h
-           wrapLua
-+          makeWrapper
-           luarocks_bootstrap
-         ];
- 
-diff --git i/pkgs/development/interpreters/lua-5/wrap-lua.nix w/pkgs/development/interpreters/lua-5/wrap-lua.nix
-index 1f074b04425d..a27cb52320d4 100644
---- i/pkgs/development/interpreters/lua-5/wrap-lua.nix
-+++ w/pkgs/development/interpreters/lua-5/wrap-lua.nix
-@@ -8,7 +8,6 @@
- # imported as wrapLua in lua-packages.nix and passed to build-lua-derivation to be used as buildInput
- makeSetupHook {
-   name = "wrap-lua-hook";
--  propagatedBuildInputs = [ makeWrapper ];
-   substitutions.executable = lua.interpreter;
-   substitutions.lua = lua;
- } ./wrap.sh
-diff --git i/pkgs/top-level/lua-packages.nix w/pkgs/top-level/lua-packages.nix
-index bc5b3bb649ae..e2a42938108b 100644
---- i/pkgs/top-level/lua-packages.nix
-+++ w/pkgs/top-level/lua-packages.nix
-@@ -65,9 +65,7 @@ rec {
-     ;
- 
-   # wraps programs in $out/bin with valid LUA_PATH/LUA_CPATH
--  wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix {
--    inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
--  };
-+  wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix { };
- 
-   luarocks_bootstrap = toLuaModule (callPackage ../development/tools/misc/luarocks/default.nix { });
- 
+When running an AppImage using appimage-run, the `QT_PLUGIN_PATH` is set. According to [this comment](https://github.com/NixOS/nixpkgs/issues/238820#issuecomment-1599456711) `QT_PLUGIN_PATH` is set when KDE applications are installed on the system.
+
+This breaks any Qt-based AppImage that doesn't have the exact same Qt version as is listed in `QT_PLUGIN_PATH`. To quote Qt's documentation *"Do not export QT_PLUGIN_PATH as a system-wide environment variable because it can interfere with other Qt installations."* https://doc.qt.io/qt-6/deployment-plugins.html#the-plugin-directory
+
+### Steps to reproduce
+
+Try running any Qt based AppImage which does not contain the exact same Qt version that is installed on NixOS with KDE. An example is https://public.overte.org/build/overte/release/2025.12.1/Overte-2025.12.1-x86_64.AppImage
+
+### Expected behaviour
+
+appimage-run should not set `QT_PLUGIN_PATH`. 
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
 ```
 
-And it fails to evaluate the attribute mentioned above with the same error.
+### Additional context
+
+Closely related issue: https://github.com/NixOS/nixpkgs/issues/238820
+
+
+### System metadata
+
+-
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481467
