@@ -1,31 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogh: 362 -> 364
-Date: Sun, 18 Jan 2026 00:48:42 +0000
-Message-ID: <480626.c3764543008@nixpkgs.nixlore.dev>
-In-Reply-To: <480626@nixpkgs.nixlore.dev>
-References: <480626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.raylib-python-cffi.tests: fix the eval
+Date: Sun, 18 Jan 2026 00:50:16 +0000
+Message-ID: <480960.rc2701898026@nixpkgs.nixlore.dev>
+In-Reply-To: <480960.rc2701848655@nixpkgs.nixlore.dev>
+References: <480960@nixpkgs.nixlore.dev> <480960.rc2701848655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480626#issuecomment-3764543008
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480960#discussion_r2701898026
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix b/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix
+> @@ -1,9 +1,9 @@
+>  {
+> -  src,
+>    raylib-python-cffi,
+>    writers,
+>  }:
+>  let
+> +  src = raylib-python-cffi.src;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yzhou216 is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Yeah, `inherit (foo) bar` and `bar = foo.bar` are exactly the same thing. I usually prefer the `inherit` style, but I try to avoid nitpicking such trivial details when I can restrain myself.
