@@ -1,30 +1,24 @@
-From: "Stas Lyakhov" <nix@lyakhovs.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chipsec: add staslyakhov as maintainer
-Date: Sun, 18 Jan 2026 19:04:15 +0000
-Message-ID: <481389.patch.e120e207698b@nixpkgs.nixlore.dev>
-In-Reply-To: <481389@nixpkgs.nixlore.dev>
-References: <481389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 6.18.4 -> 6.18.5
+Date: Sun, 18 Jan 2026 19:04:31 +0000
+Message-ID: <481390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481389/commits/e120e207698bb6c71c9ee75d82b99e5abdeb90c9
-X-GitHub-Login: staslyakhov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chipsec/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #480762.
 
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index e9693fd06ac5..d5e53541d06f 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -81,6 +81,7 @@ python3.pkgs.buildPythonApplication rec {
-     maintainers = with lib.maintainers; [
-       johnazoidberg
-       erdnaxe
-+      staslyakhov
-     ];
-     platforms = if withDriver then [ "x86_64-linux" ] else with lib.platforms; linux ++ darwin;
-     # https://github.com/chipsec/chipsec/issues/1793
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481390
+base-commit: cec3852cbe4f6619564786fda4c8f2a48934428e
