@@ -1,21 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rygel: 45.0 -> 45.1
-Date: Sun, 18 Jan 2026 15:03:05 +0000
-Message-ID: <481337.r3675535033@nixpkgs.nixlore.dev>
-In-Reply-To: <481337@nixpkgs.nixlore.dev>
-References: <481337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Sun, 18 Jan 2026 15:03:25 +0000
+Message-ID: <481112.c3765385664@nixpkgs.nixlore.dev>
+In-Reply-To: <481112@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481337#pullrequestreview-3675535033
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3765385664
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Since GRUB releng has historically been pretty bad/regression‐filled, and this is the first release in a few years, we should be conservative with testing before merging this, especially as we move towards not using GRUB on the ISO and for any new installs and maintaining it for compatibility.
 
-Thanks.
+Indeed, I want this to be thoroughly tested.
 
-[Upstream diff](https://github.com/GNOME/rygel/compare/45.0...45.1) looks okay, only translation changes.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+It seems to work just fine as a coreboot payload on my distro, although I don't know why some modules are not built anymore.
