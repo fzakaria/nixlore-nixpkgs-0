@@ -1,40 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] halide: 19.0.0 -> 21.0.0
-Date: Sun, 18 Jan 2026 21:51:21 +0000
-Message-ID: <481268.c3765784650@nixpkgs.nixlore.dev>
-In-Reply-To: <481268@nixpkgs.nixlore.dev>
-References: <481268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: move qmodule.pri to $dev too
+Date: Sun, 18 Jan 2026 21:51:37 +0000
+Message-ID: <481338.c3765784886@nixpkgs.nixlore.dev>
+In-Reply-To: <481338@nixpkgs.nixlore.dev>
+References: <481338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481268#issuecomment-3765784650
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481338#issuecomment-3765784886
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Does it break qmake?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`qt6.qmake` is only a setup hook mostly based upon `qt6.qtbase`, and `qt6.qtbase` builds fine with this PR (merged upon branch `master`), and I also verified that:
 
-Command: `nixpkgs-review pr 481268`
-Commit: `2eaf646149788016df1a60000e3754e5eef71918`
+```
+nix why-depends --all --precise -f. pkgsCross.armv7l-hf-multiplatform.{qt6.qtbase,buildPackages.pkg-config.out}
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- halide
-- halide.lib
-- python313Packages.halide (python313Packages.halide.lib)
-- python314Packages.halide (python314Packages.halide.lib)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- halide
-- halide.lib
-- python313Packages.halide (python313Packages.halide.lib)
-- python314Packages.halide (python314Packages.halide.lib)
+Shows there is no dependence.
