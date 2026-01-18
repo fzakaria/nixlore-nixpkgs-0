@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htgettoken: 2.5 -> 2.6
-Date: Sun, 18 Jan 2026 17:54:02 +0000
-Message-ID: <481376.patch.29a78089cc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <481376@nixpkgs.nixlore.dev>
-References: <481376@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] libglycin-gtk4: init (split out of libglycin)
+Date: Sun, 18 Jan 2026 17:57:08 +0000
+Message-ID: <481377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481376/commits/29a78089cc4e4ad8fdd819af8d94d518f51e51c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htgettoken/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In preparation for gdk-pixbuf switching to glycin.
 
-diff --git a/pkgs/by-name/ht/htgettoken/package.nix b/pkgs/by-name/ht/htgettoken/package.nix
-index 684dc0994ee8..a6251f1f4fb0 100644
---- a/pkgs/by-name/ht/htgettoken/package.nix
-+++ b/pkgs/by-name/ht/htgettoken/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "htgettoken";
--  version = "2.5";
-+  version = "2.6";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "fermitools";
-     repo = "htgettoken";
-     tag = "v${version}";
--    hash = "sha256-CUzkivrkvMr8EE00tjHswyK5WidQjmki5nLYpeb8jjU=";
-+    hash = "sha256-jHKKTnFZ+6LHaB61wi5+Ht6ZHrE4dDqADIMfGWI47oM=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+This contains changes from https://github.com/NixOS/nixpkgs/pull/364572.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Checked that all programs have loaders in `XDG_DATA_DIRS`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481377
+base-commit: ae2975e0e5d1a83d7c89abcb5725f6eeb88a2de4
