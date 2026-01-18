@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.growattserver: 1.7.1 -> 1.8.0
-Date: Sun, 18 Jan 2026 00:51:58 +0000
-Message-ID: <481181.c3764546042@nixpkgs.nixlore.dev>
-In-Reply-To: <481181@nixpkgs.nixlore.dev>
-References: <481181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.neo4j: 6.0.3 -> 6.1.0
+Date: Sun, 18 Jan 2026 00:52:37 +0000
+Message-ID: <481148.c3764546496@nixpkgs.nixlore.dev>
+In-Reply-To: <481148@nixpkgs.nixlore.dev>
+References: <481148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481181#issuecomment-3764546042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481148#issuecomment-3764546496
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481181`
-Commit: `7db786e769652dd44d2adee5d94e2fb290883b89`
+Command: `nixpkgs-review pr 481148`
+Commit: `d385537236396bfb7eed1d6c4a14a1a3d25b25d0`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 18 packages built:
 
-- home-assistant-component-tests.growatt_server
-- python313Packages.growattserver
-- python313Packages.growattserver.dist
-- python314Packages.growattserver
-- python314Packages.growattserver.dist
+- ad-miner
+- ad-miner.dist
+- autobloody
+- autobloody.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.neo4j
+- python313Packages.neo4j.dist
+- python314Packages.neo4j
+- python314Packages.neo4j.dist
+- spearspray
+- spearspray.dist
+- taskhound
+- taskhound.dist
