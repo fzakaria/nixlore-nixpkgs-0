@@ -1,31 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret2: init at 0.8.3
-Date: Sun, 18 Jan 2026 17:36:36 +0000
-Message-ID: <478977.rc2702592357@nixpkgs.nixlore.dev>
-In-Reply-To: <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
-References: <478977@nixpkgs.nixlore.dev> <478977.patch.84d4b1cc2bb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-routing: 0.3.1 -> 0.3.2
+Date: Sun, 18 Jan 2026 17:40:43 +0000
+Message-ID: <479028.merged.1768758043@nixpkgs.nixlore.dev>
+In-Reply-To: <479028@nixpkgs.nixlore.dev>
+References: <479028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478977#discussion_r2702592357
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479028
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +  '';
-> +
-> +  # Set environment variables for the build
-> +  preBuild = ''
-> +    export LUA_INCLUDE_DIR=${luajit}/include/luajit-2.1
-> +    export LUA_LIB_DIR=${luajit}/lib
-> +    export PKG_CONFIG_PATH="${luajit}/lib/pkgconfig:$PKG_CONFIG_PATH"
-> +  '';
-
-With the latest v0.8.6 these aren't necessary, and it builds fine for me without them
-
-
-```suggestion
-```
+Merged into master as 574829718ccf3650af811c7b41e0b97bab1e3d3d.
