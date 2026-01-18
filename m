@@ -1,27 +1,30 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] workflows/eval: evaluate ci/pinned.json changes at their commit
-Date: Sun, 18 Jan 2026 22:13:45 +0000
-Message-ID: <480395.rc2702766651@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 22:16:52 +0000
+Message-ID: <480395.rc2702768471@nixpkgs.nixlore.dev>
 In-Reply-To: <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
 References: <480395@nixpkgs.nixlore.dev> <480395.patch.8c4f3d3aa4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2702766651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480395#discussion_r2702768471
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -280,8 +352,12 @@ jobs:
-> [...]
->              const systems = JSON.parse(process.env.SYSTEMS)
->              const versions = JSON.parse(process.env.VERSIONS)
-> +            const ciPinBumpCommit = process.env.CI_PIN_BUMP_COMMIT
->  
->              core.summary.addHeading('Lix/Nix version comparison')
-> +            if (ciPinBumpCommit) {
-> +              core.summary.addRaw(`\n*Evaluated at commit: \`${ciPinBumpCommit}\` (commit that modified ci/pinned.json)*\n`, true)
-> +            }
+> @@ -312,7 +388,7 @@ jobs:
+>                            .filter((attr) => attr.split('.').length > 1)
+>                          if (attrs.length > 0) {
+>                            core.setFailed(
+> -                            `${version} on ${system} has changed outpaths!\nNote: Please make sure to update ci/pinned.json separately from changes to other packages.`,
+> +                            `${version} on ${system} has changed outpaths!\nNote: This indicates that commit ${ciPinBumpCommit} (which modified ci/pinned.json) also contains other changes that affect package outputs. Please ensure ci/pinned.json is updated in a standalone commit.`,
 
-Q: Do we actually need to guard this behind `if (ciPinBumpCommit)`? Doesn't the report job only run when comparing versions, which only happens when ci/pinned was bumped?
+This line was already long, but is now even longer.
+
+Should we consider breaking into a multiline `+` concatenation or using the `[].join(" ")` pattern?
+
+---
+
+
+Actual wording LGTM. We could simplify "that affect" to "affecting" if preferred.
