@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: always --update --host shebangs
-Date: Sun, 18 Jan 2026 13:59:01 +0000
-Message-ID: <481311.rc2702434359@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 14:02:50 +0000
+Message-ID: <481311.rc2702436871@nixpkgs.nixlore.dev>
 In-Reply-To: <481311.rc2702425057@nixpkgs.nixlore.dev>
 References: <481311@nixpkgs.nixlore.dev> <481311.rc2702425057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481311#discussion_r2702434359
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481311#discussion_r2702436871
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,8 @@ Content-Transfer-Encoding: 8bit
 >      substituteInPlace ./config.guess --replace-fail /usr/bin/uname uname
 > +    patchShebangs --host scripts/wcurl
 
-On a 2nd thought, I wonder why `--update` wasn't used here:
+Hmm. That could potentially solve this for all packages, huh?
 
-```diff
-diff --git i/pkgs/build-support/setup-hooks/patch-shebangs.sh w/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 5bd1f5078ad0..e15be2dc8443 100644
---- i/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ w/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -162,7 +162,7 @@ patchShebangsAuto () {
-         if [[ "$output" != out && "$output" = "$outputDev" ]]; then
-             patchShebangs --build "$prefix"
-         else
--            patchShebangs --host "$prefix"
-+            patchShebangs --update --host "$prefix"
-         fi
-     fi
- }
-```
+I think this might be worthy of its own discussion and PR.
+
+We gotta do a staging commit anyway so it wouldn't increase the cost in this case.
