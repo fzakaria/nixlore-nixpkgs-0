@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsshd: 0.1.5 -> 0.1.6
-Date: Sun, 18 Jan 2026 08:14:37 +0000
-Message-ID: <481240.c3765043524@nixpkgs.nixlore.dev>
-In-Reply-To: <481240@nixpkgs.nixlore.dev>
-References: <481240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwacom: add bin output
+Date: Sun, 18 Jan 2026 08:14:42 +0000
+Message-ID: <481217.r3675315985@nixpkgs.nixlore.dev>
+In-Reply-To: <481217@nixpkgs.nixlore.dev>
+References: <481217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481240#issuecomment-3765043524
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481217#pullrequestreview-3675315985
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ljxfstorm wants to merge this PR.
+Thanks.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
+The utils still seem to work.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The new layout looks reasonable:
+
+```
+$ exa -T result-bin/
+result-bin
+├── bin
+│   ├── libwacom-list-devices
+│   ├── libwacom-list-local-devices
+│   ├── libwacom-show-stylus
+│   └── libwacom-update-db
+└── share
+    └── man
+        └── man1
+            ├── libwacom-list-devices.1.gz
+            ├── libwacom-list-local-devices.1.gz
+            └── libwacom-show-stylus.1.gz
+$ exa -T result/
+result
+├── lib
+│   ├── libwacom.so -> libwacom.so.9
+│   ├── libwacom.so.9 -> libwacom.so.9.0.0
+│   ├── libwacom.so.9.0.0
+│   └── udev
+│       ├── hwdb.d
+│       │   └── 65-libwacom.hwdb
+│       └── rules.d
+│           └── 65-libwacom.rules
+└── share
+    └── libwacom
+        ├── layouts
+        │   ├── *.svg
+        ├── *.tablet
+```
