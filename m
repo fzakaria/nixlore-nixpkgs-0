@@ -1,31 +1,15 @@
-From: "n3oney" <neo@neoney.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unl0kr: fix wrong package added to initrd
-Date: Sun, 18 Jan 2026 20:10:38 +0000
-Message-ID: <481418.patch.4115b90d62cb@nixpkgs.nixlore.dev>
-In-Reply-To: <481418@nixpkgs.nixlore.dev>
-References: <481418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1276 -> 1.0.1291
+Date: Sun, 18 Jan 2026 20:12:01 +0000
+Message-ID: <481413.merged.1768767121@nixpkgs.nixlore.dev>
+In-Reply-To: <481413@nixpkgs.nixlore.dev>
+References: <481413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481418/commits/4115b90d62cb24a5a4837a68bfd12ea6064fc013
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/unl0kr.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
-index c51b40325cfd..cfeef48d2fd4 100644
---- a/nixos/modules/system/boot/unl0kr.nix
-+++ b/nixos/modules/system/boot/unl0kr.nix
-@@ -94,7 +94,7 @@ in
-       ];
- 
-       packages = [
--        pkgs.buffybox
-+        cfg.package
-       ];
- 
-       paths.unl0kr-agent.wantedBy = [ "local-fs-pre.target" ];
+Merged into master as c5a6500fb242b4ee59c369c3b2dcf9d74bc1a6e2.
