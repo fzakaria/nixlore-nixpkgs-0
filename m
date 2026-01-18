@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapNeovim: symlink treesitter grammars in the wrapper
-Date: Sun, 18 Jan 2026 16:04:17 +0000
-Message-ID: <479049.merged.1768752257@nixpkgs.nixlore.dev>
-In-Reply-To: <479049@nixpkgs.nixlore.dev>
-References: <479049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers: update yiyu email
+Date: Sun, 18 Jan 2026 16:16:15 +0000
+Message-ID: <478968.merged.1768752975@nixpkgs.nixlore.dev>
+In-Reply-To: <478968@nixpkgs.nixlore.dev>
+References: <478968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479049
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478968
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46e6cf2e4e92888a2eef6b393c7219eac4a5a612.
+Merged into release-25.11 as 6aee2eedcd705cc9d95d35c676d38b533ef8ac0b.
