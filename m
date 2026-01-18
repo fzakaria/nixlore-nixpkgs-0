@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-network-connectivity: 2.11.0 -> 2.12.0
-Date: Sun, 18 Jan 2026 09:00:43 +0000
-Message-ID: <480605.r3675340096@nixpkgs.nixlore.dev>
-In-Reply-To: <480605@nixpkgs.nixlore.dev>
-References: <480605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.3.14 -> 4.4.0
+Date: Sun, 18 Jan 2026 09:03:41 +0000
+Message-ID: <480933.r3675341360@nixpkgs.nixlore.dev>
+In-Reply-To: <480933@nixpkgs.nixlore.dev>
+References: <480933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480605#pullrequestreview-3675340096
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480933#pullrequestreview-3675341360
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: sephii <sephii@users.noreply.github.com>
