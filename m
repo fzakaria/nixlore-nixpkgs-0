@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/unbound: declarative views break unbound
-Date: Sun, 18 Jan 2026 13:21:34 +0000
-Message-ID: <480886.c3765286766@nixpkgs.nixlore.dev>
-In-Reply-To: <480886@nixpkgs.nixlore.dev>
-References: <480886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: init at 1.14.1
+Date: Sun, 18 Jan 2026 13:22:46 +0000
+Message-ID: <480884.r3675476311@nixpkgs.nixlore.dev>
+In-Reply-To: <480884@nixpkgs.nixlore.dev>
+References: <480884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480886#issuecomment-3765286766
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480884#pullrequestreview-3675476311
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have proposed a fix in #481307. I also added a test case to the NixOS test.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
