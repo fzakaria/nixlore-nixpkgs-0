@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "motheki" <motheki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.riscv64.buildPackages.bcrypt
-Date: Sun, 18 Jan 2026 03:35:39 +0000
-Message-ID: <480467.closed.1768707339@nixpkgs.nixlore.dev>
-In-Reply-To: <480467@nixpkgs.nixlore.dev>
-References: <480467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: 16.23.1 -> 16.28.0
+Date: Sun, 18 Jan 2026 03:43:56 +0000
+Message-ID: <480463.closed.1768707836@nixpkgs.nixlore.dev>
+In-Reply-To: <480463@nixpkgs.nixlore.dev>
+References: <480463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480467
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480463
+X-GitHub-Login: motheki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
