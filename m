@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobilizon: 5.2.0 -> 5.2.2
-Date: Sun, 18 Jan 2026 11:13:51 +0000
-Message-ID: <479172.c3765181025@nixpkgs.nixlore.dev>
-In-Reply-To: <479172@nixpkgs.nixlore.dev>
-References: <479172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: Enable tests
+Date: Sun, 18 Jan 2026 11:34:03 +0000
+Message-ID: <479398.merged.1768736043@nixpkgs.nixlore.dev>
+In-Reply-To: <479398@nixpkgs.nixlore.dev>
+References: <479398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479172#issuecomment-3765181025
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479398
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481282
+Merged into staging as 507c0a1164ffa93b7e1b77d793457bb3dabf6341.
