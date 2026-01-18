@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "catuhana" <catuhana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: notion 4.0.4
-Date: Sun, 18 Jan 2026 20:47:49 +0000
-Message-ID: <481398.c3765729425@nixpkgs.nixlore.dev>
-In-Reply-To: <481398@nixpkgs.nixlore.dev>
-References: <481398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp{,-headless}: fix `updateScript` shell script
+Date: Sun, 18 Jan 2026 20:48:08 +0000
+Message-ID: <481417.c3765729701@nixpkgs.nixlore.dev>
+In-Reply-To: <481417@nixpkgs.nixlore.dev>
+References: <481417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481398#issuecomment-3765729425
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481417#issuecomment-3765729701
+X-GitHub-Login: catuhana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably something to do with the GCC version. I haven't been paying attention, so I'm not aware of the (probably) trivial solution yet. I'll take a look when my system is available.
+I thought about that too. I guess it's an assumption that the last segment will always be `0` (and iirc, it is indeed `0` on every release so far). I don't think that should be the case, though.
