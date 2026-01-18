@@ -1,67 +1,67 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charles: fix desktop icons and mime integration
-Date: Sun, 18 Jan 2026 05:57:24 +0000
-Message-ID: <481233.patch.3a6f91205bee@nixpkgs.nixlore.dev>
-In-Reply-To: <481233@nixpkgs.nixlore.dev>
-References: <481233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mhabit: 1.22.6+133 -> 1.23.3+142
+Date: Sun, 18 Jan 2026 05:58:18 +0000
+Message-ID: <481195.c3764952661@nixpkgs.nixlore.dev>
+In-Reply-To: <481195@nixpkgs.nixlore.dev>
+References: <481195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481233/commits/3a6f91205beebf808da321d758af6e346700ece7
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481195#issuecomment-3764952661
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses icon and mimetype issues for different versions:
+## `nixpkgs-review` result
 
-- For Charles 5+:
-  - Update desktop entry to use 'charles-proxy5'.
-  - Install the upstream provided shared-mime-info XML. This correctly
-    maps mime types to the upstream icon names (e.g. charles-proxy5-har).
-- For Charles 4: Install the upstream provided shared-mime-info XML.
-- For Charles 3: Fix icon installation paths (upstream tarball has
-  non-standard layout). No mime icons are available for this version.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481195`
+Commit: [`70413040abc1642d1427635ae615abb208669e14`](https://github.com/NixOS/nixpkgs/commit/70413040abc1642d1427635ae615abb208669e14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70413040abc1642d1427635ae615abb208669e14..pull/481195/head))
+Merge: [`032d91ce7a1166ee0637eb6e94d7bf91beaa7df5`](https://github.com/NixOS/nixpkgs/commit/032d91ce7a1166ee0637eb6e94d7bf91beaa7df5)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/21106973059
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-481195-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/lh9i2ixy0hdzg98zb544rvd6v9yxlhh3-mhabit-1.23.3+142 \
+  /nix/store/az06qqf191qg62hz8kxn5s3qr8avh8hk-mhabit-1.23.3+142-debug \
+  /nix/store/1rjfki1zwd16x12d3j9b5rvf6xd19jzc-mhabit-1.23.3+142-pubcache
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-481195-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vk2q6hwmn9p3ssqykdcnfya2igr4qwky-mhabit-1.23.3+142 \
+  /nix/store/3y1izzbw0bkx5avlssx45n42dfazzw3h-mhabit-1.23.3+142-debug \
+  /nix/store/f61967x6invjfap0kaq7430xi60nkqjr-mhabit-1.23.3+142-pubcache
+```
 ---
- .../networking/charles/default.nix            | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
-index 20b7886b74d5..39d066451db5 100644
---- a/pkgs/applications/networking/charles/default.nix
-+++ b/pkgs/applications/networking/charles/default.nix
-@@ -31,7 +31,7 @@ let
-         desktopName = "Charles";
-         exec = "charles %F";
-         genericName = "Web Debugging Proxy";
--        icon = "charles-proxy";
-+        icon = "charles-proxy" + lib.optionalString (lib.versionAtLeast version "5.0") "5";
-         mimeTypes = [
-           "application/x-charles-savedsession"
-           "application/x-charles-savedsession+xml"
-@@ -73,8 +73,24 @@ let
-         mkdir -p $out/share/applications
-         ln -s ${desktopItem}/share/applications/* $out/share/applications/
- 
--        mkdir -p $out/share/icons
--        cp -r icon $out/share/icons/hicolor
-+        ${
-+          if lib.versionOlder version "4.0" then
-+            ''
-+              for size in 16 32 48 64 128 256 512; do
-+                install -Dm644 icon/charles_icon$size.png $out/share/icons/hicolor/''${size}x''${size}/apps/charles-proxy.png
-+              done
-+              install -Dm644 icon/charles_icon.svg $out/share/icons/hicolor/scalable/apps/charles-proxy.svg
-+            ''
-+          else
-+            ''
-+              mkdir -p $out/share/icons
-+              cp -r icon $out/share/icons/hicolor
-+              if [ -d "etc/mime" ]; then
-+                mkdir -p $out/share/mime/packages
-+                cp etc/mime/*.xml $out/share/mime/packages/
-+              fi
-+            ''
-+        }
- 
-         runHook postInstall
-       '';
+  :white_check_mark: 3 packages built:
+
+- mhabit
+- mhabit.debug
+- mhabit.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mhabit
+- mhabit.debug
+- mhabit.pubcache
