@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.62.1 -> 0.63.0
-Date: Sun, 18 Jan 2026 21:23:09 +0000
-Message-ID: <481431.patch.6eaf5d54c808@nixpkgs.nixlore.dev>
-In-Reply-To: <481431@nixpkgs.nixlore.dev>
-References: <481431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.19.3 -> 0.20.0
+Date: Sun, 18 Jan 2026 21:26:50 +0000
+Message-ID: <481426.c3765764837@nixpkgs.nixlore.dev>
+In-Reply-To: <481426@nixpkgs.nixlore.dev>
+References: <481426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481431/commits/6eaf5d54c808629ecdee358c1995fc5ba36c4c93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481426#issuecomment-3765764837
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index e8fd6bd593af..af0ed486b65e 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -68,16 +68,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.62.1";
-+  version = "0.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u5XzTUlGhOA++dgu0yrltQ6Cxkg+P7ghTRMvT0+2Dx4=";
-+    hash = "sha256-PNxwbqehDtBNKkoR5MtnmW49AYC+RdiXpImGGeO/TPg=";
-   };
- 
--  vendorHash = "sha256-FsSio0gn3BBMkmQ5lSzYBkK2iU13wJKo4yWIxojvQaM=";
-+  vendorHash = "sha256-iTfwu6CsYQYwyfCax2y/DbMFsnfGZE7TlWE/0Fokvy4=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481426`
+Commit: `c058b4b210d7c27c3c02691075bbb2eb96f96d92`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cook-cli
