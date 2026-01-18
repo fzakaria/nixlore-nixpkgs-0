@@ -1,15 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.40 -> 1.41
-Date: Sun, 18 Jan 2026 21:37:01 +0000
-Message-ID: <481355.c3765773467@nixpkgs.nixlore.dev>
-In-Reply-To: <481355@nixpkgs.nixlore.dev>
-References: <481355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.23 -> 1.1.25
+Date: Sun, 18 Jan 2026 21:38:31 +0000
+Message-ID: <481380.r3675785744@nixpkgs.nixlore.dev>
+In-Reply-To: <481380@nixpkgs.nixlore.dev>
+References: <481380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481355#issuecomment-3765773467
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481380#pullrequestreview-3675785744
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
