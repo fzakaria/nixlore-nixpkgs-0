@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixosTests.dwl: fix on aarch64-linux
-Date: Sun, 18 Jan 2026 03:08:47 +0000
-Message-ID: <481214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.dwl: fix on aarch64-linux
+Date: Sun, 18 Jan 2026 03:08:48 +0000
+Message-ID: <481214.patch.deb7171138ad@nixpkgs.nixlore.dev>
+In-Reply-To: <481214@nixpkgs.nixlore.dev>
+References: <481214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481214/commits/deb7171138ad053e1bdb7e1d2d68e563a1d83f3a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480110.
+e.g. https://hydra.nixos.org/build/318572543/nixlog/1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ee524f569d59ea0b6cec731b8b33abc9de0a3b70)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481214
-base-commit: 207da30b8b0aef0960e53a2fb3da78f3b6e89772
+ nixos/tests/dwl.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/tests/dwl.nix b/nixos/tests/dwl.nix
+index 6398ebeba5cf..b46c0f98ee97 100644
+--- a/nixos/tests/dwl.nix
++++ b/nixos/tests/dwl.nix
+@@ -23,6 +23,9 @@
+       services.displayManager.defaultSession = lib.mkForce "dwl";
+ 
+       programs.dwl.enable = true;
++
++      # Need to switch to a different GPU driver than the default one (-vga std) so that dwl works on aarch64-linux
++      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+     };
+ 
+   testScript = ''
