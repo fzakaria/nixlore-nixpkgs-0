@@ -1,26 +1,15 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrfeeder: Add standard-imghdr to ocrfeeder dependencies
-Date: Sun, 18 Jan 2026 13:50:40 +0000
-Message-ID: <480779.rc2702429136@nixpkgs.nixlore.dev>
-In-Reply-To: <480779.rc2702343936@nixpkgs.nixlore.dev>
-References: <480779@nixpkgs.nixlore.dev> <480779.rc2702343936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 146.0.1-1 -> 147.0-1
+Date: Sun, 18 Jan 2026 13:58:18 +0000
+Message-ID: <480744.merged.1768744698@nixpkgs.nixlore.dev>
+In-Reply-To: <480744@nixpkgs.nixlore.dev>
+References: <480744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480779#discussion_r2702429136
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480744
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/ocrfeeder/package.nix b/pkgs/by-name/oc/ocrfeeder/package.nix
-> @@ -55,9 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
->          reportlab
->          odfpy
->          pygobject3
-> +        standard-imghdr
->        ]
->      ))
->    ];
-> +
-
-its alright its just a single newline insertion, i don't think it'll matter much anyway
+Merged into release-25.11 as f424a67936d238bcdc13ec0c05e5002000f1b95f.
