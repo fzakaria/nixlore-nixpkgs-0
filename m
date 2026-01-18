@@ -1,19 +1,17 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dwm: init module
-Date: Sun, 18 Jan 2026 06:07:08 +0000
-Message-ID: <470575.r3675238873@nixpkgs.nixlore.dev>
-In-Reply-To: <470575@nixpkgs.nixlore.dev>
-References: <470575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-01-23 -> 0-unstable-2026-01-28
+Date: Sun, 18 Jan 2026 09:10:22 +0000
+Message-ID: <470608.r3675344492@nixpkgs.nixlore.dev>
+In-Reply-To: <470608@nixpkgs.nixlore.dev>
+References: <470608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470575#pullrequestreview-3675238873
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470608#pullrequestreview-3675344492
+X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Very non-exhaustive first pass, this is a lot to review...
-
-You should also add yourself into the `meta.maintainers` of the module, I'm not sure this would get maintained particularly well otherwise. The `dwm` package itself also currently has no maintainers, so you could consider becoming one as well.
+Reviewed-by: e-v-o-l-v-e <e-v-o-l-v-e@users.noreply.github.com>
