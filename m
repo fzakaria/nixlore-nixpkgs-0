@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tldextract: 5.3.0 -> 5.3.1
-Date: Sun, 18 Jan 2026 09:27:24 +0000
-Message-ID: <478528.c3765097820@nixpkgs.nixlore.dev>
-In-Reply-To: <478528@nixpkgs.nixlore.dev>
-References: <478528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] part-db: 1.14.5 -> 2.4.0
+Date: Sun, 18 Jan 2026 10:13:23 +0000
+Message-ID: <478418.c3765134322@nixpkgs.nixlore.dev>
+In-Reply-To: <478418@nixpkgs.nixlore.dev>
+References: <478418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478528#issuecomment-3765097820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478418#issuecomment-3765134322
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`faraday-agent-dispatcher` is already failing on `master`. `scrapy` -> https://github.com/NixOS/nixpkgs/pull/480177
+- Updated hashes after https://github.com/NixOS/nixpkgs/pull/475201 was merged
