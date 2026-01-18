@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gimp3: enable QOI format support
-Date: Sun, 18 Jan 2026 10:46:28 +0000
-Message-ID: <481279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimp3: enable QOI format support
+Date: Sun, 18 Jan 2026 10:46:29 +0000
+Message-ID: <481279.patch.9a039faf4b7c@nixpkgs.nixlore.dev>
+In-Reply-To: <481279@nixpkgs.nixlore.dev>
+References: <481279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481279/commits/9a039faf4b7c19b77d4a7f1fd900620ed1104a95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #451721.
+Since the 3.0 release GIMP supports the QOI format [1], however, it is
+only enabled if the qoi.h header is present during building.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+[1]: https://www.gimp.org/release-notes/gimp-3.0.html#improved-file-format-support
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit a6cf3654bc269db048e54cf31820e3cbfffa29a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481279
-base-commit: f2e79ad7eb68ffdfb4697d9a38ec3038acc23a48
+ pkgs/applications/graphics/gimp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index 66a79a253ccf..7f13314ab351 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -68,6 +68,7 @@
+   alsa-lib,
+   desktopToDarwinBundle,
+   fetchpatch,
++  qoi,
+ }:
+ 
+ let
+@@ -192,6 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib-networking
+     libmypaint
+     mypaint-brushes1
++    qoi
+ 
+     # New file dialogue crashes with “Icon 'image-missing' not present in theme Symbolic” without an icon theme.
+     adwaita-icon-theme
