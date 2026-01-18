@@ -1,25 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.raylib-python-cffi.tests: fix the eval
-Date: Sun, 18 Jan 2026 01:21:37 +0000
-Message-ID: <480960.rc2701909990@nixpkgs.nixlore.dev>
-In-Reply-To: <480960.rc2701848655@nixpkgs.nixlore.dev>
-References: <480960@nixpkgs.nixlore.dev> <480960.rc2701848655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolved: fix regressions after interface change
+Date: Sun, 18 Jan 2026 01:46:38 +0000
+Message-ID: <480872.r3675000128@nixpkgs.nixlore.dev>
+In-Reply-To: <480872@nixpkgs.nixlore.dev>
+References: <480872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480960#discussion_r2701909990
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480872#pullrequestreview-3675000128
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix b/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix
-> @@ -1,9 +1,9 @@
->  {
-> -  src,
->    raylib-python-cffi,
->    writers,
->  }:
->  let
-> +  src = raylib-python-cffi.src;
+Approved.
 
-The idea is not to nitpick on this, just to know if there is some notable behavior! I do prefer the `inherit` style too, but this will go when the opportunity comes. I prefer to challenge my perception, in case i could be wrong :)
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
