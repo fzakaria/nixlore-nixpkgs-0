@@ -1,35 +1,27 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Moodle: course access permissions not properly checked in course_output_fragment_course_overview
-Date: Sun, 18 Jan 2026 14:25:57 +0000
-Message-ID: <481327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: better test and tmpdir resolution
+Date: Sun, 18 Jan 2026 14:26:02 +0000
+Message-ID: <481321.rc2702461223@nixpkgs.nixlore.dev>
+In-Reply-To: <481321.patch.d152c92d2733@nixpkgs.nixlore.dev>
+References: <481321@nixpkgs.nixlore.dev> <481321.patch.d152c92d2733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481327
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481321#discussion_r2702461223
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-62393](https://nvd.nist.gov/vuln/detail/CVE-2025-62393)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0039)
+> diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
+> @@ -25,13 +27,37 @@ in
+> [...]
+> +        --header 'Authorization: {token}' \
+> +        --data '{{\"name\":\"testitem\",\"locationID\":\"{location_id}\"}}' \
+> +      ")
+> +      item_id = json.loads(item)["id"]
+> +      node.succeed(f"curl --request POST --fail 'http://localhost:${port}/api/v1/items/{item_id}/attachments' \
+> +        --header 'Authorization: {token}' \
+> +        --form 'file=test;type=text/plain;filename=test.txt' \
+> +        --form name=test.txt \
 
-## Description
-
-A flaw was found in the course overview output function where user access permissions were not fully enforced. This could allow unauthorized users to view information about courses they should not have access to, potentially exposing limited course details.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
-- CVSS version: 3.1
-- Attack vector (AV): NETWORK
-- Attack complexity (AC): LOW
-- Privileges required (PR): LOW
-- User interaction (UI): NONE
-- Scope (S): UNCHANGED
-- Confidentiality impact (C): LOW
-- Integrity impact (I): NONE
-- Availability impact (A): NONE
-
-Affected packages
-- `moodle` (5.0@nixos-25.05, 5.0.2@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/481327
+Doesn't this refer to a non-existing file? If so, I'd expect the test to fail, and presuming it doesn't, I'm afraid this doesn't actually verify that attachment upload succeeds.
