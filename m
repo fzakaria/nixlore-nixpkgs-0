@@ -1,25 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] kdePackages: enable macOS builds for KDE Connect and frameworks
-Date: Sun, 18 Jan 2026 18:19:14 +0000
-Message-ID: <481022.rc2702618132@nixpkgs.nixlore.dev>
-In-Reply-To: <481022.rc2702369196@nixpkgs.nixlore.dev>
-References: <481022@nixpkgs.nixlore.dev> <481022.rc2702369196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.26.1 -> 2.27.1
+Date: Sun, 18 Jan 2026 18:19:55 +0000
+Message-ID: <480794.merged.1768760395@nixpkgs.nixlore.dev>
+In-Reply-To: <480794@nixpkgs.nixlore.dev>
+References: <480794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481022#discussion_r2702618132
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480794
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
-> @@ -18,6 +19,10 @@ mkKdeDerivation {
->      (replaceVars ./hardcode-sshfs-path.patch {
->        sshfs = lib.getExe sshfs;
->      })
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Fixes macOS build by disabling incompatible D-Bus interfaces, plugins, and tests
-> +    ./darwin-compatibility.patch
-
-https://invent.kde.org/packaging/craft-blueprints-kde/-/tree/master/kde/applications/kdeconnect-kde
+Merged into master as 3fccbc8005512013661d4157e509c501d2efa68a.
