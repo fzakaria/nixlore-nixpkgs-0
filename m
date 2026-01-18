@@ -1,61 +1,55 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] {,python313Packages.}dtschema: 2025.08 -> 2025.12, modernize, enable tests
-Date: Sun, 18 Jan 2026 04:10:39 +0000
-Message-ID: <481221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python313Packages.dtschema: 2025.08 -> 2025.12
+Date: Sun, 18 Jan 2026 04:10:40 +0000
+Message-ID: <481221.patch.71bdc1e89402@nixpkgs.nixlore.dev>
+In-Reply-To: <481221@nixpkgs.nixlore.dev>
+References: <481221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481221/commits/71bdc1e8940231a61d35f75ab7bfb5e6bf21e4f7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- found this package using a `python3.override` while looking at #481065, and turned out it was no longer necessary because the issue was fixed upstream, and a new version was available (`2025.12`):
-  - https://github.com/devicetree-org/dt-schema/issues/109
-
-Applied a few other changes:
-- modernize the derivation to latest nixpkgs convention (`rec` -> `finalAttrs`, `build-system`/`dependencies`, `python.pkgs` -> `python3Packages`)
-- enable tests (there was a test suite after all)
-- remove broken on `lib.versionAtLeast jsonschema.version "4.18"` (i cannot test darwin)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/dtschema/default.nix            | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481221
-base-commit: a131cdd65f275f3052ebdf42539c3106d7a2cf69
+diff --git a/pkgs/development/python-modules/dtschema/default.nix b/pkgs/development/python-modules/dtschema/default.nix
+index eddcadc8dd56..56b28a5ac4f4 100644
+--- a/pkgs/development/python-modules/dtschema/default.nix
++++ b/pkgs/development/python-modules/dtschema/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dtschema";
+-  version = "2025.08";
++  version = "2025.12";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "devicetree-org";
+     repo = "dt-schema";
+     tag = "v${version}";
+-    sha256 = "sha256-SW2WAVB7ZSgKRjIyFdMqe8tRIuM97ZVBg4d0BJC6SBI=";
++    sha256 = "sha256-DCkZDI0/W/4IkMzaa769vKJxlSMWoEsLIdlyChYd+Mk=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
+@@ -46,13 +46,7 @@ buildPythonPackage rec {
+     ];
+     maintainers = with lib.maintainers; [ sorki ];
+ 
+-    broken = (
+-      # Library not loaded: @rpath/libfdt.1.dylib
+-      stdenv.hostPlatform.isDarwin
+-      ||
+-
+-        # see https://github.com/devicetree-org/dt-schema/issues/108
+-        lib.versionAtLeast jsonschema.version "4.18"
+-    );
++    # Library not loaded: @rpath/libfdt.1.dylib
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
