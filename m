@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.18.4 -> 6.18.5
-Date: Sun, 18 Jan 2026 18:48:53 +0000
-Message-ID: <480762.c3765599924@nixpkgs.nixlore.dev>
-In-Reply-To: <480762@nixpkgs.nixlore.dev>
-References: <480762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-cli: 0.5.1 -> 0.5.4
+Date: Sun, 18 Jan 2026 19:02:40 +0000
+Message-ID: <481045.c3765613051@nixpkgs.nixlore.dev>
+In-Reply-To: <481045@nixpkgs.nixlore.dev>
+References: <481045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480762#issuecomment-3765599924
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481045#issuecomment-3765613051
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-480762-to-release-25.11 origin/release-25.11
-cd .worktree/backport-480762-to-release-25.11
-git switch --create backport-480762-to-release-25.11
-git cherry-pick -x 6b3e3e666b12e9177ed515ae67ab25f0908449e7
-```
+There's v0.5.4 by now, shouldn't change too much. Will approve as soon as it's updated
