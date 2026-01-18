@@ -1,40 +1,24 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: 4.0.32 -> 4.0.33
-Date: Sun, 18 Jan 2026 11:23:55 +0000
-Message-ID: <481284.patch.df3c86e5ffb4@nixpkgs.nixlore.dev>
-In-Reply-To: <481284@nixpkgs.nixlore.dev>
-References: <481284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigsum: 0.13.1 -> 0.14.0
+Date: Sun, 18 Jan 2026 11:24:33 +0000
+Message-ID: <481270.c3765189360@nixpkgs.nixlore.dev>
+In-Reply-To: <481270@nixpkgs.nixlore.dev>
+References: <481270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481284/commits/df3c86e5ffb4dc5650580b719d1e903306c58074
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481270#issuecomment-3765189360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 7a00c9b90c72..9312c9a684f4 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -24,7 +24,7 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "rcu";
--  version = "4.0.32";
-+  version = "4.0.33";
- 
-   pyproject = false;
- 
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
-     let
-       src-tarball = requireFile {
-         name = "rcu-${version}-source.tar.gz";
--        hash = "sha256-0sJyCRDV76HUy78RBO27AgkXGroL217GNwHp8HMSKx8=";
-+        hash = "sha256-ezbG3qUfUyr9JEXyKTrULYCVm4hA4+nvcHPzJpdLaWY=";
-         url = "https://www.davisr.me/projects/rcu/";
-       };
-     in
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-481270-to-release-25.11 origin/release-25.11
+cd .worktree/backport-481270-to-release-25.11
+git switch --create backport-481270-to-release-25.11
+git cherry-pick -x c7c12c18d7adf514232f6adb7f460f4dfe021c90
+```
