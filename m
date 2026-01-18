@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-otp: 1.6.3 -> 1.7.0
-Date: Sun, 18 Jan 2026 17:01:29 +0000
-Message-ID: <479059.closed.1768755689@nixpkgs.nixlore.dev>
-In-Reply-To: <479059@nixpkgs.nixlore.dev>
-References: <479059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxsmm: ensure gcc15 compatibility
+Date: Sun, 18 Jan 2026 17:24:00 +0000
+Message-ID: <479357.r3675602700@nixpkgs.nixlore.dev>
+In-Reply-To: <479357@nixpkgs.nixlore.dev>
+References: <479357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479059
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479357#pullrequestreview-3675602700
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
