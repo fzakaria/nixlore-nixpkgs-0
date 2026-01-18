@@ -1,13 +1,13 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] nixos/sshguard: fix, various improvements, add nixos tests
-Date: Sun, 18 Jan 2026 11:23:44 +0000
-Message-ID: <453278.rc2702334327@nixpkgs.nixlore.dev>
-In-Reply-To: <453278.patch.043df2261195@nixpkgs.nixlore.dev>
-References: <453278@nixpkgs.nixlore.dev> <453278.patch.043df2261195@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 11:31:03 +0000
+Message-ID: <453278.rc2702338863@nixpkgs.nixlore.dev>
+In-Reply-To: <453278.rc2702334327@nixpkgs.nixlore.dev>
+References: <453278@nixpkgs.nixlore.dev> <453278.rc2702334327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278#discussion_r2702334327
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278#discussion_r2702338863
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStartPre =
 > +          lib.optionals config.networking.firewall.enable [
 
-It would be great to have this whole `ExecStartPre` to be only done if `config.networking.firewall.enable && config.networking.nftables.enable`. Else it throws iptables in the mix without any use.
+Latest commits does this.
 
-And writing this comment: Isn't `config.networking.firewall.enable` superfluous or could even be explicitly set by the module? Because if you don't have the firewall, there is no use in having sshguard running
+While I doubt anyone would use this without a firewall, it's technically possible to provide it a `BACKEND` that does something else, possibly interacting with external firewalls or similar. I'd rather just leave the `config.networking.firewall.enable` here for now.
