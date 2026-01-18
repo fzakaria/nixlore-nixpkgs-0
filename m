@@ -1,52 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.agate: migrate to finalAttrs
-Date: Sun, 18 Jan 2026 09:14:28 +0000
-Message-ID: <481264.patch.0a5dcfb9050d@nixpkgs.nixlore.dev>
-In-Reply-To: <481264@nixpkgs.nixlore.dev>
-References: <481264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.3.3 -> 1.3.5
+Date: Sun, 18 Jan 2026 09:16:09 +0000
+Message-ID: <481243.c3765089970@nixpkgs.nixlore.dev>
+In-Reply-To: <481243@nixpkgs.nixlore.dev>
+References: <481243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481264/commits/0a5dcfb9050d03b8dbd9a2fa3f62ffb25400a89c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481243#issuecomment-3765089970
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/agate/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
-index 6f1a714a7e3a..2f21eb0610a3 100644
---- a/pkgs/development/python-modules/agate/default.nix
-+++ b/pkgs/development/python-modules/agate/default.nix
-@@ -18,7 +18,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "agate";
-   version = "1.14.1";
-   pyproject = true;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "wireservice";
-     repo = "agate";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-REo26vSWFzWsvJzmqlc5A5xEYA2TebQFW6jFRIbH53I=";
-   };
- 
-@@ -59,8 +59,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python data analysis library that is optimized for humans instead of machines";
-     homepage = "https://github.com/wireservice/agate";
--    changelog = "https://github.com/wireservice/agate/blob/${version}/CHANGELOG.rst";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/wireservice/agate/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481243`
+Commit: [`1df3df3bb8244d91ba46049b408cb6dc07ca5494`](https://github.com/NixOS/nixpkgs/commit/1df3df3bb8244d91ba46049b408cb6dc07ca5494) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1df3df3bb8244d91ba46049b408cb6dc07ca5494..pull/481243/head))
+Merge: [`6c394c5383134d98707329623606d90b1b4ece26`](https://github.com/NixOS/nixpkgs/commit/6c394c5383134d98707329623606d90b1b4ece26)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21109134556
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
