@@ -1,15 +1,35 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moodle: password brute force risk when mobile/web services enabled
-Date: Sun, 18 Jan 2026 14:26:29 +0000
-Message-ID: <481329.closed.1768746389@nixpkgs.nixlore.dev>
-In-Reply-To: <481329@nixpkgs.nixlore.dev>
-References: <481329@nixpkgs.nixlore.dev>
+Subject: Moodle: possible to bypass mfa
+Date: Sun, 18 Jan 2026 14:26:35 +0000
+Message-ID: <481330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481329
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481330
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- [CVE-2025-62398](https://nvd.nist.gov/vuln/detail/CVE-2025-62398)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0042)
+
+## Description
+
+A serious authentication flaw allowed attackers with valid credentials to bypass multi-factor authentication under certain conditions, potentially compromising user accounts.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): LOW
+- Privileges required (PR): NONE
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): LOW
+- Integrity impact (I): NONE
+- Availability impact (A): NONE
+
+Affected packages
+- `moodle` (5.0@nixos-25.05, 5.0.2@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481330
