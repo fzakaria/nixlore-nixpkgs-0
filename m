@@ -1,15 +1,17 @@
-From: "korrat" <korrat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugstalker: 0.3.1 -> 0.4.1
-Date: Sun, 18 Jan 2026 08:26:43 +0000
-Message-ID: <476348.c3765052237@nixpkgs.nixlore.dev>
-In-Reply-To: <476348@nixpkgs.nixlore.dev>
-References: <476348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-enum: init at 0.9.2
+Date: Sun, 18 Jan 2026 08:52:44 +0000
+Message-ID: <476140.c3765071608@nixpkgs.nixlore.dev>
+In-Reply-To: <476140@nixpkgs.nixlore.dev>
+References: <476140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476348#issuecomment-3765052237
-X-GitHub-Login: korrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476140#issuecomment-3765071608
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this go straight to 0.4.0 now that it's available and we're still waiting on #470993?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6289
