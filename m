@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow configuring gmp when cross compiling
-Date: Sun, 18 Jan 2026 15:11:13 +0000
-Message-ID: <481162.c3765393290@nixpkgs.nixlore.dev>
-In-Reply-To: <481162@nixpkgs.nixlore.dev>
-References: <481162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] at-spi2-core: 2.58.2 -> 2.58.3
+Date: Sun, 18 Jan 2026 15:13:26 +0000
+Message-ID: <481300.merged.1768749206@nixpkgs.nixlore.dev>
+In-Reply-To: <481300@nixpkgs.nixlore.dev>
+References: <481300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481162#issuecomment-3765393290
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481300
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What problem are you attempting to solve here, exactly?
-
-Currently, cross-compilation usually fails unless `native-bignum` is used, except for `aarch64-multiplatform` for some reason.
+Merged into staging as 3a7a2e706df7e0a25fdfe7c1cd09b549a528c81b.
