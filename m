@@ -1,15 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magic-wormhole: 0.21.1 -> 0.22.0
-Date: Sun, 18 Jan 2026 18:11:03 +0000
-Message-ID: <476245.merged.1768759863@nixpkgs.nixlore.dev>
-In-Reply-To: <476245@nixpkgs.nixlore.dev>
-References: <476245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
+Date: Sun, 18 Jan 2026 19:20:03 +0000
+Message-ID: <476518.rc2702658837@nixpkgs.nixlore.dev>
+In-Reply-To: <476518.patch.6cda949dc25c@nixpkgs.nixlore.dev>
+References: <476518@nixpkgs.nixlore.dev> <476518.patch.6cda949dc25c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476245
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#discussion_r2702658837
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc3832fe45fa63ad8bb5b79d3c2b60ef4a0f81d.
+> diff --git a/pkgs/development/python-modules/supabase-auth/default.nix b/pkgs/development/python-modules/supabase-auth/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  pname = "supabase-auth";
+> +  version = "2.27.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "supabase";
+> +    repo = "supabase-py";
+> +    rev = "v${version}";
+
+
+```suggestion
+    tag = "v${version}";
+```
