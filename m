@@ -1,15 +1,17 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_xcodes_1.6.0_=E2=86=92_1.6.2?=
-Date: Thu, 08 Jan 2026 08:34:35 +0000
-Message-ID: <437853.closed.1767861275@nixpkgs.nixlore.dev>
-In-Reply-To: <437853@nixpkgs.nixlore.dev>
-References: <437853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: build Projucer and add projucerHook
+Date: Sun, 18 Jan 2026 13:39:23 +0000
+Message-ID: <438027.r3675484019@nixpkgs.nixlore.dev>
+In-Reply-To: <438027@nixpkgs.nixlore.dev>
+References: <438027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437853
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438027#pullrequestreview-3675484019
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
