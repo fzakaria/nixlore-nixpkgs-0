@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.selectel_selectel: 7.3.0 -> 7.4.1
-Date: Sun, 18 Jan 2026 00:18:24 +0000
-Message-ID: <481184.merged.1768695504@nixpkgs.nixlore.dev>
-In-Reply-To: <481184@nixpkgs.nixlore.dev>
-References: <481184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: update MEDIA_ROOT remediation docs
+Date: Sun, 18 Jan 2026 00:23:07 +0000
+Message-ID: <481134.rc2701886061@nixpkgs.nixlore.dev>
+In-Reply-To: <481134.patch.dafae86e9d93@nixpkgs.nixlore.dev>
+References: <481134@nixpkgs.nixlore.dev> <481134.patch.dafae86e9d93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481184
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481134#discussion_r2701886061
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 015d12a41685234fd4008cf2a54c526fb8109110.
+> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+
+The removed keys should be appended to the list of the new key that you want it to redirect to.
