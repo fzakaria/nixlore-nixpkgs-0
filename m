@@ -1,50 +1,69 @@
-From: "upidapi" <upidapi@users.noreply.github.com>
+From: "upidapi" <videw@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite, sqlite-analyzer: 3.51.1 -> 3.51.2
-Date: Sun, 18 Jan 2026 22:48:40 +0000
-Message-ID: <481458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite, sqlite-analyzer: 3.51.1 -> 3.51.2
+Date: Sun, 18 Jan 2026 22:48:41 +0000
+Message-ID: <481458.patch.d16806254a39@nixpkgs.nixlore.dev>
+In-Reply-To: <481458@nixpkgs.nixlore.dev>
+References: <481458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481458/commits/d16806254a395f2193ca29395d78f2e5bd81068e
 X-GitHub-Login: upidapi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://sqlite.org/releaselog/3_51_2.html
-
-Note: This is my first pr to nixpkgs,
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481458
-base-commit: a2a60770043dfc12f8926cccf40a3a0103742da6
+ pkgs/development/libraries/sqlite/default.nix | 10 +++++-----
+ pkgs/development/libraries/sqlite/tools.nix   |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 471c427cbd8c..ff46657680fd 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -27,17 +27,17 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite${lib.optionalString interactive "-interactive"}";
+-  version = "3.51.1";
++  version = "3.51.2";
+ 
+   # nixpkgs-update: no auto update
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+-    url = "https://sqlite.org/2025/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    hash = "sha256-TyRFzXBHlyTTKtAV7H/Tf7tvYTABO9S/vIDDK+tCt+A=";
++    url = "https://sqlite.org/2026/sqlite-autoconf-${archiveVersion version}.tar.gz";
++    hash = "sha256-+9ifhmsUA7tmoUMGVEAInddhAPIjgxTZInSggtTyt7s=";
+   };
+   docsrc = fetchurl {
+-    url = "https://sqlite.org/2025/sqlite-doc-${archiveVersion version}.zip";
+-    hash = "sha256-cygHoBzJ/K8ftBxw5Bam7dUVlXeI89Wud/7J2BtuIns=";
++    url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion version}.zip";
++    hash = "sha256-xuMNB8XpwSaQHFTY18kKnBo3B4JFUX8GCzxpxN5Dv10=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index 1669bbd25334..932366a1b595 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -19,14 +19,14 @@ let
+     }:
+     stdenv.mkDerivation rec {
+       inherit pname;
+-      version = "3.51.1";
++      version = "3.51.2";
+ 
+       # nixpkgs-update: no auto update
+       src =
+         assert version == sqlite.version;
+         fetchurl {
+-          url = "https://sqlite.org/2025/sqlite-src-${archiveVersion version}.zip";
+-          hash = "sha256-D452WsjqfDbPjqm//dXBA1ZPSopjXyFfn3g7M4oT2XE=";
++          url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
++          hash = "sha256-hREPdi1QeUFNmd1deRe8P/fgWHbmzL0T2ElqOBfyCCk=";
+         };
+ 
+       nativeBuildInputs = [ unzip ];
