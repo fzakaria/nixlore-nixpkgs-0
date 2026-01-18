@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.11.1 -> 4.11.2
-Date: Sun, 18 Jan 2026 21:22:23 +0000
-Message-ID: <481194.merged.1768771343@nixpkgs.nixlore.dev>
-In-Reply-To: <481194@nixpkgs.nixlore.dev>
-References: <481194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.filelock: 3.20.1 -> 3.20.3
+Date: Sun, 18 Jan 2026 21:22:38 +0000
+Message-ID: <481396.r3675779473@nixpkgs.nixlore.dev>
+In-Reply-To: <481396@nixpkgs.nixlore.dev>
+References: <481396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481396#pullrequestreview-3675779473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12d6fdd545179ee9a68a174d9d4aa68a55d5da15.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
