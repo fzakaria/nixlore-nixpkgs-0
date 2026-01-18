@@ -1,38 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.36.1 -> 2.36.3
-Date: Sun, 18 Jan 2026 23:31:58 +0000
-Message-ID: <481466.patch.07863d59e5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <481466@nixpkgs.nixlore.dev>
-References: <481466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
+Date: Sun, 18 Jan 2026 23:32:07 +0000
+Message-ID: <481464.rc2702856030@nixpkgs.nixlore.dev>
+In-Reply-To: <481464.rc2702852996@nixpkgs.nixlore.dev>
+References: <481464@nixpkgs.nixlore.dev> <481464.rc2702852996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481466/commits/07863d59e5a2a799de94c5c38e11667940a5e7c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#discussion_r2702856030
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index 51430f7950ac..6eae08183e49 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule rec {
-   pname = "bitrise";
--  version = "2.36.1";
-+  version = "2.36.3";
+> I think it was added there mistakenly and the author thought it was necessary?
+
+But it uses `wrapProgram` just like `wrapPython`... I also tried this diff:
+
+```diff
+diff --git i/pkgs/development/interpreters/lua-5/build-luarocks-package.nix w/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+index 736c9463521f..d207c56bec27 100644
+--- i/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
++++ w/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   lua,
+   wrapLua,
++  makeWrapper,
+   luarocks_bootstrap,
+   writeTextFile,
  
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${version}";
--    hash = "sha256-U5885dS5C+AOF7DbiALy42rVcvr+2T3yE6E1mXrC49Y=";
-+    hash = "sha256-0OwPRRr46JfAAjWyeP3n7pDaFN09U31Tq6cwGE7uKHI=";
-   };
+@@ -98,6 +99,7 @@ let
+         nativeBuildInputs = [
+           lua # for lua.h
+           wrapLua
++          makeWrapper
+           luarocks_bootstrap
+         ];
  
-   # many tests rely on writable $HOME/.bitrise and require network access
+diff --git i/pkgs/development/interpreters/lua-5/wrap-lua.nix w/pkgs/development/interpreters/lua-5/wrap-lua.nix
+index 1f074b04425d..a27cb52320d4 100644
+--- i/pkgs/development/interpreters/lua-5/wrap-lua.nix
++++ w/pkgs/development/interpreters/lua-5/wrap-lua.nix
+@@ -8,7 +8,6 @@
+ # imported as wrapLua in lua-packages.nix and passed to build-lua-derivation to be used as buildInput
+ makeSetupHook {
+   name = "wrap-lua-hook";
+-  propagatedBuildInputs = [ makeWrapper ];
+   substitutions.executable = lua.interpreter;
+   substitutions.lua = lua;
+ } ./wrap.sh
+diff --git i/pkgs/top-level/lua-packages.nix w/pkgs/top-level/lua-packages.nix
+index bc5b3bb649ae..e2a42938108b 100644
+--- i/pkgs/top-level/lua-packages.nix
++++ w/pkgs/top-level/lua-packages.nix
+@@ -65,9 +65,7 @@ rec {
+     ;
+ 
+   # wraps programs in $out/bin with valid LUA_PATH/LUA_CPATH
+-  wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix {
+-    inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
+-  };
++  wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix { };
+ 
+   luarocks_bootstrap = toLuaModule (callPackage ../development/tools/misc/luarocks/default.nix { });
+ 
+```
+
+And it fails to evaluate the attribute mentioned above with the same error.
