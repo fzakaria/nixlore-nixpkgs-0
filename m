@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl-language-server: bump to 68b4062 to fix build with Rust 1.89
-Date: Sun, 18 Jan 2026 15:52:45 +0000
-Message-ID: <455776.merged.1768751565@nixpkgs.nixlore.dev>
-In-Reply-To: <455776@nixpkgs.nixlore.dev>
-References: <455776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: add `ociArchive` parameter
+Date: Sun, 18 Jan 2026 18:14:08 +0000
+Message-ID: <456052.c3765565208@nixpkgs.nixlore.dev>
+In-Reply-To: <456052@nixpkgs.nixlore.dev>
+References: <456052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455776
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456052#issuecomment-3765565208
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 104fa92298d7bf3d9c4552df58a9b82954ef4bea.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6290
