@@ -1,15 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deno node:crypto doesn't finalize cipher
-Date: Sun, 18 Jan 2026 13:49:12 +0000
-Message-ID: <481000.closed.1768744152@nixpkgs.nixlore.dev>
-In-Reply-To: <481000@nixpkgs.nixlore.dev>
-References: <481000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocrfeeder: Add standard-imghdr to ocrfeeder dependencies
+Date: Sun, 18 Jan 2026 13:50:40 +0000
+Message-ID: <480779.rc2702429136@nixpkgs.nixlore.dev>
+In-Reply-To: <480779.rc2702343936@nixpkgs.nixlore.dev>
+References: <480779@nixpkgs.nixlore.dev> <480779.rc2702343936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481000
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480779#discussion_r2702429136
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/oc/ocrfeeder/package.nix b/pkgs/by-name/oc/ocrfeeder/package.nix
+> @@ -55,9 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          reportlab
+>          odfpy
+>          pygobject3
+> +        standard-imghdr
+>        ]
+>      ))
+>    ];
+> +
+
+its alright its just a single newline insertion, i don't think it'll matter much anyway
