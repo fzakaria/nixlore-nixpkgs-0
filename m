@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2026.1.1 -> 2026.1.2
-Date: Sun, 18 Jan 2026 15:30:46 +0000
-Message-ID: <481028.merged.1768750246@nixpkgs.nixlore.dev>
-In-Reply-To: <481028@nixpkgs.nixlore.dev>
-References: <481028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish{60,77}Packages: eval in ci
+Date: Sun, 18 Jan 2026 15:37:11 +0000
+Message-ID: <480834.merged.1768750631@nixpkgs.nixlore.dev>
+In-Reply-To: <480834@nixpkgs.nixlore.dev>
+References: <480834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481028
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480834
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf10851c5ef7ec4371865c5ee565812cbbd43265.
+Merged into master as f322d6c4a1c16e417236ee00b3246f3ecd5c5ceb.
