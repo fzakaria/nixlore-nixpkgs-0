@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps: 4.0.4 -> 4.0.5
-Date: Sun, 18 Jan 2026 21:14:58 +0000
-Message-ID: <479218.merged.1768770898@nixpkgs.nixlore.dev>
-In-Reply-To: <479218@nixpkgs.nixlore.dev>
-References: <479218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.70.2 -> 0.72.0
+Date: Sun, 18 Jan 2026 21:57:29 +0000
+Message-ID: <479231.c3765789415@nixpkgs.nixlore.dev>
+In-Reply-To: <479231@nixpkgs.nixlore.dev>
+References: <479231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479218
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479231#issuecomment-3765789415
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 233be9a3d42dd8b4055cf61ab089e701b070b21a.
+@NixOS/nixpkgs-merge-bot merge
