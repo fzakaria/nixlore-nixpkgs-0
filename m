@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Sun, 18 Jan 2026 00:31:30 +0000
-Message-ID: <481112.c3764528941@nixpkgs.nixlore.dev>
-In-Reply-To: <481112@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.psalm: 6.13.1 -> 6.14.3
+Date: Sun, 18 Jan 2026 00:36:49 +0000
+Message-ID: <481163.r3674940695@nixpkgs.nixlore.dev>
+In-Reply-To: <481163@nixpkgs.nixlore.dev>
+References: <481163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3764528941
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481163#pullrequestreview-3674940695
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to self: actually install some plugins on vscode
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
