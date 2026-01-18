@@ -1,32 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tarball: generate packages.json in nix
-Date: Fri, 16 Jan 2026 21:43:05 +0000
-Message-ID: <451424.c3761921015@nixpkgs.nixlore.dev>
-In-Reply-To: <451424@nixpkgs.nixlore.dev>
-References: <451424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiorwlock: fix build
+Date: Sun, 18 Jan 2026 03:09:30 +0000
+Message-ID: <451110.merged.1768705770@nixpkgs.nixlore.dev>
+In-Reply-To: <451110@nixpkgs.nixlore.dev>
+References: <451110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451424#issuecomment-3761921015
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451110
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice thanks; is that something I can produce locally as well?
-
-Yes, but you need to revert e19bb692c26cfe31bc38e24ea9787d300002f3c1, so that my script works.
-
-Then you just need to run `nix-instantiate --eval --raw --expr "import ./pkgs/top-level/packages-info.nix {}" > packages.json` to generate the metadata file, and then you can run a simple Python script like this to generate the list:
-
-```python
-import json
-
-with open('packages.json', 'r') as file:
-    data = json.load(file)
-
-packages = data['packages']
-
-for name ,package in packages.items():
-    if "pname" not in package.keys():
-        print(name)
-```
+Merged into master as 200bb94e15d2d96b5e78f59d8d62ea3f6854fb61.
