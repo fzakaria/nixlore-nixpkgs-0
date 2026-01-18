@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Sun, 18 Jan 2026 01:22:31 +0000
-Message-ID: <481112.closed.1768699351@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 01:22:32 +0000
+Message-ID: <481112.reopened.1768699352@nixpkgs.nixlore.dev>
 In-Reply-To: <481112@nixpkgs.nixlore.dev>
 References: <481112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
