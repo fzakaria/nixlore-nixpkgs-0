@@ -1,53 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] libglycin: Correct dependencies
-Date: Sun, 18 Jan 2026 17:57:23 +0000
-Message-ID: <481377.patch.98302542994b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] libglycin: Do not require /usr
+Date: Sun, 18 Jan 2026 17:57:24 +0000
+Message-ID: <481377.patch.67d6a2388bba@nixpkgs.nixlore.dev>
 In-Reply-To: <481377@nixpkgs.nixlore.dev>
 References: <481377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377/commits/98302542994bbe0ecc14828a42277b1654ef1744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377/commits/67d6a2388bba8f680ea7370fd70d933749b69240
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fontconfig is propagated by cairo propagated by gtk4 but it is a direct dependency of libglycin. Similarly with glib.
+When we try to run `glycin-loaders` tests in Nix build sandbox,
+they would fail because the build sandbox lacks `/usr`.
 
-Though the pkg-config `Requires` are overly broad – only glib is required by the headers. This should be addressed upstream.
+Let’s update our setup hook to patch the crate to have mounting `/usr` fail gracefully.
+
+This was proposed upstream and rejected:
+https://gitlab.gnome.org/GNOME/glycin/-/merge_requests/348
 ---
- pkgs/by-name/li/libglycin/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libglycin/patch-vendor-hook.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index d9aa9c5bb467..e585b4c3c916 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -12,8 +12,10 @@
-   rustPlatform,
-   vala,
-   gi-docgen,
-+  glib,
-   gobject-introspection,
-   glycin-loaders,
-+  fontconfig,
-   libseccomp,
-   lcms2,
-   gtk4,
-@@ -68,12 +70,16 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/li/libglycin/patch-vendor-hook.sh b/pkgs/by-name/li/libglycin/patch-vendor-hook.sh
+index 1ba389614f2e..9cc9f2b172e5 100644
+--- a/pkgs/by-name/li/libglycin/patch-vendor-hook.sh
++++ b/pkgs/by-name/li/libglycin/patch-vendor-hook.sh
+@@ -24,6 +24,11 @@ libglycinPatchVendorHook() {
+   fi
+   echo "patching glycin crate at '$glycinPath'"
  
-   buildInputs = [
-+    fontconfig
-     libseccomp
-     lcms2
-     gtk4
-   ];
++  # Allow use in non-FHS environments like tests in Nix build sandbox.
++  substituteInPlace "$glycinPath/src/sandbox.rs" \
++    --replace-fail '"--ro-bind",
++            "/usr",' '"--ro-bind-try", "/usr",'
++
+   substituteInPlace "$glycinPath/src/sandbox.rs" \
+     --replace-fail '"bwrap"' '"@bwrap@"'
  
-   propagatedBuildInputs = [
-+    glib
-+    # TODO: these should not be required by .pc file
-+    fontconfig
-     libseccomp
-     lcms2
-   ];
