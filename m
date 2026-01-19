@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] slskd: 0.24.0 -> 0.24.1
-Date: Mon, 19 Jan 2026 20:50:55 +0000
-Message-ID: <481754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slskd: 0.24.0 -> 0.24.1
+Date: Mon, 19 Jan 2026 20:50:56 +0000
+Message-ID: <481754.patch.733acbcf9038@nixpkgs.nixlore.dev>
+In-Reply-To: <481754@nixpkgs.nixlore.dev>
+References: <481754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481754/commits/733acbcf9038944962cfdceab9376f981cba8cb5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467094.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6e611fba014a5043b03b7ce69ca70e22a9e6bbdd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481754
-base-commit: a05b53860438d07d6c69656508e37f51a5e048c6
+ pkgs/by-name/sl/slskd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
+index f323e5260393..b8e15299c267 100644
+--- a/pkgs/by-name/sl/slskd/package.nix
++++ b/pkgs/by-name/sl/slskd/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildDotnetModule rec {
+   pname = "slskd";
+-  version = "0.24.0";
++  version = "0.24.1";
+ 
+   src = fetchFromGitHub {
+     owner = "slskd";
+     repo = "slskd";
+     tag = version;
+-    hash = "sha256-rxiSWIhzbe6yGgdAdQgo7JnKf8HLF/vHFkQkzIW15OU=";
++    hash = "sha256-rgD+akew2hs2nfz+X0pfVQbxeOdznFoWaUX3vX0G9uE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,7 +40,7 @@ buildDotnetModule rec {
+     name = "${pname}-${version}-npm-deps";
+     inherit src;
+     sourceRoot = "${src.name}/${npmRoot}";
+-    hash = "sha256-BqEOoqLpFO2Usbi3GgOmZtRxRqFvplAqtHMsWhcDfHI=";
++    hash = "sha256-VFWePzmE/mVd3wJuRSF+SeFR+0cgDfEScRbpZzDOKIw=";
+   };
+ 
+   projectFile = "slskd.sln";
