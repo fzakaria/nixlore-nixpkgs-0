@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hawkeye: 6.4.0 -> 6.4.1
-Date: Mon, 19 Jan 2026 09:49:33 +0000
-Message-ID: <481420.merged.1768816173@nixpkgs.nixlore.dev>
-In-Reply-To: <481420@nixpkgs.nixlore.dev>
-References: <481420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] treewide: remove superfluous pythonOlder "3.9"
+Date: Mon, 19 Jan 2026 10:01:05 +0000
+Message-ID: <481332.r3677265755@nixpkgs.nixlore.dev>
+In-Reply-To: <481332@nixpkgs.nixlore.dev>
+References: <481332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481420
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481332#pullrequestreview-3677265755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33957d4e5d70d0cbb795a8b4ca42490054183dc6.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
