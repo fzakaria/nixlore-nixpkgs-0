@@ -1,48 +1,38 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meilisearch: 1.32.2 -> 1.33.0
-Date: Mon, 19 Jan 2026 16:46:37 +0000
-Message-ID: <481690.patch.abd6033067be@nixpkgs.nixlore.dev>
-In-Reply-To: <481690@nixpkgs.nixlore.dev>
-References: <481690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] free42: 3.3.10 -> 3.3.11
+Date: Mon, 19 Jan 2026 16:48:47 +0000
+Message-ID: <481685.r3678973913@nixpkgs.nixlore.dev>
+In-Reply-To: <481685@nixpkgs.nixlore.dev>
+References: <481685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481690/commits/abd6033067bef404f7458e9fefdd9063059a80c4
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481685#pullrequestreview-3678973913
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/meilisearch/meilisearch/compare/v1.32.2...v1.33.0
-* changelog: https://github.com/meilisearch/meilisearch/releases/tag/v1.33.0
+Approved.
 
-Resolves: NixOS/nixpkgs#481683
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481685`
+Commit: `9e8dbc7af7eb43e755d17b6050332d5583827ae7`
+
 ---
- pkgs/by-name/me/meilisearch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
-index 3a1b810147eb..757aad01951b 100644
---- a/pkgs/by-name/me/meilisearch/package.nix
-+++ b/pkgs/by-name/me/meilisearch/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "meilisearch";
--  version = "1.32.2";
-+  version = "1.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-72AflpW0z1vpPEYsP07U9NJ84CEPhAbLo+tXxI8Qha4=";
-+    hash = "sha256-OC8JPG/UAgBm+l5bFG4A+4/3cqkUMbeBkqIG+rjiucY=";
-   };
- 
-   cargoBuildFlags = [ "--package=meilisearch" ];
- 
--  cargoHash = "sha256-UCQk76TB7gWFd0077RQ39IXGrGjc6hxhXJW0pBheADU=";
-+  cargoHash = "sha256-MwCbrPnWLipuSaJdtrm595e/geE/pb6Nw1vHL7l/XRU=";
- 
-   # Default features include mini dashboard which downloads something from the internet.
-   buildNoDefaultFeatures = true;
+  :white_check_mark: 1 package built:
+
+- free42
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- free42
+
+Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
