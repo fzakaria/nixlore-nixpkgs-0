@@ -1,15 +1,17 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.exllamav2: init at 0.3.2; python3Packages.exllamav3: init at 0.0.20
-Date: Mon, 19 Jan 2026 21:03:52 +0000
-Message-ID: <481121.c3770113826@nixpkgs.nixlore.dev>
-In-Reply-To: <481121@nixpkgs.nixlore.dev>
-References: <481121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.denoland.vscode-deno: 3.47.0 -> 3.48.0
+Date: Mon, 19 Jan 2026 21:04:37 +0000
+Message-ID: <481166.r3679614414@nixpkgs.nixlore.dev>
+In-Reply-To: <481166@nixpkgs.nixlore.dev>
+References: <481166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121#issuecomment-3770113826
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481166#pullrequestreview-3679614414
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched it to x86_64 only as, as far as i can tell the upstream project only test on those platforms, and i don't have any way of testing on those platforms.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
