@@ -1,46 +1,48 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/47] python3Packages.segno: remove superfluous pythonOlder
-Date: Mon, 19 Jan 2026 15:53:40 +0000
-Message-ID: <481668.patch.e55ede2a7f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/47] python3Packages.skytemple-ssb-debugger: remove superfluous pythonOlder
+Date: Mon, 19 Jan 2026 15:53:41 +0000
+Message-ID: <481668.patch.fc23686a5e20@nixpkgs.nixlore.dev>
 In-Reply-To: <481668@nixpkgs.nixlore.dev>
 References: <481668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/e55ede2a7f9547e7a58041308562395f67198cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/fc23686a5e20bd09ab1f0d3475715c3c9d76cd2b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/segno/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ .../python-modules/skytemple-ssb-debugger/default.nix        | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/segno/default.nix b/pkgs/development/python-modules/segno/default.nix
-index 58b621416aff..d88eb41203eb 100644
---- a/pkgs/development/python-modules/segno/default.nix
-+++ b/pkgs/development/python-modules/segno/default.nix
-@@ -2,14 +2,10 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   flit-core,
- 
--  # dependencies
+diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+index c840f7744058..469f9b1587aa 100644
+--- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
++++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+@@ -6,7 +6,6 @@
+   gobject-introspection,
+   gtk3,
+   gtksourceview4,
 -  importlib-metadata,
--
-   # tests
-   pytestCheckHook,
-   pypng,
-@@ -30,8 +26,6 @@ buildPythonPackage rec {
+   lib,
+   ndspy,
+   nest-asyncio,
+@@ -14,7 +13,6 @@
+   pycairo,
+   pygobject3,
+   pygtkspellcheck,
+-  pythonOlder,
+   range-typed-integers,
+   skytemple-files,
+   skytemple-icons,
+@@ -56,8 +54,7 @@ buildPythonPackage rec {
+     skytemple-files
+     skytemple-icons
+     skytemple-ssb-emulator
+-  ]
+-  ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
++  ];
  
-   nativeBuildInputs = [ flit-core ];
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
--
-   nativeCheckInputs = [
-     pytestCheckHook
-     pypng
+   doCheck = false; # requires Pokémon Mystery Dungeon ROM
+   pythonImportsCheck = [ "skytemple_ssb_debugger" ];
