@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mpegdash: 0.4.0 -> 0.4.1
-Date: Mon, 19 Jan 2026 16:27:38 +0000
-Message-ID: <481682.patch.94a2d924a387@nixpkgs.nixlore.dev>
-In-Reply-To: <481682@nixpkgs.nixlore.dev>
-References: <481682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.131 -> 0.8.132
+Date: Mon, 19 Jan 2026 16:28:20 +0000
+Message-ID: <481572.c3769217704@nixpkgs.nixlore.dev>
+In-Reply-To: <481572@nixpkgs.nixlore.dev>
+References: <481572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481682/commits/94a2d924a3875d2d194dfba666c8b35c6e8baedb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481572#issuecomment-3769217704
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mpegdash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mpegdash/default.nix b/pkgs/development/python-modules/mpegdash/default.nix
-index 3480c4dcafd8..956dd5287c7b 100644
---- a/pkgs/development/python-modules/mpegdash/default.nix
-+++ b/pkgs/development/python-modules/mpegdash/default.nix
-@@ -7,14 +7,14 @@
- }:
- buildPythonPackage rec {
-   pname = "mpegdash";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sangwonl";
-     repo = "python-mpegdash";
-     rev = version;
--    hash = "sha256-eKtJ+QzeoMog5X1r1ix9vrmGTi/9KzdJiu80vrTX14I=";
-+    hash = "sha256-WrsTxI6zdPCvzU4bW41kuPpR6B1DcDRUFDbAb9JZnK8=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481572`
+Commit: [`dafdc8ad5b99fd2d237326d01f57fe63257cd022`](https://github.com/NixOS/nixpkgs/commit/dafdc8ad5b99fd2d237326d01f57fe63257cd022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dafdc8ad5b99fd2d237326d01f57fe63257cd022..pull/481572/head))
+Merge: [`c1fddc015d7f6581dbc842def02a39efc0eb59c8`](https://github.com/NixOS/nixpkgs/commit/c1fddc015d7f6581dbc842def02a39efc0eb59c8)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/21143821923
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- xemu
+- xemu.debug
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- xemu
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- xemu
