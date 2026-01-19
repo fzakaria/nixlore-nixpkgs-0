@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.17.2 -> 3.18.0
-Date: Sat, 17 Jan 2026 18:03:41 +0000
-Message-ID: <460945.c3764167316@nixpkgs.nixlore.dev>
-In-Reply-To: <460945@nixpkgs.nixlore.dev>
-References: <460945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
+Date: Mon, 19 Jan 2026 11:39:12 +0000
+Message-ID: <460730.c3767898346@nixpkgs.nixlore.dev>
+In-Reply-To: <460730@nixpkgs.nixlore.dev>
+References: <460730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460945#issuecomment-3764167316
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730#issuecomment-3767898346
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481107
+@arunoruto is this PR good for you, or are there still things to fix?
