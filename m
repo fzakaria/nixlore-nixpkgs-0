@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-management: 0.61.0 -> 0.62.2
-Date: Sun, 18 Jan 2026 19:39:38 +0000
-Message-ID: <473435.closed.1768765178@nixpkgs.nixlore.dev>
-In-Reply-To: <473435@nixpkgs.nixlore.dev>
-References: <473435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.18.5 -> 1.18.6, wesnoth-devel: 1.19.18 -> 1.19.19
+Date: Mon, 19 Jan 2026 14:55:48 +0000
+Message-ID: <473504.r3678480806@nixpkgs.nixlore.dev>
+In-Reply-To: <473504@nixpkgs.nixlore.dev>
+References: <473504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473435
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473504#pullrequestreview-3678480806
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
