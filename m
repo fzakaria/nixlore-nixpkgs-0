@@ -1,35 +1,42 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] nixos/alertmanager: replace systemd `preStart` with `ExecStartPre`
-Date: Mon, 19 Jan 2026 14:25:49 +0000
-Message-ID: <481641.patch.1ce84888a705@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] nixos/openvpn: replace systemd `script` with `ExecStart`
+Date: Mon, 19 Jan 2026 14:25:50 +0000
+Message-ID: <481641.patch.fbb27a1746b5@nixpkgs.nixlore.dev>
 In-Reply-To: <481641@nixpkgs.nixlore.dev>
 References: <481641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/1ce84888a705c2370aa91b356058323743eaea03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/fbb27a1746b5cb5801b395c8921243c542557ea4
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/monitoring/prometheus/alertmanager.nix  | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ nixos/modules/services/networking/openvpn.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-index 078abf9a1ff9..f38220866159 100644
---- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-+++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-@@ -200,11 +200,8 @@ in
-         wantedBy = [ "multi-user.target" ];
-         wants = [ "network-online.target" ];
-         after = [ "network-online.target" ];
--        preStart = ''
--          ${lib.getBin pkgs.envsubst}/bin/envsubst -o "/tmp/alert-manager-substituted.yaml" \
--                                                   -i "${alertmanagerYml}"
--        '';
-         serviceConfig = {
-+          ExecStartPre = "${lib.getBin pkgs.envsubst}/bin/envsubst -i '${alertmanagerYml}' -o '/tmp/alert-manager-substituted.yaml'";
-           ExecStart =
-             "${cfg.package}/bin/alertmanager"
-             + lib.optionalString (lib.length cmdlineArgs != 0) (
+diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+index cea5b180a353..0351d81d5559 100644
+--- a/nixos/modules/services/networking/openvpn.nix
++++ b/nixos/modules/services/networking/openvpn.nix
+@@ -83,11 +83,14 @@ let
+   restartService = optionalAttrs cfg.restartAfterSleep {
+     openvpn-restart = {
+       wantedBy = [ "sleep.target" ];
+-      script =
+-        let
+-          unitNames = map (n: "openvpn-${n}.service") (builtins.attrNames cfg.servers);
+-        in
+-        "systemctl try-restart ${lib.escapeShellArgs unitNames}";
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart =
++          let
++            unitNames = map (n: "openvpn-${n}.service") (builtins.attrNames cfg.servers);
++          in
++          "systemctl try-restart ${lib.escapeShellArgs unitNames}";
++      };
+       description = "Restart system OpenVPN connections when returning from sleep";
+     };
+   };
