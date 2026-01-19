@@ -1,27 +1,34 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: force 90 days expiration
-Date: Mon, 19 Jan 2026 16:48:26 +0000
-Message-ID: <481094.rc2705517035@nixpkgs.nixlore.dev>
-In-Reply-To: <481094.patch.5bf1a6f4c979@nixpkgs.nixlore.dev>
-References: <481094@nixpkgs.nixlore.dev> <481094.patch.5bf1a6f4c979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.2.2 -> 8.3.0
+Date: Mon, 19 Jan 2026 16:51:12 +0000
+Message-ID: <481451.c3769341409@nixpkgs.nixlore.dev>
+In-Reply-To: <481451@nixpkgs.nixlore.dev>
+References: <481451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481094#discussion_r2705517035
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481451#issuecomment-3769341409
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/force-90-days-expiration.patch b/pkgs/by-name/si/signal-desktop/force-90-days-expiration.patch
-> @@ -0,0 +1,28 @@
-> [...]
-> +--- a/ts/scripts/get-expire-time.node.ts
-> ++++ b/ts/scripts/get-expire-time.node.ts
-> +@@ -18,7 +18,7 @@ const buildCreation = unixTimestamp * 1000;
-> + 
-> + // NB: Build expirations are also determined via users' auto-update settings; see
-> + // getExpirationTimestamp
-> +-const validDuration = isNotUpdatable(version) ? DAY * 30 : DAY * 90;
-> ++const validDuration = DAY * 90;
+## `nixpkgs-review` result
 
-The build version doesn't have `adhoc` at the end, so is this part of the patch really necessary? (`isNotUpdatable` [checks for `adhoc`](https://github.com/signalapp/Signal-Desktop/blob/5528cd37c04286c290b66d9000adbfc0bfa7ba2c/ts/util/version.std.ts#L28-L31).)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481451 -p nzbhydra2 -p nixosTests.nzbhydra2`
+Commit: [`49e968c900e35edaaa6c889edf10f5393b452740`](https://github.com/NixOS/nixpkgs/commit/49e968c900e35edaaa6c889edf10f5393b452740) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49e968c900e35edaaa6c889edf10f5393b452740..pull/481451/head))
+Merge: [`48c654561e8d83dd60e963b6439ef87a0cb8d1e7`](https://github.com/NixOS/nixpkgs/commit/48c654561e8d83dd60e963b6439ef87a0cb8d1e7)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/21145272927
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbhydra2
+
+  :white_check_mark: 1 package built:
+
+- nzbhydra2
