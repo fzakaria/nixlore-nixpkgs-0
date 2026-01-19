@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 9.3.14 -> 9.3.15
-Date: Mon, 19 Jan 2026 21:03:50 +0000
-Message-ID: <481160.r3679613162@nixpkgs.nixlore.dev>
-In-Reply-To: <481160@nixpkgs.nixlore.dev>
-References: <481160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.exllamav2: init at 0.3.2; python3Packages.exllamav3: init at 0.0.20
+Date: Mon, 19 Jan 2026 21:03:52 +0000
+Message-ID: <481121.c3770113826@nixpkgs.nixlore.dev>
+In-Reply-To: <481121@nixpkgs.nixlore.dev>
+References: <481121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481160#pullrequestreview-3679613162
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121#issuecomment-3770113826
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Switched it to x86_64 only as, as far as i can tell the upstream project only test on those platforms, and i don't have any way of testing on those platforms.
