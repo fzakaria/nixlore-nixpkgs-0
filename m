@@ -1,30 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speed-dreams: add darwin support
-Date: Mon, 19 Jan 2026 05:08:54 +0000
-Message-ID: <481532.c3766427858@nixpkgs.nixlore.dev>
-In-Reply-To: <481532@nixpkgs.nixlore.dev>
-References: <481532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [25.11] siyuan: 3.4.0 -> 3.5.4-dev2, fixes CVE-2026-23645
+Date: Mon, 19 Jan 2026 05:09:09 +0000
+Message-ID: <481359.merged.1768799349@nixpkgs.nixlore.dev>
+In-Reply-To: <481359@nixpkgs.nixlore.dev>
+References: <481359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481532#issuecomment-3766427858
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481359
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481532`
-Commit: `1ebc85ebe406c6a80f0d67db1a72b522ce3314b1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- crrcsim
-- plib
-- simgear
-- speed-dreams
+Merged into release-25.11 as dda90872d8783e08c56a2de92e596c2fb77c29c9.
