@@ -1,15 +1,24 @@
-From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phantom: init at 0-unstable-2025-12-22
-Date: Mon, 19 Jan 2026 15:45:54 +0000
-Message-ID: <481660.c3768980467@nixpkgs.nixlore.dev>
-In-Reply-To: <481660@nixpkgs.nixlore.dev>
-References: <481660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] discourse.plugins.discourse-events: init at 83a6ee2c
+Date: Mon, 19 Jan 2026 15:46:35 +0000
+Message-ID: <481665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481660#issuecomment-3768980467
-X-GitHub-Login: Reylak-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i forgot to test binaries and i realized that there are some problems, i will re open de PR when i fix them
+Bot-based backport to `release-25.11`, triggered by a label in #479351.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481665
+base-commit: 941f81d6417c1dc5462a36f10179f5f057f6b023
