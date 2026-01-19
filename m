@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sebastian-zm" <sebastian-zm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Sun, 18 Jan 2026 18:14:01 +0000
-Message-ID: <458881.r3675628065@nixpkgs.nixlore.dev>
-In-Reply-To: <458881@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev>
+Subject: Re: mysql84: @FIND_PROC Empty so mysqld_safe is invalid
+Date: Mon, 19 Jan 2026 09:23:45 +0000
+Message-ID: <458812.c3767295950@nixpkgs.nixlore.dev>
+In-Reply-To: <458812@nixpkgs.nixlore.dev>
+References: <458812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#pullrequestreview-3675628065
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458812#issuecomment-3767295950
+X-GitHub-Login: sebastian-zm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea!
+Duplicate of another issue, sorry
