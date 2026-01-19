@@ -1,30 +1,15 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.3.221 -> 8.4.6
-Date: Mon, 19 Jan 2026 10:42:35 +0000
-Message-ID: <481449.c3767655711@nixpkgs.nixlore.dev>
-In-Reply-To: <481449@nixpkgs.nixlore.dev>
-References: <481449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecs-cli: remove
+Date: Mon, 19 Jan 2026 10:43:51 +0000
+Message-ID: <481480.merged.1768819431@nixpkgs.nixlore.dev>
+In-Reply-To: <481480@nixpkgs.nixlore.dev>
+References: <481480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481449#issuecomment-3767655711
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481449`
-Commit: `77ed1de0b75716f43518586e5142f566b9a91fa1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- python314Packages.ultralytics
-- python314Packages.ultralytics.dist
+Merged into master as c41ff77d2901c04409129916e9a36a2929eeb2d2.
