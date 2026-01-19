@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroterm: 1.0.9 -> 1.0.10
-Date: Mon, 19 Jan 2026 21:02:33 +0000
-Message-ID: <480928.merged.1768856553@nixpkgs.nixlore.dev>
-In-Reply-To: <480928@nixpkgs.nixlore.dev>
-References: <480928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.106 -> 2.0.108
+Date: Mon, 19 Jan 2026 21:05:51 +0000
+Message-ID: <480851.merged.1768856751@nixpkgs.nixlore.dev>
+In-Reply-To: <480851@nixpkgs.nixlore.dev>
+References: <480851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480851
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaf424416cc9bc728cd99801992b9623498022d8.
+Merged into master as 88c045ae103209d2d5d3fe9a8699d92622ed3426.
