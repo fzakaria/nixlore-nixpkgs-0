@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aristotle: init at 2.1.0
-Date: Mon, 19 Jan 2026 12:50:31 +0000
-Message-ID: <479492.rc2704652683@nixpkgs.nixlore.dev>
-In-Reply-To: <479492.patch.527541eae0f1@nixpkgs.nixlore.dev>
-References: <479492@nixpkgs.nixlore.dev> <479492.patch.527541eae0f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Mon, 19 Jan 2026 12:55:37 +0000
+Message-ID: <479368.rc2704670690@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.rc2702067863@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.rc2702067863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479492#discussion_r2704652683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2704670690
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aristotlelib/default.nix b/pkgs/development/python-modules/aristotlelib/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
+> @@ -0,0 +1,248 @@
 > [...]
-> +}:
 > +
-> +buildPythonPackage rec {
-> +  pname = "aristotlelib";
-> +  version = "0.6.0";
-> +  pyproject = true;
+> +        update "x86_64-linux" \
+> +          "$(launcherJq '.download_url.linux.amd64.sha256')" \
+> +          "$(launcherJq '.download_url.linux.amd64.url')"
 > +
-> +  src = fetchPypi {
+> +        update "aarch64-darwin" \
+> +          "$(launcherJq '.download_url.darwin.arm64.sha256')" \
+> +          "$(launcherJq '.download_url.darwin.arm64.url')"
 
-Can we fetch from the real source? Maybe those contain the tests, too?
+> > We could also use substitution and use something like %nixpkgs% and then substitute it with "${../../../../..}".
+> > Also instead of --keep NIX_PATH we could pass -I %nixpkgs% as well to make the script more reproducible.
+
+I think simply adding a nix-shell to the top of the file `-I nixpkgs=./.` should be enough.
+
+Example:
+`#! nix-shell -I nixpkgs=./.`
