@@ -1,15 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {workflows/eval,ci/github-script}: check for mass and NixOS test rebuilds targeting master/release-* branches
-Date: Mon, 19 Jan 2026 20:20:24 +0000
-Message-ID: <481205.c3769994887@nixpkgs.nixlore.dev>
-In-Reply-To: <481205@nixpkgs.nixlore.dev>
-References: <481205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgt-calc: 1.13.0 -> 1.14.0
+Date: Mon, 19 Jan 2026 20:21:34 +0000
+Message-ID: <481386.r3679492121@nixpkgs.nixlore.dev>
+In-Reply-To: <481386@nixpkgs.nixlore.dev>
+References: <481386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481205#issuecomment-3769994887
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481386#pullrequestreview-3679492121
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 can you look at the bot failures in the actions log?
+Approved.
+
+Have force pushed the last nitpick.
+
+Thank you!
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
