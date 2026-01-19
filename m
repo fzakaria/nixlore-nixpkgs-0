@@ -1,30 +1,17 @@
-From: "zzbaron" <zzbarona@gmail.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] akonadi: set MYSQLD_EXECUTABLE in extraCmakeFlags for mysql backend
-Date: Mon, 19 Jan 2026 07:39:04 +0000
-Message-ID: <481566.patch.998403fdd75d@nixpkgs.nixlore.dev>
-In-Reply-To: <481566@nixpkgs.nixlore.dev>
-References: <481566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] which: fix musl build
+Date: Mon, 19 Jan 2026 07:40:17 +0000
+Message-ID: <481556.c3766900570@nixpkgs.nixlore.dev>
+In-Reply-To: <481556@nixpkgs.nixlore.dev>
+References: <481556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481566/commits/998403fdd75d2714c3a5a4c561aacb8afd0070ab
-X-GitHub-Login: ZZBaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481556#issuecomment-3766900570
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/gear/akonadi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+oh, cool, those extremely confusing github actions failures are because staging already carries this patch.
 
-diff --git a/pkgs/kde/gear/akonadi/default.nix b/pkgs/kde/gear/akonadi/default.nix
-index 1b84ee1212f0..a6a162b23bb1 100644
---- a/pkgs/kde/gear/akonadi/default.nix
-+++ b/pkgs/kde/gear/akonadi/default.nix
-@@ -31,6 +31,7 @@ mkKdeDerivation {
-   ]
-   ++ lib.optionals (backend == "mysql") [
-     "-DMYSQLD_SCRIPTS_PATH=${lib.getBin mariadb}/bin"
-+    "-DMYSQLD_EXECUTABLE=${lib.getBin mariadb}/bin/mariadbd"
-   ]
-   ++ lib.optionals (backend == "postgres") [
-     "-DPOSTGRES_PATH=${lib.getBin libpq}/bin"
+screw this bullshit `staging` idiom, seriously. no, _actually_,  _we should not have a staging branch_. if rebuilds are a concern, we can populate the cache from each PR _before_ merging it. we can probably build that into the merge queue even.
