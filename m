@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 7767 -> 7772
-Date: Mon, 19 Jan 2026 21:08:16 +0000
-Message-ID: <481745.c3770123530@nixpkgs.nixlore.dev>
-In-Reply-To: <481745@nixpkgs.nixlore.dev>
-References: <481745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: add `fonts` to the wrapper
+Date: Mon, 19 Jan 2026 21:08:40 +0000
+Message-ID: <481751.c3770124431@nixpkgs.nixlore.dev>
+In-Reply-To: <481751@nixpkgs.nixlore.dev>
+References: <481751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481745#issuecomment-3770123530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481751#issuecomment-3770124431
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yuannan is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Personally I do not agree with this change. In the same reason that you don't add shared libraries to a GCC wrapper. Dependencies should be driven by the package builder, not the compiler.
