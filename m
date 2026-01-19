@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 7.29.0 -> 7.30.0
-Date: Mon, 19 Jan 2026 22:13:11 +0000
-Message-ID: <481607.merged.1768860791@nixpkgs.nixlore.dev>
-In-Reply-To: <481607@nixpkgs.nixlore.dev>
-References: <481607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: 1.18.2 -> 1.18.4
+Date: Mon, 19 Jan 2026 22:13:30 +0000
+Message-ID: <481608.merged.1768860810@nixpkgs.nixlore.dev>
+In-Reply-To: <481608@nixpkgs.nixlore.dev>
+References: <481608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481608
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f141f934c744c9ab8d41c283c7c597efdee0e4a.
+Merged into master as cbc7ac630b9665313c25ac9cf5fc2559f30d89c7.
