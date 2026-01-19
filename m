@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.32.15 -> 2.33.2
-Date: Mon, 19 Jan 2026 19:29:56 +0000
-Message-ID: <481436.merged.1768850996@nixpkgs.nixlore.dev>
-In-Reply-To: <481436@nixpkgs.nixlore.dev>
-References: <481436@nixpkgs.nixlore.dev>
+Subject: Re: Gradle's failure to disable repositories failing to answer can expose builds to malicious artifacts
+Date: Mon, 19 Jan 2026 19:36:49 +0000
+Message-ID: <481067.c3769835090@nixpkgs.nixlore.dev>
+In-Reply-To: <481067@nixpkgs.nixlore.dev>
+References: <481067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481436
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481067#issuecomment-3769835090
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6865b8e86fe815d9b6b29fc6a540cdb47b322d55.
+> Also it doesn't look like they are going to ship a fix for the 7.x line which begs the question whether we should stop supporting that version.
+
+gradle_7 is marked knownVulnerabilities already. The project to remove gradle_7 is tracked at https://github.com/NixOS/nixpkgs/issues/358845.
