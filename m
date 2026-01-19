@@ -1,48 +1,17 @@
 From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iwe: 0.0.59 -> 0.0.60
-Date: Mon, 19 Jan 2026 17:34:40 +0000
-Message-ID: <481649.c3769496181@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jan 2026 17:35:32 +0000
+Message-ID: <481649.r3679106456@nixpkgs.nixlore.dev>
 In-Reply-To: <481649@nixpkgs.nixlore.dev>
 References: <481649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481649#issuecomment-3769496181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481649#pullrequestreview-3679106456
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481649`
-Commit: `2b092d69a1c6e026a229b33e0a472aedc0dc886a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iwe
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iwe
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- iwe
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- iwe
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
