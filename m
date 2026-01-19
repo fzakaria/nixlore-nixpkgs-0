@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-qt: 5.8.2 -> 5.9.0
-Date: Mon, 19 Jan 2026 16:37:01 +0000
-Message-ID: <481687.patch.1f2d2bf1c0cb@nixpkgs.nixlore.dev>
-In-Reply-To: <481687@nixpkgs.nixlore.dev>
-References: <481687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_17: 17.7.12 -> 17.7.14
+Date: Mon, 19 Jan 2026 16:37:15 +0000
+Message-ID: <481662.c3769263647@nixpkgs.nixlore.dev>
+In-Reply-To: <481662@nixpkgs.nixlore.dev>
+References: <481662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481687/commits/1f2d2bf1c0cbab64a1cec57eaa2c66869632cbfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481662#issuecomment-3769263647
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qa/qalculate-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qa/qalculate-qt/package.nix b/pkgs/by-name/qa/qalculate-qt/package.nix
-index 9e2c4b24d028..0623687cdc73 100644
---- a/pkgs/by-name/qa/qalculate-qt/package.nix
-+++ b/pkgs/by-name/qa/qalculate-qt/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qalculate-qt";
--  version = "5.8.2";
-+  version = "5.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-qt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+5LEXc5B2Kt5UifIV2owSsp7Yd412gppMeHs2YLdGYg=";
-+    hash = "sha256-/8Ipz+K0IEuZwvjNlvI01kGqxHOAQ8Il+XW2QYXQH8A=";
-   };
- 
-   nativeBuildInputs = with qt6; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481662`
+Commit: [`22c185e62b79ac7f0ba5f9f64256f417be11c999`](https://github.com/NixOS/nixpkgs/commit/22c185e62b79ac7f0ba5f9f64256f417be11c999) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22c185e62b79ac7f0ba5f9f64256f417be11c999..pull/481662/head))
+Merge: [`8ddfe1775c5982629cafd7cd09112bb8c48f40cb`](https://github.com/NixOS/nixpkgs/commit/8ddfe1775c5982629cafd7cd09112bb8c48f40cb)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/21143404111
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teleport_17
+- teleport_17.client
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- teleport_17
+- teleport_17.client
