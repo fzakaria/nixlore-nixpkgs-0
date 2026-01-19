@@ -1,24 +1,35 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
-Date: Mon, 19 Jan 2026 21:59:34 +0000
-Message-ID: <481775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 19 Jan 2026 21:59:35 +0000
+Message-ID: <481775.patch.396e651dd120@nixpkgs.nixlore.dev>
+In-Reply-To: <481775@nixpkgs.nixlore.dev>
+References: <481775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481775/commits/396e651dd120356f87976b0a322254c8d0382605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481737.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 645b9ff75891c3458f32bbcf085848aa1368db84)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481775
-base-commit: 2a9dda57d846565a9fc187177cdd48136578a6e2
+ maintainers/github-teams.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 6e5336baf9cb..67944d8d3125 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -426,10 +426,10 @@
+     "maintainers": {
+       "Mic92": 96200,
+       "kalbasit": 87115,
++      "katexochen": 49727155,
+       "zowoq": 59103226
+     },
+     "members": {
+-      "katexochen": 49727155,
+       "mfrw": 4929861,
+       "qbit": 68368
+     },
