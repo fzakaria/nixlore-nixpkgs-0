@@ -1,42 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.exllamav2: init at 0.3.2; python3Packages.exllamav3: init at 0.0.20
-Date: Mon, 19 Jan 2026 09:29:03 +0000
-Message-ID: <481121.rc2703939750@nixpkgs.nixlore.dev>
-In-Reply-To: <481121.patch.75b6cf208226@nixpkgs.nixlore.dev>
-References: <481121@nixpkgs.nixlore.dev> <481121.patch.75b6cf208226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hawkeye: 6.4.0 -> 6.4.1
+Date: Mon, 19 Jan 2026 09:41:37 +0000
+Message-ID: <481420.c3767378158@nixpkgs.nixlore.dev>
+In-Reply-To: <481420@nixpkgs.nixlore.dev>
+References: <481420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121#discussion_r2703939750
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481420#issuecomment-3767378158
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +        cuda_cudart # cuda_runtime.h
-> +        cuda_nvcc
-> +      ];
-> +    };
-> +    TORCH_CUDA_ARCH_LIST = "8.9+PTX;8.9"; # exl3 requires sm_80 or higher
-> +  };
-> +
-> +  pythonImportsCheck = [ "exllamav3" ];
+@matthiasbeyer wants to merge this PR.
 
-```suggestion
-  pythonImportsCheck = [ "exllamav3" ];
-  
-  nativeCheckInputs = [
-    pytestCheckHook
-  ];
-```
-Do these packages have tests? If so, please run them.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-Otherwise, explicitly disable them and indicate the reason:
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Example:
-```nix
-# No tests
-doCheck = false;
-```
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
