@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
-Date: Wed, 31 Dec 2025 20:14:42 +0000
-Message-ID: <427876.c3702844465@nixpkgs.nixlore.dev>
-In-Reply-To: <427876@nixpkgs.nixlore.dev>
-References: <427876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
+Date: Mon, 19 Jan 2026 17:57:19 +0000
+Message-ID: <427845.c3769560377@nixpkgs.nixlore.dev>
+In-Reply-To: <427845@nixpkgs.nixlore.dev>
+References: <427845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#issuecomment-3702844465
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#issuecomment-3769560377
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been meaning to upstream my module for over a year now ^^'
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/security-advisory-sqlite-database-externally-accessible-with-the-default-settings-of-tandoor-recipes-module-cve-2026-23838/74488/1
