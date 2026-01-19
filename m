@@ -1,42 +1,24 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-nextest: skip unstable versions in updateScript
-Date: Mon, 19 Jan 2026 18:17:45 +0000
-Message-ID: <481722.patch.e2d30688e4ba@nixpkgs.nixlore.dev>
-In-Reply-To: <481722@nixpkgs.nixlore.dev>
-References: <481722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] jabref: update deps.json
+Date: Mon, 19 Jan 2026 18:17:54 +0000
+Message-ID: <481723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481722/commits/e2d30688e4ba5cee214014e8107750fa329a2791
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-nextest/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472706.
 
-diff --git a/pkgs/by-name/ca/cargo-nextest/package.nix b/pkgs/by-name/ca/cargo-nextest/package.nix
-index 17fe3011d6bc..7867ce393a88 100644
---- a/pkgs/by-name/ca/cargo-nextest/package.nix
-+++ b/pkgs/by-name/ca/cargo-nextest/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "nextest-rs";
-     repo = "nextest";
--    rev = "cargo-nextest-${version}";
-+    tag = "cargo-nextest-${version}";
-     hash = "sha256-Ff9GibY6pm7+NbgAB8iNO+uj+uK1sxU+UkaiIS5BLEk=";
-   };
- 
-@@ -33,7 +33,9 @@ rustPlatform.buildRustPackage rec {
-     "cargo-nextest"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=^cargo-nextest-([0-9.]+)$" ];
-+  };
- 
-   meta = {
-     description = "Next-generation test runner for Rust projects";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481723
+base-commit: 7f0857c5a1bffd38d5694d0979f708fec368577a
