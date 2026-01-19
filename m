@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
-Date: Mon, 19 Jan 2026 10:18:32 +0000
-Message-ID: <478650.rc2704126926@nixpkgs.nixlore.dev>
-In-Reply-To: <478650.patch.6f9dccc89ff8@nixpkgs.nixlore.dev>
-References: <478650@nixpkgs.nixlore.dev> <478650.patch.6f9dccc89ff8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate my python packages to use finalAttrs
+Date: Mon, 19 Jan 2026 11:07:12 +0000
+Message-ID: <478909.merged.1768820832@nixpkgs.nixlore.dev>
+In-Reply-To: <478909@nixpkgs.nixlore.dev>
+References: <478909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#discussion_r2704126926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478909
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
-> @@ -0,0 +1,245 @@
-> [...]
-> +
-> +  # Don't run bundled upstreams tests, as they require a running X window system.
-> +  doCheck = false;
-> +
-> +  # Also don't use upstream musescore tests since this is a different version/fork.
-> +  # passthru.tests = nixosTests.musescore;
-> +  passthru.tests = { };
-> +
-
-```suggestion
-```
+Merged into master as 619b499bb76f11398c7fd05557b93865766c91db.
