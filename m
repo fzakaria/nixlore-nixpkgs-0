@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.12.24 -> 2026.1.14
-Date: Mon, 19 Jan 2026 21:31:13 +0000
-Message-ID: <481024.merged.1768858273@nixpkgs.nixlore.dev>
-In-Reply-To: <481024@nixpkgs.nixlore.dev>
-References: <481024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.julialang.language-julia: 1.171.2 -> 1.174.2
+Date: Mon, 19 Jan 2026 21:41:27 +0000
+Message-ID: <480959.merged.1768858887@nixpkgs.nixlore.dev>
+In-Reply-To: <480959@nixpkgs.nixlore.dev>
+References: <480959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480959
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4551d00b1a6f4a3ece82347a28e86e55234baccb.
+Merged into master as 06d5957e50f4caef222ac3b7ce954137f003c58f.
