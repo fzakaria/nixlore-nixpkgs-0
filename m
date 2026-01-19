@@ -1,32 +1,27 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
-Date: Mon, 19 Jan 2026 12:05:24 +0000
-Message-ID: <479404.rc2704491626@nixpkgs.nixlore.dev>
-In-Reply-To: <479404.patch.95f3d6da26f2@nixpkgs.nixlore.dev>
-References: <479404@nixpkgs.nixlore.dev> <479404.patch.95f3d6da26f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aristotle: init at 2.1.0
+Date: Mon, 19 Jan 2026 12:50:16 +0000
+Message-ID: <479492.rc2704651791@nixpkgs.nixlore.dev>
+In-Reply-To: <479492.patch.527541eae0f1@nixpkgs.nixlore.dev>
+References: <479492@nixpkgs.nixlore.dev> <479492.patch.527541eae0f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#discussion_r2704491626
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479492#discussion_r2704651791
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openarc/package.nix b/pkgs/by-name/op/openarc/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/python-modules/aristotlelib/default.nix b/pkgs/development/python-modules/aristotlelib/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    description = "Open source library and filter for adding Authenticated Received Chain (ARC) support (RFC 8617) to email messages";
-> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
-> +    license = with lib.licenses; [
-> +      bsd2
-> +      sendmail
-> +    ];
-> +    platforms = lib.platforms.unix;
-> +    maintainers = [ lib.maintainers.lucasbergman ];
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+> +    pydantic
+> +    httpx
+> +    textual
+> +  ];
+> +
 
-Not a blocker, but using `with lib.maintainers` _seems_ to be generally preferred based on recently merged PRs:
-
-
-```suggestion
-    maintainers = with lib.maintainers; [ lucasbergman ];
-```
+Are there tests we can execute?
