@@ -1,41 +1,40 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/47] python3Packages.babelfish: remove superfluous pythonOlder
-Date: Mon, 19 Jan 2026 15:53:11 +0000
-Message-ID: <481668.patch.79ec44793c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/47] python3Packages.bork: remove superfluous pythonOlder
+Date: Mon, 19 Jan 2026 15:53:12 +0000
+Message-ID: <481668.patch.8a0096477ebb@nixpkgs.nixlore.dev>
 In-Reply-To: <481668@nixpkgs.nixlore.dev>
 References: <481668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/79ec44793c7bb4197eef2a929ead362736589586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/8a0096477ebbef3863d26c97e079e3d97de5beb4
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/babelfish/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/bork/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/babelfish/default.nix b/pkgs/development/python-modules/babelfish/default.nix
-index f7840ec533f4..50f310f47ee3 100644
---- a/pkgs/development/python-modules/babelfish/default.nix
-+++ b/pkgs/development/python-modules/babelfish/default.nix
-@@ -2,9 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pythonOlder,
-   poetry-core,
+diff --git a/pkgs/development/python-modules/bork/default.nix b/pkgs/development/python-modules/bork/default.nix
+index bbc47f0f3a89..a56dd1481871 100644
+--- a/pkgs/development/python-modules/bork/default.nix
++++ b/pkgs/development/python-modules/bork/default.nix
+@@ -9,7 +9,6 @@
+   setuptools,
+   build,
+   coloredlogs,
 -  importlib-metadata,
- }:
+   packaging,
+   pip,
+   toml,
+@@ -45,8 +44,7 @@ buildPythonPackage rec {
+     pip
+     urllib3
+   ]
+-  ++ lib.optionals (pythonOlder "3.11") [ toml ]
+-  ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
++  ++ lib.optionals (pythonOlder "3.11") [ toml ];
  
- buildPythonPackage rec {
-@@ -19,8 +17,6 @@ buildPythonPackage rec {
- 
-   build-system = [ poetry-core ];
- 
--  dependencies = lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
--
-   # no tests executed
-   doCheck = false;
- 
+   pythonImportsCheck = [
+     "bork"
