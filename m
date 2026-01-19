@@ -1,50 +1,39 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_h2o:_2.3.0-rolling-2026-01-16_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-01-19?=
-Date: Mon, 19 Jan 2026 05:44:14 +0000
-Message-ID: <481540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_h2o:_2.3.0-rolling-2026-01-16_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-01-19?=
+Date: Mon, 19 Jan 2026 05:44:15 +0000
+Message-ID: <481540.patch.e424267f2803@nixpkgs.nixlore.dev>
+In-Reply-To: <481540@nixpkgs.nixlore.dev>
+References: <481540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481540/commits/e424267f28039a2a7059aa32919c089cfb7ede8e
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481540
-base-commit: 5e31aa9259cda9575648c114866c5f9cb5d201ba
+ pkgs/by-name/h2/h2o/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
+index b161645843de..91e796183994 100644
+--- a/pkgs/by-name/h2/h2o/package.nix
++++ b/pkgs/by-name/h2/h2o/package.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "h2o";
+-  version = "2.3.0-rolling-2026-01-16";
++  version = "2.3.0-rolling-2026-01-19";
+ 
+   src = fetchFromGitHub {
+     owner = "h2o";
+     repo = "h2o";
+-    rev = "ccea64b17ade832753db933658047ede9f31a380";
+-    hash = "sha256-47oNCbOGqNNNUkoP6Bj5F8Zv5QAN0+MGOIGo5jXGtf4=";
++    rev = "a9ba592b904684b8d12e9a825e4a579c31999c2b";
++    hash = "sha256-ZLoZgMIhBtLJ0GS6leyTegNauAczGB0Ua1pU6PE31yE=";
+   };
+ 
+   outputs = [
