@@ -1,37 +1,24 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-desktop: 1.12.7 -> 1.12.8
-Date: Mon, 19 Jan 2026 20:26:12 +0000
-Message-ID: <481746.patch.6594f0861d52@nixpkgs.nixlore.dev>
-In-Reply-To: <481746@nixpkgs.nixlore.dev>
-References: <481746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-authentication-service: 1.8.0 -> 1.9.0
+Date: Mon, 19 Jan 2026 20:27:41 +0000
+Message-ID: <481747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481746/commits/6594f0861d52fb3b67b7186c79c41310fc2120c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481747
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.12.8
-Full changelog: https://github.com/element-hq/element-desktop/compare/v1.12.7...v1.12.8
+Bot-based backport to `release-25.11`, triggered by a label in #479765.
 
-(cherry picked from commit d8d8f475471770081fd218711c2248f1cd310d99)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index 5c2cee48db3b..522dbb0fef13 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.12.7";
-+  "version" = "1.12.8";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-VnZyNrylYbKhd9YyuoUSJWbTEphOsTivbbYIUeEZv2U=";
--    "desktopYarnHash" = "sha256-Gnd/ouRI/OxFwsvR5arfi/FcGld3XjtW9tzuwyX8IRg=";
-+    "desktopSrcHash" = "sha256-J+ITqHLxbmhhjFnyfBlHFzxrPeIvsCv+iaxa8DiWorM=";
-+    "desktopYarnHash" = "sha256-coa2AMNGLDtqcrQJDc/DDkcaWBCLa76VTKJLGlr7dpQ=";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/481747
+base-commit: a05b53860438d07d6c69656508e37f51a5e048c6
