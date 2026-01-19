@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ltrlg" <Ltrlg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] haskellPackages: stackage LTS 24.26 -> LTS 24.27
-Date: Mon, 19 Jan 2026 08:08:17 +0000
-Message-ID: <478767.c3766994177@nixpkgs.nixlore.dev>
-In-Reply-To: <478767@nixpkgs.nixlore.dev>
-References: <478767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dioxus-cli: fix missing wasm-bindgen-cli runtime dependency
+Date: Mon, 19 Jan 2026 08:55:48 +0000
+Message-ID: <478568.c3767172829@nixpkgs.nixlore.dev>
+In-Reply-To: <478568@nixpkgs.nixlore.dev>
+References: <478568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767#issuecomment-3766994177
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478568#issuecomment-3767172829
+X-GitHub-Login: Ltrlg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wasn't able to do too much in my two weeks this time, hopefully that will be better the next time around. Handing over to @sternenseemann again. hydra has now built this branch, so we should look at the current failures. There are a few things we still need to fix elsewhere (pkgsStatic) or will still take a while until they propagate via staging (pkgsMusl). Have not looked at the other packages, yet.
+Does this mean that nixpkgs’ `dioxus-cli` can no longer be used to build Dioxus projects with a `wasm-bindgen` version that is different from the one in nixpkgs? I used to provide in `PATH` a `wasm-bindgen-cli` matching the `wasm-bingen` used in my `Cargo.lock`, but IIUC the `wrapProgram --prefix PATH …` call means that `dx` ignores anything I might add to the `PATH`. Is there any reason why `--suffix` wouldn’t be better here?
