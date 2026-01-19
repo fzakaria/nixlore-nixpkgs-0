@@ -1,19 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia-bin: remove upstream tests in installCheck
-Date: Fri, 16 Jan 2026 08:28:44 +0000
-Message-ID: <429669.c3758748664@nixpkgs.nixlore.dev>
-In-Reply-To: <429669@nixpkgs.nixlore.dev>
-References: <429669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyphanet: rename from `freenet`
+Date: Mon, 19 Jan 2026 00:27:37 +0000
+Message-ID: <429858.c3765941242@nixpkgs.nixlore.dev>
+In-Reply-To: <429858@nixpkgs.nixlore.dev>
+References: <429858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429669#issuecomment-3758748664
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429858#issuecomment-3765941242
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably we should summon the package maintainers
-@7c6f434c
-@nickcao
-@wegank
-@thomasjm
+I wonder if this should be done before https://github.com/freenet/freenet-core/tree/main/crates/core is added to nixpkgs.
