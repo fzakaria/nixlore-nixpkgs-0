@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-cpp: 1.8.2 -> 1.8.3
-Date: Mon, 19 Jan 2026 08:11:49 +0000
-Message-ID: <481446.c3767005680@nixpkgs.nixlore.dev>
-In-Reply-To: <481446@nixpkgs.nixlore.dev>
-References: <481446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rcu: 4.0.32 -> 4.0.33
+Date: Mon, 19 Jan 2026 08:12:56 +0000
+Message-ID: <481482.c3767009328@nixpkgs.nixlore.dev>
+In-Reply-To: <481482@nixpkgs.nixlore.dev>
+References: <481482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481446#issuecomment-3767005680
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481482#issuecomment-3767009328
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481570
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481482`
+Commit: `025daa4e31c14ec0312a02f2878ba643940fe059`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- rcu
+
+---
+
+https://github.com/user-attachments/assets/bc8d3e17-b771-4508-be03-1081afaa6abf
+
+LGTM.
