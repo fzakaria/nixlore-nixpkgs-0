@@ -1,51 +1,62 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/tests/php.fpm: test switching socket owner
-Date: Mon, 19 Jan 2026 04:25:33 +0000
-Message-ID: <481526.patch.0d074d481128@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/php-fpm: add opt-out option for socket activation
+Date: Mon, 19 Jan 2026 04:25:34 +0000
+Message-ID: <481526.patch.51ca9db3cd52@nixpkgs.nixlore.dev>
 In-Reply-To: <481526@nixpkgs.nixlore.dev>
 References: <481526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481526/commits/0d074d48112803d08f32b490e361994db7257fcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481526/commits/51ca9db3cd524bf1ed098fd40ef5a178649b484b
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/php/fpm.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../services/web-servers/phpfpm/default.nix    | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/php/fpm.nix b/nixos/tests/php/fpm.nix
-index c4b98d588c4c..386655cfdad0 100644
---- a/nixos/tests/php/fpm.nix
-+++ b/nixos/tests/php/fpm.nix
-@@ -45,6 +45,19 @@
-           "pm.start_servers" = 2;
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index d3c4feedf4c6..2461d2f3184a 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -66,6 +66,15 @@ let
+           example = "${runtimeDir}/<name>.sock";
          };
-       };
-+
-+      specialisation.differentUser.configuration = {
-+        imports = [ ../common/user-account.nix ];
-+
-+        services.phpfpm.pools."foobar" = {
-+          user = lib.mkForce "alice";
-+          group = lib.mkForce "users";
-+          settings = {
-+            "listen.owner" = lib.mkForce "alice";
-+            "listen.group" = lib.mkForce "users";
-+          };
+ 
++        socketActivation = mkOption {
++          type = types.bool;
++          default = true;
++          example = false;
++          description = ''
++            Let the socket be managed by systemd.
++          '';
 +        };
-+      };
-     };
-   testScript =
-     { ... }:
-@@ -59,5 +72,8 @@
-       for ext in ["json", "opcache", "pdo_mysql", "pdo_pgsql", "pdo_sqlite", "apcu"]:
-           assert ext in response, f"Missing {ext} extension"
-           machine.succeed(f'test -n "$(php -m | grep -i {ext})"')
 +
-+      machine.succeed("/run/booted-system/specialisation/differentUser/bin/switch-to-configuration test 2>&1")
-+      machine.fail("curl -fvvv -s http://127.0.0.1:80/")
-     '';
- }
+         listen = mkOption {
+           type = types.str;
+           default = "";
+@@ -294,17 +303,20 @@ in
+           Backlog = poolOpts.settings."listen.backlog";
+         };
+       }
+-    ) cfg.pools;
++    ) (lib.filterAttrs (_: poolOpts: poolOpts.socketActivation) cfg.pools);
+ 
+     systemd.services = mapAttrs' (
+       pool: poolOpts:
+       nameValuePair "phpfpm-${pool}" {
+         description = "PHP FastCGI Process Manager service for pool ${pool}";
+         after = [ "network.target" ];
+-        wantedBy = [ "phpfpm.target" ];
++        wantedBy = [
++          "phpfpm.target"
++        ]
++        ++ (lib.optionals (!poolOpts.socketActivation) [ "multi-user.target" ]);
+         partOf = [ "phpfpm.target" ];
+         documentation = [ "man:php-fpm(8)" ];
+-        environment.FPM_SOCKETS = "${poolOpts.socket}=3";
++        environment.FPM_SOCKETS = lib.mkIf poolOpts.socketActivation "${poolOpts.socket}=3";
+         serviceConfig =
+           let
+             cfgFile = fpmCfgFile pool poolOpts;
