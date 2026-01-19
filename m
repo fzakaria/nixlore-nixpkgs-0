@@ -1,17 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add staslyakhov
-Date: Mon, 19 Jan 2026 12:37:47 +0000
-Message-ID: <481389.r3677910402@nixpkgs.nixlore.dev>
-In-Reply-To: <481389@nixpkgs.nixlore.dev>
-References: <481389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2025-12-30 -> 0-unstable-2026-01-16
+Date: Mon, 19 Jan 2026 12:43:19 +0000
+Message-ID: <481523.c3768156683@nixpkgs.nixlore.dev>
+In-Reply-To: <481523@nixpkgs.nixlore.dev>
+References: <481523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481389#pullrequestreview-3677910402
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481523#issuecomment-3768156683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@a-kenji wants to merge this PR.
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: a-kenji is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: a-kenji is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
