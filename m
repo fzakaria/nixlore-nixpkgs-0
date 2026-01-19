@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] part-db: 1.14.5 -> 2.4.0
-Date: Sun, 18 Jan 2026 19:26:46 +0000
-Message-ID: <478418.r3675699652@nixpkgs.nixlore.dev>
-In-Reply-To: <478418@nixpkgs.nixlore.dev>
-References: <478418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
+Date: Mon, 19 Jan 2026 07:53:24 +0000
+Message-ID: <478109.rc2703633505@nixpkgs.nixlore.dev>
+In-Reply-To: <478109.rc2701254670@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev> <478109.rc2701254670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478418#pullrequestreview-3675699652
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2703633505
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a comment, perhaps it would be nice to remove parts that are not really required. IMO, building the autoload files is the responsibility of the builder, it shouldn't be done in here.
+> diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
+> @@ -1,6 +1,7 @@
+>  # This file contains type hints that can be prepended to Nix test scripts so they can be type
+>  # checked.
+>  
+> +import warnings
+
+Indeed!
