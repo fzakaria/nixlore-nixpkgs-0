@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: Include transitive dlopen dependencies for musl
-Date: Mon, 19 Jan 2026 09:14:14 +0000
-Message-ID: <475746.c3767253628@nixpkgs.nixlore.dev>
-In-Reply-To: <475746@nixpkgs.nixlore.dev>
-References: <475746@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] python314 failures
+Date: Mon, 19 Jan 2026 21:16:59 +0000
+Message-ID: <475732.c3770142403@nixpkgs.nixlore.dev>
+In-Reply-To: <475732@nixpkgs.nixlore.dev>
+References: <475732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475746#issuecomment-3767253628
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475732#issuecomment-3770142403
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand auto-patchelf.py, but as a musl user this looks like it would be an improvement.  It's still not the ideal solution (which would be to have systemd load dlopen dependencies using absolute paths), because it won't work if something in a different derivation dlopens a library that uses .note.dlopen.
+not sure if just disabling 3.14 counts, but `beartype` was addressed in https://github.com/NixOS/nixpkgs/pull/475614
+may be reverted in https://github.com/NixOS/nixpkgs/pull/481705
+
+(can't edit your list, sorry)
