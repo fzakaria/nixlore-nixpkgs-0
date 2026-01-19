@@ -1,203 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.autobahn: 24.4.2 -> 25.12.2
-Date: Mon, 19 Jan 2026 08:58:47 +0000
-Message-ID: <481579.patch.e29565865523@nixpkgs.nixlore.dev>
-In-Reply-To: <481579@nixpkgs.nixlore.dev>
-References: <481579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] euphonica: 0.98.0-beta -> 0.98.1-beta.1
+Date: Mon, 19 Jan 2026 09:01:20 +0000
+Message-ID: <481580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481579/commits/e295658655232359902fcd311f27554e33bf7300
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481580
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crossbario/autobahn-python/compare/v24.4.2...v25.12.2
+Diff: https://github.com/htkhiem/euphonica/compare/v0.98.0-beta...v0.98.1-beta.1
+Changelog:
+- https://github.com/htkhiem/euphonica/releases/tag/v0.98.1-beta.1
+- https://github.com/htkhiem/euphonica/releases/tag/v0.98.1-beta
 
-Changelog: https://github.com/crossbario/autobahn-python/blob/refs/tags/v25.12.2/docs/changelog.rst
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/autobahn/default.nix       | 126 ++++++++++--------
- 1 file changed, 72 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index e10fba4c46f1..c0c31b346e2e 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -2,56 +2,66 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
--  attrs,
--  argon2-cffi,
--  cbor2,
-+
-+  # build-system
-   cffi,
-+  hatchling,
-+  setuptools,
-+
-+  # dependencies
-   cryptography,
--  flatbuffers,
-   hyperlink,
--  mock,
--  msgpack,
--  passlib,
--  py-ubjson,
-   pynacl,
--  pygobject3,
-+  txaio,
-+
-+  # optional-dependencies
-+  # compress
-+  python-snappy,
-+  # encryption
-+  base58,
-   pyopenssl,
-   qrcode,
--  pytest-asyncio_0,
--  python-snappy,
--  pytestCheckHook,
--  pythonOlder,
-   service-identity,
--  setuptools,
--  twisted,
--  txaio,
-+  # scram
-+  argon2-cffi,
-+  passlib,
-+  # serialization
-+  cbor2,
-+  flatbuffers,
-+  msgpack,
-   ujson,
-+  py-ubjson,
-+  # twisted
-+  attrs,
-+  twisted,
-   zope-interface,
-+  # ui
-+  pygobject3,
-+
-+  # tests
-+  mock,
-+  pytest-asyncio_0,
-+  pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "autobahn";
--  version = "24.4.2";
-+  version = "25.12.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "crossbario";
-     repo = "autobahn-python";
--    tag = "v${version}";
--    hash = "sha256-aeTE4a37zr83KZ+v947XikzFrHAhkZ4mj4tXdkQnB84=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vSS7DpfGfNwQT8OsgEXJaP5J40QFIopdAD94/y7/jFY=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      # removal of broken pytest-asyncio markers
--      url = "https://github.com/crossbario/autobahn-python/commit/7bc85b34e200640ab98a41cfddb38267f39bc92e.patch";
--      hash = "sha256-JbuYWQhvjlXuHde8Z3ZSJAyrMOdIcE1GOq+Eh2HTz8c=";
--    })
-+  build-system = [
-+    cffi
-+    hatchling
-+    setuptools
-   ];
- 
--  build-system = [ setuptools ];
--
-   dependencies = [
-     cryptography
-     hyperlink
-@@ -59,29 +69,6 @@ buildPythonPackage rec {
-     txaio
-   ];
- 
--  nativeCheckInputs = [
--    mock
--    pytest-asyncio_0
--    pytestCheckHook
--  ]
--  ++ optional-dependencies.scram
--  ++ optional-dependencies.serialization;
--
--  preCheck = ''
--    # Run asyncio tests (requires twisted)
--    export USE_ASYNCIO=1
--  '';
--
--  enabledTestPaths = [
--    "./autobahn"
--  ];
--
--  disabledTestPaths = [
--    "./autobahn/twisted"
--  ];
--
--  pythonImportsCheck = [ "autobahn" ];
--
-   optional-dependencies = lib.fix (self: {
-     all =
-       self.accelerate
-@@ -97,6 +84,8 @@ buildPythonPackage rec {
-     ];
-     compress = [ python-snappy ];
-     encryption = [
-+      base58
-+      # ecdsa (marked as insecure)
-       pynacl
-       pyopenssl
-       qrcode # pytrie
-@@ -123,11 +112,40 @@ buildPythonPackage rec {
-     ui = [ pygobject3 ];
-   });
- 
-+  pythonImportsCheck = [ "autobahn" ];
-+
-+  nativeCheckInputs = [
-+    mock
-+    pytest-asyncio_0
-+    pytestCheckHook
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.encryption
-+  ++ finalAttrs.passthru.optional-dependencies.scram
-+  ++ finalAttrs.passthru.optional-dependencies.serialization;
-+
-+  preCheck = ''
-+    # Run asyncio tests (requires twisted)
-+    export USE_ASYNCIO=1
-+    rm src/autobahn/__init__.py
-+  '';
-+
-+  enabledTestPaths = [
-+    "src/autobahn"
-+  ];
-+
-+  disabledTestPaths = [
-+    "src/autobahn/twisted"
-+
-+    # Requires insecure ecdsa library
-+    "src/autobahn/wamp/test/test_wamp_cryptosign.py"
-+  ];
-+
-   meta = {
--    changelog = "https://github.com/crossbario/autobahn-python/blob/${src.rev}/docs/changelog.rst";
-     description = "WebSocket and WAMP in Python for Twisted and asyncio";
-     homepage = "https://crossbar.io/autobahn";
-+    downloadPage = "https://github.com/crossbario/autobahn-python";
-+    changelog = "https://github.com/crossbario/autobahn-python/blob/${finalAttrs.src.tag}/docs/changelog.rst";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481580
+base-commit: 9a9938e5feabe43f89dea169d33bd8c0011442da
