@@ -1,46 +1,46 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] treewide: migrate my 'pkgs/by-name' python packages to finalAttrs
-Date: Mon, 19 Jan 2026 11:56:59 +0000
-Message-ID: <481613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] cgt-calc: use finalAttrs
+Date: Mon, 19 Jan 2026 11:57:00 +0000
+Message-ID: <481613.patch.1e2cdaf72e77@nixpkgs.nixlore.dev>
+In-Reply-To: <481613@nixpkgs.nixlore.dev>
+References: <481613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481613/commits/1e2cdaf72e774fb30861378d853b58ebee5f2852
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481613
-base-commit: 696eca7541f2548cbdec52cf2f3914f4ef6631ba
+ pkgs/by-name/cg/cgt-calc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cg/cgt-calc/package.nix b/pkgs/by-name/cg/cgt-calc/package.nix
+index ee7aeb9813c3..60b4cb850550 100644
+--- a/pkgs/by-name/cg/cgt-calc/package.nix
++++ b/pkgs/by-name/cg/cgt-calc/package.nix
+@@ -5,7 +5,7 @@
+   withTeXLive ? true,
+   texliveSmall,
+ }:
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cgt-calc";
+   version = "1.13.0";
+   pyproject = true;
+@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "KapJI";
+     repo = "capital-gains-calculator";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-y/Y05wG89nccXyxfjqazyPJhd8dOkfwRJre+Rzx97Hw=";
+   };
+ 
+@@ -45,4 +45,4 @@ python3Packages.buildPythonApplication rec {
+     maintainers = with lib.maintainers; [ ambroisie ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
