@@ -1,28 +1,26 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drum-machine: 1.5.0 -> 2.2.0
-Date: Mon, 19 Jan 2026 18:14:18 +0000
-Message-ID: <481715.c3769609785@nixpkgs.nixlore.dev>
-In-Reply-To: <481715@nixpkgs.nixlore.dev>
-References: <481715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: add meta.changelog
+Date: Mon, 19 Jan 2026 18:14:48 +0000
+Message-ID: <481695.rc2705727983@nixpkgs.nixlore.dev>
+In-Reply-To: <481695.patch.98a58ba8eb31@nixpkgs.nixlore.dev>
+References: <481695@nixpkgs.nixlore.dev> <481695.patch.98a58ba8eb31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481715#issuecomment-3769609785
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481695#discussion_r2705727983
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
+> @@ -110,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "Structural Netlist API (and more) for EDA post synthesis flow development";
+>      homepage = "https://github.com/najaeda/naja";
+> +    changelog = "https://github.com/najaeda/naja/releases/tag/v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This will break if we switch to unstable releases, so the following is better since we can easily change it to `src.rev` when we need.
 
-Command: `nixpkgs-review pr 481715`
-Commit: `81b3286f44d68ab8699522a0ffdc38b453a937ed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- drum-machine
-- nixpkgs-manual
+```suggestion
+    changelog = "https://github.com/najaeda/naja/releases/tag/v${finalAttrs.src.tag}";
+```
