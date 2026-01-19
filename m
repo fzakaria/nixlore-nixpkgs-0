@@ -1,40 +1,15 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.133.0 -> 1.134.0
-Date: Mon, 19 Jan 2026 17:23:48 +0000
-Message-ID: <481701.patch.e8f0af2c0ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <481701@nixpkgs.nixlore.dev>
-References: <481701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_17: 17.7.12 -> 17.7.14
+Date: Mon, 19 Jan 2026 17:25:04 +0000
+Message-ID: <481662.merged.1768843504@nixpkgs.nixlore.dev>
+In-Reply-To: <481662@nixpkgs.nixlore.dev>
+References: <481662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481701/commits/e8f0af2c0ff01878d6e12c42ab55daa63fd47ab0
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481662
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.134.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.133.0...v1.134.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 47fabecf15eb..2840fd26da46 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.133.0";
-+  version = "1.134.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Svl/yFacg1/XI0BaBWeWLRxwBwUZJjRELlYLky+ihus=";
-+    hash = "sha256-66iiAxm9vtBgDeZQ6g5B6uGTkv4k0nX3uTUEV6UwmWE=";
-   };
- 
-   vendorHash = null;
+Merged into master as b2e2a78d975df59b1a5ee1ffd2a08cf42be7845c.
