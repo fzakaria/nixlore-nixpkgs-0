@@ -1,48 +1,34 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: use pname and version instead of name
-Date: Mon, 19 Jan 2026 18:00:12 +0000
-Message-ID: <481717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: use pname and version instead of name
+Date: Mon, 19 Jan 2026 18:00:13 +0000
+Message-ID: <481717.patch.a23e84db494a@nixpkgs.nixlore.dev>
+In-Reply-To: <481717@nixpkgs.nixlore.dev>
+References: <481717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481717/commits/a23e84db494af3c1fc36338254746e25147f1d80
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works towards #103997
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481717
-base-commit: 2e606f2c977dd1f6b607eccfdb57fc249ddedc23
+ pkgs/by-name/gi/gitlab/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
+index 643779c11af1..a78e89ebeeb5 100644
+--- a/pkgs/by-name/gi/gitlab/package.nix
++++ b/pkgs/by-name/gi/gitlab/package.nix
+@@ -234,9 +234,9 @@ let
+   };
+ in
+ stdenv.mkDerivation {
+-  name = "gitlab${lib.optionalString gitlabEnterprise "-ee"}-${version}";
++  pname = "gitlab${lib.optionalString gitlabEnterprise "-ee"}";
+ 
+-  inherit src;
++  inherit src version;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [
