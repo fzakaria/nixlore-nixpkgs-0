@@ -1,60 +1,55 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] stalwart: fix references
-Date: Mon, 19 Jan 2026 22:15:37 +0000
-Message-ID: <481776.patch.e4d748b1feee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] stalwart(-mail): fix rl docs
+Date: Mon, 19 Jan 2026 22:15:38 +0000
+Message-ID: <481776.patch.189136ac762c@nixpkgs.nixlore.dev>
 In-Reply-To: <481776@nixpkgs.nixlore.dev>
 References: <481776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481776/commits/e4d748b1feee203d198d5bc2e8309d2f65c9086e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481776/commits/189136ac762c6c4fcf37644339354ba704aaa156
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to: NixOS/nixpkgs#481776
----
- nixos/modules/module-list.nix        | 2 +-
- nixos/tests/all-tests.nix            | 2 +-
- pkgs/by-name/st/stalwart/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+* replace references to `stalwart-mail`
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index dc8c2560c94a..80af604c8d37 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -776,7 +776,7 @@
-   ./services/mail/rss2email.nix
-   ./services/mail/schleuder.nix
-   ./services/mail/spamassassin.nix
--  ./services/mail/stalwart-mail.nix
-+  ./services/mail/stalwart.nix
-   ./services/mail/sympa.nix
-   ./services/mail/tlsrpt.nix
-   ./services/mail/zeyple.nix
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3da2a4c24dc4..79983c7c1ec3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1458,7 +1458,7 @@ in
-   sslh = handleTest ./sslh.nix { };
-   sssd-ldap = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd-ldap.nix { };
-   sssd-legacy-config = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd-legacy-config.nix { };
--  stalwart-mail = runTest ./stalwart/stalwart-mail.nix;
-+  stalwart = runTest ./stalwart/stalwart.nix;
-   stargazer = runTest ./web-servers/stargazer.nix;
-   starship = runTest ./starship.nix;
-   startx = import ./startx.nix { inherit pkgs runTest; };
-diff --git a/pkgs/by-name/st/stalwart/package.nix b/pkgs/by-name/st/stalwart/package.nix
-index 8c295caf2e48..84cbea33885f 100644
---- a/pkgs/by-name/st/stalwart/package.nix
-+++ b/pkgs/by-name/st/stalwart/package.nix
-@@ -185,7 +185,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webadmin = buildPackages.callPackage ./webadmin.nix { };
-     spam-filter = callPackage ./spam-filter.nix { };
-     updateScript = nix-update-script { };
--    tests.stalwart-mail = nixosTests.stalwart-mail;
-+    tests.stalwart = nixosTests.stalwart;
-   };
+Related to: NixOS/nixpkgs#473375
+---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 28cc21b77b4d..e71ac658b231 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -508,8 +508,8 @@
  
-   meta = {
+ - Legacy package `stalwart-mail_0_6` was dropped, please note the
+   [manual upgrade process](https://github.com/stalwartlabs/mail-server/blob/main/UPGRADING.md)
+-  before changing the package to `pkgs.stalwart-mail` in
+-  [`services.stalwart-mail.package`](#opt-services.stalwart-mail.package).
++  before changing the package to `pkgs.stalwart` in
++  [`services.stalwart.package`](#opt-services.stalwart.package).
+ 
+ - `nomad_1_5` and `nomad_1_6` were dropped, as [they have reached end-of-life upstream](https://support.hashicorp.com/hc/en-us/articles/360021185113-Support-Period-and-End-of-Life-EOL-Policy). Evaluating them will throw an error.
+ 
+@@ -539,14 +539,14 @@
+   for information on working around `output '...' is not allowed to refer to
+   the following paths` errors caused by this change.
+ 
+-- `services.stalwart-mail` now runs under the `stalwart-mail` system user
++- `services.stalwart` now runs under the `stalwart` system user
+   instead of a dynamic one via `DynamicUser` in order to avoid automatic
+   ownership changes on its large file store on service restart.
+   This change requires to manually move the state directory from
+-  `/var/lib/private/stalwart-mail` to `/var/lib/stalwart-mail`, and to
+-  change the ownership of the directory and its content to `stalwart-mail`.
++  `/var/lib/private/stalwart-mail` to `/var/lib/stalwart`, and to
++  change the ownership of the directory and its content to `stalwart`.
+ 
+-- `services.stalwart-mail` now uses RocksDB as the default storage backend
++- `services.stalwart` now uses RocksDB as the default storage backend
+   for `stateVersion` ≥ 24.11. It was previously using SQLite for structured
+   data and the filesystem for blobs.
+ 
