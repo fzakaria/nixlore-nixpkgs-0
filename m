@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.9.2 -> 12.10.2
-Date: Mon, 19 Jan 2026 11:53:45 +0000
-Message-ID: <477991.c3767954331@nixpkgs.nixlore.dev>
-In-Reply-To: <477991@nixpkgs.nixlore.dev>
-References: <477991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: unbreak
+Date: Mon, 19 Jan 2026 12:40:50 +0000
+Message-ID: <477651.c3768146917@nixpkgs.nixlore.dev>
+In-Reply-To: <477651@nixpkgs.nixlore.dev>
+References: <477651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477991#issuecomment-3767954331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477651#issuecomment-3768146917
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481612
+Well. That means it breaks for people using the legacy plug-in now 🙃.
+
+Perhaps there should be a `treesitter-textobjects-legacy` as well.
