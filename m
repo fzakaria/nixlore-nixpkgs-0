@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlc: 1.17.1 -> 1.17.2
-Date: Mon, 19 Jan 2026 21:51:38 +0000
-Message-ID: <481351.c3770234500@nixpkgs.nixlore.dev>
-In-Reply-To: <481351@nixpkgs.nixlore.dev>
-References: <481351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testrail-api: 1.13.5 -> 1.13.6
+Date: Mon, 19 Jan 2026 21:53:47 +0000
+Message-ID: <481356.merged.1768859627@nixpkgs.nixlore.dev>
+In-Reply-To: <481356@nixpkgs.nixlore.dev>
+References: <481356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481351#issuecomment-3770234500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481356
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-481351-to-release-25.11 origin/release-25.11
-cd .worktree/backport-481351-to-release-25.11
-git switch --create backport-481351-to-release-25.11
-git cherry-pick -x dd75bd74ce9035427a4f7e3306eeaf8aebf7e015
-```
+Merged into master as 77afda8ffc2a70b591d9cf2bda0682f88db11c9f.
