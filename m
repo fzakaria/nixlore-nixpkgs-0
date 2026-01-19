@@ -1,21 +1,19 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irqbalance: 1.9.4-unstable-2025-06-10 -> 1.9.5
-Date: Mon, 19 Jan 2026 04:53:01 +0000
-Message-ID: <480873.c3766395027@nixpkgs.nixlore.dev>
-In-Reply-To: <480873@nixpkgs.nixlore.dev>
-References: <480873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached-exporter: 0.15.4 -> 0.15.5
+Date: Mon, 19 Jan 2026 07:06:14 +0000
+Message-ID: <480987.r3676573736@nixpkgs.nixlore.dev>
+In-Reply-To: <480987@nixpkgs.nixlore.dev>
+References: <480987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480873#issuecomment-3766395027
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480987#pullrequestreview-3676573736
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#writing-good-commit-messages
-> 
-> > Simple package version updates need to include […] a reference to the release notes or changelog
-> 
-> You ticked the box, yet this is not true. Why?
+Approved.
 
-missed that recent wording change
+[Changelog](https://github.com/prometheus/memcached_exporter/compare/v0.15.4...v0.15.5) is simply updating dependencies
+
+Reviewed-by: DESPsyched <DESPsyched@users.noreply.github.com>
