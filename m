@@ -1,47 +1,15 @@
-From: "Karl Beecken" <karl@beecken.berlin>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rathole: 0.5.0-unstable-2024-06-06 -> 0.5.0-unstable-2025-07-29
-Date: Mon, 19 Jan 2026 10:48:30 +0000
-Message-ID: <481598.patch.038841f6edb0@nixpkgs.nixlore.dev>
-In-Reply-To: <481598@nixpkgs.nixlore.dev>
-References: <481598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 7.23.2 -> 7.24.0
+Date: Mon, 19 Jan 2026 10:51:14 +0000
+Message-ID: <481583.merged.1768819874@nixpkgs.nixlore.dev>
+In-Reply-To: <481583@nixpkgs.nixlore.dev>
+References: <481583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481598/commits/038841f6edb0d847f817ed845bf12610f4486c78
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481583
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rathole/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ra/rathole/package.nix b/pkgs/by-name/ra/rathole/package.nix
-index 303a5b6c5484..85785368ffb1 100644
---- a/pkgs/by-name/ra/rathole/package.nix
-+++ b/pkgs/by-name/ra/rathole/package.nix
-@@ -11,12 +11,12 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rathole";
--  version = "0.5.0-unstable-2024-06-06";
-+  version = "0.5.0-unstable-2025-07-29";
- 
-   src = fetchFromGitHub {
--    owner = "rapiz1";
-+    owner = "rathole-org";
-     repo = "rathole";
--    rev = "be14d124a22e298d12d92e56ef4fec0e51517998";
-+    rev = "5a9dd6d939744859af322aeff7fd60f7483a68bc";
-     hash = "sha256-C0/G4JOZ4pTAvcKZhRHsGvlLlwAyWBQ0rMScLvaLSuA=";
-   };
- 
-@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = {
-     description = "Reverse proxy for NAT traversal";
--    homepage = "https://github.com/rapiz1/rathole";
-+    homepage = "https://github.com/rathole-org/rathole";
-     license = lib.licenses.asl20;
-     mainProgram = "rathole";
-     maintainers = with lib.maintainers; [
+Merged into master as b14f9cf0d8fcf4fbd4e9ffea86df80ca56aaa16a.
