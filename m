@@ -1,40 +1,30 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/47] python3Packages.wandb: remove superfluous pythonOlder
-Date: Mon, 19 Jan 2026 15:53:49 +0000
-Message-ID: <481668.patch.05a0a0bd06ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/47] maubot: remove superfluous pythonOlder
+Date: Mon, 19 Jan 2026 15:53:50 +0000
+Message-ID: <481668.patch.fb5be60e1e87@nixpkgs.nixlore.dev>
 In-Reply-To: <481668@nixpkgs.nixlore.dev>
 References: <481668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/05a0a0bd06ca37f8af149310dcde00400b96a073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/fb5be60e1e874e139df6256038d594f283d63a8a
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wandb/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/tools/networking/maubot/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 0cf349f2f859..e7b2ef517b11 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -32,7 +32,6 @@
-   setproctitle,
-   setuptools,
-   pythonOlder,
--  eval-type-backport,
-   typing-extensions,
+diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
+index 3288379b6025..a030049f5b3a 100644
+--- a/pkgs/tools/networking/maubot/default.nix
++++ b/pkgs/tools/networking/maubot/default.nix
+@@ -44,7 +44,6 @@ let
+     pname = "maubot";
+     version = "0.5.1";
+     format = "setuptools";
+-    disabled = python.pythonOlder "3.10";
  
-   # tests
-@@ -207,9 +206,6 @@ buildPythonPackage rec {
-     # setuptools is necessary since pkg_resources is required at runtime.
-     setuptools
-   ]
--  ++ lib.optionals (pythonOlder "3.10") [
--    eval-type-backport
--  ]
-   ++ lib.optionals (pythonOlder "3.12") [
-     typing-extensions
-   ];
+     src = fetchPypi {
+       inherit pname version;
