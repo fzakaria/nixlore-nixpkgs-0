@@ -1,53 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.8.131 -> 0.8.132
-Date: Mon, 19 Jan 2026 16:28:20 +0000
-Message-ID: <481572.c3769217704@nixpkgs.nixlore.dev>
-In-Reply-To: <481572@nixpkgs.nixlore.dev>
-References: <481572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dix: 1.3.0 -> 1.4.0
+Date: Mon, 19 Jan 2026 16:28:21 +0000
+Message-ID: <481653.c3769217901@nixpkgs.nixlore.dev>
+In-Reply-To: <481653@nixpkgs.nixlore.dev>
+References: <481653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481572#issuecomment-3769217704
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481653#issuecomment-3769217901
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@faukah wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: faukah is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 481572`
-Commit: [`dafdc8ad5b99fd2d237326d01f57fe63257cd022`](https://github.com/NixOS/nixpkgs/commit/dafdc8ad5b99fd2d237326d01f57fe63257cd022) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dafdc8ad5b99fd2d237326d01f57fe63257cd022..pull/481572/head))
-Merge: [`c1fddc015d7f6581dbc842def02a39efc0eb59c8`](https://github.com/NixOS/nixpkgs/commit/c1fddc015d7f6581dbc842def02a39efc0eb59c8)
-
-Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/21143821923
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xemu
-- xemu.debug
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- xemu
-- xemu.debug
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- xemu
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- xemu
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
