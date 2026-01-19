@@ -1,32 +1,52 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emissary: init at 0.3.0
-Date: Mon, 19 Jan 2026 20:44:23 +0000
-Message-ID: <479114.rc2706032920@nixpkgs.nixlore.dev>
-In-Reply-To: <479114.patch.acf5bf6b34d8@nixpkgs.nixlore.dev>
-References: <479114@nixpkgs.nixlore.dev> <479114.patch.acf5bf6b34d8@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jan 2026 21:07:37 +0000
+Message-ID: <479114.c3770122060@nixpkgs.nixlore.dev>
+In-Reply-To: <479114@nixpkgs.nixlore.dev>
+References: <479114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479114#discussion_r2706032920
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479114#issuecomment-3770122060
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +}:
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "emissary";
-> +  version = "0.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "altonen";
-> +    repo = finalAttrs.pname;
+## `nixpkgs-review` result
 
-```suggestion
-    repo = "emissary";
-```
-(not required) It seems to be more preferred to hard-code values like this instead of using the `pname`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Additionally, the PR title should just be `emissary: init at 0.3.0` :)
+Command: `nixpkgs-review pr 479114`
+Commit: `6d05a95da46405ce66e44768bf0cf7ec47d795ef`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- emissary
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- emissary
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- emissary
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- emissary
+- nixpkgs-manual
