@@ -1,46 +1,68 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] biwascheme: init at 0.8.3
-Date: Mon, 19 Jan 2026 01:20:04 +0000
-Message-ID: <481489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] biwascheme: init at 0.8.3
+Date: Mon, 19 Jan 2026 01:20:05 +0000
+Message-ID: <481489.patch.28bd8b27a9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <481489@nixpkgs.nixlore.dev>
+References: <481489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481489/commits/28bd8b27a9d51c4bdf9b05edb37aff85e8e99dd4
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481489
-base-commit: b47158fe038513db45d6421ba052ee0da2dd4c22
+ pkgs/by-name/bi/biwascheme/package.nix | 43 ++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/bi/biwascheme/package.nix
+
+diff --git a/pkgs/by-name/bi/biwascheme/package.nix b/pkgs/by-name/bi/biwascheme/package.nix
+new file mode 100644
+index 000000000000..787db85cb3f7
+--- /dev/null
++++ b/pkgs/by-name/bi/biwascheme/package.nix
+@@ -0,0 +1,43 @@
++{
++  buildNpmPackage,
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "biwascheme";
++  version = "0.8.3";
++
++  src = fetchFromGitHub {
++    owner = "biwascheme";
++    repo = "biwascheme";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X3spl/myhcfmnJ1pN7RAoR0rc4kEM9s0DLtrN9RqyhU=";
++  };
++
++  npmDepsHash = "sha256-jVLCR6gIgK5OhH/KQPn3lYdTuNpMAEAQS1EtqIq8jTM=";
++
++  postPatch = ''
++    substituteInPlace rollup.config.js \
++      --replace-fail "git rev-parse HEAD" "echo ${finalAttrs.version}"
++  '';
++
++  env.PUPPETEER_SKIP_DOWNLOAD = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Scheme interpreter written in JavaScript";
++    homepage = "https://github.com/biwascheme/biwascheme";
++    changelog = "https://github.com/biwascheme/biwascheme/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "biwas";
++  };
++})
