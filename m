@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.12.7 -> 1.12.8
-Date: Mon, 19 Jan 2026 13:55:25 +0000
-Message-ID: <481038.c3768460943@nixpkgs.nixlore.dev>
-In-Reply-To: <481038@nixpkgs.nixlore.dev>
-References: <481038@nixpkgs.nixlore.dev>
+Subject: Re: Integer overflow in memalign leads to heap corruption
+Date: Mon, 19 Jan 2026 15:10:51 +0000
+Message-ID: <480802.closed.1768835451@nixpkgs.nixlore.dev>
+In-Reply-To: <480802@nixpkgs.nixlore.dev>
+References: <480802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481038#issuecomment-3768460943
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480802
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested working fine on `aarch64-linux`.
+Closed.
