@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gradle_9: 9.2.1 -> 9.3.0
-Date: Mon, 19 Jan 2026 23:45:57 +0000
-Message-ID: <481792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle_9: 9.2.1 -> 9.3.0
+Date: Mon, 19 Jan 2026 23:45:58 +0000
+Message-ID: <481792.patch.676610268e28@nixpkgs.nixlore.dev>
+In-Reply-To: <481792@nixpkgs.nixlore.dev>
+References: <481792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481792/commits/676610268e28b1ac322ddf45cd7bafb3fe44de33
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481402.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://docs.gradle.org/9.3.0/release-notes.html
+(cherry picked from commit 8280c62e694e91ed3ac47274aaa9325f4c69d483)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481792
-base-commit: 533a41e63a767ac23b98eb6642f56a8aa0855ce5
+ pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 6f36a4722fad..d744d6b3c3f0 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -338,8 +338,8 @@ rec {
+   # https://docs.gradle.org/current/userguide/compatibility.html
+ 
+   gradle_9 = mkGradle {
+-    version = "9.2.1";
+-    hash = "sha256-cvRMn468sa9Dg49F7lxKqcVESJizRoqz9K97YHbFvD8=";
++    version = "9.3.0";
++    hash = "sha256-DVhfadoJH8Wyvs7Yd/6rVaMGTUO4odRq6weZawkV4OA=";
+     defaultJava = jdk21;
+   };
+   gradle_8 = mkGradle {
