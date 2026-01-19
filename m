@@ -1,33 +1,45 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] naja: add meta.changelog
-Date: Mon, 19 Jan 2026 17:04:51 +0000
-Message-ID: <481695.patch.98a58ba8eb31@nixpkgs.nixlore.dev>
-In-Reply-To: <481695@nixpkgs.nixlore.dev>
-References: <481695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.84.0 -> 7.85.0
+Date: Mon, 19 Jan 2026 17:05:16 +0000
+Message-ID: <481684.c3769394386@nixpkgs.nixlore.dev>
+In-Reply-To: <481684@nixpkgs.nixlore.dev>
+References: <481684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481695/commits/98a58ba8eb3145e94f64ab0ccb31e7def5952e8d
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481684#issuecomment-3769394386
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful to see what changes in r-ryantm updates
+## `nixpkgs-review` result
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481684 --package signal-desktop --package nixosTests.signal-desktop`
+Commit: [`d6ce6b5527e74e59f94afa70bb0ef3c378016e1c`](https://github.com/NixOS/nixpkgs/commit/d6ce6b5527e74e59f94afa70bb0ef3c378016e1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6ce6b5527e74e59f94afa70bb0ef3c378016e1c..pull/481684/head))
+Merge: [`7eba23cb43d436a3f57498615897ec34ee6ed119`](https://github.com/NixOS/nixpkgs/commit/7eba23cb43d436a3f57498615897ec34ee6ed119)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/21145222283
+
 ---
- pkgs/by-name/na/naja/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
-index 97a06283fdef..25e350ac1203 100644
---- a/pkgs/by-name/na/naja/package.nix
-+++ b/pkgs/by-name/na/naja/package.nix
-@@ -110,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Structural Netlist API (and more) for EDA post synthesis flow development";
-     homepage = "https://github.com/najaeda/naja";
-+    changelog = "https://github.com/najaeda/naja/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.ngi ];
-     mainProgram = "naja_edit";
+  :white_check_mark: 1 test built:
+
+- nixosTests.signal-desktop
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.signal-desktop
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
