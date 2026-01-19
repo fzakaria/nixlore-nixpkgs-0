@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rassumfrassum: init at 0.3.1
-Date: Mon, 19 Jan 2026 01:26:22 +0000
-Message-ID: <481490.closed.1768785982@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jan 2026 01:26:23 +0000
+Message-ID: <481490.reopened.1768785983@nixpkgs.nixlore.dev>
 In-Reply-To: <481490@nixpkgs.nixlore.dev>
 References: <481490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
