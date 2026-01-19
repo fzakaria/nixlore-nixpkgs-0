@@ -1,45 +1,27 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/resolved: move warnings into config section
-Date: Mon, 19 Jan 2026 00:44:27 +0000
-Message-ID: <481484.patch.f82ffafa51cc@nixpkgs.nixlore.dev>
-In-Reply-To: <481484@nixpkgs.nixlore.dev>
-References: <481484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-regex: 2025.11.3.20251106 -> 2026.1.15.20260116
+Date: Mon, 19 Jan 2026 00:44:30 +0000
+Message-ID: <481469.c3765966517@nixpkgs.nixlore.dev>
+In-Reply-To: <481469@nixpkgs.nixlore.dev>
+References: <481469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481484/commits/f82ffafa51ccc9178aade8a8acc26c1cc5559a03
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481469#issuecomment-3765966517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/resolved.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+@dwoffinden wants to merge this PR.
 
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 51e38138a2a4..863038a250e8 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -77,11 +77,6 @@ in
-       [ "services" "resolved" "dnsovertls" ]
-       [ "services" "resolved" "settings" "Resolve" "DNSOverTLS" ]
-     )
--    {
--      warnings = optional (
--        cfg.extraConfig != ""
--      ) "services.resolved.extraConfig is deprecated; use services.resolved.settings.Resolve";
--    }
-   ];
- 
-   options = {
-@@ -170,6 +165,10 @@ in
-         }
-       ];
- 
-+      warnings = optional (
-+        cfg.extraConfig != ""
-+      ) "services.resolved.extraConfig is deprecated; use services.resolved.settings.Resolve";
-+
-       users.users.systemd-resolve.group = "systemd-resolve";
- 
-       # add resolve to nss hosts database if enabled and nscd enabled
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dwoffinden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
