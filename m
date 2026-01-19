@@ -1,17 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icdiff: 2.0.8-unstable-2025-11-11 -> release-2.0.9
-Date: Mon, 19 Jan 2026 16:08:39 +0000
-Message-ID: <479247.r3678782439@nixpkgs.nixlore.dev>
-In-Reply-To: <479247@nixpkgs.nixlore.dev>
-References: <479247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {pmars,pmars-x11}: 0.9.4 -> 0.9.5
+Date: Mon, 19 Jan 2026 16:20:43 +0000
+Message-ID: <479127.c3769182757@nixpkgs.nixlore.dev>
+In-Reply-To: <479127@nixpkgs.nixlore.dev>
+References: <479127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479247#pullrequestreview-3678782439
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479127#issuecomment-3769182757
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479127`
+Commit: `d0165e57ffdcfc50fba044b3d658020557f43b6a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- pmars
+- pmars-x11
