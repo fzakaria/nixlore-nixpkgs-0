@@ -1,15 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenly-cli: 1.0.5 -> 1.1.0
-Date: Mon, 19 Jan 2026 17:58:42 +0000
-Message-ID: <481587.merged.1768845522@nixpkgs.nixlore.dev>
-In-Reply-To: <481587@nixpkgs.nixlore.dev>
-References: <481587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.216 -> 0.0.221
+Date: Mon, 19 Jan 2026 17:59:10 +0000
+Message-ID: <481688.r3679156695@nixpkgs.nixlore.dev>
+In-Reply-To: <481688@nixpkgs.nixlore.dev>
+References: <481688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481688#pullrequestreview-3679156695
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e606f2c977dd1f6b607eccfdb57fc249ddedc23.
+Approved.
+
+I tested `rumdl check` with some files, and the happy path works.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481688`
+Commit: `a58aa963cd39fc9b65d21d188fae3e3dfc1269b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
