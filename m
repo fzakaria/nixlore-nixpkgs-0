@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: 2.8.5 -> 2.8.6
-Date: Mon, 19 Jan 2026 12:05:53 +0000
-Message-ID: <481618.patch.3e6d8e40fe7d@nixpkgs.nixlore.dev>
-In-Reply-To: <481618@nixpkgs.nixlore.dev>
-References: <481618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] osu-lazer{,-bin}: 2026.102.1 -> 2026.119.0
+Date: Mon, 19 Jan 2026 12:07:29 +0000
+Message-ID: <481616.r3677778741@nixpkgs.nixlore.dev>
+In-Reply-To: <481616@nixpkgs.nixlore.dev>
+References: <481616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481618/commits/3e6d8e40fe7ddb20d7f6b269661c12afa8f238c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481616#pullrequestreview-3677778741
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudlog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/cloudlog/package.nix b/pkgs/by-name/cl/cloudlog/package.nix
-index f3c1ed5deb74..121396bedd2c 100644
---- a/pkgs/by-name/cl/cloudlog/package.nix
-+++ b/pkgs/by-name/cl/cloudlog/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.8.5";
-+  version = "2.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    hash = "sha256-SHul8plxCA8S1DT7ThYpEn2ce1DgexWJExoz7avRMtw=";
-+    hash = "sha256-k+/KajRRKsfEFk8ApEJ154pT4cR54ZnavSrk8U4Azso=";
-   };
- 
-   postPatch = ''
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
