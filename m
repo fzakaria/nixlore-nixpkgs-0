@@ -1,19 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: Systemd unit-linking script rewrite for 60x speedups
-Date: Mon, 19 Jan 2026 10:16:07 +0000
-Message-ID: <479442.c3767533405@nixpkgs.nixlore.dev>
-In-Reply-To: <479442@nixpkgs.nixlore.dev>
-References: <479442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] minimal-bootstrap: Hook up with stdenv
+Date: Mon, 19 Jan 2026 10:18:54 +0000
+Message-ID: <479322.rc2704128216@nixpkgs.nixlore.dev>
+In-Reply-To: <479322.patch.5500570e9fb6@nixpkgs.nixlore.dev>
+References: <479322@nixpkgs.nixlore.dev> <479322.patch.5500570e9fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479442#issuecomment-3767533405
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322#discussion_r2704128216
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not sure how I should proceed now, I don’t think anybody really wants to review it, half the people want to RiiR but nobody except @ElvishJerricco has stepped up.
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -175,21 +174,20 @@ let
+> [...]
+>            # Don't patch #!/interpreter because it leads to retained
+>            # dependencies on the bootstrapTools in the final stdenv.
+>            dontPatchShebangs=1
+>            ${commonPreHook}
+>          '';
+> -        shell = "${bootstrapTools}/bin/bash";
+> -        initialPath = [ bootstrapTools ];
+> +        shell = "${stage0.bash}/bin/bash";
 
-So I’m tempted to just merge the go impl for now.
-
-Though who are the people that currently effectively maintain systemd? Maybe I should ping them on matrix.
+```suggestion
+        shell = lib.getExe stage0.bash;
+```
