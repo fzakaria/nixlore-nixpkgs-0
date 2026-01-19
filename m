@@ -1,17 +1,21 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: allow hostName to be an FQDN
-Date: Mon, 19 Jan 2026 12:25:18 +0000
-Message-ID: <465155.r3677852859@nixpkgs.nixlore.dev>
-In-Reply-To: <465155@nixpkgs.nixlore.dev>
-References: <465155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwq: init at 0.1.1
+Date: Mon, 19 Jan 2026 12:58:37 +0000
+Message-ID: <465521.rc2704680757@nixpkgs.nixlore.dev>
+In-Reply-To: <465521.patch.0c5164d8f4e7@nixpkgs.nixlore.dev>
+References: <465521@nixpkgs.nixlore.dev> <465521.patch.0c5164d8f4e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465155#pullrequestreview-3677852859
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521#discussion_r2704680757
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gw/gwq/package.nix b/pkgs/by-name/gw/gwq/package.nix
 
-Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
+
+`rev` might match branch names. I recommend using `tag`
