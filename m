@@ -1,33 +1,22 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akonadi: set MYSQLD_EXECUTABLE in extraCmakeFlags for mysql backend
-Date: Mon, 19 Jan 2026 17:07:25 +0000
-Message-ID: <481566.c3769402745@nixpkgs.nixlore.dev>
-In-Reply-To: <481566@nixpkgs.nixlore.dev>
-References: <481566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] treewide: remove superfluous pythonOlder "3.10"
+Date: Mon, 19 Jan 2026 17:11:10 +0000
+Message-ID: <481668.rc2705579393@nixpkgs.nixlore.dev>
+In-Reply-To: <481668.rc2705554093@nixpkgs.nixlore.dev>
+References: <481668@nixpkgs.nixlore.dev> <481668.rc2705554093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481566#issuecomment-3769402745
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668#discussion_r2705579393
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is related to an issue in our mariadb package.
+> diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
+> @@ -44,7 +43,7 @@ buildPythonPackage {
+>  
+>    format = "wheel";
+>  
+> -  disabled = (pythonOlder "3.10") || (pythonAtLeast "3.15");
 
-https://github.com/KDE/akonadi/blob/0f6c30389d750e7cbc9dafb4dde6bb4b0559be88/CMakeLists.txt#L208-L222
-
-At build time it tries to find it with the right name:
-
-```
-find_program(
-    MYSQLD_EXECUTABLE
-    NAMES
-        mariadbd
-        mysqld
-    PATHS
-        …/lots/of/fhs/paths…
-    DOC "The mariadbd or mysqld executable path. ONLY needed at runtime"
-)
-```
-
-If that's empty it tries to find it at runtime instead, and that runtime fallback was using the wrong name. It was fixed recently in https://github.com/KDE/akonadi/commit/07c4196d0a4f90dd56abd80afc870e2196b8505c We could backport the fix instead if we prefer it looking at runtime.
+I see there's 310 in `binary-hashes.nix` since that version is supported, but why should we keep the `pythonOlder`, could you explain it in more detail?
