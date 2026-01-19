@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrtag: 0.19.0 -> 0.20.0
-Date: Mon, 19 Jan 2026 15:40:00 +0000
-Message-ID: <481661.patch.6bad86b67287@nixpkgs.nixlore.dev>
-In-Reply-To: <481661@nixpkgs.nixlore.dev>
-References: <481661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport_17: 17.7.12 -> 17.7.14
+Date: Mon, 19 Jan 2026 15:40:45 +0000
+Message-ID: <481662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481661/commits/6bad86b67287a33bd32650ab761517088a2f7dbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481662
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrtag/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/gravitational/teleport/releases/tag/v17.7.13 https://github.com/gravitational/teleport/releases/tag/v17.7.14
+Diff: https://github.com/gravitational/teleport/compare/v17.7.12...v17.7.14
 
-diff --git a/pkgs/by-name/wr/wrtag/package.nix b/pkgs/by-name/wr/wrtag/package.nix
-index 5a6112904ef5..f1774cd7ee3b 100644
---- a/pkgs/by-name/wr/wrtag/package.nix
-+++ b/pkgs/by-name/wr/wrtag/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "wrtag";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "sentriz";
-     repo = "wrtag";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u5mLd9C1yphfCtFOKUypuswLvNzkwzRKYfPpbOAOVcQ=";
-+    hash = "sha256-LSYrkXDbl0W7V+wDixIKGlOlSE/t10m/7cdgUYUNcr0=";
-   };
- 
--  vendorHash = "sha256-CevWYD93fdt7MmWZjBKGR3+isOzWzAo5c8X55qG8/2A=";
-+  vendorHash = "sha256-u2HM1J535SgB7RrDfVjKFa7QpcK06gqr5+DZaNTxcmA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Includes a security fix for [https://github.com/advisories/GHSA-g754-hx8w-x2g6](https://github.com/advisories/GHSA-g754-hx8w-x2g6)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481662
+base-commit: 55200bcac3191153d46af97ecd446520c03ea32a
