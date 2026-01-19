@@ -1,334 +1,187 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.24.831 -> 0.24.1066
-Date: Mon, 19 Jan 2026 06:14:08 +0000
-Message-ID: <481548.patch.7c3e870808a3@nixpkgs.nixlore.dev>
-In-Reply-To: <481548@nixpkgs.nixlore.dev>
-References: <481548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ormsgpack: 1.12.0 -> 1.12.2
+Date: Mon, 19 Jan 2026 06:14:38 +0000
+Message-ID: <481516.c3766581478@nixpkgs.nixlore.dev>
+In-Reply-To: <481516@nixpkgs.nixlore.dev>
+References: <481516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481548/commits/7c3e870808a3f3bcae54bd1a78a64c5dbcc21c51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481516#issuecomment-3766581478
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix |   4 +-
- pkgs/servers/jackett/deps.json   | 126 +++++++++++++++++--------------
- 2 files changed, 70 insertions(+), 60 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index b74f1985d9c4..08e6b4f419e6 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -11,13 +11,13 @@
- 
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.24.831";
-+  version = "0.24.1066";
- 
-   src = fetchFromGitHub {
-     owner = "jackett";
-     repo = "jackett";
-     tag = "v${version}";
--    hash = "sha256-3URSLCL+e+70/DE6rknxSKORuByzB1jZlvNOgORzfHU=";
-+    hash = "sha256-o0Mu5+m6+2iVRIJ8OIlUDNUY9h3qKn1hOsSA1JYd71o=";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
-diff --git a/pkgs/servers/jackett/deps.json b/pkgs/servers/jackett/deps.json
-index c56b973a33ef..6a512bac8195 100644
---- a/pkgs/servers/jackett/deps.json
-+++ b/pkgs/servers/jackett/deps.json
-@@ -61,23 +61,23 @@
-   },
-   {
-     "pname": "Microsoft.AspNetCore.Cryptography.Internal",
--    "version": "9.0.11",
--    "hash": "sha256-h3qnUI9Yg2Wyf3jZFnbvNbuiGw/cK3n+I2Y8L8nfnHo="
-+    "version": "9.0.12",
-+    "hash": "sha256-S3YTzCZTqmHo0AtGbfzYySXnCmRFHF6KYNM+wuQlW6Q="
-   },
-   {
-     "pname": "Microsoft.AspNetCore.DataProtection",
--    "version": "9.0.11",
--    "hash": "sha256-Zo5CZ9SQdv4omvQxWqSZdlveCfQOse46y2ht4Ad1f8s="
-+    "version": "9.0.12",
-+    "hash": "sha256-fdj7Ogh+Eq4DpoZQGuvU49tRbG7pbr5l/n1xHv91aMk="
-   },
-   {
-     "pname": "Microsoft.AspNetCore.DataProtection.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-KjzXNx7tJgDRjP6SUEGBuZzhLKnZv1x9pQ6WMm8ylEE="
-+    "version": "9.0.12",
-+    "hash": "sha256-ik1OxpjTA6YvHY03C46ehfwCzctU3uxO77MpZN8j1s0="
-   },
-   {
-     "pname": "Microsoft.AspNetCore.Http",
--    "version": "2.3.0",
--    "hash": "sha256-ubPGvFwMjXbydY1gzo/m31pWq5/SsS/tGRtOotHFfBU="
-+    "version": "2.3.9",
-+    "hash": "sha256-XuOH9M6qd6XFz15TnWNnNCVd567B5BCb0wfl0Xoz5g4="
-   },
-   {
-     "pname": "Microsoft.AspNetCore.Http.Abstractions",
-@@ -91,19 +91,24 @@
-   },
-   {
-     "pname": "Microsoft.AspNetCore.JsonPatch",
--    "version": "9.0.11",
--    "hash": "sha256-MeQFvZt5GIEs9IQILjDwC72GlgyIMUH52nxsJbKCNdo="
-+    "version": "9.0.12",
-+    "hash": "sha256-4PeCo0P5yp92lbowpTwYQoEucaQnheCjapcjDYYCa+Y="
-   },
-   {
-     "pname": "Microsoft.AspNetCore.Mvc.NewtonsoftJson",
--    "version": "9.0.11",
--    "hash": "sha256-+WtuaFv9zL11yQpFDYv87BeXulu63UkqvH+cNJa3EY4="
-+    "version": "9.0.12",
-+    "hash": "sha256-Va5Z9cGbYzWHVAeHDTALM9+nuauZXkLfFW5RBjssyjo="
-   },
-   {
-     "pname": "Microsoft.AspNetCore.WebUtilities",
-     "version": "2.3.0",
-     "hash": "sha256-oJMEP44Q9ClhbyZUPtSb9jqQyJJ/dD4DHElRvkYpIOo="
-   },
-+  {
-+    "pname": "Microsoft.AspNetCore.WebUtilities",
-+    "version": "2.3.9",
-+    "hash": "sha256-B5iIW0O5K11GELwd7dc96SYTmFkvINhdodBDcL14+/w="
-+  },
-   {
-     "pname": "Microsoft.Bcl.AsyncInterfaces",
-     "version": "6.0.0",
-@@ -121,8 +126,8 @@
-   },
-   {
-     "pname": "Microsoft.Bcl.AsyncInterfaces",
--    "version": "9.0.11",
--    "hash": "sha256-j9ApMWa0U++opbSgoag6SeryghKqRH5PmyEeuyBUaoU="
-+    "version": "9.0.12",
-+    "hash": "sha256-kWcD+J3uXlKaZLkG1n2QMFnKEWi5gSyJzcNWvc68knY="
-   },
-   {
-     "pname": "Microsoft.Bcl.TimeProvider",
-@@ -141,8 +146,8 @@
-   },
-   {
-     "pname": "Microsoft.Extensions.Configuration",
--    "version": "9.0.11",
--    "hash": "sha256-Luot2bOpYOV0uM+ISdOCvtN1/IjZarj6aBWT+OdjT/o="
-+    "version": "9.0.12",
-+    "hash": "sha256-VFkOp9M/u1NbuxQH2nc7/JyC3LvlIxk4CHJ6tuG7BDc="
-   },
-   {
-     "pname": "Microsoft.Extensions.Configuration.Abstractions",
-@@ -151,8 +156,8 @@
-   },
-   {
-     "pname": "Microsoft.Extensions.Configuration.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-bBvR5XeJpoim/4JUsDtp+z7GU2vx37NwjAjeXLc+Ycg="
-+    "version": "9.0.12",
-+    "hash": "sha256-FYIGDiv0aVApHCpoVQs4o9sWeFZhXb3XfK/zWXYlH1g="
-   },
-   {
-     "pname": "Microsoft.Extensions.DependencyInjection",
-@@ -166,23 +171,23 @@
-   },
-   {
-     "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-7ybl+oJ7NkkOX3Ns7KAgaHy3CP2LvI1VBTJ9WbMIYC0="
-+    "version": "9.0.12",
-+    "hash": "sha256-EZt7Vjl0dll6GZOVCTfC2cYxAG5IWtJHeOGlDJ7rHTg="
-   },
-   {
-     "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-kbhGSCfsrhh+aCU2l2bUpC6/r2UL42khFVp8mMJdZtQ="
-+    "version": "9.0.12",
-+    "hash": "sha256-4pejR//BfEIbjcH5+galqF7tMXlolBgVp7sHy4E2zoE="
-   },
-   {
-     "pname": "Microsoft.Extensions.FileProviders.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-xBLCCrTgcXEu97+8QXAhpurtKntak5xkc4kpDLXGLFQ="
-+    "version": "9.0.12",
-+    "hash": "sha256-P6WRAZSAUbO6YlC6eB9BWGPqej3hJWwfALODqNvGebA="
-   },
-   {
-     "pname": "Microsoft.Extensions.Hosting.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-hSaL6InhpqvG/KDwXascN3Tphn+QR7I+4dlfpgjoMBo="
-+    "version": "9.0.12",
-+    "hash": "sha256-t/7rol1scjtqAVk/MtEvItvI+Gl6ngRKgdsGDs5yFZY="
-   },
-   {
-     "pname": "Microsoft.Extensions.Logging",
-@@ -196,8 +201,8 @@
-   },
-   {
-     "pname": "Microsoft.Extensions.Logging.Abstractions",
--    "version": "9.0.11",
--    "hash": "sha256-hk1zL4wTkoix+681q7MC/B9VLThibu4L01Pj6ZtNy14="
-+    "version": "9.0.12",
-+    "hash": "sha256-pl+0ezSkx+GND5pH2gtvhdMiCPodD1YvNP7wl4gDQt4="
-   },
-   {
-     "pname": "Microsoft.Extensions.ObjectPool",
-@@ -216,8 +221,8 @@
-   },
-   {
-     "pname": "Microsoft.Extensions.Options",
--    "version": "9.0.11",
--    "hash": "sha256-e7yi+sje07SUUxbZ6+ZjvcFMgUtpLZ8vz1KdPinF310="
-+    "version": "9.0.12",
-+    "hash": "sha256-WuEpn1zvPWdS+TTu30s1Z3KMUt+4GpdwRpzqrhtfd60="
-   },
-   {
-     "pname": "Microsoft.Extensions.Primitives",
-@@ -226,13 +231,13 @@
-   },
-   {
-     "pname": "Microsoft.Extensions.Primitives",
--    "version": "9.0.11",
--    "hash": "sha256-T1t0dsPVxP0TrmXfPXsA+wZKgS7TecZXvRS261G+KY8="
-+    "version": "9.0.12",
-+    "hash": "sha256-aJBpI8kad6jm0Pno4WQWJZnbM2E3zayjfa8gvoMXI7I="
-   },
-   {
-     "pname": "Microsoft.Net.Http.Headers",
--    "version": "2.3.0",
--    "hash": "sha256-XY3OyhKTzUVbmMnegp0IxApg8cw97RD9eXC2XenrOqE="
-+    "version": "2.3.8",
-+    "hash": "sha256-IgcqzFtv8NAmnb8uvr+lEKHWSehpK3eciCIZ/lcFyaI="
-   },
-   {
-     "pname": "Microsoft.NET.Test.Sdk",
-@@ -376,18 +381,23 @@
-   },
-   {
-     "pname": "NLog",
--    "version": "5.4.0",
--    "hash": "sha256-l2R0UHHCL02KPMC96e62AL2ONFD0PAty619y9UnD25A="
-+    "version": "5.5.0",
-+    "hash": "sha256-WkuKGo3iEqJruQuRZXMksqIbAQjZbFIANcm0zZr/fYE="
-+  },
-+  {
-+    "pname": "NLog",
-+    "version": "5.5.1",
-+    "hash": "sha256-cLAAj2QWWhbfh4vgnE/fLq5Rpr3uTe4ufnVWTig0nEo="
-   },
-   {
-     "pname": "NLog.Extensions.Logging",
--    "version": "5.4.0",
--    "hash": "sha256-9pVBguAKnjmbtKM3wBVBEzovXkoEXgqvB4IhiayAkVo="
-+    "version": "5.5.0",
-+    "hash": "sha256-gdhJP9V5lDHgRS8gpFDgW6CkkLKo+tACCqPvERLaZ68="
-   },
-   {
-     "pname": "NLog.Web.AspNetCore",
--    "version": "5.4.0",
--    "hash": "sha256-tDCsOqYNVg+dNBk85HjNgbZuQwMgGPIdsMqoPhhPROk="
-+    "version": "5.5.0",
-+    "hash": "sha256-1n8wzNMBIVoLjDlFUyNO7lsunz6E8LlBHpokDFrLjA8="
-   },
-   {
-     "pname": "NUnit",
-@@ -706,8 +716,8 @@
-   },
-   {
-     "pname": "System.Diagnostics.EventLog",
--    "version": "9.0.11",
--    "hash": "sha256-uC7YVy03iVJnizcaCxCN6Vnx9rv/1gG3lq3cFXaSsUY="
-+    "version": "9.0.12",
-+    "hash": "sha256-FQ0W9uvdNwW4zYPm8r436a6ThZ8fXNTuE2ByxWKhXrY="
-   },
-   {
-     "pname": "System.Diagnostics.Tools",
-@@ -776,8 +786,8 @@
-   },
-   {
-     "pname": "System.IO.Pipelines",
--    "version": "9.0.11",
--    "hash": "sha256-ogNiml57jAA8ktmOTRfVU5Y81KHKPZVoCNKtB47B7FM="
-+    "version": "9.0.12",
-+    "hash": "sha256-QB79/Sv076sbhuam8IDCKsfYcZsGZtz53Hrg1XmJZFU="
-   },
-   {
-     "pname": "System.Linq",
-@@ -961,8 +971,8 @@
-   },
-   {
-     "pname": "System.Security.Cryptography.Pkcs",
--    "version": "9.0.11",
--    "hash": "sha256-3DwZRsewv5TpdSkc5RDbBAuqimFVHKH8nZy1QYS8EGU="
-+    "version": "9.0.12",
-+    "hash": "sha256-x49sviUYfmI9m0Gm+a4vkTmHn5smecqwObmJ/mBh+xo="
-   },
-   {
-     "pname": "System.Security.Cryptography.Primitives",
-@@ -976,8 +986,8 @@
-   },
-   {
-     "pname": "System.Security.Cryptography.ProtectedData",
--    "version": "9.0.11",
--    "hash": "sha256-YM/qsal5EpLC/qWI+wf5kHgtTcBSuOthngiu9ai+1Lw="
-+    "version": "9.0.12",
-+    "hash": "sha256-QPL673ebdqDAXM+oB2GPhIV+y+/mMHd1mok55b+JEhE="
-   },
-   {
-     "pname": "System.Security.Cryptography.X509Certificates",
-@@ -986,8 +996,8 @@
-   },
-   {
-     "pname": "System.Security.Cryptography.Xml",
--    "version": "9.0.11",
--    "hash": "sha256-N62TCLyn4NCIr/Zi56J+n862QIlTz/IbjXcJXOaaPh4="
-+    "version": "9.0.12",
-+    "hash": "sha256-iJiA1aqqv2cQmkZieje+AyVsLXtf78YjMvmO7tGiwlk="
-   },
-   {
-     "pname": "System.Security.Principal.Windows",
-@@ -1001,8 +1011,8 @@
-   },
-   {
-     "pname": "System.ServiceProcess.ServiceController",
--    "version": "9.0.11",
--    "hash": "sha256-Z4ux6RuYsleD+DRQSybH/DGFmHD53IHwSe86+ddyYDc="
-+    "version": "9.0.12",
-+    "hash": "sha256-3emvlVHvUKQqX+pf50UonnrDghzq32C/Zh96Wcpg5nU="
-   },
-   {
-     "pname": "System.Text.Encoding",
-@@ -1011,8 +1021,8 @@
-   },
-   {
-     "pname": "System.Text.Encoding.CodePages",
--    "version": "9.0.11",
--    "hash": "sha256-hZZPd8HwHIywSIKukN3V50dIN46EI4Xe5paRjUiCRB4="
-+    "version": "9.0.12",
-+    "hash": "sha256-RUOuo/Ti9orjkJsFbonY0CN/AstQKVBBQwn70W2G158="
-   },
-   {
-     "pname": "System.Text.Encoding.Extensions",
-@@ -1026,13 +1036,13 @@
-   },
-   {
-     "pname": "System.Text.Encodings.Web",
--    "version": "9.0.11",
--    "hash": "sha256-NuD3LzSL1u02UC+tepeCEgfq5rPXpGdYJCWY0zyCeVk="
-+    "version": "9.0.12",
-+    "hash": "sha256-hcHdVe/scC1VgitjHdx/zsG/YwZ3rMgRMCPAwsvG79s="
-   },
-   {
-     "pname": "System.Text.Json",
--    "version": "9.0.11",
--    "hash": "sha256-eufG191lCpSBB471mXeOU/Osp1WAUZvCq+DoB+q9dyU="
-+    "version": "9.0.12",
-+    "hash": "sha256-1YwyeEaYl6sju0ViAeAAdVqfE2uv8yZp/0gWf/30p2Q="
-   },
-   {
-     "pname": "System.Text.RegularExpressions",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481516`
+Commit: `5f7034c7a52156f772e084bdf349f0ee2f596277`
+
+---
+### `x86_64-linux`
+
+  :x: 12 packages failed to build:
+
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python314Packages.executorch
+- python314Packages.executorch.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.torchtune
+- python314Packages.torchtune.dist
+
+  :white_check_mark: 98 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.ormsgpack
+- python313Packages.ormsgpack.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-postgres.dist
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-checkpoint-sqlite.dist
+- python314Packages.langgraph-checkpoint.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-prebuilt.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.ormsgpack
+- python314Packages.ormsgpack.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.executorch
+<pre>-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/pch/pch.h
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/reflection_generated.h
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/idl.h
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/allocator.h
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/default_allocator.h
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/flatbuffers-config.cmake
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/BuildFlatBuffers.cmake
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/flatbuffers-config-version.cmake
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/bin/flatc
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/FlatcTargets.cmake
+-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/FlatcTargets-noconfig.cmake
+[  3%] Completed &#x27;flatbuffers_ep&#x27;
+[  3%] Built target flatbuffers_ep
+[  3%] Linking CXX static library libeigen_blas.a
+[  3%] Built target eigen_blas
+make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
+make: *** [Makefile:221: portable_lib] Error 2
+error: command &#x27;/nix/store/l49d16mmf8q7fjjpyb5fm9kk7shilhnn-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+
+python314Packages.langchain-mongodb
+<pre>/nix/store/n97z68q3jaakklzzpa57j9481hh0c1vm-python3.14-langchain-core-1.2.5/lib/python3.14/site-packages/langchain_core/callbacks/manager.py:32: in &lt;module&gt;
+    from langchain_core.messages import BaseMessage, get_buffer_string
+/nix/store/n97z68q3jaakklzzpa57j9481hh0c1vm-python3.14-langchain-core-1.2.5/lib/python3.14/site-packages/langchain_core/messages/__init__.py:6: in &lt;module&gt;
+    from langchain_core.utils.utils import LC_AUTO_PREFIX, LC_ID_PREFIX, ensure_id
+/nix/store/n97z68q3jaakklzzpa57j9481hh0c1vm-python3.14-langchain-core-1.2.5/lib/python3.14/site-packages/langchain_core/utils/utils.py:19: in &lt;module&gt;
+    from langchain_core.utils.pydantic import (
+/nix/store/n97z68q3jaakklzzpa57j9481hh0c1vm-python3.14-langchain-core-1.2.5/lib/python3.14/site-packages/langchain_core/utils/pydantic.py:41: in &lt;module&gt;
+    from pydantic.v1 import BaseModel as BaseModelV1
+/nix/store/v0fq3sahvxzn25zg8clv3lcnxyq1d21s-python3.14-pydantic-2.12.4/lib/python3.14/site-packages/pydantic/v1/__init__.py:138: in &lt;module&gt;
+    warnings.warn(
+E   UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3.14 or greater.
+=========================== short test summary info ============================
+ERROR tests/unit_tests/test_cache.py - UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3....
+ERROR tests/unit_tests/test_chat_message_histories.py - UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3....
+ERROR tests/unit_tests/test_imports.py - UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3....
+ERROR tests/unit_tests/test_retrievers.py - UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3....
+ERROR tests/unit_tests/test_tools.py - UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3....
+ERROR tests/unit_tests/test_vectorstores.py - UserWarning: Core Pydantic V1 functionality isn&#x27;t compatible with Python 3....
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 6 errors in 0.32s ===============================</pre>
