@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meilisearch: 1.32.2 -> 1.33.0
-Date: Mon, 19 Jan 2026 16:46:36 +0000
-Message-ID: <481690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: 1.32.2 -> 1.33.0
+Date: Mon, 19 Jan 2026 16:46:37 +0000
+Message-ID: <481690.patch.abd6033067be@nixpkgs.nixlore.dev>
+In-Reply-To: <481690@nixpkgs.nixlore.dev>
+References: <481690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481690/commits/abd6033067bef404f7458e9fefdd9063059a80c4
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +16,33 @@ Content-Transfer-Encoding: 8bit
 * changelog: https://github.com/meilisearch/meilisearch/releases/tag/v1.33.0
 
 Resolves: NixOS/nixpkgs#481683
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481690
-base-commit: 98cc984cb2b7e8de47c468cc5375f95c5a0c0b98
+ pkgs/by-name/me/meilisearch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index 3a1b810147eb..757aad01951b 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -8,18 +8,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "meilisearch";
+-  version = "1.32.2";
++  version = "1.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meilisearch";
+     repo = "meilisearch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-72AflpW0z1vpPEYsP07U9NJ84CEPhAbLo+tXxI8Qha4=";
++    hash = "sha256-OC8JPG/UAgBm+l5bFG4A+4/3cqkUMbeBkqIG+rjiucY=";
+   };
+ 
+   cargoBuildFlags = [ "--package=meilisearch" ];
+ 
+-  cargoHash = "sha256-UCQk76TB7gWFd0077RQ39IXGrGjc6hxhXJW0pBheADU=";
++  cargoHash = "sha256-MwCbrPnWLipuSaJdtrm595e/geE/pb6Nw1vHL7l/XRU=";
+ 
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
