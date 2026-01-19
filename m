@@ -1,74 +1,75 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "zluda-violet" <zluda-violet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nixpkgs-updaters-library: 3.0.0 -> 3.1.1
-Date: Mon, 19 Jan 2026 20:00:21 +0000
-Message-ID: <481733.c3769929788@nixpkgs.nixlore.dev>
-In-Reply-To: <481733@nixpkgs.nixlore.dev>
-References: <481733@nixpkgs.nixlore.dev>
+Subject: zluda: Needs Git LFS checkout (fails with `error: Invalid bitcode signature` due to missing files)
+Date: Mon, 19 Jan 2026 20:02:22 +0000
+Message-ID: <481739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481733#issuecomment-3769929788
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481739
+X-GitHub-Login: zluda-violet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No regressions, 3.14 is broken because of a dependency
+### Nixpkgs version
 
-## `nixpkgs-review` result
+- Stable (25.11)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Describe the bug
 
-Command: `nixpkgs-review pr 481733`
-Commit: `fbd49e351ac2e76fce71a1c20e3e40e42a8b3707`
+One of our users (@Jackaed) reported an `error: Invalid bitcode signature` while trying to use ZLUDA on NixOS. ZLUDA recently switched to using Git LFS to store prebuilt bitcode files that are linked into the final compiler output, so this is likely due to not running `git lfs checkout` before building. I believe this can be fixed by adding `fetchLFS = true` to https://github.com/NixOS/nixpkgs/blob/7f805255d6eeaeb3f2fa414ee1c884ca8a0b3837/pkgs/by-name/zl/zluda/package.nix#L21.
 
----
-### `x86_64-linux`
+### Steps to reproduce
 
-  :x: 2 packages failed to build:
+Likely any CUDA program which launches a kernel will have this issue.
 
-- python314Packages.nixpkgs-updaters-library
-- python314Packages.nixpkgs-updaters-library.dist
+### Expected behaviour
 
-  :white_check_mark: 2 packages built:
+Programs should not fail with `error: Invalid bitcode signature`
 
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
+### Screenshots
 
----
-### `aarch64-linux`
+_No response_
 
-  :x: 2 packages failed to build:
+### Relevant log output
 
-- python314Packages.nixpkgs-updaters-library
-- python314Packages.nixpkgs-updaters-library.dist
+```console
 
-  :white_check_mark: 2 packages built:
+```
 
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
+### Additional context
 
----
-### `x86_64-darwin`
+_No response_
 
-  :x: 2 packages failed to build:
+### System metadata
 
-- python314Packages.nixpkgs-updaters-library
-- python314Packages.nixpkgs-updaters-library.dist
+- system: `"x86_64-linux"`
+- host os: `Linux 6.18.3, NixOS, 26.05 (Yarara), 26.05pre-git`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.32.4+1`
+- nixpkgs: `/nix/store/79z053i98cgkhpm20rvmybiwi7bfz7n1-Patched-nixpkgs`
 
-  :white_check_mark: 2 packages built:
+### Notify maintainers
 
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
+@errnoh 
 
 ---
-### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python314Packages.nixpkgs-updaters-library
-- python314Packages.nixpkgs-updaters-library.dist
 
-  :white_check_mark: 2 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481739
