@@ -1,19 +1,37 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rathole: 0.5.0-unstable-2024-06-06 -> 0.5.0-unstable-2025-07-29
-Date: Mon, 19 Jan 2026 11:54:07 +0000
-Message-ID: <481598.c3767955745@nixpkgs.nixlore.dev>
-In-Reply-To: <481598@nixpkgs.nixlore.dev>
-References: <481598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.102.1 -> 2026.119.0
+Date: Mon, 19 Jan 2026 11:55:59 +0000
+Message-ID: <481606.c3767963734@nixpkgs.nixlore.dev>
+In-Reply-To: <481606@nixpkgs.nixlore.dev>
+References: <481606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481598#issuecomment-3767955745
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481606#issuecomment-3767963734
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Recently maintainers seem to be more active, so that's reassuring at least. Hopefully we can ping them to make a release soon.
+## `nixpkgs-review` result
 
-Yes, it seems like it is going forward again now. The dev branch now includes a 0.6.0-beta which uses rust 1.92, hopefully also the other currently open PRs will get merged at some point in the nearer future.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Regarding the 0.6.0-beta, I haven't completely figured out what development states can/should be referenced by nixpkgs, for example would it be okay to release this unstable `dev` changes to `nixos-unstable`? Or should we wait for these changes to appear in the upstream master?
+Command: `nixpkgs-review pr 481606`
+Commit: [`0fe75f761fdb8d29dc7b05a4a47bf22b8146cdc8`](https://github.com/NixOS/nixpkgs/commit/0fe75f761fdb8d29dc7b05a4a47bf22b8146cdc8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fe75f761fdb8d29dc7b05a4a47bf22b8146cdc8..pull/481606/head))
+Merge: [`4bc7c2e8e7a414bc3ad82037bd1696f86f0eea83`](https://github.com/NixOS/nixpkgs/commit/4bc7c2e8e7a414bc3ad82037bd1696f86f0eea83)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/21136412136
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
