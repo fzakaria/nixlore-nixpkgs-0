@@ -1,33 +1,48 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openloco: add mainProgram
-Date: Mon, 19 Jan 2026 12:11:18 +0000
-Message-ID: <481584.r3677794338@nixpkgs.nixlore.dev>
-In-Reply-To: <481584@nixpkgs.nixlore.dev>
-References: <481584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vampire: 5.0.0 -> 5.0.1
+Date: Mon, 19 Jan 2026 12:12:53 +0000
+Message-ID: <481619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481584#pullrequestreview-3677794338
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481619
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bump the version, remove the unneeded installPhase and fix the isabelle build with the changes
 
-Hi @mio-19
+## Things done
 
-I'm noticing that the derivation as a `data` sub folder within `$out/bin`, it would be nice to put it in a better place. 
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-├── $out/
-│   ├──  bin
-│   │    └── data
-│   └── OpenLoco
-├── include
-│   └── sfl
-└── share
-```
-hmm maybe in `share`? what do you think? 
-Not a blocker for this pr of coure
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481619
+base-commit: 13b0f9e6ac78abbbb736c635d87845c4f4bee51b
