@@ -1,55 +1,40 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nixpkgs-updaters-library: 3.0.0 -> 3.1.1
-Date: Mon, 19 Jan 2026 19:17:45 +0000
-Message-ID: <481733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nixpkgs-updaters-library: 3.0.0 -> 3.1.1
+Date: Mon, 19 Jan 2026 19:17:46 +0000
+Message-ID: <481733.patch.fbd49e351ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <481733@nixpkgs.nixlore.dev>
+References: <481733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481733/commits/fbd49e351ac2e76fce71a1c20e3e40e42a8b3707
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added support for updating entries by their IDs. If we take Vim plugins as an example:
-```sh
-# instead of using
-vim-plugins-updater update 'https://github.com/folke/lazy.nvim/'
-# you can now just reference the plugin's name!
-vim-plugins-updater update lazy-nvim
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-CC @NixOS/neovim
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481733
-base-commit: 5e195a5a3442e4a342bfda7e0528b68c3a2f03eb
+ .../python-modules/nixpkgs-updaters-library/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
+index fead292d58e0..e86a36b9aa61 100644
+--- a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
++++ b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
+@@ -30,7 +30,7 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "nixpkgs-updaters-library";
+-  version = "3.0.0";
++  version = "3.1.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.13";
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "PerchunPak";
+     repo = "nixpkgs-updaters-library";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0N88valEw+QElMjy84TBKGuqqh9anKhHdW0jQfQ4qd4=";
++    hash = "sha256-y6EVoxu/3aBRce2bQsnlt/faZY17b8Rr4hd7wsTPnjE=";
+   };
+ 
+   postPatch = ''
