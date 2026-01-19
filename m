@@ -1,36 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Mon, 19 Jan 2026 06:49:02 +0000
-Message-ID: <446307.c3766725972@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-caller: drop
+Date: Mon, 19 Jan 2026 14:17:02 +0000
+Message-ID: <446076.c3768559438@nixpkgs.nixlore.dev>
+In-Reply-To: <446076@nixpkgs.nixlore.dev>
+References: <446076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3766725972
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446076#issuecomment-3768559438
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Man. This is really annyoing:
-```
-crowdsec.service: ConfigurationDirectory 'crowdsec' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 750)
-crowdsec.service: ConfigurationDirectory 'crowdsec/acquis.d' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 750)
-Nothing to do, the hub index is up to date.
-crowdsec.service: ConfigurationDirectory 'crowdsec' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 750)
-crowdsec.service: ConfigurationDirectory 'crowdsec/acquis.d' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 750)
-```
-I'm not able to fix this.
-I've tried to add this:
-```bash
-              after = [
-                "network-online.target"
+> `proton-caller` does have a fork [here](https://github.com/gtors/proton-caller), with its last commit in 2023 (I assume that's because it doesn't have any bugs that need fixing). Not sure if this is enough of a reason to add it back to nixpkgs, but it would be great to have it back.
 
-                "systemd-tmpfiles-setup.service"
-                "systemd-tmpfiles-setup-dev-early.service"
-                "systemd-tmpfiles-setup-dev.service"
-                "systemd-tmpfiles-clean.service"
-                "systemd-tmpfiles-clean.timer"
-              ];
-```
-to the `crowdsec` service but I'm still getting the waring. Only if I do `sudo systemd-tmpfiles --create` after the `crowdsec` service started (with the warning) and restart `crowdsec`, the warning disappears. https://tornaxo7.de/emojis/peepoRage.png
+No activity in 3 years and only 11 stars doesn't look very promising, unfortunately. I'm afraid it is not popular enough to be added back to Nixpkgs as-is, and it is likely vulnerable to several classes of security issues due to its age.
