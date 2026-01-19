@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "catuhana" <catuhana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.ghcup: deprecate
-Date: Mon, 19 Jan 2026 11:09:04 +0000
-Message-ID: <481229.c3767776297@nixpkgs.nixlore.dev>
-In-Reply-To: <481229@nixpkgs.nixlore.dev>
-References: <481229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp{,-headless}: fix `updateScript` shell script
+Date: Mon, 19 Jan 2026 11:10:48 +0000
+Message-ID: <481417.c3767784371@nixpkgs.nixlore.dev>
+In-Reply-To: <481417@nixpkgs.nixlore.dev>
+References: <481417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481229#issuecomment-3767776297
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481417#issuecomment-3767784371
+X-GitHub-Login: catuhana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do you fix ghcup? Has anything changed about the fact, that ghcup has no use on nixos?
+Thanks!
+
+> I also do not know the actual rule for it. But as far as I know, they use `.1` for beta releases and `.0` for stable releases.
+
+I believe it's still a safe bet to include the last segment in the version, which #481432 handled.
