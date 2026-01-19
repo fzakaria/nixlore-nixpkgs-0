@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.types-protobuf: 6.32.1.20251105 -> 6.32.1.20251210
-Date: Mon, 19 Jan 2026 17:46:32 +0000
-Message-ID: <470433.closed.1768844792@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jan 2026 17:46:38 +0000
+Message-ID: <470433.reopened.1768844798@nixpkgs.nixlore.dev>
 In-Reply-To: <470433@nixpkgs.nixlore.dev>
 References: <470433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
