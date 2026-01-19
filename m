@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cohttp: 6.2.0 -> 6.2.1
-Date: Mon, 19 Jan 2026 07:10:58 +0000
-Message-ID: <481562.patch.ff13586d73b2@nixpkgs.nixlore.dev>
-In-Reply-To: <481562@nixpkgs.nixlore.dev>
-References: <481562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacs: withEmacsPlus, patches for darwin
+Date: Mon, 19 Jan 2026 07:17:34 +0000
+Message-ID: <481563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481562/commits/ff13586d73b262d83053fa995070a46854cbc5fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481563
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Light-weight patchset for various versions of emacs to make it more darwin native. See https://github.com/d12frosted/homebrew-emacs-plus
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index 85504e97f58f..cd54c29f00b9 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -19,7 +19,7 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "cohttp";
--  version = if lib.versionAtLeast ocaml.version "4.13" then "6.2.0" else "5.3.1";
-+  version = if lib.versionAtLeast ocaml.version "4.13" then "6.2.1" else "5.3.1";
- 
-   minimalOCamlVersion = "4.08";
- 
-@@ -27,7 +27,7 @@ buildDunePackage (finalAttrs: {
-     url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${finalAttrs.version}/cohttp-${finalAttrs.version}.tbz";
-     hash =
-       {
--        "6.2.0" = "sha256-bwV1TK8z1rdeii4aISDKe1Ag4TiLwgJIRC0TOZNt3zs=";
-+        "6.2.1" = "sha256-ZQgCR3Y0QtHcPNkGeLgjO3mHcvA2rIHNHqreH11mpl8=";
-         "5.3.1" = "sha256-9eJz08Lyn/R71+Ftsj4fPWzQGkC+ACCJhbxDTIjUV2s=";
-       }
-       ."${finalAttrs.version}";
+I'm using this locally, thought I'd contribute it to nixpkgs. What do y'all think? Does it fit?
+
+I searched the pull request history for something similar but oculdn't find anything.
+
+Context: homebrew-emacs-plus is an emacs "distribution" which is a very light weight set of patches on stock emacs, to give it access to some more native macos apis. Using homebrew you'd have to install a full separate tap and separate binary, like macport (I think?), but in reality it's just a few patches which you can apply to the original emacs derivation directly.
+
+Features include:
+- hook for light/dark theme switch
+- rounded corners
+- smooth, pixel resolution resizing
+- no titlebar
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481563
+base-commit: 694c24297463abaf81d8d74ce241077ddad03f05
