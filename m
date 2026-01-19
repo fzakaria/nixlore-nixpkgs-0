@@ -1,19 +1,21 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stock-tui: init at 0.1.0
-Date: Mon, 19 Jan 2026 04:06:31 +0000
-Message-ID: <480913.r3676173566@nixpkgs.nixlore.dev>
-In-Reply-To: <480913@nixpkgs.nixlore.dev>
-References: <480913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irqbalance: 1.9.4-unstable-2025-06-10 -> 1.9.5
+Date: Mon, 19 Jan 2026 04:53:01 +0000
+Message-ID: <480873.c3766395027@nixpkgs.nixlore.dev>
+In-Reply-To: <480873@nixpkgs.nixlore.dev>
+References: <480873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480913#pullrequestreview-3676173566
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480873#issuecomment-3766395027
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#writing-good-commit-messages
+> 
+> > Simple package version updates need to include […] a reference to the release notes or changelog
+> 
+> You ticked the box, yet this is not true. Why?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+missed that recent wording change
