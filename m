@@ -1,54 +1,51 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drum-machine: 1.5.0 -> 2.2.0
-Date: Mon, 19 Jan 2026 17:48:24 +0000
-Message-ID: <481715.patch.91acbda3d22b@nixpkgs.nixlore.dev>
-In-Reply-To: <481715@nixpkgs.nixlore.dev>
-References: <481715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chess-clock: 0.6.1 -> 0.6.2
+Date: Mon, 19 Jan 2026 17:48:43 +0000
+Message-ID: <481706.c3769535586@nixpkgs.nixlore.dev>
+In-Reply-To: <481706@nixpkgs.nixlore.dev>
+References: <481706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481715/commits/91acbda3d22be325b3234a97438153a1981506d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481706#issuecomment-3769535586
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drum-machine/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/drum-machine/package.nix b/pkgs/by-name/dr/drum-machine/package.nix
-index ba6d620b669c..d916e44fcca2 100644
---- a/pkgs/by-name/dr/drum-machine/package.nix
-+++ b/pkgs/by-name/dr/drum-machine/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   appstream,
-+  blueprint-compiler,
-   desktop-file-utils,
-   fetchFromGitHub,
-   glib,
-@@ -18,20 +19,21 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "drum-machine";
--  version = "1.5.0";
-+  version = "2.2.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Revisto";
-     repo = "drum-machine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F3h3BxLNkJq0jpfNOGcTbckpc8CksyA3Bc8GNKviB+I=";
-+    hash = "sha256-CBDRoUD4kvbqkyUzxmPEcbW4UJLycRAYC4s40fZ0xYY=";
-   };
- 
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     appstream
-+    blueprint-compiler
-     desktop-file-utils
-     glib
-     gobject-introspection
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481706`
+Commit: [`116f8e89f53d05faa68dd25affa197fae6d230a0`](https://github.com/NixOS/nixpkgs/commit/116f8e89f53d05faa68dd25affa197fae6d230a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/116f8e89f53d05faa68dd25affa197fae6d230a0..pull/481706/head))
+Merge: [`63c7b2221d2847731650c5b5456ce1355827bda0`](https://github.com/NixOS/nixpkgs/commit/63c7b2221d2847731650c5b5456ce1355827bda0)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21146541112
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chess-clock
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chess-clock
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- chess-clock
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- chess-clock
