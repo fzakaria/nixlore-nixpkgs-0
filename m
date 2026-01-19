@@ -1,25 +1,37 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] rke2: update all packages
-Date: Mon, 19 Jan 2026 02:47:19 +0000
-Message-ID: <481167.rc2703046960@nixpkgs.nixlore.dev>
-In-Reply-To: <481167.rc2702722793@nixpkgs.nixlore.dev>
-References: <481167@nixpkgs.nixlore.dev> <481167.rc2702722793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selfci: init at 0-unstable-2026-01-17
+Date: Mon, 19 Jan 2026 02:48:08 +0000
+Message-ID: <481172.rc2703047938@nixpkgs.nixlore.dev>
+In-Reply-To: <481172.rc2702035458@nixpkgs.nixlore.dev>
+References: <481172@nixpkgs.nixlore.dev> <481172.rc2702035458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481167#discussion_r2703046960
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481172#discussion_r2703047938
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
-> @@ -50,6 +52,6 @@ rec {
->    ) extraArgs;
->  
->    # Automatically set by update script
-> -  rke2_stable = rke2_1_33;
-> +  rke2_stable = rke2_1_34;
+> diff --git a/pkgs/by-name/se/selfci/package.nix b/pkgs/by-name/se/selfci/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "selfci";
+> +  version = "0-unstable-2026-01-17";
+> +
+> +  src = fetchgit {
+> +    url = "https://radicle.dpc.pw/z2tDzYbAXxTQEKTGFVwiJPajkbeDU.git";
 
-I gave this some thought and I think keeping it pinned to one version through a release cycle does make more sense, yeah. Otherwise using `rke2_stable` could pretty easily break multi-node deployments that don't expect it to update with no warning, and because we don't backport new minor versions `rke2_latest` shouldn't change through release cycles already. It'd definitely feel weird if `rke2_stable` was actually *less* stable than `rke2_latest` in that sense.
+> While the radicle is p2p and the source code is redundantly stored in the network, the git link here is just a wrapper exposing git interface running on my $5 VPS.
 
-We probably also need to add some documentation/comment saying changes to the aliases shouldn't be backported, should I make the PR?
+Why aren't there more of these "wrappers" among the nodes seeding the repo though? Is that just not how it works?
+
+> https://github.com/NixOS/nix/pull/10567 would allow Nix to use rad directly, which would be sweet.
+
+That would be nice to see merged.
+
+> BTW. I thought NixOS / hydra / something was actually caching all the building sources so once this builds all NixOS users would be covered effectively forever, right? Just curious. I think that VPS easily has 99.9% uptime anyway.
+
+I'm not sure what the details are regarding caching, but regardless the VPS will need to be up on successive version bumps, of course.
