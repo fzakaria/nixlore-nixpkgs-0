@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 2.0.14 -> 2.0.15
-Date: Mon, 19 Jan 2026 21:34:36 +0000
-Message-ID: <481384.r3679680197@nixpkgs.nixlore.dev>
-In-Reply-To: <481384@nixpkgs.nixlore.dev>
-References: <481384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ghapi: 1.0.8 -> 1.0.9
+Date: Mon, 19 Jan 2026 21:34:40 +0000
+Message-ID: <481508.merged.1768858480@nixpkgs.nixlore.dev>
+In-Reply-To: <481508@nixpkgs.nixlore.dev>
+References: <481508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481384#pullrequestreview-3679680197
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481508
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2d52cd7959dee697ae0794d8f9faae1515227716.
