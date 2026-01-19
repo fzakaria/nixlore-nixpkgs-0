@@ -1,51 +1,27 @@
-From: "FlameFlag" <github@flameflag.dev>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisper-cpp: 1.8.2 -> 1.8.3
-Date: Mon, 19 Jan 2026 08:11:49 +0000
-Message-ID: <481570.patch.4dc98aa8b964@nixpkgs.nixlore.dev>
-In-Reply-To: <481570@nixpkgs.nixlore.dev>
-References: <481570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 26.2.0-57363 -> 26.2.1-57371
+Date: Mon, 19 Jan 2026 08:12:37 +0000
+Message-ID: <481565.c3767008206@nixpkgs.nixlore.dev>
+In-Reply-To: <481565@nixpkgs.nixlore.dev>
+References: <481565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481570/commits/4dc98aa8b96465010f243b72ea9a742938a493c6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481565#issuecomment-3767008206
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ggml-org/whisper.cpp/compare/v1.8.2...v1.8.3
-Changelog: https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.3
-(cherry picked from commit e0b7c678e33eee80579b9c4721233794d286f7df)
----
- pkgs/by-name/wh/whisper-cpp/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
-index e54b0c4f5bd8..598eae47cad4 100644
---- a/pkgs/by-name/wh/whisper-cpp/package.nix
-+++ b/pkgs/by-name/wh/whisper-cpp/package.nix
-@@ -70,13 +70,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "whisper-cpp";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "whisper.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OU5mDnLZHmtdSEN5u0syJcU91L+NCO45f9eG6OsgFfU=";
-+    hash = "sha256-TeS1lGKEzkHOoBemy/tMGtIsy0iouj9DTYIgTjUNcQk=";
-   };
- 
-   # The upstream download script tries to download the models to the
-@@ -149,9 +149,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postInstall = ''
--    # Add "whisper-cpp" prefix before every command
--    mv -v "$out/bin/"{quantize,whisper-quantize}
--
-     install -v -D -m755 "$src/models/download-ggml-model.sh" "$out/bin/whisper-cpp-download-ggml-model"
- 
-     wrapProgram "$out/bin/whisper-cpp-download-ggml-model" \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481565`
+Commit: `b94694e8e5efc2382d6c264b7781a246145ef010`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prl-tools
