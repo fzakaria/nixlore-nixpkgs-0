@@ -1,53 +1,46 @@
-From: "Colin" <colin@uninsane.org>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver_6: enable strictDeps
-Date: Mon, 19 Jan 2026 02:53:06 +0000
-Message-ID: <481506.patch.ca3846f9315a@nixpkgs.nixlore.dev>
-In-Reply-To: <481506@nixpkgs.nixlore.dev>
-References: <481506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] doc: cleanup
+Date: Mon, 19 Jan 2026 02:58:05 +0000
+Message-ID: <481507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481506/commits/ca3846f9315adc2e3739351034a240b1a5b32c48
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481507
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knot-resolver_6/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-index 2948e78eb238..1eac59b89914 100644
---- a/pkgs/by-name/kn/knot-resolver_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -72,6 +72,7 @@ let
-       pkg-config
-       meson
-       ninja
-+      protobufc
-     ];
- 
-     # http://knot-resolver.readthedocs.io/en/latest/build.html#requirements
-@@ -119,17 +120,21 @@ let
- 
-     doInstallCheck = with stdenv; hostPlatform == buildPlatform;
-     nativeInstallCheckInputs = [
--      cmocka
-       which
-       cacert
-       lua.cqueues
-       lua.basexx
-       lua.http
-     ];
-+    installCheckInputs = [
-+      cmocka
-+    ];
-     installCheckPhase = ''
-       meson test --print-errorlogs --no-suite snowflake
-     '';
- 
-+    strictDeps = true;
-+
-     passthru = {
-       inherit lua;
-       inherit (finalAttrs) finalPackage;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481507
+base-commit: 798607c40ec96f858ec3c976f689b588c299f3ae
