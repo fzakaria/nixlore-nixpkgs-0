@@ -1,42 +1,153 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-warp: 1.3.1 -> 1.4.0
-Date: Mon, 19 Jan 2026 14:38:03 +0000
-Message-ID: <481644.patch.5dab8cdd0f69@nixpkgs.nixlore.dev>
-In-Reply-To: <481644@nixpkgs.nixlore.dev>
-References: <481644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openstacksdk: 4.8.0 -> 4.9.0
+Date: Mon, 19 Jan 2026 14:39:14 +0000
+Message-ID: <481614.c3768658316@nixpkgs.nixlore.dev>
+In-Reply-To: <481614@nixpkgs.nixlore.dev>
+References: <481614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481644/commits/5dab8cdd0f69d9dc17ba5ed808d3cdb7dd38366f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481614#issuecomment-3768658316
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-warp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/minio-warp/package.nix b/pkgs/by-name/mi/minio-warp/package.nix
-index cb50680ab54e..3eb9e2538ade 100644
---- a/pkgs/by-name/mi/minio-warp/package.nix
-+++ b/pkgs/by-name/mi/minio-warp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "minio-warp";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "warp";
-     rev = "v${version}";
--    hash = "sha256-bXThbMwT3T59nFCMEz8TnMMDYq26rDwKTOBamVGRsyM=";
-+    hash = "sha256-y76A9m0vLCAEP7/HPRwCPZ5vt2xXw2f+dGmOOi86c1c=";
-   };
- 
--  vendorHash = "sha256-fo4LLRqqylx4oZOkLOgFzT436+vjap9dW+IpQ0IFa8Y=";
-+  vendorHash = "sha256-4gwFXMUCqr3Fui0iMnCNHLJ7ikyAdhX/rgZIarUNIHw=";
- 
-   # See .goreleaser.yml
-   ldflags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481614 -p python3Packages.openstacksdk.tests`
+Commit: [`caec522459a604e3164c43e04c313b5d708ee70f`](https://github.com/NixOS/nixpkgs/commit/caec522459a604e3164c43e04c313b5d708ee70f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/caec522459a604e3164c43e04c313b5d708ee70f..pull/481614/head))
+Merge: [`c3c1931fa5d1e7e00fa3b63a0931d93fd945df4e`](https://github.com/NixOS/nixpkgs/commit/c3c1931fa5d1e7e00fa3b63a0931d93fd945df4e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21140431581
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- python3Packages.openstacksdk.tests.tests
+
+---
+
+Error logs: `x86_64-linux`
+
+python3Packages.openstacksdk.tests.tests
+<pre>
+
+======
+Totals
+======
+Ran: 4503 tests in 171.6362 sec.
+ - Passed: 4501
+ - Skipped: 1
+ - Expected Fail: 0
+ - Unexpected Success: 0
+ - Failed: 1
+Sum of execute time for each test: 644.7597 sec.
+
+==============
+Worker Balance
+==============
+ - Worker 0 (1126 tests) =&gt; 0:02:46.570034
+ - Worker 1 (1126 tests) =&gt; 0:02:38.031417
+ - Worker 2 (1126 tests) =&gt; 0:02:32.115625
+ - Worker 3 (1125 tests) =&gt; 0:02:51.434791</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- python3Packages.openstacksdk.tests.tests
+
+---
+
+Error logs: `aarch64-linux`
+
+python3Packages.openstacksdk.tests.tests
+<pre>
+
+======
+Totals
+======
+Ran: 4503 tests in 113.9305 sec.
+ - Passed: 4501
+ - Skipped: 1
+ - Expected Fail: 0
+ - Unexpected Success: 0
+ - Failed: 1
+Sum of execute time for each test: 429.4692 sec.
+
+==============
+Worker Balance
+==============
+ - Worker 0 (1126 tests) =&gt; 0:01:51.410006
+ - Worker 1 (1126 tests) =&gt; 0:01:45.305113
+ - Worker 2 (1126 tests) =&gt; 0:01:42.522372
+ - Worker 3 (1125 tests) =&gt; 0:01:53.930458</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- python3Packages.openstacksdk.tests.tests
+
+---
+
+Error logs: `x86_64-darwin`
+
+python3Packages.openstacksdk.tests.tests
+<pre>
+
+======
+Totals
+======
+Ran: 4503 tests in 500.7674 sec.
+ - Passed: 4498
+ - Skipped: 1
+ - Expected Fail: 0
+ - Unexpected Success: 0
+ - Failed: 4
+Sum of execute time for each test: 1390.9079 sec.
+
+==============
+Worker Balance
+==============
+ - Worker 0 (1501 tests) =&gt; 0:06:59.388264
+ - Worker 1 (1501 tests) =&gt; 0:08:20.280413
+ - Worker 2 (1501 tests) =&gt; 0:07:55.659534</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- python3Packages.openstacksdk.tests.tests
+
+---
+
+Error logs: `aarch64-darwin`
+
+python3Packages.openstacksdk.tests.tests
+<pre>
+
+======
+Totals
+======
+Ran: 4503 tests in 71.9263 sec.
+ - Passed: 4501
+ - Skipped: 1
+ - Expected Fail: 0
+ - Unexpected Success: 0
+ - Failed: 1
+Sum of execute time for each test: 200.7559 sec.
+
+==============
+Worker Balance
+==============
+ - Worker 0 (1501 tests) =&gt; 0:01:03.250895
+ - Worker 1 (1501 tests) =&gt; 0:01:11.802242
+ - Worker 2 (1501 tests) =&gt; 0:01:08.013279</pre>
