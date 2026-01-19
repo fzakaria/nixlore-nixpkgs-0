@@ -1,48 +1,39 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lief: enable strictDeps
-Date: Mon, 19 Jan 2026 04:12:10 +0000
-Message-ID: <481522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lief: enable strictDeps
+Date: Mon, 19 Jan 2026 04:12:11 +0000
+Message-ID: <481522.patch.0b369234c796@nixpkgs.nixlore.dev>
+In-Reply-To: <481522@nixpkgs.nixlore.dev>
+References: <481522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481522/commits/0b369234c796e484cf35ac374299b4c31c9e544f
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-motivation: https://github.com/NixOS/nixpkgs/issues/178468
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481522
-base-commit: 7037463125d562d71d4a5569092dd7aaea90eea8
+ pkgs/by-name/li/lief/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/li/lief/package.nix b/pkgs/by-name/li/lief/package.nix
+index 47ab507c0f64..56948b0bd675 100644
+--- a/pkgs/by-name/li/lief/package.nix
++++ b/pkgs/by-name/li/lief/package.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "LIEF_PYTHON_API" true)
+     (lib.cmakeBool "LIEF_EXAMPLES" false)
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeFeature "Python_EXECUTABLE" pyEnv.interpreter)
+   ];
+ 
+   postBuild = ''
+@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pythonImportsCheck = [ "lief" ];
+ 
++  strictDeps = true;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
