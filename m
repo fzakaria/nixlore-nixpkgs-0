@@ -1,39 +1,41 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] nixos/mqtt2influxdb: replace systemd `preStart` with `ExecStartPre`
-Date: Mon, 19 Jan 2026 14:25:47 +0000
-Message-ID: <481641.patch.be4ca9ead032@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] nixos/murmur: replace systemd `preStart` with `ExecStartPre`
+Date: Mon, 19 Jan 2026 14:25:48 +0000
+Message-ID: <481641.patch.f92f7eb636b8@nixpkgs.nixlore.dev>
 In-Reply-To: <481641@nixpkgs.nixlore.dev>
 References: <481641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/be4ca9ead032e0c313698217afc6e02da155484e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/f92f7eb636b87833a08eceeec91b224fc3e968be
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/mqtt2influxdb.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/murmur.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/misc/mqtt2influxdb.nix b/nixos/modules/services/misc/mqtt2influxdb.nix
-index 6e54fb05839b..c46c4fca9e44 100644
---- a/nixos/modules/services/misc/mqtt2influxdb.nix
-+++ b/nixos/modules/services/misc/mqtt2influxdb.nix
-@@ -236,14 +236,12 @@ in
-         description = "BigClown MQTT to InfluxDB bridge";
-         wantedBy = [ "multi-user.target" ];
-         wants = lib.mkIf config.services.mosquitto.enable [ "mosquitto.service" ];
--        preStart = ''
--          umask 077
--          ${pkgs.envsubst}/bin/envsubst -i "${configFile}" -o "${finalConfig}"
--        '';
-         serviceConfig = {
-           EnvironmentFile = cfg.environmentFiles;
-+          ExecStartPre = lib.mkIf envConfig "${pkgs.envsubst}/bin/envsubst -i '${configFile}' -o \"${finalConfig}\"";
-           ExecStart = "${lib.getExe cfg.package} -dc ${finalConfig}";
-           RuntimeDirectory = "mqtt2influxdb";
-+          RuntimeDirectoryMode = "0700";
-         };
-       };
-   };
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index 8f72e3c52b84..b49d32883217 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -355,17 +355,13 @@ in
+       ]
+       ++ lib.optional (cfg.tls.useACMEHost != null) "acme-${cfg.tls.useACMEHost}.service";
+       wants = lib.mkIf (cfg.tls.useACMEHost != null) [ "acme-${cfg.tls.useACMEHost}.service" ];
+-      preStart = ''
+-        ${pkgs.envsubst}/bin/envsubst \
+-          -o /run/murmur/murmurd.ini \
+-          -i ${configFile}
+-      '';
+ 
+       serviceConfig = {
+         # murmurd doesn't fork when logging to the console.
+         Type = if forking then "forking" else "simple";
+         PIDFile = lib.mkIf forking "/run/murmur/murmurd.pid";
+         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
++        ExecStartPre = "${pkgs.envsubst}/bin/envsubst -i '${configFile}' -o /run/murmur/murmurd.ini";
+         ExecStart = "${cfg.package}/bin/mumble-server -ini /run/murmur/murmurd.ini";
+         Restart = "always";
+         LogsDirectory = lib.mkIf cfg.logToFile "murmur";
