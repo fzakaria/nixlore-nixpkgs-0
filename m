@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] discourse.plugins.discourse-events: init at 83a6ee2c
-Date: Mon, 19 Jan 2026 18:47:40 +0000
-Message-ID: <481665.merged.1768848460@nixpkgs.nixlore.dev>
-In-Reply-To: <481665@nixpkgs.nixlore.dev>
-References: <481665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"emacsPackages.elpaca:_0-unstable-2025-0?= =?utf-8?q?2-16_->_0-unstable-202=E2=80=A6?=
+Date: Mon, 19 Jan 2026 18:49:59 +0000
+Message-ID: <481561.r3679270077@nixpkgs.nixlore.dev>
+In-Reply-To: <481561@nixpkgs.nixlore.dev>
+References: <481561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481665
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481561#pullrequestreview-3679270077
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9ceecd256bd15b3845813ff4cbffb6ec34028944.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
