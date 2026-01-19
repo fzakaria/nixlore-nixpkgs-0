@@ -1,53 +1,54 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] nixos/karakeep: replace systemd `script` with `ExecStart`
-Date: Mon, 19 Jan 2026 14:25:13 +0000
-Message-ID: <481640.patch.94d988df6ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] nixos/wireguard-networkd: replace systemd `script` with `ExecStart`
+Date: Mon, 19 Jan 2026 14:25:14 +0000
+Message-ID: <481640.patch.d7a471a2bd4d@nixpkgs.nixlore.dev>
 In-Reply-To: <481640@nixpkgs.nixlore.dev>
 References: <481640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481640/commits/94d988df6ba7c872ca65541996f1b8e01bd79fe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481640/commits/d7a471a2bd4d800f9496c35eccf5bc60b8b0d945
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/karakeep.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ .../services/networking/wireguard-networkd.nix   | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/karakeep.nix b/nixos/modules/services/web-apps/karakeep.nix
-index 05a307b2e2c3..612c62e82cd4 100644
---- a/nixos/modules/services/web-apps/karakeep.nix
-+++ b/nixos/modules/services/web-apps/karakeep.nix
-@@ -205,19 +205,21 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       partOf = [ "karakeep.service" ];
+diff --git a/nixos/modules/services/networking/wireguard-networkd.nix b/nixos/modules/services/networking/wireguard-networkd.nix
+index 7afcba232989..16870a170006 100644
+--- a/nixos/modules/services/networking/wireguard-networkd.nix
++++ b/nixos/modules/services/networking/wireguard-networkd.nix
+@@ -23,6 +23,7 @@ let
+   inherit (lib.options) literalExpression mkOption;
+   inherit (lib.strings) hasInfix replaceStrings;
+   inherit (lib.trivial) flip pipe;
++  inherit (lib.meta) getExe';
+ 
+   removeNulls = filterAttrs (_: v: v != null);
+ 
+@@ -102,16 +103,15 @@ let
+       description = "Wireguard dynamic endpoint refresh (${name})";
+       after = [ "network-online.target" ];
+       wants = [ "network-online.target" ];
+-      path = with pkgs; [
+-        iproute2
+-        systemd
+-      ];
+       # networkd doesn't automatically refresh peer endpoints.
+       # See: https://github.com/systemd/systemd/issues/9911
 -      script = ''
--        export HOME="$CACHE_DIRECTORY"
--        exec ${cfg.browser.exe} \
--          --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
--          --remote-debugging-address=127.0.0.1 \
--          --remote-debugging-port=${toString cfg.browser.port} \
--          --hide-scrollbars \
--          --user-data-dir="$STATE_DIRECTORY"
+-        touch /etc/systemd/network/40-${name}.netdev
+-        networkctl reload
 -      '';
-+      environment.HOME = "%C/karakeep";
-+
-       serviceConfig = {
-         Type = "simple";
-         Restart = "on-failure";
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = [
++          "-${lib.getExe' pkgs.coreutils "touch"} /etc/systemd/network/40-${name}.netdev"
++          "${getExe' pkgs.systemd "networkctl"} reload"
++        ];
++      };
+     };
  
-+        ExecStart = ''
-+          ${cfg.browser.exe} \
-+            --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
-+            --remote-debugging-address=127.0.0.1 \
-+            --remote-debugging-port=${toString cfg.browser.port} \
-+            --hide-scrollbars \
-+            --user-data-dir="''${STATE_DIRECTORY}"
-+        '';
-+
-         CacheDirectory = "karakeep-browser";
-         StateDirectory = "karakeep-browser";
- 
+   # netdev config must be a real file (not a symlink to a store file)
