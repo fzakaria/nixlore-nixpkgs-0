@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re-isearch: 2.20220925.4.0a-unstable-2025-12-30 -> 2.20220925.4.0a-unstable-2026-01-14
-Date: Mon, 19 Jan 2026 02:23:04 +0000
-Message-ID: <481502.patch.9f513941452d@nixpkgs.nixlore.dev>
-In-Reply-To: <481502@nixpkgs.nixlore.dev>
-References: <481502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dashscope: 1.25.6 -> 1.25.9
+Date: Mon, 19 Jan 2026 02:24:18 +0000
+Message-ID: <481093.c3766117711@nixpkgs.nixlore.dev>
+In-Reply-To: <481093@nixpkgs.nixlore.dev>
+References: <481093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481502/commits/9f513941452d550fff5263dd6dab3259d37bc344
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481093#issuecomment-3766117711
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/re-isearch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/re-isearch/package.nix b/pkgs/by-name/re/re-isearch/package.nix
-index feef672373c9..fb527df247ad 100644
---- a/pkgs/by-name/re/re-isearch/package.nix
-+++ b/pkgs/by-name/re/re-isearch/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation {
-   pname = "re-Isearch";
--  version = "2.20220925.4.0a-unstable-2025-12-30";
-+  version = "2.20220925.4.0a-unstable-2026-01-14";
- 
-   src = fetchFromGitHub {
-     owner = "re-Isearch";
-     repo = "re-Isearch";
--    rev = "cff7cd6d0fdcc42e87f6e1ffb24a51f2880c061f";
--    hash = "sha256-VxWhEhxTfWU4Gfsq8PY3SCxb7Gvckh0pr7GsNSdCl2w=";
-+    rev = "304fa432f4f364c96e99e12f362d8c1f4c02db08";
-+    hash = "sha256-B8fjW9ulGgoU7nZerv893PV6Blnq/Nyj2YYZBsu+Tf8=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481093`
+Commit: `86fb68981df9529720b2cffcbb462b860a22d423`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.dashscope
+- python314Packages.dashscope.dist
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.dashscope
+- python313Packages.dashscope.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python314Packages.dashscope
+<pre>ERROR tests/test_http_api.py::TestHttpRequest::test_disable_data_inspection - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_api.py::TestHttpRequest::test_enable_data_inspection - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_api.py::TestHttpRequest::test_independent_model_sync_stream_request - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_api.py::TestHttpRequest::test_echo_request_with_file_object - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_api.py::TestHttpRequest::test_echo_request_with_generator - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_api.py::TestHttpRequest::test_send_receive_files - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_deployments_api.py::TestDeploymentRequest::test_create_deployment_tune_job - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_deployments_api.py::TestDeploymentRequest::test_list_deployment_job - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_deployments_api.py::TestDeploymentRequest::test_get_deployment_job - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_deployments_api.py::TestDeploymentRequest::test_delete_deployment_job - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_files_api.py::TestFileRequest::test_upload_files - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_files_api.py::TestFileRequest::test_list_files - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_files_api.py::TestFileRequest::test_get_file - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_files_api.py::TestFileRequest::test_delete_file - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_models_api.py::TestModelRequest::test_list_models - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_http_models_api.py::TestModelRequest::test_get_model - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_text_embedding.py::TestTextEmbeddingRequest::test_call_with_string - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_text_embedding.py::TestTextEmbeddingRequest::test_call_with_list_str - TypeError: self._frozen cannot be converted to a Python object for pickling
+ERROR tests/test_text_embedding.py::TestTextEmbeddingRequest::test_call_with_opened_file - TypeError: self._frozen cannot be converted to a Python object for pickling
+==== 67 passed, 5 skipped, 97 deselected, 327 warnings, 25 errors in 39.71s ====</pre>
