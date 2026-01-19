@@ -1,25 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nidhogg-nvim: move to non-generated
-Date: Mon, 19 Jan 2026 20:43:10 +0000
-Message-ID: <481439.c3770065453@nixpkgs.nixlore.dev>
-In-Reply-To: <481439@nixpkgs.nixlore.dev>
-References: <481439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: add ghidralib
+Date: Mon, 19 Jan 2026 20:44:49 +0000
+Message-ID: <481428.rc2706033675@nixpkgs.nixlore.dev>
+In-Reply-To: <481428.rc2703025680@nixpkgs.nixlore.dev>
+References: <481428@nixpkgs.nixlore.dev> <481428.rc2703025680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481439#issuecomment-3770065453
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481428#discussion_r2706033675
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The benefits to switching are still unclear (to me at least)
+> diff --git a/pkgs/tools/security/ghidra/extensions/ghidralib/default.nix b/pkgs/tools/security/ghidra/extensions/ghidralib/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A Pythonic Ghidra standard library";
+> +    homepage = "https://github.com/msm-code/ghidralib";
+> +    maintainers = with lib.maintainers; [
+> +      BonusPlay
+> +      msm
+> +    ];
 
-There is a "Feature comparison" section in https://github.com/NixOS/nixpkgs/pull/380691, which describes the pros and cons. I also just cleaned up the description
-
-> Relying on an out-of-tree library while we currently have a self-contained vendor script that seems to work fine, looks like a downgrade
-
-I don't really see a difference. Relying on a script, which can only be understood by LLM, because of the spaghetti mess, is a much bigger downside to me.
-
-> The PR is massive and we are all surely short on time
-
-If you remove the commit that replaces generated files, it is +295 -243 lines
+fixed
