@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptcollab: 0.6.4.9 -> 0.6.4.10
-Date: Mon, 19 Jan 2026 22:13:51 +0000
-Message-ID: <481621.r3679760803@nixpkgs.nixlore.dev>
-In-Reply-To: <481621@nixpkgs.nixlore.dev>
-References: <481621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-01-12 -> 0-unstable-2026-01-16
+Date: Mon, 19 Jan 2026 22:14:19 +0000
+Message-ID: <481632.r3679761434@nixpkgs.nixlore.dev>
+In-Reply-To: <481632@nixpkgs.nixlore.dev>
+References: <481632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481621#pullrequestreview-3679760803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481632#pullrequestreview-3679761434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
