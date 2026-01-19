@@ -1,19 +1,17 @@
-From: "coolGi69" <coolGi69@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools: unset QT_PLUGIN_PATH to avoid conflict between QT versions packaged by system & appimage
-Date: Mon, 19 Jan 2026 19:17:02 +0000
-Message-ID: <481707.c3769770765@nixpkgs.nixlore.dev>
-In-Reply-To: <481707@nixpkgs.nixlore.dev>
-References: <481707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPluginsUpdater: fix script
+Date: Mon, 19 Jan 2026 19:17:20 +0000
+Message-ID: <481678.c3769771518@nixpkgs.nixlore.dev>
+In-Reply-To: <481678@nixpkgs.nixlore.dev>
+References: <481678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481707#issuecomment-3769770765
-X-GitHub-Login: coolGi69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481678#issuecomment-3769771518
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron I said this at the bottom of the PR, but I wasn't able to fully run `nixpkgs-review` due to the dead package links. But, it shouldn't affect building packages, and I tested the changes locally, and it seems to work fine.
+oh i see what happened. it shouldn't be inherit there... thought i saw a diagnostic on that line when i saved lol
 
-> Yeah, we do this a few places in the tree already for very similar reasons:
-
-Hm, should I remove those (for the appimage packages) now as they're no longer needed? (honestly skipped over it when I was looking 😅)
+https://github.com/user-attachments/assets/7906c4d6-6293-4f20-b2a6-86ee71890504
