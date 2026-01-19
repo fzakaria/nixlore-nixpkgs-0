@@ -1,75 +1,59 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] nixos/webhook: replace systemd `script` with `ExecStart`
-Date: Mon, 19 Jan 2026 14:25:53 +0000
-Message-ID: <481641.patch.2bf36bf26d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] nixos/kthxbye: replace systemd `script` with `ExecStart`
+Date: Mon, 19 Jan 2026 14:25:54 +0000
+Message-ID: <481641.patch.1b6e29bb5fc3@nixpkgs.nixlore.dev>
 In-Reply-To: <481641@nixpkgs.nixlore.dev>
 References: <481641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/2bf36bf26d4e32b7153eac4be3b7a661441f78e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/1b6e29bb5fc3ed5c60fd76211e02b072f3358dc2
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/webhook.nix | 42 +++++++++----------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ nixos/modules/services/monitoring/kthxbye.nix | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-index 6d7d62dcd6fc..12de959b9f2d 100644
---- a/nixos/modules/services/networking/webhook.nix
-+++ b/nixos/modules/services/networking/webhook.nix
-@@ -208,31 +208,31 @@ in
-       after = [ "network.target" ];
+diff --git a/nixos/modules/services/monitoring/kthxbye.nix b/nixos/modules/services/monitoring/kthxbye.nix
+index e2232597736a..3e301eb7cfbe 100644
+--- a/nixos/modules/services/monitoring/kthxbye.nix
++++ b/nixos/modules/services/monitoring/kthxbye.nix
+@@ -137,23 +137,23 @@ in
+     systemd.services.kthxbye = {
+       description = "kthxbye Alertmanager ack management daemon";
        wantedBy = [ "multi-user.target" ];
-       environment = config.networking.proxy.envVars // cfg.environment;
--      script =
--        let
--          args = [
--            "-ip"
--            cfg.ip
--            "-port"
--            (toString cfg.port)
--            "-urlprefix"
--            cfg.urlPrefix
--          ]
--          ++ concatMap (hook: [
--            "-hooks"
--            hook
--          ]) hookFiles
--          ++ optional cfg.enableTemplates "-template"
--          ++ optional cfg.verbose "-verbose"
--          ++ cfg.extraArgs;
--        in
--        ''
--          ${cfg.package}/bin/webhook ${escapeShellArgs args}
--        '';
+-      script = ''
+-        ${cfg.package}/bin/kthxbye \
+-          -alertmanager.timeout ${cfg.alertmanager.timeout} \
+-          -alertmanager.uri ${cfg.alertmanager.uri} \
+-          -extend-by ${cfg.extendBy} \
+-          -extend-if-expiring-in ${cfg.extendIfExpiringIn} \
+-          -extend-with-prefix ${cfg.extendWithPrefix} \
+-          -interval ${cfg.interval} \
+-          -listen ${cfg.listenAddress}:${toString cfg.port} \
+-          ${lib.optionalString cfg.logJSON "-log-json"} \
+-          ${lib.optionalString (cfg.maxDuration != null) "-max-duration ${cfg.maxDuration}"} \
+-          ${lib.concatStringsSep " " cfg.extraOptions}
+-      '';
        serviceConfig = {
+         Type = "simple";
+         DynamicUser = true;
          Restart = "on-failure";
-         User = cfg.user;
-         Group = cfg.group;
-+        ExecStart =
-+          let
-+            args = [
-+              "-ip"
-+              cfg.ip
-+              "-port"
-+              (toString cfg.port)
-+              "-urlprefix"
-+              cfg.urlPrefix
-+            ]
-+            ++ concatMap (hook: [
-+              "-hooks"
-+              hook
-+            ]) hookFiles
-+            ++ optional cfg.enableTemplates "-template"
-+            ++ optional cfg.verbose "-verbose"
-+            ++ cfg.extraArgs;
-+          in
-+          ''
-+            ${cfg.package}/bin/webhook ${escapeShellArgs args}
-+          '';
++        ExecStart = ''
++          ${cfg.package}/bin/kthxbye \
++            -alertmanager.timeout ${cfg.alertmanager.timeout} \
++            -alertmanager.uri ${cfg.alertmanager.uri} \
++            -extend-by ${cfg.extendBy} \
++            -extend-if-expiring-in ${cfg.extendIfExpiringIn} \
++            -extend-with-prefix ${cfg.extendWithPrefix} \
++            -interval ${cfg.interval} \
++            -listen ${cfg.listenAddress}:${toString cfg.port} \
++            ${lib.optionalString cfg.logJSON "-log-json"} \
++            ${lib.optionalString (cfg.maxDuration != null) "-max-duration ${cfg.maxDuration}"} \
++            ${lib.concatStringsSep " " cfg.extraOptions}
++        '';
        };
      };
-   };
+ 
