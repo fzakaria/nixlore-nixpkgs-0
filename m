@@ -1,58 +1,50 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.tuis-nvim: init at 0-unstable-2026-01-15
-Date: Mon, 19 Jan 2026 15:51:25 +0000
-Message-ID: <481667.patch.bd6260748a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <481667@nixpkgs.nixlore.dev>
-References: <481667@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] treewide: remove superfluous pythonOlder "3.10"
+Date: Mon, 19 Jan 2026 15:53:03 +0000
+Message-ID: <481668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481667/commits/bd6260748a5afdd54d5dabc42a354f3f2d80d018
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https: //github.com/jrop/tuis.nvim
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
+Tracking: https://github.com/NixOS/nixpkgs/issues/312288
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 32a439c65965..2eb98b47b316 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -16184,6 +16184,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  tuis-nvim = buildVimPlugin {
-+    pname = "tuis.nvim";
-+    version = "0-unstable-2026-01-15";
-+    src = fetchFromGitHub {
-+      owner = "jrop";
-+      repo = "tuis.nvim";
-+      rev = "3f3daa725cf1faffe07287cfe347e054d2f80470";
-+      hash = "sha256-IJIqWD6XNzoAVr75WLzBf1Ut35RxSHzZ0//hTskEdSA=";
-+      fetchSubmodules = true;
-+    };
-+    meta.homepage = "https://github.com/jrop/tuis.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   tv-nvim = buildVimPlugin {
-     pname = "tv.nvim";
-     version = "0-unstable-2026-01-10";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index aad3e13cc25e..860f580027f6 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1242,6 +1242,7 @@ https://github.com/dmmulroy/tsc.nvim/,HEAD,
- https://github.com/jgdavey/tslime.vim/,,
- https://github.com/mtrajano/tssorter.nvim/,HEAD,
- https://github.com/Quramy/tsuquyomi/,,
-+https://github.com/jrop/tuis.nvim/,HEAD,
- https://github.com/alexpasmantier/tv.nvim/,HEAD,
- https://github.com/folke/twilight.nvim/,,
- https://github.com/pmizio/typescript-tools.nvim/,,
+Previous: https://github.com/NixOS/nixpkgs/pull/481332
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481668
+base-commit: 2e606f2c977dd1f6b607eccfdb57fc249ddedc23
