@@ -1,15 +1,17 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret2: init at 0.8.3
-Date: Sun, 18 Jan 2026 22:43:04 +0000
-Message-ID: <478977.c3765829376@nixpkgs.nixlore.dev>
-In-Reply-To: <478977@nixpkgs.nixlore.dev>
-References: <478977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
+Date: Mon, 19 Jan 2026 07:27:48 +0000
+Message-ID: <478650.c3766861459@nixpkgs.nixlore.dev>
+In-Reply-To: <478650@nixpkgs.nixlore.dev>
+References: <478650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478977#issuecomment-3765829376
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3766861459
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR with fixes: https://github.com/Brensom/nixpkgs/pull/1
+> No. qtWrapperArgs change is not needed and maybe not correct. see latest patch at https://github.com/mio-19/nurpkgs/blob/main/pkgs/musescore-evolution/musescore-evolution-pch-fix.patch
+
+Feel free to add a commit if you want. Appreciate the help with Mac.
