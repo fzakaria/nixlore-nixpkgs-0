@@ -1,50 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.streamz: 0.6.4 -> 0.6.5
-Date: Mon, 19 Jan 2026 09:03:39 +0000
-Message-ID: <481577.c3767210748@nixpkgs.nixlore.dev>
-In-Reply-To: <481577@nixpkgs.nixlore.dev>
-References: <481577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cloudflare-warp{,-headless}: fix `updateScript` shell script
+Date: Mon, 19 Jan 2026 09:19:09 +0000
+Message-ID: <481582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481577#issuecomment-3767210748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #481417.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 481577`
-Commit: `8d1abbc3f2f00a1b74e8c9477b1c73a35787b67f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.streamz
-- python313Packages.streamz.dist
-- python314Packages.streamz
-- python314Packages.streamz.dist
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.streamz
-- python313Packages.streamz.dist
-- python314Packages.streamz
-- python314Packages.streamz.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.streamz
-- python313Packages.streamz.dist
-- python314Packages.streamz
-- python314Packages.streamz.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/481582
+base-commit: 655ed0dc86ecc805902c382f46feb4e06f5279d1
