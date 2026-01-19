@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kimai Vulnerable to Authenticated Server-Side Template Injection (SSTI)
-Date: Mon, 19 Jan 2026 19:03:21 +0000
-Message-ID: <481730@nixpkgs.nixlore.dev>
+Subject: Mailpit has SMTP Header Injection via Regex Bypass
+Date: Mon, 19 Jan 2026 19:03:29 +0000
+Message-ID: <481731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481731
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-23626](https://nvd.nist.gov/vuln/detail/CVE-2026-23626)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0044)
-- affected package maintainers: cc @peat-psuwit
+- [CVE-2026-23829](https://nvd.nist.gov/vuln/detail/CVE-2026-23829)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0045)
+- affected package maintainers: cc @stephank
 
 ## Description
 
-Kimai is a web-based multi-user time-tracking application. Prior to version 2.46.0, Kimai's export functionality uses a Twig sandbox with an overly permissive security policy (`DefaultPolicy`) that allows arbitrary method calls on objects available in the template context. An authenticated user with export permissions can deploy a malicious Twig template that extracts sensitive information including environment variables, all user password hashes, serialized session tokens, and CSRF tokens. Version 2.46.0 patches this issue.
+Mailpit is an email testing tool and API for developers. Prior to version 1.28. Mailpit's SMTP server is vulnerable to Header Injection due to an insufficient Regular Expression used to validate `RCPT TO` and `MAIL FROM` addresses. An attacker can inject arbitrary SMTP headers (or corrupt existing ones) by including carriage return characters (`\r`) in the email address. This header injection occurs because the regex intended to filter control characters fails to exclude `\r` and `\n` when used inside a character class. Version 1.28.3 fixes this issue.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
 - CVSS version: 3.1
 - Attack vector (AV): NETWORK
 - Attack complexity (AC): LOW
-- Privileges required (PR): HIGH
+- Privileges required (PR): NONE
 - User interaction (UI): NONE
-- Scope (S): CHANGED
-- Confidentiality impact (C): HIGH
-- Integrity impact (I): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): NONE
+- Integrity impact (I): LOW
 - Availability impact (A): NONE
 
 Affected packages
-- `kimai` (2.33.0@nixos-25.05, 2.43.0@nixos-unstable)
+- `mailpit` (1.24.2@nixos-25.05, 1.27.11@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/kimai/kimai/security/advisories/GHSA-jg2j-2w24-54cg
-Upstream fix: https://github.com/kimai/kimai/commit/6a86afb5fd79f6c1825060b87c09bd1909c2e86f
+Upstream advisory: https://github.com/axllent/mailpit/security/advisories/GHSA-54wq-72mp-cq7c
+Upstream fix: https://github.com/axllent/mailpit/commit/36cc06c125954dec6673219dafa084e13cc14534
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/481730
+GitHub: https://github.com/NixOS/nixpkgs/issues/481731
