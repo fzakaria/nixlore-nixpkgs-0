@@ -1,27 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envdiff: init at 0.2.1
-Date: Mon, 19 Jan 2026 08:14:31 +0000
-Message-ID: <481387.rc2703692064@nixpkgs.nixlore.dev>
-In-Reply-To: <481387.rc2702786292@nixpkgs.nixlore.dev>
-References: <481387@nixpkgs.nixlore.dev> <481387.rc2702786292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swgp-go: init at 1.8.0-0-unstable-2026-01-18
+Date: Mon, 19 Jan 2026 08:15:27 +0000
+Message-ID: <481372.rc2703694605@nixpkgs.nixlore.dev>
+In-Reply-To: <481372.patch.167e308057c5@nixpkgs.nixlore.dev>
+References: <481372@nixpkgs.nixlore.dev> <481372.patch.167e308057c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387#discussion_r2703692064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481372#discussion_r2703694605
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/envdiff/package.nix b/pkgs/by-name/en/envdiff/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/sw/swgp-go/package.nix b/pkgs/by-name/sw/swgp-go/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
+> +    "swgpgo_nopprof"
+> +  ];
 > +
-> +  nativeBuildInputs = [ installShellFiles ];
+> +  # Tests try to do DNS lookups
+> +  doCheck = false;
 > +
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
-> +      --bash <($out/bin/${finalAttrs.meta.mainProgram} completion bash) \
-> +      --fish <($out/bin/${finalAttrs.meta.mainProgram} completion fish) \
-> +      --zsh <($out/bin/${finalAttrs.meta.mainProgram} completion zsh)
+> +  meta = {
+> +    description = "Simple WireGuard proxy with minimal overhead for WireGuard traffic.";
 
-This is also acceptable
+```suggestion
+    description = "Simple WireGuard proxy with minimal overhead for WireGuard traffic";
+```
