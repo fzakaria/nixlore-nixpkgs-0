@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nimbo: remove
-Date: Mon, 19 Jan 2026 11:43:11 +0000
-Message-ID: <481444.merged.1768822991@nixpkgs.nixlore.dev>
-In-Reply-To: <481444@nixpkgs.nixlore.dev>
-References: <481444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.3.221 -> 8.4.6
+Date: Mon, 19 Jan 2026 11:45:35 +0000
+Message-ID: <481449.merged.1768823135@nixpkgs.nixlore.dev>
+In-Reply-To: <481449@nixpkgs.nixlore.dev>
+References: <481449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481444
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481449
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d537fdd06911ddc88c634131c18c43148cc97f9.
+Merged into master as 56614179d1cfabae2e45e1b3dab0bcbcc67b315c.
