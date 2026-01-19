@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2509 -> 2512
-Date: Mon, 19 Jan 2026 08:55:46 +0000
-Message-ID: <476195.c3767172702@nixpkgs.nixlore.dev>
-In-Reply-To: <476195@nixpkgs.nixlore.dev>
-References: <476195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/autoUpgrade: re-introduce reboot triggers
+Date: Mon, 19 Jan 2026 10:55:53 +0000
+Message-ID: <476361.c3767711370@nixpkgs.nixlore.dev>
+In-Reply-To: <476361@nixpkgs.nixlore.dev>
+References: <476361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476195#issuecomment-3767172702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476361#issuecomment-3767711370
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481578
+@arianvp this PR adds the reboot triggers back in the same style as #477800
