@@ -1,33 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.19.7 -> 0.20.1
-Date: Mon, 19 Jan 2026 15:58:33 +0000
-Message-ID: <481671.patch.c70f44d6a108@nixpkgs.nixlore.dev>
-In-Reply-To: <481671@nixpkgs.nixlore.dev>
-References: <481671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tuis-nvim: init at 0-unstable-2026-01-15
+Date: Mon, 19 Jan 2026 15:59:57 +0000
+Message-ID: <481667.c3769078477@nixpkgs.nixlore.dev>
+In-Reply-To: <481667@nixpkgs.nixlore.dev>
+References: <481667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481671/commits/c70f44d6a108d6791170a0410bb62f0b6bde82fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481667#issuecomment-3769078477
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/victoriametrics-metrics-datasource/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-index a23f4b757d00..c373fc643f95 100644
---- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "victoriametrics-metrics-datasource";
--  version = "0.19.7";
--  zipHash = "sha256-0XqZoL01/LwcMKFYEcFl88ekCrp94676bvVYj2aBltk=";
-+  version = "0.20.1";
-+  zipHash = "sha256-OITIzKV4eGc4RniVFrgp4VBAM5m38Zms8xj9EgC5YZc=";
-   meta = {
-     description = "VictoriaMetrics metrics datasource for Grafana";
-     license = lib.licenses.agpl3Only;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481667 --package vimPlugins.tuis-nvim`
+Commit: `bd6260748a5afdd54d5dabc42a354f3f2d80d018`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.tuis-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.tuis-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.tuis-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.tuis-nvim
