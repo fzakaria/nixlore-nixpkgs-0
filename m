@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ghapi: 1.0.8 -> 1.0.9
-Date: Mon, 19 Jan 2026 21:34:40 +0000
-Message-ID: <481508.merged.1768858480@nixpkgs.nixlore.dev>
-In-Reply-To: <481508@nixpkgs.nixlore.dev>
-References: <481508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.16 -> 1.12.17
+Date: Mon, 19 Jan 2026 21:35:33 +0000
+Message-ID: <481079.merged.1768858533@nixpkgs.nixlore.dev>
+In-Reply-To: <481079@nixpkgs.nixlore.dev>
+References: <481079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481508
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481079
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d52cd7959dee697ae0794d8f9faae1515227716.
+Merged into master as f9b2a552528055e0bc791542513b2ab7c8da5dc3.
