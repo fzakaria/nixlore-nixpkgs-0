@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brainflow: 5.19.0 -> 5.20.0
-Date: Mon, 19 Jan 2026 08:02:22 +0000
-Message-ID: <481569.patch.d851471a8e93@nixpkgs.nixlore.dev>
-In-Reply-To: <481569@nixpkgs.nixlore.dev>
-References: <481569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] whisper-cpp: 1.8.2 -> 1.8.3
+Date: Mon, 19 Jan 2026 08:11:48 +0000
+Message-ID: <481570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481569/commits/d851471a8e9395d99859283435ad275514ca4278
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brainflow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #481446.
 
-diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
-index a0e3e018238e..85e799bb6d0a 100644
---- a/pkgs/by-name/br/brainflow/package.nix
-+++ b/pkgs/by-name/br/brainflow/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "brainflow";
--  version = "5.19.0";
-+  version = "5.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "brainflow-dev";
-     repo = "brainflow";
-     tag = finalAttrs.version;
--    hash = "sha256-XoTd7pEsY2RuMQFj5zo9NhlYgiG0J0aEMdKuxtDuaFg=";
-+    hash = "sha256-qxITJjO6Rf9cx4XWRguOlohud8gnMSQDb/qgwv3wA+8=";
-   };
- 
-   patches = [ ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481570
+base-commit: ef5a3480389aa9af8c474fab62c99ec373a1e41c
