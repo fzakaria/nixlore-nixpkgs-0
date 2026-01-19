@@ -1,15 +1,28 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `dotnetCorePackages.sdk_9_0-source` since Y2026 #479348
-Date: Mon, 19 Jan 2026 17:53:12 +0000
-Message-ID: <481603.c3769549128@nixpkgs.nixlore.dev>
-In-Reply-To: <481603@nixpkgs.nixlore.dev>
-References: <481603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenly-cli: 1.0.5 -> 1.1.0
+Date: Mon, 19 Jan 2026 17:53:13 +0000
+Message-ID: <481587.c3769549160@nixpkgs.nixlore.dev>
+In-Reply-To: <481587@nixpkgs.nixlore.dev>
+References: <481587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481603#issuecomment-3769549128
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481587#issuecomment-3769549160
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrapping build of `9.0.111` is an FOD that download binary dist from MSFT who built them in 2025, so it doesn't have to be build or get updated, right?
+@vpetersson wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vpetersson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vpetersson is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
