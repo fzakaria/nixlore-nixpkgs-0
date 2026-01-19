@@ -1,38 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPluginsUpdater: fix script
-Date: Mon, 19 Jan 2026 16:15:17 +0000
-Message-ID: <481678.patch.457cb31aead5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPluginsUpdater: fix lint warnings
+Date: Mon, 19 Jan 2026 16:15:18 +0000
+Message-ID: <481678.patch.c9e71c3d1afd@nixpkgs.nixlore.dev>
 In-Reply-To: <481678@nixpkgs.nixlore.dev>
 References: <481678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481678/commits/457cb31aead530c8d972eda08b69ee9869da924c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481678/commits/c9e71c3d1afd4c7e25636254877c7774cb1c5d7c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildNeovimPlugin removed in previous update, but get-plugins is trying
-to call package with removed argument.
-
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- pkgs/applications/editors/vim/plugins/utils/get-plugins.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../applications/editors/vim/plugins/utils/get-plugins.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/utils/get-plugins.nix b/pkgs/applications/editors/vim/plugins/utils/get-plugins.nix
-index c32f3880d6f2..837a98fd62ee 100644
+index 837a98fd62ee..4c874e98cda4 100644
 --- a/pkgs/applications/editors/vim/plugins/utils/get-plugins.nix
 +++ b/pkgs/applications/editors/vim/plugins/utils/get-plugins.nix
-@@ -1,10 +1,9 @@
- with import <localpkgs> { };
- let
-   inherit (vimUtils.override { inherit vim; }) buildVimPlugin;
--  inherit (neovimUtils) buildNeovimPlugin;
+@@ -14,16 +14,15 @@ let
+       "outputHash"
+     ] value;
  
-   generated = callPackage <localpkgs/pkgs/applications/editors/vim/plugins/generated.nix> {
--    inherit buildNeovimPlugin buildVimPlugin;
-+    inherit buildVimPlugin;
-   } { } { };
- 
-   hasChecksum =
+-  parse = name: value: {
+-    pname = value.pname;
+-    version = value.version;
++  parse = _name: value: {
++    inherit (value) pname version;
+     homePage = value.meta.homepage;
+     checksum =
+       if hasChecksum value then
+         {
+           submodules = value.src.fetchSubmodules or false;
+           sha256 = value.src.outputHash;
+-          rev = value.src.rev;
++          inherit (value.src) rev;
+         }
+       else
+         null;
