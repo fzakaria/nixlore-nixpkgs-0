@@ -1,65 +1,15 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2026.102.1 -> 2026.119.0
-Date: Mon, 19 Jan 2026 11:41:09 +0000
-Message-ID: <481610.patch.fbc7563bc6c7@nixpkgs.nixlore.dev>
-In-Reply-To: <481610@nixpkgs.nixlore.dev>
-References: <481610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rathole: 0.5.0-unstable-2024-06-06 -> 0.5.0-unstable-2025-07-29
+Date: Mon, 19 Jan 2026 11:44:58 +0000
+Message-ID: <481598.c3767921378@nixpkgs.nixlore.dev>
+In-Reply-To: <481598@nixpkgs.nixlore.dev>
+References: <481598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481610/commits/fbc7563bc6c7af050d792b40112295f9741d9eba
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481598#issuecomment-3767921378
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer/deps.json   | 8 ++++----
- pkgs/by-name/os/osu-lazer/package.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index 6e9f29e134bb..67be9bf66bc5 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -626,8 +626,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2026.102.0",
--    "hash": "sha256-hmZfLliFuninJkIFml+hRSzpfp+q5h98i7yzTUaH/R8="
-+    "version": "2026.108.0",
-+    "hash": "sha256-3xYUwhcZJKT446AX3Vvbb2kQaNDTGGR/efGy/E32NP8="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-@@ -641,8 +641,8 @@
-   },
-   {
-     "pname": "ppy.osu.Game.Resources",
--    "version": "2025.1218.0",
--    "hash": "sha256-ZtCdeZpFJd4t7PAf8uVrqMazyifi+MiTQHO/c/9nHP8="
-+    "version": "2026.108.0",
-+    "hash": "sha256-1kM2v5AqHXS2G8xD++28tcHZe9QPB4946wpG7s6dVeo="
-   },
-   {
-     "pname": "ppy.osuTK.NS20",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 6bfa14ea5e86..732921de1468 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -22,13 +22,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2026.102.1";
-+  version = "2026.119.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = "${version}-lazer";
--    hash = "sha256-9aqLnC53t2lkhA3m5lGrL5wWvKWVrdw5ckNZGO2krAQ=";
-+    hash = "sha256-aAWWq4nX8AeWTT8/aRbHccq+Zx87qP4izxXL3fE7QMg=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+Thanks, SGTM. I've been watching the upstream repo and the apparent lack of maintenance is quite worrying for a network component. Recently maintainers seem to be more active, so that's reassuring at least. Hopefully we can ping them to make a release soon.
