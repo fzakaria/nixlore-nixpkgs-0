@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot3: 3.6 -> 3.6.2
-Date: Mon, 19 Jan 2026 17:00:40 +0000
-Message-ID: <480915.r3679012802@nixpkgs.nixlore.dev>
-In-Reply-To: <480915@nixpkgs.nixlore.dev>
-References: <480915@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lldap: password set in environmentFile is ignored
+Date: Mon, 19 Jan 2026 17:11:15 +0000
+Message-ID: <481049.c3769415042@nixpkgs.nixlore.dev>
+In-Reply-To: <481049@nixpkgs.nixlore.dev>
+References: <481049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480915#pullrequestreview-3679012802
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481049#issuecomment-3769415042
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-All looks good except I'd prefer the `patchdir` change removed until we can discuss that update script with a maintainer.  There are other problems with the update script, and I don't think it's necessary to deal with in this PR.
+Yeah, we can probably turn that error into a warning if an environment file is specified. Although, if you just want to get lldap to work (i.e. don't care about this issue specifically) without putting the password in the nix store, the best approach is to create a file with the password (as you already figured out). The location and permissions need to be such that the lldap service can read the file, i.e. it must be readable by the `lldap` user, who is in the `lldap` group.
