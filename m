@@ -1,17 +1,27 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.130.1 -> 1.130.2
-Date: Mon, 19 Jan 2026 10:21:32 +0000
-Message-ID: <481544.r3677350628@nixpkgs.nixlore.dev>
-In-Reply-To: <481544@nixpkgs.nixlore.dev>
-References: <481544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/resolved: resurrect extraConfig as a deprecated option
+Date: Mon, 19 Jan 2026 10:23:06 +0000
+Message-ID: <481484.rc2704142263@nixpkgs.nixlore.dev>
+In-Reply-To: <481484.patch.f82ffafa51cc@nixpkgs.nixlore.dev>
+References: <481484@nixpkgs.nixlore.dev> <481484.patch.f82ffafa51cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481544#pullrequestreview-3677350628
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481484#discussion_r2704142263
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -70,11 +77,11 @@ in
+> [...]
+> -      "resolved"
+> -      "extraConfig"
+> -    ] "Use services.resolved.settings instead")
+> +    {
+> +      warnings = optional (
+> +        cfg.extraConfig != ""
+> +      ) "services.resolved.extraConfig is deprecated; use services.resolved.settings.Resolve";
+> +    }
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+warnings go into config
