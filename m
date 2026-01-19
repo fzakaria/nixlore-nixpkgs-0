@@ -1,19 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
-Date: Mon, 19 Jan 2026 03:12:07 +0000
-Message-ID: <481464.rc2703080755@nixpkgs.nixlore.dev>
-In-Reply-To: <481464.rc2702852996@nixpkgs.nixlore.dev>
-References: <481464@nixpkgs.nixlore.dev> <481464.rc2702852996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gstools-cython: 1.1.0 -> 1.2.0
+Date: Mon, 19 Jan 2026 03:14:47 +0000
+Message-ID: <481510.c3766209898@nixpkgs.nixlore.dev>
+In-Reply-To: <481510@nixpkgs.nixlore.dev>
+References: <481510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#discussion_r2703080755
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481510#issuecomment-3766209898
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+## `nixpkgs-review` result
 
-I took your suggestion a few steps further at:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- https://github.com/NixOS/nixpkgs/pull/481511
+Command: `nixpkgs-review pr 481510`
+Commit: `b79018ef5b126659399ddc880bd66ada579298cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.gstools
+- python313Packages.gstools-cython
+- python313Packages.gstools-cython.dist
+- python313Packages.gstools.dist
+- python313Packages.pykrige
+- python313Packages.pykrige.dist
+- python314Packages.gstools
+- python314Packages.gstools-cython
+- python314Packages.gstools-cython.dist
+- python314Packages.gstools.dist
+- python314Packages.pykrige
+- python314Packages.pykrige.dist
