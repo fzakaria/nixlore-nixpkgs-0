@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.12.7 -> 1.12.8
-Date: Mon, 19 Jan 2026 12:59:30 +0000
-Message-ID: <481038.r3677993513@nixpkgs.nixlore.dev>
-In-Reply-To: <481038@nixpkgs.nixlore.dev>
-References: <481038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.stdcompat: 19 -> 21.1
+Date: Mon, 19 Jan 2026 12:59:58 +0000
+Message-ID: <480830.rc2704685196@nixpkgs.nixlore.dev>
+In-Reply-To: <480830.patch.5e9048847dd6@nixpkgs.nixlore.dev>
+References: <480830@nixpkgs.nixlore.dev> <480830.patch.5e9048847dd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481038#pullrequestreview-3677993513
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480830#discussion_r2704685196
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Please fix this line: the value of `minimalOCamlVersion` should be at least `"4.11"` I think.
