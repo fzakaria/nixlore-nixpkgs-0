@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkly-qt5: 0.5.32 -> 0.5.33
-Date: Mon, 19 Jan 2026 00:47:44 +0000
-Message-ID: <481487.patch.5f8916ba401f@nixpkgs.nixlore.dev>
-In-Reply-To: <481487@nixpkgs.nixlore.dev>
-References: <481487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selfci: init at 0-unstable-2026-01-17
+Date: Mon, 19 Jan 2026 00:48:23 +0000
+Message-ID: <481172.rc2702919283@nixpkgs.nixlore.dev>
+In-Reply-To: <481172.rc2702035458@nixpkgs.nixlore.dev>
+References: <481172@nixpkgs.nixlore.dev> <481172.rc2702035458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481487/commits/5f8916ba401fb8fe1cb6dba0452f182023926951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481172#discussion_r2702919283
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/se/selfci/package.nix b/pkgs/by-name/se/selfci/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "selfci";
+> +  version = "0-unstable-2026-01-17";
+> +
+> +  src = fetchgit {
+> +    url = "https://radicle.dpc.pw/z2tDzYbAXxTQEKTGFVwiJPajkbeDU.git";
 
-diff --git a/pkgs/by-name/da/darkly/package.nix b/pkgs/by-name/da/darkly/package.nix
-index 9a8ddb9f439f..dbd5c4feeec5 100644
---- a/pkgs/by-name/da/darkly/package.nix
-+++ b/pkgs/by-name/da/darkly/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "darkly-qt${qtMajorVersion}";
--  version = "0.5.32";
-+  version = "0.5.33";
- 
-   src = fetchFromGitHub {
-     owner = "Bali10050";
-     repo = "Darkly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bW0untIUe6QMygBPABCMyrnaZCo8E4pKRQGZgLO9aGI=";
-+    hash = "sha256-5+UE2+8AUw6lc9YWCl1X0yh28ZYkoleUzym1ycZFwHk=";
-   };
- 
-   nativeBuildInputs = [
+> Heh, if it goes down then it will simply break the package build. I don't really understand how radicle works, but is it possible to pull it from another "node" if your VPS were to go down?
+
+While the radicle is p2p and the source code is redundantly stored in the network, the git link here is just a wrapper exposing git interface running on my $5 VPS. So when my VPS is down the link won't work. One would need to use radicle itself `rad clone rad:z2tDzYbAXxTQEKTGFVwiJPajkbeDU` to benefit from the redundancy directly.  https://github.com/NixOS/nix/pull/10567 would allow Nix to use rad directly, which would be sweet.
+
+BTW. I thought NixOS / hydra / something was actually caching all the building sources so once this builds all NixOS users would be covered effectively forever, right? Just curious. I think that VPS easily has 99.9% uptime anyway.
