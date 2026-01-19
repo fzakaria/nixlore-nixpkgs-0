@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2025-12-28 -> 0-unstable-2026-01-11
-Date: Mon, 19 Jan 2026 21:27:54 +0000
-Message-ID: <480996.r3679655728@nixpkgs.nixlore.dev>
-In-Reply-To: <480996@nixpkgs.nixlore.dev>
-References: <480996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.12.24 -> 2026.1.14
+Date: Mon, 19 Jan 2026 21:31:13 +0000
+Message-ID: <481024.merged.1768858273@nixpkgs.nixlore.dev>
+In-Reply-To: <481024@nixpkgs.nixlore.dev>
+References: <481024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480996#pullrequestreview-3679655728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481024
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4551d00b1a6f4a3ece82347a28e86e55234baccb.
