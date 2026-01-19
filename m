@@ -1,63 +1,47 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.130.1 -> 1.130.2
-Date: Mon, 19 Jan 2026 07:18:38 +0000
-Message-ID: <481544.c3766834474@nixpkgs.nixlore.dev>
-In-Reply-To: <481544@nixpkgs.nixlore.dev>
-References: <481544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selfci: init at 0-unstable-2026-01-17
+Date: Mon, 19 Jan 2026 07:22:27 +0000
+Message-ID: <481172.rc2703518107@nixpkgs.nixlore.dev>
+In-Reply-To: <481172.rc2702035458@nixpkgs.nixlore.dev>
+References: <481172@nixpkgs.nixlore.dev> <481172.rc2702035458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481544#issuecomment-3766834474
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481172#discussion_r2703518107
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/se/selfci/package.nix b/pkgs/by-name/se/selfci/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "selfci";
+> +  version = "0-unstable-2026-01-17";
+> +
+> +  src = fetchgit {
+> +    url = "https://radicle.dpc.pw/z2tDzYbAXxTQEKTGFVwiJPajkbeDU.git";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> Why aren't there more of these "wrappers" among the nodes seeding the repo though? Is that just not how it works?
 
-Command: `nixpkgs-review pr 481544`
-Commit: [`60bcb8185c21338a8fc7e126b28171ab2a400d58`](https://github.com/NixOS/nixpkgs/commit/60bcb8185c21338a8fc7e126b28171ab2a400d58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60bcb8185c21338a8fc7e126b28171ab2a400d58..pull/481544/head))
-Merge: [`3aed2d6ede6c75f2a241b6fb590adbb593632a8e`](https://github.com/NixOS/nixpkgs/commit/3aed2d6ede6c75f2a241b6fb590adbb593632a8e)
+Well, git uses centralized URL, but what your comment made me realize, that any public node can serve the same URL, the same way my does. So e.g.
 
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/21127749022
+So my instance is:
 
----
-### `x86_64-linux`
+* https://app.radicle.xyz/nodes/radicle.dpc.pw/rad:z2tDzYbAXxTQEKTGFVwiJPajkbeDU
 
-  :white_check_mark: 4 packages built:
+But here is a public node hosted by Radicle team:
 
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+* https://app.radicle.xyz/nodes/iris.radicle.xyz/rad%3Az2tDzYbAXxTQEKTGFVwiJPajkbeDU
 
----
-### `aarch64-linux`
+will show in "Clone -> Git":
 
-  :white_check_mark: 4 packages built:
+```
+git clone https://iris.radicle.xyz/z2tDzYbAXxTQEKTGFVwiJPajkbeDU.git selfci
+```
 
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+I suspect their node might be a bit more capable and taken care of.
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+And it seems `fetchGit` can do `urls`, so actually we could have redundancy.
