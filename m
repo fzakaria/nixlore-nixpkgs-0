@@ -1,34 +1,24 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: use pname and version instead of name
-Date: Mon, 19 Jan 2026 18:00:13 +0000
-Message-ID: <481717.patch.a23e84db494a@nixpkgs.nixlore.dev>
-In-Reply-To: <481717@nixpkgs.nixlore.dev>
-References: <481717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rumdl: 0.0.213 -> 0.0.216
+Date: Mon, 19 Jan 2026 18:00:59 +0000
+Message-ID: <481718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481717/commits/a23e84db494af3c1fc36338254746e25147f1d80
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481718
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #479778.
 
-diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
-index 643779c11af1..a78e89ebeeb5 100644
---- a/pkgs/by-name/gi/gitlab/package.nix
-+++ b/pkgs/by-name/gi/gitlab/package.nix
-@@ -234,9 +234,9 @@ let
-   };
- in
- stdenv.mkDerivation {
--  name = "gitlab${lib.optionalString gitlabEnterprise "-ee"}-${version}";
-+  pname = "gitlab${lib.optionalString gitlabEnterprise "-ee"}";
- 
--  inherit src;
-+  inherit src version;
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481718
+base-commit: 7f0857c5a1bffd38d5694d0979f708fec368577a
