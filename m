@@ -1,51 +1,60 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cloudflare-warp: add darwin support, 2025.9.558 -> 2025.10.186.0
-Date: Mon, 19 Jan 2026 11:03:54 +0000
-Message-ID: <481599.c3767746996@nixpkgs.nixlore.dev>
-In-Reply-To: <481599@nixpkgs.nixlore.dev>
-References: <481599@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_qdirstat_1.9_=E2=86=92_2.0?=
+Date: Mon, 19 Jan 2026 11:10:57 +0000
+Message-ID: <481601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481599#issuecomment-3767746996
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481601
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 481599`
-Commit: [`a7ec68aedc8ea8923c6c5ce12b651ca34eb56d47`](https://github.com/NixOS/nixpkgs/commit/a7ec68aedc8ea8923c6c5ce12b651ca34eb56d47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7ec68aedc8ea8923c6c5ce12b651ca34eb56d47..pull/481599/head))
-Merge: [`38122e66f44c15d049632613f4022c4ea37b8d37`](https://github.com/NixOS/nixpkgs/commit/38122e66f44c15d049632613f4022c4ea37b8d37)
+### Package name
 
-Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/21134880835
+qdirstat
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 1 package built:
+2.0
 
-- cloudflare-warp
+### Nixpkgs version
 
----
-### `aarch64-linux`
+1.9
 
-  :white_check_mark: 1 package built:
+### Changelog
 
-- cloudflare-warp
+https://github.com/shundhammer/qdirstat/releases/tag/2.0
 
----
-### `x86_64-darwin` (sandbox = true)
+### Additional context
 
-  :white_check_mark: 1 package built:
+Upstream moved from Qt5 to Qt6 :)
 
-- cloudflare-warp
+### Notify maintainers
+
+@donovanglover 
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- cloudflare-warp
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481601
