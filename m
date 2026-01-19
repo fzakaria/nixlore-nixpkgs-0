@@ -1,36 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/release-notes: explain network-interfaces changes
-Date: Mon, 19 Jan 2026 00:03:07 +0000
-Message-ID: <481473.patch.1623fe233169@nixpkgs.nixlore.dev>
-In-Reply-To: <481473@nixpkgs.nixlore.dev>
-References: <481473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 7704 -> 7767
+Date: Mon, 19 Jan 2026 00:03:32 +0000
+Message-ID: <481224.c3765905761@nixpkgs.nixlore.dev>
+In-Reply-To: <481224@nixpkgs.nixlore.dev>
+References: <481224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481473/commits/1623fe233169fc86917ee79b23710eaa6695d109
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481224#issuecomment-3765905761
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2605.section.md | 7 +++++++
- 1 file changed, 7 insertions(+)
+7736 removed the curl dep and needs openssl now so this may have broken fetching models from hf/urls.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index b6df37e26327..a98528159278 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -178,6 +178,13 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
- 
-   Note for NetworkManager users: before these changes NetworkManager used to spawn its own wpa_supplicant daemon, but now it relies on `networking.wireless`. So, if you had `networking.wireless.enable = false` in your configuration, you should remove that line.
- 
-+- Some implementation details of the NixOS network-interfaces module have been changed:
-+
-+  - In the "scripted" backend, `network-setup.service` has been removed and the network configuration services are now part of `network.target`, which is now directly pulled into `multi-user.target`.
-+  - Interface addresses, routes and default gateways are now configured asynchronously as soon as the underlying network devices become available (fixes issue [#154737](https://github.com/NixOS/nixpkgs/issues/154737)).
-+  - In both "networkd" and "scripted" backends, the configuration of name servers is now part of `network-local-commands.service` (fixes issue [#445496](https://github.com/NixOS/nixpkgs/issues/445496)).
-+  - The issue that resulted in a completely unconfigured network if both `resolvconf` was disabled and no default gateway configured, has also been fixed.
-+
- - `kratos` has been updated from 1.3.1 to [25.4.0](https://github.com/ory/kratos/releases/tag/v25.4.0). Upstream switched to a new versioning scheme (year.major.minor). Notable breaking changes:
- 
-   - The `migrate sql` CLI command is now `migrate sql up`
+https://github.com/ggml-org/llama.cpp/commit/516a4ca9b5f2fa72c2a71f412929a67cf76a6213
