@@ -1,19 +1,15 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: pin Guile 3.0.10
-Date: Mon, 19 Jan 2026 21:58:35 +0000
-Message-ID: <481274.r3679736766@nixpkgs.nixlore.dev>
-In-Reply-To: <481274@nixpkgs.nixlore.dev>
-References: <481274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: switch to finalAttrs pattern #1
+Date: Mon, 19 Jan 2026 21:59:09 +0000
+Message-ID: <481410.c3770249638@nixpkgs.nixlore.dev>
+In-Reply-To: <481410@nixpkgs.nixlore.dev>
+References: <481410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481274#pullrequestreview-3679736766
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481410#issuecomment-3770249638
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you for doing this! Sorry to respond this late, I was afk for most of the weekend
-
-Reviewed-by: konst-aa <konst-aa@users.noreply.github.com>
+This PR is actually really hard to review, at bare minimum could you please split it up so each package has its own refactor commit? Personally I would also find it much easier if this was split into a few smaller PRs as well
