@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free42: 3.3.10 -> 3.3.11
-Date: Mon, 19 Jan 2026 16:35:44 +0000
-Message-ID: <481685.patch.9e8dbc7af7eb@nixpkgs.nixlore.dev>
-In-Reply-To: <481685@nixpkgs.nixlore.dev>
-References: <481685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] isabelle: fixup and make vscode work
+Date: Mon, 19 Jan 2026 16:36:28 +0000
+Message-ID: <481670.c3769259318@nixpkgs.nixlore.dev>
+In-Reply-To: <481670@nixpkgs.nixlore.dev>
+References: <481670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481685/commits/9e8dbc7af7eb43e755d17b6050332d5583827ae7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481670#issuecomment-3769259318
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e81fe99d58371016670361673adc72db38386d65)
----
- pkgs/by-name/fr/free42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> the stdenv and copy changes should be in their own commits
 
-diff --git a/pkgs/by-name/fr/free42/package.nix b/pkgs/by-name/fr/free42/package.nix
-index 87335369dc90..64d3471da57f 100644
---- a/pkgs/by-name/fr/free42/package.nix
-+++ b/pkgs/by-name/fr/free42/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "free42";
--  version = "3.3.10";
-+  version = "3.3.11";
- 
-   src = fetchurl {
-     url = "https://thomasokken.com/free42/upstream/free42-nologo-${version}.tgz";
--    hash = "sha256-Vh+Sh3oX1ICy0R6R4zu9Df2+ba2mM33qHtifINNpn7Y=";
-+    hash = "sha256-Y9tV06K+1tZmoNBLS5tsOoLPjS2unTe8c0AYkHgDVVo=";
-   };
- 
-   nativeBuildInputs = [
+Done, sorry about the noise, was having some git problems. I have tested the vscode integration by opening it up in an isabelle theory and exploring a bit, and the lsp seems to work as expected. Also:
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481670`
+Commit: `f12d912eec0102f2ec0c6b2c0309268c0eb1372d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- isabelle
+- isabelle-components.isabelle-linter
+- nixpkgs-manual
+- tlaps
