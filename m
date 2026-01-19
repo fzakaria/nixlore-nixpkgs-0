@@ -1,45 +1,48 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.84.0 -> 7.85.0
-Date: Mon, 19 Jan 2026 17:05:16 +0000
-Message-ID: <481684.c3769394386@nixpkgs.nixlore.dev>
-In-Reply-To: <481684@nixpkgs.nixlore.dev>
-References: <481684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd: expose factory reset functionality and add repart test case
+Date: Mon, 19 Jan 2026 17:06:23 +0000
+Message-ID: <481696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481684#issuecomment-3769394386
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481696
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Exposes https://systemd.io/FACTORY_RESET/ and provides a minmal test, i.e. it doesn't cover TPM reset through PPI.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 481684 --package signal-desktop --package nixosTests.signal-desktop`
-Commit: [`d6ce6b5527e74e59f94afa70bb0ef3c378016e1c`](https://github.com/NixOS/nixpkgs/commit/d6ce6b5527e74e59f94afa70bb0ef3c378016e1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6ce6b5527e74e59f94afa70bb0ef3c378016e1c..pull/481684/head))
-Merge: [`7eba23cb43d436a3f57498615897ec34ee6ed119`](https://github.com/NixOS/nixpkgs/commit/7eba23cb43d436a3f57498615897ec34ee6ed119)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/21145222283
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.signal-desktop
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.signal-desktop
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/481696
+base-commit: 4143f37af38f25e959244046706707d6d9c9df8f
