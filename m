@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-12-30 -> 2.20220925.4.0a-unstable-2026-01-14
-Date: Mon, 19 Jan 2026 08:21:23 +0000
-Message-ID: <481502.c3767037778@nixpkgs.nixlore.dev>
-In-Reply-To: <481502@nixpkgs.nixlore.dev>
-References: <481502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vja: init at 4.10.1
+Date: Mon, 19 Jan 2026 08:26:26 +0000
+Message-ID: <481305.rc2703726156@nixpkgs.nixlore.dev>
+In-Reply-To: <481305.patch.767ea627ba01@nixpkgs.nixlore.dev>
+References: <481305@nixpkgs.nixlore.dev> <481305.patch.767ea627ba01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481502#issuecomment-3767037778
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481305#discussion_r2703726156
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+> diff --git a/pkgs/by-name/vj/vja/package.nix b/pkgs/by-name/vj/vja/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "vja"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A command line interface for Vikunja";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    description = "Command line interface for Vikunja";
+```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
