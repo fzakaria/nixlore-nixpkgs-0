@@ -1,48 +1,57 @@
-From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
+From: "Egor Konovalov" <egor.konovalov@vmssoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] anki: fix importing file crash
-Date: Mon, 19 Jan 2026 08:37:45 +0000
-Message-ID: <481574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] anki: fix importing file crash
+Date: Mon, 19 Jan 2026 08:37:46 +0000
+Message-ID: <481574.patch.ffb185d8f8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <481574@nixpkgs.nixlore.dev>
+References: <481574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574/commits/ffb185d8f8bfb4206cb88f2b8b974147df29a58d
 X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes #481053
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481574
-base-commit: 99efee9c153685003567fbf90db9b07ce41a5040
+ pkgs/by-name/an/anki/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+index d4880fb4eefa..ba23feae2d8d 100644
+--- a/pkgs/by-name/an/anki/package.nix
++++ b/pkgs/by-name/an/anki/package.nix
+@@ -26,6 +26,8 @@
+   yarn-berry_4,
+   runCommand,
+ 
++  wrapGAppsHook3,
++
+   swift,
+ 
+   mesa,
+@@ -141,6 +143,8 @@ python3Packages.buildPythonApplication rec {
+     rustPlatform.cargoSetupHook
+     writableTmpDirAsHomeHook
+     yarn-berry_4.yarnBerryConfigHook
++
++    wrapGAppsHook3
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin swift;
+ 
+@@ -150,6 +154,8 @@ python3Packages.buildPythonApplication rec {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
+ 
++  dontWrapGApps = true;
++
+   nativeCheckInputs = with python3Packages; [
+     pytest
+     mock
+@@ -277,6 +283,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   preFixup = ''
+     makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
+       "''${qtWrapperArgs[@]}"
+       --prefix PATH ':' "${lame}/bin:${mpv-unwrapped}/bin"
+       --prefix PYTHONPATH ':' "$lib/${python3.sitePackages}"
