@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-11-25 -> 0-unstable-2026-01-11
-Date: Mon, 19 Jan 2026 10:51:17 +0000
-Message-ID: <480548.c3767693141@nixpkgs.nixlore.dev>
-In-Reply-To: <480548@nixpkgs.nixlore.dev>
-References: <480548@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
+Date: Mon, 19 Jan 2026 11:08:15 +0000
+Message-ID: <480355.c3767772111@nixpkgs.nixlore.dev>
+In-Reply-To: <480355@nixpkgs.nixlore.dev>
+References: <480355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480548#issuecomment-3767693141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3767772111
+X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-480548-to-release-25.11 origin/release-25.11
-cd .worktree/backport-480548-to-release-25.11
-git switch --create backport-480548-to-release-25.11
-git cherry-pick -x f180c68f25e7cb99db629c2de3a0bde812209e81
-```
+Same thing here... I am unfortunately completely unable to connect to my university's eduroam on unstable.
