@@ -1,45 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.21.0
-Date: Mon, 19 Jan 2026 16:35:07 +0000
-Message-ID: <481677.c3769251976@nixpkgs.nixlore.dev>
-In-Reply-To: <481677@nixpkgs.nixlore.dev>
-References: <481677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] free42: 3.3.10 -> 3.3.11
+Date: Mon, 19 Jan 2026 16:35:43 +0000
+Message-ID: <481685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481677#issuecomment-3769251976
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481685
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #481553.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 481677`
-Commit: [`90549d6906772371519efdb18324345425e1f31b`](https://github.com/NixOS/nixpkgs/commit/90549d6906772371519efdb18324345425e1f31b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90549d6906772371519efdb18324345425e1f31b..pull/481677/head))
-Merge: [`35f7a4e02264d074f0f63da428f147c9093d123e`](https://github.com/NixOS/nixpkgs/commit/35f7a4e02264d074f0f63da428f147c9093d123e)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/21144859400
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/481685
+base-commit: 4230e2d2aebbdd084813f6747b23c53c9301179d
