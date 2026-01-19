@@ -1,103 +1,96 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.robotframework-tools: drop
-Date: Mon, 19 Jan 2026 17:01:30 +0000
-Message-ID: <481693.patch.ac3f5492dfe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.modeled: drop
+Date: Mon, 19 Jan 2026 17:01:31 +0000
+Message-ID: <481693.patch.887566a1b953@nixpkgs.nixlore.dev>
 In-Reply-To: <481693@nixpkgs.nixlore.dev>
 References: <481693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481693/commits/ac3f5492dfe75c55f4e19e7414d46861b120e293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481693/commits/887566a1b953847ab4c45d4da9d505be53aaadf1
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../robotframework-tools/default.nix          | 51 -------------------
+ .../python-modules/modeled/default.nix        | 44 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 53 deletions(-)
- delete mode 100644 pkgs/development/python-modules/robotframework-tools/default.nix
+ 3 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/modeled/default.nix
 
-diff --git a/pkgs/development/python-modules/robotframework-tools/default.nix b/pkgs/development/python-modules/robotframework-tools/default.nix
+diff --git a/pkgs/development/python-modules/modeled/default.nix b/pkgs/development/python-modules/modeled/default.nix
 deleted file mode 100644
-index 8bd613595a24..000000000000
---- a/pkgs/development/python-modules/robotframework-tools/default.nix
+index 6b1c05e79f25..000000000000
+--- a/pkgs/development/python-modules/modeled/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,44 +0,0 @@
 -{
+-  stdenv,
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  robotframework,
+-  zetup,
+-  six,
 -  moretools,
 -  path,
--  six,
--  zetup,
--  modeled,
 -  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  version = "0.1rc4";
+-  pname = "modeled";
+-  version = "0.1.8";
 -  format = "setuptools";
--  pname = "robotframework-tools";
 -
 -  src = fetchPypi {
+-    extension = "zip";
 -    inherit pname version;
--    sha256 = "0377ikajf6c3zcy3lc0kh4w9zmlqyplk2c2hb0yyc7h3jnfnya96";
+-    sha256 = "1wcl3r02q10gxy4xw7g8x2wg2sx4sbawzbfcl7a5xdydrxl4r4v4";
 -  };
 -
--  nativeBuildInputs = [ zetup ];
+-  buildInputs = [ zetup ];
 -
 -  propagatedBuildInputs = [
--    robotframework
+-    six
 -    moretools
 -    path
--    six
--    modeled
 -  ];
 -
--  postPatch = ''
--    # Remove upstream's selfmade approach to collect the dependencies
--    # https://github.com/userzimmermann/robotframework-tools/issues/1
--    substituteInPlace setup.py --replace \
--      "setup_requires=SETUP_REQUIRES + (zfg.SETUP_REQUIRES or [])," ""
--  '';
--
 -  nativeCheckInputs = [ pytestCheckHook ];
--  enabledTestPaths = [ "test" ];
--  pythonImportsCheck = [ "robottools" ];
+-
+-  pythonImportsCheck = [ "modeled" ];
 -
 -  meta = {
--    description = "Python Tools for Robot Framework and Test Libraries";
--    homepage = "https://github.com/userzimmermann/robotframework-tools";
--    license = lib.licenses.gpl3Plus;
+-    broken =
+-      (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) || stdenv.hostPlatform.isDarwin;
+-    description = "Universal data modeling for Python";
+-    homepage = "https://github.com/modeled/modeled";
+-    license = lib.licenses.lgpl3Only;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 42dec1460948..4a2bca569e45 100644
+index 4a2bca569e45..761abcba011e 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -441,6 +441,7 @@ mapAliases {
-   retry_decorator = throw "'retry_decorator' has been renamed to/replaced by 'retry-decorator'"; # Converted to throw 2025-10-29
-   retworkx = throw "'retworkx' has been renamed to/replaced by 'rustworkx'"; # Converted to throw 2025-10-29
-   rki-covid-parser = throw "rki-covid-parser has been removed because it is unmaintained and broken"; # added 2025-09-20
-+  robotframework-tools = "'robotframework-tools' has been removed because it is unmaintained"; # Added 2026-01-19
-   ROPGadget = throw "'ROPGadget' has been renamed to/replaced by 'ropgadget'"; # Converted to throw 2025-10-29
-   rtslib = throw "'rtslib' has been renamed to/replaced by 'rtslib-fb'"; # Converted to throw 2025-10-29
-   rtsp-to-webrtc = throw "rtsp-to-webrtc has been removed because it is unmaintained"; # added 2025-09-20
+@@ -277,6 +277,7 @@ mapAliases {
+   mkdocs-macros = mkdocs-macros-plugin; # added 2025-09-02
+   mkdocs-minify = throw "'mkdocs-minify' has been renamed to/replaced by 'mkdocs-minify-plugin'"; # Converted to throw 2025-10-29
+   mne-python = throw "'mne-python' has been renamed to/replaced by 'mne'"; # Converted to throw 2025-10-29
++  modeled = "'modeled' has been removed because it is unmaintained"; # Added 2026-01-19
+   mpris-server = throw "mpris-server was removed because it is unused"; # added 2025-10-31
+   msldap-bad = throw "'msldap-bad' has been renamed to/replaced by 'badldap'"; # added 2025-11-06
+   mullvad-closest = throw "'mullvad-closest' has been removed as it was unmaintained. Consider using 'mullvad-compass' instead."; # Added 2026-01-13
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23bf968e1134..7713e1583b7e 100644
+index 7713e1583b7e..ae1ba9f0c72b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16637,8 +16637,6 @@ self: super: with self; {
+@@ -9925,8 +9925,6 @@ self: super: with self; {
  
-   robotframework-sshlibrary = callPackage ../development/python-modules/robotframework-sshlibrary { };
+   modelcif = callPackage ../development/python-modules/modelcif { };
  
--  robotframework-tools = callPackage ../development/python-modules/robotframework-tools { };
+-  modeled = callPackage ../development/python-modules/modeled { };
 -
-   robotstatuschecker = callPackage ../development/python-modules/robotstatuschecker { };
+   modelscope = callPackage ../development/python-modules/modelscope { };
  
-   robotsuite = callPackage ../development/python-modules/robotsuite { };
+   modern-colorthief = callPackage ../development/python-modules/modern-colorthief { };
