@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejsonkms: 0.2.9 -> 0.3.0
-Date: Mon, 19 Jan 2026 22:37:05 +0000
-Message-ID: <481720.merged.1768862225@nixpkgs.nixlore.dev>
-In-Reply-To: <481720@nixpkgs.nixlore.dev>
-References: <481720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist: 0.22.0 -> 0.23.0
+Date: Mon, 19 Jan 2026 22:39:04 +0000
+Message-ID: <481679.merged.1768862344@nixpkgs.nixlore.dev>
+In-Reply-To: <481679@nixpkgs.nixlore.dev>
+References: <481679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481679
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b481cbf445eb5c177e9bb4e626aca17ee10ea49d.
+Merged into master as 736bd6c91b0afee695c3feb775069d43c9a00a79.
