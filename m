@@ -1,507 +1,496 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pantheon.mutter: 46.8 -> 48.7
-Date: Mon, 19 Jan 2026 15:18:19 +0000
-Message-ID: <481657.patch.47418eaf4ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pantheon.gnome-settings-daemon: 46.0 -> 48.1
+Date: Mon, 19 Jan 2026 15:18:20 +0000
+Message-ID: <481657.patch.d9871383f673@nixpkgs.nixlore.dev>
 In-Reply-To: <481657@nixpkgs.nixlore.dev>
 References: <481657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481657/commits/47418eaf4ed7000bedde80203153f7bda95e7544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481657/commits/d9871383f673e9040c331b070e735d6fa6f341ad
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GNOME/mutter/blob/48.7/NEWS
+https://github.com/GNOME/gnome-settings-daemon/blob/48.1/NEWS
 ---
- pkgs/by-name/mu/mutter46/package.nix | 215 -------------------------
- pkgs/by-name/mu/mutter48/package.nix | 231 +++++++++++++++++++++++++++
- pkgs/desktops/pantheon/default.nix   |   2 +-
- pkgs/top-level/aliases.nix           |   1 +
- 4 files changed, 233 insertions(+), 216 deletions(-)
- delete mode 100644 pkgs/by-name/mu/mutter46/package.nix
- create mode 100644 pkgs/by-name/mu/mutter48/package.nix
+ .../add-gnome-session-ctl-option.patch        |  58 --------
+ .../gnome-settings-daemon46/fix-paths.patch   |  15 --
+ .../gn/gnome-settings-daemon46/package.nix    | 119 ---------------
+ .../add-gnome-session-ctl-option.patch        |  58 ++++++++
+ .../gnome-settings-daemon48/fix-paths.patch   |  15 ++
+ .../gn/gnome-settings-daemon48/package.nix    | 136 ++++++++++++++++++
+ pkgs/desktops/pantheon/default.nix            |   4 +-
+ pkgs/top-level/aliases.nix                    |   1 +
+ 8 files changed, 212 insertions(+), 194 deletions(-)
+ delete mode 100644 pkgs/by-name/gn/gnome-settings-daemon46/add-gnome-session-ctl-option.patch
+ delete mode 100644 pkgs/by-name/gn/gnome-settings-daemon46/fix-paths.patch
+ delete mode 100644 pkgs/by-name/gn/gnome-settings-daemon46/package.nix
+ create mode 100644 pkgs/by-name/gn/gnome-settings-daemon48/add-gnome-session-ctl-option.patch
+ create mode 100644 pkgs/by-name/gn/gnome-settings-daemon48/fix-paths.patch
+ create mode 100644 pkgs/by-name/gn/gnome-settings-daemon48/package.nix
 
-diff --git a/pkgs/by-name/mu/mutter46/package.nix b/pkgs/by-name/mu/mutter46/package.nix
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon46/add-gnome-session-ctl-option.patch b/pkgs/by-name/gn/gnome-settings-daemon46/add-gnome-session-ctl-option.patch
 deleted file mode 100644
-index c2045eeb3060..000000000000
---- a/pkgs/by-name/mu/mutter46/package.nix
+index 8bdf39ce37b6..000000000000
+--- a/pkgs/by-name/gn/gnome-settings-daemon46/add-gnome-session-ctl-option.patch
 +++ /dev/null
-@@ -1,215 +0,0 @@
+@@ -1,58 +0,0 @@
+-From aae1e774dd9de22fe3520cf9eb2bfbf7216f5eb0 Mon Sep 17 00:00:00 2001
+-From: WORLDofPEACE <worldofpeace@protonmail.ch>
+-Date: Sun, 20 Sep 2020 16:09:36 -0400
+-Subject: [PATCH] build: add a gnome_session_ctl_path option
+-
+-In gsd.service.in the ExecStopPost expects g-s-d libexecdir to
+-be from the same prefix as gnome-session's, and this is not necessarily
+-true as there are linux distro's that install their packages into their
+-own individual prefixes (like NixOS or Guix).
+----
+- meson_options.txt      | 1 +
+- plugins/gsd.service.in | 2 +-
+- plugins/meson.build    | 6 ++++++
+- 3 files changed, 8 insertions(+), 1 deletion(-)
+-
+-diff --git a/meson_options.txt b/meson_options.txt
+-index 3e04cf64f..21e003c61 100644
+---- a/meson_options.txt
+-+++ b/meson_options.txt
+-@@ -1,4 +1,5 @@
+- option('udev_dir', type: 'string', value: '', description: 'Absolute path of the udev base directory')
+-+option('gnome_session_ctl_path', type: 'string', value: '', description: 'Absolute path to the gnome-session-ctl binary')
+- option('systemd', type: 'boolean', value: true, description: 'Enable systemd integration')
+- 
+- option('alsa', type: 'boolean', value: true, description: 'build with ALSA support (not optional on Linux platforms)')
+-diff --git a/plugins/gsd.service.in b/plugins/gsd.service.in
+-index 79b5f5536..bfbde6d05 100644
+---- a/plugins/gsd.service.in
+-+++ b/plugins/gsd.service.in
+-@@ -23,4 +23,4 @@ BusName=@plugin_dbus_name@
+- TimeoutStopSec=5
+- # We cannot use OnFailure as e.g. dependency failures are normal
+- # https://github.com/systemd/systemd/issues/12352
+--ExecStopPost=@libexecdir@/gnome-session-ctl --exec-stop-check
+-+ExecStopPost=@gnome_session_ctl@ --exec-stop-check
+-diff --git a/plugins/meson.build b/plugins/meson.build
+-index 83e018854..266a0f093 100644
+---- a/plugins/meson.build
+-+++ b/plugins/meson.build
+-@@ -20,6 +20,11 @@ all_plugins = [
+- 
+- disabled_plugins = []
+- 
+-+gnome_session_ctl = get_option('gnome_session_ctl_path')
+-+if gnome_session_ctl == ''
+-+  gnome_session_ctl = join_paths(gsd_libexecdir, 'gnome-session-ctl')
+-+endif
+-+
+- if not enable_smartcard
+-     disabled_plugins += ['smartcard']
+- endif
+-@@ -125,6 +130,7 @@ foreach plugin: all_plugins
+-         unit_conf.set('plugin_name', plugin_name)
+-         unit_conf.set('description', plugin_description)
+-         unit_conf.set('libexecdir', gsd_libexecdir)
+-+        unit_conf.set('gnome_session_ctl', gnome_session_ctl)
+-         unit_conf.set('plugin_dbus_name', plugin_dbus_name)
+-         unit_conf.set('plugin_restart', plugin_restart_rule.get(plugin_name, 'on-failure'))
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon46/fix-paths.patch b/pkgs/by-name/gn/gnome-settings-daemon46/fix-paths.patch
+deleted file mode 100644
+index 2229302cab7c..000000000000
+--- a/pkgs/by-name/gn/gnome-settings-daemon46/fix-paths.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+---- a/plugins/datetime/tz.h
+-+++ b/plugins/datetime/tz.h
+-@@ -27,11 +27,7 @@
+- 
+- #include <glib.h>
+- 
+--#ifndef __sun
+--#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
+--#else
+--#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
+--#endif
+-+#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
+- 
+- typedef struct _TzDB TzDB;
+- typedef struct _TzLocation TzLocation;
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon46/package.nix b/pkgs/by-name/gn/gnome-settings-daemon46/package.nix
+deleted file mode 100644
+index 550c7c6d1023..000000000000
+--- a/pkgs/by-name/gn/gnome-settings-daemon46/package.nix
++++ /dev/null
+@@ -1,119 +0,0 @@
 -{
--  fetchurl,
--  runCommand,
--  lib,
 -  stdenv,
--  pkg-config,
--  gettext,
--  gobject-introspection,
--  cairo,
--  colord,
--  lcms2,
--  pango,
--  libstartup_notification,
--  libcanberra,
+-  lib,
+-  replaceVars,
+-  fetchurl,
+-  meson,
 -  ninja,
--  xvfb-run,
--  libxcvt,
--  libICE,
--  libX11,
--  libXcomposite,
--  libXcursor,
--  libXdamage,
--  libXext,
--  libXfixes,
--  libXi,
--  libXtst,
--  libxkbfile,
--  xkeyboard_config,
--  libxkbcommon,
--  libXrender,
--  libxcb,
--  libXrandr,
--  libXinerama,
--  libXau,
--  libinput,
--  libdrm,
--  libgbm,
--  libei,
--  libdisplay-info,
--  gsettings-desktop-schemas,
+-  pkg-config,
+-  perl,
+-  gettext,
+-  gtk3,
 -  glib,
--  atk,
--  gtk4,
--  fribidi,
--  harfbuzz,
--  gnome-desktop,
--  pipewire,
+-  libnotify,
+-  libgnomekbd,
+-  libpulseaudio,
+-  alsa-lib,
+-  libcanberra-gtk3,
+-  upower,
+-  colord,
+-  libgweather,
+-  polkit,
+-  gsettings-desktop-schemas,
+-  geoclue2,
+-  systemd,
 -  libgudev,
 -  libwacom,
--  libSM,
--  xwayland,
--  mesa-gl-headers,
--  meson,
--  gnome-settings-daemon,
--  xorgserver,
+-  libxslt,
+-  libxml2,
+-  modemmanager,
+-  networkmanager,
+-  gnome-desktop,
+-  geocode-glib_2,
+-  docbook_xsl,
+-  wrapGAppsHook3,
 -  python3,
--  wayland-scanner,
--  wrapGAppsHook4,
--  gi-docgen,
--  sysprof,
--  libsysprof-capture,
--  desktop-file-utils,
--  egl-wayland,
--  graphene,
--  udevCheckHook,
--  wayland,
--  wayland-protocols,
+-  tzdata,
+-  gcr_4,
+-  gnome-session-ctl,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "mutter";
--  version = "46.8";
--
--  outputs = [
--    "out"
--    "dev"
--    "man"
--    "devdoc"
--  ];
+-  pname = "gnome-settings-daemon";
+-  version = "46.0";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-+8CDVEr7O4Vn18pobCF/g3sG+UeNbiV0FZ/5ocjhyWI=";
+-    url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major finalAttrs.version}/gnome-settings-daemon-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-C5oPZPoYqOfgm0yVo/dU+gM8LNvS3DVwHwYYVywcs9c=";
 -  };
 -
--  mesonFlags = [
--    "-Degl_device=true"
--    "-Dinstalled_tests=false" # TODO: enable these
--    "-Dtests=false"
--    "-Dwayland_eglstream=true"
--    "-Dprofiler=true"
--    "-Dxwayland_path=${lib.getExe xwayland}"
--    # This should be auto detected, but it looks like it manages a false
--    # positive.
--    "-Dxwayland_initfd=disabled"
--    "-Ddocs=true"
--  ];
+-  patches = [
+-    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/202
+-    ./add-gnome-session-ctl-option.patch
 -
--  propagatedBuildInputs = [
--    # required for pkg-config to detect mutter-mtk
--    graphene
--    mesa-gl-headers
+-    (replaceVars ./fix-paths.patch {
+-      inherit tzdata;
+-    })
 -  ];
 -
 -  nativeBuildInputs = [
--    desktop-file-utils
--    gettext
--    libxcvt
 -    meson
 -    ninja
--    xvfb-run
 -    pkg-config
+-    perl
+-    gettext
+-    libxml2
+-    libxslt
+-    docbook_xsl
+-    wrapGAppsHook3
 -    python3
--    wayland-scanner
--    wrapGAppsHook4
--    gi-docgen
--    xorgserver
--    gobject-introspection
--    udevCheckHook
 -  ];
 -
 -  buildInputs = [
--    cairo
--    egl-wayland
+-    gtk3
 -    glib
--    gnome-desktop
--    gnome-settings-daemon
 -    gsettings-desktop-schemas
--    atk
--    fribidi
--    harfbuzz
--    libcanberra
--    libdrm
--    libgbm
--    libei
--    libdisplay-info
--    libgudev
--    libinput
--    libstartup_notification
--    libwacom
--    libSM
+-    modemmanager
+-    networkmanager
+-    libnotify
+-    libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
+-    gnome-desktop
+-    libpulseaudio
+-    alsa-lib
+-    libcanberra-gtk3
+-    upower
 -    colord
--    lcms2
--    pango
--    pipewire
--    sysprof # for D-Bus interfaces
--    libsysprof-capture
--    xwayland
--    wayland
--    wayland-protocols
--    # X11 client
--    gtk4
--    libICE
--    libX11
--    libXcomposite
--    libXcursor
--    libXdamage
--    libXext
--    libXfixes
--    libXi
--    libXtst
--    libxkbfile
--    xkeyboard_config
--    libxkbcommon
--    libXrender
--    libxcb
--    libXrandr
--    libXinerama
--    libXau
+-    libgweather
+-    polkit
+-    geocode-glib_2
+-    geoclue2
+-    systemd
+-    libgudev
+-    libwacom
+-    gcr_4
 -  ];
 -
+-  mesonFlags = [
+-    "-Dudev_dir=${placeholder "out"}/lib/udev"
+-    "-Dgnome_session_ctl_path=${gnome-session-ctl}/libexec/gnome-session-ctl"
+-  ];
+-
+-  # Default for release buildtype but passed manually because
+-  # we're using plain
+-  env.NIX_CFLAGS_COMPILE = "-DG_DISABLE_CAST_CHECKS";
+-
 -  postPatch = ''
--    patchShebangs src/backends/native/gen-default-modes.py
+-    for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl; do
+-      chmod +x $f
+-      patchShebangs $f
+-    done
 -  '';
--
--  postInstall = ''
--    ${glib.dev}/bin/glib-compile-schemas "$out/share/glib-2.0/schemas"
--  '';
--
--  postFixup = ''
--    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
--    # TODO: Move this into a directory devhelp can find.
--    moveToOutput "share/mutter-14/doc" "$devdoc"
--  '';
--
--  # Install udev files into our own tree.
--  env.PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
--
--  separateDebugInfo = true;
--
--  doInstallCheck = true;
--
--  passthru = {
--    libdir = "${finalAttrs.finalPackage}/lib/mutter-14";
--
--    tests = {
--      libdirExists = runCommand "mutter-libdir-exists" { } ''
--        if [[ ! -d ${finalAttrs.finalPackage.libdir} ]]; then
--          echo "passthru.libdir should contain a directory, “${finalAttrs.finalPackage.libdir}” is not one."
--          exit 1
--        fi
--        touch $out
--      '';
--    };
--  };
 -
 -  meta = {
--    description = "Window manager for GNOME";
--    mainProgram = "mutter";
--    homepage = "https://gitlab.gnome.org/GNOME/mutter";
+-    description = "GNOME Settings Daemon";
+-    homepage = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/";
 -    license = lib.licenses.gpl2Plus;
 -    teams = [ lib.teams.pantheon ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
-diff --git a/pkgs/by-name/mu/mutter48/package.nix b/pkgs/by-name/mu/mutter48/package.nix
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon48/add-gnome-session-ctl-option.patch b/pkgs/by-name/gn/gnome-settings-daemon48/add-gnome-session-ctl-option.patch
 new file mode 100644
-index 000000000000..17c973d1751d
+index 000000000000..8bdf39ce37b6
 --- /dev/null
-+++ b/pkgs/by-name/mu/mutter48/package.nix
-@@ -0,0 +1,231 @@
++++ b/pkgs/by-name/gn/gnome-settings-daemon48/add-gnome-session-ctl-option.patch
+@@ -0,0 +1,58 @@
++From aae1e774dd9de22fe3520cf9eb2bfbf7216f5eb0 Mon Sep 17 00:00:00 2001
++From: WORLDofPEACE <worldofpeace@protonmail.ch>
++Date: Sun, 20 Sep 2020 16:09:36 -0400
++Subject: [PATCH] build: add a gnome_session_ctl_path option
++
++In gsd.service.in the ExecStopPost expects g-s-d libexecdir to
++be from the same prefix as gnome-session's, and this is not necessarily
++true as there are linux distro's that install their packages into their
++own individual prefixes (like NixOS or Guix).
++---
++ meson_options.txt      | 1 +
++ plugins/gsd.service.in | 2 +-
++ plugins/meson.build    | 6 ++++++
++ 3 files changed, 8 insertions(+), 1 deletion(-)
++
++diff --git a/meson_options.txt b/meson_options.txt
++index 3e04cf64f..21e003c61 100644
++--- a/meson_options.txt
+++++ b/meson_options.txt
++@@ -1,4 +1,5 @@
++ option('udev_dir', type: 'string', value: '', description: 'Absolute path of the udev base directory')
+++option('gnome_session_ctl_path', type: 'string', value: '', description: 'Absolute path to the gnome-session-ctl binary')
++ option('systemd', type: 'boolean', value: true, description: 'Enable systemd integration')
++ 
++ option('alsa', type: 'boolean', value: true, description: 'build with ALSA support (not optional on Linux platforms)')
++diff --git a/plugins/gsd.service.in b/plugins/gsd.service.in
++index 79b5f5536..bfbde6d05 100644
++--- a/plugins/gsd.service.in
+++++ b/plugins/gsd.service.in
++@@ -23,4 +23,4 @@ BusName=@plugin_dbus_name@
++ TimeoutStopSec=5
++ # We cannot use OnFailure as e.g. dependency failures are normal
++ # https://github.com/systemd/systemd/issues/12352
++-ExecStopPost=@libexecdir@/gnome-session-ctl --exec-stop-check
+++ExecStopPost=@gnome_session_ctl@ --exec-stop-check
++diff --git a/plugins/meson.build b/plugins/meson.build
++index 83e018854..266a0f093 100644
++--- a/plugins/meson.build
+++++ b/plugins/meson.build
++@@ -20,6 +20,11 @@ all_plugins = [
++ 
++ disabled_plugins = []
++ 
+++gnome_session_ctl = get_option('gnome_session_ctl_path')
+++if gnome_session_ctl == ''
+++  gnome_session_ctl = join_paths(gsd_libexecdir, 'gnome-session-ctl')
+++endif
+++
++ if not enable_smartcard
++     disabled_plugins += ['smartcard']
++ endif
++@@ -125,6 +130,7 @@ foreach plugin: all_plugins
++         unit_conf.set('plugin_name', plugin_name)
++         unit_conf.set('description', plugin_description)
++         unit_conf.set('libexecdir', gsd_libexecdir)
+++        unit_conf.set('gnome_session_ctl', gnome_session_ctl)
++         unit_conf.set('plugin_dbus_name', plugin_dbus_name)
++         unit_conf.set('plugin_restart', plugin_restart_rule.get(plugin_name, 'on-failure'))
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon48/fix-paths.patch b/pkgs/by-name/gn/gnome-settings-daemon48/fix-paths.patch
+new file mode 100644
+index 000000000000..2229302cab7c
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-settings-daemon48/fix-paths.patch
+@@ -0,0 +1,15 @@
++--- a/plugins/datetime/tz.h
+++++ b/plugins/datetime/tz.h
++@@ -27,11 +27,7 @@
++ 
++ #include <glib.h>
++ 
++-#ifndef __sun
++-#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
++-#else
++-#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
++-#endif
+++#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
++ 
++ typedef struct _TzDB TzDB;
++ typedef struct _TzLocation TzLocation;
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon48/package.nix b/pkgs/by-name/gn/gnome-settings-daemon48/package.nix
+new file mode 100644
+index 000000000000..02c1d8ee6940
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-settings-daemon48/package.nix
+@@ -0,0 +1,136 @@
 +{
-+  fetchurl,
-+  runCommand,
-+  lib,
 +  stdenv,
-+  pkg-config,
-+  gettext,
-+  gobject-introspection,
-+  cairo,
-+  colord,
-+  docutils,
-+  lcms2,
-+  pango,
-+  libstartup_notification,
-+  libcanberra,
++  lib,
++  replaceVars,
++  buildPackages,
++  fetchurl,
++  meson,
 +  ninja,
-+  xvfb-run,
-+  libadwaita,
-+  libxcvt,
-+  libGL,
-+  libICE,
-+  libX11,
-+  libXcomposite,
-+  libXcursor,
-+  libXdamage,
-+  libXext,
-+  libXfixes,
-+  libXi,
-+  libXtst,
-+  libxkbfile,
-+  xkeyboard_config,
-+  libxkbcommon,
-+  libxcb,
-+  libXrandr,
-+  libXinerama,
-+  libXau,
-+  libinput,
-+  libdrm,
-+  libgbm,
-+  libei,
-+  libdisplay-info,
-+  gsettings-desktop-schemas,
++  pkg-config,
++  perl,
++  gettext,
++  gtk3,
 +  glib,
-+  atk,
-+  gtk4,
-+  fribidi,
-+  harfbuzz,
-+  gnome-desktop,
-+  pipewire,
++  libnotify,
++  libgnomekbd,
++  libpulseaudio,
++  alsa-lib,
++  libcanberra-gtk3,
++  upower,
++  colord,
++  libgweather,
++  polkit,
++  gsettings-desktop-schemas,
++  geoclue2,
++  systemd,
 +  libgudev,
 +  libwacom,
-+  libSM,
-+  xwayland,
-+  mesa-gl-headers,
-+  meson,
-+  gnome-settings-daemon,
-+  xorgserver,
++  libxslt,
++  libxml2,
++  modemmanager,
++  networkmanager,
++  gnome-desktop,
++  geocode-glib_2,
++  docbook_xsl,
++  wrapGAppsHook3,
 +  python3,
-+  wayland-scanner,
-+  wrapGAppsHook4,
-+  gi-docgen,
-+  sysprof,
-+  libsysprof-capture,
-+  desktop-file-utils,
-+  egl-wayland,
-+  graphene,
++  tzdata,
++  gcr_4,
++  gnome-session-ctl,
 +  udevCheckHook,
-+  wayland,
-+  wayland-protocols,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mutter";
-+  version = "48.7";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+    "devdoc"
-+  ];
++  pname = "gnome-settings-daemon";
++  version = "48.1";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-7BAqo8uw45ABIGYnrKMFUxRVX3BgneXmwrfvzR+pDyA=";
++    url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major finalAttrs.version}/gnome-settings-daemon-${finalAttrs.version}.tar.xz";
++    hash = "sha256-OGCi6iFNy8tmAK56HjNYpTiSFQh7w+SkfO4/h7ruBi4=";
 +  };
 +
-+  mesonFlags = [
-+    "-Degl_device=true"
-+    "-Dinstalled_tests=false" # TODO: enable these
-+    "-Dtests=disabled"
-+    # For NVIDIA proprietary driver up to 470.
-+    # https://src.fedoraproject.org/rpms/mutter/pull-request/49
-+    "-Dwayland_eglstream=true"
-+    "-Dprofiler=true"
-+    "-Dxwayland_path=${lib.getExe xwayland}"
-+    # This should be auto detected, but it looks like it manages a false
-+    # positive.
-+    "-Dxwayland_initfd=disabled"
-+    "-Ddocs=true"
++  patches = [
++    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/202
++    ./add-gnome-session-ctl-option.patch
++
++    (replaceVars ./fix-paths.patch {
++      inherit tzdata;
++    })
 +  ];
 +
-+  propagatedBuildInputs = [
-+    # required for pkg-config to detect mutter-mtk
-+    graphene
-+    mesa-gl-headers
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++    pkg-config
 +  ];
 +
 +  nativeBuildInputs = [
-+    desktop-file-utils
-+    docutils # for rst2man
-+    gettext
-+    glib
-+    libxcvt
 +    meson
 +    ninja
-+    xvfb-run
 +    pkg-config
++    perl
++    gettext
++    glib
++    libxml2
++    libxslt
++    docbook_xsl
++    wrapGAppsHook3
 +    python3
-+    python3.pkgs.argcomplete # for register-python-argcomplete
-+    wayland-scanner
-+    wrapGAppsHook4
-+    gi-docgen
-+    xorgserver
-+    gobject-introspection
 +    udevCheckHook
 +  ];
 +
 +  buildInputs = [
-+    cairo
-+    egl-wayland
++    gtk3
 +    glib
-+    gnome-desktop
-+    gnome-settings-daemon
 +    gsettings-desktop-schemas
-+    atk
-+    fribidi
-+    harfbuzz
-+    libcanberra
-+    libdrm
-+    libgbm
-+    libei
-+    libdisplay-info
-+    libGL
-+    libgudev
-+    libinput
-+    libstartup_notification
-+    libwacom
-+    libSM
++    modemmanager
++    networkmanager
++    libnotify
++    libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
++    gnome-desktop
++    libpulseaudio
++    alsa-lib
++    libcanberra-gtk3
++    upower
 +    colord
-+    lcms2
-+    pango
-+    pipewire
-+    sysprof # for D-Bus interfaces
-+    libsysprof-capture
-+    xwayland
-+    wayland
-+    wayland-protocols
-+    # X11 client
-+    gtk4
-+    libICE
-+    libX11
-+    libXcomposite
-+    libXcursor
-+    libXdamage
-+    libXext
-+    libXfixes
-+    libXi
-+    libXtst
-+    libxkbfile
-+    xkeyboard_config
-+    libxkbcommon
-+    libxcb
-+    libXrandr
-+    libXinerama
-+    libXau
-+
-+    # for gdctl shebang
-+    (python3.withPackages (pp: [
-+      pp.pygobject3
-+      pp.argcomplete
-+    ]))
++    libgweather
++    polkit
++    geocode-glib_2
++    geoclue2
++    libgudev
++    libwacom
++    gcr_4
++  ]
++  ++ lib.optionals withSystemd [
++    systemd
 +  ];
 +
++  mesonFlags = [
++    "-Dudev_dir=${placeholder "out"}/lib/udev"
++    (lib.mesonBool "systemd" withSystemd)
++  ]
++  ++ lib.optionals withSystemd [
++    "-Dgnome_session_ctl_path=${gnome-session-ctl}/libexec/gnome-session-ctl"
++  ];
++
++  # Default for release buildtype but passed manually because
++  # we're using plain
++  env.NIX_CFLAGS_COMPILE = "-DG_DISABLE_CAST_CHECKS";
++
 +  postPatch = ''
-+    patchShebangs src/backends/native/gen-default-modes.py
-+
-+    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3981
-+    substituteInPlace src/frames/main.c \
-+      --replace-fail "libadwaita-1.so.0" "${libadwaita}/lib/libadwaita-1.so.0"
++    for f in plugins/power/gsd-power-constants-update.pl; do
++      chmod +x $f
++      patchShebangs $f
++    done
 +  '';
-+
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    # TODO: Move this into a directory devhelp can find.
-+    moveToOutput "share/mutter-${finalAttrs.passthru.libmutter_api_version}/doc" "$devdoc"
-+  '';
-+
-+  # Install udev files into our own tree.
-+  env.PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
-+
-+  separateDebugInfo = true;
-+  strictDeps = true;
 +
 +  doInstallCheck = true;
 +
-+  passthru = {
-+    libmutter_api_version = "16"; # bumped each dev cycle
-+    libdir = "${finalAttrs.finalPackage}/lib/mutter-${finalAttrs.passthru.libmutter_api_version}";
-+
-+    tests = {
-+      libdirExists = runCommand "mutter-libdir-exists" { } ''
-+        if [[ ! -d ${finalAttrs.finalPackage.libdir} ]]; then
-+          echo "passthru.libdir should contain a directory, “${finalAttrs.finalPackage.libdir}” is not one."
-+          exit 1
-+        fi
-+        touch $out
-+      '';
-+    };
-+  };
-+
 +  meta = {
-+    description = "Window manager for GNOME";
-+    mainProgram = "mutter";
-+    homepage = "https://gitlab.gnome.org/GNOME/mutter";
-+    changelog = "https://gitlab.gnome.org/GNOME/mutter/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
++    description = "GNOME Settings Daemon";
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/";
 +    license = lib.licenses.gpl2Plus;
 +    teams = [ lib.teams.pantheon ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index 2b3b53bc6e4d..ce88d24e09d1 100644
+index ce88d24e09d1..aa243007a710 100644
 --- a/pkgs/desktops/pantheon/default.nix
 +++ b/pkgs/desktops/pantheon/default.nix
-@@ -45,7 +45,7 @@ lib.makeScope pkgs.newScope (
+@@ -47,8 +47,8 @@ lib.makeScope pkgs.newScope (
  
-     teams = [ lib.teams.pantheon ];
+     mutter = pkgs.mutter48;
  
--    mutter = pkgs.mutter46;
-+    mutter = pkgs.mutter48;
+-    # Using 43 to match Mutter used in Pantheon
+-    gnome-settings-daemon = pkgs.gnome-settings-daemon46;
++    # Using 48 to match Mutter used in Pantheon
++    gnome-settings-daemon = pkgs.gnome-settings-daemon48;
  
-     # Using 43 to match Mutter used in Pantheon
-     gnome-settings-daemon = pkgs.gnome-settings-daemon46;
+     elementary-gsettings-schemas = callPackage ./desktop/elementary-gsettings-schemas { };
+ 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ab2536fbbed8..1f1ae3d2d466 100644
+index 1f1ae3d2d466..7189c4978b2e 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1216,6 +1216,7 @@ mapAliases {
-   mumps_par = throw "'mumps_par' has been renamed to/replaced by 'mumps-mpi'"; # Converted to throw 2025-10-27
-   mustache-tcl = throw "'mustache-tcl' has been renamed to/replaced by 'tclPackages.mustache-tcl'"; # Converted to throw 2025-10-27
-   mutt-with-sidebar = throw "'mutt-with-sidebar' has been renamed to/replaced by 'mutt'"; # Converted to throw 2025-10-27
-+  mutter46 = throw "'mutter46' has been removed, no longer used by Pantheon"; # Added 2026-01-24
-   muzika = throw "muzika was discontinued upstream in november 2024"; # Added 2025-12-15;
-   mx-puppet-discord = throw "mx-puppet-discord was removed since the packaging was unmaintained and was the sole user of sha1 hashes in nixpkgs"; # Added 2025-07-24
-   mysql-client = throw "mysql-client has been replaced by mariadb.client"; # Converted to throw 2025-10-26
+@@ -778,6 +778,7 @@ mapAliases {
+   gnome-passwordsafe = throw "'gnome-passwordsafe' has been renamed to/replaced by 'gnome-secrets'"; # Converted to throw 2025-10-27
+   gnome-recipes = throw "'gnome-recipes' has been removed due to lack of upstream maintenance and dependency on insecure libraries"; # Added 2025-09-06
+   gnome-resources = throw "'gnome-resources' has been renamed to/replaced by 'resources'"; # Converted to throw 2025-10-27
++  gnome-settings-daemon46 = throw "'gnome-settings-daemon46' has been removed, no longer used by Pantheon"; # Added 2026-01-24
+   gns3Packages = throw "'gns3Packages' has been removed. Use 'gns3-gui' and 'gns3-server' instead."; # Added 2026-01-18
+   gnu-cobol = throw "'gnu-cobol' has been renamed to/replaced by 'gnucobol'"; # Converted to throw 2025-10-27
+   gnubik = throw "'gnubik' has been removed due to lack of maintenance upstream and its dependency on GTK 2"; # Added 2025-09-16
