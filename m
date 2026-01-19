@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] rocmPackages.llvm.{llvm,compiler-rt-libc}: fix build on current staging-next
-Date: Mon, 19 Jan 2026 15:20:36 +0000
-Message-ID: <481503.merged.1768836036@nixpkgs.nixlore.dev>
-In-Reply-To: <481503@nixpkgs.nixlore.dev>
-References: <481503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] nixos/tandoor-recipes: fix database leak when serving media
+Date: Mon, 19 Jan 2026 15:30:51 +0000
+Message-ID: <481140.r3678622568@nixpkgs.nixlore.dev>
+In-Reply-To: <481140@nixpkgs.nixlore.dev>
+References: <481140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481503
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481140#pullrequestreview-3678622568
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 07699aff39a029f287ec494bb5cf8447c7c8f9e2.
+Approved.
+
+Changes look good and thanks for adding a test.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
