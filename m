@@ -1,42 +1,61 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] nixos/prosody: replace systemd `preStart` with `ExecStartPre`
-Date: Mon, 19 Jan 2026 14:25:06 +0000
-Message-ID: <481640.patch.630ca81598e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] nixos/honk: replace systemd `preStart` with `ExecStartPre`
+Date: Mon, 19 Jan 2026 14:25:07 +0000
+Message-ID: <481640.patch.58ad1969b282@nixpkgs.nixlore.dev>
 In-Reply-To: <481640@nixpkgs.nixlore.dev>
 References: <481640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481640/commits/630ca81598e6eebeb2cb9a642d12c2bfaad18d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481640/commits/58ad1969b282d555762649c41b35734d474de965
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/prosody.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/services/web-apps/honk.nix | 29 ++++++++++++++----------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index 7081bd73c16e..9dc760524003 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -1001,11 +1001,6 @@ in
-       wants = [ "network-online.target" ];
+diff --git a/nixos/modules/services/web-apps/honk.nix b/nixos/modules/services/web-apps/honk.nix
+index 54abe58e708e..765716cdd1ff 100644
+--- a/nixos/modules/services/web-apps/honk.nix
++++ b/nixos/modules/services/web-apps/honk.nix
+@@ -129,21 +129,26 @@ in
        wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ config.environment.etc."prosody/prosody.cfg.lua".source ];
+       after = [ "network.target" ];
+       bindsTo = [ "honk-initdb.service" ];
 -      preStart = ''
--        ${pkgs.envsubst}/bin/envsubst -i ${
--          config.environment.etc."prosody/prosody.cfg.lua".source
--        } -o /run/prosody/prosody.cfg.lua
+-        mkdir -p $STATE_DIRECTORY/views
+-        ${lib.optionalString (cfg.extraJS != null) "ln -fs ${cfg.extraJS} $STATE_DIRECTORY/views/local.js"}
+-        ${lib.optionalString (
+-          cfg.extraCSS != null
+-        ) "ln -fs ${cfg.extraCSS} $STATE_DIRECTORY/views/local.css"}
+-        ${lib.getExe cfg.package} -datadir $STATE_DIRECTORY -viewdir ${cfg.package}/share/honk backup $STATE_DIRECTORY/backup
+-        ${lib.getExe cfg.package} -datadir $STATE_DIRECTORY -viewdir ${cfg.package}/share/honk upgrade
+-        ${lib.getExe cfg.package} -datadir $STATE_DIRECTORY -viewdir ${cfg.package}/share/honk cleanup
 -      '';
-       serviceConfig = mkMerge [
-         {
-           User = cfg.user;
-@@ -1014,6 +1009,7 @@ in
-           RuntimeDirectory = "prosody";
-           PIDFile = "/run/prosody/prosody.pid";
-           Environment = "PROSODY_CONFIG=/run/prosody/prosody.cfg.lua";
-+          ExecStartPre = "${pkgs.envsubst}/bin/envsubst -i /etc/prosody/prosody.cfg.lua -o /run/prosody/prosody.cfg.lua";
-           ExecStart = "${lib.getExe cfg.package} -F";
-           Restart = "on-abnormal";
- 
+       serviceConfig = {
++        ExecStartPre = [
++          "'${lib.getExe cfg.package}' -datadir \"$STATE_DIRECTORY\" -viewdir '${cfg.package}/share/honk' backup \"\${STATE_DIRECTORY}\"/backup"
++          "'${lib.getExe cfg.package}' -datadir \"$STATE_DIRECTORY\" -viewdir '${cfg.package}/share/honk' upgrade"
++          "'${lib.getExe cfg.package}' -datadir \"$STATE_DIRECTORY\" -viewdir '${cfg.package}/share/honk' cleanup"
++        ];
+         ExecStart = ''
+-          ${lib.getExe cfg.package} -datadir $STATE_DIRECTORY -viewdir ${cfg.package}/share/honk
++          '${lib.getExe cfg.package}' -datadir "$STATE_DIRECTORY" -viewdir '${cfg.package}/share/honk'
+         '';
+-        StateDirectory = "honk";
++        StateDirectory = [
++          "honk"
++          # "honk/views"
++        ];
++        BindReadOnlyPaths =
++          lib.optionals (cfg.extraJS != null) [
++            "${cfg.extraJS}:/var/lib/honk/views/local.js"
++          ]
++          ++ lib.optionals (cfg.extraCSS != null) [
++            "${cfg.extraCSS}:/var/lib/honk/views/local.css"
++          ];
+         DynamicUser = true;
+         PrivateTmp = "yes";
+         Restart = "on-failure";
