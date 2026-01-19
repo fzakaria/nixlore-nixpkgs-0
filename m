@@ -1,17 +1,19 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lldap: password set in environmentFile is ignored
-Date: Mon, 19 Jan 2026 20:18:51 +0000
-Message-ID: <481049.c3769989477@nixpkgs.nixlore.dev>
-In-Reply-To: <481049@nixpkgs.nixlore.dev>
-References: <481049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_29: 29.1.3 -> 29.1.5
+Date: Mon, 19 Jan 2026 20:19:17 +0000
+Message-ID: <480825.c3769991161@nixpkgs.nixlore.dev>
+In-Reply-To: <480825@nixpkgs.nixlore.dev>
+References: <480825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481049#issuecomment-3769989477
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480825#issuecomment-3769991161
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Figuring out what's in the environment file cannot work in all cases at evaluation time but that's when we generate the error. Maybe we can leave it as an error but put in the documentation which user and group the file must belong to?
+> When is `containerdRev` updated? 2.2.1 has a fix I've been waiting for: [containerd/containerd#12503](https://github.com/containerd/containerd/issues/12503)
 
-Btw I don't have a strong opinion on if this needs to be an error or a warning. I'd say this should probably be an error though because LLDAP _will_ fail if the user does not setup a password for the admin user. A warning is more for optional stuff.
+We keep the dependency versions in sync with upstream and use the same versions as defined here: https://github.com/moby/moby/tree/docker-v29.1.5/hack/dockerfile/install/
+
+It looks like `docker-v29.2.0` will have the fix you're looking for. https://github.com/moby/moby/pull/51765
