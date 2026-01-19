@@ -1,39 +1,48 @@
-From: "sarahec" <sarahec@nextquestion.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.google-cloud-kms: 3.7.0 -> 3.9.0
-Date: Mon, 19 Jan 2026 06:15:39 +0000
-Message-ID: <481550.patch.aedd267aaf73@nixpkgs.nixlore.dev>
-In-Reply-To: <481550@nixpkgs.nixlore.dev>
-References: <481550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.google-cloud-spanner: 3.58.0 -> 3.63.0
+Date: Mon, 19 Jan 2026 06:16:27 +0000
+Message-ID: <481551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481550/commits/aedd267aaf73bc6948d7be1a3cd13c086f363b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481551
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Includes `python3Packages.opentelemetry-resourcedetector-gcp: init at 1.11.0a0`
 
-diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
-index f0aa00153a76..0a58754d60d4 100644
---- a/pkgs/development/python-modules/google-cloud-kms/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "3.7.0";
-+  version = "3.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-kms-v${version}";
--    hash = "sha256-/ZBpSn6bZpzFgIg3LmfV7xMowh9Gpslw0fcN021jAow=";
-+    hash = "sha256-JR3fcwCuMZkHyJHnMt4EGvTZZ7MLgQrgxCaTlJZ1zYE=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-cloud-kms";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481551
+base-commit: 8a9fa7bf183291a232cce20926b4d5a6974e89b3
