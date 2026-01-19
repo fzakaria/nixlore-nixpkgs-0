@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Integer overflow in memalign leads to heap corruption
-Date: Mon, 19 Jan 2026 15:10:51 +0000
-Message-ID: <480802.closed.1768835451@nixpkgs.nixlore.dev>
-In-Reply-To: <480802@nixpkgs.nixlore.dev>
-References: <480802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2_1_35: init at 1.35.0+rke2r1
+Date: Mon, 19 Jan 2026 16:41:18 +0000
+Message-ID: <480769.merged.1768840878@nixpkgs.nixlore.dev>
+In-Reply-To: <480769@nixpkgs.nixlore.dev>
+References: <480769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480802
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480769
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c96d60e860f05a4856f4a75880732c26b4852dec.
