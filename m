@@ -1,30 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aztfexport: init at 0.18.0
-Date: Mon, 19 Jan 2026 08:55:17 +0000
-Message-ID: <477376.rc2703821645@nixpkgs.nixlore.dev>
-In-Reply-To: <477376.rc2664176297@nixpkgs.nixlore.dev>
-References: <477376@nixpkgs.nixlore.dev> <477376.rc2664176297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined.nix: use 'lib' independent of 'currentSystem'
+Date: Mon, 19 Jan 2026 14:49:47 +0000
+Message-ID: <477127.c3768702379@nixpkgs.nixlore.dev>
+In-Reply-To: <477127@nixpkgs.nixlore.dev>
+References: <477127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477376#discussion_r2703821645
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477127#issuecomment-3768702379
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/aztfexport/package.nix b/pkgs/by-name/az/aztfexport/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Azure";
-> +    repo = "aztfexport";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-j6WdQvbxmHOMEfCvnFDxr9ZNOZg0BIOC6u1nw+n3hA0=";
-> +  };
-> +
-> +  vendorHash = "sha256-qb4/sUjtfw/USITTLSuB2fXWR2mAuAcvbawrNA/ilRo=";
+So my flake is trying to:
+```
+graphical-iso = (nixpkgs.legacyPackages."x86_64-linux".callPackage "${nixpkgs}/nixos/release-combined.nix" {
+  nixpkgs = {
+    inherit shortRev rev revCount;
+  };
+}).;
+```
 
-> Building this with your suggestion as-is fails because `aztfexport --version` yields `dev`. I see that some [other](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/cl/clusterlint/package.nix) Go [packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/cl/cloak-pt/package.nix) force this via `ldflags` but that kind of defeats the point of the hook, doesn't it? 🤔
+This is fine in theory: `nixos.iso_graphical.x86_64-linux` should be independent of the current system.
 
-Not really, you do want `aztfexport --version` to display the correct version for the users, not only for the hook.
-As you mentioned, it is very common to provide the version using `ldflags` when building go programs. Most often, this is what the upstream CI itself is doing.
+However, the `nixos` in this expression is created with `removeMaintainers`, which uses `pkgs.lib.mapAttrs` - and here `pkgs = import ./.. { };`, i.e. it calls `/default.nix` without parameters, which imports `pkgs/top-level/impure.nix`, which defaults `localSystem` to `builtins.currentSystem` and calls `pkgs/top-level/default.nix`, and then further down the line (quite deep into the trace) something touches that `localSystem`. I haven't completely traced through why this isn't "more lazy", but it does not seem entirely surprising to me.
+
+for `release-combined` it doesn't seem too strange to use this 'standalone' `lib` instead of going though all the `pkgs` machinery - especially since it's already used at the top for the default value of `outPath`.
