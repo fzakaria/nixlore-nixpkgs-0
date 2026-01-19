@@ -1,17 +1,19 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ccxt: init at 4.5.20
-Date: Sat, 17 Jan 2026 13:54:24 +0000
-Message-ID: <464708.c3763796943@nixpkgs.nixlore.dev>
-In-Reply-To: <464708@nixpkgs.nixlore.dev>
-References: <464708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packagekit: 1.3.2 -> 1.3.3
+Date: Mon, 19 Jan 2026 10:38:46 +0000
+Message-ID: <464769.r3677416745@nixpkgs.nixlore.dev>
+In-Reply-To: <464769@nixpkgs.nixlore.dev>
+References: <464769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464708#issuecomment-3763796943
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464769#pullrequestreview-3677416745
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @cybermanu84 , do you plan to continue in integration of ccxt into the nixpkgs? Do you need any help with the required changes? It would be nice to have ccxt included in nixpkgs.
+Approved.
 
-Thanks!
+Upstream changes look okay. Tests green.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
