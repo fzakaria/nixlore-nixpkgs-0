@@ -1,34 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslls: fix build with GCC 15
-Date: Mon, 19 Jan 2026 13:41:25 +0000
-Message-ID: <481631.c3768400393@nixpkgs.nixlore.dev>
-In-Reply-To: <481631@nixpkgs.nixlore.dev>
-References: <481631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.13.2-unstable-2025-12-19 -> 0.14.0-unstable-2026-01-19
+Date: Mon, 19 Jan 2026 13:43:37 +0000
+Message-ID: <481629.rc2704831612@nixpkgs.nixlore.dev>
+In-Reply-To: <481629.rc2704784304@nixpkgs.nixlore.dev>
+References: <481629@nixpkgs.nixlore.dev> <481629.rc2704784304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481631#issuecomment-3768400393
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481629#discussion_r2704831612
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
+> @@ -102,6 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    meta = {
+>      description = "Fast, efficient, and composable clipboard manager for Linux";
+>      homepage = "https://github.com/SUPERCILEX/clipboard-history";
+> +    changelog = "${finalAttrs.homepage}/releases/tag/${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481631`
-Commit: `7a92a8f5d68ede02ed4bb7072a4e18fa2487fb4a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glslls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glslls
+Why do you think hardcoding is better?
+I always learned "don't repeat yourself".
