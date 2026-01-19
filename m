@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.13.5 -> 1.13.9
-Date: Mon, 19 Jan 2026 11:11:28 +0000
-Message-ID: <481460.merged.1768821088@nixpkgs.nixlore.dev>
-In-Reply-To: <481460@nixpkgs.nixlore.dev>
-References: <481460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-entry-generator: 2.14.0 -> 2.15.0
+Date: Mon, 19 Jan 2026 11:13:25 +0000
+Message-ID: <481156.c3767795009@nixpkgs.nixlore.dev>
+In-Reply-To: <481156@nixpkgs.nixlore.dev>
+References: <481156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481460
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481156#issuecomment-3767795009
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24696709f8ad2dbef2de14364210101f5c0bc6ff.
+@NixOS/nixpkgs-merge-bot merge
