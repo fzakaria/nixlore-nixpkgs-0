@@ -1,39 +1,15 @@
-From: "DutchGerman" <DutchGerman@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonschema-rs: 0.38.1 -> 0.39.0
-Date: Mon, 19 Jan 2026 08:18:31 +0000
-Message-ID: <480990.r3676840623@nixpkgs.nixlore.dev>
-In-Reply-To: <480990@nixpkgs.nixlore.dev>
-References: <480990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] glibc: 2.40-142 -> 2.40-217, fixes CVE-2026-0915, CVE-2026-0861
+Date: Mon, 19 Jan 2026 08:53:01 +0000
+Message-ID: <480968.merged.1768812781@nixpkgs.nixlore.dev>
+In-Reply-To: <480968@nixpkgs.nixlore.dev>
+References: <480968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480990#pullrequestreview-3676840623
-X-GitHub-Login: DutchGerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480968
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Build and tested on `x86_64-linux`.
-```bash
-╭╴nixos at nixpkgs on  pr-480990
-╰─ nix-shell -I nixpkgs=. -p python3 -p python3Packages.jsonschema-rs --run '
-python - <<EOF
-import jsonschema_rs, os, glob
-
-print("imported from:", jsonschema_rs.__file__)
-
-from jsonschema_rs import validate
-validate(
-    {"a": 1},
-    {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"]},
-)
-print("OK")
-EOF
-'
-imported from: /nix/store/v86sy5jacpgwsl8hd86vmwa9c5r5qqnq-python3.13-jsonschema-rs-0.39.0/lib/python3.13/site-packages/jsonschema_rs/__init__.py
-OK
-```
-Don't have access to a Darwin machine.
-
-Reviewed-by: DutchGerman <DutchGerman@users.noreply.github.com>
+Merged into staging-25.11 as faeb318a1ced2355b14d128d0d48b737cbc2ce90.
