@@ -1,43 +1,46 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] nixos/openafs: replace systemd `preStart` with `ExecStartPre`
-Date: Mon, 19 Jan 2026 14:26:02 +0000
-Message-ID: <481641.patch.8592de939c50@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] nixos/airsonic: replace systemd `preStart` with `ExecStartPre`
+Date: Mon, 19 Jan 2026 14:26:03 +0000
+Message-ID: <481641.patch.443fad142600@nixpkgs.nixlore.dev>
 In-Reply-To: <481641@nixpkgs.nixlore.dev>
 References: <481641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/8592de939c50b9bc5346d83ed9780db7f11add44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/443fad14260039430e5df3e8316e19a1ef44b60d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/network-filesystems/openafs/server.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/airsonic.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
-index 43370bea3809..43ccf69fb5ae 100644
---- a/nixos/modules/services/network-filesystems/openafs/server.nix
-+++ b/nixos/modules/services/network-filesystems/openafs/server.nix
-@@ -357,11 +357,16 @@ in
-         unitConfig.ConditionPathExists = [
-           "|/etc/openafs/server/KeyFileExt"
-         ];
--        preStart = ''
--          mkdir -m 0755 -p /var/openafs
--          ${optionalString (netInfo != null) "cp ${netInfo} /var/openafs/netInfo"}
--        '';
-         serviceConfig = {
-+          ExecStartPre = [
-+            "${lib.getExe' pkgs.coreutils "mkdir"} -m 0755 -p /var/openafs"
-+          ]
-+          ++ lib.optionals (netInfo != null) [
-+            "${lib.getExe' pkgs.coreutils "cp"} ${netInfo} /var/openafs/netInfo"
-+          ]
-+          ++ lib.optionals useBuCellServDB [
-+            "${lib.getExe' pkgs.coreutils "cp"} ${buCellServDB}"
-+          ];
-           ExecStart = "${openafsBin}/bin/bosserver -nofork";
-           ExecStop = "${openafsBin}/bin/bos shutdown localhost -wait -localauth";
-         };
+diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
+index 653903933257..ce705146bc1f 100644
+--- a/nixos/modules/services/misc/airsonic.nix
++++ b/nixos/modules/services/misc/airsonic.nix
+@@ -131,15 +131,15 @@ in
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+ 
+-      preStart = ''
+-        # Install transcoders.
+-        rm -rf ${cfg.home}/transcode
+-        mkdir -p ${cfg.home}/transcode
+-        for exe in ${toString cfg.transcoders}; do
+-          ln -sf "$exe" ${cfg.home}/transcode
+-        done
+-      '';
+       serviceConfig = {
++        # Install transcoders.
++        ExecStartPre = [
++          "${lib.getExe' pkgs.coreutils "rm"} -rf '${cfg.home}/transcode'"
++          "${lib.getExe' pkgs.coreutils "mkdir"} -p '${cfg.home}/transcode'"
++        ]
++        ++ map (
++          exe: "${lib.getExe' pkgs.coreutils "ln"} -sf '${exe}' '${cfg.home}/transcode'"
++        ) cfg.transcoders;
+         ExecStart = ''
+           ${cfg.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
+           -Dairsonic.home=${cfg.home} \
