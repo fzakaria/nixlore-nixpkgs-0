@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] rke2: update all packages
-Date: Mon, 19 Jan 2026 16:42:25 +0000
-Message-ID: <481167.merged.1768840945@nixpkgs.nixlore.dev>
-In-Reply-To: <481167@nixpkgs.nixlore.dev>
-References: <481167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {,python313Packages.}dtschema: 2025.08 -> 2025.12, modernize, enable tests
+Date: Mon, 19 Jan 2026 16:43:44 +0000
+Message-ID: <481221.merged.1768841024@nixpkgs.nixlore.dev>
+In-Reply-To: <481221@nixpkgs.nixlore.dev>
+References: <481221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481167
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481221
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1d8e81a10a4e4e0aa9b2f9cbfa29f1e6d62a3382.
+Merged into master as 1bddb3f80202045be3f4de796c67e50a5b6698da.
