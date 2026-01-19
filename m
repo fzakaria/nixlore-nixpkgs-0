@@ -1,27 +1,52 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rathole: 0.5.0-unstable-2024-06-06 -> 0.5.0-unstable-2025-07-29
-Date: Mon, 19 Jan 2026 10:56:25 +0000
-Message-ID: <481598.c3767713425@nixpkgs.nixlore.dev>
-In-Reply-To: <481598@nixpkgs.nixlore.dev>
-References: <481598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cloudflare-warp: add darwin support, 2025.9.558 -> 2025.10.186.0
+Date: Mon, 19 Jan 2026 10:57:10 +0000
+Message-ID: <481599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481598#issuecomment-3767713425
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481599
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport of https://github.com/NixOS/nixpkgs/pull/481432
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+(cherry picked from commit 33bff8b6c55dccfca8ed474d1bfbc458589dc8c1)
 
-Command: `nixpkgs-review pr 481598`
-Commit: `038841f6edb0d847f817ed845bf12610f4486c78`
+I also made an accompanying PR https://github.com/nix-darwin/nix-darwin/pull/1684 that allows the GUI in addition to the CLI. It needed a launchd daemon to be running for the GUI to communicate with.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rathole
+GitHub: https://github.com/NixOS/nixpkgs/pull/481599
+base-commit: fe176ee1ff1f1aa006ddb90e8081780c34f290d3
