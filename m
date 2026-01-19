@@ -1,19 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.23.1 -> 16.28.0
-Date: Mon, 19 Jan 2026 23:21:33 +0000
-Message-ID: <481219.r3679854177@nixpkgs.nixlore.dev>
-In-Reply-To: <481219@nixpkgs.nixlore.dev>
-References: <481219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Mon, 19 Jan 2026 23:34:07 +0000
+Message-ID: <481112.c3770441872@nixpkgs.nixlore.dev>
+In-Reply-To: <481112@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481219#pullrequestreview-3679854177
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3770441872
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Turning this PR into a draft till I figure out how to make `autogen.sh` do what I want.
 
-LGTM!
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+I want to avoid going back to how we did it on grub 2.12, where we'd do the bootstrapping ourselves.
