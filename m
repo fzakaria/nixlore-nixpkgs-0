@@ -1,49 +1,103 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.zetup: drop
-Date: Mon, 19 Jan 2026 17:01:29 +0000
-Message-ID: <481693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.robotframework-tools: drop
+Date: Mon, 19 Jan 2026 17:01:30 +0000
+Message-ID: <481693.patch.ac3f5492dfe7@nixpkgs.nixlore.dev>
+In-Reply-To: <481693@nixpkgs.nixlore.dev>
+References: <481693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481693/commits/ac3f5492dfe75c55f4e19e7414d46861b120e293
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this when trying to remove outdated `pythonAtLeast` (related to https://github.com/NixOS/nixpkgs/issues/312288).
-`python3Packages.zetup` was disabled from python 3.10 and it's unmaintained similarly to it's reverse dependencies, they were updated at least 6 years ago.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481693
-base-commit: cabf36cc769dadf7a8d8610b90b9f529e200ff69
+ .../robotframework-tools/default.nix          | 51 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/robotframework-tools/default.nix
+
+diff --git a/pkgs/development/python-modules/robotframework-tools/default.nix b/pkgs/development/python-modules/robotframework-tools/default.nix
+deleted file mode 100644
+index 8bd613595a24..000000000000
+--- a/pkgs/development/python-modules/robotframework-tools/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  robotframework,
+-  moretools,
+-  path,
+-  six,
+-  zetup,
+-  modeled,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  version = "0.1rc4";
+-  format = "setuptools";
+-  pname = "robotframework-tools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0377ikajf6c3zcy3lc0kh4w9zmlqyplk2c2hb0yyc7h3jnfnya96";
+-  };
+-
+-  nativeBuildInputs = [ zetup ];
+-
+-  propagatedBuildInputs = [
+-    robotframework
+-    moretools
+-    path
+-    six
+-    modeled
+-  ];
+-
+-  postPatch = ''
+-    # Remove upstream's selfmade approach to collect the dependencies
+-    # https://github.com/userzimmermann/robotframework-tools/issues/1
+-    substituteInPlace setup.py --replace \
+-      "setup_requires=SETUP_REQUIRES + (zfg.SETUP_REQUIRES or [])," ""
+-  '';
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-  enabledTestPaths = [ "test" ];
+-  pythonImportsCheck = [ "robottools" ];
+-
+-  meta = {
+-    description = "Python Tools for Robot Framework and Test Libraries";
+-    homepage = "https://github.com/userzimmermann/robotframework-tools";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 42dec1460948..4a2bca569e45 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -441,6 +441,7 @@ mapAliases {
+   retry_decorator = throw "'retry_decorator' has been renamed to/replaced by 'retry-decorator'"; # Converted to throw 2025-10-29
+   retworkx = throw "'retworkx' has been renamed to/replaced by 'rustworkx'"; # Converted to throw 2025-10-29
+   rki-covid-parser = throw "rki-covid-parser has been removed because it is unmaintained and broken"; # added 2025-09-20
++  robotframework-tools = "'robotframework-tools' has been removed because it is unmaintained"; # Added 2026-01-19
+   ROPGadget = throw "'ROPGadget' has been renamed to/replaced by 'ropgadget'"; # Converted to throw 2025-10-29
+   rtslib = throw "'rtslib' has been renamed to/replaced by 'rtslib-fb'"; # Converted to throw 2025-10-29
+   rtsp-to-webrtc = throw "rtsp-to-webrtc has been removed because it is unmaintained"; # added 2025-09-20
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 23bf968e1134..7713e1583b7e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16637,8 +16637,6 @@ self: super: with self; {
+ 
+   robotframework-sshlibrary = callPackage ../development/python-modules/robotframework-sshlibrary { };
+ 
+-  robotframework-tools = callPackage ../development/python-modules/robotframework-tools { };
+-
+   robotstatuschecker = callPackage ../development/python-modules/robotstatuschecker { };
+ 
+   robotsuite = callPackage ../development/python-modules/robotsuite { };
