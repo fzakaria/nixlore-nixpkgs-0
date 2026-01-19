@@ -1,17 +1,15 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diun: init at 4.31.0
-Date: Mon, 19 Jan 2026 13:54:52 +0000
-Message-ID: <480935.r3678208361@nixpkgs.nixlore.dev>
-In-Reply-To: <480935@nixpkgs.nixlore.dev>
-References: <480935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.12.7 -> 1.12.8
+Date: Mon, 19 Jan 2026 13:55:25 +0000
+Message-ID: <481038.c3768460943@nixpkgs.nixlore.dev>
+In-Reply-To: <481038@nixpkgs.nixlore.dev>
+References: <481038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480935#pullrequestreview-3678208361
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481038#issuecomment-3768460943
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Nadim147c <Nadim147c@users.noreply.github.com>
+Tested working fine on `aarch64-linux`.
