@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dix: 1.3.0 -> 1.4.0
-Date: Mon, 19 Jan 2026 16:28:21 +0000
-Message-ID: <481653.c3769217901@nixpkgs.nixlore.dev>
-In-Reply-To: <481653@nixpkgs.nixlore.dev>
-References: <481653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.131 -> 0.8.132
+Date: Mon, 19 Jan 2026 16:28:58 +0000
+Message-ID: <481572.r3678854991@nixpkgs.nixlore.dev>
+In-Reply-To: <481572@nixpkgs.nixlore.dev>
+References: <481572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481653#issuecomment-3769217901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481572#pullrequestreview-3678854991
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@faukah wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: faukah is a maintainer of all touched packages.
+@NixOS/nixpkgs-merge-bot merge
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
