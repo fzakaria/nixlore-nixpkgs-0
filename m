@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patroni: cleanup and split deps into optional-dependencies (among other pre-requisite items)
-Date: Mon, 19 Jan 2026 10:12:46 +0000
-Message-ID: <480738.r3677308816@nixpkgs.nixlore.dev>
-In-Reply-To: <480738@nixpkgs.nixlore.dev>
-References: <480738@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_haproxy_3.3.0_=E2=86=92_3.3.1?=
+Date: Mon, 19 Jan 2026 10:21:26 +0000
+Message-ID: <480848.closed.1768818086@nixpkgs.nixlore.dev>
+In-Reply-To: <480848@nixpkgs.nixlore.dev>
+References: <480848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480738#pullrequestreview-3677308816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed.
