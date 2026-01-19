@@ -1,19 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.16.6 -> 1.16.7
-Date: Mon, 19 Jan 2026 19:13:15 +0000
-Message-ID: <481726.r3679312708@nixpkgs.nixlore.dev>
-In-Reply-To: <481726@nixpkgs.nixlore.dev>
-References: <481726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 1.7.0 -> 1.7.1
+Date: Mon, 19 Jan 2026 19:14:15 +0000
+Message-ID: <481591.c3769763828@nixpkgs.nixlore.dev>
+In-Reply-To: <481591@nixpkgs.nixlore.dev>
+References: <481591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481726#pullrequestreview-3679312708
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481591#issuecomment-3769763828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@RoGreat wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
