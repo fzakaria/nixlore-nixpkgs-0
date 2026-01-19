@@ -1,31 +1,31 @@
-From: "Egor Konovalov" <73017521+egorkonovalov@users.noreply.github.com>
+From: "Egor Konovalov" <egor.konovalov@vmssoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Update pkgs/by-name/an/anki/package.nix
-Date: Mon, 19 Jan 2026 08:37:51 +0000
-Message-ID: <481574.patch.f82334001c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] anki: evaluate gappsWrapperArgs preFixup on Linux only
+Date: Mon, 19 Jan 2026 08:37:52 +0000
+Message-ID: <481574.patch.195698b45cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <481574@nixpkgs.nixlore.dev>
 References: <481574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574/commits/f82334001c88e1f806d49323e81d7fa7a94ad9e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574/commits/195698b45cfdbbefb8ec3b9afbc220250252fb69
 X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: June Stepp <git@junestepp.me>
 ---
- pkgs/by-name/an/anki/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/an/anki/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-index 620ce99fde87..6e8329aaeda0 100644
+index 6e8329aaeda0..47320e73468a 100644
 --- a/pkgs/by-name/an/anki/package.nix
 +++ b/pkgs/by-name/an/anki/package.nix
-@@ -147,6 +147,7 @@ python3Packages.buildPythonApplication rec {
-     imagemagick
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin swift
-+  # Needed for when Qt uses a system's GTK file picker.
-   ++ lib.optional stdenv.hostPlatform.isLinux wrapGAppsHook3;
+@@ -287,7 +287,7 @@ python3Packages.buildPythonApplication rec {
  
-   buildInputs = [
+   preFixup = ''
+     makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}"
++      ${lib.optionalString stdenv.hostPlatform.isLinux ''"''${gappsWrapperArgs[@]}"''}
+       "''${qtWrapperArgs[@]}"
+       --prefix PATH ':' "${lame}/bin:${mpv-unwrapped}/bin"
+       --prefix PYTHONPATH ':' "$lib/${python3.sitePackages}"
