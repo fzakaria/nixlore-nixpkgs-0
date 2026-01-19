@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.setproctitle: disable crashing tests on Darwin
-Date: Mon, 19 Jan 2026 06:58:11 +0000
-Message-ID: <481558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.setproctitle: disable crashing tests on Darwin
+Date: Mon, 19 Jan 2026 06:58:12 +0000
+Message-ID: <481558.patch.132c00e313ae@nixpkgs.nixlore.dev>
+In-Reply-To: <481558@nixpkgs.nixlore.dev>
+References: <481558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481558/commits/132c00e313aedd27db37094a3c90c36b0d6d73eb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481408.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4c3d8b603e8b421be89b82189bb76b3648f97003)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481558
-base-commit: dda90872d8783e08c56a2de92e596c2fb77c29c9
+ pkgs/development/python-modules/setproctitle/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
+index aa1211029abb..46daff35a257 100644
+--- a/pkgs/development/python-modules/setproctitle/default.nix
++++ b/pkgs/development/python-modules/setproctitle/default.nix
+@@ -27,8 +27,13 @@ buildPythonPackage rec {
+     procps
+   ];
+ 
+-  # Setting the process title fails on macOS in the Nix builder environment (regardless of sandboxing)
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [ "test_setproctitle_darwin" ];
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Setting the process title fails on macOS in the Nix builder environment (regardless of sandboxing)
++    "test_setproctitle_darwin"
++    # *** multi-threaded process forked ***; crashed on child side of fork pre-exec. fork without exec is unsafe.
++    "test_fork_segfault"
++    "test_thread_fork_segfault"
++  ];
+ 
+   pythonImportsCheck = [ "setproctitle" ];
+ 
