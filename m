@@ -1,48 +1,76 @@
-From: "andresgongora" <andresgongora@users.noreply.github.com>
+From: "Andres Gongora" <mail@andresgongora.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wxmp3gain: init at 4.2
-Date: Mon, 19 Jan 2026 14:43:45 +0000
-Message-ID: <481646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wxmp3gain: init at 4.2
+Date: Mon, 19 Jan 2026 14:43:46 +0000
+Message-ID: <481646.patch.152b13c30580@nixpkgs.nixlore.dev>
+In-Reply-To: <481646@nixpkgs.nixlore.dev>
+References: <481646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481646/commits/152b13c305806ec012e2a9752e43634b9b2a8c1c
 X-GitHub-Login: andresgongora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [wxmp3gain](https://github.com/cfgnunes/wxmp3gain/tree/main), a GUI for mp3gain to normalize .MP3 audio volume.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Andres Gongora <mail@andresgongora.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481646
-base-commit: 80cb0e25b44ade5b0985919f33dea11cab94722b
+ pkgs/by-name/wx/wxmp3gain/package.nix | 50 +++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/wx/wxmp3gain/package.nix
+
+diff --git a/pkgs/by-name/wx/wxmp3gain/package.nix b/pkgs/by-name/wx/wxmp3gain/package.nix
+new file mode 100644
+index 000000000000..49c07910810b
+--- /dev/null
++++ b/pkgs/by-name/wx/wxmp3gain/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  gettext,
++  wxGTK32,
++  mp3gain,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wxmp3gain";
++  version = "4.2";
++
++  src = fetchFromGitHub {
++    owner = "cfgnunes";
++    repo = "wxmp3gain";
++    rev = version;
++    hash = "sha256-264HSGJXXt27ZiiDUsIIjCuU2WFB0sEkwnglTH5xXww=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    gettext
++  ];
++
++  buildInputs = [
++    wxGTK32
++    mp3gain
++  ];
++
++  postInstall = ''
++    # Make data/ reachable next to the binary as expected by getDataDir()
++    ln -s ../share/wxmp3gain/data $out/bin/data
++  '';
++
++  meta = {
++    description = "Free front-end for the MP3gain";
++    longDescription = ''
++      wxMP3gain is a free front-end for MP3gain, providing a graphical
++      interface to analyze and adjust the volume of MP3 files without
++      re-encoding.
++    '';
++    homepage = "https://github.com/cfgnunes/wxmp3gain";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++    mainProgram = "wxmp3gain";
++  };
++}
