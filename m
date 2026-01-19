@@ -1,17 +1,17 @@
-From: "comod" <comod@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: crash when login to bambu lab cloud
-Date: Sat, 17 Jan 2026 16:46:35 +0000
-Message-ID: <440951.c3764095182@nixpkgs.nixlore.dev>
-In-Reply-To: <440951@nixpkgs.nixlore.dev>
-References: <440951@nixpkgs.nixlore.dev>
+Subject: Re: celeste: Crashes when Trying to connect with WebDav when filling in the Name field
+Date: Mon, 19 Jan 2026 21:34:45 +0000
+Message-ID: <441036.c3770188847@nixpkgs.nixlore.dev>
+In-Reply-To: <441036@nixpkgs.nixlore.dev>
+References: <441036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3764095182
-X-GitHub-Login: comod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441036#issuecomment-3770188847
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some Dialogs just dont work for me. Do anybody know whats wrong here?
+> how does nixos handle such packages, where the source is no longer maintained?
 
-https://github.com/user-attachments/assets/8ee0566e-0359-473b-b02b-968b75d3fd8f
+Unless the package breaks or has some vulnerability, I don't think we need to do anything.
