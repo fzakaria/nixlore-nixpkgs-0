@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] keycloak.plugins: add new plugins from extensions page
-Date: Mon, 19 Jan 2026 10:07:17 +0000
-Message-ID: <480442.rc2704086794@nixpkgs.nixlore.dev>
-In-Reply-To: <480442.patch.781bcf372b51@nixpkgs.nixlore.dev>
-References: <480442@nixpkgs.nixlore.dev> <480442.patch.781bcf372b51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-11-25 -> 0-unstable-2026-01-11
+Date: Mon, 19 Jan 2026 10:51:17 +0000
+Message-ID: <480548.c3767693141@nixpkgs.nixlore.dev>
+In-Reply-To: <480548@nixpkgs.nixlore.dev>
+References: <480548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480442#discussion_r2704086794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480548#issuecomment-3767693141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix b/pkgs/by-name/ke/keycloak/keycloak-secrets-vault-provider/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +maven.buildMavenPackage rec {
-> +  pname = "keycloak-secrets-vault-provider";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Nordix";
-> +    repo = "keycloak-secrets-vault-provider";
-> +    rev = "v${version}";
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    tag = "v${version}";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-480548-to-release-25.11 origin/release-25.11
+cd .worktree/backport-480548-to-release-25.11
+git switch --create backport-480548-to-release-25.11
+git cherry-pick -x f180c68f25e7cb99db629c2de3a0bde812209e81
 ```
