@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gate: 0.62.2 -> 0.62.3
-Date: Mon, 19 Jan 2026 21:32:38 +0000
-Message-ID: <481354.r3679667896@nixpkgs.nixlore.dev>
-In-Reply-To: <481354@nixpkgs.nixlore.dev>
-References: <481354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testrail-api: 1.13.5 -> 1.13.6
+Date: Mon, 19 Jan 2026 21:33:09 +0000
+Message-ID: <481356.r3679671068@nixpkgs.nixlore.dev>
+In-Reply-To: <481356@nixpkgs.nixlore.dev>
+References: <481356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481354#pullrequestreview-3679667896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481356#pullrequestreview-3679671068
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
