@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pwntools: 4.14.1 -> 4.15.0
-Date: Mon, 19 Jan 2026 15:18:59 +0000
-Message-ID: <451511.merged.1768835939@nixpkgs.nixlore.dev>
-In-Reply-To: <451511@nixpkgs.nixlore.dev>
-References: <451511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subtitleeditor: update URL; unstable-2019-11-30 -> 0.55.0
+Date: Mon, 19 Jan 2026 16:54:19 +0000
+Message-ID: <451524.merged.1768841659@nixpkgs.nixlore.dev>
+In-Reply-To: <451524@nixpkgs.nixlore.dev>
+References: <451524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451524
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55200bcac3191153d46af97ecd446520c03ea32a.
+Merged into master as d135c3389064628f3cbbdd4598ef7d67b786b5a0.
