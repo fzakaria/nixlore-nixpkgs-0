@@ -1,48 +1,48 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/47] python3Packages.skytemple-ssb-debugger: remove superfluous pythonOlder
-Date: Mon, 19 Jan 2026 15:53:41 +0000
-Message-ID: <481668.patch.fc23686a5e20@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/47] python3Packages.sphinx-autoapi: remove superfluous pythonOlder
+Date: Mon, 19 Jan 2026 15:53:42 +0000
+Message-ID: <481668.patch.1d4c956c1313@nixpkgs.nixlore.dev>
 In-Reply-To: <481668@nixpkgs.nixlore.dev>
 References: <481668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/fc23686a5e20bd09ab1f0d3475715c3c9d76cd2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481668/commits/1d4c956c13131bf35bc1f0f7f5bb744c4bfd2ff4
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/skytemple-ssb-debugger/default.nix        | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/sphinx-autoapi/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-index c840f7744058..469f9b1587aa 100644
---- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-+++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-@@ -6,7 +6,6 @@
-   gobject-introspection,
-   gtk3,
-   gtksourceview4,
--  importlib-metadata,
+diff --git a/pkgs/development/python-modules/sphinx-autoapi/default.nix b/pkgs/development/python-modules/sphinx-autoapi/default.nix
+index 25162f419839..d1b8e9d288e6 100644
+--- a/pkgs/development/python-modules/sphinx-autoapi/default.nix
++++ b/pkgs/development/python-modules/sphinx-autoapi/default.nix
+@@ -2,7 +2,6 @@
    lib,
-   ndspy,
-   nest-asyncio,
-@@ -14,7 +13,6 @@
-   pycairo,
-   pygobject3,
-   pygtkspellcheck,
+   buildPythonPackage,
+   fetchFromGitHub,
 -  pythonOlder,
-   range-typed-integers,
-   skytemple-files,
-   skytemple-icons,
-@@ -56,8 +54,7 @@ buildPythonPackage rec {
-     skytemple-files
-     skytemple-icons
-     skytemple-ssb-emulator
--  ]
--  ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
-+  ];
  
-   doCheck = false; # requires Pokémon Mystery Dungeon ROM
-   pythonImportsCheck = [ "skytemple_ssb_debugger" ];
+   # build-system
+   flit-core,
+@@ -12,7 +11,6 @@
+   jinja2,
+   pyyaml,
+   sphinx,
+-  stdlib-list,
+ 
+   # tests
+   beautifulsoup4,
+@@ -38,9 +36,6 @@ buildPythonPackage rec {
+     jinja2
+     pyyaml
+     sphinx
+-  ]
+-  ++ lib.optionals (pythonOlder "3.10") [
+-    stdlib-list
+   ];
+ 
+   nativeCheckInputs = [
