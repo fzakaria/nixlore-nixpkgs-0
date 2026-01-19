@@ -1,15 +1,17 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "clarkadamp" <clarkadamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wgnord_0.2.1_=E2=86=92_0.2.2?=
-Date: Wed, 14 Jan 2026 15:02:13 +0000
-Message-ID: <438189.c3749980148@nixpkgs.nixlore.dev>
-In-Reply-To: <438189@nixpkgs.nixlore.dev>
-References: <438189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/sqm: Add smart queue management scripts
+Date: Mon, 19 Jan 2026 23:37:43 +0000
+Message-ID: <438127.c3770448018@nixpkgs.nixlore.dev>
+In-Reply-To: <438127@nixpkgs.nixlore.dev>
+References: <438127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438189#issuecomment-3749980148
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438127#issuecomment-3770448018
+X-GitHub-Login: clarkadamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #453208
+Any chance on another review?  
+
+Saw this https://www.phoronix.com/news/Linux-7.0-CAKE-MQ and it made me realize I had this open.
