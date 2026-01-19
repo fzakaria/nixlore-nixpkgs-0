@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talhelper: 3.1.0 -> 3.1.1
-Date: Mon, 19 Jan 2026 15:32:07 +0000
-Message-ID: <481659.patch.8eb032d66e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <481659@nixpkgs.nixlore.dev>
-References: <481659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phantom: init at 0-unstable-2025-12-22
+Date: Mon, 19 Jan 2026 15:35:45 +0000
+Message-ID: <481660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481659/commits/8eb032d66e9acd7d06f2c78684ec781475df2fcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481660
+X-GitHub-Login: Reylak-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talhelper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Packaged Phantom, a Markdown editor for support for multi-tab to make more efficient and consume less resources on the system.
 
-diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
-index 33c15ed5c1e6..4b11a555908a 100644
---- a/pkgs/by-name/ta/talhelper/package.nix
-+++ b/pkgs/by-name/ta/talhelper/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talhelper";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "budimanjojo";
-     repo = "talhelper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pvJQ6l/Zh5TpGiWe3SXWsUOwFK5WUoGTu76MPyZcXRo=";
-+    hash = "sha256-2CuMGYzJV1kfOjAl9eniyzIUJGAeg32Jro5f8Y5m7cs=";
-   };
- 
-   vendorHash = "sha256-AkCUKg5oA2XvvDtE0m9fQdeqowx5A1SnnimF7F/CORg=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481660
+base-commit: 55200bcac3191153d46af97ecd446520c03ea32a
