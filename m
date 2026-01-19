@@ -1,71 +1,44 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] nixos/pihole-ftl: replace systemd `script` with `ExecStart` for log remover service
-Date: Mon, 19 Jan 2026 14:25:55 +0000
-Message-ID: <481641.patch.77b0c5aa5512@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] nixos/sogo: replace systemd `preStart` with `ExecStartPre` for tmp watcher
+Date: Mon, 19 Jan 2026 14:25:56 +0000
+Message-ID: <481641.patch.1168ec307c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <481641@nixpkgs.nixlore.dev>
 References: <481641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/77b0c5aa55123bb4e6377fc4abd86093febd17f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/1168ec307c4b6327e60004e5e9154af2ad716787
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/pihole-ftl.nix        | 28 ++++++++-----------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ nixos/modules/services/web-apps/sogo.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
-index 2280ff4231f5..2af8d3e5401e 100644
---- a/nixos/modules/services/networking/pihole-ftl.nix
-+++ b/nixos/modules/services/networking/pihole-ftl.nix
-@@ -9,6 +9,7 @@ with {
-   inherit (lib)
-     elemAt
-     getExe
-+    getExe'
-     hasAttrByPath
-     mkEnableOption
-     mkIf
-@@ -409,6 +410,17 @@ in
-           Type = "oneshot";
-           User = cfg.user;
-           Group = cfg.group;
-+          # Avoid creating an empty database file if it doesn't yet exist
-+          ConditionFileNotEmpty = cfg.settings.files.database;
-+          ExecStart =
-+            let
-+              days = toString cfg.queryLogDeleter.age;
-+              database = cfg.settings.files.database;
-+            in
-+            [
-+              "${getExe' pkgs.coreutils "echo"} 'Deleting query logs older than ${days} days'"
-+              "${getExe cfg.package} sqlite3 '${database}' 'DELETE FROM query_storage WHERE timestamp <= CAST(strftime('%s', date('now', '-${days} day')) AS INT); select changes() from query_storage limit 1'"
-+            ];
-           # Hardening
-           NoNewPrivileges = true;
-           PrivateTmp = true;
-@@ -427,22 +439,6 @@ in
-           MemoryDenyWriteExecute = true;
-           LockPersonality = true;
-         };
--        script =
--          let
--            days = toString cfg.queryLogDeleter.age;
--            database = cfg.settings.files.database;
--          in
--          ''
--            set -euo pipefail
--
--            # Avoid creating an empty database file if it doesn't yet exist
--            if [ ! -f "${database}" ]; then
--              exit 0;
--            fi
--
--            echo "Deleting query logs older than ${days} days"
--            ${getExe cfg.package} sqlite3 "${database}" "DELETE FROM query_storage WHERE timestamp <= CAST(strftime('%s', date('now', '-${days} day')) AS INT); select changes() from query_storage limit 1"
--          '';
-       };
-     };
+diff --git a/nixos/modules/services/web-apps/sogo.nix b/nixos/modules/services/web-apps/sogo.nix
+index f5123abd7443..e268e3ec4a3b 100644
+--- a/nixos/modules/services/web-apps/sogo.nix
++++ b/nixos/modules/services/web-apps/sogo.nix
+@@ -151,16 +151,15 @@ in
+       description = "SOGo tmpwatch";
  
+       startAt = [ "hourly" ];
+-      script = ''
+-        SOGOSPOOL=/var/lib/sogo/spool
+-
+-        find "$SOGOSPOOL" -type f -user sogo -atime +23 -delete > /dev/null
+-        find "$SOGOSPOOL" -mindepth 1 -type d -user sogo -empty -delete > /dev/null
+-      '';
+ 
+       serviceConfig = {
+         Type = "oneshot";
+ 
++        ExecStart = [
++          "find /var/lib/sogo/spool -type f -user sogo -atime +23 -delete"
++          "find /var/lib/sogo/spool -mindepth 1 -type d -user sogo -empty -delete"
++        ];
++
+         ProtectSystem = "strict";
+         ProtectHome = true;
+         PrivateTmp = true;
