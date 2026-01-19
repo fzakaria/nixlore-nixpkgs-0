@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-12-26 -> 2026-01-18
-Date: Mon, 19 Jan 2026 01:58:26 +0000
-Message-ID: <481476.c3766072734@nixpkgs.nixlore.dev>
-In-Reply-To: <481476@nixpkgs.nixlore.dev>
-References: <481476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/resolved: resurrect extraConfig as a deprecated option
+Date: Mon, 19 Jan 2026 02:02:37 +0000
+Message-ID: <481484.c3766078723@nixpkgs.nixlore.dev>
+In-Reply-To: <481484@nixpkgs.nixlore.dev>
+References: <481484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481476#issuecomment-3766072734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481484#issuecomment-3766078723
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+How did you come up with that configuration? :eyes: 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481476`
-Commit: `d765f098afc0936ea9e4652056df34ad64f0badd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+I don't think ordering within the configuration matters. DNS= is supposed to be a space-separated list, not multiple keys. It might work by accident, but it is not documented that way.
