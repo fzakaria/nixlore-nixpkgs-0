@@ -1,13 +1,13 @@
-From: "valpackett" <valpackett@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/userborn: introduce config.services.userborn.static mode
-Date: Sun, 18 Jan 2026 22:58:24 +0000
-Message-ID: <465906.rc2702795240@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jan 2026 08:10:39 +0000
+Message-ID: <465906.rc2703681493@nixpkgs.nixlore.dev>
 In-Reply-To: <465906.rc2702572171@nixpkgs.nixlore.dev>
 References: <465906@nixpkgs.nixlore.dev> <465906.rc2702572171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2702795240
-X-GitHub-Login: valpackett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465906#discussion_r2703681493
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +    pkgs.runCommand "static-userborn" { }
 > +      "mkdir -p $out; ${lib.getExe cfg.package} ${userbornConfigJson} $out";
 
-Should there be an overridable `hostPackage` that defaults to `lib.mkPackageOption hostPkgs "userborn" { }` ? (instead of `pkgs`)
+if we want to keep semantic, I suppose it would be something like:
+
+```
+buildPackage = lib.mkPackageOption pkgs.buildPackages "userborn" { };
+```
+
+for the static case. This is a bit less convenient having to override two packages, but I don't think people often do this for userborn.
