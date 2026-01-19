@@ -1,61 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchao: 0.14.1 -> 0.15.0
-Date: Mon, 19 Jan 2026 18:10:31 +0000
-Message-ID: <481663.c3769598275@nixpkgs.nixlore.dev>
-In-Reply-To: <481663@nixpkgs.nixlore.dev>
-References: <481663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.0.213 -> 0.0.216
+Date: Mon, 19 Jan 2026 18:10:52 +0000
+Message-ID: <481718.c3769599377@nixpkgs.nixlore.dev>
+In-Reply-To: <481718@nixpkgs.nixlore.dev>
+References: <481718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481663#issuecomment-3769598275
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481718#issuecomment-3769599377
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481663`
-Commit: `96d31f64dbaf6101d212e1dfbc9a1ac2ed109a50`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.executorch
-- python313Packages.executorch.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.torchao
-- python313Packages.torchao.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.executorch
-<pre>-- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/pch/pch.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/reflection_generated.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/idl.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/allocator.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/include/flatbuffers/default_allocator.h
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/flatbuffers-config.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/BuildFlatBuffers.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/flatbuffers-config-version.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/bin/flatc
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/FlatcTargets.cmake
--- Installing: /build/executorch/pip-out/temp.linux-x86_64-cpython-313/cmake-out/third-party/flatc_ep/lib64/cmake/flatbuffers/FlatcTargets-noconfig.cmake
-[  3%] Completed &#x27;flatbuffers_ep&#x27;
-[  3%] Built target flatbuffers_ep
-[  3%] Linking CXX static library libeigen_blas.a
-[  3%] Built target eigen_blas
-make[1]: *** [CMakeFiles/Makefile2:1156: CMakeFiles/portable_lib.dir/rule] Error 2
-make: *** [Makefile:221: portable_lib] Error 2
-error: command &#x27;/nix/store/l49d16mmf8q7fjjpyb5fm9kk7shilhnn-python3.13-cmake-4.1.2/bin/cmake&#x27; failed with exit code 2
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+This PR is required before backporting https://github.com/NixOS/nixpkgs/pull/481688
