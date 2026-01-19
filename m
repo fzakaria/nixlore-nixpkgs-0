@@ -1,17 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tuis-nvim: init at 0-unstable-2026-01-15
-Date: Mon, 19 Jan 2026 16:00:20 +0000
-Message-ID: <481667.r3678749661@nixpkgs.nixlore.dev>
-In-Reply-To: <481667@nixpkgs.nixlore.dev>
-References: <481667@nixpkgs.nixlore.dev>
+Subject: netflix-via-google-chrome: add macos app entry
+Date: Mon, 19 Jan 2026 16:03:33 +0000
+Message-ID: <481672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481667#pullrequestreview-3678749661
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481672
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The package has a .desktop file which only works on Linux. Currently the way to use this on MacOS is to manually run it from a terminal.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@roberth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/481672
