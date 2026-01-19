@@ -1,17 +1,18 @@
-From: "nathanruiz" <nathanruiz@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kamal: 2.8.2 -> 2.10.1
-Date: Mon, 19 Jan 2026 21:10:48 +0000
-Message-ID: <479001.r3679624462@nixpkgs.nixlore.dev>
-In-Reply-To: <479001@nixpkgs.nixlore.dev>
-References: <479001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
+Date: Mon, 19 Jan 2026 22:04:40 +0000
+Message-ID: <478650.c3770262854@nixpkgs.nixlore.dev>
+In-Reply-To: <478650@nixpkgs.nixlore.dev>
+References: <478650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479001#pullrequestreview-3679624462
-X-GitHub-Login: nathanruiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3770262854
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: nathanruiz <nathanruiz@users.noreply.github.com>
+> Feel free to add a commit if you want. Appreciate the help with Mac.
+
+this commit https://github.com/mio-19/nixpkgs/commit/1316d6addd089eaf6ce9ddecd4cb2922c11cd4ab
