@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ghapi: 1.0.8 -> 1.0.9
-Date: Mon, 19 Jan 2026 03:04:03 +0000
-Message-ID: <481508.patch.e656db90c7df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.ghapi: migrate to finalAttrs
+Date: Mon, 19 Jan 2026 03:04:04 +0000
+Message-ID: <481508.patch.0388430f9ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <481508@nixpkgs.nixlore.dev>
 References: <481508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481508/commits/e656db90c7dfbe197a8bfa9a76b2934f40bf92dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481508/commits/0388430f9ca2cf95a160dca22e055970ca531dc1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ghapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ghapi/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ghapi/default.nix b/pkgs/development/python-modules/ghapi/default.nix
-index fe650ff60b04..a61fac9bfc4a 100644
+index a61fac9bfc4a..6b618e177384 100644
 --- a/pkgs/development/python-modules/ghapi/default.nix
 +++ b/pkgs/development/python-modules/ghapi/default.nix
-@@ -9,14 +9,14 @@
+@@ -7,7 +7,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "ghapi";
--  version = "1.0.8";
-+  version = "1.0.9";
+   version = "1.0.9";
    pyproject = true;
- 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "fastai";
      repo = "ghapi";
-     tag = version;
--    hash = "sha256-ZfOo5Icusj8Fm5i/HWGjjXtNWEB1wgYNzqeLeWbBJ/4=";
-+    hash = "sha256-gBwOxWHjGyTrAKpG7BVoO7eQJw3fcLMXaF7CbAwMOj8=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-gBwOxWHjGyTrAKpG7BVoO7eQJw3fcLMXaF7CbAwMOj8=";
    };
  
-   build-system = [ setuptools ];
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python interface to GitHub's API";
+     homepage = "https://github.com/fastai/ghapi";
+-    changelog = "https://github.com/fastai/ghapi/releases/tag/${version}";
+-    license = with lib.licenses; [ asl20 ];
++    changelog = "https://github.com/fastai/ghapi/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
