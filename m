@@ -1,55 +1,53 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] nixos/plantuml-server: replace systemd `script` with `ExecStart`
-Date: Mon, 19 Jan 2026 14:25:12 +0000
-Message-ID: <481640.patch.6be6d8e37173@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] nixos/karakeep: replace systemd `script` with `ExecStart`
+Date: Mon, 19 Jan 2026 14:25:13 +0000
+Message-ID: <481640.patch.94d988df6ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <481640@nixpkgs.nixlore.dev>
 References: <481640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481640/commits/6be6d8e371734cd3a289488279ca8fd435dc441c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481640/commits/94d988df6ba7c872ca65541996f1b8e01bd79fe7
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-apps/plantuml-server.nix     | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ nixos/modules/services/web-apps/karakeep.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/plantuml-server.nix b/nixos/modules/services/web-apps/plantuml-server.nix
-index 59e8bc94c541..99af2eea56e4 100644
---- a/nixos/modules/services/web-apps/plantuml-server.nix
-+++ b/nixos/modules/services/web-apps/plantuml-server.nix
-@@ -104,15 +104,6 @@ in
-         PLANTUML_STATS = if cfg.plantumlStats then "on" else "off";
-         HTTP_AUTHORIZATION = cfg.httpAuthorization;
-       };
+diff --git a/nixos/modules/services/web-apps/karakeep.nix b/nixos/modules/services/web-apps/karakeep.nix
+index 05a307b2e2c3..612c62e82cd4 100644
+--- a/nixos/modules/services/web-apps/karakeep.nix
++++ b/nixos/modules/services/web-apps/karakeep.nix
+@@ -205,19 +205,21 @@ in
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+       partOf = [ "karakeep.service" ];
 -      script = ''
--        ${cfg.packages.jdk}/bin/java \
--          -jar ${cfg.packages.jetty}/start.jar \
--            --module=http,ee11-deploy,ee11-jsp \
--            -Djetty.home=${cfg.packages.jetty} \
--            -Djetty.base=${cfg.package} \
--            -Djetty.http.host=${cfg.listenHost} \
--            -Djetty.http.port=${toString cfg.listenPort}
+-        export HOME="$CACHE_DIRECTORY"
+-        exec ${cfg.browser.exe} \
+-          --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
+-          --remote-debugging-address=127.0.0.1 \
+-          --remote-debugging-port=${toString cfg.browser.port} \
+-          --hide-scrollbars \
+-          --user-data-dir="$STATE_DIRECTORY"
 -      '';
- 
++      environment.HOME = "%C/karakeep";
++
        serviceConfig = {
-         User = cfg.user;
-@@ -120,6 +111,16 @@ in
-         StateDirectory = mkIf (cfg.home == "/var/lib/plantuml") "plantuml";
-         StateDirectoryMode = mkIf (cfg.home == "/var/lib/plantuml") "0750";
+         Type = "simple";
+         Restart = "on-failure";
  
 +        ExecStart = ''
-+          ${cfg.packages.jdk}/bin/java \
-+            -jar ${cfg.packages.jetty}/start.jar \
-+              --module=http,ee11-deploy,ee11-jsp \
-+              -Djetty.home=${cfg.packages.jetty} \
-+              -Djetty.base=${cfg.package} \
-+              -Djetty.http.host=${cfg.listenHost} \
-+              -Djetty.http.port=${toString cfg.listenPort}
++          ${cfg.browser.exe} \
++            --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
++            --remote-debugging-address=127.0.0.1 \
++            --remote-debugging-port=${toString cfg.browser.port} \
++            --hide-scrollbars \
++            --user-data-dir="''${STATE_DIRECTORY}"
 +        '';
 +
-         # Hardening
-         AmbientCapabilities = [ "" ];
-         CapabilityBoundingSet = [ "" ];
+         CacheDirectory = "karakeep-browser";
+         StateDirectory = "karakeep-browser";
+ 
