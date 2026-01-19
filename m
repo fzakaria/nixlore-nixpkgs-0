@@ -1,48 +1,37 @@
-From: "sleroq" <sleroq@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beans: init at 0.4.0
-Date: Mon, 19 Jan 2026 18:30:59 +0000
-Message-ID: <481702.c3769655255@nixpkgs.nixlore.dev>
-In-Reply-To: <481702@nixpkgs.nixlore.dev>
-References: <481702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPluginsUpdater: fix script
+Date: Mon, 19 Jan 2026 18:31:19 +0000
+Message-ID: <481678.r3679235467@nixpkgs.nixlore.dev>
+In-Reply-To: <481678@nixpkgs.nixlore.dev>
+References: <481678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481702#issuecomment-3769655255
-X-GitHub-Login: sleroq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481678#pullrequestreview-3679235467
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Actually no, the script still doesn't work
 
-Command: `nixpkgs-review pr 481702`
-Commit: `20115a91d349114f6f16001b1d458d76e914f41b`
+```
+error:
+       … while evaluating attribute 'BetterLua-vim'
 
----
-### `x86_64-linux`
+       … while evaluating attribute 'homePage'
+         at «string»:19:26:
+           18|     inherit (value) pname version;
+           19|     inherit (value.meta) homePage;
+             |                          ^
+           20|     checksum =
 
-  :white_check_mark: 1 package built:
-
-- beans
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- beans
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- beans
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- beans
+       error: attribute 'homePage' missing
+       at «string»:19:26:
+           18|     inherit (value) pname version;
+           19|     inherit (value.meta) homePage;
+             |                          ^
+           20|     checksum =
+       Did you mean homepage?
+```
