@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: fix ReadWritePaths for acme-${domain}.service
-Date: Sat, 17 Jan 2026 19:38:21 +0000
-Message-ID: <473073.c3764254466@nixpkgs.nixlore.dev>
-In-Reply-To: <473073@nixpkgs.nixlore.dev>
-References: <473073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
+Date: Mon, 19 Jan 2026 09:34:39 +0000
+Message-ID: <473079.rc2703964643@nixpkgs.nixlore.dev>
+In-Reply-To: <473079.patch.a96110f1998e@nixpkgs.nixlore.dev>
+References: <473079@nixpkgs.nixlore.dev> <473079.patch.a96110f1998e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473073#issuecomment-3764254466
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2703964643
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481131
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+> @@ -0,0 +1,202 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i python3 -p nix git python3packages.pygit2
+
+```suggestion
+#! nix-shell -i python3 -p nix git python3Packages.pygit2
+```
