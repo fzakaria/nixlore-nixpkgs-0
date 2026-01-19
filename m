@@ -1,17 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokuwiki: add `extraConfigs` to combine
-Date: Mon, 19 Jan 2026 18:48:48 +0000
-Message-ID: <479174.c3769699682@nixpkgs.nixlore.dev>
-In-Reply-To: <479174@nixpkgs.nixlore.dev>
-References: <479174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icdiff: 2.0.8-unstable-2025-11-11 -> release-2.0.9
+Date: Mon, 19 Jan 2026 18:54:40 +0000
+Message-ID: <479247.merged.1768848880@nixpkgs.nixlore.dev>
+In-Reply-To: <479247@nixpkgs.nixlore.dev>
+References: <479247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479174#issuecomment-3769699682
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479247
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@D4ndellion @onny @e1mo @1000101 Ping, anyone interested in a review / an opinion?
-
-Also, in case something simpler is preferred: #479155 :)
+Merged into master as 7d8892ba0ce749a0d3e67138ed8a7b8890a6bba3.
