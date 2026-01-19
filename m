@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bandit: 1.9.2 -> 1.9.3
-Date: Mon, 19 Jan 2026 05:03:52 +0000
-Message-ID: <481533.patch.bdbb7fc26c47@nixpkgs.nixlore.dev>
-In-Reply-To: <481533@nixpkgs.nixlore.dev>
-References: <481533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [25.11] siyuan: 3.4.0 -> 3.5.4-dev2, fixes CVE-2026-23645
+Date: Mon, 19 Jan 2026 05:03:56 +0000
+Message-ID: <481359.c3766419112@nixpkgs.nixlore.dev>
+In-Reply-To: <481359@nixpkgs.nixlore.dev>
+References: <481359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481533/commits/bdbb7fc26c475476c028e958618257f0b88d65fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481359#issuecomment-3766419112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bandit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-index b4045b47fc48..97b691c7e2a6 100644
---- a/pkgs/development/python-modules/bandit/default.nix
-+++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "bandit";
--  version = "1.9.2";
-+  version = "1.9.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MkEEFc2Tv5yLkZchWdXPHn8GOpFG1wNFZBzTh33jSM4=";
-+    hash = "sha256-reS5t3hvie9vxzRKUrNFWMrsXadMuQNzrtAd6IRy93Q=";
-   };
- 
-   build-system = [ pbr ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
