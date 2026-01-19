@@ -1,54 +1,63 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heaptrack: enable rustc-demangle
-Date: Mon, 19 Jan 2026 10:04:24 +0000
-Message-ID: <481593.patch.be2632cf57c5@nixpkgs.nixlore.dev>
-In-Reply-To: <481593@nixpkgs.nixlore.dev>
-References: <481593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch-geometric: skip failing tests on python>=3.14
+Date: Mon, 19 Jan 2026 10:06:22 +0000
+Message-ID: <481585.c3767488529@nixpkgs.nixlore.dev>
+In-Reply-To: <481585@nixpkgs.nixlore.dev>
+References: <481585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481593/commits/be2632cf57c55ae70a62d2cbc0ea5014768b3e2f
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481585#issuecomment-3767488529
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust is switching to their own symbol mangling convention (V0) which
-requires dynamically loading the rustc-demangle library in heaptrack.
+## `nixpkgs-review` result
 
-https://blog.rust-lang.org/2025/11/20/switching-to-v0-mangling-on-nightly/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481585`
+Commit: `810209c2176416a6718e6bf7dc2f460eefce01b3`
+
 ---
- pkgs/by-name/he/heaptrack/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/he/heaptrack/package.nix b/pkgs/by-name/he/heaptrack/package.nix
-index f19cbeeaf608..45a215482ea3 100644
---- a/pkgs/by-name/he/heaptrack/package.nix
-+++ b/pkgs/by-name/he/heaptrack/package.nix
-@@ -11,6 +11,7 @@
-   sparsehash,
-   zstd,
-   kdePackages,
-+  rustc-demangle,
- }:
- 
- stdenv.mkDerivation {
-@@ -38,6 +39,7 @@ stdenv.mkDerivation {
-     libunwind
-     sparsehash
-     zstd
-+    rustc-demangle
-   ]
-   ++ (with kdePackages; [
-     qtbase
-@@ -53,6 +55,11 @@ stdenv.mkDerivation {
-     elfutils
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace src/interpret/demangler.cpp \
-+      --replace-fail "librustc_demangle.so" "${rustc-demangle}/lib/librustc_demangle.so"
-+  '';
-+
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     makeWrapper \
-       $out/Applications/KDE/heaptrack_gui.app/Contents/MacOS/heaptrack_gui \
+  :white_check_mark: 4 packages built:
+
+- python314Packages.compressai
+- python314Packages.compressai.dist
+- python314Packages.torch-geometric
+- python314Packages.torch-geometric.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.compressai
+- python314Packages.compressai.dist
+- python314Packages.torch-geometric
+- python314Packages.torch-geometric.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.compressai
+- python314Packages.compressai.dist
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.torch-geometric
+- python314Packages.torch-geometric.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.compressai
+- python314Packages.compressai.dist
+- python314Packages.torch-geometric
+- python314Packages.torch-geometric.dist
