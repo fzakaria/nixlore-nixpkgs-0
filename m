@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mlx:_0.10_=E2=86=92_0.11?=
-Date: Mon, 19 Jan 2026 08:08:33 +0000
-Message-ID: <479914.merged.1768810113@nixpkgs.nixlore.dev>
-In-Reply-To: <479914@nixpkgs.nixlore.dev>
-References: <479914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-drivers: fix udev settings evaluation
+Date: Mon, 19 Jan 2026 08:41:02 +0000
+Message-ID: <479580.r3676918767@nixpkgs.nixlore.dev>
+In-Reply-To: <479580@nixpkgs.nixlore.dev>
+References: <479580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479914
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479580#pullrequestreview-3676918767
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 543a95a9bfb0fcebe04758b4644b19f5f70a8291.
+Approved.
+
+Reviewed-by: wexder <wexder@users.noreply.github.com>
