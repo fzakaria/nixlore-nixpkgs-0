@@ -1,17 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fenics-ufl: 2025.2.0 -> 2025.2.1
-Date: Mon, 19 Jan 2026 05:23:50 +0000
-Message-ID: <457063.r3676301918@nixpkgs.nixlore.dev>
-In-Reply-To: <457063@nixpkgs.nixlore.dev>
-References: <457063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapraid: 12.4 -> 13.0
+Date: Mon, 19 Jan 2026 07:37:36 +0000
+Message-ID: <457477.c3766891581@nixpkgs.nixlore.dev>
+In-Reply-To: <457477@nixpkgs.nixlore.dev>
+References: <457477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457063#pullrequestreview-3676301918
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457477#issuecomment-3766891581
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+hi! sorry for the late reply. somehow the PR fell under the table on my side. i will test today!
