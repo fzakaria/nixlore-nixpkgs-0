@@ -1,51 +1,43 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] nixos/meilisearch: replace systemd `preStart` with `ExecStartPre`
-Date: Mon, 19 Jan 2026 14:26:01 +0000
-Message-ID: <481641.patch.8e5c95315c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] nixos/openafs: replace systemd `preStart` with `ExecStartPre`
+Date: Mon, 19 Jan 2026 14:26:02 +0000
+Message-ID: <481641.patch.8592de939c50@nixpkgs.nixlore.dev>
 In-Reply-To: <481641@nixpkgs.nixlore.dev>
 References: <481641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/8e5c95315c3a49c8f909cf6147d1ee58369e9b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481641/commits/8592de939c50b9bc5346d83ed9780db7f11add44
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/search/meilisearch.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../services/network-filesystems/openafs/server.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
-index 80aca66daf17..8c081ec7e6b0 100644
---- a/nixos/modules/services/search/meilisearch.nix
-+++ b/nixos/modules/services/search/meilisearch.nix
-@@ -195,15 +195,6 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
- 
--      preStart = lib.mkMerge [
--        ''
--          install -m 700 '${configFile}' "$RUNTIME_DIRECTORY/config.toml"
--        ''
--        (lib.mkIf (cfg.masterKeyFile != null) ''
--          ${lib.getExe pkgs.replace-secret} '${master-key-placeholder}' "$CREDENTIALS_DIRECTORY/master_key" "$RUNTIME_DIRECTORY/config.toml"
--        '')
--      ];
--
-       environment = builtins.listToAttrs (
-         map (secret: {
-           name = secret.environment;
-@@ -223,6 +214,12 @@ in
-             secret: lib.mkIf (secret.setting != null) [ "${secret.name}:${secret.setting}" ]
-           ) secrets-with-path
-         );
-+        ExecStartPre = [
-+          "${lib.getExe' pkgs.coreutils "install"} -m 700 '${configFile}' \"\${RUNTIME_DIRECTORY}/config.toml\""
-+        ]
-+        ++ lib.optionals (cfg.masterKeyFile != null) [
-+          "${lib.getExe pkgs.replace-secret} '${master-key-placeholder}' \"\${CREDENTIALS_DIRECTORY}/master_key\" \"\${RUNTIME_DIRECTORY}/config.toml\""
-+        ];
-         ExecStart = "${lib.getExe cfg.package} --config-file-path \${RUNTIME_DIRECTORY}/config.toml";
-         StateDirectory = "meilisearch";
-         WorkingDirectory = "%S/meilisearch";
+diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
+index 43370bea3809..43ccf69fb5ae 100644
+--- a/nixos/modules/services/network-filesystems/openafs/server.nix
++++ b/nixos/modules/services/network-filesystems/openafs/server.nix
+@@ -357,11 +357,16 @@ in
+         unitConfig.ConditionPathExists = [
+           "|/etc/openafs/server/KeyFileExt"
+         ];
+-        preStart = ''
+-          mkdir -m 0755 -p /var/openafs
+-          ${optionalString (netInfo != null) "cp ${netInfo} /var/openafs/netInfo"}
+-        '';
+         serviceConfig = {
++          ExecStartPre = [
++            "${lib.getExe' pkgs.coreutils "mkdir"} -m 0755 -p /var/openafs"
++          ]
++          ++ lib.optionals (netInfo != null) [
++            "${lib.getExe' pkgs.coreutils "cp"} ${netInfo} /var/openafs/netInfo"
++          ]
++          ++ lib.optionals useBuCellServDB [
++            "${lib.getExe' pkgs.coreutils "cp"} ${buCellServDB}"
++          ];
+           ExecStart = "${openafsBin}/bin/bosserver -nofork";
+           ExecStop = "${openafsBin}/bin/bos shutdown localhost -wait -localauth";
+         };
