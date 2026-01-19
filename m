@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: 2.39.2 -> 2.44.0
-Date: Mon, 19 Jan 2026 08:41:44 +0000
-Message-ID: <463090.c3767117793@nixpkgs.nixlore.dev>
-In-Reply-To: <463090@nixpkgs.nixlore.dev>
-References: <463090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udisks: 2.10.2 -> 2.11.0
+Date: Mon, 19 Jan 2026 10:26:11 +0000
+Message-ID: <463391.r3677367749@nixpkgs.nixlore.dev>
+In-Reply-To: <463391@nixpkgs.nixlore.dev>
+References: <463391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463090#issuecomment-3767117793
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463391#pullrequestreview-3677367749
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sascha8a wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Sascha8a is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Sascha8a is a maintainer of all touched packages.
+[Upstream news](https://github.com/storaged-project/udisks/releases/tag/udisks-2.11.0), we have the [required blockdev version](https://github.com/NixOS/nixpkgs/pull/460237) and it compiles with libatasmart.
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
