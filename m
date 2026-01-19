@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: setproctitle
-Date: Mon, 19 Jan 2026 08:54:14 +0000
-Message-ID: <479313.closed.1768812854@nixpkgs.nixlore.dev>
-In-Reply-To: <479313@nixpkgs.nixlore.dev>
-References: <479313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.22.5 -> 0.24.4 and use `ripgrep` from nixpkgs
+Date: Mon, 19 Jan 2026 09:36:04 +0000
+Message-ID: <479314.r3677158202@nixpkgs.nixlore.dev>
+In-Reply-To: <479314@nixpkgs.nixlore.dev>
+References: <479314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479313
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479314#pullrequestreview-3677158202
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
