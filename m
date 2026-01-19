@@ -1,50 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.streamz: 0.6.4 -> 0.6.5
-Date: Mon, 19 Jan 2026 08:51:46 +0000
-Message-ID: <481577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.streamz: 0.6.4 -> 0.6.5
+Date: Mon, 19 Jan 2026 08:51:47 +0000
+Message-ID: <481577.patch.8d1abbc3f2f0@nixpkgs.nixlore.dev>
+In-Reply-To: <481577@nixpkgs.nixlore.dev>
+References: <481577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481577/commits/8d1abbc3f2f00a1b74e8c9477b1c73a35787b67f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/python-streamz/streamz/compare/0.6.4...0.6.5
-
-Tracking: #475732
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481577
-base-commit: 9a9938e5feabe43f89dea169d33bd8c0011442da
+ .../development/python-modules/streamz/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
+index ab03d9ad560e..b9385fe20d10 100644
+--- a/pkgs/development/python-modules/streamz/default.nix
++++ b/pkgs/development/python-modules/streamz/default.nix
+@@ -7,7 +7,6 @@
+   setuptools,
+ 
+   # dependencies
+-  six,
+   toolz,
+   tornado,
+   zict,
+@@ -18,25 +17,25 @@
+   flaky,
+   pandas,
+   pyarrow,
++  pytest-asyncio,
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "streamz";
+-  version = "0.6.4";
++  version = "0.6.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-streamz";
+     repo = "streamz";
+-    tag = version;
+-    hash = "sha256-lSb3gl+TSIzz4BZzxH8zXu74HvzSntOAoVQUUJKIEvA=";
++    tag = finalAttrs.version;
++    hash = "sha256-OoWFOACrJ8zXJJ1bmRukj04zx+s1Zgg9KqlJooLDRW0=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    six
+     toolz
+     tornado
+     zict
+@@ -48,6 +47,7 @@ buildPythonPackage rec {
+     flaky
+     pandas
+     pyarrow
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
+@@ -74,4 +74,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+-}
++})
