@@ -1,13 +1,13 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 7767 -> 7772
-Date: Mon, 19 Jan 2026 20:39:29 +0000
-Message-ID: <481745.c3770054450@nixpkgs.nixlore.dev>
-In-Reply-To: <481745@nixpkgs.nixlore.dev>
-References: <481745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.badsecrets: relax django
+Date: Mon, 19 Jan 2026 20:40:04 +0000
+Message-ID: <481744.c3770056304@nixpkgs.nixlore.dev>
+In-Reply-To: <481744@nixpkgs.nixlore.dev>
+References: <481744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481745#issuecomment-3770054450
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481744#issuecomment-3770056304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 481745`
-Commit: `f2ebdca47abb88c0c65d2e17e7d718a837dcfb68`
+Command: `nixpkgs-review pr 481744`
+Commit: `3d841bbe4342e291715644a12dc0630e0c572fca`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 4 packages built:
 
-- llama-cpp
-- llama-cpp-rocm
-- llama-cpp-vulkan
-- ramalama
-- ramalama.dist
-- tabby
+- badsecrets (python313Packages.badsecrets)
+- badsecrets.dist (python313Packages.badsecrets.dist)
+- python314Packages.badsecrets
+- python314Packages.badsecrets.dist
