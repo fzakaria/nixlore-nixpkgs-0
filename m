@@ -1,19 +1,15 @@
-From: "catuhana" <catuhana@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp{,-headless}: fix `updateScript` shell script
-Date: Mon, 19 Jan 2026 11:10:48 +0000
-Message-ID: <481417.c3767784371@nixpkgs.nixlore.dev>
-In-Reply-To: <481417@nixpkgs.nixlore.dev>
-References: <481417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.13.5 -> 1.13.9
+Date: Mon, 19 Jan 2026 11:11:28 +0000
+Message-ID: <481460.merged.1768821088@nixpkgs.nixlore.dev>
+In-Reply-To: <481460@nixpkgs.nixlore.dev>
+References: <481460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481417#issuecomment-3767784371
-X-GitHub-Login: catuhana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-> I also do not know the actual rule for it. But as far as I know, they use `.1` for beta releases and `.0` for stable releases.
-
-I believe it's still a safe bet to include the last segment in the version, which #481432 handled.
+Merged into master as 24696709f8ad2dbef2de14364210101f5c0bc6ff.
