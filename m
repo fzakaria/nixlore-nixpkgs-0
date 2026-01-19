@@ -1,17 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse.plugins.discourse-events: init at 83a6ee2c
-Date: Mon, 19 Jan 2026 15:39:09 +0000
-Message-ID: <479351.r3678655496@nixpkgs.nixlore.dev>
-In-Reply-To: <479351@nixpkgs.nixlore.dev>
-References: <479351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] magicq: init at 1.9.7.3
+Date: Mon, 19 Jan 2026 15:40:09 +0000
+Message-ID: <479203.rc2705256184@nixpkgs.nixlore.dev>
+In-Reply-To: <479203.patch.7c15ec860670@nixpkgs.nixlore.dev>
+References: <479203@nixpkgs.nixlore.dev> <479203.patch.7c15ec860670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479351#pullrequestreview-3678655496
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479203#discussion_r2705256184
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/magicq/package.nix b/pkgs/by-name/ma/magicq/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  qt5,
+> +  libusb-compat-0_1,
+> +  libusb1,
+> +  libz,
+> +  portaudio,
+> +}:
+> +stdenv.mkDerivation (
+> +  finalAttrs: {
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+
+Just the formatting to make CI happy.
