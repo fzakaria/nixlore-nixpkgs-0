@@ -1,48 +1,56 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wannier90: relax numerical thresholds
-Date: Tue, 20 Jan 2026 10:50:53 +0000
-Message-ID: <481917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wannier90: relax numerical thresholds
+Date: Tue, 20 Jan 2026 10:50:54 +0000
+Message-ID: <481917.patch.0243dbe3bcce@nixpkgs.nixlore.dev>
+In-Reply-To: <481917@nixpkgs.nixlore.dev>
+References: <481917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481917/commits/0243dbe3bcceacd8c945b47c1b21c7db55ca2ef2
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This relaxes the numerical thresholds in the wannie90 test suite by simply multiplying them all by a factor of 5 via a perl regex. The test suite was not numerically stable enough to pass with dynamic CPU detection in BLAS and LAPACK and would fail on some hardware generation by being slightly off.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481917
-base-commit: bb3eb02ab41c17c9af6dce82da5aa51a0e8fbac4
+ pkgs/by-name/wa/wannier90/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wannier90/package.nix b/pkgs/by-name/wa/wannier90/package.nix
+index 1c1b0136802b..f27f18c1bd7c 100644
+--- a/pkgs/by-name/wa/wannier90/package.nix
++++ b/pkgs/by-name/wa/wannier90/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   gfortran,
++  perl,
+   blas,
+   lapack,
+   python3,
+@@ -15,7 +16,10 @@ stdenv.mkDerivation rec {
+   pname = "wannier90";
+   version = "3.1.0";
+ 
+-  nativeBuildInputs = [ gfortran ];
++  nativeBuildInputs = [
++    gfortran
++    perl
++  ];
+   buildInputs = [
+     blas
+     lapack
+@@ -37,9 +41,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  # test cases are removed as error bounds of wannier90 are obviously to tight
++  # Increase all numerical thresholds by a factor of 5. The tests are not
++  # numerically stable enough with differen BLAS and LAPACK implementations and
++  # dynamic CPU detection.
+   postPatch = ''
+-    rm -r test-suite/tests/testpostw90_{fe_kpathcurv,fe_kslicecurv,si_geninterp,si_geninterp_wsdistance}
++    perl -i.bak -pe 's/(\d+\.\d+e[+-]?\d+)/sprintf("%.10e", $1 * 5)/ge' test-suite/tests/userconfig
+     rm -r test-suite/tests/testw90_example26   # Fails without AVX optimizations
+     patchShebangs test-suite/run_tests test-suite/testcode/bin/testcode.py
+   '';
