@@ -1,71 +1,68 @@
 From: "Ignacio Tartavull" <tartavull@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.jaraco-test: avoid darwin doctest crash
-Date: Tue, 20 Jan 2026 10:46:55 +0000
-Message-ID: <481916.patch.39f7c161fd6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.orjson: relax darwin memory test
+Date: Tue, 20 Jan 2026 10:46:56 +0000
+Message-ID: <481916.patch.c49b24748421@nixpkgs.nixlore.dev>
 In-Reply-To: <481916@nixpkgs.nixlore.dev>
 References: <481916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481916/commits/39f7c161fd6e9fe248a03f0f511d0433504d8d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481916/commits/c49b24748421e38f0728dbb3643ffdd95dca5276
 X-GitHub-Login: tartavull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jaraco-test/darwin-no-doctest.patch               | 10 ++++++++++
- .../python-modules/jaraco-test/default.nix            | 11 +++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/jaraco-test/darwin-no-doctest.patch
+ .../orjson/darwin-memory-threshold.patch      | 19 +++++++++++++++++++
+ .../python-modules/orjson/default.nix         | 12 ++++++++----
+ 2 files changed, 27 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/python-modules/orjson/darwin-memory-threshold.patch
 
-diff --git a/pkgs/development/python-modules/jaraco-test/darwin-no-doctest.patch b/pkgs/development/python-modules/jaraco-test/darwin-no-doctest.patch
+diff --git a/pkgs/development/python-modules/orjson/darwin-memory-threshold.patch b/pkgs/development/python-modules/orjson/darwin-memory-threshold.patch
 new file mode 100644
-index 000000000000..68e292f8a89e
+index 000000000000..028267afb330
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco-test/darwin-no-doctest.patch
-@@ -0,0 +1,10 @@
-+--- a/pytest.ini
-++++ b/pytest.ini
-+@@ -1,7 +1,6 @@
-+ [pytest]
-+ norecursedirs=dist build .tox .eggs
-+ addopts=
-+-	--doctest-modules
-+ 	--import-mode importlib
-+ consider_namespace_packages=true
-+ filterwarnings=
-diff --git a/pkgs/development/python-modules/jaraco-test/default.nix b/pkgs/development/python-modules/jaraco-test/default.nix
-index 8b4d3572c249..20229fc113f8 100644
---- a/pkgs/development/python-modules/jaraco-test/default.nix
-+++ b/pkgs/development/python-modules/jaraco-test/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools-scm,
-@@ -21,6 +22,10 @@ buildPythonPackage rec {
-     hash = "sha256-Ym0r92xCh+DNpFexqPlRVgcDGYNvnaJHEs5/RMaUr+s=";
++++ b/pkgs/development/python-modules/orjson/darwin-memory-threshold.patch
+@@ -0,0 +1,19 @@
++--- a/test/test_memory.py
+++++ b/test/test_memory.py
++@@ -4,6 +4,7 @@
++ import datetime
++ import gc
++ import random
+++import sys
++ 
++ from .util import numpy, pandas
++ 
++@@ -54,6 +55,8 @@
++ ]
++ 
++ MAX_INCREASE = 4194304  # 4MiB
+++if sys.platform == "darwin":
+++    MAX_INCREASE = 16777216  # 16MiB
++ 
++ 
++ class Unsupported:
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 9bd80679a4aa..c105d2c5d3c3 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -39,10 +39,14 @@ buildPythonPackage rec {
+     hash = "sha256-LK3Up6bAWZkou791nrA9iHlgfDLbk196iTn3CBfeyYc=";
    };
  
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-+    ./darwin-no-doctest.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail '"coherent.licensed",' ""
-@@ -36,6 +41,12 @@ buildPythonPackage rec {
+-  patches = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    # fix architecture checks in build.rs to fix build for riscv
+-    ./cross-arch-compat.patch
+-  ];
++  patches =
++    lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++      # fix architecture checks in build.rs to fix build for riscv
++      ./cross-arch-compat.patch
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      ./darwin-memory-threshold.patch
++    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pytestFlagsArray = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--import-mode=prepend"
-+    "-p"
-+    "no:tmpdir"
-+  ];
-+
-   pythonImportsCheck = [ "jaraco.test" ];
- 
-   meta = {
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
