@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sptk: 4.2 -> 4.4, fix install failure for dangling symlinks
-Date: Tue, 20 Jan 2026 21:33:37 +0000
-Message-ID: <482081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sptk: 4.2 -> 4.4, fix install failure for dangling symlinks
+Date: Tue, 20 Jan 2026 21:33:38 +0000
+Message-ID: <482081.patch.07c0b329855a@nixpkgs.nixlore.dev>
+In-Reply-To: <482081@nixpkgs.nixlore.dev>
+References: <482081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482081/commits/07c0b329855aa0c3b72aae7195ff0f4a106c3583
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +19,60 @@ Without the change the build fails as https://hydra.nixos.org/build/318191976:
 Changes:
 - https://github.com/sp-nitech/SPTK/releases/tag/v4.3
 - https://github.com/sp-nitech/SPTK/releases/tag/v4.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482081
-base-commit: 8a4b55519e0388601557e69bd85c3f7033e9dec4
+ pkgs/by-name/sp/sptk/package.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sp/sptk/package.nix b/pkgs/by-name/sp/sptk/package.nix
+index 5d8759c8e106..360550ac3cf8 100644
+--- a/pkgs/by-name/sp/sptk/package.nix
++++ b/pkgs/by-name/sp/sptk/package.nix
+@@ -4,26 +4,26 @@
+   cmake,
+   fetchFromGitHub,
+   fetchpatch,
++  python3,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sptk";
+-  version = "4.2";
++  version = "4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sp-nitech";
+     repo = "SPTK";
+     rev = "v${version}";
+-    hash = "sha256-lIyOcN2AR3ilUZ9stpicjbwlredbwgGPwmMICxZEijU=";
++    hash = "sha256-QdaXIFsFXL9/CtUJlOaUKOTmG/nm6ibBEsVfzW9pT/U=";
+   };
+ 
+   patches = [
+-    # Fix gcc-13 build failure:
+-    #   https://github.com/sp-nitech/SPTK/pull/57
++    # fix dangling symlinks: https://github.com/sp-nitech/SPTK/pull/90
+     (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/sp-nitech/SPTK/commit/060bc2ad7a753c1f9f9114a70d4c4337b91cb7e0.patch";
+-      hash = "sha256-QfzpIS63LZyTHAaMGUZh974XLRNZLQG3om7ZJJ4RlgE=";
++      name = "fix-dangling.patch";
++      url = "https://github.com/sp-nitech/SPTK/commit/8798c94d19e930c0947a7d1d0bc9e59a02aab567.patch";
++      hash = "sha256-G7yyJ0uiVzcP6wQVwiDpWVZOJmOpKZRfNyoETt3xam4=";
+     })
+   ];
+ 
+@@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
+     cmake
+   ];
+ 
++  buildInputs = [
++    (python3.withPackages (ps: [
++      ps.numpy
++      ps.plotly
++      ps.scipy
++    ]))
++  ];
++
+   doCheck = true;
+ 
+   meta = {
