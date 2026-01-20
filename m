@@ -1,15 +1,16 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mastodon_4.5.4_=E2=86=92_4.5.5?=
-Date: Tue, 20 Jan 2026 23:34:36 +0000
-Message-ID: <482002.closed.1768952076@nixpkgs.nixlore.dev>
-In-Reply-To: <482002@nixpkgs.nixlore.dev>
-References: <482002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.4 -> 4.5.5
+Date: Tue, 20 Jan 2026 23:35:20 +0000
+Message-ID: <482021.c3775443837@nixpkgs.nixlore.dev>
+In-Reply-To: <482021@nixpkgs.nixlore.dev>
+References: <482021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482002
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482021#issuecomment-3775443837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #482117
