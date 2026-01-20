@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-api-core: 2.26.0 -> 2.29.0
-Date: Tue, 20 Jan 2026 06:47:06 +0000
-Message-ID: <481848.closed.1768891626@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 06:47:07 +0000
+Message-ID: <481848.reopened.1768891627@nixpkgs.nixlore.dev>
 In-Reply-To: <481848@nixpkgs.nixlore.dev>
 References: <481848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
