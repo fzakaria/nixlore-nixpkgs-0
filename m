@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ezrizhu" <ezrizhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvmi:_0.14.0-unstable-2025-12-17_=E2=86=92_0.?= =?utf-8?q?14.0-unstable-2026-01-04?=
-Date: Tue, 20 Jan 2026 20:11:54 +0000
-Message-ID: <482010.merged.1768939914@nixpkgs.nixlore.dev>
-In-Reply-To: <482010@nixpkgs.nixlore.dev>
-References: <482010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.59.1 -> 4.59.3
+Date: Tue, 20 Jan 2026 20:13:07 +0000
+Message-ID: <482030.c3774742437@nixpkgs.nixlore.dev>
+In-Reply-To: <482030@nixpkgs.nixlore.dev>
+References: <482030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482010
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482030#issuecomment-3774742437
+X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de3f7ce15a655b7e57e57a82466a22cc4f45ceb3.
+@NixOS/nixpkgs-merge-bot merge
