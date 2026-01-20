@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "gigamonster256" <gigamonster256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: 0.45.1 -> 0.46.0
-Date: Tue, 20 Jan 2026 16:59:06 +0000
-Message-ID: <479228.merged.1768928346@nixpkgs.nixlore.dev>
-In-Reply-To: <479228@nixpkgs.nixlore.dev>
-References: <479228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Tue, 20 Jan 2026 17:40:29 +0000
+Message-ID: <479132.rc2709415251@nixpkgs.nixlore.dev>
+In-Reply-To: <479132.rc2708094862@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev> <479132.rc2708094862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479228
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2709415251
+X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ee6bc20b0a452d033503b8f4e46367be5dbb0fe.
+> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    chmod -R u+w node_modules packages
+> +    patchShebangs node_modules
+> +    patchShebangs packages/desktop/node_modules
+> +
+> +    mkdir -p packages/desktop/src-tauri/sidecars
+> +    cp ${opencode}/bin/opencode packages/desktop/src-tauri/sidecars/opencode-cli-${stdenv.hostPlatform.rust.rustcTarget}
+> +  '';
+> +
+
+gstreamer setup hook already adds GST_PLUGIN_SYSTEM_PATH_1_0 with wrapGAppsHook4 no? also opencode desktop works fine on wayland for me with OC_ALLOW_WAYLAND=1, whats the reason to force set x11?
