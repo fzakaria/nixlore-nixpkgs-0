@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-schemas: 0.1.9 -> 0.1.10
-Date: Mon, 19 Jan 2026 23:26:22 +0000
-Message-ID: <480912.merged.1768865182@nixpkgs.nixlore.dev>
-In-Reply-To: <480912@nixpkgs.nixlore.dev>
-References: <480912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-cli: 0.5.1 -> 0.5.4
+Date: Tue, 20 Jan 2026 00:56:40 +0000
+Message-ID: <481045.merged.1768870600@nixpkgs.nixlore.dev>
+In-Reply-To: <481045@nixpkgs.nixlore.dev>
+References: <481045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480912
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481045
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40c608f91181432cba4e4850170226cb8279a34e.
+Merged into master as e9fbaa0cac7cdedc99c92659c4330a2ccafb9f65.
