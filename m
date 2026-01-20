@@ -1,47 +1,43 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "Toast" <39011842+toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Navidrome: fix build
-Date: Tue, 20 Jan 2026 02:54:06 +0000
-Message-ID: <481839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: add upstream patch to fix build
+Date: Tue, 20 Jan 2026 02:54:07 +0000
+Message-ID: <481839.patch.da4e1748abed@nixpkgs.nixlore.dev>
+In-Reply-To: <481839@nixpkgs.nixlore.dev>
+References: <481839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481839/commits/da4e1748abed0458380f905faabb55b636f7e796
 X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/481611
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481839
-base-commit: 99c94ea2040525d8b78afc5462a3491e10244373
+ pkgs/by-name/na/navidrome/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+index d1529a52d775..b21ae3137c71 100644
+--- a/pkgs/by-name/na/navidrome/package.nix
++++ b/pkgs/by-name/na/navidrome/package.nix
+@@ -15,6 +15,7 @@
+   nix-update-script,
+   ffmpegSupport ? true,
+   versionCheckHook,
++  fetchpatch2,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -62,6 +63,12 @@ buildGoModule (finalAttrs: {
+ 
+   CGO_CFLAGS = lib.optionals stdenv.cc.isGNU [ "-Wno-return-local-addr" ];
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/navidrome/navidrome/commit/84bf4fac04f55c01a6af324c4145b508c932236b.patch";
++      hash = "sha256-AStdd0wP7+3J2eyjEbXqoA3tJNfOLiZRoNFFyiJw1Fc=";
++    })
++  ];
+   postPatch = ''
+     patchShebangs ui/bin/update-workbox.sh
+   '';
