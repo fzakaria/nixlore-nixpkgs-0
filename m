@@ -1,23 +1,18 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Tue, 20 Jan 2026 00:29:18 +0000
-Message-ID: <481112.c3770536632@nixpkgs.nixlore.dev>
-In-Reply-To: <481112@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages: 7.0.2 -> 7.1.1
+Date: Tue, 20 Jan 2026 00:36:09 +0000
+Message-ID: <481349.c3770549197@nixpkgs.nixlore.dev>
+In-Reply-To: <481349@nixpkgs.nixlore.dev>
+References: <481349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3770536632
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481349#issuecomment-3770549197
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    [TODO] FIX THIS CRAP
-       > make[3]: *** No rule to make target 'tests/gfxterm_menu.c', needed by 'tests/gfxterm_menu_module-gfxterm_menu.o'.  Stop.
-       > make[3]: *** Waiting for unfinished jobs....
-       > make[3]: Leaving directory '/build/grub-2.14/grub-core'
-       > make[2]: *** [Makefile:32509: all] Error 2
-       > make[2]: Leaving directory '/build/grub-2.14/grub-core'
-       > make[1]: *** [Makefile:12798: all-recursive] Error 1
-       > make[1]: Leaving directory '/build/grub-2.14'
-       > make: *** [Makefile:4134: all] Error 2
+Pretty surprised how well this bump is going, successfully built everything already.  
+Ready for review except for missing ISA compat patches in clr!
+
+RCCL link time has gotten worse; it's [taking hours](https://github.com/ROCm/TheRock/issues/2130) and using >64G of RAM :c
