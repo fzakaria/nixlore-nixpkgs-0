@@ -1,17 +1,27 @@
-From: "Dettorer" <Dettorer@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: digital
-Date: Tue, 20 Jan 2026 21:55:16 +0000
-Message-ID: <481479.c3775130263@nixpkgs.nixlore.dev>
-In-Reply-To: <481479@nixpkgs.nixlore.dev>
-References: <481479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/resolved: resurrect extraConfig as a deprecated option
+Date: Tue, 20 Jan 2026 21:58:31 +0000
+Message-ID: <481484.rc2710219152@nixpkgs.nixlore.dev>
+In-Reply-To: <481484.rc2704142263@nixpkgs.nixlore.dev>
+References: <481484@nixpkgs.nixlore.dev> <481484.rc2704142263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481479#issuecomment-3775130263
-X-GitHub-Login: Dettorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481484#discussion_r2710219152
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -70,11 +77,11 @@ in
+> [...]
+> -      "resolved"
+> -      "extraConfig"
+> -    ] "Use services.resolved.settings instead")
+> +    {
+> +      warnings = optional (
+> +        cfg.extraConfig != ""
+> +      ) "services.resolved.extraConfig is deprecated; use services.resolved.settings.Resolve";
+> +    }
 
-Sadly I don't have a mac to try to reproduce this (it seems to build fine on Linux). Can you also paste the contents of `/nix/var/nix/builds/nix-build-digital-0.31.drv-0/b/source/target/surefire-reports`, as your logs suggest, to see if there is more information there?
+ok
