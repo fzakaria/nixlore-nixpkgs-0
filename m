@@ -1,27 +1,46 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap once per output instead of only the first output
-Date: Tue, 20 Jan 2026 16:05:59 +0000
-Message-ID: <481986.rc2709036399@nixpkgs.nixlore.dev>
-In-Reply-To: <481986.patch.09d904640ac1@nixpkgs.nixlore.dev>
-References: <481986@nixpkgs.nixlore.dev> <481986.patch.09d904640ac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bsddb3: drop
+Date: Tue, 20 Jan 2026 16:07:09 +0000
+Message-ID: <481989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481986#discussion_r2709036399
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481989
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-> @@ -72,12 +74,16 @@ wrapQtAppsHook() {
-> [...]
->  
-> -    # guard against running multiple times (e.g. due to propagation)
-> -    [ -z "$wrapQtAppsHookHasRun" ] || return 0
-> -    wrapQtAppsHookHasRun=1
-> +    local doneOutput
-> +    for doneOutput in "${qtWrapperDoneForOuputs[@]}"; do
-> +      if [ "$doneOutput" = "$prefix" ]; then
-> +        return 0
+## Things done
 
-Should we maybe have a warning here? This should normally not happen.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481989
+base-commit: cb6aa806a72393412caac7e892a20f03306a0c74
