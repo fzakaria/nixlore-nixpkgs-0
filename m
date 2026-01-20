@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized-web: 0.18.0 -> 0.18.1
-Date: Tue, 20 Jan 2026 10:32:29 +0000
-Message-ID: <481901.r3681484162@nixpkgs.nixlore.dev>
-In-Reply-To: <481901@nixpkgs.nixlore.dev>
-References: <481901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qalculate-gtk: 5.8.2 -> 5.9.0
+Date: Tue, 20 Jan 2026 10:32:58 +0000
+Message-ID: <481686.c3772166878@nixpkgs.nixlore.dev>
+In-Reply-To: <481686@nixpkgs.nixlore.dev>
+References: <481686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481901#pullrequestreview-3681484162
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481686#issuecomment-3772166878
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+aarch64-darwin are false negative.
