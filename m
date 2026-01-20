@@ -1,19 +1,52 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16-schemes: 0-unstable-2025-06-04 -> 0-unstable-2026-01-15
-Date: Tue, 20 Jan 2026 13:11:07 +0000
-Message-ID: <481904.r3682124924@nixpkgs.nixlore.dev>
-In-Reply-To: <481904@nixpkgs.nixlore.dev>
-References: <481904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fortune: 3.24.0 -> 3.26.0
+Date: Tue, 20 Jan 2026 13:13:57 +0000
+Message-ID: <481945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481904#pullrequestreview-3682124924
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481945
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Changes Note
+[Release page](https://github.com/shlomif/fortune-mod/releases/tag/fortune-mod-3.26.0)
 
-Thank you!
+Two perl packages, cherry picked from #434723, are added because docs are built from source instead of distributing in tarballs now.
+Tarballs is still used because a thirdparty cmake module created by same author is included, which module isn't used by other packages in nixpkgs.
 
-Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481945
+base-commit: 5fce2b655ae7d13590981f16ea7237488779ac08
