@@ -1,35 +1,33 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] python3Packages.numpyro: skip failing tests
-Date: Tue, 20 Jan 2026 23:38:14 +0000
-Message-ID: <482118.patch.f1f441590857@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] python3Packages.pytensor: skip crashing test
+Date: Tue, 20 Jan 2026 23:38:15 +0000
+Message-ID: <482118.patch.093d401c624d@nixpkgs.nixlore.dev>
 In-Reply-To: <482118@nixpkgs.nixlore.dev>
 References: <482118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/f1f441590857cb6c2d256a33ee4eadf99f0697d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/093d401c624d341074cffd5f46a7accc227a393d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpyro/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pytensor/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
-index 45c0135317b7..cbdcd6f07edd 100644
---- a/pkgs/development/python-modules/numpyro/default.nix
-+++ b/pkgs/development/python-modules/numpyro/default.nix
-@@ -81,6 +81,12 @@ buildPythonPackage (finalAttrs: {
-   ];
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index 4b318865257d..de922e034e3a 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -90,6 +90,10 @@ buildPythonPackage (finalAttrs: {
  
-   disabledTests = [
-+    # Failing with jax>=0.9.0
-+    # TypeError: Error interpreting argument to closed_call as a JAX value
-+    "test_provenance_call"
-+    "test_provenance_closed_call"
-+    "test_numpyrooptim_no_double_jit"
+     # AssertionError: equal_computations failed
+     "test_infer_shape_db_handles_xtensor_lowering"
 +
-     # ValueError: Found unexpected Arrays on value of type <class 'list'> in static attribute 'layers'
-     # of Pytree type '<class 'test_module.test_random_nnx_module_mcmc_sequence_params.<locals>.MLP'>'.
-     # This is an error starting from Flax version 0.12.0.
++    # Crashes with jax>=0.9.0
++    # in .../jax/_src/compiler.py", line 362 in backend_compile_and_load
++    "test_higher_order_derivatives"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Numerical assertion error
