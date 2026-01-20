@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/bot: handle deleted maintainer accounts gracefully
-Date: Tue, 20 Jan 2026 22:18:52 +0000
-Message-ID: <482093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/bot: handle deleted maintainer accounts gracefully
+Date: Tue, 20 Jan 2026 22:18:53 +0000
+Message-ID: <482093.patch.bca1abdd5c27@nixpkgs.nixlore.dev>
+In-Reply-To: <482093@nixpkgs.nixlore.dev>
+References: <482093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482093/commits/bca1abdd5c27d39ea630de4e5701bda08940d4df
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481949.
+When a maintainer deletes their GitHub account, the bot would crash with a 404 error when trying to fetch their user info via `/user/{id}`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This caused the scheduled bot workflow to fail repeatedly until manual intervention (e.g., closing/reopening the affected PR to clear the requested reviewer).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Fix by returning null from getUser() for 404 responses and filtering out null users when building the reviewers list.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e6e6c544aeedee56f09dbd4ede2780015727ab08)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482093
-base-commit: 8ddf1d2ed67377845500b94e5deae2eab06b7db4
+ ci/github-script/bot.js       |  5 +++++
+ ci/github-script/reviewers.js | 12 +++++++++---
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index f178b6028783..f0155e8edd1c 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -133,6 +133,11 @@ module.exports = async ({ github, context, core, dry }) => {
+           id,
+         })
+         .then((resp) => resp.data)
++        .catch((e) => {
++          // User may have deleted their account
++          if (e.status === 404) return null
++          throw e
++        })
+     }
+ 
+     return users[id]
+diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+index b581f3c20755..d10b9f6a98e2 100644
+--- a/ci/github-script/reviewers.js
++++ b/ci/github-script/reviewers.js
+@@ -42,9 +42,15 @@ async function handleReviewers({
+   }
+ 
+   const users = new Set([
+-    ...(await Promise.all(
+-      maintainers.map(async (id) => (await getUser(id)).login.toLowerCase()),
+-    )),
++    ...(
++      await Promise.all(
++        maintainers.map(async (id) => {
++          const user = await getUser(id)
++          // User may have deleted their account
++          return user?.login?.toLowerCase()
++        }),
++      )
++    ).filter(Boolean),
+     ...owners
+       .filter((handle) => handle && !handle.includes('/'))
+       .map((handle) => handle.toLowerCase()),
