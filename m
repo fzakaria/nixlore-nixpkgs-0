@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-builder: remove dns hack
-Date: Sun, 18 Jan 2026 21:40:27 +0000
-Message-ID: <434893.c3765776139@nixpkgs.nixlore.dev>
-In-Reply-To: <434893@nixpkgs.nixlore.dev>
-References: <434893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fortune: switch from fetchurl to fetchFromGitHub
+Date: Tue, 20 Jan 2026 13:14:47 +0000
+Message-ID: <434723.c3772835819@nixpkgs.nixlore.dev>
+In-Reply-To: <434723@nixpkgs.nixlore.dev>
+References: <434723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434893#issuecomment-3765776139
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434723#issuecomment-3772835819
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej @Aleksanaa it's been 5 months for this PR. How can we make it move forward?
+The new release builds doc from sources instead of distributing in tarballs, so I cherry pick some commits from this pr. If you don't like to be a coauthor, I can remove you from these commits.
