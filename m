@@ -1,13 +1,13 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Tue, 20 Jan 2026 03:04:28 +0000
-Message-ID: <475728.rc2706594304@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 03:05:26 +0000
+Message-ID: <475728.rc2706595549@nixpkgs.nixlore.dev>
 In-Reply-To: <475728.rc2706467969@nixpkgs.nixlore.dev>
 References: <475728@nixpkgs.nixlore.dev> <475728.rc2706467969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2706594304
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2706595549
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    cargoLock.lockFile = ./libptrscan/Cargo.lock;
 
-This is practically impossible due to upstream already being archived
+Oh. Yeah, right. Why are we packaging this if upstream is dead? Is there any maintained fork we can replace this with?
