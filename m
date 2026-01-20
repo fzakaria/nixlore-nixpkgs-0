@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tauno-monitor: 0.2.17 -> 0.2.18
-Date: Tue, 20 Jan 2026 21:35:52 +0000
-Message-ID: <482082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tauno-monitor: 0.2.17 -> 0.2.18
+Date: Tue, 20 Jan 2026 21:35:53 +0000
+Message-ID: <482082.patch.3a0d020300e3@nixpkgs.nixlore.dev>
+In-Reply-To: <482082@nixpkgs.nixlore.dev>
+References: <482082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482082/commits/3a0d020300e35a40bff7aed5e67e41f6cd7a7c0e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #477280.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 18872784826653d7ddab9f3c78bedce29399ca24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482082
-base-commit: 747a99eb73a1dfa21ec031c709acd142542f4263
+ pkgs/by-name/ta/tauno-monitor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
+index 2431fe4b21ef..4916bfc9800a 100644
+--- a/pkgs/by-name/ta/tauno-monitor/package.nix
++++ b/pkgs/by-name/ta/tauno-monitor/package.nix
+@@ -13,14 +13,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "tauno-monitor";
+-  version = "0.2.17";
++  version = "0.2.18";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "taunoe";
+     repo = "tauno-monitor";
+     tag = "v${version}";
+-    hash = "sha256-klYL9A2E7MsgzX9Aj0nrmaKWjvzI3giZVZVvFot16XU=";
++    hash = "sha256-UkBEronqxvf3wAqMUvTbvIjYZSe4Y53ZU3JklzK4Na0=";
+   };
+ 
+   nativeBuildInputs = [
