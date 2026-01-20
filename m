@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "chmouel" <chmouel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.*-oss: update script: make maven dependency list stable
-Date: Tue, 20 Jan 2026 22:24:13 +0000
-Message-ID: <480804.merged.1768947853@nixpkgs.nixlore.dev>
-In-Reply-To: <480804@nixpkgs.nixlore.dev>
-References: <480804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-review-conductor: init at 1.3.0
+Date: Tue, 20 Jan 2026 22:26:06 +0000
+Message-ID: <480733.c3775240544@nixpkgs.nixlore.dev>
+In-Reply-To: <480733@nixpkgs.nixlore.dev>
+References: <480733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480804
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480733#issuecomment-3775240544
+X-GitHub-Login: chmouel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67fb6571a60e80028957a5653da60bc145de3a7c.
+/hold
+
+it's been renamed :D https://github.com/gh-tui-tools/gh-review-conductor
