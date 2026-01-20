@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qalculate-gtk: 5.8.2 -> 5.9.0
-Date: Tue, 20 Jan 2026 10:32:58 +0000
-Message-ID: <481686.c3772166878@nixpkgs.nixlore.dev>
-In-Reply-To: <481686@nixpkgs.nixlore.dev>
-References: <481686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-heatclient: 4.3.0 -> 5.0.0
+Date: Tue, 20 Jan 2026 10:34:38 +0000
+Message-ID: <481807.merged.1768905278@nixpkgs.nixlore.dev>
+In-Reply-To: <481807@nixpkgs.nixlore.dev>
+References: <481807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481686#issuecomment-3772166878
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-darwin are false negative.
+Merged into master as 5a73a3011e13aa37b39b754dff13127559615e99.
