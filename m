@@ -1,39 +1,51 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] xdg-desktop-portal-cosmic: 1.0.2 -> 1.0.3
-Date: Tue, 20 Jan 2026 18:35:23 +0000
-Message-ID: <482029.patch.9ef1b3fad7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <482029@nixpkgs.nixlore.dev>
-References: <482029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shipwright: 9.1.1 -> 9.1.2, revert fetchTags
+Date: Tue, 20 Jan 2026 18:35:44 +0000
+Message-ID: <481790.c3774371706@nixpkgs.nixlore.dev>
+In-Reply-To: <481790@nixpkgs.nixlore.dev>
+References: <481790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482029/commits/9ef1b3fad7c9214b13d6e56adabe89630f83dc37
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481790#issuecomment-3774371706
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index f6f3d4ab7a9b..034a0ed121d3 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -17,14 +17,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-Bx+tobtsevaBFB6Dqpj49Y3VUOmfEVNQJ5ll2bLk+VU=";
-+    hash = "sha256-5U0xjVEGrOZzw7WnQRvoQe4VuWJ9drV3kNV/ogZQJio=";
-   };
- 
-   cargoHash = "sha256-99MGWfZrDOav77SRI7c5V21JTfkq7ejC7x+ZiQ5J0Yw=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 481790`
+Commit: [`df96e2cfd357bcd7972d958df4bc038ec2edab7d`](https://github.com/NixOS/nixpkgs/commit/df96e2cfd357bcd7972d958df4bc038ec2edab7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df96e2cfd357bcd7972d958df4bc038ec2edab7d..pull/481790/head))
+Merge: [`0bd1594bc029076ffd37d3dd85da9f2a1f680f05`](https://github.com/NixOS/nixpkgs/commit/0bd1594bc029076ffd37d3dd85da9f2a1f680f05)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/21181641961
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
