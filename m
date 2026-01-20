@@ -1,15 +1,27 @@
-From: "dubyatp" <dubyatp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager: 10-second delay for wifi after wake
-Date: Tue, 20 Jan 2026 15:42:16 +0000
-Message-ID: <476906.c3773544880@nixpkgs.nixlore.dev>
-In-Reply-To: <476906@nixpkgs.nixlore.dev>
-References: <476906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-rabbitmq: init at 2.19.2
+Date: Tue, 20 Jan 2026 16:13:15 +0000
+Message-ID: <476900.rc2709064550@nixpkgs.nixlore.dev>
+In-Reply-To: <476900.patch.6ea37ef49f8e@nixpkgs.nixlore.dev>
+References: <476900@nixpkgs.nixlore.dev> <476900.patch.6ea37ef49f8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3773544880
-X-GitHub-Login: dubyatp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476900#discussion_r2709064550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tried the newest nixos-unstable yet but [as mentioned](https://github.com/NixOS/nixpkgs/issues/476906#issuecomment-3734986443) i did manually remove the offending lines with an override and haven't had any problems since. I'll remove the override and do a flake update when i get home to confirm before closing
+> diff --git a/pkgs/by-name/ku/kubectl-rabbitmq/package.nix b/pkgs/by-name/ku/kubectl-rabbitmq/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  name = "kubectl-rabbitmq";
+> +  runtimeInputs = [
+> +    coreutils
+> +    kubectl-rabbitmq
+> +  ];
+> +  text = ''
+> +    kubectl-rabbitmq "$@"
+> +  '';
+
+Why do we not just wrap with wrapProgram kubectl-rabbitmq to add coreutils?
