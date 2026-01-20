@@ -1,39 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/25] cosmic-edit: 1.0.2 -> 1.0.3
-Date: Tue, 20 Jan 2026 18:35:03 +0000
-Message-ID: <482029.patch.9240eb268ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/25] cosmic-files: 1.0.2 -> 1.0.3
+Date: Tue, 20 Jan 2026 18:35:04 +0000
+Message-ID: <482029.patch.2c77f97fed9f@nixpkgs.nixlore.dev>
 In-Reply-To: <482029@nixpkgs.nixlore.dev>
 References: <482029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482029/commits/9240eb268ed3c7ab67b351d0aa4341409b759980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482029/commits/2c77f97fed9f32dc2c94e5e885165eb9aca72524
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-edit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-index 1ba7ac72a79d..1c4bddab9839 100644
---- a/pkgs/by-name/co/cosmic-edit/package.nix
-+++ b/pkgs/by-name/co/cosmic-edit/package.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+index c96b17ccd1a1..c664e9d3bf68 100644
+--- a/pkgs/by-name/co/cosmic-files/package.nix
++++ b/pkgs/by-name/co/cosmic-files/package.nix
+@@ -12,17 +12,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-edit";
+   pname = "cosmic-files";
 -  version = "1.0.2";
 +  version = "1.0.3";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-edit";
+     repo = "cosmic-files";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-ZqyaCryXNljJ00qD3ZksfKszANke3HqYgHoGNCHOUqI=";
-+    hash = "sha256-4+GfIAsjzo1jr+wa9JjuIUvW3P3r03avP2W5hZJYXHU=";
+-    hash = "sha256-ZX7eRSrQXgc4oitjugvRicng87zVK41ecSUE80tl0Y0=";
++    hash = "sha256-aHNu6IedGWag6u+uRg2IFfcb8fTu5o4XfGwBXJBOkSM=";
    };
  
-   cargoHash = "sha256-ydI/DTbGlgwc9l/XsW1SbTOfSyTdcjM0i0jXLua4+f8=";
+-  cargoHash = "sha256-CGFBvOWu9ZA8kYDYDBVur5uWW8Cs7fT5T96UnKMkvEo=";
++  cargoHash = "sha256-kzyyKzkuCYqEsaaKhAVH31ztbww4k8XZ5HyBQeYO/Nc=";
+ 
+   nativeBuildInputs = [
+     just
