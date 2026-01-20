@@ -1,65 +1,64 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] python3Packages.flowmc: skip failing tests
-Date: Tue, 20 Jan 2026 23:38:12 +0000
-Message-ID: <482118.patch.753b206d16e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] python3Packages.blackjax: add missing test dependency
+Date: Tue, 20 Jan 2026 23:38:13 +0000
+Message-ID: <482118.patch.48dba940525a@nixpkgs.nixlore.dev>
 In-Reply-To: <482118@nixpkgs.nixlore.dev>
 References: <482118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/753b206d16e0ac3e5cb01c411c879f454e25d896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/48dba940525ad19e28c52fe806b8438d2c9af982
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flowmc/default.nix         | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/blackjax/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flowmc/default.nix b/pkgs/development/python-modules/flowmc/default.nix
-index 5b49126b994e..cdc0398299e0 100644
---- a/pkgs/development/python-modules/flowmc/default.nix
-+++ b/pkgs/development/python-modules/flowmc/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+index ea1e0aa9fae1..5077178f3b11 100644
+--- a/pkgs/development/python-modules/blackjax/default.nix
++++ b/pkgs/development/python-modules/blackjax/default.nix
+@@ -15,11 +15,12 @@
+   typing-extensions,
+ 
+   # checks
++  chex,
    pytestCheckHook,
+   pytest-xdist,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "flowmc";
-   version = "0.4.5";
+   pname = "blackjax";
+   version = "1.3";
    pyproject = true;
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "kazewong";
-     repo = "flowMC";
--    tag = "flowMC-${version}";
-+    tag = "flowMC-${finalAttrs.version}";
-     hash = "sha256-D3K9cvmUvwsVAjvXdSDgYlqrzTYXVlSVQbfx7TANz8A=";
+     owner = "blackjax-devs";
+     repo = "blackjax";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-ystvPfIsnMFYkC+LNtcRQsI19i/y/905SnPSApM8v4E=";
    };
  
-@@ -59,11 +59,22 @@ buildPythonPackage rec {
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+   ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTestPaths = [
-+    # ValueError: Expected None, got JitTracer(bool[3,2])
-+    "test/integration/test_quickstart.py"
-+  ];
-+
-+  disabledTests = [
-+    # ValueError: Expected None, got JitTracer(bool[3,2])
-+    "test_rqSpline"
-+    "test_training"
-+  ];
-+
+   nativeCheckInputs = [
++    chex
+     pytestCheckHook
+     pytest-xdist
+   ];
+@@ -83,8 +85,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Normalizing-flow enhanced sampling package for probabilistic inference in Jax";
-     homepage = "https://github.com/kazewong/flowMC";
--    changelog = "https://github.com/kazewong/flowMC/releases/tag/flowMC-${version}";
-+    changelog = "https://github.com/kazewong/flowMC/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
+     homepage = "https://blackjax-devs.github.io/blackjax";
+     description = "Sampling library designed for ease of use, speed and modularity";
+-    changelog = "https://github.com/blackjax-devs/blackjax/releases/tag/${version}";
++    changelog = "https://github.com/blackjax-devs/blackjax/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ bcdarwin ];
    };
 -}
 +})
