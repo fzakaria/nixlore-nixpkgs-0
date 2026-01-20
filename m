@@ -1,15 +1,24 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aaronchall" <aaronchall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trafficserver: 9.2.11 -> 10.1.0
-Date: Tue, 13 Jan 2026 09:36:14 +0000
-Message-ID: <440691.closed.1768296974@nixpkgs.nixlore.dev>
-In-Reply-To: <440691@nixpkgs.nixlore.dev>
-References: <440691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchsmb: init
+Date: Tue, 20 Jan 2026 03:12:48 +0000
+Message-ID: <440612.rc2706605483@nixpkgs.nixlore.dev>
+In-Reply-To: <440612.patch.3449acf6fad3@nixpkgs.nixlore.dev>
+References: <440612@nixpkgs.nixlore.dev> <440612.patch.3449acf6fad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440691
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440612#discussion_r2706605483
+X-GitHub-Login: aaronchall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/fetchsmb/default.nix b/pkgs/build-support/fetchsmb/default.nix
+> @@ -0,0 +1,55 @@
+> +{
+> +  lib,
+> +  fetchurl,
+> +}:
+> +
+> +lib.mkOverride (
+
+I think you mean to use makeOverridable here
