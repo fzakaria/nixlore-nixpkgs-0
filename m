@@ -1,28 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-verify-units-hook: init
-Date: Tue, 20 Jan 2026 11:44:13 +0000
-Message-ID: <481855.rc2708000549@nixpkgs.nixlore.dev>
-In-Reply-To: <481855.patch.8cdd050539f8@nixpkgs.nixlore.dev>
-References: <481855@nixpkgs.nixlore.dev> <481855.patch.8cdd050539f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: 1.16.0 -> 1.16.1
+Date: Tue, 20 Jan 2026 11:44:22 +0000
+Message-ID: <481829.c3772464552@nixpkgs.nixlore.dev>
+In-Reply-To: <481829@nixpkgs.nixlore.dev>
+References: <481829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481855#discussion_r2708000549
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481829#issuecomment-3772464552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh b/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh
-> @@ -0,0 +1,165 @@
-> +#! @shell@
-> +
-> +set -euo pipefail
-> +
-> +# shellcheck shell=bash
-> +
-> +systemdVerifyUnitsHook() {
+@Vonfry wants to merge this PR.
 
-alternative to all the `declare` stuff you could use a subshell which does not affect the global scope
-```suggestion
-systemdVerifyUnitsHook() (
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Vonfry is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
