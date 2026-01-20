@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.riscv-model: init at 0.6.6
-Date: Tue, 20 Jan 2026 08:51:06 +0000
-Message-ID: <480756.rc2707362412@nixpkgs.nixlore.dev>
-In-Reply-To: <480756.patch.3f6cd510986c@nixpkgs.nixlore.dev>
-References: <480756@nixpkgs.nixlore.dev> <480756.patch.3f6cd510986c@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 09:40:48 +0000
+Message-ID: <480756.c3771928763@nixpkgs.nixlore.dev>
+In-Reply-To: <480756@nixpkgs.nixlore.dev>
+References: <480756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480756#discussion_r2707362412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480756#issuecomment-3771928763
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/riscv-model/default.nix b/pkgs/development/python-modules/riscv-model/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    setuptools
-> +    setuptools-scm
-> +    wheel
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-
-```suggestion
-  dependencies = [
-```
+All done, @GaetanLepage, thanks for reviewing!
