@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
-Date: Tue, 20 Jan 2026 13:31:09 +0000
-Message-ID: <481464.r3682210915@nixpkgs.nixlore.dev>
-In-Reply-To: <481464@nixpkgs.nixlore.dev>
-References: <481464@nixpkgs.nixlore.dev>
+Subject: Re: Winboat: Unable to install docker image
+Date: Tue, 20 Jan 2026 13:33:59 +0000
+Message-ID: <481256.c3772918133@nixpkgs.nixlore.dev>
+In-Reply-To: <481256@nixpkgs.nixlore.dev>
+References: <481256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#pullrequestreview-3682210915
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481256#issuecomment-3772918133
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+if your configuration is public drop a link to it, I'll try reproducing the issue once I can
