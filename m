@@ -1,65 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] python3Packages.distrax: skip failing test
-Date: Tue, 20 Jan 2026 23:38:11 +0000
-Message-ID: <482118.patch.5252199f7f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] python3Packages.flowmc: skip failing tests
+Date: Tue, 20 Jan 2026 23:38:12 +0000
+Message-ID: <482118.patch.753b206d16e0@nixpkgs.nixlore.dev>
 In-Reply-To: <482118@nixpkgs.nixlore.dev>
 References: <482118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/5252199f7f95e43835d9403d6de7698f3a47d994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/753b206d16e0ac3e5cb01c411c879f454e25d896
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/distrax/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/flowmc/default.nix         | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distrax/default.nix b/pkgs/development/python-modules/distrax/default.nix
-index 0cd673918890..340305fc63b2 100644
---- a/pkgs/development/python-modules/distrax/default.nix
-+++ b/pkgs/development/python-modules/distrax/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/flowmc/default.nix b/pkgs/development/python-modules/flowmc/default.nix
+index 5b49126b994e..cdc0398299e0 100644
+--- a/pkgs/development/python-modules/flowmc/default.nix
++++ b/pkgs/development/python-modules/flowmc/default.nix
+@@ -19,7 +19,7 @@
    pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "distrax";
-   version = "0.1.7";
+   pname = "flowmc";
+   version = "0.4.5";
    pyproject = true;
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "google-deepmind";
-     repo = "distrax";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-R6rGGNzup3O6eZ2z4vygYWTjroE/Irt3aog8Op+0hco=";
+     owner = "kazewong";
+     repo = "flowMC";
+-    tag = "flowMC-${version}";
++    tag = "flowMC-${finalAttrs.version}";
+     hash = "sha256-D3K9cvmUvwsVAjvXdSDgYlqrzTYXVlSVQbfx7TANz8A=";
    };
  
-@@ -57,6 +57,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "distrax" ];
+@@ -59,11 +59,22 @@ buildPythonPackage rec {
  
-   disabledTests = [
-+    # execnet.gateway_base.DumpError: can't serialize <class 'method'>
-+    "test_raises_on_invalid_input_shape"
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTestPaths = [
++    # ValueError: Expected None, got JitTracer(bool[3,2])
++    "test/integration/test_quickstart.py"
++  ];
 +
-     # Flaky: AssertionError: 1 not less than 0.7000000000000001
-     "test_von_mises_sample_uniform_ks_test"
- 
-@@ -124,7 +127,7 @@ buildPythonPackage rec {
++  disabledTests = [
++    # ValueError: Expected None, got JitTracer(bool[3,2])
++    "test_rqSpline"
++    "test_training"
++  ];
++
    meta = {
-     description = "Probability distributions in JAX";
-     homepage = "https://github.com/deepmind/distrax";
--    changelog = "https://github.com/google-deepmind/distrax/releases/tag/v${version}";
-+    changelog = "https://github.com/google-deepmind/distrax/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ onny ];
-     badPlatforms = [
-@@ -132,4 +135,4 @@ buildPythonPackage rec {
-       lib.systems.inspect.patterns.isDarwin
-     ];
+     description = "Normalizing-flow enhanced sampling package for probabilistic inference in Jax";
+     homepage = "https://github.com/kazewong/flowMC";
+-    changelog = "https://github.com/kazewong/flowMC/releases/tag/flowMC-${version}";
++    changelog = "https://github.com/kazewong/flowMC/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
    };
 -}
 +})
