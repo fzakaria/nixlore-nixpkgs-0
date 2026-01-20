@@ -1,35 +1,37 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: fix onset detection when started from the desktop launcher
-Date: Tue, 20 Jan 2026 17:46:56 +0000
-Message-ID: <482022.patch.780204b43bfd@nixpkgs.nixlore.dev>
-In-Reply-To: <482022@nixpkgs.nixlore.dev>
-References: <482022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uhd: fix Darwin build (fixes also Gnuradio build)
+Date: Tue, 20 Jan 2026 17:49:22 +0000
+Message-ID: <481933.c3774183068@nixpkgs.nixlore.dev>
+In-Reply-To: <481933@nixpkgs.nixlore.dev>
+References: <481933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482022/commits/780204b43bfd981d9d6f9217cf36b6b1c45dd75f
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481933#issuecomment-3774183068
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Thanks for the approvals. I just checked, and since `gr-uhd-rfnoc` feature depends upon the `gr-uhd` feature according to the configurePhase, there's no need to check if either of them is enabled with `hasFeature`:
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-index 1e510beaa20a..e99f707d0823 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-@@ -92,11 +92,7 @@ stdenv.mkDerivation rec {
-     # Removing it will force it to use our version.
-     rm $out/libexec/lib/bitwig-studio/libxcb-imdkit.so.1
- 
--    substitute usr/share/applications/com.bitwig.BitwigStudio.desktop \
--      $out/share/applications/com.bitwig.BitwigStudio.desktop \
--      --replace-fail "Exec=bitwig-studio" "Exec=$out/bin/bitwig-studio"
--
--      runHook postInstall
-+    runHook postInstall
-   '';
- 
-   postFixup = ''
+```
+-- Configuring gr-uhd support...
+--   Dependency Boost_FOUND = TRUE
+--   Dependency UHD_FOUND = TRUE
+--   Dependency ENABLE_GNURADIO_RUNTIME = TRUE
+--   Dependency ENABLE_GR_FILTER = TRUE
+--   Dependency ENABLE_GR_BLOCKS = TRUE
+--   Dependency ENABLE_GR_ANALOG = TRUE
+--   Enabling gr-uhd support.
+--   Override with -DENABLE_GR_UHD=ON/OFF
+--
+-- Configuring gr-uhd UHD 4.0 RFNoC support...
+--   Dependency ENABLE_GR_UHD = TRUE
+--   Dependency UHD_FOUR_POINT_OH_RFNOC = TRUE
+--   Enabling gr-uhd UHD 4.0 RFNoC support.
+--   Override with -DENABLE_UHD_RFNOC=ON/OFF
+--   UHD Version: 4.9.0.0-0-unknown
+
+```
+
+Hence the last force push.
