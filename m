@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: remove restart on resume
-Date: Tue, 20 Jan 2026 13:23:19 +0000
-Message-ID: <479363.c3772872740@nixpkgs.nixlore.dev>
-In-Reply-To: <479363@nixpkgs.nixlore.dev>
-References: <479363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
+Date: Tue, 20 Jan 2026 14:12:33 +0000
+Message-ID: <479404.c3773085842@nixpkgs.nixlore.dev>
+In-Reply-To: <479404@nixpkgs.nixlore.dev>
+References: <479404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479363#issuecomment-3772872740
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#issuecomment-3773085842
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/networkmanager-fails-to-reach-wpa-supplicant-after-sleep/74487/2
+Thanks for the fix on Apple, @lafrenierejm; I applied it. I'll see if I can get that fixed upstream, since that feels like something the configure script could suss out.
