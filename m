@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python3Packages.edward: remove superfluous pythonAtLeast
-Date: Tue, 20 Jan 2026 06:52:57 +0000
-Message-ID: <481858.patch.a377f9593da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] python3Packages.pypass: remove superfluous pythonAtLeast
+Date: Tue, 20 Jan 2026 06:52:58 +0000
+Message-ID: <481858.patch.dfd04aefaa32@nixpkgs.nixlore.dev>
 In-Reply-To: <481858@nixpkgs.nixlore.dev>
 References: <481858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481858/commits/a377f9593da6c706e8abb23dc1724084bfd66cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481858/commits/dfd04aefaa326d79d6fcdf9df0c9fb736f63a599
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/edward/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/pypass/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/edward/default.nix b/pkgs/development/python-modules/edward/default.nix
-index 5ca81b8cca4b..2041bc1ce1da 100644
---- a/pkgs/development/python-modules/edward/default.nix
-+++ b/pkgs/development/python-modules/edward/default.nix
-@@ -2,8 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  isPy27,
+diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
+index ad8e17fc8bee..4e952df17c52 100644
+--- a/pkgs/development/python-modules/pypass/default.nix
++++ b/pkgs/development/python-modules/pypass/default.nix
+@@ -10,7 +10,6 @@
+   gnupg,
+   pbr,
+   pexpect,
 -  pythonAtLeast,
-   keras,
-   numpy,
-   scipy,
-@@ -16,8 +14,6 @@ buildPythonPackage rec {
-   version = "1.3.5";
-   format = "setuptools";
+   pytestCheckHook,
+   setuptools,
+   replaceVars,
+@@ -41,8 +40,7 @@ buildPythonPackage rec {
+     })
+   ];
  
--  disabled = !(isPy27 || pythonAtLeast "3.4");
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "3818b39e77c26fc1a37767a74fdd5e7d02877d75ed901ead2f40bd03baaa109f";
+-  # Remove enum34 requirement if Python >= 3.4
+-  pythonRemoveDeps = lib.optionals (pythonAtLeast "3.4") [
++  pythonRemoveDeps = [
+     "enum34"
+   ];
+ 
