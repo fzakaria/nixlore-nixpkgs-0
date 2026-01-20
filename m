@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curv: 0.5-unstable-2025-01-20 -> 0.5-unstable-2026-01-17
-Date: Mon, 19 Jan 2026 00:44:47 +0000
-Message-ID: <461788.closed.1768783487@nixpkgs.nixlore.dev>
-In-Reply-To: <461788@nixpkgs.nixlore.dev>
-References: <461788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swt: Disable -Werror during build
+Date: Tue, 20 Jan 2026 22:13:48 +0000
+Message-ID: <461645.c3775199865@nixpkgs.nixlore.dev>
+In-Reply-To: <461645@nixpkgs.nixlore.dev>
+References: <461645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461788
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461645#issuecomment-3775199865
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+swt was fixed in https://github.com/NixOS/nixpkgs/pull/479303 .
