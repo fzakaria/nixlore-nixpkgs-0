@@ -1,15 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-01-09 -> 0.0.27-unstable-2026-01-20
-Date: Tue, 20 Jan 2026 12:46:09 +0000
-Message-ID: <481935.merged.1768913169@nixpkgs.nixlore.dev>
-In-Reply-To: <481935@nixpkgs.nixlore.dev>
-References: <481935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages: fix darwin test failures
+Date: Tue, 20 Jan 2026 12:47:18 +0000
+Message-ID: <481916.r3682009902@nixpkgs.nixlore.dev>
+In-Reply-To: <481916@nixpkgs.nixlore.dev>
+References: <481916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481935
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481916#pullrequestreview-3682009902
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a463501dffa4a440720d1a3bd5600aec422f0fa2.
+Changes requested.
+
+I don't have access to a Darwin builder right now but these patches can't all be necessary. The Python packages are currently building just fine.
+Also, please rebase and target staging.
