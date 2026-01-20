@@ -1,41 +1,41 @@
 From: "Claude" <noreply@anthropic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] fb303: 2025.10.13.00 -> 2026.01.19.00
-Date: Tue, 20 Jan 2026 02:26:23 +0000
-Message-ID: <481833.patch.f6747837271d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] edencommon: 2025.10.13.00 -> 2026.01.19.00
+Date: Tue, 20 Jan 2026 02:26:24 +0000
+Message-ID: <481833.patch.4bd3db2e49ad@nixpkgs.nixlore.dev>
 In-Reply-To: <481833@nixpkgs.nixlore.dev>
 References: <481833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833/commits/f6747837271d0134e70c051b6d9baaac3653c3d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833/commits/4bd3db2e49ad8f708927365e0d8d491b0d8abc7a
 X-GitHub-Login: ptarjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/fb303/compare/refs/tags/v2025.10.13.00...refs/tags/v2026.01.19.00
+Diff: https://github.com/facebookexperimental/edencommon/compare/refs/tags/v2025.10.13.00...refs/tags/v2026.01.19.00
 ---
- pkgs/by-name/fb/fb303/package.nix | 4 ++--
+ pkgs/by-name/ed/edencommon/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index 8e607283bd85..44321d906e42 100644
---- a/pkgs/by-name/fb/fb303/package.nix
-+++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/ed/edencommon/package.nix b/pkgs/by-name/ed/edencommon/package.nix
+index 87ca034575fd..281dcbd89243 100644
+--- a/pkgs/by-name/ed/edencommon/package.nix
++++ b/pkgs/by-name/ed/edencommon/package.nix
+@@ -20,7 +20,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "fb303";
+   pname = "edencommon";
 -  version = "2025.10.13.00";
 +  version = "2026.01.19.00";
  
    outputs = [
      "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "fb303";
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebookexperimental";
+     repo = "edencommon";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-IF3fQY8QfDBo8DoLFIFuZD8OgrrJfXLXDgFcsD1CmaY=";
-+    hash = "sha256-mQuTvjaBTbbLG8fmtM19MU1yIbq1O8TjaQ2TLQXpwkQ=";
+-    hash = "sha256-yR0J1tfzdAFopApKsiv9yUXlU0W0Q6n6ZlmKlcVbi0E=";
++    hash = "sha256-gTf3NgxCYaIJ4ubkPKrPct4D6IsHnTZRAzrDHoErDNM=";
    };
  
    patches = [
