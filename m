@@ -1,32 +1,22 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
-Date: Tue, 20 Jan 2026 23:14:46 +0000
-Message-ID: <432111.c3775386417@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 23:22:31 +0000
+Message-ID: <432111.r3684706619@nixpkgs.nixlore.dev>
 In-Reply-To: <432111@nixpkgs.nixlore.dev>
 References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#issuecomment-3775386417
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-3684706619
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am sorry, but I am pretty sure that this will blow up and will make people think that they lost their application data.
-
-I'm yet to encounter a single application that would be broken by this change. All the software out there that I've ever dealt with falls into one of the following categories (from least compliant to most compliant):
-
-1. "Screw your ~, it's mine now". The path to configs is hardcoded and you can't do anything about it. You cannot break it by setting env vars either.
-2. "Default to ~, but you can ask me nicely". This can be things like `GOPATH`, `GRADLE_USER_HOME`, `RUSTUP_HOME` and others environment variables; `wget --hsts-file`, `svn --config-dir` cli options; configuration entries like Nix's `use-xdg-base-directories = true`. These have to be dealt with separately and won't be affected by this PR.
-3. A thing I've seen only Haskell's "Stack" do: an env variable `STACK_XDG=1` to enable compliant behavior. Unaffected by this PR.
-4. Applications that start complying only when they see an `XDG_*_HOME` set, even though according to the spec they should fallback to `~/.cache/`, `~/.config/`, etc. in those cases. These are the applications that this PR targets. I don't think I've seen an application from this category that wouldn't have fallback logic implemented to its older `~/.app_name` stuff.
-5. Applications that used to clutter `~`, but started properly complying after a certain version. By "properly" I mean that they fallback to an appropriate directory even if the env var is not set. So it makes no difference whether the env var is unset (before this PR) or set to its default value (after this PR when NixOS stateVersion is high enough). As for falling back to the old `~/.app_name` if it exists, this has nothing to do with `XDG_*_HOME` vars and thus is unaffected by this PR.
-6. Applications that have always complied properly. Same as №5, but without any need to account for `~/.app_name` stuff. So, unaffected.
-
-> I am somewhat sure that other distros didn't do that when I back then used them, and I am somewhat sure that was for a reason.
-
-Other distros don't have `system.stateVersion`. Other distros also usually comply with FHS and don't do the entire `/nix/store` thing (is there a GUIX distro?). And even if they did do it, someone would be the first one to do it and at that time no other distro would have had done it. Don't get me wrong, I understand that it makes sense to look at what others do to find out what the common practice is, but I don't think it should be a deciding factor in this case.
-
-> We should not merge this as is, knowing that some amount of applications will not handle this well at all, while having very little need doing the change.
-
-Say what, I'm just gonna change the default to `false` (so that the users can set it to `true` themselves at their own "risk") and thus completely unblock the PR. We can deal with the entire pain of changing the defaults later, considering how atrocious review times occasionally get with nixpkgs/NixOS stuff.
+The PR's base branch is set to `staging-nixos`, but 161 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 0fae44bd1dd1182261097ee35e3fefad2cd4f55f 017cbabf6c2b07b22205c3addadcbc9f68493aea
+  git push --force-with-lease
+  ```
