@@ -1,48 +1,75 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter M" <winter@antithesis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: allow disabling the path default for services
-Date: Tue, 20 Jan 2026 19:26:11 +0000
-Message-ID: <482045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: allow disabling the path default for services
+Date: Tue, 20 Jan 2026 19:26:12 +0000
+Message-ID: <482045.patch.1312b27c07f0@nixpkgs.nixlore.dev>
+In-Reply-To: <482045@nixpkgs.nixlore.dev>
+References: <482045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482045/commits/1312b27c07f0b4c37bd46a07fedaad7d37f96244
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are times where I want to have services without this default, especially when writing overrides.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (`installer.simple` + `login`)
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+There are times where I want to have services without this default,
+especially when writing overrides.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482045
-base-commit: 9e44b64d10b64828130024d58b604fa9567638b4
+ nixos/lib/systemd-lib.nix          | 24 +++++++++++++-----------
+ nixos/lib/systemd-unit-options.nix |  8 ++++++++
+ 2 files changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 9db4c6fb8c47..734ab3f28b14 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -688,17 +688,19 @@ rec {
+       };
+     };
+ 
+-  stage2ServiceConfig = {
+-    imports = [ serviceConfig ];
+-    # Default path for systemd services. Should be quite minimal.
+-    config.path = mkAfter [
+-      pkgs.coreutils
+-      pkgs.findutils
+-      pkgs.gnugrep
+-      pkgs.gnused
+-      systemd
+-    ];
+-  };
++  stage2ServiceConfig =
++    { config, ... }:
++    {
++      imports = [ serviceConfig ];
++      # Default path for systemd services. Should be quite minimal.
++      config.path = mkIf config.enableDefaultPath (mkAfter [
++        pkgs.coreutils
++        pkgs.findutils
++        pkgs.gnugrep
++        pkgs.gnused
++        systemd
++      ]);
++    };
+ 
+   stage1ServiceConfig = serviceConfig;
+ 
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index eff78fef265d..5e85a9c2a1d9 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -379,6 +379,14 @@ rec {
+           '';
+         };
+ 
++        enableDefaultPath = mkOption {
++          default = true;
++          type = types.bool;
++          description = ''
++            Whether to append a minimal default {env}`PATH` environment variable to the service, containing common system utilities.
++          '';
++        };
++
+         serviceConfig = mkOption {
+           default = { };
+           example = {
