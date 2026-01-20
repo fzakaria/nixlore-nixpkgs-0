@@ -1,63 +1,49 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: handle deleted maintainer accounts gracefully
-Date: Tue, 20 Jan 2026 13:44:12 +0000
-Message-ID: <481949.patch.e6e6c544aeed@nixpkgs.nixlore.dev>
-In-Reply-To: <481949@nixpkgs.nixlore.dev>
-References: <481949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swayosd: 0.2.1 -> 0.3.0
+Date: Tue, 20 Jan 2026 13:44:15 +0000
+Message-ID: <481950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481949/commits/e6e6c544aeedee56f09dbd4ede2780015727ab08
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481950
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a maintainer deletes their GitHub account, the bot would crash with a 404 error when trying to fetch their user info via `/user/{id}`.
+Changelog: https://github.com/ErikReider/SwayOSD/releases/tag/v0.3.0
+Diff: https://github.com/ErikReider/SwayOSD/compare/v0.2.1...v0.3.0
 
-This caused the scheduled bot workflow to fail repeatedly until manual intervention (e.g., closing/reopening the affected PR to clear the requested reviewer).
+## Things done
 
-Fix by returning null from getUser() for 404 responses and filtering out null users when building the reviewers list.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/github-script/bot.js       |  5 +++++
- ci/github-script/reviewers.js | 12 +++++++++---
- 2 files changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index ffa71892c1e8..35553b443c87 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -133,6 +133,11 @@ module.exports = async ({ github, context, core, dry }) => {
-           id,
-         })
-         .then((resp) => resp.data)
-+        .catch((e) => {
-+          // User may have deleted their account
-+          if (e.status === 404) return null
-+          throw e
-+        })
-     }
- 
-     return users[id]
-diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-index b581f3c20755..d10b9f6a98e2 100644
---- a/ci/github-script/reviewers.js
-+++ b/ci/github-script/reviewers.js
-@@ -42,9 +42,15 @@ async function handleReviewers({
-   }
- 
-   const users = new Set([
--    ...(await Promise.all(
--      maintainers.map(async (id) => (await getUser(id)).login.toLowerCase()),
--    )),
-+    ...(
-+      await Promise.all(
-+        maintainers.map(async (id) => {
-+          const user = await getUser(id)
-+          // User may have deleted their account
-+          return user?.login?.toLowerCase()
-+        }),
-+      )
-+    ).filter(Boolean),
-     ...owners
-       .filter((handle) => handle && !handle.includes('/'))
-       .map((handle) => handle.toLowerCase()),
+GitHub: https://github.com/NixOS/nixpkgs/pull/481950
+base-commit: f402e45209f47629b666c247b638aa0273f0e2fd
