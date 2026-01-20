@@ -1,22 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lctime: 0.0.27 -> 0.0.28; use finalAttrs & add changelog
-Date: Tue, 20 Jan 2026 16:42:42 +0000
-Message-ID: <481954.c3773885167@nixpkgs.nixlore.dev>
-In-Reply-To: <481954@nixpkgs.nixlore.dev>
-References: <481954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: make withAWS depend only on platform's aws-c-common availability
+Date: Tue, 20 Jan 2026 16:43:27 +0000
+Message-ID: <481994.c3773888741@nixpkgs.nixlore.dev>
+In-Reply-To: <481994@nixpkgs.nixlore.dev>
+References: <481994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481954#issuecomment-3773885167
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481994#issuecomment-3773888741
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `x86_64-darwin` (sandbox = relaxed)
-> ❌ 2 packages failed to build:
-> 
-> 
-> ### `aarch64-darwin` (sandbox = relaxed)
-> ❌ 2 packages failed to build:
+> Need to change the common-meson one too?
 
-This is caused by a [dependency failure of `python3Packages.klayout`](https://hydra.nixos.org/build/318114230) (see [logs](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21174405077/job/60899167137#step:6:40099)). I think this is probably good to merge since everything seems fine on Linux.
+Can do, sure.
+
+This does seem to cause `nixStatic` to have `withAWS = true` now, since it's cross. And static `nixVersions.nix_2_28` will also have it enabled. Let me do some test builds of those to make sure this doesn't break anything…
