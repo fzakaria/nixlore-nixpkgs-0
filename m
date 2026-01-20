@@ -1,63 +1,80 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] scrutiny*: 0.8.1 -> 1.9.1; change upstream; add new ZFS collector
-Date: Tue, 20 Jan 2026 00:20:25 +0000
-Message-ID: <481809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] scrutiny: 0.8.1 -> 1.7.2; change upstream
+Date: Tue, 20 Jan 2026 00:20:26 +0000
+Message-ID: <481809.patch.7e981cd9703c@nixpkgs.nixlore.dev>
+In-Reply-To: <481809@nixpkgs.nixlore.dev>
+References: <481809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481809/commits/7e981cd9703c2f56fb4ace0b0b0abc484d68fa81
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updates scrutiny to point to a maintained fork
-- Updates from v0.8.1 (last tagged release on original repo) to v1.9.1 (latest tagged release on fork)
-- Adds ZFS collector (new feature introduced in fork)
-- Updates NixOS module to run the ZFS collector
-- Adds myself as a maintainer to all three packages and the NixOS module
-
-Closes #480393.
-
-My main concern here is that (based on [the upstream issue](https://github.com/AnalogJ/scrutiny/issues/506)) the fork I'm updating the package to point to, though it does seem to be the fork people have converged on, isn't officially sanctioned by the original author, so it might be worth waiting for that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sc/scrutiny/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/481809
-base-commit: aed2d7bd58ad45f2540aef3967d4e876d34a925c
+diff --git a/pkgs/by-name/sc/scrutiny/package.nix b/pkgs/by-name/sc/scrutiny/package.nix
+index 8ddd1898dbcc..c2ed93109163 100644
+--- a/pkgs/by-name/sc/scrutiny/package.nix
++++ b/pkgs/by-name/sc/scrutiny/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ let
+   pname = "scrutiny";
+-  version = "0.8.1";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "AnalogJ";
++    owner = "Starosdev";
+     repo = "scrutiny";
+     tag = "v${version}";
+-    hash = "sha256-WoU5rdsIEhZQ+kPoXcestrGXC76rFPvhxa0msXjFsNg=";
++    hash = "sha256-xoXL8yLrYyjpkxLmbFQz/pp2BauJAU82x1FcslHCPoE=";
+   };
+ 
+   frontend = buildNpmPackage {
+@@ -22,7 +22,7 @@ let
+     pname = "${pname}-webapp";
+     src = "${src}/webapp/frontend";
+ 
+-    npmDepsHash = "sha256-M8P41LPg7oJ/C9abDuNM5Mn+OO0zK56CKi2BwLxv8oQ=";
++    npmDepsHash = "sha256-lOEHLXY13qxWWl2cnmbbqbXXKcg7PNMEMdRhE2HGrAM=";
+ 
+     buildPhase = ''
+       runHook preBuild
+@@ -34,7 +34,7 @@ let
+     installPhase = ''
+       runHook preInstall
+       mkdir $out
+-      cp -r dist/* $out
++      cp -r dist/browser/* $out
+       runHook postInstall
+     '';
+ 
+@@ -46,7 +46,7 @@ buildGoModule rec {
+ 
+   subPackages = "webapp/backend/cmd/scrutiny";
+ 
+-  vendorHash = "sha256-SiQw6pq0Fyy8Ia39S/Vgp9Mlfog2drtVn43g+GXiQuI=";
++  vendorHash = "sha256-nfL+44lKBmAcScoV0AHotSotQz4Z3kHIpePERuncM6c=";
+ 
+   env.CGO_ENABLED = 0;
+ 
+@@ -64,10 +64,10 @@ buildGoModule rec {
+ 
+   meta = {
+     description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds";
+-    homepage = "https://github.com/AnalogJ/scrutiny";
+-    changelog = "https://github.com/AnalogJ/scrutiny/releases/tag/v${version}";
++    homepage = "https://github.com/Starosdev/scrutiny";
++    changelog = "https://github.com/Starosdev/scrutiny/releases/tag/v${version}";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ samasaur ];
+     mainProgram = "scrutiny";
+     platforms = lib.platforms.linux;
+   };
