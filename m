@@ -1,15 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] universal-android-debloater: 1.1.2 -> 1.2.0
-Date: Tue, 20 Jan 2026 20:24:19 +0000
-Message-ID: <480764.merged.1768940659@nixpkgs.nixlore.dev>
-In-Reply-To: <480764@nixpkgs.nixlore.dev>
-References: <480764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.riscv-model: init at 0.6.6
+Date: Tue, 20 Jan 2026 20:26:10 +0000
+Message-ID: <480756.rc2709957459@nixpkgs.nixlore.dev>
+In-Reply-To: <480756.rc2707551976@nixpkgs.nixlore.dev>
+References: <480756@nixpkgs.nixlore.dev> <480756.rc2707551976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480764
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480756#discussion_r2709957459
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00896a71a2bbfee66294c08d69d791856bac6edd.
+> diff --git a/pkgs/development/python-modules/riscv-model/default.nix b/pkgs/development/python-modules/riscv-model/default.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  setuptools,
+> +  setuptools-scm,
+> +  wheel,
+
+Done.
