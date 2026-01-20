@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] radicle-ci-broker: 0.24.0 -> 0.25.0, radicle-native-ci: 0.11.1 -> 0.12.0
-Date: Tue, 20 Jan 2026 18:32:05 +0000
-Message-ID: <482024.merged.1768933925@nixpkgs.nixlore.dev>
-In-Reply-To: <482024@nixpkgs.nixlore.dev>
-References: <482024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages: fix darwin test failures
+Date: Tue, 20 Jan 2026 18:32:36 +0000
+Message-ID: <481916.c3774359607@nixpkgs.nixlore.dev>
+In-Reply-To: <481916@nixpkgs.nixlore.dev>
+References: <481916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482024
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481916#issuecomment-3774359607
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f75442b9eceeb5401c1216278ad062c1e6ed601d.
+https://hydra.nixos.org/job/nixpkgs/unstable/python313Packages.django_5_2.aarch64-darwin/all?page=1
+
+I'm not sure why we need so much patching on Django. Does the build really fail that hard on Python 3.11 compared to 3.13.?
