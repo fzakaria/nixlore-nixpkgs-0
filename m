@@ -1,27 +1,27 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cagent: init at 1.19.0
-Date: Tue, 20 Jan 2026 02:32:13 +0000
-Message-ID: <479102.rc2706541960@nixpkgs.nixlore.dev>
-In-Reply-To: <479102.patch.a2e247703853@nixpkgs.nixlore.dev>
-References: <479102@nixpkgs.nixlore.dev> <479102.patch.a2e247703853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
+Date: Tue, 20 Jan 2026 03:33:23 +0000
+Message-ID: <479404.rc2706633582@nixpkgs.nixlore.dev>
+In-Reply-To: <479404.rc2704481706@nixpkgs.nixlore.dev>
+References: <479404@nixpkgs.nixlore.dev> <479404.rc2704481706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479102#discussion_r2706541960
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#discussion_r2706633582
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cagent/package.nix b/pkgs/by-name/ca/cagent/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/op/openarc/package.nix b/pkgs/by-name/op/openarc/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "version";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "openarc";
+> +  version = "1.3.0";
 > +
-> +  passthru = {
-> +    sources = {
-> +      "x86_64-linux" = fetchurl {
-> +        url = "https://github.com/docker/cagent/releases/download/v${finalAttrs.version}/cagent-linux-amd64";
+> +  src = fetchurl {
+> +    url = "https://github.com/flowerysong/OpenARC/releases/download/v${finalAttrs.version}/openarc-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-amjs9jNVBEOGSMk5MCltHC8Vqa2QmW0lgY50XI698rw=";
+> +  };
 
-Any reason to download binary instead of building the package from source?
+Good catch. Fixed.
