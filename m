@@ -1,27 +1,51 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-verify-units-hook: init
-Date: Tue, 20 Jan 2026 11:36:11 +0000
-Message-ID: <481855.rc2707974354@nixpkgs.nixlore.dev>
-In-Reply-To: <481855.patch.8cdd050539f8@nixpkgs.nixlore.dev>
-References: <481855@nixpkgs.nixlore.dev> <481855.patch.8cdd050539f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/pdfding: init
+Date: Tue, 20 Jan 2026 11:37:03 +0000
+Message-ID: <481927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481855#discussion_r2707974354
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh b/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh
-> @@ -0,0 +1,165 @@
-> [...]
-> +
-> +# shellcheck shell=bash
-> +
-> +systemdVerifyUnitsHook() {
-> +    runHook preSystemdVerifyUnits
-> +    printf "Executing systemdVerifyUnitsPhase\n"
-> +
-> +    shopt -s nullglob
+migrated from NGIpkgs https://github.com/ngi-nix/projects/issues/139
 
-one side-effect of setting and unsetting this is that if the package author also sets it, it will be unset after this phase. The way to test for the prior setting however is not pretty and not done anywhere else in the tree afaik https://unix.stackexchange.com/a/406217 /shrug
+closes https://github.com/ngi-nix/projects/issues/1559
+closes https://github.com/ngi-nix/projects/issues/139
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481927
+base-commit: ce1a7c1f9e4855fc8dc81b72004b62a43f0b108b
