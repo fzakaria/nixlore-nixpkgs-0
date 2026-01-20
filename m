@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.1.2 -> 2026.1.5
-Date: Tue, 20 Jan 2026 23:09:48 +0000
-Message-ID: <481982.merged.1768950588@nixpkgs.nixlore.dev>
-In-Reply-To: <481982@nixpkgs.nixlore.dev>
-References: <481982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.4 -> 4.5.5
+Date: Tue, 20 Jan 2026 23:34:34 +0000
+Message-ID: <482021.merged.1768952074@nixpkgs.nixlore.dev>
+In-Reply-To: <482021@nixpkgs.nixlore.dev>
+References: <482021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481982
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482021
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 017cbabf6c2b07b22205c3addadcbc9f68493aea.
+Merged into master as 39bd330494450d06ea634796ecc631227dac1796.
