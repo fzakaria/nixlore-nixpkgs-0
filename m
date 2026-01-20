@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] rocmPackages.migraphx: fix abseil include
-Date: Tue, 20 Jan 2026 02:37:05 +0000
-Message-ID: <481835.rc2706549965@nixpkgs.nixlore.dev>
-In-Reply-To: <481835.patch.09348bea1f09@nixpkgs.nixlore.dev>
-References: <481835@nixpkgs.nixlore.dev> <481835.patch.09348bea1f09@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 02:38:01 +0000
+Message-ID: <481835.rc2706551401@nixpkgs.nixlore.dev>
+In-Reply-To: <481835.rc2706549965@nixpkgs.nixlore.dev>
+References: <481835@nixpkgs.nixlore.dev> <481835.rc2706549965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481835#discussion_r2706549965
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481835#discussion_r2706551401
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${abseil-cpp}/include -I${hipblas-common}/include"
 > +    export CXXFLAGS+=" -w -isystem${rocmlir}/include/rocmlir -I${half}/include -I${lib.getDev abseil-cpp}/include -I${hipblas-common}/include"
 
-{lib.getInclude abseil-cpp}/include? iirc it uses include > dev > out
+Building
