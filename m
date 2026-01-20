@@ -1,50 +1,53 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.11] dawarich: init at 0.37.3
-Date: Tue, 20 Jan 2026 14:08:49 +0000
-Message-ID: <481956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ruby-modules/gem-config: patch h3 gem to use h3 from nixpkgs
+Date: Tue, 20 Jan 2026 14:08:50 +0000
+Message-ID: <481956.patch.5f2148bc121b@nixpkgs.nixlore.dev>
+In-Reply-To: <481956@nixpkgs.nixlore.dev>
+References: <481956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481956/commits/5f2148bc121b81586f105cdf7df37c1acbf32ab0
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/423867
-
-Dropped the release notes commit since it isn't relevant for backporting (and had conflicts).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 3fd55724a0fcd5c93d5b703392c9315e34c09c49)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481956
-base-commit: d1f7c832fd1ee4e330218a5bb6d83cbe2dad6c81
+ .../ruby-modules/gem-config/default.nix          | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index cda51cac1213..7dee77e57fc7 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -91,6 +91,7 @@
+   fribidi,
+   harfbuzz,
+   bison,
++  h3_3,
+   flex,
+   pango,
+   python3,
+@@ -639,6 +640,21 @@ in
+     '';
+   };
+ 
++  h3 = attrs: {
++    # This gem attempts to build h3 using cmake, but fails because that is not in the path
++    # Use h3 from nixpkgs instead, and reduce closure size by deleting the h3 source code
++    dontBuild = false; # allow applying patches
++    postPatch = ''
++      substituteInPlace ext/h3/Makefile \
++        --replace-fail 'cd src; cmake . -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_SHARED_LIBS=true -DBUILD_FILTERS=OFF -DBUILD_BENCHMARKS=OFF -DENABLE_LINTING=OFF; make' ':'
++      substituteInPlace lib/h3/bindings/base.rb \
++        --replace-fail '__dir__ + "/../../../ext/h3/src/lib"' '"${h3_3}/lib"'
++    '';
++    postInstall = ''
++      rm -rf $out/${ruby.gemPath}/gems/h3-${attrs.version}/ext/h3/src
++    '';
++  };
++
+   hiredis-client = attrs: {
+     buildInputs = [
+       openssl
