@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.11.0 -> 9.11.1
-Date: Tue, 20 Jan 2026 13:31:46 +0000
-Message-ID: <481823.r3682213995@nixpkgs.nixlore.dev>
-In-Reply-To: <481823@nixpkgs.nixlore.dev>
-References: <481823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] prefetch-npm-deps: exclude deprecated field from packument whitelist
+Date: Tue, 20 Jan 2026 13:33:09 +0000
+Message-ID: <481866.merged.1768915989@nixpkgs.nixlore.dev>
+In-Reply-To: <481866@nixpkgs.nixlore.dev>
+References: <481866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481823#pullrequestreview-3682213995
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481866
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into staging as d2fa26b2cc3fb70e3d0bde008da1ca801c8b886b.
