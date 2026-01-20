@@ -1,47 +1,56 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-api-core: 2.26.0 -> 2.29.0
-Date: Tue, 20 Jan 2026 04:34:29 +0000
-Message-ID: <481848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-api-core: 2.26.0 -> 2.29.0
+Date: Tue, 20 Jan 2026 04:34:30 +0000
+Message-ID: <481848.patch.e394297abf99@nixpkgs.nixlore.dev>
+In-Reply-To: <481848@nixpkgs.nixlore.dev>
+References: <481848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481848/commits/e394297abf9940b8e2dd12adaa54d0693c3b37eb
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481848
-base-commit: d1859a168f471ba3563cf17f68306b7df4572ea3
+ .../development/python-modules/google-api-core/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-api-core/default.nix b/pkgs/development/python-modules/google-api-core/default.nix
+index 7cb99ac62011..8be29e984c7e 100644
+--- a/pkgs/development/python-modules/google-api-core/default.nix
++++ b/pkgs/development/python-modules/google-api-core/default.nix
+@@ -11,22 +11,22 @@
+   proto-plus,
+   protobuf,
+   pytest-asyncio,
++  pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "google-api-core";
+-  version = "2.26.0";
++  version = "2.29.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-api-core";
+     tag = "v${version}";
+-    hash = "sha256-BA2OWzr0sH77YUkFqMsGJQppqbG3R4sQ2kepicdzejE=";
++    hash = "sha256-wqDGtCYAH2f+P3zUfXgiQTePLr7a0qzUTeEc6pdCGio=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -52,6 +52,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     mock
+     pytest-asyncio
++    pytest-mock
+     pytestCheckHook
+   ];
+ 
