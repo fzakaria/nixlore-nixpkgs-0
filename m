@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel updates for 2026-01-17
-Date: Tue, 20 Jan 2026 00:15:23 +0000
-Message-ID: <481791.c3770510252@nixpkgs.nixlore.dev>
-In-Reply-To: <481791@nixpkgs.nixlore.dev>
-References: <481791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qtile{,extra}: disable auto-update
+Date: Tue, 20 Jan 2026 00:15:31 +0000
+Message-ID: <481787.rc2706365508@nixpkgs.nixlore.dev>
+In-Reply-To: <481787.rc2706343832@nixpkgs.nixlore.dev>
+References: <481787@nixpkgs.nixlore.dev> <481787.rc2706343832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481791#issuecomment-3770510252
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481787#discussion_r2706365508
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only looked at 5.15.198's changelog, but there are some entries that sure look like memory vulnerabilities (buffer and stack overflows, use of uninitialized variables, use-after-free, etc.).
+> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
+> @@ -25,6 +25,8 @@
+>  buildPythonPackage rec {
+>    pname = "qtile-extras";
+>    version = "0.34.1";
+> +  # nixpkgs-update: no auto update
+> +  # should be updated alongside with `qtile-extras`
+
+Whoops copy pasted gone wrong, you caught me!
