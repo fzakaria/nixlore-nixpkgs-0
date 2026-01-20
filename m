@@ -1,33 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan vulnerable to arbitrary file read
-Date: Tue, 20 Jan 2026 08:13:54 +0000
-Message-ID: <481873@nixpkgs.nixlore.dev>
+Subject: SiYuan vulnerable to Stored XSS / RCE via `setBlockAttrs` icon attribute
+Date: Tue, 20 Jan 2026 08:13:56 +0000
+Message-ID: <481874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481874
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-23850](https://nvd.nist.gov/vuln/detail/CVE-2026-23850)
+- [CVE-2026-23852](https://nvd.nist.gov/vuln/detail/CVE-2026-23852)
 - [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0052)
 - affected package maintainers: cc @TomaSajt, @L-Trump
 
 ## Description
 
-SiYuan is a personal knowledge management system. In versions prior to 3.5.4, the markdown feature allows unrestricted server side html-rendering which allows arbitrary file read (LFD). Version 3.5.4 fixes the issue.
+SiYuan is a personal knowledge management system. Versions prior to 3.5.4 have a stored Cross-Site Scripting (XSS) vulnerability that allows an attacker to inject arbitrary HTML attributes into the `icon` attribute of a block via the `/api/attr/setBlockAttrs` API. The payload is later rendered in the dynamic icon feature in an unsanitized context, leading to stored XSS and, in the desktop environment, potential remote code execution (RCE). This issue bypasses the previous fix for issue `#15970` (XSS → RCE via dynamic icons). Version 3.5.4 contains an updated fix.
 
 Affected packages
 - `siyuan` (3.1.28@nixos-25.05, 3.4.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-cv54-7wv7-qxcw
-Upstream patches:
-* https://github.com/siyuan-note/siyuan/commit/b2274baba2e11c8cf8901b0c5c871e5b27f1f6dd
-* https://github.com/siyuan-note/siyuan/commit/f8f4b517077b92c90c0d7b51ac11be1b34b273ad
+Upstream patch: https://github.com/siyuan-note/siyuan/commit/0be7e1d4e0da9aac0da850b7aeb9b50ede7e5bdb
+Upstream advisory: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-7c6g-g2hx-23vv
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/481873
+GitHub: https://github.com/NixOS/nixpkgs/issues/481874
