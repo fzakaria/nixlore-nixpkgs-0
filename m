@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] signal-desktop-bin: 7.83.0 -> 7.85.0
-Date: Tue, 20 Jan 2026 22:48:49 +0000
-Message-ID: <481962.merged.1768949329@nixpkgs.nixlore.dev>
-In-Reply-To: <481962@nixpkgs.nixlore.dev>
-References: <481962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchao: 0.14.1 -> 0.15.0
+Date: Tue, 20 Jan 2026 22:50:56 +0000
+Message-ID: <481663.merged.1768949456@nixpkgs.nixlore.dev>
+In-Reply-To: <481663@nixpkgs.nixlore.dev>
+References: <481663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481962
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481663
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4c3fc1fa61dfd83616de117e4987ef591be5fad2.
+Merged into master as 4e4825f16d4436adf73fec76ff5150079c0d581e.
