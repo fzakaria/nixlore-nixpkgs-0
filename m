@@ -1,66 +1,37 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plopp: disable failing test on python>=3.14
-Date: Tue, 20 Jan 2026 23:18:52 +0000
-Message-ID: <482111.patch.341801019f11@nixpkgs.nixlore.dev>
-In-Reply-To: <482111@nixpkgs.nixlore.dev>
-References: <482111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alttab: fix `gcc-15` build
+Date: Tue, 20 Jan 2026 23:18:55 +0000
+Message-ID: <482086.c3775401565@nixpkgs.nixlore.dev>
+In-Reply-To: <482086@nixpkgs.nixlore.dev>
+References: <482086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482111/commits/341801019f1193ee088e074c4a9da98e85955852
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482086#issuecomment-3775401565
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plopp/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/plopp/default.nix b/pkgs/development/python-modules/plopp/default.nix
-index 95eabf349b2e..0971ed49002a 100644
---- a/pkgs/development/python-modules/plopp/default.nix
-+++ b/pkgs/development/python-modules/plopp/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonAtLeast,
- 
-   # build-system
-   setuptools,
-@@ -33,7 +34,7 @@
-   fetchurl,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "plopp";
-   version = "25.11.0";
-   pyproject = true;
-@@ -41,7 +42,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "scipp";
-     repo = "plopp";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-3vmHRPjv7iUd6ky7XzfdChpAI++ELh6vwmtELK7dwaE=";
-   };
- 
-@@ -73,6 +74,11 @@ buildPythonPackage rec {
-     xarray
-   ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-+    # RuntimeError: There is no current event loop in thread 'MainThread'
-+    "test_move_cut"
-+  ];
-+
-   env = {
-     # See: https://github.com/scipp/plopp/blob/25.05.0/src/plopp/data/examples.py
-     PLOPP_DATA_DIR =
-@@ -114,4 +120,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ doronbehar ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 482086`
+Commit: [`1c3ca1bc5525574af375ef1b2e50ae331d3418b5`](https://github.com/NixOS/nixpkgs/commit/1c3ca1bc5525574af375ef1b2e50ae331d3418b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c3ca1bc5525574af375ef1b2e50ae331d3418b5..pull/482086/head))
+Merge: [`689ffd6e8b2187574b21f80ace5f4ac6e60dcd00`](https://github.com/NixOS/nixpkgs/commit/689ffd6e8b2187574b21f80ace5f4ac6e60dcd00)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21190854616
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alttab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alttab
