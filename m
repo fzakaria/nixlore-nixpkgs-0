@@ -1,22 +1,27 @@
-From: "55upremethu6" <55upremethu6@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
-Date: Tue, 20 Jan 2026 13:56:54 +0000
-Message-ID: <475202.c3773015649@nixpkgs.nixlore.dev>
-In-Reply-To: <475202@nixpkgs.nixlore.dev>
-References: <475202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
+Date: Tue, 20 Jan 2026 22:05:52 +0000
+Message-ID: <475273.rc2710237810@nixpkgs.nixlore.dev>
+In-Reply-To: <475273.patch.a8b66ca4869a@nixpkgs.nixlore.dev>
+References: <475273@nixpkgs.nixlore.dev> <475273.patch.a8b66ca4869a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3773015649
-X-GitHub-Login: 55upremethu6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#discussion_r2710237810
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me a simple "reset" worked:
+> diff --git a/pkgs/by-name/fo/foldersync-desktop/package.nix b/pkgs/by-name/fo/foldersync-desktop/package.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +    maintainers = with lib.maintainers; [ LouisJalouzot ];
+> +    mainProgram = "foldersync-desktop";
+> +    platforms = lib.attrNames sources;
+> +  };
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  linux = stdenv.mkDerivation {
 
-`systemctl --user stop wireplumber   
-rm -rf ~/.local/state/wireplumber
-rm -rf ~/.config/wireplumber
-systemctl --user start wireplumber`
- 
-(i use endavouros - arch based - with gnome on wayland)
+Don't forget to use `finalAttrs.version`
