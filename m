@@ -1,46 +1,46 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azahar: fix darwin build
-Date: Tue, 20 Jan 2026 21:12:52 +0000
-Message-ID: <482075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azahar: fix darwin build
+Date: Tue, 20 Jan 2026 21:12:53 +0000
+Message-ID: <482075.patch.c609ed64d66f@nixpkgs.nixlore.dev>
+In-Reply-To: <482075@nixpkgs.nixlore.dev>
+References: <482075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482075/commits/c609ed64d66f836fdfa8f05b7ce6a3555979ba99
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482075
-base-commit: 63ff7e6fd51f1eb9efa3040326c78aa3dabf3a12
+ pkgs/by-name/az/azahar/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+index 99d0e32b7935..2d8e573b5629 100644
+--- a/pkgs/by-name/az/azahar/package.nix
++++ b/pkgs/by-name/az/azahar/package.nix
+@@ -7,6 +7,7 @@
+   doxygen,
+   dynarmic,
+   enet,
++  fetchpatch,
+   fetchzip,
+   fmt,
+   ffmpeg_6-headless,
+@@ -120,6 +121,14 @@ stdenv.mkDerivation (finalAttrs: {
+     moltenvk
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      # Fix darwin build
++      url = "https://github.com/azahar-emu/azahar/pull/1657.patch";
++      hash = "sha256-KtJW/ZtHnyzTC65sM/Cf99onraM+H0q/hAETcIyxb4U=";
++    })
++  ];
++
+   postPatch = ''
+     # We already know the submodules are present
+     substituteInPlace CMakeLists.txt \
