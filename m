@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thrift-ls: 0.2.9 -> 0.2.10
-Date: Tue, 20 Jan 2026 22:19:13 +0000
-Message-ID: <481947.merged.1768947553@nixpkgs.nixlore.dev>
-In-Reply-To: <481947@nixpkgs.nixlore.dev>
-References: <481947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.11.1 -> 9.11.2
+Date: Tue, 20 Jan 2026 22:20:00 +0000
+Message-ID: <481964.r3684537925@nixpkgs.nixlore.dev>
+In-Reply-To: <481964@nixpkgs.nixlore.dev>
+References: <481964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481964#pullrequestreview-3684537925
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5653c1159a38154c9c97370bba7715015cd48d89.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
