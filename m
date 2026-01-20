@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedock: 0.20.1 -> 0.20.2
-Date: Tue, 20 Jan 2026 22:18:00 +0000
-Message-ID: <481960.r3684532563@nixpkgs.nixlore.dev>
-In-Reply-To: <481960@nixpkgs.nixlore.dev>
-References: <481960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: handle deleted maintainer accounts gracefully
+Date: Tue, 20 Jan 2026 22:18:07 +0000
+Message-ID: <481949.merged.1768947487@nixpkgs.nixlore.dev>
+In-Reply-To: <481949@nixpkgs.nixlore.dev>
+References: <481949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481960#pullrequestreview-3684532563
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481949
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5c558b976cba67f6a2c70cbdd1b130c8c53020fa.
