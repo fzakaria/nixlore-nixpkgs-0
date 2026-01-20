@@ -1,39 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.aspell-python: remove superfluous pythonAtLeast
-Date: Tue, 20 Jan 2026 06:52:46 +0000
-Message-ID: <481858.patch.6bb76f59ec0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.xkcdpass: remove superfluous pythonAtLeast
+Date: Tue, 20 Jan 2026 06:52:47 +0000
+Message-ID: <481858.patch.914c1131da2d@nixpkgs.nixlore.dev>
 In-Reply-To: <481858@nixpkgs.nixlore.dev>
 References: <481858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481858/commits/6bb76f59ec0bcd9e4fe8336d57659238db35428a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481858/commits/914c1131da2d8dd7df53f880f4ae1b511524835d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aspell-python/default.nix | 3 +--
+ pkgs/development/python-modules/xkcdpass/default.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aspell-python/default.nix b/pkgs/development/python-modules/aspell-python/default.nix
-index 7bf0bd859bb6..87784477ccbd 100644
---- a/pkgs/development/python-modules/aspell-python/default.nix
-+++ b/pkgs/development/python-modules/aspell-python/default.nix
-@@ -6,7 +6,6 @@
+diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
+index 540cc0ebad58..95b2442a3f3c 100644
+--- a/pkgs/development/python-modules/xkcdpass/default.nix
++++ b/pkgs/development/python-modules/xkcdpass/default.nix
+@@ -4,7 +4,6 @@
    fetchPypi,
-   isPy27,
+   installShellFiles,
    pytestCheckHook,
 -  pythonAtLeast,
    setuptools,
  }:
  
-@@ -37,7 +36,7 @@ buildPythonPackage rec {
+@@ -26,7 +25,7 @@ buildPythonPackage rec {
  
-   enabledTestPaths = [ "test/unittests.py" ];
+   pythonImportsCheck = [ "xkcdpass" ];
  
 -  disabledTests = lib.optionals (pythonAtLeast "3.10") [
 +  disabledTests = [
-     # https://github.com/WojciechMula/aspell-python/issues/22
-     "test_add"
-     "test_get"
+     # https://github.com/redacted/XKCD-password-generator/issues/138
+     "test_entropy_printout_valid_input"
+   ];
