@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprprop: 0.1-unstable-2025-12-18 -> 0.1-unstable-2026-01-14
-Date: Tue, 20 Jan 2026 12:13:05 +0000
-Message-ID: <481934.patch.cf4aed1a3d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <481934@nixpkgs.nixlore.dev>
-References: <481934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 146.0.1 -> 147.0
+Date: Tue, 20 Jan 2026 12:14:29 +0000
+Message-ID: <481600.merged.1768911269@nixpkgs.nixlore.dev>
+In-Reply-To: <481600@nixpkgs.nixlore.dev>
+References: <481600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481934/commits/cf4aed1a3d5ce2cbce79a0927367c5c487e0442e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481600
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprprop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hyprprop/package.nix b/pkgs/by-name/hy/hyprprop/package.nix
-index fc800e8bff86..0556c62b065a 100644
---- a/pkgs/by-name/hy/hyprprop/package.nix
-+++ b/pkgs/by-name/hy/hyprprop/package.nix
-@@ -14,13 +14,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "hyprprop";
--  version = "0.1-unstable-2025-12-18";
-+  version = "0.1-unstable-2026-01-14";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "41dbcac8183bb1b3a4ade0d8276b2f2df6ae4690";
--    hash = "sha256-d3HmUbmfTDIt9mXEHszqyo2byqQMoyJtUJCZ9U1IqHQ=";
-+    rev = "541628cebe42792ddf5063c4abd6402c2f1bd68f";
-+    hash = "sha256-CopNx3j//gZ2mE0ggEK9dZ474UcbDhpTw+KMor8mSxI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/hyprprop";
+Merged into release-25.11 as 21fc77ddb1a8b2fdafd28b794b63a2c166ecafdf.
