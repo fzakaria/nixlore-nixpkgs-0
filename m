@@ -1,46 +1,31 @@
 From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/acme: fix typo in documentation
-Date: Tue, 20 Jan 2026 08:45:21 +0000
-Message-ID: <481888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/acme: fix typo in documentation
+Date: Tue, 20 Jan 2026 08:45:22 +0000
+Message-ID: <481888.patch.014d5dd8f1ba@nixpkgs.nixlore.dev>
+In-Reply-To: <481888@nixpkgs.nixlore.dev>
+References: <481888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481888/commits/014d5dd8f1ba879ca4049ebae09c909486c33815
 X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481888
-base-commit: 4c98c0942c8577f421ff5df0527133886537fefe
+ nixos/modules/security/acme/default.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
+index f976f28db552..af94d3390486 100644
+--- a/nixos/modules/security/acme/default.md
++++ b/nixos/modules/security/acme/default.md
+@@ -377,7 +377,7 @@ systemd-tmpfiles --create
+ systemctl start acme-example.com.service
+ ```
+ 
+-## Ensuring dependencies for services that need to be reloaded when a certificate challenges {#module-security-acme-reload-dependencies}
++## Ensuring dependencies for services that need to be reloaded when a certificate changes {#module-security-acme-reload-dependencies}
+ 
+ Services that depend on ACME certificates and need to be reloaded can use one of two approaches to reload upon successfull certificate acquisition or renewal:
+ 
