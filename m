@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeberg-cli: 0.5.1 -> 0.5.4
-Date: Tue, 20 Jan 2026 00:56:40 +0000
-Message-ID: <481045.merged.1768870600@nixpkgs.nixlore.dev>
-In-Reply-To: <481045@nixpkgs.nixlore.dev>
-References: <481045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] contour: 0.6.1.7494 -> 0.6.2.8008
+Date: Tue, 20 Jan 2026 01:09:42 +0000
+Message-ID: <480877.merged.1768871382@nixpkgs.nixlore.dev>
+In-Reply-To: <480877@nixpkgs.nixlore.dev>
+References: <480877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480877
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9fbaa0cac7cdedc99c92659c4330a2ccafb9f65.
+Merged into master as 97e7a70fc4fbd9ade45db8be5ecb33c5334ef479.
