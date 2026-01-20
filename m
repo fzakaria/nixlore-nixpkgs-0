@@ -1,49 +1,50 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: make withAWS depend only on platform's aws-c-common availability
-Date: Tue, 20 Jan 2026 16:13:06 +0000
-Message-ID: <481994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: make withAWS depend only on platform's aws-c-common availability
+Date: Tue, 20 Jan 2026 16:13:07 +0000
+Message-ID: <481994.patch.966d630d8fc6@nixpkgs.nixlore.dev>
+In-Reply-To: <481994@nixpkgs.nixlore.dev>
+References: <481994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481994/commits/966d630d8fc6d156459ce2fecdd05b8312f201e7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up on #481712
-Downstreaming feedback from NixOS/nix upstreaming PR: https://github.com/NixOS/nix/pull/15021#discussion_r2706752055
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (noop)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481994
-base-commit: d5ac490d4d19f02d9dfe349cfa36366c4ab35ea3
+ pkgs/tools/package-management/nix/common-meson.nix           | 5 +----
+ .../package-management/nix/modular/src/libstore/package.nix  | 4 +---
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
+index 87351e481677..1524571859eb 100644
+--- a/pkgs/tools/package-management/nix/common-meson.nix
++++ b/pkgs/tools/package-management/nix/common-meson.nix
+@@ -59,10 +59,7 @@ assert (hash == null) -> (src != null);
+   xz,
+   enableDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+-  withAWS ?
+-    lib.meta.availableOn stdenv.hostPlatform aws-c-common
+-    && !enableStatic
+-    && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
++  withAWS ? lib.meta.availableOn stdenv.hostPlatform aws-c-common,
+   aws-c-common,
+   aws-sdk-cpp,
+   withLibseccomp ? lib.meta.availableOn stdenv.hostPlatform libseccomp,
+diff --git a/pkgs/tools/package-management/nix/modular/src/libstore/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
+index 11aee41a57cf..6c5978bfd7e8 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
+@@ -25,9 +25,7 @@
+ 
+   withAWS ?
+     # Default is this way because there have been issues building this dependency
+-    stdenv.hostPlatform == stdenv.buildPlatform
+-    && (stdenv.isLinux || stdenv.isDarwin)
+-    && lib.meta.availableOn stdenv.hostPlatform aws-c-common,
++    lib.meta.availableOn stdenv.hostPlatform aws-c-common,
+ }:
+ 
+ mkMesonLibrary (finalAttrs: {
