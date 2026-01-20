@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 16.23.1 -> 16.28.0
-Date: Tue, 20 Jan 2026 21:23:11 +0000
-Message-ID: <481219.c3775014766@nixpkgs.nixlore.dev>
-In-Reply-To: <481219@nixpkgs.nixlore.dev>
-References: <481219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.exllamav2: init at 0.3.2; python3Packages.exllamav3: init at 0.0.20
+Date: Tue, 20 Jan 2026 21:45:43 +0000
+Message-ID: <481121.r3684430823@nixpkgs.nixlore.dev>
+In-Reply-To: <481121@nixpkgs.nixlore.dev>
+References: <481121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481219#issuecomment-3775014766
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121#pullrequestreview-3684430823
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2739
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
