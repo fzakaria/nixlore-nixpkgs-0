@@ -1,77 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hydra-core: skip failing test on python>=3.14
-Date: Tue, 20 Jan 2026 12:57:29 +0000
-Message-ID: <481936.c3772762550@nixpkgs.nixlore.dev>
-In-Reply-To: <481936@nixpkgs.nixlore.dev>
-References: <481936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adopt signal packages
+Date: Tue, 20 Jan 2026 12:59:54 +0000
+Message-ID: <481648.merged.1768913994@nixpkgs.nixlore.dev>
+In-Reply-To: <481648@nixpkgs.nixlore.dev>
+References: <481648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481936#issuecomment-3772762550
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481648
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481936`
-Commit: `78aca25a8091c36d9e3818e9c89ad8e92d7c0f54`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python314Packages.executorch
-- python314Packages.executorch.dist
-
-  :white_check_mark: 8 packages built:
-
-- python314Packages.detectron2
-- python314Packages.detectron2.dist
-- python314Packages.hydra-core
-- python314Packages.hydra-core.dist
-- python314Packages.nocturne
-- python314Packages.nocturne.dist
-- python314Packages.sam2
-- python314Packages.sam2.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python314Packages.detectron2
-- python314Packages.detectron2.dist
-- python314Packages.hydra-core
-- python314Packages.hydra-core.dist
-- python314Packages.nocturne
-- python314Packages.nocturne.dist
-- python314Packages.sam2
-- python314Packages.sam2.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python314Packages.detectron2
-- python314Packages.detectron2.dist
-- python314Packages.hydra-core
-- python314Packages.hydra-core.dist
-- python314Packages.sam2
-- python314Packages.sam2.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python314Packages.detectron2
-- python314Packages.detectron2.dist
-- python314Packages.hydra-core
-- python314Packages.hydra-core.dist
-- python314Packages.sam2
-- python314Packages.sam2.dist
+Merged into master as cc6c6e1f2f139636802c47ac58af5e079939734b.
