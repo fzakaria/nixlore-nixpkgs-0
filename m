@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webdav: 5.10.2 -> 5.10.3
-Date: Tue, 20 Jan 2026 11:30:21 +0000
-Message-ID: <481926.patch.92f55159e93f@nixpkgs.nixlore.dev>
-In-Reply-To: <481926@nixpkgs.nixlore.dev>
-References: <481926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-verify-units-hook: init
+Date: Tue, 20 Jan 2026 11:32:15 +0000
+Message-ID: <481855.rc2707961011@nixpkgs.nixlore.dev>
+In-Reply-To: <481855.patch.8cdd050539f8@nixpkgs.nixlore.dev>
+References: <481855@nixpkgs.nixlore.dev> <481855.patch.8cdd050539f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481926/commits/92f55159e93f7478de33506a25d36d584ca05293
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481855#discussion_r2707961011
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webdav/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh b/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh
+> @@ -0,0 +1,165 @@
+> [...]
+> +
+> +set -euo pipefail
+> +
+> +# shellcheck shell=bash
+> +
+> +systemdVerifyUnitsHook() {
+> +    runHook preSystemdVerifyUnits
+> +    printf "Executing systemdVerifyUnitsPhase\n"
 
-diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
-index 8ba464c2c51e..3522a29185d9 100644
---- a/pkgs/by-name/we/webdav/package.nix
-+++ b/pkgs/by-name/we/webdav/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "webdav";
--  version = "5.10.2";
-+  version = "5.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     tag = "v${version}";
--    hash = "sha256-Z+r119dYAJO6HRKgRYtwYII4wSdWgNedZOA6n8h4udM=";
-+    hash = "sha256-HARY25aOiDKkx2kZA+tckOx+320+tWxamLzRbXQIIBE=";
-   };
- 
--  vendorHash = "sha256-BR7b59FC/UhQdgO5HcxZK8vEe4WXFCHBiKoRqNr4zNY=";
-+  vendorHash = "sha256-yshwX898P9ZXxKkHLguEPV2h9dibIVaFOYWpONHzzY4=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+echo is also a builtin
+```suggestion
+    echo "Executing systemdVerifyUnitsPhase"
+```
