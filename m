@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hujsonfmt: 0-unstable-2022-12-23 -> 0-unstable-2025-06-05
-Date: Tue, 20 Jan 2026 16:28:31 +0000
-Message-ID: <476890.merged.1768926511@nixpkgs.nixlore.dev>
-In-Reply-To: <476890@nixpkgs.nixlore.dev>
-References: <476890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.samsungtvws: 2.7.2 -> 3.0.0
+Date: Tue, 20 Jan 2026 19:27:03 +0000
+Message-ID: <476665.closed.1768937223@nixpkgs.nixlore.dev>
+In-Reply-To: <476665@nixpkgs.nixlore.dev>
+References: <476665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476890
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476665
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efae0abf108c382b79761aa7df91369d2039edea.
+Closed without merging.
