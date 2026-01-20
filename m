@@ -1,51 +1,47 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.assay: fix for python 3.14
-Date: Tue, 20 Jan 2026 23:07:08 +0000
-Message-ID: <482109.patch.ac00c3044131@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.skyfield: 1.53 -> 1.54
+Date: Tue, 20 Jan 2026 23:07:09 +0000
+Message-ID: <482109.patch.9fbaacd1ac1b@nixpkgs.nixlore.dev>
 In-Reply-To: <482109@nixpkgs.nixlore.dev>
 References: <482109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482109/commits/ac00c30441318e37c6fb3b307c88fd11e7722764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482109/commits/9fbaacd1ac1bfa9d93bef8a2985e1cff50732f06
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/assay/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/skyfield/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/assay/default.nix b/pkgs/development/python-modules/assay/default.nix
-index 468e3254a451..d4cdd4d04cf5 100644
---- a/pkgs/development/python-modules/assay/default.nix
-+++ b/pkgs/development/python-modules/assay/default.nix
-@@ -3,12 +3,13 @@
+diff --git a/pkgs/development/python-modules/skyfield/default.nix b/pkgs/development/python-modules/skyfield/default.nix
+index ad25d62fc9ba..941829ea8734 100644
+--- a/pkgs/development/python-modules/skyfield/default.nix
++++ b/pkgs/development/python-modules/skyfield/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
    buildPythonPackage,
+-  pythonOlder,
    fetchFromGitHub,
-   pythonAtLeast,
-+  setuptools,
- }:
+   setuptools,
+   certifi,
+@@ -16,14 +15,14 @@
  
- buildPythonPackage {
-   pname = "assay";
-   version = "0-unstable-2024-05-09";
--  format = "setuptools";
-+  pyproject = true;
+ buildPythonPackage rec {
+   pname = "skyfield";
+-  version = "1.53";
++  version = "1.54";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "brandon-rhodes";
-@@ -17,6 +18,13 @@ buildPythonPackage {
-     hash = "sha256-zYpLtcXZ16EJWKSCqxFkSz/G9PwIZEQGBrYiJKuqnc4=";
+     owner = "skyfielders";
+     repo = "python-skyfield";
+     rev = version;
+-    hash = "sha256-CQe+ik6HciOUaRpFp8Cx6cOlOFzeVoMVJrk7+rdcQEo=";
++    hash = "sha256-oZEmc8BVqs3eSaqrjyR/wQu1WTLv4A0a/dpEZduCXqk=";
    };
  
-+  build-system = [ setuptools ];
-+
-+  postPatch = lib.optionalString (pythonAtLeast "3.14") ''
-+    substituteInPlace assay/assertion.py \
-+      --replace-fail "op.load_assertion_error" "op.load_common_constant"
-+  '';
-+
-   pythonImportsCheck = [ "assay" ];
- 
-   meta = {
+   # Fix broken tests on "exotic" platforms.
