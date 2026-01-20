@@ -1,44 +1,21 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prefetch-npm-deps: exclude deprecated field from packument whitelist
-Date: Tue, 20 Jan 2026 08:10:48 +0000
-Message-ID: <481866.patch.e11702f1f159@nixpkgs.nixlore.dev>
-In-Reply-To: <481866@nixpkgs.nixlore.dev>
-References: <481866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] anki: fix importing file crash
+Date: Tue, 20 Jan 2026 08:11:22 +0000
+Message-ID: <481574.c3771575791@nixpkgs.nixlore.dev>
+In-Reply-To: <481574@nixpkgs.nixlore.dev>
+References: <481574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481866/commits/e11702f1f1599d7f6abb076cce8bf91e4e11c2b4
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574#issuecomment-3771575791
+X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 'deprecated' field can be modified by package maintainers at any time
-via 'npm deprecate', even for already-published versions. This causes
-hash mismatches when the npm registry adds deprecation notices to packages
-that were previously not deprecated.
+> I haven't looked into this a lot, but I do know that the `wrapGAppsHook` is only needed when a gtk file picker is used. That's a system thing not an Anki (which is a Qt app) thing, so it may not make sense to have the hook in everyone's Anki.
 
-For lockfile-based installs, the version is already resolved, so the
-deprecation hint used by npm-pick-manifest for version selection is not
-needed. The only behavioral change is that users won't see deprecation
-warnings during 'npm install', which is an acceptable tradeoff for
-reproducible builds.
+Understand the concern about purity, but this is a runtime requirement for functionality, not just a cosmetic one.
 
-This was discovered when tar@7.5.2 was deprecated upstream, breaking
-builds in downstream projects using fetcherVersion=2.
----
- pkgs/build-support/node/prefetch-npm-deps/src/main.rs | 2 --
- 1 file changed, 2 deletions(-)
+When Anki runs on a GTK-based desktop (like GNOME, which is the default for many NixOS users), Qt loads `libqgtk3` to draw the native file picker. This integration crashes the application if the `org.gtk.Settings.FileChooser` schema provided by GTK3 is missing from `XDG_DATA_DIRS`.
 
-diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
-index 53cc075bfdc0..5ab0413cdcad 100644
---- a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
-+++ b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
-@@ -65,8 +65,6 @@ const ALLOWED_VERSION_FIELDS: &[&str] = &[
-     "cpu",
-     // Lifecycle scripts
-     "scripts",
--    // Version selection hint (npm-pick-manifest)
--    "deprecated",
- ];
- 
- fn normalize_packument(
+Since NixOS does not provide global schemas, the package must explicitly provide them to the wrapper.
