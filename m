@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.135.2 -> 2.137.0
-Date: Tue, 20 Jan 2026 15:52:15 +0000
-Message-ID: <481966.merged.1768924335@nixpkgs.nixlore.dev>
-In-Reply-To: <481966@nixpkgs.nixlore.dev>
-References: <481966@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tor: Issue with unix-socket targeting onion services.
+Date: Tue, 20 Jan 2026 15:55:12 +0000
+Message-ID: <481673.c3773634497@nixpkgs.nixlore.dev>
+In-Reply-To: <481673@nixpkgs.nixlore.dev>
+References: <481673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481966
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481673#issuecomment-3773634497
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6aa806a72393412caac7e892a20f03306a0c74.
+Yes, even though `JoinsNamespaceOf=` is meant to share sockets and other IPC mechanisms, I currently cannot see any way to automatically use it because the socket needs to be created in `/tmp` to begin with.
