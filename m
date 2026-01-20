@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yggdrasil: ensure freeformType attrs are resolved
-Date: Tue, 20 Jan 2026 11:53:49 +0000
-Message-ID: <478484.r3681803690@nixpkgs.nixlore.dev>
-In-Reply-To: <478484@nixpkgs.nixlore.dev>
-References: <478484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop-bin: 7.83.0 -> 7.85.0
+Date: Tue, 20 Jan 2026 14:13:29 +0000
+Message-ID: <478313.r3682398567@nixpkgs.nixlore.dev>
+In-Reply-To: <478313@nixpkgs.nixlore.dev>
+References: <478313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478484#pullrequestreview-3681803690
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478313#pullrequestreview-3682398567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Confirmed this fixes it, thanks! One small nit removing the now-unused import of `attrs`, else this is good to go.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
