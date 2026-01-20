@@ -1,52 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python313Packages.fastcore: modernize
-Date: Tue, 20 Jan 2026 11:17:21 +0000
-Message-ID: <481922.patch.d458f3abc1a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313Packages.fastcore: 1.12.2 -> 1.12.5
+Date: Tue, 20 Jan 2026 11:17:22 +0000
+Message-ID: <481922.patch.901b12d205b2@nixpkgs.nixlore.dev>
 In-Reply-To: <481922@nixpkgs.nixlore.dev>
 References: <481922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481922/commits/d458f3abc1a9b08dbe7e29f7f6404727aa7b25c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481922/commits/901b12d205b2dd85b36e63dcbaeaf0ee9acc4818
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/fastai/fastcore/compare/1.12.2...1.12.5
+
+Changelog: https://github.com/fastai/fastcore/blob/1.12.5/CHANGELOG.md
 ---
- pkgs/development/python-modules/fastcore/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/fastcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index 814d257fa233..059ab8d4dbc3 100644
+index 059ab8d4dbc3..d28d9aa2593d 100644
 --- a/pkgs/development/python-modules/fastcore/default.nix
 +++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -6,7 +6,7 @@
-   setuptools,
- }:
+@@ -8,14 +8,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "fastcore";
-   version = "1.12.2";
+-  version = "1.12.2";
++  version = "1.12.5";
    pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "fastai";
      repo = "fastcore";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-6nEHriXEQjovcDY9jh/QkwiQc2Wdq/87Nxfa+AhrPj4=";
+     tag = finalAttrs.version;
+-    hash = "sha256-6nEHriXEQjovcDY9jh/QkwiQc2Wdq/87Nxfa+AhrPj4=";
++    hash = "sha256-LYtjUsyvLejbJkTSWC7l3Yg/YoB+pMBTlzMitbzgR1E=";
    };
  
-@@ -30,8 +30,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module for Fast AI";
-     homepage = "https://github.com/fastai/fastcore";
--    changelog = "https://github.com/fastai/fastcore/blob/${src.tag}/CHANGELOG.md";
--    license = with lib.licenses; [ asl20 ];
-+    changelog = "https://github.com/fastai/fastcore/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ setuptools ];
