@@ -1,42 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.exllamav2: init at 0.3.2; python3Packages.exllamav3: init at 0.0.20
-Date: Tue, 20 Jan 2026 09:31:06 +0000
-Message-ID: <481121.c3771889204@nixpkgs.nixlore.dev>
-In-Reply-To: <481121@nixpkgs.nixlore.dev>
-References: <481121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.ghcup: deprecate
+Date: Tue, 20 Jan 2026 09:55:57 +0000
+Message-ID: <481229.c3771992034@nixpkgs.nixlore.dev>
+In-Reply-To: <481229@nixpkgs.nixlore.dev>
+References: <481229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481121#issuecomment-3771889204
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481229#issuecomment-3771992034
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I actually think replacing `ghcup` with a `throw = "ghcup cannot be used to install the haskell tool chain on NixOS because there is no compatible bindist. Please install ghc etc. via Nix. On non-NixOS systems you can use the ghcup shell installer"`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481121 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `21a969184419071246bee24763cdf6b761165a54`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- nixpkgs-manual
-- python313Packages.exllamav2
-- python313Packages.exllamav2.dist
-- python313Packages.exllamav3
-- python313Packages.exllamav3.dist
-- python314Packages.exllamav2
-- python314Packages.exllamav2.dist
-- python314Packages.exllamav3
-- python314Packages.exllamav3.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Could be a way forward. But I am not sure, I am open to other opinions as well.
