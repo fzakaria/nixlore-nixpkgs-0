@@ -1,39 +1,50 @@
-From: "ptarjan" <ptarjan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] watchman: 2025.10.13.00 -> 2026.01.19.00
-Date: Tue, 20 Jan 2026 10:27:47 +0000
-Message-ID: <481833.c3772145905@nixpkgs.nixlore.dev>
-In-Reply-To: <481833@nixpkgs.nixlore.dev>
-References: <481833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dump_syms: 2.3.5 -> 2.3.6
+Date: Tue, 20 Jan 2026 10:28:00 +0000
+Message-ID: <481794.c3772146707@nixpkgs.nixlore.dev>
+In-Reply-To: <481794@nixpkgs.nixlore.dev>
+References: <481794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833#issuecomment-3772145905
-X-GitHub-Login: ptarjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481794#issuecomment-3772146707
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’m seeing the following on `aarch64-darwin` when building `github:NixOS/nixpkgs/pull/481833/merge#watchman`:
-> 
-> ```
-> error: builder for '/nix/store/55cv7mbzl3rxmdhz9pkr56y9vyplfp30-mvfst-2026.01.19.00.drv' failed with exit code 1;
->        last 9 log lines:
->        > Running phase: unpackPhase
->        > unpacking source archive /nix/store/swh003f1hja5n16mzmwl90cm2czhqpd8-source
->        > source root is source
->        > Running phase: patchPhase
->        > applying patch /nix/store/9ybgjw1i5im4a7gv7m8hcq5mrqadsl5q-glog-0.7.patch
->        > patching file CMakeLists.txt
->        > Hunk #1 succeeded at 54 (offset 2 lines).
->        > patching file cmake/QuicTest.cmake
->        > /nix/store/cn3gmrrjdwv3b7fz0iwvlzki416alr5m-stdenv-darwin/setup: line 269: quic/dsr/CMakeLists.txt: No such file or directory
->        For full logs, run:
->         nix log /nix/store/55cv7mbzl3rxmdhz9pkr56y9vyplfp30-mvfst-2026.01.19.00.drv
-> error: 1 dependencies of derivation '/nix/store/h42w691s3y3vc1yzscb3gvh5syhh77rh-fbthrift-2026.01.19.00.drv' failed to build
-> error: 1 dependencies of derivation '/nix/store/j8p30jv2lhsh6ql2j4py68f9ma59llbi-fb303-2026.01.19.00.drv' failed to build
-> error: 1 dependencies of derivation '/nix/store/43c7f5a6xqgkcqwql2klha9y4mn9zni8-edencommon-2026.01.19.00.drv' failed to build
-> error: 1 dependencies of derivation '/nix/store/fpyk19a9i23fbq535rlj172n1j2sndvj-watchman-2026.01.19.00.drv' failed to build
-> ```
-> 
-> I don’t think this is Darwin‐specific, as the patch in `mvfst` isn’t conditional on platform. How did you test the build here?
+## `nixpkgs-review` result
 
-sorry, I had a fix for that but didn't push it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481794`
+Commit: `65722e1ac318003f65d6006d2196e834706e160b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- adoptopenjdk-icedtea-web
+- dump_syms
+- eyewitness
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
+- firefox-esr-unwrapped (firefox-esr-140-unwrapped)
+- firefox-esr-unwrapped.debug (firefox-esr-140-unwrapped.debug)
+- firefox-esr-unwrapped.symbols (firefox-esr-140-unwrapped.symbols)
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- signal-desktop
+- sitespeed-io
+- thunderbird-140-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-140, thunderbirdPackages.thunderbird-esr)
+- thunderbird-140-unwrapped.debug (thunderbird-esr-unwrapped.debug, thunderbirdPackages.thunderbird-140.debug, thunderbirdPackages.thunderbird-esr.debug)
+- thunderbird-140-unwrapped.symbols (thunderbird-esr-unwrapped.symbols, thunderbirdPackages.thunderbird-140.symbols, thunderbirdPackages.thunderbird-esr.symbols)
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- thunderbird-unwrapped.debug (thunderbird-latest-unwrapped.debug, thunderbirdPackages.thunderbird-latest.debug, thunderbirdPackages.thunderbird.debug)
+- thunderbird-unwrapped.symbols (thunderbird-latest-unwrapped.symbols, thunderbirdPackages.thunderbird-latest.symbols, thunderbirdPackages.thunderbird.symbols)
