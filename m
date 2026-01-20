@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] signal-desktop-bin: 7.83.0 -> 7.85.0
-Date: Tue, 20 Jan 2026 14:24:34 +0000
-Message-ID: <481962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] signal-desktop-bin: 7.83.0 -> 7.85.0
+Date: Tue, 20 Jan 2026 14:24:35 +0000
+Message-ID: <481962.patch.18f6c2dfafef@nixpkgs.nixlore.dev>
+In-Reply-To: <481962@nixpkgs.nixlore.dev>
+References: <481962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481962/commits/18f6c2dfafef32be5d3aaa63a02ef76b42ddb0c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478313.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7709eaede566df817d2516d928eacdc15f849e2a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481962
-base-commit: d1f7c832fd1ee4e330218a5bb6d83cbe2dad6c81
+ pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
+index eddb873fc3d9..f1501f6c145a 100644
+--- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
++++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop.nix
+@@ -1,12 +1,12 @@
+ { callPackage, commandLineArgs }:
+ callPackage ./generic.nix { inherit commandLineArgs; } rec {
+   pname = "signal-desktop-bin";
+-  version = "7.83.0";
++  version = "7.85.0";
+ 
+   libdir = "opt/Signal";
+   bindir = libdir;
+   extractPkg = "dpkg-deb -x $downloadedFile $out";
+ 
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-DhtOOve8dloIbTi78gLHWars/Y9Fv6YkLkHHpRK7OWY=";
++  hash = "sha256-5DJho9aYNwgasZsSuChEvoDK7N1H+n3RdDh7FMw73SA=";
+ }
