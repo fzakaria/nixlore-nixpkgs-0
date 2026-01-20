@@ -1,37 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 5.0.1 -> 4.5.6
-Date: Tue, 20 Jan 2026 16:46:54 +0000
-Message-ID: <482004.patch.bfaf60fad17a@nixpkgs.nixlore.dev>
-In-Reply-To: <482004@nixpkgs.nixlore.dev>
-References: <482004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/tor: fixes
+Date: Tue, 20 Jan 2026 16:47:19 +0000
+Message-ID: <482005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482004/commits/bfaf60fad17a25241c9e5db0bc47a05b49cbaa72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482005
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+- [X] Fixes https://github.com/NixOS/nixpkgs/issues/481673
+Note that `stateDir` is also removed from `BindPaths=` because `StateDirectory=` already does that.
+- [X] Remove `builtins.storeDir` from `BindReadOnlyPaths=` to not undermine `systemd-confinement`.
+- [X] Remove custom `SystemCallErrorNumber=`, because there's not reason to change it.
 
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index 33630f2a2b26..6e24c05c49fe 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -118,12 +118,12 @@ in
- 
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "blender";
--  version = "5.0.1";
-+  version = "4.5.6";
- 
-   src = fetchzip {
-     name = "source";
-     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
--    hash = "sha256-fNnQRfGfNc7rbk8npkcYtoAqRjJc6MaV4mqtSJxd0EM=";
-+    hash = "sha256-kw0dlTX97LcrhgTG3CDBE74H5iPljM87X4zeWKLdetQ=";
-   };
- 
-   # Minimal backport of hiprt 3.x support from https://projects.blender.org/blender/blender/pulls/144889
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Ping @kevincox as reporter of https://github.com/NixOS/nixpkgs/issues/481673
+Ping @pacien as author of https://github.com/NixOS/nixpkgs/pull/440889
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482005
+base-commit: 784fec254c802e72742a96196dbb801fb09ef7f7
