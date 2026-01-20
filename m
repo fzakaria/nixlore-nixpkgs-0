@@ -1,17 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: run pytest unit tests
-Date: Tue, 20 Jan 2026 16:03:14 +0000
-Message-ID: <475943.rc2709025788@nixpkgs.nixlore.dev>
-In-Reply-To: <475943.rc2706773618@nixpkgs.nixlore.dev>
-References: <475943@nixpkgs.nixlore.dev> <475943.rc2706773618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vl-convert-python: 1.8.0 -> 1.9.0
+Date: Tue, 20 Jan 2026 17:11:50 +0000
+Message-ID: <476055.r3683311235@nixpkgs.nixlore.dev>
+In-Reply-To: <476055@nixpkgs.nixlore.dev>
+References: <476055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475943#discussion_r2709025788
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476055#pullrequestreview-3683311235
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/weblate.nix b/nixos/modules/services/web-apps/weblate.nix
+Approved.
 
-Test failures pointed me to add these missing runtime inputs. I'll add a separate commit
+https://github.com/vega/vl-convert/releases/tag/v1.9.0
+
+There's now a release available. Looks good!
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
