@@ -1,78 +1,139 @@
 From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] scrutiny-collector-zfs: init at 1.7.2
-Date: Tue, 20 Jan 2026 00:20:30 +0000
-Message-ID: <481809.patch.945010666bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/scrutiny: add zfs-collector module
+Date: Tue, 20 Jan 2026 00:20:31 +0000
+Message-ID: <481809.patch.ebb56c84be90@nixpkgs.nixlore.dev>
 In-Reply-To: <481809@nixpkgs.nixlore.dev>
 References: <481809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481809/commits/945010666bc49f7e26a57bfb5693739ee51fa422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481809/commits/ebb56c84be90544e0700ffa768a13a0a4273dbaa
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sc/scrutiny-collector-zfs/package.nix     | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/sc/scrutiny-collector-zfs/package.nix
+ .../modules/services/monitoring/scrutiny.nix  | 89 ++++++++++++++++++-
+ 1 file changed, 86 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scrutiny-collector-zfs/package.nix b/pkgs/by-name/sc/scrutiny-collector-zfs/package.nix
-new file mode 100644
-index 000000000000..7ea6d9de37ca
---- /dev/null
-+++ b/pkgs/by-name/sc/scrutiny-collector-zfs/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  zfs,
-+  lib,
-+  nix-update-script,
-+}:
+diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
+index 1c3cbd9a7a3a..7cbab78b99c4 100644
+--- a/nixos/modules/services/monitoring/scrutiny.nix
++++ b/nixos/modules/services/monitoring/scrutiny.nix
+@@ -53,7 +53,7 @@ in
+         description = ''
+           Scrutiny settings to be rendered into the configuration file.
+ 
+-          See <https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml>.
++          See <https://github.com/Starosdev/scrutiny/blob/master/example.scrutiny.yaml>.
+ 
+           Options containing secret data should be set to an attribute set
+           containing the attribute `_secret`. This attribute should be a string
+@@ -156,7 +156,7 @@ in
+           description = ''
+             Collector settings to be rendered into the collector configuration file.
+ 
+-            See <https://github.com/AnalogJ/scrutiny/blob/master/example.collector.yaml>.
++            See <https://github.com/Starosdev/scrutiny/blob/master/example.collector.yaml>.
+ 
+             Options containing secret data should be set to an attribute set
+             containing the attribute `_secret`. This attribute should be a string
+@@ -191,6 +191,63 @@ in
+           };
+         };
+       };
++      zfs-collector = {
++        enable = mkEnableOption "the Scrutiny ZFS metrics collector" // {
++          default = cfg.enable;
++          defaultText = lib.literalExpression "config.services.scrutiny.enable";
++        };
 +
-+buildGoModule (finalAttrs: {
-+  version = "1.7.2";
-+  pname = "scrutiny-collector-zfs";
++        package = mkPackageOption pkgs "scrutiny-collector-zfs" { };
 +
-+  src = fetchFromGitHub {
-+    owner = "Starosdev";
-+    repo = "scrutiny";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xoXL8yLrYyjpkxLmbFQz/pp2BauJAU82x1FcslHCPoE=";
-+  };
++        schedule = mkOption {
++          type = str;
++          default = "daily";
++          description = ''
++            How often to run the collector in systemd calendar format.
++          '';
++        };
 +
-+  subPackages = "collector/cmd/collector-zfs";
++        settings = mkOption {
++          description = ''
++            Collector settings to be rendered into the collector configuration file.
 +
-+  vendorHash = "sha256-nfL+44lKBmAcScoV0AHotSotQz4Z3kHIpePERuncM6c=";
++            See <https://github.com/Starosdev/scrutiny/blob/master/example.collector-zfs.yaml>.
 +
-+  nativeBuildInputs = [ makeWrapper ];
++            Options containing secret data should be set to an attribute set
++            containing the attribute `_secret`. This attribute should be a string
++            or structured JSON with `quote = false;`, pointing to a file that
++            contains the value the option should be set to.
++          '';
++          default = { };
++          type = submodule {
++            freeformType = settingsFormat.type;
 +
-+  env.CGO_ENABLED = 0;
++            options.host.id = mkOption {
++              type = nullOr str;
++              default = null;
++              description = "Host ID for identifying/labelling groups of disks";
++            };
 +
-+  ldflags = [ "-extldflags=-static" ];
++            options.api.endpoint = mkOption {
++              type = str;
++              default = "http://${cfg.settings.web.listen.host}:${toString cfg.settings.web.listen.port}${cfg.settings.web.listen.basepath}";
++              defaultText = literalExpression ''"http://''${config.services.scrutiny.settings.web.listen.host}:''${config.services.scrutiny.settings.web.listen.port}''${config.services.scrutiny.settings.web.listen.basepath}"'';
++              description = "Scrutiny app API endpoint for sending ZFS metrics to.";
++            };
 +
-+  tags = [ "static" ];
++            options.log.level = mkOption {
++              type = enum [
++                "DEBUG"
++                "INFO"
++                "WARNING"
++                "ERROR"
++              ];
++              default = "INFO";
++              description = "Log level for Scrutiny ZFS collector.";
++            };
++          };
++        };
++      };
+     };
+   };
+ 
+@@ -273,7 +330,33 @@ in
+         timers.scrutiny-collector.timerConfig.Persistent = true;
+       };
+     })
++    (mkIf cfg.zfs-collector.enable {
++      systemd = {
++        services.scrutiny-zfs-collector = {
++          description = "Scrutiny ZFS Collector Service";
++          enableStrictShellChecks = true;
++          after = lib.optional cfg.enable "scrutiny.service";
++          wants = lib.optional cfg.enable "scrutiny.service";
++          environment = {
++            COLLECTOR_VERSION = "1";
++            COLLECTOR_API_ENDPOINT = cfg.zfs-collector.settings.api.endpoint;
++          };
++          preStart = ''
++            ${genJqSecretsReplacementSnippet cfg.zfs-collector.settings "/run/scrutiny-zfs-collector/config.yaml"}
++          '';
++          serviceConfig = {
++            Type = "oneshot";
++            ExecStart = "${getExe cfg.zfs-collector.package} run --config /run/scrutiny-zfs-collector/config.yaml";
++            RuntimeDirectory = "scrutiny-zfs-collector";
++            RuntimeDirectoryMode = "0700";
++          };
++          startAt = cfg.zfs-collector.schedule;
++        };
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp $GOPATH/bin/collector-zfs $out/bin/scrutiny-collector-zfs
-+    wrapProgram $out/bin/scrutiny-collector-zfs \
-+      --prefix PATH : ${lib.makeBinPath [ zfs ]}
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "ZFS pool metrics collector for Scrutiny";
-+    homepage = "https://github.com/Starosdev/scrutiny";
-+    changelog = "https://github.com/Starosdev/scrutiny/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ samasaur ];
-+    mainProgram = "scrutiny-collector-zfs";
-+    platforms = lib.platforms.linux;
-+  };
-+})
++        timers.scrutiny-zfs-collector.timerConfig.Persistent = true;
++      };
++    })
+   ];
+ 
+-  meta.maintainers = [ ];
++  meta.maintainers = with lib.maintainers; [ samasaur ];
+ }
