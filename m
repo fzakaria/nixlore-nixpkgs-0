@@ -1,40 +1,25 @@
-From: "mateowoetam" <mateowoetam@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rocmPackages.rpp-opencl: is broken, fails to build.
-Date: Tue, 20 Jan 2026 16:52:51 +0000
-Message-ID: <481463.c3773929562@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 17:03:51 +0000
+Message-ID: <481463.c3773984762@nixpkgs.nixlore.dev>
 In-Reply-To: <481463@nixpkgs.nixlore.dev>
 References: <481463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481463#issuecomment-3773929562
-X-GitHub-Login: mateowoetam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481463#issuecomment-3773984762
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently I have this set up:
+Yeah it's looking in hardcoded FHS paths:
 
 ```
-  hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-      extraPackages = with pkgs; [
-        rocmPackages.clr.icd # OpenCL?
-        rocmPackages.clr
-        rocmPackages.rpp-cpu
-        #rocmPackages.rpp-opencl # currently broken
-        libva # VA-API
-      ];
-      extraPackages32 = [ ];
-    };
-    amdgpu = {
-      initrd.enable = true;
-      opencl.enable = true;
-    };
-  };
+uppressed: java.lang.UnsatisfiedLinkError: Failed to dynamically load library: /usr/lib64/libOpenCL.so.1(error = /usr/lib64/libOpenCL.so.1: cannot open shared object file: No such file or directory)
 ```
 
-and when I run the server with the C2ME mod I get this:
+No amount of adding things to hardware.graphics.extraPackages will help here, and rpp is definitely not related to your issue.
 
-[latest.log](https://github.com/user-attachments/files/24742893/latest.log)
+The launcher you're using needs OpenCL libs added to its FHS env. For example, for prismlauncher that would mean adding OpenCL libs here:
+
+https://github.com/NixOS/nixpkgs/blob/d9b0300afee27b0cf8d36f3e1568c65b20b2b03f/pkgs/by-name/pr/prismlauncher/package.nix#L78-L105
