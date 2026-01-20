@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 10.6.2 -> 10.6.3
-Date: Tue, 20 Jan 2026 21:34:59 +0000
-Message-ID: <481827.c3775055449@nixpkgs.nixlore.dev>
-In-Reply-To: <481827@nixpkgs.nixlore.dev>
-References: <481827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.4 -> 4.5.5
+Date: Tue, 20 Jan 2026 21:37:50 +0000
+Message-ID: <482021.rc2710159591@nixpkgs.nixlore.dev>
+In-Reply-To: <482021.rc2709685836@nixpkgs.nixlore.dev>
+References: <482021@nixpkgs.nixlore.dev> <482021.rc2709685836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481827#issuecomment-3775055449
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482021#discussion_r2710159591
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
+> diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+> @@ -5,14 +5,14 @@
+> [...]
+>      owner = "mastodon";
+>      repo = "mastodon";
+>      rev = "v${version}";
+> -    hash = "sha256-nA5lxp8U+UtwrfLqvQmThMIQBdkx5rSc3P0MBrMwwSU=";
+> +    hash = "sha256-3tu7HYrJ+32yIgO6zVBokPTt66zICZOBzRFAeEVidWo=";
+>      passthru = {
+>        inherit version;
+>        yarnHash = "sha256-2MOl6kHidkGU2I/cZaUmbQCiEl9SDfL/j9fT/6eNdFA=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+No need to update `yarnHash`, there have been no changes to `package.json` or `yarn.lock` since 2 months.
+https://github.com/mastodon/mastodon/compare/v4.5.4...v4.5.5
