@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: pin Guile 3.0.10
-Date: Tue, 20 Jan 2026 07:25:55 +0000
-Message-ID: <481274.merged.1768893955@nixpkgs.nixlore.dev>
-In-Reply-To: <481274@nixpkgs.nixlore.dev>
-References: <481274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chess-tui: 2.0.0 -> 2.3.0
+Date: Tue, 20 Jan 2026 08:26:49 +0000
+Message-ID: <481227.r3680938497@nixpkgs.nixlore.dev>
+In-Reply-To: <481227@nixpkgs.nixlore.dev>
+References: <481227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481274
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481227#pullrequestreview-3680938497
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4ec00435afbd49d72cb44893abb3f760114d207.
+Approved.
+
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
