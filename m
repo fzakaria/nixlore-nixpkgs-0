@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "golddranks" <golddranks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: add extraPackages parameter
-Date: Tue, 20 Jan 2026 00:46:13 +0000
-Message-ID: <479730.c3770567556@nixpkgs.nixlore.dev>
-In-Reply-To: <479730@nixpkgs.nixlore.dev>
-References: <479730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima-additional-guestagents: remove unused inputs
+Date: Tue, 20 Jan 2026 01:45:57 +0000
+Message-ID: <479581.c3770663909@nixpkgs.nixlore.dev>
+In-Reply-To: <479581@nixpkgs.nixlore.dev>
+References: <479581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479730#issuecomment-3770567556
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479581#issuecomment-3770663909
+X-GitHub-Login: golddranks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter wants to merge this PR.
+Hi, thanks for the reply.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: booxter is a maintainer of all touched packages.
+On my aarch64-darwin system, it seems to error out:
 
-:x: Pull Request could not be merged (#305350)
+```
+> nix shell github:kachick/dotfiles/cffc3e0db55b9a8a5bf39dfde598d2e4674a2e56#lima-full
+do you want to allow configuration setting 'extra-substituters' to be set to 'https://kachick-dotfiles.cachix.org' (y/N)? n
+do you want to permanently mark this value as untrusted (y/N)? n
+warning: ignoring untrusted flake configuration setting 'extra-substituters'.
+Pass '--accept-flake-config' to trust it
+do you want to allow configuration setting 'extra-trusted-public-keys' to be set to 'kachick-dotfiles.cachix.org-1:XhiP3JOkqNFGludaN+/send30shcrn1UMDeRL9XttkI=' (y/N)? n
+do you want to permanently mark this value as untrusted (y/N)? n
+warning: ignoring untrusted flake configuration setting 'extra-trusted-public-keys'.
+Pass '--accept-flake-config' to trust it
+error: flake 'github:kachick/dotfiles/cffc3e0db55b9a8a5bf39dfde598d2e4674a2e56' does not provide attribute 'packages.aarch64-darwin.lima-full', 'legacyPackages.aarch64-darwin.lima-full' or 'lima-full'
+```
