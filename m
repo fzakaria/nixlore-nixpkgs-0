@@ -1,22 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Mon, 19 Jan 2026 21:28:41 +0000
-Message-ID: <446307.c3770170050@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
+Date: Tue, 20 Jan 2026 23:31:44 +0000
+Message-ID: <446211.c3775435396@nixpkgs.nixlore.dev>
+In-Reply-To: <446211@nixpkgs.nixlore.dev>
+References: <446211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3770170050
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211#issuecomment-3775435396
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it currently stable for testing or is there still work in progress ? I'd suggest toggling the Draft PR status when it isn't ready.
-
-Two things are still under work:
-1. The `infinite recursion error` needs to be fixed, but I'm a bit clueless
-2. Cleanup:
-  - [x] remove dead code
-  - [x] clean up commits
-  - [x] Replace the `cp` with `install`
+I've updated the Turing+ bootstrap to no longer require `buildFHSEnv`, so it works on both Linux and Darwin (I've tested on both)
