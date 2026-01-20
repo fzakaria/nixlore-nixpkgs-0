@@ -1,15 +1,17 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Winboat: Unable to install docker image
-Date: Tue, 20 Jan 2026 13:33:59 +0000
-Message-ID: <481256.c3772918133@nixpkgs.nixlore.dev>
-In-Reply-To: <481256@nixpkgs.nixlore.dev>
-References: <481256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] embellish: 0.5.1 -> 0.6.0
+Date: Tue, 20 Jan 2026 13:41:01 +0000
+Message-ID: <481259.r3682252391@nixpkgs.nixlore.dev>
+In-Reply-To: <481259@nixpkgs.nixlore.dev>
+References: <481259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481256#issuecomment-3772918133
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481259#pullrequestreview-3682252391
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if your configuration is public drop a link to it, I'll try reproducing the issue once I can
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
