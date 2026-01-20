@@ -1,78 +1,297 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] electron-chromedriver_{37,38,39}: updates
-Date: Tue, 20 Jan 2026 21:02:26 +0000
-Message-ID: <482072.patch.c2093fa21538@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] electron-source.electron_{37,38,39}: updates, use yarn-berry
+Date: Tue, 20 Jan 2026 21:02:27 +0000
+Message-ID: <482072.patch.707e8a27368c@nixpkgs.nixlore.dev>
 In-Reply-To: <482072@nixpkgs.nixlore.dev>
 References: <482072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482072/commits/c2093fa2153813120116f64d0efde5aabc88fd67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482072/commits/707e8a27368cb5d18948f05d78ae28536783577d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/electron/chromedriver/info.json     | 40 +++++++++----------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ pkgs/development/tools/electron/common.nix | 53 ++++++++++++----------
+ pkgs/development/tools/electron/info.json  | 44 +++++++++---------
+ pkgs/development/tools/electron/update.py  |  6 +--
+ 3 files changed, 53 insertions(+), 50 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index af3a14d07017..3ea54074c51d 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -12,35 +12,35 @@
-     },
-     "37": {
-         "hashes": {
--            "aarch64-darwin": "30cfb8b90b0fad7cd0ef473fc03e761d28f98e1a398ff255956e3704c6da0727",
--            "aarch64-linux": "8a536ad3e2d2f0b9e99fc3085a9990f6d70c1de676d0f57219d2094ef1805ffd",
--            "armv7l-linux": "b8d774cf0188324538412201be8827d4224d658129eaf5e66f91c0448cc633f2",
-+            "aarch64-darwin": "aa9dda4d536fd98e2620eb39de689e441fe799869c29e53db5c2c4351f1b4aba",
-+            "aarch64-linux": "e7e4b0b21d8e685ef5ad32d8281025fc80cf4cb5bd9476642c26d702c8f3a59e",
-+            "armv7l-linux": "f14f0122e94d6df6f04f682c4e14d1f21608b256b5c90c34c6567e3487b904dc",
-             "headers": "0lwcdw882hjb2vhj9vvngkwq5l6nrh7d2hr9adpqdm1any4rssl5",
--            "x86_64-darwin": "9d3655a3c4a409c9d422e762a913bf6d19c5ca728ac1de5a13e6c6e98c4b263a",
--            "x86_64-linux": "2a1fcc98587a23b4022c4d921016f24126ab1071b395760a0339de5f019f9771"
-+            "x86_64-darwin": "20e0fa9b41808153dbf54c1c44d3c6f136a35295b9f7d5ee3b3f32397cbc6319",
-+            "x86_64-linux": "ced6d8721ce57a3fa10d2bc614e4d49ab031c46629ed5af03a253ce7def8b747"
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 128dc4c2cc32..cf1ff3564fdf 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -2,31 +2,34 @@
+   lib,
+   stdenv,
+   chromium,
+-  nodejs,
+-  fetchYarnDeps,
+   fetchNpmDeps,
+   fetchpatch,
+-  fixup-yarn-lock,
++
++  pkgsBuildHost,
++  gclient2nix,
++  nodejs,
+   npmHooks,
+-  yarn,
+-  libnotify,
++  yarn-berry_4,
+   unzip,
+-  pkgsBuildHost,
+-  pipewire,
+-  libsecret,
++
++  libnotify,
+   libpulseaudio,
++  libsecret,
++  pipewire,
+   speechd-minimal,
++
+   info,
+-  gclient2nix,
+ }:
+ 
+ let
+   gclientDeps = gclient2nix.importGclientDeps info.deps;
++  yarn-berry = yarn-berry_4;
+ in
+ 
+ ((chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   packageName = "electron";
+   inherit (info) version;
++
+   buildTargets = [
+     "electron:copy_node_headers"
+     "electron:electron_dist_zip"
+@@ -41,19 +44,16 @@ in
+   moveToDev = false;
+ 
+   nativeBuildInputs = base.nativeBuildInputs ++ [
++    gclient2nix.gclientUnpackHook
+     nodejs
+-    yarn
+-    fixup-yarn-lock
+-    unzip
+     npmHooks.npmConfigHook
+-    gclient2nix.gclientUnpackHook
++    yarn-berry
++    yarn-berry.yarnBerryConfigHook
++    unzip
+   ];
++
+   buildInputs = base.buildInputs ++ [ libnotify ];
+ 
+-  electronOfflineCache = fetchYarnDeps {
+-    yarnLock = gclientDeps."src/electron".path + "/yarn.lock";
+-    sha256 = info.electron_yarn_hash;
+-  };
+   npmDeps = fetchNpmDeps rec {
+     src = gclientDeps."src".path;
+     # Assume that the fetcher always unpack the source,
+@@ -61,6 +61,16 @@ in
+     sourceRoot = "${src.name}/third_party/node";
+     hash = info.chromium_npm_hash;
+   };
++
++  npmRoot = "third_party/node";
++
++  yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
++    src = gclientDeps."src/electron".path;
++    hash = info.electron_yarn_hash;
++  };
++
++  dontYarnBerryInstallDeps = true; # we'll run the hook manually
++
+   inherit gclientDeps;
+   unpackPhase = null; # prevent chromium's unpackPhase from being used
+   sourceRoot = "src";
+@@ -136,8 +146,6 @@ in
+       })
+     ];
+ 
+-  npmRoot = "third_party/node";
+-
+   postPatch = ''
+     mkdir -p third_party/jdk/current/bin
+ 
+@@ -186,15 +194,10 @@ in
+     EOF
+   ''
+   + ''
+-
+     (
+       cd electron
+-      export HOME=$TMPDIR/fake_home
+-      yarn config --offline set yarn-offline-mirror $electronOfflineCache
+-      fixup-yarn-lock yarn.lock
+-      yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
++      YARN_ENABLE_SCRIPTS=0 yarnBerryConfigHook
+     )
+-
+     (
+       cd ..
+       PATH=$PATH:${
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 7e4cd2dd554c..cf20ede8704e 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -56,10 +56,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-I8C0lT1VnNP4fSMp5LReFe8tQj/3IM1Ko6SohY187Cc=",
++                    "hash": "sha256-ssEFUO6UFZI5/a49oPbYXMhYCyHnE+HGK8H26jKN5JE=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v37.10.2"
++                    "tag": "v37.10.3"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1326,10 +1326,10 @@
+                 "fetcher": "fetchFromGitiles"
+             }
          },
+-        "electron_yarn_hash": "0hm126bl9cscs2mjb3yx2yr4b22agqp9r0c5kv25r3lvc020r9pk",
++        "electron_yarn_hash": "sha256-ouaxVsLQ+IapxTJxM7KFuLq9PSsMRhPwrWYT/opxE0I=",
+         "modules": "136",
+         "node": "22.21.1",
 -        "version": "37.10.2"
 +        "version": "37.10.3"
      },
      "38": {
-         "hashes": {
--            "aarch64-darwin": "3faa6337db37dbb0e3e11fe66a6c93087bb5db79df25d2f1296a28edad8b2958",
--            "aarch64-linux": "bf0078dd84a4af9c636ecad448f824ebc2a99da10376746d8b1b600746e84de0",
--            "armv7l-linux": "8d41e3c53f5ab9d06b36a2a456cb35604802f1246adb100490a7770bef29a165",
--            "headers": "03ml730a2gli6cmr2lnzbjw9apx2zpgviap4xzw5xa9m76jvdc8h",
--            "x86_64-darwin": "c4ff20f9b683e1907072302c0cfc38ec0c47eca75b71098d916a6a82d87ff1bb",
--            "x86_64-linux": "997ab3fd934c1ac0ab479565e1def9b2eb6fe6d8a23fd585c8d62250ef05c704"
-+            "aarch64-darwin": "6327236404c59f28ae0892d3898d240fe5e40c944019196afd1c9f03b3cc4a5a",
-+            "aarch64-linux": "1e29832d58ed5582869cee4739b442b6641a4d36bdf350e12cfbd54b9ab7f773",
-+            "armv7l-linux": "016b3f9d1f526f6943440379d431185f69ac4501d0f8acfa3b728dcc8944ab03",
-+            "headers": "1f1381qc705fv50sbm0g5f6wm8pkwqvrbhb1kvi3i9mk2910y14m",
-+            "x86_64-darwin": "4a5e11cf313bc337b1ba373643b55801869f7245ddff1287fee3dfa1d3d8c0be",
-+            "x86_64-linux": "e083831cec7c952bab51cf49ff380558195edd01678a21eb71a67eddbebf87c1"
+         "chrome": "140.0.7339.249",
+@@ -1388,10 +1388,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-1C17jQP8TFxBTHhIz+fHB83OFOykzZToPOrwzl+NN9Q=",
++                    "hash": "sha256-gSW1dI2PBGaLleuekWEI8Om/HE+V7w7QPy3wWxfN0V0=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v38.7.1"
++                    "tag": "v38.7.2"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2650,13 +2650,13 @@
+                 "fetcher": "fetchFromGitiles"
+             }
          },
+-        "electron_yarn_hash": "1knhw3blk3bl2a8nl58ik272qj2q0cpqiih5gcsds1na3bbkbn2z",
++        "electron_yarn_hash": "sha256-R5AHeNFOeH7ZXipzM9u08KG5zJhkDDTW4kGt3BYYN64=",
+         "modules": "139",
+         "node": "22.21.1",
 -        "version": "38.7.1"
 +        "version": "38.7.2"
      },
      "39": {
-         "hashes": {
--            "aarch64-darwin": "1e88807c749e69c9a1b2abef105cf30dbec4fddc365afcaa624b1e2df80fe636",
--            "aarch64-linux": "8de5ed25a12029ca999455c1cadf28341ec5e0de87a3a0c27dbb24df99f154b1",
--            "armv7l-linux": "766b16d8b1297738a0d1fa7e44d992142558f6e12820197746913385590f033e",
--            "headers": "0gaz44jv57aava01fvl35kqdl5yaf6ca7dzsx5f279qkpfyrhx2k",
--            "x86_64-darwin": "5cadee0db7684ae48a7f9f4f1310c3f6e1518b0fa88cf3efb36f58984763d43d",
--            "x86_64-linux": "f35049fe3d8dbfdb7c541b59bdca6982b571761bb8cb7fc85515ceaea9451de9"
-+            "aarch64-darwin": "3d5ef8b78ce4f35320a76a241bbc67f7a1922cedbfe338de111e5fd617677ca8",
-+            "aarch64-linux": "e0f1fa67b9f1ba8f15b2fc0aa0570e80d68261286a19862638a4f26c6966ecf2",
-+            "armv7l-linux": "8a4f46da6a51c97e3296c13aa480a7714e7bd5e8fa46876526ece89c8ae5b182",
-+            "headers": "0ywhsg295d390mgm1dd64jgzag35gib65b3ybzilsg58d4gvvp5g",
-+            "x86_64-darwin": "ed1951ecc55949c65452e1f8cd29b2348c8fd7932c2b1e11279987525b4658bc",
-+            "x86_64-linux": "44e15ac6c421e7bc7b36c55721085e5ccd4996c0770785dc78c55baaf4f73322"
+-        "chrome": "142.0.7444.175",
++        "chrome": "142.0.7444.265",
+         "chromium": {
+             "deps": {
+                 "gn": {
+@@ -2665,15 +2665,15 @@
+                     "version": "0-unstable-2025-09-18"
+                 }
+             },
+-            "version": "142.0.7444.175"
++            "version": "142.0.7444.265"
          },
+         "chromium_npm_hash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE=",
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-nRZWCvoGYS4gxoJidkKGqTMGUuFfXfhIrHc3j/xRlaI=",
++                    "hash": "sha256-VJKx61JTIGg4j/kNqtOWkYOsy0xYYZbuyoiKFVcbZgc=",
+                     "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
+-                    "tag": "142.0.7444.175",
++                    "tag": "142.0.7444.265",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -2712,10 +2712,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-Zvu8Puh7j/u84cigKtfhOjBcxIYKJAv1mmbmIFRwdNY=",
++                    "hash": "sha256-udrEpPg2LDThZDTXJ1jpkIEiDwlD7lRUJsV6HSwN0i8=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v39.2.3"
++                    "tag": "v39.3.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2745,8 +2745,8 @@
+             },
+             "src/third_party/angle": {
+                 "args": {
+-                    "hash": "sha256-PM7msE9678QFyr7qp47Bc0vTntsSCeB/cirg9ME6TZk=",
+-                    "rev": "7b27cb13556246035dfc7b308702b1b20710df47",
++                    "hash": "sha256-CCjQue8xv/t81I3ncqS6Ib3hjcs+FKCB+yvNUE+A+Dc=",
++                    "rev": "7628a2726022fc768f2464ed5060bbc97e13f77a",
+                     "url": "https://chromium.googlesource.com/angle/angle.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -3009,8 +3009,8 @@
+             },
+             "src/third_party/devtools-frontend/src": {
+                 "args": {
+-                    "hash": "sha256-qiucde85rKA7TefveIa++sOF+MzT56pe8pHUUCj9Zeo=",
+-                    "rev": "f063edc91e3610a60fb9d486ae8694f2a11fcd17",
++                    "hash": "sha256-4SIqiDQtelkjdzTSDfB5GCymh+24MoiN77NNCxTV6qU=",
++                    "rev": "747b0d1aebe33e5fc3d32677eb88315ab000eb5e",
+                     "url": "https://chromium.googlesource.com/devtools/devtools-frontend"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -3991,16 +3991,16 @@
+             },
+             "src/v8": {
+                 "args": {
+-                    "hash": "sha256-jECAfgeAgdkhbI/8BgT9TakR9Ylha2zPznjZzibPQbE=",
+-                    "rev": "baea8d627b70725fb777ebc1074f8ec4110ef6cb",
++                    "hash": "sha256-FNEyH9sT59A0SFRloRMbK1YOy/slwtAz2/+T4mlCdWs=",
++                    "rev": "8fa4e7c7469cd4d321e2241b86f684d52197a615",
+                     "url": "https://chromium.googlesource.com/v8/v8.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+             }
+         },
+-        "electron_yarn_hash": "19mpwfjb85d9kw1awiymj47h06rjk6vxqcgfajh612cgwkbz4m6f",
++        "electron_yarn_hash": "sha256-veyZGCQJO23iQk4gmFo5oLASxamiYm4tAQSUS12IGxg=",
+         "modules": "140",
+         "node": "22.21.1",
 -        "version": "39.2.3"
 +        "version": "39.3.0"
      }
  }
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+index 2ae0c2e4664d..ed97795fdbbb 100755
+--- a/pkgs/development/tools/electron/update.py
++++ b/pkgs/development/tools/electron/update.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python -p python3.pkgs.joblib python3.pkgs.click python3.pkgs.click-log nix nurl prefetch-yarn-deps prefetch-npm-deps gclient2nix
++#! nix-shell -i python -p python3.pkgs.joblib python3.pkgs.click python3.pkgs.click-log nix nurl prefetch-npm-deps yarn-berry_4.yarn-berry-fetcher nix-prefetch-git gclient2nix
+ """
+ electron updater
+ 
+@@ -115,12 +115,12 @@ def get_chromium_gn_source(chromium_tag: str) -> dict:
+ 
+ @memory.cache
+ def get_electron_yarn_hash(electron_tag: str) -> str:
+-    print(f"prefetch-yarn-deps", file=sys.stderr)
++    print(f"yarn-berry-fetcher prefetch", file=sys.stderr)
+     with tempfile.TemporaryDirectory() as tmp_dir:
+         with open(tmp_dir + "/yarn.lock", "w") as f:
+             f.write(get_electron_file(electron_tag, "yarn.lock"))
+         return (
+-            subprocess.check_output(["prefetch-yarn-deps", tmp_dir + "/yarn.lock"])
++            subprocess.check_output(["yarn-berry-fetcher", "prefetch", tmp_dir + "/yarn.lock"])
+             .decode("utf-8")
+             .strip()
+         )
