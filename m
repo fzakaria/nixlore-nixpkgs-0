@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.patchutils: fix build
-Date: Mon, 19 Jan 2026 23:33:39 +0000
-Message-ID: <479064.c3770441087@nixpkgs.nixlore.dev>
-In-Reply-To: <479064@nixpkgs.nixlore.dev>
-References: <479064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili-tui: 1.0.6 -> 1.0.9
+Date: Tue, 20 Jan 2026 01:17:15 +0000
+Message-ID: <479422.merged.1768871835@nixpkgs.nixlore.dev>
+In-Reply-To: <479422@nixpkgs.nixlore.dev>
+References: <479422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479064#issuecomment-3770441087
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479422
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for precedence: alpine shipped effectively the same patch up until they upgraded to 0.4.3: https://gitlab.alpinelinux.org/alpine/aports/-/commit/34436f6ee70c182003234bd5c8065ab9754ace80#693b4b7787c9892537c3abb9589fe33c6b7b8843
+Merged into master as 8a70f2e0c5393b5bd1cb2be87d78c9c439741c2e.
