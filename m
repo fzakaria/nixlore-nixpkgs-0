@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tartube-yt-dlp: 2.5.164 -> 2.5.231
-Date: Tue, 20 Jan 2026 19:05:26 +0000
-Message-ID: <482038.patch.d3162b170671@nixpkgs.nixlore.dev>
-In-Reply-To: <482038@nixpkgs.nixlore.dev>
-References: <482038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icdiff: fix src reproducibility
+Date: Tue, 20 Jan 2026 19:09:52 +0000
+Message-ID: <482036.c3774509861@nixpkgs.nixlore.dev>
+In-Reply-To: <482036@nixpkgs.nixlore.dev>
+References: <482036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482038/commits/d3162b170671af734e30958103e7d2f79415f635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482036#issuecomment-3774509861
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tartube/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tartube/package.nix b/pkgs/by-name/ta/tartube/package.nix
-index ef09ad9d26b3..dc03f0e92fe5 100644
---- a/pkgs/by-name/ta/tartube/package.nix
-+++ b/pkgs/by-name/ta/tartube/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tartube";
--  version = "2.5.164";
-+  version = "2.5.231";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "axcore";
-     repo = "tartube";
-     tag = "v${version}";
--    sha256 = "sha256-PPvbdxxGUYUKL+5exO5+iO5ObJgjzFejZIIDA17hvYo=";
-+    sha256 = "sha256-eeVzDvQn4uBD1lceEHq1fTEDS8cVi92z/ECY8OG4SbI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482036`
+Commit: `75decc7157e2d72d5101fcc77f246c403bf8cfc3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- icdiff (python313Packages.icdiff)
+- icdiff.dist (python313Packages.icdiff.dist)
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-fragments-symbex.dist
+- python313Packages.pytest-icdiff
+- python313Packages.pytest-icdiff.dist
+- python313Packages.symbex
+- python313Packages.symbex.dist
+- python314Packages.icdiff
+- python314Packages.icdiff.dist
+- python314Packages.llm-fragments-symbex
+- python314Packages.llm-fragments-symbex.dist
+- python314Packages.pytest-icdiff
+- python314Packages.pytest-icdiff.dist
+- python314Packages.symbex
+- python314Packages.symbex.dist
+- style50
+- style50.dist
