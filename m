@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.28.2 -> 1.28.3
-Date: Tue, 20 Jan 2026 14:24:14 +0000
-Message-ID: <481961.patch.dd3ad83c0dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <481961@nixpkgs.nixlore.dev>
-References: <481961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] signal-desktop-bin: 7.83.0 -> 7.85.0
+Date: Tue, 20 Jan 2026 14:24:34 +0000
+Message-ID: <481962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481961/commits/dd3ad83c0dc52ab63e1bfc7da630e0be0674253f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istioctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478313.
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 8c32c40add96..e180e36840d5 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.28.2";
-+  version = "1.28.3";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    hash = "sha256-T3bhFAIsdnobcTYc80jY7mtIKRjBK6OcqGR59ko6q3s=";
-+    hash = "sha256-V8yG0Dj2/KevTiG9C68SlkLzo5xkblxMYhsZOq1ucgc=";
-   };
-   vendorHash = "sha256-QcPtQV3sO+B2NtxJvOi5x5hlAI1ace4LqWO84fAovGw=";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481962
+base-commit: d1f7c832fd1ee4e330218a5bb6d83cbe2dad6c81
