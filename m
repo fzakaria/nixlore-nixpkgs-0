@@ -1,46 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slowapi: disable fewer tests
-Date: Tue, 20 Jan 2026 06:45:20 +0000
-Message-ID: <481857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.slowapi: disable fewer tests
+Date: Tue, 20 Jan 2026 06:45:21 +0000
+Message-ID: <481857.patch.a82514b182da@nixpkgs.nixlore.dev>
+In-Reply-To: <481857@nixpkgs.nixlore.dev>
+References: <481857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481857/commits/a82514b182dacc35f39661b52f00051c35a8b169
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481857
-base-commit: 80e4adbcf8992d3fd27ad4964fbb84907f9478b0
+ pkgs/development/python-modules/slowapi/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/slowapi/default.nix b/pkgs/development/python-modules/slowapi/default.nix
+index 9130e2e22f17..bf4412ff471a 100644
+--- a/pkgs/development/python-modules/slowapi/default.nix
++++ b/pkgs/development/python-modules/slowapi/default.nix
+@@ -9,7 +9,6 @@
+   httpx,
+   poetry-core,
+   pytestCheckHook,
+-  pythonAtLeast,
+   redis,
+   starlette,
+ }:
+@@ -43,14 +42,10 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # AssertionError: Regex pattern 'parameter `request` must be an instance of starlette.requests.Request' does not match 'This portal is not running'.
+-    "test_endpoint_request_param_invalid"
+-    "test_endpoint_response_param_invalid"
+     # AssertionError: assert '1740326049.9886339' == '1740326049'
+     "test_headers_no_breach"
+     "test_headers_breach"
+-  ]
+-  ++ lib.optionals (pythonAtLeast "3.10") [ "test_multiple_decorators" ];
++  ];
+ 
+   pythonImportsCheck = [ "slowapi" ];
+ 
