@@ -1,17 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-additional-guestagents: remove unused inputs
-Date: Tue, 20 Jan 2026 16:36:58 +0000
-Message-ID: <479581.c3773859031@nixpkgs.nixlore.dev>
-In-Reply-To: <479581@nixpkgs.nixlore.dev>
-References: <479581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnbd: 1.22.1 -> 1.22.5
+Date: Tue, 20 Jan 2026 16:39:21 +0000
+Message-ID: <479848.c3773870077@nixpkgs.nixlore.dev>
+In-Reply-To: <479848@nixpkgs.nixlore.dev>
+References: <479848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479581#issuecomment-3773859031
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479848#issuecomment-3773870077
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I submitted the PR to add `lima-full` in https://github.com/NixOS/nixpkgs/pull/481991. Please review it.
-
-I understand that your suggestions are feature requests or regression reports, not just refactoring. Please create an issue or a separate PR for future reports instead of discussing them here.
+[xfstests](https://hydra.nixos.org/build/318364435) currently broken, first broken build in 2025-12-30
