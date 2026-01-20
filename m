@@ -1,53 +1,22 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ruamel-yaml-string: disable on python>=3.14
-Date: Tue, 20 Jan 2026 23:09:02 +0000
-Message-ID: <482110.patch.d7f4246b25ea@nixpkgs.nixlore.dev>
-In-Reply-To: <482110@nixpkgs.nixlore.dev>
-References: <482110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zettlr: 3.4.4 -> 4.1.0
+Date: Tue, 20 Jan 2026 23:15:49 +0000
+Message-ID: <482097.c3775389340@nixpkgs.nixlore.dev>
+In-Reply-To: <482097@nixpkgs.nixlore.dev>
+References: <482097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482110/commits/d7f4246b25ea8ef7aa3b1dfe4d6cdfbd82453721
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482097#issuecomment-3775389340
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ruamel-yaml-string/default.nix      | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Would you like to maintain this? I used to use this quite a lot, but now days I just use vscode with markdown plugins as it's just easier to manage. 3.4.4 is from 2025-04-16 :skull:
 
-diff --git a/pkgs/development/python-modules/ruamel-yaml-string/default.nix b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
-index 3b5a65d0acf7..769109c74723 100644
---- a/pkgs/development/python-modules/ruamel-yaml-string/default.nix
-+++ b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
-@@ -1,18 +1,22 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonAtLeast,
-   fetchPypi,
-   setuptools,
-   ruamel-yaml,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ruamel-yaml-string";
-   version = "0.1.1";
-   pyproject = true;
- 
-+  # ImportError: cannot import name 'Str' from 'ast'
-+  disabled = pythonAtLeast "3.14";
-+
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "ruamel.yaml.string";
-     hash = "sha256-enrtzAVdRcAE04t1b1hHTr77EGhR9M5WzlhBVwl4Q1A=";
-   };
-@@ -29,4 +33,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fbeffa ];
-   };
--}
-+})
+I would also recommend putting in:
+``` nix
+passthru.updateScript = nix-update-script { };
+```
+
+so that the bot can create update MRs automatically, if you don't want to maintain it, I can do it, but I don't use zettlr anymore like I said, so I won't know if anything breaks.
