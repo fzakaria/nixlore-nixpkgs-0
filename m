@@ -1,49 +1,79 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.readability-lxml: 0.8.4 -> 0.8.4.1
-Date: Tue, 20 Jan 2026 19:47:01 +0000
-Message-ID: <482049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.readability-lxml: 0.8.4 -> 0.8.4.1
+Date: Tue, 20 Jan 2026 19:47:02 +0000
+Message-ID: <482049.patch.02d4d745ca0b@nixpkgs.nixlore.dev>
+In-Reply-To: <482049@nixpkgs.nixlore.dev>
+References: <482049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482049/commits/02d4d745ca0b3fb19c606a1408534da1b43152f9
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove obsolete postPatch (darwin-specific code removed upstream)
-- Remove disabledTests (test fixed upstream via buriy/python-readability#178)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482049
-base-commit: 309df1f2d918344aec99c75e3a226c16600ffe4e
+ .../readability-lxml/default.nix              | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/readability-lxml/default.nix b/pkgs/development/python-modules/readability-lxml/default.nix
+index 1d426588e4e1..e016767db614 100644
+--- a/pkgs/development/python-modules/readability-lxml/default.nix
++++ b/pkgs/development/python-modules/readability-lxml/default.nix
+@@ -1,8 +1,8 @@
+ {
+-  stdenv,
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  poetry-core,
+   pytestCheckHook,
+   chardet,
+   cssselect,
+@@ -13,37 +13,32 @@
+ 
+ buildPythonPackage rec {
+   pname = "readability-lxml";
+-  version = "0.8.4";
+-  format = "setuptools";
++  version = "0.8.4.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "buriy";
+     repo = "python-readability";
+-    rev = "v${version}";
+-    hash = "sha256-6A4zpe3GvHHf235Ovr2RT/cJgj7bWasn96yqy73pVgY=";
++    rev = "${version}";
++    hash = "sha256-tL0OnvCrbrpBvcy+6RJ+u/BDdra+MnVT51DSAeYxJbc=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [ "lxml" ];
++
++  dependencies = [
+     chardet
+     cssselect
+     lxml
+     lxml-html-clean
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace 'sys.platform == "darwin"' "False"
+-  '';
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     timeout-decorator
+   ];
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Test is broken on darwin. Fix in master from https://github.com/buriy/python-readability/pull/178
+-    "test_many_repeated_spaces"
+-  ];
+-
+   meta = {
+     description = "Fast python port of arc90's readability tool";
+     homepage = "https://github.com/buriy/python-readability";
