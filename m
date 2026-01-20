@@ -1,107 +1,79 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] module/stalwart: add guards against data loss
-Date: Tue, 20 Jan 2026 00:43:26 +0000
-Message-ID: <481815.patch.f80dce8801b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] stalwart: pkg metadata update
+Date: Tue, 20 Jan 2026 00:43:27 +0000
+Message-ID: <481815.patch.dbdc4b8d6ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <481815@nixpkgs.nixlore.dev>
 References: <481815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815/commits/f80dce8801b869d434693ccedd6a1122fb198f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815/commits/dbdc4b8d6ef8dbfed743c9f0a7882f37ad56febc
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* if `stateVersion` < 26.05, will fallback to previous defaults
-* add new options to configure `user:group` ownership of service
+* add `longDescription`
 * address review comments:
- https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2710218047
- https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2710223058
+ https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2706718725
+ https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2706719258
+ https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2706723133
+ https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2706724024
 ---
- nixos/modules/services/mail/stalwart.nix | 41 ++++++++++++++++++------
- 1 file changed, 31 insertions(+), 10 deletions(-)
+ nixos/tests/stalwart/stalwart.nix        | 2 +-
+ pkgs/by-name/st/stalwart/package.nix     | 5 ++++-
+ pkgs/by-name/st/stalwart/spam-filter.nix | 2 +-
+ pkgs/by-name/st/stalwart/webadmin.nix    | 2 +-
+ 4 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
-index 5d1263bd794d..72e4d35e7eb2 100644
---- a/nixos/modules/services/mail/stalwart.nix
-+++ b/nixos/modules/services/mail/stalwart.nix
-@@ -9,6 +9,7 @@ let
-   configFormat = pkgs.formats.toml { };
-   configFile = configFormat.generate "stalwart.toml" cfg.settings;
-   useLegacyStorage = lib.versionOlder config.system.stateVersion "24.11";
-+  useLegacyDefault = lib.versionOlder config.system.stateVersion "26.05";
+diff --git a/nixos/tests/stalwart/stalwart.nix b/nixos/tests/stalwart/stalwart.nix
+index 79d1e3415c20..d98d1df25008 100644
+--- a/nixos/tests/stalwart/stalwart.nix
++++ b/nixos/tests/stalwart/stalwart.nix
+@@ -1,4 +1,4 @@
+-# Rudimentary test checking that the Stalwart collaboration server can:
++# Rudimentary test checking that the Stalwart server can:
+ # - receive some message through SMTP submission, then
+ # - serve this message through IMAP.
  
-   parsePorts =
-     listeners:
-@@ -53,12 +54,28 @@ in
+diff --git a/pkgs/by-name/st/stalwart/package.nix b/pkgs/by-name/st/stalwart/package.nix
+index 84cbea33885f..65b859353f0f 100644
+--- a/pkgs/by-name/st/stalwart/package.nix
++++ b/pkgs/by-name/st/stalwart/package.nix
+@@ -189,7 +189,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
  
-     dataDir = lib.mkOption {
-       type = lib.types.path;
--      default = "/var/lib/stalwart";
-+      default = if useLegacyDefault then "/var/lib/stalwart-mail" else "/var/lib/stalwart";
-       description = ''
-         Data directory for stalwart
-       '';
-     };
+   meta = {
+-    description = "Secure, modern, and all-in-one mail & collaboration server fluent in IMAP, JMAP, SMTP, CalDAV, CardDAV, and WebDAV";
++    description = "Secure, modern, all-in-one mail and collaboration server";
++    longDescription = ''
++      Secure, scalable and fluent in every protocol (IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV).
++    '';
+     homepage = "https://github.com/stalwartlabs/stalwart";
+     changelog = "https://github.com/stalwartlabs/stalwart/blob/main/CHANGELOG.md";
+     license = [
+diff --git a/pkgs/by-name/st/stalwart/spam-filter.nix b/pkgs/by-name/st/stalwart/spam-filter.nix
+index 68f638a11aa4..af75c5b87869 100644
+--- a/pkgs/by-name/st/stalwart/spam-filter.nix
++++ b/pkgs/by-name/st/stalwart/spam-filter.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = if useLegacyDefault then "stalwart-mail" else "stalwart";
-+      description = ''
-+        User ownership of service
-+      '';
-+    };
-+
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = if useLegacyDefault then "stalwart-mail" else "stalwart";
-+      description = ''
-+        Group ownership of service
-+      '';
-+    };
-+
-     credentials = lib.mkOption {
-       description = ''
-         Credentials envs used to configure Stalwart secrets.
-@@ -147,15 +164,19 @@ in
-     # service is restarted on a potentially large number of files.
-     # That would cause unnecessary and unwanted delays.
-     users = {
--      groups.stalwart = { };
--      users.stalwart = {
--        isSystemUser = true;
--        group = "stalwart";
-+      groups = {
-+        ${cfg.group} = { };
-+      };
-+      users = {
-+        ${cfg.user} = {
-+          isSystemUser = true;
-+          group = "${cfg.group}";
-+        };
-       };
-     };
+   meta = {
+-    description = "Secure, modern, and all-in-one mail & collaboration server, Stalwart (spam-filter module)";
++    description = "Spam filter module for the Stalwart server";
+     homepage = "https://github.com/stalwartlabs/spam-filter";
+     changelog = "https://github.com/stalwartlabs/spam-filter/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = with lib.licenses; [
+diff --git a/pkgs/by-name/st/stalwart/webadmin.nix b/pkgs/by-name/st/stalwart/webadmin.nix
+index a61847f30acb..d62ee5258c28 100644
+--- a/pkgs/by-name/st/stalwart/webadmin.nix
++++ b/pkgs/by-name/st/stalwart/webadmin.nix
+@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
  
-     systemd.tmpfiles.rules = [
--      "d '${cfg.dataDir}' - stalwart stalwart - -"
-+      "d '${cfg.dataDir}' - '${cfg.user}' '${cfg.group}' - -"
-     ];
- 
-     systemd = {
-@@ -195,12 +216,12 @@ in
-           ReadWritePaths = [
-             cfg.dataDir
-           ];
--          CacheDirectory = "stalwart";
--          StateDirectory = "stalwart";
-+          CacheDirectory = if useLegacyDefault then "stalwart-mail" else "stalwart";
-+          StateDirectory = if useLegacyDefault then "stalwart-mail" else "stalwart";
- 
-           # Upstream uses "stalwart" as the username since 0.12.0
--          User = "stalwart";
--          Group = "stalwart";
-+          User = if useLegacyDefault then "stalwart-mail" else "${cfg.user}";
-+          Group = if useLegacyDefault then "stalwart-mail" else "${cfg.group}";
- 
-           # Bind standard privileged ports
-           AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+   meta = {
+-    description = "Secure, modern, and all-in-one mail & collaboration server, Stalwart (webadmin module)";
++    description = "Web administration module for the Stalwart server";
+     homepage = "https://github.com/stalwartlabs/webadmin";
+     changelog = "https://github.com/stalwartlabs/webadmin/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
