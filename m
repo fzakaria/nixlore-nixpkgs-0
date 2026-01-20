@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] discord-ptb: 0.0.169 -> 0.0.171
-Date: Tue, 20 Jan 2026 10:02:51 +0000
-Message-ID: <472344.merged.1768903371@nixpkgs.nixlore.dev>
-In-Reply-To: <472344@nixpkgs.nixlore.dev>
-References: <472344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libredirect: add some missing calls
+Date: Tue, 20 Jan 2026 18:34:46 +0000
+Message-ID: <472352.c3774367984@nixpkgs.nixlore.dev>
+In-Reply-To: <472352@nixpkgs.nixlore.dev>
+References: <472352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472344
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352#issuecomment-3774367984
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 75f42b421e8098957ca5c7e7aa3cbe4f531ffb76.
+I added test for bind & connect. (The other functions are trivial.)
