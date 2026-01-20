@@ -1,64 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.hydra-joblib-launcher: disable on python>=3.14
-Date: Tue, 20 Jan 2026 12:22:04 +0000
-Message-ID: <481936.patch.78aca25a8091@nixpkgs.nixlore.dev>
-In-Reply-To: <481936@nixpkgs.nixlore.dev>
-References: <481936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slowapi: disable fewer tests
+Date: Tue, 20 Jan 2026 12:25:49 +0000
+Message-ID: <481857.c3772637842@nixpkgs.nixlore.dev>
+In-Reply-To: <481857@nixpkgs.nixlore.dev>
+References: <481857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481936/commits/78aca25a8091c36d9e3818e9c89ad8e92d7c0f54
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481857#issuecomment-3772637842
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hydra-joblib-launcher/default.nix               | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hydra-joblib-launcher/default.nix b/pkgs/development/python-modules/hydra-joblib-launcher/default.nix
-index a110ecec96f0..33ccb24a6cd2 100644
---- a/pkgs/development/python-modules/hydra-joblib-launcher/default.nix
-+++ b/pkgs/development/python-modules/hydra-joblib-launcher/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  pythonAtLeast,
- 
-   # build-system
-   setuptools,
-@@ -14,20 +14,23 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hydra-joblib-launcher";
-   pyproject = true;
- 
-   inherit (hydra-core) version src;
- 
--  sourceRoot = "${src.name}/plugins/hydra_joblib_launcher";
-+  # _pickle.PicklingError: Could not pickle the task to send it to the workers
-+  disabled = pythonAtLeast "3.14";
-+
-+  sourceRoot = "${finalAttrs.src.name}/plugins/hydra_joblib_launcher";
- 
-   # get rid of deprecated "read_version" dependency, no longer in Nixpkgs:
-   postPatch = ''
-     substituteInPlace pyproject.toml --replace-fail ', "read-version"' ""
-     substituteInPlace setup.py  \
-       --replace-fail 'from read_version import read_version' ""  \
--      --replace-fail 'version=read_version("hydra_plugins/hydra_joblib_launcher", "__init__.py"),' 'version="${version}",'
-+      --replace-fail 'version=read_version("hydra_plugins/hydra_joblib_launcher", "__init__.py"),' 'version="${finalAttrs.version}",'
-   '';
- 
-   build-system = [
-@@ -52,4 +55,4 @@ buildPythonPackage rec {
-     homepage = "https://hydra.cc/docs/plugins/joblib_launcher";
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481857`
+Commit: `a82514b182dacc35f39661b52f00051c35a8b169`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python314Packages.gitingest
+- python314Packages.gitingest.dist
+- python314Packages.slowapi
+- python314Packages.slowapi.dist
+
+  :white_check_mark: 9 packages built:
+
+- dnsrecon
+- dnsrecon.dist
+- frigate
+- gitingest (python313Packages.gitingest)
+- gitingest.dist (python313Packages.gitingest.dist)
+- python313Packages.slowapi
+- python313Packages.slowapi.dist
+- theharvester
+- theharvester.dist
