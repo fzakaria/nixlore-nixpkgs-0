@@ -1,19 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e1s: 1.0.52 -> 1.0.53
-Date: Tue, 20 Jan 2026 15:02:25 +0000
-Message-ID: <481972.r3682645352@nixpkgs.nixlore.dev>
-In-Reply-To: <481972@nixpkgs.nixlore.dev>
-References: <481972@nixpkgs.nixlore.dev>
+Subject: Re: poetry: Cannot Build version 2.2.1
+Date: Tue, 20 Jan 2026 15:03:12 +0000
+Message-ID: <481899.closed.1768921392@nixpkgs.nixlore.dev>
+In-Reply-To: <481899@nixpkgs.nixlore.dev>
+References: <481899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481972#pullrequestreview-3682645352
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481899
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+Closed.
