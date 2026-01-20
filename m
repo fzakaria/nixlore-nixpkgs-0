@@ -1,28 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dump_syms: 2.3.5 -> 2.3.6
+Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.13.0 -> 0.14.0
 Date: Tue, 20 Jan 2026 10:40:34 +0000
-Message-ID: <481794.c3772197657@nixpkgs.nixlore.dev>
-In-Reply-To: <481794@nixpkgs.nixlore.dev>
-References: <481794@nixpkgs.nixlore.dev>
+Message-ID: <481897.c3772197641@nixpkgs.nixlore.dev>
+In-Reply-To: <481897@nixpkgs.nixlore.dev>
+References: <481897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481794#issuecomment-3772197657
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481897#issuecomment-3772197641
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: mweinelt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mweinelt is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 481897`
+Commit: `0bddd2163a358ef3d135c34b6c7cb7e3f79f3dbb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
+- vllm
+- vllm.dist
