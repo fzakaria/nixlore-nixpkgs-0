@@ -1,30 +1,22 @@
-From: "golddranks" <golddranks@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lima-additional-guestagents: remove unused inputs
-Date: Tue, 20 Jan 2026 01:45:57 +0000
-Message-ID: <479581.c3770663909@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 02:40:55 +0000
+Message-ID: <479581.c3770769028@nixpkgs.nixlore.dev>
 In-Reply-To: <479581@nixpkgs.nixlore.dev>
 References: <479581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479581#issuecomment-3770663909
-X-GitHub-Login: golddranks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479581#issuecomment-3770769028
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the reply.
+I usually use only `x86_64-linux` and `x86_64-darwin`. I added `aarch64-darwin` to a branch for now.
+Can you try again with this command?
 
-On my aarch64-darwin system, it seems to error out:
+```bash
+nix shell 'github:kachick/dotfiles/43256914ba0c2fe4af38d35edbc572c3df97e484#lima-full'
+```
 
-```
-> nix shell github:kachick/dotfiles/cffc3e0db55b9a8a5bf39dfde598d2e4674a2e56#lima-full
-do you want to allow configuration setting 'extra-substituters' to be set to 'https://kachick-dotfiles.cachix.org' (y/N)? n
-do you want to permanently mark this value as untrusted (y/N)? n
-warning: ignoring untrusted flake configuration setting 'extra-substituters'.
-Pass '--accept-flake-config' to trust it
-do you want to allow configuration setting 'extra-trusted-public-keys' to be set to 'kachick-dotfiles.cachix.org-1:XhiP3JOkqNFGludaN+/send30shcrn1UMDeRL9XttkI=' (y/N)? n
-do you want to permanently mark this value as untrusted (y/N)? n
-warning: ignoring untrusted flake configuration setting 'extra-trusted-public-keys'.
-Pass '--accept-flake-config' to trust it
-error: flake 'github:kachick/dotfiles/cffc3e0db55b9a8a5bf39dfde598d2e4674a2e56' does not provide attribute 'packages.aarch64-darwin.lima-full', 'legacyPackages.aarch64-darwin.lima-full' or 'lima-full'
-```
+It takes a few minutes to build the `lima-full` package. On the macos-26 GHA runner, it took 12 minutes.
