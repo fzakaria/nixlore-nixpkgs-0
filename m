@@ -1,111 +1,116 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/polkit: add `packages` option
-Date: Tue, 20 Jan 2026 07:27:19 +0000
-Message-ID: <481862.patch.8615daad62ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] various: move packages from `environment.systemPackages` to `security.polkit.packages`
+Date: Tue, 20 Jan 2026 07:27:20 +0000
+Message-ID: <481862.patch.0cba9669ef94@nixpkgs.nixlore.dev>
 In-Reply-To: <481862@nixpkgs.nixlore.dev>
 References: <481862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862/commits/8615daad62eab9a8f1243e7eff13e39d8008e03f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862/commits/0cba9669ef9420235d4ca9f87d0319c5aad7f01f
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/security/polkit.nix             | 51 ++++++++++++++++---
- 2 files changed, 45 insertions(+), 8 deletions(-)
+ nixos/modules/security/rtkit.nix                       | 3 +--
+ nixos/modules/services/display-managers/gdm.nix        | 4 +++-
+ nixos/modules/services/networking/sing-box.nix         | 3 +--
+ nixos/modules/services/security/timekpr.nix            | 4 +++-
+ nixos/modules/services/video/mirakurun.nix             | 4 +++-
+ nixos/modules/virtualisation/spice-usb-redirection.nix | 2 +-
+ 6 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 0f0c252654b1..8a712dde5677 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -81,6 +81,8 @@
+diff --git a/nixos/modules/security/rtkit.nix b/nixos/modules/security/rtkit.nix
+index 61e4f8666fe7..6cb7b32cfb09 100644
+--- a/nixos/modules/security/rtkit.nix
++++ b/nixos/modules/security/rtkit.nix
+@@ -39,8 +39,7 @@ in
+   config = lib.mkIf cfg.enable {
+     security.polkit.enable = true;
  
- - `security.polkit.enablePkexecWrapper` has been introduced, making the `pkexec` setuid wrapper opt-in.
+-    # To make polkit pickup rtkit policies
+-    environment.systemPackages = [ cfg.package ];
++    security.polkit.packages = [ cfg.package ];
  
-+- `security.polkit` has gotten a new option `security.polkit.packages`. This makes it impossible to write polkit rules and actions through `environment.etc."polkit-1/{actions,rules.d}/*"`. Additional rules can likely be moved to `security.extraConfig`, actions will have to be added to `security.polkit.packages` by using functions like `pkgs.writeTextDir`. See the option documentation for an example.
-+
- - Apache Kafka has dropped support for ZooKeeper mode. The `apacheKafka_3_9` and `apacheKafka_4_0` packages have been removed, as every remaining packaged version is KRaft-only. The `services.apache-kafka.zookeeper` option (previously an alias for `services.apache-kafka.settings."zookeeper.connect"`) has been removed; migrate your cluster to [KRaft](#module-services-apache-kafka-kraft) mode instead.
+     services.dbus.packages = [ cfg.package ];
  
- - When Avahi's mDNS resolver is enabled (`services.avahi.nssmdns4` or `services.avahi.nssmdns6`), only the minimal mDNS resolver is enabled by default to avoid adding a 5 second delay to every failed reverse hostname lookup (e.g., delaying ping by 5 seconds). The "full" mDNS resolver now remains disabled unless `services.avahi.nssmdnsFull` is also enabled. Users who have customized [`/etc/mdns.allow`](https://github.com/avahi/nss-mdns/tree/master#etcmdnsallow) to allow mDNS domains not ending `.local` must enable `services.avahi.nssmdnsFull` to continue to resolve such domains.
-diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-index 94237502160e..170df4083754 100644
---- a/nixos/modules/security/polkit.nix
-+++ b/nixos/modules/security/polkit.nix
-@@ -62,6 +62,28 @@ in
-       '';
+diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
+index ea912d70b0af..06feb3ff8435 100644
+--- a/nixos/modules/services/display-managers/gdm.nix
++++ b/nixos/modules/services/display-managers/gdm.nix
+@@ -276,7 +276,9 @@ in
+     ];
+     environment.systemPackages = [
+       pkgs.adwaita-icon-theme
+-      pkgs.gdm # For polkit rules
++    ];
++    security.polkit.packages = [
++      pkgs.gdm
+     ];
+ 
+     # We dont use the upstream gdm service
+diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
+index 3076d94e83b9..6d9be213f358 100644
+--- a/nixos/modules/services/networking/sing-box.nix
++++ b/nixos/modules/services/networking/sing-box.nix
+@@ -41,8 +41,7 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    # for polkit rules
+-    environment.systemPackages = [ cfg.package ];
++    security.polkit.packages = [ cfg.package ];
+     services.dbus.packages = [ cfg.package ];
+     systemd.packages = [ cfg.package ];
+ 
+diff --git a/nixos/modules/services/security/timekpr.nix b/nixos/modules/services/security/timekpr.nix
+index cbf7866ea2b9..447d4f4ab055 100644
+--- a/nixos/modules/services/security/timekpr.nix
++++ b/nixos/modules/services/security/timekpr.nix
+@@ -36,7 +36,9 @@ in
      };
  
-+    packages = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-+      default = [ ];
-+      example = lib.literalExpression ''
-+        with pkgs; [
-+          udisks
-+          rtkit
-+          (writeTextDir "share/polkit-1/rules.d/20-other.rules" '''
-+            ...
-+          ''')
-+          (writeTextDir "share/polkit-1/actions/org.example.MyService1.policy" '''
-+            ...
-+          ''')
-+        ]
-+      '';
-+      description = ''
-+        Packages containing polkit rulesets and actions to be added to the system.
-+
-+        The items should be located in {file}`@out@/share/polkit-1/` in the packages specified.
-+      '';
-+    };
-+
-     extraConfig = mkOption {
-       type = types.lines;
-       default = "";
-@@ -114,7 +136,7 @@ in
-     systemd.services.polkit = {
-       restartTriggers = [ config.system.path ];
-       reloadTriggers = [
--        config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
-+        config.environment.etc."polkit-1".source
-       ];
-       serviceConfig.ExecStart = [
-         # nuke default ExecStart
-@@ -162,16 +184,29 @@ in
-     # The polkit daemon reads action/rule files
-     environment.pathsToLink = [ "/share/polkit-1" ];
- 
-+    environment.etc."polkit-1".source = pkgs.symlinkJoin {
-+      name = "polkit-rules";
-+      paths = [
-+        cfg.packages
-+        (pkgs.linkFarm "polkitd-conf-dir" {
-+          "share/polkit-1/polkitd.conf" = iniFmt.generate "polkitd.conf" cfg.settings;
-+        })
-+      ];
-+      stripPrefix = "/share/polkit-1";
-+    };
-+
-     # PolKit rules for NixOS.
--    environment.etc."polkit-1/rules.d/10-nixos.rules".text = ''
--      polkit.addAdminRule(function(action, subject) {
--        return [${lib.concatStringsSep ", " (map (i: "\"${i}\"") cfg.adminIdentities)}];
--      });
-+    security.polkit.packages = [
-+      # TODO: validation on compilation (at least against typos)
-+      (pkgs.writeTextDir "share/polkit-1/rules.d/10-nixos.rules" ''
-+        polkit.addAdminRule(function(action, subject) {
-+          return [${lib.concatStringsSep ", " (map (i: "\"${i}\"") cfg.adminIdentities)}];
-+        });
- 
--      ${cfg.extraConfig}
--    ''; # TODO: validation on compilation (at least against typos)
-+        ${cfg.extraConfig}
-+      '')
+     environment.systemPackages = [
+-      # Add timekpr to system packages so that polkit can find it
++      cfg.package
 +    ];
++    security.polkit.packages = [
+       cfg.package
+     ];
+     services.dbus.enable = true;
+diff --git a/nixos/modules/services/video/mirakurun.nix b/nixos/modules/services/video/mirakurun.nix
+index aca5a5726a61..33025239d71b 100644
+--- a/nixos/modules/services/video/mirakurun.nix
++++ b/nixos/modules/services/video/mirakurun.nix
+@@ -134,7 +134,7 @@ in
+   };
  
--    environment.etc."polkit-1/polkitd.conf".source = iniFmt.generate "polkitd.conf" cfg.settings;
-     security.pam.services.polkit-1 = { };
+   config = mkIf cfg.enable {
+-    environment.systemPackages = [ mirakurun ] ++ optional cfg.allowSmartCardAccess polkitRule;
++    environment.systemPackages = [ mirakurun ];
+     environment.etc = {
+       "mirakurun/server.yml".source = settingsFmt.generate "server.yml" cfg.serverSettings;
+       "mirakurun/tuners.yml" = mkIf (cfg.tunerSettings != null) {
+@@ -151,6 +151,8 @@ in
+       };
+     };
  
-     security.wrappers.pkexec = {
++    security.polkit.packages = lib.mkIf cfg.allowSmartCardAccess [ polkitRule ];
++
+     networking.firewall = mkIf cfg.openFirewall {
+       allowedTCPPorts = mkIf (cfg.port != null) [ cfg.port ];
+     };
+diff --git a/nixos/modules/virtualisation/spice-usb-redirection.nix b/nixos/modules/virtualisation/spice-usb-redirection.nix
+index d6ea49be69fd..d3c32c42b063 100644
+--- a/nixos/modules/virtualisation/spice-usb-redirection.nix
++++ b/nixos/modules/virtualisation/spice-usb-redirection.nix
+@@ -18,7 +18,7 @@
+   };
+ 
+   config = lib.mkIf config.virtualisation.spiceUSBRedirection.enable {
+-    environment.systemPackages = [ pkgs.spice-gtk ]; # For polkit actions
++    security.polkit.packages = [ pkgs.spice-gtk ];
+     security.wrappers.spice-client-glib-usb-acl-helper = {
+       owner = "root";
+       group = "root";
