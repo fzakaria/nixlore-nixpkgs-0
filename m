@@ -1,123 +1,1571 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: rav1e
-Date: Tue, 20 Jan 2026 13:49:05 +0000
-Message-ID: <481951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bustedCheckHook: init
+Date: Tue, 20 Jan 2026 13:49:42 +0000
+Message-ID: <481930.c3772983738@nixpkgs.nixlore.dev>
+In-Reply-To: <481930@nixpkgs.nixlore.dev>
+References: <481930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481951
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481930#issuecomment-3772983738
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+## `nixpkgs-review` result
 
-e4bae1bd10c9c57b2cf517953ab70060a828ee6f
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Introduction
-
-Building **rav1e** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
-
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
-
-### Steps to reproduce
-
-### 1. Build the package
-
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
-
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A rav1e && nix-build '<nixpkgs>' -A rav1e --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#rav1e && nix build nixpkgs#rav1e --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A rav1e)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#rav1e)
-```
-### Diffoscope log
-
-https://reproducibility.nixos.social/diffoscope/rav1e-e4bae1bd
-```console
-│ │ ├── +++ rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.05.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.06.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.06.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.07.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.07.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.08.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.08.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.09.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.rustc_demangle-17062cb01092368a.rustc_demangle.242008fe175d7a9b-cgu.09.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.scan_fmt-6065bf0d76d5dbc4.scan_fmt.cb08e0fa34275ff9-cgu.0.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.scan_fmt-6065bf0d76d5dbc4.scan_fmt.cb08e0fa34275ff9-cgu.0.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.scan_fmt-6065bf0d76d5dbc4.scan_fmt.cb08e0fa34275ff9-cgu.1.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.scan_fmt-6065bf0d76d5dbc4.scan_fmt.cb08e0fa34275ff9-cgu.1.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.00.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.00.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.01.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.01.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.02.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.02.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.03.rcgu.o.0208e8b.rcgu.o
-│ │ ├── +++ rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.03.rcgu.o.1b97btw.rcgu.o
-│ │ │┄ Files identical despite different names
-│ │ │   --- rav1e.std-e8f892e314f30e36.std.be2ea12946219927-cgu.04.rcgu.o.0208e8b.rcgu.o
-```
-### Notify maintainers
-
-@getchoo
+Command: `nixpkgs-review pr 481930`
+Commit: `c3f904690164903223de7940837deed73bf526dd`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 2 packages marked as broken and skipped:
 
-### I assert that this issue is relevant for Nixpkgs
+- stremio
+- weechatScripts.weechat-matrix-bridge
 
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  :x: 18 packages failed to build:
 
-### Is this issue important to you?
+- d-seams
+- luajitPackages.lrexlib-gnu
+- luajitPackages.lua-cmsgpack
+- mudlet
+- python313Packages.flet-cli
+- python313Packages.flet-cli.dist
+- python313Packages.flet-desktop
+- python313Packages.flet-desktop.dist
+- python313Packages.flet-web
+- python313Packages.flet-web.dist
+- python314Packages.flet-cli
+- python314Packages.flet-cli.dist
+- python314Packages.flet-desktop
+- python314Packages.flet-desktop.dist
+- python314Packages.flet-web
+- python314Packages.flet-web.dist
+- vimPlugins.coc-sumneko-lua
+- vimPlugins.vim-clap
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1516 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- abuild
+- adl
+- alpine-make-rootfs
+- alpine-make-vm-image
+- ani-cli
+- anilibria-winmaclinux
+- anime-downloader
+- anime-downloader.dist
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- apk-tools
+- awesome
+- awesome.doc
+- bilibili-tui
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+- boatswain
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
+- calls
+- calls.devdoc
+- castero
+- castero.dist
+- celluloid
+- clapper
+- clapper-enhancers
+- clapper-unwrapped
+- clapper-unwrapped.dev
+- clapper-unwrapped.lib
+- corsix-th
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- delfin
+- dmlive
+- dra-cla
+- feishin
+- fennel-ls
+- ff2mpv
+- ff2mpv-go
+- finamp
+- finamp.debug
+- finamp.pubcache
+- fladder
+- fladder.pubcache
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- fnlfmt
+- gimp (gimpPlugins.gimp)
+- gimp-with-plugins
+- gimp-with-plugins.man
+- gimp.dev (gimpPlugins.gimp.dev)
+- gimp.devdoc (gimpPlugins.gimp.devdoc)
+- gimp.man (gimpPlugins.gimp.man)
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.resynthesizer
+- gnome-builder
+- gnome-builder.devdoc
+- gnvim
+- gonic
+- gophertube
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- harmonoid
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- interstellar
+- interstellar.debug
+- interstellar.pubcache
+- invidtui
+- ironbar
+- jellyfin-desktop
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jellyfin-tui
+- jellyflix
+- jellyflix.debug
+- jellyflix.pubcache
+- jellytui
+- jftui
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.mpvqt
+- kdePackages.mpvqt.debug
+- kdePackages.mpvqt.dev
+- kdePackages.mpvqt.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kdePackages.wallpaper-engine-plugin
+- kdePackages.wallpaper-engine-plugin.debug
+- kdePackages.wallpaper-engine-plugin.dev
+- kdePackages.wallpaper-engine-plugin.devtools
+- ki
+- ki.dist
+- kikoplay
+- klipperscreen
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+- libpeas2
+- libpeas2.dev
+- libpeas2.devdoc
+- liferea
+- linux-wallpaperengine
+- lua51Packages.alt-getopt
+- lua51Packages.ansicolors
+- lua51Packages.argparse
+- lua51Packages.basexx
+- lua51Packages.binaryheap
+- lua51Packages.bit32
+- lua51Packages.busted
+- lua51Packages.busted-htest
+- lua51Packages.bustedCheckHook
+- lua51Packages.cassowary
+- lua51Packages.cjson (lua51Packages.lua-cjson)
+- lua51Packages.cldr
+- lua51Packages.commons-nvim
+- lua51Packages.compat53
+- lua51Packages.cosmo
+- lua51Packages.coxpcall
+- lua51Packages.cqueues
+- lua51Packages.cyan
+- lua51Packages.datafile
+- lua51Packages.dkjson
+- lua51Packages.fennel
+- lua51Packages.fidget-nvim
+- lua51Packages.fifo
+- lua51Packages.fluent
+- lua51Packages.funnyfiles-nvim
+- lua51Packages.fzf-lua
+- lua51Packages.fzy
+- lua51Packages.gitsigns-nvim
+- lua51Packages.grug-far-nvim
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.http
+- lua51Packages.image-nvim
+- lua51Packages.inspect
+- lua51Packages.jsregexp
+- lua51Packages.ldbus
+- lua51Packages.ldoc
+- lua51Packages.lgi
+- lua51Packages.linenoise
+- lua51Packages.ljsyscall
+- lua51Packages.llscheck
+- lua51Packages.lmathx
+- lua51Packages.loadkit
+- lua51Packages.lpeg
+- lua51Packages.lpeg_patterns
+- lua51Packages.lpeglabel
+- lua51Packages.lrexlib-gnu
+- lua51Packages.lrexlib-oniguruma
+- lua51Packages.lrexlib-pcre
+- lua51Packages.lrexlib-posix
+- lua51Packages.lsp-progress-nvim
+- lua51Packages.lua-cmsgpack
+- lua51Packages.lua-curl
+- lua51Packages.lua-ffi-zlib
+- lua51Packages.lua-iconv
+- lua51Packages.lua-lsp
+- lua51Packages.lua-messagepack
+- lua51Packages.lua-protobuf
+- lua51Packages.lua-resty-http
+- lua51Packages.lua-resty-jwt
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-openssl
+- lua51Packages.lua-resty-session
+- lua51Packages.lua-rtoml
+- lua51Packages.lua-subprocess
+- lua51Packages.lua-term
+- lua51Packages.lua-toml
+- lua51Packages.lua-utils-nvim
+- lua51Packages.lua-yajl
+- lua51Packages.lua-zlib
+- lua51Packages.lua_cliargs
+- lua51Packages.luabitop
+- lua51Packages.luacheck
+- lua51Packages.luacov
+- lua51Packages.luadbi
+- lua51Packages.luadbi-mysql
+- lua51Packages.luadbi-postgresql
+- lua51Packages.luadbi-sqlite3
+- lua51Packages.luaepnf
+- lua51Packages.luaevent
+- lua51Packages.luaexpat
+- lua51Packages.luaffi
+- lua51Packages.luafilesystem
+- lua51Packages.lualdap
+- lua51Packages.lualine-nvim
+- lua51Packages.lualogging
+- lua51Packages.luaossl
+- lua51Packages.luaposix
+- lua51Packages.luaprompt
+- lua51Packages.luarepl
+- lua51Packages.luarocks
+- lua51Packages.luarocks-build-rust-mlua
+- lua51Packages.luarocks-build-treesitter-parser
+- lua51Packages.luarocks-build-treesitter-parser-cpp
+- lua51Packages.luarocksCheckHook
+- lua51Packages.luasec
+- lua51Packages.luasnip
+- lua51Packages.luasocket
+- lua51Packages.luasql-sqlite3
+- lua51Packages.luassert
+- lua51Packages.luasystem
+- lua51Packages.luatext
+- lua51Packages.luaunbound
+- lua51Packages.luaunit
+- lua51Packages.luautf8
+- lua51Packages.luazip
+- lua51Packages.lusc_luv
+- lua51Packages.lush-nvim
+- lua51Packages.luuid
+- lua51Packages.luv
+- lua51Packages.lyaml
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.markdown
+- lua51Packages.mediator_lua
+- lua51Packages.middleclass
+- lua51Packages.mimetypes
+- lua51Packages.mini-test
+- lua51Packages.moonscript
+- lua51Packages.mpack
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.nlua
+- lua51Packages.nui-nvim
+- lua51Packages.nvim-cmp
+- lua51Packages.nvim-nio
+- lua51Packages.nvim-web-devicons
+- lua51Packages.oil-nvim
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.penlight
+- lua51Packages.plenary-nvim
+- lua51Packages.psl
+- lua51Packages.rapidjson
+- lua51Packages.readline
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.say
+- lua51Packages.serpent
+- lua51Packages.sofa
+- lua51Packages.sqlite
+- lua51Packages.std-_debug
+- lua51Packages.std-normalize
+- lua51Packages.stdlib
+- lua51Packages.teal-language-server
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tiktoken_core
+- lua51Packages.tl
+- lua51Packages.toml-edit
+- lua51Packages.tree-sitter-http
+- lua51Packages.tree-sitter-norg
+- lua51Packages.tree-sitter-orgmode
+- lua51Packages.vstruct
+- lua51Packages.vusted
+- lua51Packages.xml2lua
+- luaPackages.alt-getopt (lua52Packages.alt-getopt)
+- luaPackages.ansicolors (lua52Packages.ansicolors)
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.basexx (lua52Packages.basexx)
+- luaPackages.binaryheap (lua52Packages.binaryheap)
+- luaPackages.bit32 (lua52Packages.bit32)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.busted-htest (lua52Packages.busted-htest)
+- luaPackages.bustedCheckHook (lua52Packages.bustedCheckHook)
+- luaPackages.cassowary (lua52Packages.cassowary)
+- luaPackages.cjson (lua52Packages.cjson, luaPackages.lua-cjson)
+- luaPackages.cldr (lua52Packages.cldr)
+- luaPackages.commons-nvim (lua52Packages.commons-nvim)
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cosmo (lua52Packages.cosmo)
+- luaPackages.coxpcall (lua52Packages.coxpcall)
+- luaPackages.cqueues (lua52Packages.cqueues)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.datafile (lua52Packages.datafile)
+- luaPackages.dkjson (lua52Packages.dkjson)
+- luaPackages.fennel (lua52Packages.fennel)
+- luaPackages.fidget-nvim (lua52Packages.fidget-nvim)
+- luaPackages.fifo (lua52Packages.fifo)
+- luaPackages.fluent (lua52Packages.fluent)
+- luaPackages.funnyfiles-nvim (lua52Packages.funnyfiles-nvim)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.gitsigns-nvim (lua52Packages.gitsigns-nvim)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- luaPackages.inspect (lua52Packages.inspect)
+- luaPackages.jsregexp (lua52Packages.jsregexp)
+- luaPackages.ldbus (lua52Packages.ldbus)
+- luaPackages.ldoc (lua52Packages.ldoc)
+- luaPackages.lgi (lua52Packages.lgi)
+- luaPackages.linenoise (lua52Packages.linenoise)
+- luaPackages.ljsyscall (lua52Packages.ljsyscall)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.lmathx (lua52Packages.lmathx)
+- luaPackages.loadkit (lua52Packages.loadkit)
+- luaPackages.lpeg (lua52Packages.lpeg)
+- luaPackages.lpeg_patterns (lua52Packages.lpeg_patterns)
+- luaPackages.lpeglabel (lua52Packages.lpeglabel)
+- luaPackages.lrexlib-gnu (lua52Packages.lrexlib-gnu)
+- luaPackages.lrexlib-oniguruma (lua52Packages.lrexlib-oniguruma)
+- luaPackages.lrexlib-pcre (lua52Packages.lrexlib-pcre)
+- luaPackages.lrexlib-posix (lua52Packages.lrexlib-posix)
+- luaPackages.lsp-progress-nvim (lua52Packages.lsp-progress-nvim)
+- luaPackages.lua-cmsgpack (lua52Packages.lua-cmsgpack)
+- luaPackages.lua-curl (lua52Packages.lua-curl)
+- luaPackages.lua-ffi-zlib (lua52Packages.lua-ffi-zlib)
+- luaPackages.lua-iconv (lua52Packages.lua-iconv)
+- luaPackages.lua-lsp (lua52Packages.lua-lsp)
+- luaPackages.lua-messagepack (lua52Packages.lua-messagepack)
+- luaPackages.lua-protobuf (lua52Packages.lua-protobuf)
+- luaPackages.lua-resty-http (lua52Packages.lua-resty-http)
+- luaPackages.lua-resty-jwt (lua52Packages.lua-resty-jwt)
+- luaPackages.lua-resty-openidc (lua52Packages.lua-resty-openidc)
+- luaPackages.lua-resty-openssl (lua52Packages.lua-resty-openssl)
+- luaPackages.lua-resty-session (lua52Packages.lua-resty-session)
+- luaPackages.lua-rtoml (lua52Packages.lua-rtoml)
+- luaPackages.lua-subprocess (lua52Packages.lua-subprocess)
+- luaPackages.lua-term (lua52Packages.lua-term)
+- luaPackages.lua-toml (lua52Packages.lua-toml)
+- luaPackages.lua-utils-nvim (lua52Packages.lua-utils-nvim)
+- luaPackages.lua-yajl (lua52Packages.lua-yajl)
+- luaPackages.lua-zlib (lua52Packages.lua-zlib)
+- luaPackages.lua_cliargs (lua52Packages.lua_cliargs)
+- luaPackages.luabitop (lua52Packages.luabitop)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luacov (lua52Packages.luacov)
+- luaPackages.luadbi (lua52Packages.luadbi)
+- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
+- luaPackages.luadbi-postgresql (lua52Packages.luadbi-postgresql)
+- luaPackages.luadbi-sqlite3 (lua52Packages.luadbi-sqlite3)
+- luaPackages.luaepnf (lua52Packages.luaepnf)
+- luaPackages.luaevent (lua52Packages.luaevent)
+- luaPackages.luaexpat (lua52Packages.luaexpat)
+- luaPackages.luaffi (lua52Packages.luaffi)
+- luaPackages.luafilesystem (lua52Packages.luafilesystem)
+- luaPackages.lualdap (lua52Packages.lualdap)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.lualogging (lua52Packages.lualogging)
+- luaPackages.luaossl (lua52Packages.luaossl)
+- luaPackages.luaposix (lua52Packages.luaposix)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.luarepl (lua52Packages.luarepl)
+- luarocks (luaPackages.luarocks)
+- luaPackages.luarocks-build-rust-mlua (lua52Packages.luarocks-build-rust-mlua)
+- luaPackages.luarocks-build-treesitter-parser (lua52Packages.luarocks-build-treesitter-parser)
+- luaPackages.luarocks-build-treesitter-parser-cpp (lua52Packages.luarocks-build-treesitter-parser-cpp)
+- luaPackages.luarocksCheckHook (lua52Packages.luarocksCheckHook)
+- luaPackages.luasec (lua52Packages.luasec)
+- luaPackages.luasnip (lua52Packages.luasnip)
+- luaPackages.luasocket (lua52Packages.luasocket)
+- luaPackages.luasql-sqlite3 (lua52Packages.luasql-sqlite3)
+- luaPackages.luassert (lua52Packages.luassert)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.luatext (lua52Packages.luatext)
+- luaPackages.luaunbound (lua52Packages.luaunbound)
+- luaPackages.luaunit (lua52Packages.luaunit)
+- luaPackages.luautf8 (lua52Packages.luautf8)
+- luaPackages.luazip (lua52Packages.luazip)
+- luaPackages.lusc_luv (lua52Packages.lusc_luv)
+- luaPackages.lush-nvim (lua52Packages.lush-nvim)
+- luaPackages.luuid (lua52Packages.luuid)
+- luaPackages.luv (lua52Packages.luv)
+- luaPackages.lyaml (lua52Packages.lyaml)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzextras (lua52Packages.lzextras)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.markdown (lua52Packages.markdown)
+- luaPackages.mediator_lua (lua52Packages.mediator_lua)
+- luaPackages.middleclass (lua52Packages.middleclass)
+- luaPackages.mimetypes (lua52Packages.mimetypes)
+- luaPackages.mini-test (lua52Packages.mini-test)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.mpack (lua52Packages.mpack)
+- luaPackages.neorg (lua52Packages.neorg)
+- luaPackages.neorg-interim-ls (lua52Packages.neorg-interim-ls)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nlua (lua52Packages.nlua)
+- luaPackages.nui-nvim (lua52Packages.nui-nvim)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.nvim-web-devicons (lua52Packages.nvim-web-devicons)
+- luaPackages.oil-nvim (lua52Packages.oil-nvim)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.papis-nvim (lua52Packages.papis-nvim)
+- luaPackages.pathlib-nvim (lua52Packages.pathlib-nvim)
+- luaPackages.penlight (lua52Packages.penlight)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.psl (lua52Packages.psl)
+- luaPackages.rapidjson (lua52Packages.rapidjson)
+- luaPackages.readline (lua52Packages.readline)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.say (lua52Packages.say)
+- luaPackages.serpent (lua52Packages.serpent)
+- luaPackages.sofa (lua52Packages.sofa)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.std-_debug (lua52Packages.std-_debug)
+- luaPackages.std-normalize (lua52Packages.std-normalize)
+- luaPackages.stdlib (lua52Packages.stdlib)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tiktoken_core (lua52Packages.tiktoken_core)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.toml-edit (lua52Packages.toml-edit)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- luaPackages.tree-sitter-norg (lua52Packages.tree-sitter-norg)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- luaPackages.vstruct (lua52Packages.vstruct)
+- luaPackages.vusted (lua52Packages.vusted)
+- luaPackages.xml2lua (lua52Packages.xml2lua)
+- lua53Packages.alt-getopt
+- lua53Packages.ansicolors
+- lua53Packages.argparse
+- lua53Packages.basexx
+- lua53Packages.binaryheap
+- lua53Packages.bit32
+- lua53Packages.busted
+- lua53Packages.busted-htest
+- lua53Packages.bustedCheckHook
+- lua53Packages.cassowary
+- lua53Packages.cjson (lua53Packages.lua-cjson)
+- lua53Packages.cldr
+- lua53Packages.commons-nvim
+- lua53Packages.compat53
+- lua53Packages.cosmo
+- lua53Packages.coxpcall
+- lua53Packages.cqueues
+- lua53Packages.cyan
+- lua53Packages.datafile
+- lua53Packages.digestif
+- lua53Packages.dkjson
+- lua53Packages.fennel
+- lua53Packages.fidget-nvim
+- lua53Packages.fifo
+- lua53Packages.fluent
+- lua53Packages.funnyfiles-nvim
+- lua53Packages.fzf-lua
+- lua53Packages.fzy
+- lua53Packages.gitsigns-nvim
+- lua53Packages.grug-far-nvim
+- lua53Packages.http
+- lua53Packages.image-nvim
+- lua53Packages.inspect
+- lua53Packages.jsregexp
+- lua53Packages.ldbus
+- lua53Packages.ldoc
+- lua53Packages.lgi
+- lua53Packages.linenoise
+- lua53Packages.llscheck
+- lua53Packages.lmathx
+- lua53Packages.lmpfrlib
+- lua53Packages.loadkit
+- lua53Packages.lpeg
+- lua53Packages.lpeg_patterns
+- lua53Packages.lpeglabel
+- lua53Packages.lrexlib-gnu
+- lua53Packages.lrexlib-oniguruma
+- lua53Packages.lrexlib-pcre
+- lua53Packages.lrexlib-posix
+- lua53Packages.lsp-progress-nvim
+- lua53Packages.lua-cmsgpack
+- lua53Packages.lua-curl
+- lua53Packages.lua-ffi-zlib
+- lua53Packages.lua-iconv
+- lua53Packages.lua-lsp
+- lua53Packages.lua-messagepack
+- lua53Packages.lua-protobuf
+- lua53Packages.lua-resty-http
+- lua53Packages.lua-resty-jwt
+- lua53Packages.lua-resty-openidc
+- lua53Packages.lua-resty-openssl
+- lua53Packages.lua-resty-session
+- lua53Packages.lua-rtoml
+- lua53Packages.lua-subprocess
+- lua53Packages.lua-term
+- lua53Packages.lua-toml
+- lua53Packages.lua-utils-nvim
+- lua53Packages.lua-yajl
+- lua53Packages.lua-zlib
+- lua53Packages.lua_cliargs
+- lua53Packages.luacheck
+- lua53Packages.luacov
+- lua53Packages.luadbi
+- lua53Packages.luadbi-mysql
+- lua53Packages.luadbi-postgresql
+- lua53Packages.luadbi-sqlite3
+- lua53Packages.luaepnf
+- lua53Packages.luaevent
+- lua53Packages.luaexpat
+- lua53Packages.luaffi
+- lua53Packages.luafilesystem
+- lua53Packages.lualdap
+- lua53Packages.lualine-nvim
+- lua53Packages.lualogging
+- lua53Packages.luaossl
+- lua53Packages.luaposix
+- lua53Packages.luaprompt
+- lua53Packages.luarepl
+- lua53Packages.luarocks
+- lua53Packages.luarocks-build-rust-mlua
+- lua53Packages.luarocks-build-treesitter-parser
+- lua53Packages.luarocks-build-treesitter-parser-cpp
+- lua53Packages.luarocksCheckHook
+- lua53Packages.luasec
+- lua53Packages.luasnip
+- lua53Packages.luasocket
+- lua53Packages.luasql-sqlite3
+- lua53Packages.luassert
+- lua53Packages.luasystem
+- lua53Packages.luatext
+- lua53Packages.luaunbound
+- lua53Packages.luaunit
+- lua53Packages.luautf8
+- lua53Packages.luazip
+- lua53Packages.lusc_luv
+- lua53Packages.lush-nvim
+- lua53Packages.luuid
+- lua53Packages.luv
+- lua53Packages.lyaml
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzextras
+- lua53Packages.lzn-auto-require
+- lua53Packages.markdown
+- lua53Packages.mediator_lua
+- lua53Packages.middleclass
+- lua53Packages.mimetypes
+- lua53Packages.mini-test
+- lua53Packages.moonscript
+- lua53Packages.mpack
+- lua53Packages.neorg
+- lua53Packages.neorg-interim-ls
+- lua53Packages.neotest
+- lua53Packages.nlua
+- lua53Packages.nui-nvim
+- lua53Packages.nvim-cmp
+- lua53Packages.nvim-web-devicons
+- lua53Packages.oil-nvim
+- lua53Packages.orgmode
+- lua53Packages.papis-nvim
+- lua53Packages.pathlib-nvim
+- lua53Packages.penlight
+- lua53Packages.plenary-nvim
+- lua53Packages.psl
+- lua53Packages.rapidjson
+- lua53Packages.readline
+- lua53Packages.rest-nvim
+- lua53Packages.say
+- lua53Packages.serpent
+- lua53Packages.sofa
+- lua53Packages.sqlite
+- lua53Packages.std-_debug
+- lua53Packages.std-normalize
+- lua53Packages.stdlib
+- lua53Packages.teal-language-server
+- lua53Packages.tiktoken_core
+- lua53Packages.tl
+- lua53Packages.toml-edit
+- lua53Packages.tree-sitter-http
+- lua53Packages.tree-sitter-norg
+- lua53Packages.tree-sitter-orgmode
+- lua53Packages.vstruct
+- lua53Packages.vusted
+- lua53Packages.xml2lua
+- lua54Packages.alt-getopt
+- lua54Packages.ansicolors
+- lua54Packages.argparse
+- lua54Packages.basexx
+- lua54Packages.binaryheap
+- lua54Packages.bit32
+- lua54Packages.busted
+- lua54Packages.busted-htest
+- lua54Packages.bustedCheckHook
+- lua54Packages.cassowary
+- lua54Packages.cjson (lua54Packages.lua-cjson)
+- lua54Packages.cldr
+- lua54Packages.commons-nvim
+- lua54Packages.compat53
+- lua54Packages.cosmo
+- lua54Packages.coxpcall
+- lua54Packages.cqueues
+- lua54Packages.cyan
+- lua54Packages.datafile
+- lua54Packages.digestif
+- lua54Packages.dkjson
+- lua54Packages.fennel
+- lua54Packages.fidget-nvim
+- lua54Packages.fifo
+- lua54Packages.fluent
+- lua54Packages.funnyfiles-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.fzy
+- lua54Packages.gitsigns-nvim
+- lua54Packages.grug-far-nvim
+- lua54Packages.http
+- lua54Packages.image-nvim
+- lua54Packages.inspect
+- lua54Packages.jsregexp
+- lua54Packages.ldbus
+- lua54Packages.linenoise
+- lua54Packages.llscheck
+- lua54Packages.lmathx
+- lua54Packages.lmpfrlib
+- lua54Packages.loadkit
+- lua54Packages.lpeg
+- lua54Packages.lpeg_patterns
+- lua54Packages.lpeglabel
+- lua54Packages.lrexlib-gnu
+- lua54Packages.lrexlib-oniguruma
+- lua54Packages.lrexlib-pcre
+- lua54Packages.lrexlib-posix
+- lua54Packages.lsp-progress-nvim
+- lua54Packages.lua-cmsgpack
+- lua54Packages.lua-curl
+- lua54Packages.lua-ffi-zlib
+- lua54Packages.lua-iconv
+- lua54Packages.lua-messagepack
+- lua54Packages.lua-protobuf
+- lua54Packages.lua-resty-http
+- lua54Packages.lua-resty-jwt
+- lua54Packages.lua-resty-openidc
+- lua54Packages.lua-resty-openssl
+- lua54Packages.lua-resty-session
+- lua54Packages.lua-rtoml
+- lua54Packages.lua-term
+- lua54Packages.lua-toml
+- lua54Packages.lua-utils-nvim
+- lua54Packages.lua-yajl
+- lua54Packages.lua_cliargs
+- lua54Packages.luacheck
+- lua54Packages.luacov
+- lua54Packages.luadbi
+- lua54Packages.luadbi-mysql
+- lua54Packages.luadbi-postgresql
+- lua54Packages.luadbi-sqlite3
+- lua54Packages.luaepnf
+- lua54Packages.luaexpat
+- lua54Packages.luafilesystem
+- lua54Packages.lualdap
+- lua54Packages.lualine-nvim
+- lua54Packages.lualogging
+- lua54Packages.luaossl
+- lua54Packages.luaprompt
+- lua54Packages.luarepl
+- lua54Packages.luarocks
+- lua54Packages.luarocks-build-rust-mlua
+- lua54Packages.luarocks-build-treesitter-parser
+- lua54Packages.luarocks-build-treesitter-parser-cpp
+- lua54Packages.luarocksCheckHook
+- lua54Packages.luasec
+- lua54Packages.luasnip
+- lua54Packages.luasocket
+- lua54Packages.luasql-sqlite3
+- lua54Packages.luassert
+- lua54Packages.luasystem
+- lua54Packages.luatext
+- lua54Packages.luaunbound
+- lua54Packages.luaunit
+- lua54Packages.luautf8
+- lua54Packages.lusc_luv
+- lua54Packages.luv
+- lua54Packages.lyaml
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzextras
+- lua54Packages.lzn-auto-require
+- lua54Packages.mediator_lua
+- lua54Packages.middleclass
+- lua54Packages.mimetypes
+- lua54Packages.mini-test
+- lua54Packages.moonscript
+- lua54Packages.mpack
+- lua54Packages.nlua
+- lua54Packages.nui-nvim
+- lua54Packages.nvim-web-devicons
+- lua54Packages.oil-nvim
+- lua54Packages.orgmode
+- lua54Packages.pathlib-nvim
+- lua54Packages.penlight
+- lua54Packages.psl
+- lua54Packages.rapidjson
+- lua54Packages.rest-nvim
+- lua54Packages.say
+- lua54Packages.serpent
+- lua54Packages.sofa
+- lua54Packages.std-_debug
+- lua54Packages.std-normalize
+- lua54Packages.stdlib
+- lua54Packages.teal-language-server
+- lua54Packages.tiktoken_core
+- lua54Packages.tl
+- lua54Packages.toml-edit
+- lua54Packages.tree-sitter-http
+- lua54Packages.tree-sitter-norg
+- lua54Packages.tree-sitter-orgmode
+- lua54Packages.vusted
+- lua54Packages.xml2lua
+- luajitPackages.alt-getopt
+- luajitPackages.ansicolors
+- luajitPackages.argparse
+- luajitPackages.basexx
+- luajitPackages.binaryheap
+- luajitPackages.bit32
+- luajitPackages.busted
+- luajitPackages.busted-htest
+- luajitPackages.bustedCheckHook
+- luajitPackages.cassowary
+- luajitPackages.cjson (luajitPackages.lua-cjson)
+- luajitPackages.cldr
+- luajitPackages.commons-nvim
+- luajitPackages.compat53
+- luajitPackages.cosmo
+- luajitPackages.coxpcall
+- luajitPackages.cqueues
+- luajitPackages.cyan
+- luajitPackages.datafile
+- luajitPackages.dkjson
+- luajitPackages.fennel
+- luajitPackages.fidget-nvim
+- luajitPackages.fifo
+- luajitPackages.fluent
+- luajitPackages.funnyfiles-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.fzy
+- luajitPackages.gitsigns-nvim
+- luajitPackages.grug-far-nvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.http
+- luajitPackages.image-nvim
+- luajitPackages.inspect
+- luajitPackages.jsregexp
+- luajitPackages.ldbus
+- luajitPackages.ldoc
+- luajitPackages.lgi
+- luajitPackages.linenoise
+- luajitPackages.ljsyscall
+- luajitPackages.llscheck
+- luajitPackages.lmathx
+- luajitPackages.loadkit
+- luajitPackages.lpeg
+- luajitPackages.lpeg_patterns
+- luajitPackages.lpeglabel
+- luajitPackages.lrexlib-oniguruma
+- luajitPackages.lrexlib-pcre
+- luajitPackages.lrexlib-posix
+- luajitPackages.lsp-progress-nvim
+- luajitPackages.lua-curl
+- luajitPackages.lua-ffi-zlib
+- luajitPackages.lua-iconv
+- luajitPackages.lua-lsp
+- luajitPackages.lua-messagepack
+- luajitPackages.lua-protobuf
+- luajitPackages.lua-resty-http
+- luajitPackages.lua-resty-jwt
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-openssl
+- luajitPackages.lua-resty-session
+- luajitPackages.lua-rtoml
+- luajitPackages.lua-subprocess
+- luajitPackages.lua-term
+- luajitPackages.lua-toml
+- luajitPackages.lua-utils-nvim
+- luajitPackages.lua-yajl
+- luajitPackages.lua-zlib
+- luajitPackages.lua_cliargs
+- luajitPackages.luabitop
+- luajitPackages.luacheck
+- luajitPackages.luacov
+- luajitPackages.luadbi
+- luajitPackages.luadbi-mysql
+- luajitPackages.luadbi-postgresql
+- luajitPackages.luadbi-sqlite3
+- luajitPackages.luaepnf
+- luajitPackages.luaevent
+- luajitPackages.luaexpat
+- luajitPackages.luafilesystem
+- luajitPackages.lualdap
+- luajitPackages.lualine-nvim
+- luajitPackages.lualogging
+- luajitPackages.luaossl
+- luajitPackages.luaposix
+- luajitPackages.luaprompt
+- luajitPackages.luarepl
+- luajitPackages.luarocks
+- luajitPackages.luarocks-build-rust-mlua
+- luajitPackages.luarocks-build-treesitter-parser
+- luajitPackages.luarocks-build-treesitter-parser-cpp
+- luajitPackages.luarocksCheckHook
+- luajitPackages.luasec
+- luajitPackages.luasnip
+- luajitPackages.luasocket
+- luajitPackages.luasql-sqlite3
+- luajitPackages.luassert
+- luajitPackages.luasystem
+- luajitPackages.luatext
+- luajitPackages.luaunbound
+- luajitPackages.luaunit
+- luajitPackages.luautf8
+- luajitPackages.luazip
+- luajitPackages.lusc_luv
+- luajitPackages.lush-nvim
+- luajitPackages.luuid
+- luajitPackages.luv
+- luajitPackages.lyaml
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.magick
+- luajitPackages.markdown
+- luajitPackages.mediator_lua
+- luajitPackages.middleclass
+- luajitPackages.mimetypes
+- luajitPackages.mini-test
+- luajitPackages.moonscript
+- luajitPackages.mpack
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.nfd
+- luajitPackages.nlua
+- luajitPackages.nui-nvim
+- luajitPackages.nvim-cmp
+- luajitPackages.nvim-nio
+- luajitPackages.nvim-web-devicons
+- luajitPackages.oil-nvim
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.penlight
+- luajitPackages.plenary-nvim
+- luajitPackages.psl
+- luajitPackages.rapidjson
+- luajitPackages.readline
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.say
+- luajitPackages.serpent
+- luajitPackages.sofa
+- luajitPackages.sqlite
+- luajitPackages.std-_debug
+- luajitPackages.std-normalize
+- luajitPackages.stdlib
+- luajitPackages.teal-language-server
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tiktoken_core
+- luajitPackages.tl
+- luajitPackages.toml-edit
+- luajitPackages.tree-sitter-http
+- luajitPackages.tree-sitter-norg
+- luajitPackages.tree-sitter-orgmode
+- luajitPackages.vstruct
+- luajitPackages.vusted
+- luajitPackages.xml2lua
+- luakit
+- lunarvim
+- mangayomi
+- mangayomi.debug
+- mangayomi.pubcache
+- memento
+- minitube
+- mnemosyne
+- mnemosyne.dist
+- mov-cli
+- mov-cli.dist
+- mpc-qt
+- mpv
+- mpv-handler
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.doc
+- mpv-unwrapped.man
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvScripts.mpv-webm
+- mpvpaper
+- musicpod
+- musicpod.debug
+- musicpod.pubcache
+- nelua
+- neovide
+- neovim-qt
+- neovim-qt-unwrapped
+- neovim-remote
+- neovim-remote.dist
+- neovim-unwrapped
+- neovim-unwrapped.debug
+- newsflash
+- nvimpager
+- olympus
+- olympus-unwrapped
+- oneanime
+- oneanime.debug
+- oneanime.pubcache
+- openrussian-cli
+- ostui
+- pantheon.elementary-code
+- panvimdoc
+- photoqt
+- piliplus
+- piliplus.debug
+- piliplus.pubcache
+- pipe-viewer
+- pipe-viewer.devdoc
+- pipeline
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- previewqt
+- prosody
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python314Packages.mpv
+- python314Packages.mpv.dist
+- qimgv
+- qtgreet
+- radiance-vj
+- radio-cli
+- radioboat
+- rehex
+- rssguard
+- rusty-path-of-building
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- somafm-cli
+- spacevim
+- spotube
+- subtitleedit
+- supersonic
+- supersonic-wayland
+- svp
+- switchfin
+- televido
+- termusic
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- tests.writers.simple.luaNoLibs
+- tic-80
+- tomato-c
+- tsukimi
+- tuba
+- vala-language-server
+- valent
+- vidcutter
+- vidcutter.dist
+- vim-startuptime
+- vimPlugins.LanguageClient-neovim
+- vimPlugins.avante-nvim
+- vimPlugins.bitbake-vim
+- vimPlugins.blink-cmp
+- vimPlugins.blink-pairs
+- vimPlugins.clangd_extensions-nvim
+- vimPlugins.cmp-async-path
+- vimPlugins.coc-basedpyright
+- vimPlugins.coc-clangd
+- vimPlugins.coc-cmake
+- vimPlugins.coc-css
+- vimPlugins.coc-diagnostic
+- vimPlugins.coc-docker
+- vimPlugins.coc-emmet
+- vimPlugins.coc-eslint
+- vimPlugins.coc-explorer
+- vimPlugins.coc-flutter
+- vimPlugins.coc-git
+- vimPlugins.coc-go
+- vimPlugins.coc-haxe
+- vimPlugins.coc-highlight
+- vimPlugins.coc-html
+- vimPlugins.coc-java
+- vimPlugins.coc-jest
+- vimPlugins.coc-json
+- vimPlugins.coc-lists
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-nginx
+- vimPlugins.coc-pairs
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-sh
+- vimPlugins.coc-smartf
+- vimPlugins.coc-snippets
+- vimPlugins.coc-solargraph
+- vimPlugins.coc-spell-checker
+- vimPlugins.coc-sqlfluff
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tabnine
+- vimPlugins.coc-texlab
+- vimPlugins.coc-toml
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-vimlsp
+- vimPlugins.coc-vimtex
+- vimPlugins.coc-wxml
+- vimPlugins.coc-yaml
+- vimPlugins.coc-yank
+- vimPlugins.codediff-nvim
+- vimPlugins.codesnap-nvim
+- vimPlugins.cord-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fff-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-wrapper
+- vimPlugins.gitlab-vim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.grug-far-nvim
+- vimPlugins.hare-vim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hurl
+- vimPlugins.image-nvim
+- vimPlugins.jsonfly-nvim
+- vimPlugins.jupyter-api-nvim
+- vimPlugins.lsp-progress-nvim
+- vimPlugins.lsp_lines-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.meson
+- vimPlugins.middleclass
+- vimPlugins.mini-test
+- vimPlugins.moveline-nvim
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.nui-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dbee
+- vimPlugins.nvim-julia-autotest
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter-legacy-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.agda (vimPlugins.nvim-treesitter-legacy-parsers.agda)
+- vimPlugins.nvim-treesitter-legacy-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.apex (vimPlugins.nvim-treesitter-legacy-parsers.apex)
+- vimPlugins.nvim-treesitter-parsers.arduino (vimPlugins.nvim-treesitter-legacy-parsers.arduino)
+- vimPlugins.nvim-treesitter-parsers.asm (vimPlugins.nvim-treesitter-legacy-parsers.asm)
+- vimPlugins.nvim-treesitter-parsers.astro (vimPlugins.nvim-treesitter-legacy-parsers.astro)
+- vimPlugins.nvim-treesitter-parsers.authzed (vimPlugins.nvim-treesitter-legacy-parsers.authzed)
+- vimPlugins.nvim-treesitter-parsers.awk (vimPlugins.nvim-treesitter-legacy-parsers.awk)
+- vimPlugins.nvim-treesitter-parsers.bash (vimPlugins.nvim-treesitter-legacy-parsers.bash)
+- vimPlugins.nvim-treesitter-parsers.bass (vimPlugins.nvim-treesitter-legacy-parsers.bass)
+- vimPlugins.nvim-treesitter-legacy-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.bibtex (vimPlugins.nvim-treesitter-legacy-parsers.bibtex)
+- vimPlugins.nvim-treesitter-parsers.bicep (vimPlugins.nvim-treesitter-legacy-parsers.bicep)
+- vimPlugins.nvim-treesitter-parsers.bitbake (vimPlugins.nvim-treesitter-legacy-parsers.bitbake)
+- vimPlugins.nvim-treesitter-legacy-parsers.blade
+- vimPlugins.nvim-treesitter-legacy-parsers.blueprint
+- vimPlugins.nvim-treesitter-parsers.bp (vimPlugins.nvim-treesitter-legacy-parsers.bp)
+- vimPlugins.nvim-treesitter-parsers.brightscript (vimPlugins.nvim-treesitter-legacy-parsers.brightscript)
+- vimPlugins.nvim-treesitter-parsers.c (vimPlugins.nvim-treesitter-legacy-parsers.c)
+- vimPlugins.nvim-treesitter-legacy-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.c_sharp (vimPlugins.nvim-treesitter-legacy-parsers.c_sharp)
+- vimPlugins.nvim-treesitter-parsers.caddy (vimPlugins.nvim-treesitter-legacy-parsers.caddy)
+- vimPlugins.nvim-treesitter-parsers.cairo (vimPlugins.nvim-treesitter-legacy-parsers.cairo)
+- vimPlugins.nvim-treesitter-parsers.capnp (vimPlugins.nvim-treesitter-legacy-parsers.capnp)
+- vimPlugins.nvim-treesitter-legacy-parsers.chatito
+- vimPlugins.nvim-treesitter-parsers.circom (vimPlugins.nvim-treesitter-legacy-parsers.circom)
+- vimPlugins.nvim-treesitter-parsers.clojure (vimPlugins.nvim-treesitter-legacy-parsers.clojure)
+- vimPlugins.nvim-treesitter-parsers.cmake (vimPlugins.nvim-treesitter-legacy-parsers.cmake)
+- vimPlugins.nvim-treesitter-legacy-parsers.comment
+- vimPlugins.nvim-treesitter-parsers.commonlisp (vimPlugins.nvim-treesitter-legacy-parsers.commonlisp)
+- vimPlugins.nvim-treesitter-parsers.cooklang (vimPlugins.nvim-treesitter-legacy-parsers.cooklang)
+- vimPlugins.nvim-treesitter-parsers.corn (vimPlugins.nvim-treesitter-legacy-parsers.corn)
+- vimPlugins.nvim-treesitter-parsers.cpon (vimPlugins.nvim-treesitter-legacy-parsers.cpon)
+- vimPlugins.nvim-treesitter-parsers.cpp (vimPlugins.nvim-treesitter-legacy-parsers.cpp)
+- vimPlugins.nvim-treesitter-parsers.css (vimPlugins.nvim-treesitter-legacy-parsers.css)
+- vimPlugins.nvim-treesitter-parsers.csv (vimPlugins.nvim-treesitter-legacy-parsers.csv)
+- vimPlugins.nvim-treesitter-parsers.cuda (vimPlugins.nvim-treesitter-legacy-parsers.cuda)
+- vimPlugins.nvim-treesitter-parsers.cue (vimPlugins.nvim-treesitter-legacy-parsers.cue)
+- vimPlugins.nvim-treesitter-parsers.cylc (vimPlugins.nvim-treesitter-legacy-parsers.cylc)
+- vimPlugins.nvim-treesitter-parsers.d (vimPlugins.nvim-treesitter-legacy-parsers.d)
+- vimPlugins.nvim-treesitter-parsers.dart (vimPlugins.nvim-treesitter-legacy-parsers.dart)
+- vimPlugins.nvim-treesitter-legacy-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.devicetree (vimPlugins.nvim-treesitter-legacy-parsers.devicetree)
+- vimPlugins.nvim-treesitter-parsers.dhall (vimPlugins.nvim-treesitter-legacy-parsers.dhall)
+- vimPlugins.nvim-treesitter-parsers.diff (vimPlugins.nvim-treesitter-legacy-parsers.diff)
+- vimPlugins.nvim-treesitter-parsers.disassembly (vimPlugins.nvim-treesitter-legacy-parsers.disassembly)
+- vimPlugins.nvim-treesitter-parsers.djot (vimPlugins.nvim-treesitter-legacy-parsers.djot)
+- vimPlugins.nvim-treesitter-parsers.dockerfile (vimPlugins.nvim-treesitter-legacy-parsers.dockerfile)
+- vimPlugins.nvim-treesitter-parsers.dot (vimPlugins.nvim-treesitter-legacy-parsers.dot)
+- vimPlugins.nvim-treesitter-parsers.doxygen (vimPlugins.nvim-treesitter-legacy-parsers.doxygen)
+- vimPlugins.nvim-treesitter-parsers.dtd (vimPlugins.nvim-treesitter-legacy-parsers.dtd)
+- vimPlugins.nvim-treesitter-parsers.earthfile (vimPlugins.nvim-treesitter-legacy-parsers.earthfile)
+- vimPlugins.nvim-treesitter-parsers.ebnf (vimPlugins.nvim-treesitter-legacy-parsers.ebnf)
+- vimPlugins.nvim-treesitter-legacy-parsers.editorconfig
+- vimPlugins.nvim-treesitter-parsers.eds (vimPlugins.nvim-treesitter-legacy-parsers.eds)
+- vimPlugins.nvim-treesitter-parsers.eex (vimPlugins.nvim-treesitter-legacy-parsers.eex)
+- vimPlugins.nvim-treesitter-parsers.elixir (vimPlugins.nvim-treesitter-legacy-parsers.elixir)
+- vimPlugins.nvim-treesitter-legacy-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.elsa (vimPlugins.nvim-treesitter-legacy-parsers.elsa)
+- vimPlugins.nvim-treesitter-parsers.elvish (vimPlugins.nvim-treesitter-legacy-parsers.elvish)
+- vimPlugins.nvim-treesitter-parsers.embedded_template (vimPlugins.nvim-treesitter-legacy-parsers.embedded_template)
+- vimPlugins.nvim-treesitter-parsers.enforce (vimPlugins.nvim-treesitter-legacy-parsers.enforce)
+- vimPlugins.nvim-treesitter-legacy-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.facility (vimPlugins.nvim-treesitter-legacy-parsers.facility)
+- vimPlugins.nvim-treesitter-parsers.faust (vimPlugins.nvim-treesitter-legacy-parsers.faust)
+- vimPlugins.nvim-treesitter-parsers.fennel (vimPlugins.nvim-treesitter-legacy-parsers.fennel)
+- vimPlugins.nvim-treesitter-parsers.fidl (vimPlugins.nvim-treesitter-legacy-parsers.fidl)
+- vimPlugins.nvim-treesitter-parsers.firrtl (vimPlugins.nvim-treesitter-legacy-parsers.firrtl)
+- vimPlugins.nvim-treesitter-parsers.fish (vimPlugins.nvim-treesitter-legacy-parsers.fish)
+- vimPlugins.nvim-treesitter-parsers.foam (vimPlugins.nvim-treesitter-legacy-parsers.foam)
+- vimPlugins.nvim-treesitter-parsers.forth (vimPlugins.nvim-treesitter-legacy-parsers.forth)
+- vimPlugins.nvim-treesitter-legacy-parsers.fortran
+- vimPlugins.nvim-treesitter-parsers.fsh (vimPlugins.nvim-treesitter-legacy-parsers.fsh)
+- vimPlugins.nvim-treesitter-parsers.fsharp (vimPlugins.nvim-treesitter-legacy-parsers.fsharp)
+- vimPlugins.nvim-treesitter-parsers.func (vimPlugins.nvim-treesitter-legacy-parsers.func)
+- vimPlugins.nvim-treesitter-legacy-parsers.fusion
+- vimPlugins.nvim-treesitter-parsers.gap (vimPlugins.nvim-treesitter-legacy-parsers.gap)
+- vimPlugins.nvim-treesitter-parsers.gaptst (vimPlugins.nvim-treesitter-legacy-parsers.gaptst)
+- vimPlugins.nvim-treesitter-legacy-parsers.gdscript
+- vimPlugins.nvim-treesitter-legacy-parsers.gdshader
+- vimPlugins.nvim-treesitter-parsers.git_config (vimPlugins.nvim-treesitter-legacy-parsers.git_config)
+- vimPlugins.nvim-treesitter-parsers.git_rebase (vimPlugins.nvim-treesitter-legacy-parsers.git_rebase)
+- vimPlugins.nvim-treesitter-parsers.gitattributes (vimPlugins.nvim-treesitter-legacy-parsers.gitattributes)
+- vimPlugins.nvim-treesitter-parsers.gitcommit (vimPlugins.nvim-treesitter-legacy-parsers.gitcommit)
+- vimPlugins.nvim-treesitter-parsers.gitignore (vimPlugins.nvim-treesitter-legacy-parsers.gitignore)
+- vimPlugins.nvim-treesitter-legacy-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glimmer (vimPlugins.nvim-treesitter-legacy-parsers.glimmer)
+- vimPlugins.nvim-treesitter-parsers.glimmer_javascript (vimPlugins.nvim-treesitter-legacy-parsers.glimmer_javascript)
+- vimPlugins.nvim-treesitter-parsers.glimmer_typescript (vimPlugins.nvim-treesitter-legacy-parsers.glimmer_typescript)
+- vimPlugins.nvim-treesitter-parsers.glsl (vimPlugins.nvim-treesitter-legacy-parsers.glsl)
+- vimPlugins.nvim-treesitter-parsers.gn (vimPlugins.nvim-treesitter-legacy-parsers.gn)
+- vimPlugins.nvim-treesitter-parsers.gnuplot (vimPlugins.nvim-treesitter-legacy-parsers.gnuplot)
+- vimPlugins.nvim-treesitter-parsers.go (vimPlugins.nvim-treesitter-legacy-parsers.go)
+- vimPlugins.nvim-treesitter-parsers.goctl (vimPlugins.nvim-treesitter-legacy-parsers.goctl)
+- vimPlugins.nvim-treesitter-parsers.godot_resource (vimPlugins.nvim-treesitter-legacy-parsers.godot_resource)
+- vimPlugins.nvim-treesitter-parsers.gomod (vimPlugins.nvim-treesitter-legacy-parsers.gomod)
+- vimPlugins.nvim-treesitter-parsers.gosum (vimPlugins.nvim-treesitter-legacy-parsers.gosum)
+- vimPlugins.nvim-treesitter-legacy-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.gowork (vimPlugins.nvim-treesitter-legacy-parsers.gowork)
+- vimPlugins.nvim-treesitter-parsers.gpg (vimPlugins.nvim-treesitter-legacy-parsers.gpg)
+- vimPlugins.nvim-treesitter-parsers.graphql (vimPlugins.nvim-treesitter-legacy-parsers.graphql)
+- vimPlugins.nvim-treesitter-parsers.gren (vimPlugins.nvim-treesitter-legacy-parsers.gren)
+- vimPlugins.nvim-treesitter-parsers.groovy (vimPlugins.nvim-treesitter-legacy-parsers.groovy)
+- vimPlugins.nvim-treesitter-parsers.groq (vimPlugins.nvim-treesitter-legacy-parsers.groq)
+- vimPlugins.nvim-treesitter-parsers.gstlaunch (vimPlugins.nvim-treesitter-legacy-parsers.gstlaunch)
+- vimPlugins.nvim-treesitter-parsers.hack (vimPlugins.nvim-treesitter-legacy-parsers.hack)
+- vimPlugins.nvim-treesitter-parsers.hare (vimPlugins.nvim-treesitter-legacy-parsers.hare)
+- vimPlugins.nvim-treesitter-parsers.haskell (vimPlugins.nvim-treesitter-legacy-parsers.haskell)
+- vimPlugins.nvim-treesitter-parsers.haskell_persistent (vimPlugins.nvim-treesitter-legacy-parsers.haskell_persistent)
+- vimPlugins.nvim-treesitter-parsers.hcl (vimPlugins.nvim-treesitter-legacy-parsers.hcl)
+- vimPlugins.nvim-treesitter-parsers.heex (vimPlugins.nvim-treesitter-legacy-parsers.heex)
+- vimPlugins.nvim-treesitter-legacy-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.hjson (vimPlugins.nvim-treesitter-legacy-parsers.hjson)
+- vimPlugins.nvim-treesitter-parsers.hlsl (vimPlugins.nvim-treesitter-legacy-parsers.hlsl)
+- vimPlugins.nvim-treesitter-parsers.hlsplaylist (vimPlugins.nvim-treesitter-legacy-parsers.hlsplaylist)
+- vimPlugins.nvim-treesitter-parsers.hocon (vimPlugins.nvim-treesitter-legacy-parsers.hocon)
+- vimPlugins.nvim-treesitter-parsers.hoon (vimPlugins.nvim-treesitter-legacy-parsers.hoon)
+- vimPlugins.nvim-treesitter-parsers.html (vimPlugins.nvim-treesitter-legacy-parsers.html)
+- vimPlugins.nvim-treesitter-parsers.htmldjango (vimPlugins.nvim-treesitter-legacy-parsers.htmldjango)
+- vimPlugins.nvim-treesitter-parsers.http (vimPlugins.nvim-treesitter-legacy-parsers.http)
+- vimPlugins.nvim-treesitter-parsers.hurl (vimPlugins.nvim-treesitter-legacy-parsers.hurl)
+- vimPlugins.nvim-treesitter-parsers.hyprlang (vimPlugins.nvim-treesitter-legacy-parsers.hyprlang)
+- vimPlugins.nvim-treesitter-legacy-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.idris (vimPlugins.nvim-treesitter-legacy-parsers.idris)
+- vimPlugins.nvim-treesitter-parsers.ini (vimPlugins.nvim-treesitter-legacy-parsers.ini)
+- vimPlugins.nvim-treesitter-legacy-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.ispc (vimPlugins.nvim-treesitter-legacy-parsers.ispc)
+- vimPlugins.nvim-treesitter-parsers.janet_simple (vimPlugins.nvim-treesitter-legacy-parsers.janet_simple)
+- vimPlugins.nvim-treesitter-parsers.java (vimPlugins.nvim-treesitter-legacy-parsers.java)
+- vimPlugins.nvim-treesitter-legacy-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.javascript (vimPlugins.nvim-treesitter-legacy-parsers.javascript)
+- vimPlugins.nvim-treesitter-parsers.jinja (vimPlugins.nvim-treesitter-legacy-parsers.jinja)
+- vimPlugins.nvim-treesitter-parsers.jinja_inline (vimPlugins.nvim-treesitter-legacy-parsers.jinja_inline)
+- vimPlugins.nvim-treesitter-parsers.jq (vimPlugins.nvim-treesitter-legacy-parsers.jq)
+- vimPlugins.nvim-treesitter-parsers.jsdoc (vimPlugins.nvim-treesitter-legacy-parsers.jsdoc)
+- vimPlugins.nvim-treesitter-parsers.json (vimPlugins.nvim-treesitter-legacy-parsers.json)
+- vimPlugins.nvim-treesitter-parsers.json5 (vimPlugins.nvim-treesitter-legacy-parsers.json5)
+- vimPlugins.nvim-treesitter-legacy-parsers.jsonc
+- vimPlugins.nvim-treesitter-parsers.jsonnet (vimPlugins.nvim-treesitter-legacy-parsers.jsonnet)
+- vimPlugins.nvim-treesitter-legacy-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.just (vimPlugins.nvim-treesitter-legacy-parsers.just)
+- vimPlugins.nvim-treesitter-parsers.kcl (vimPlugins.nvim-treesitter-legacy-parsers.kcl)
+- vimPlugins.nvim-treesitter-parsers.kconfig (vimPlugins.nvim-treesitter-legacy-parsers.kconfig)
+- vimPlugins.nvim-treesitter-parsers.kdl (vimPlugins.nvim-treesitter-legacy-parsers.kdl)
+- vimPlugins.nvim-treesitter-legacy-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.kotlin (vimPlugins.nvim-treesitter-legacy-parsers.kotlin)
+- vimPlugins.nvim-treesitter-legacy-parsers.koto
+- vimPlugins.nvim-treesitter-parsers.kusto (vimPlugins.nvim-treesitter-legacy-parsers.kusto)
+- vimPlugins.nvim-treesitter-parsers.lalrpop (vimPlugins.nvim-treesitter-legacy-parsers.lalrpop)
+- vimPlugins.nvim-treesitter-legacy-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.ledger (vimPlugins.nvim-treesitter-legacy-parsers.ledger)
+- vimPlugins.nvim-treesitter-parsers.leo (vimPlugins.nvim-treesitter-legacy-parsers.leo)
+- vimPlugins.nvim-treesitter-parsers.linkerscript (vimPlugins.nvim-treesitter-legacy-parsers.linkerscript)
+- vimPlugins.nvim-treesitter-parsers.liquid (vimPlugins.nvim-treesitter-legacy-parsers.liquid)
+- vimPlugins.nvim-treesitter-parsers.liquidsoap (vimPlugins.nvim-treesitter-legacy-parsers.liquidsoap)
+- vimPlugins.nvim-treesitter-parsers.llvm (vimPlugins.nvim-treesitter-legacy-parsers.llvm)
+- vimPlugins.nvim-treesitter-legacy-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.luadoc (vimPlugins.nvim-treesitter-legacy-parsers.luadoc)
+- vimPlugins.nvim-treesitter-parsers.luap (vimPlugins.nvim-treesitter-legacy-parsers.luap)
+- vimPlugins.nvim-treesitter-parsers.luau (vimPlugins.nvim-treesitter-legacy-parsers.luau)
+- vimPlugins.nvim-treesitter-parsers.m68k (vimPlugins.nvim-treesitter-legacy-parsers.m68k)
+- vimPlugins.nvim-treesitter-parsers.make (vimPlugins.nvim-treesitter-legacy-parsers.make)
+- vimPlugins.nvim-treesitter-parsers.markdown (vimPlugins.nvim-treesitter-legacy-parsers.markdown)
+- vimPlugins.nvim-treesitter-parsers.markdown_inline (vimPlugins.nvim-treesitter-legacy-parsers.markdown_inline)
+- vimPlugins.nvim-treesitter-legacy-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.menhir (vimPlugins.nvim-treesitter-legacy-parsers.menhir)
+- vimPlugins.nvim-treesitter-parsers.mermaid (vimPlugins.nvim-treesitter-legacy-parsers.mermaid)
+- vimPlugins.nvim-treesitter-legacy-parsers.meson
+- vimPlugins.nvim-treesitter-legacy-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.muttrc (vimPlugins.nvim-treesitter-legacy-parsers.muttrc)
+- vimPlugins.nvim-treesitter-parsers.nasm (vimPlugins.nvim-treesitter-legacy-parsers.nasm)
+- vimPlugins.nvim-treesitter-legacy-parsers.nginx
+- vimPlugins.nvim-treesitter-legacy-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nim (vimPlugins.nvim-treesitter-legacy-parsers.nim)
+- vimPlugins.nvim-treesitter-parsers.nim_format_string (vimPlugins.nvim-treesitter-legacy-parsers.nim_format_string)
+- vimPlugins.nvim-treesitter-parsers.ninja (vimPlugins.nvim-treesitter-legacy-parsers.ninja)
+- vimPlugins.nvim-treesitter-parsers.nix (vimPlugins.nvim-treesitter-legacy-parsers.nix)
+- vimPlugins.nvim-treesitter-parsers.nqc (vimPlugins.nvim-treesitter-legacy-parsers.nqc)
+- vimPlugins.nvim-treesitter-legacy-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.objc (vimPlugins.nvim-treesitter-legacy-parsers.objc)
+- vimPlugins.nvim-treesitter-parsers.objdump (vimPlugins.nvim-treesitter-legacy-parsers.objdump)
+- vimPlugins.nvim-treesitter-parsers.ocaml (vimPlugins.nvim-treesitter-legacy-parsers.ocaml)
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface (vimPlugins.nvim-treesitter-legacy-parsers.ocaml_interface)
+- vimPlugins.nvim-treesitter-parsers.ocamllex (vimPlugins.nvim-treesitter-legacy-parsers.ocamllex)
+- vimPlugins.nvim-treesitter-parsers.odin (vimPlugins.nvim-treesitter-legacy-parsers.odin)
+- vimPlugins.nvim-treesitter-legacy-parsers.pascal
+- vimPlugins.nvim-treesitter-parsers.passwd (vimPlugins.nvim-treesitter-legacy-parsers.passwd)
+- vimPlugins.nvim-treesitter-parsers.pem (vimPlugins.nvim-treesitter-legacy-parsers.pem)
+- vimPlugins.nvim-treesitter-parsers.perl (vimPlugins.nvim-treesitter-legacy-parsers.perl)
+- vimPlugins.nvim-treesitter-legacy-parsers.php
+- vimPlugins.nvim-treesitter-legacy-parsers.php_only
+- vimPlugins.nvim-treesitter-legacy-parsers.phpdoc
+- vimPlugins.nvim-treesitter-parsers.pioasm (vimPlugins.nvim-treesitter-legacy-parsers.pioasm)
+- vimPlugins.nvim-treesitter-legacy-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.po (vimPlugins.nvim-treesitter-legacy-parsers.po)
+- vimPlugins.nvim-treesitter-parsers.pod (vimPlugins.nvim-treesitter-legacy-parsers.pod)
+- vimPlugins.nvim-treesitter-parsers.poe_filter (vimPlugins.nvim-treesitter-legacy-parsers.poe_filter)
+- vimPlugins.nvim-treesitter-parsers.pony (vimPlugins.nvim-treesitter-legacy-parsers.pony)
+- vimPlugins.nvim-treesitter-legacy-parsers.powershell
+- vimPlugins.nvim-treesitter-parsers.printf (vimPlugins.nvim-treesitter-legacy-parsers.printf)
+- vimPlugins.nvim-treesitter-parsers.prisma (vimPlugins.nvim-treesitter-legacy-parsers.prisma)
+- vimPlugins.nvim-treesitter-parsers.problog (vimPlugins.nvim-treesitter-legacy-parsers.problog)
+- vimPlugins.nvim-treesitter-parsers.prolog (vimPlugins.nvim-treesitter-legacy-parsers.prolog)
+- vimPlugins.nvim-treesitter-parsers.promql (vimPlugins.nvim-treesitter-legacy-parsers.promql)
+- vimPlugins.nvim-treesitter-parsers.properties (vimPlugins.nvim-treesitter-legacy-parsers.properties)
+- vimPlugins.nvim-treesitter-parsers.proto (vimPlugins.nvim-treesitter-legacy-parsers.proto)
+- vimPlugins.nvim-treesitter-parsers.prql (vimPlugins.nvim-treesitter-legacy-parsers.prql)
+- vimPlugins.nvim-treesitter-parsers.psv (vimPlugins.nvim-treesitter-legacy-parsers.psv)
+- vimPlugins.nvim-treesitter-parsers.pug (vimPlugins.nvim-treesitter-legacy-parsers.pug)
+- vimPlugins.nvim-treesitter-parsers.puppet (vimPlugins.nvim-treesitter-legacy-parsers.puppet)
+- vimPlugins.nvim-treesitter-legacy-parsers.purescript
+- vimPlugins.nvim-treesitter-parsers.pymanifest (vimPlugins.nvim-treesitter-legacy-parsers.pymanifest)
+- vimPlugins.nvim-treesitter-legacy-parsers.python
+- vimPlugins.nvim-treesitter-parsers.ql (vimPlugins.nvim-treesitter-legacy-parsers.ql)
+- vimPlugins.nvim-treesitter-parsers.qmldir (vimPlugins.nvim-treesitter-legacy-parsers.qmldir)
+- vimPlugins.nvim-treesitter-parsers.qmljs (vimPlugins.nvim-treesitter-legacy-parsers.qmljs)
+- vimPlugins.nvim-treesitter-legacy-parsers.query
+- vimPlugins.nvim-treesitter-parsers.r (vimPlugins.nvim-treesitter-legacy-parsers.r)
+- vimPlugins.nvim-treesitter-legacy-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.ralph (vimPlugins.nvim-treesitter-legacy-parsers.ralph)
+- vimPlugins.nvim-treesitter-parsers.rasi (vimPlugins.nvim-treesitter-legacy-parsers.rasi)
+- vimPlugins.nvim-treesitter-parsers.razor (vimPlugins.nvim-treesitter-legacy-parsers.razor)
+- vimPlugins.nvim-treesitter-parsers.rbs (vimPlugins.nvim-treesitter-legacy-parsers.rbs)
+- vimPlugins.nvim-treesitter-parsers.re2c (vimPlugins.nvim-treesitter-legacy-parsers.re2c)
+- vimPlugins.nvim-treesitter-parsers.readline (vimPlugins.nvim-treesitter-legacy-parsers.readline)
+- vimPlugins.nvim-treesitter-parsers.regex (vimPlugins.nvim-treesitter-legacy-parsers.regex)
+- vimPlugins.nvim-treesitter-parsers.rego (vimPlugins.nvim-treesitter-legacy-parsers.rego)
+- vimPlugins.nvim-treesitter-parsers.requirements (vimPlugins.nvim-treesitter-legacy-parsers.requirements)
+- vimPlugins.nvim-treesitter-parsers.rescript (vimPlugins.nvim-treesitter-legacy-parsers.rescript)
+- vimPlugins.nvim-treesitter-parsers.rifleconf (vimPlugins.nvim-treesitter-legacy-parsers.rifleconf)
+- vimPlugins.nvim-treesitter-parsers.rnoweb (vimPlugins.nvim-treesitter-legacy-parsers.rnoweb)
+- vimPlugins.nvim-treesitter-parsers.robot (vimPlugins.nvim-treesitter-legacy-parsers.robot)
+- vimPlugins.nvim-treesitter-legacy-parsers.robots
+- vimPlugins.nvim-treesitter-parsers.roc (vimPlugins.nvim-treesitter-legacy-parsers.roc)
+- vimPlugins.nvim-treesitter-parsers.ron (vimPlugins.nvim-treesitter-legacy-parsers.ron)
+- vimPlugins.nvim-treesitter-parsers.rst (vimPlugins.nvim-treesitter-legacy-parsers.rst)
+- vimPlugins.nvim-treesitter-parsers.ruby (vimPlugins.nvim-treesitter-legacy-parsers.ruby)
+- vimPlugins.nvim-treesitter-parsers.runescript (vimPlugins.nvim-treesitter-legacy-parsers.runescript)
+- vimPlugins.nvim-treesitter-parsers.rust (vimPlugins.nvim-treesitter-legacy-parsers.rust)
+- vimPlugins.nvim-treesitter-parsers.scala (vimPlugins.nvim-treesitter-legacy-parsers.scala)
+- vimPlugins.nvim-treesitter-parsers.scfg (vimPlugins.nvim-treesitter-legacy-parsers.scfg)
+- vimPlugins.nvim-treesitter-legacy-parsers.scheme
+- vimPlugins.nvim-treesitter-parsers.scss (vimPlugins.nvim-treesitter-legacy-parsers.scss)
+- vimPlugins.nvim-treesitter-parsers.sflog (vimPlugins.nvim-treesitter-legacy-parsers.sflog)
+- vimPlugins.nvim-treesitter-parsers.slang (vimPlugins.nvim-treesitter-legacy-parsers.slang)
+- vimPlugins.nvim-treesitter-parsers.slim (vimPlugins.nvim-treesitter-legacy-parsers.slim)
+- vimPlugins.nvim-treesitter-legacy-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.smali (vimPlugins.nvim-treesitter-legacy-parsers.smali)
+- vimPlugins.nvim-treesitter-parsers.smithy (vimPlugins.nvim-treesitter-legacy-parsers.smithy)
+- vimPlugins.nvim-treesitter-legacy-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.snl (vimPlugins.nvim-treesitter-legacy-parsers.snl)
+- vimPlugins.nvim-treesitter-parsers.solidity (vimPlugins.nvim-treesitter-legacy-parsers.solidity)
+- vimPlugins.nvim-treesitter-parsers.soql (vimPlugins.nvim-treesitter-legacy-parsers.soql)
+- vimPlugins.nvim-treesitter-parsers.sosl (vimPlugins.nvim-treesitter-legacy-parsers.sosl)
+- vimPlugins.nvim-treesitter-parsers.sourcepawn (vimPlugins.nvim-treesitter-legacy-parsers.sourcepawn)
+- vimPlugins.nvim-treesitter-parsers.sparql (vimPlugins.nvim-treesitter-legacy-parsers.sparql)
+- vimPlugins.nvim-treesitter-parsers.sproto (vimPlugins.nvim-treesitter-legacy-parsers.sproto)
+- vimPlugins.nvim-treesitter-legacy-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.squirrel (vimPlugins.nvim-treesitter-legacy-parsers.squirrel)
+- vimPlugins.nvim-treesitter-parsers.ssh_config (vimPlugins.nvim-treesitter-legacy-parsers.ssh_config)
+- vimPlugins.nvim-treesitter-parsers.starlark (vimPlugins.nvim-treesitter-legacy-parsers.starlark)
+- vimPlugins.nvim-treesitter-legacy-parsers.strace
+- vimPlugins.nvim-treesitter-parsers.styled (vimPlugins.nvim-treesitter-legacy-parsers.styled)
+- vimPlugins.nvim-treesitter-parsers.supercollider (vimPlugins.nvim-treesitter-legacy-parsers.supercollider)
+- vimPlugins.nvim-treesitter-parsers.superhtml (vimPlugins.nvim-treesitter-legacy-parsers.superhtml)
+- vimPlugins.nvim-treesitter-parsers.surface (vimPlugins.nvim-treesitter-legacy-parsers.surface)
+- vimPlugins.nvim-treesitter-parsers.svelte (vimPlugins.nvim-treesitter-legacy-parsers.svelte)
+- vimPlugins.nvim-treesitter-parsers.sway (vimPlugins.nvim-treesitter-legacy-parsers.sway)
+- vimPlugins.nvim-treesitter-legacy-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.sxhkdrc (vimPlugins.nvim-treesitter-legacy-parsers.sxhkdrc)
+- vimPlugins.nvim-treesitter-parsers.systemtap (vimPlugins.nvim-treesitter-legacy-parsers.systemtap)
+- vimPlugins.nvim-treesitter-parsers.systemverilog (vimPlugins.nvim-treesitter-legacy-parsers.systemverilog)
+- vimPlugins.nvim-treesitter-legacy-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tablegen (vimPlugins.nvim-treesitter-legacy-parsers.tablegen)
+- vimPlugins.nvim-treesitter-parsers.tact (vimPlugins.nvim-treesitter-legacy-parsers.tact)
+- vimPlugins.nvim-treesitter-legacy-parsers.tcl
+- vimPlugins.nvim-treesitter-parsers.teal (vimPlugins.nvim-treesitter-legacy-parsers.teal)
+- vimPlugins.nvim-treesitter-legacy-parsers.templ
+- vimPlugins.nvim-treesitter-legacy-parsers.tera
+- vimPlugins.nvim-treesitter-parsers.terraform (vimPlugins.nvim-treesitter-legacy-parsers.terraform)
+- vimPlugins.nvim-treesitter-parsers.textproto (vimPlugins.nvim-treesitter-legacy-parsers.textproto)
+- vimPlugins.nvim-treesitter-parsers.thrift (vimPlugins.nvim-treesitter-legacy-parsers.thrift)
+- vimPlugins.nvim-treesitter-parsers.tiger (vimPlugins.nvim-treesitter-legacy-parsers.tiger)
+- vimPlugins.nvim-treesitter-parsers.tlaplus (vimPlugins.nvim-treesitter-legacy-parsers.tlaplus)
+- vimPlugins.nvim-treesitter-legacy-parsers.tmux
+- vimPlugins.nvim-treesitter-parsers.todotxt (vimPlugins.nvim-treesitter-legacy-parsers.todotxt)
+- vimPlugins.nvim-treesitter-parsers.toml (vimPlugins.nvim-treesitter-legacy-parsers.toml)
+- vimPlugins.nvim-treesitter-parsers.tsv (vimPlugins.nvim-treesitter-legacy-parsers.tsv)
+- vimPlugins.nvim-treesitter-parsers.tsx (vimPlugins.nvim-treesitter-legacy-parsers.tsx)
+- vimPlugins.nvim-treesitter-parsers.turtle (vimPlugins.nvim-treesitter-legacy-parsers.turtle)
+- vimPlugins.nvim-treesitter-parsers.twig (vimPlugins.nvim-treesitter-legacy-parsers.twig)
+- vimPlugins.nvim-treesitter-parsers.typescript (vimPlugins.nvim-treesitter-legacy-parsers.typescript)
+- vimPlugins.nvim-treesitter-legacy-parsers.typespec
+- vimPlugins.nvim-treesitter-legacy-parsers.typoscript
+- vimPlugins.nvim-treesitter-parsers.typst (vimPlugins.nvim-treesitter-legacy-parsers.typst)
+- vimPlugins.nvim-treesitter-parsers.udev (vimPlugins.nvim-treesitter-legacy-parsers.udev)
+- vimPlugins.nvim-treesitter-parsers.ungrammar (vimPlugins.nvim-treesitter-legacy-parsers.ungrammar)
+- vimPlugins.nvim-treesitter-parsers.unison (vimPlugins.nvim-treesitter-legacy-parsers.unison)
+- vimPlugins.nvim-treesitter-parsers.usd (vimPlugins.nvim-treesitter-legacy-parsers.usd)
+- vimPlugins.nvim-treesitter-parsers.uxntal (vimPlugins.nvim-treesitter-legacy-parsers.uxntal)
+- vimPlugins.nvim-treesitter-legacy-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vala (vimPlugins.nvim-treesitter-legacy-parsers.vala)
+- vimPlugins.nvim-treesitter-parsers.vento (vimPlugins.nvim-treesitter-legacy-parsers.vento)
+- vimPlugins.nvim-treesitter-legacy-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vhs (vimPlugins.nvim-treesitter-legacy-parsers.vhs)
+- vimPlugins.nvim-treesitter-legacy-parsers.vim
+- vimPlugins.nvim-treesitter-legacy-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.vrl (vimPlugins.nvim-treesitter-legacy-parsers.vrl)
+- vimPlugins.nvim-treesitter-parsers.vue (vimPlugins.nvim-treesitter-legacy-parsers.vue)
+- vimPlugins.nvim-treesitter-parsers.wgsl (vimPlugins.nvim-treesitter-legacy-parsers.wgsl)
+- vimPlugins.nvim-treesitter-parsers.wgsl_bevy (vimPlugins.nvim-treesitter-legacy-parsers.wgsl_bevy)
+- vimPlugins.nvim-treesitter-parsers.wing (vimPlugins.nvim-treesitter-legacy-parsers.wing)
+- vimPlugins.nvim-treesitter-legacy-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.wxml (vimPlugins.nvim-treesitter-legacy-parsers.wxml)
+- vimPlugins.nvim-treesitter-parsers.xcompose (vimPlugins.nvim-treesitter-legacy-parsers.xcompose)
+- vimPlugins.nvim-treesitter-parsers.xml (vimPlugins.nvim-treesitter-legacy-parsers.xml)
+- vimPlugins.nvim-treesitter-legacy-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.yaml (vimPlugins.nvim-treesitter-legacy-parsers.yaml)
+- vimPlugins.nvim-treesitter-parsers.yang (vimPlugins.nvim-treesitter-legacy-parsers.yang)
+- vimPlugins.nvim-treesitter-parsers.yuck (vimPlugins.nvim-treesitter-legacy-parsers.yuck)
+- vimPlugins.nvim-treesitter-parsers.zathurarc (vimPlugins.nvim-treesitter-legacy-parsers.zathurarc)
+- vimPlugins.nvim-treesitter-parsers.zig (vimPlugins.nvim-treesitter-legacy-parsers.zig)
+- vimPlugins.nvim-treesitter-parsers.ziggy (vimPlugins.nvim-treesitter-legacy-parsers.ziggy)
+- vimPlugins.nvim-treesitter-legacy-parsers.ziggy_schema
+- vimPlugins.nvim-treesitter-legacy-parsers.zsh
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.chatito
+- vimPlugins.nvim-treesitter-parsers.comment
+- vimPlugins.nvim-treesitter-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.editorconfig
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fortran
+- vimPlugins.nvim-treesitter-parsers.gdscript
+- vimPlugins.nvim-treesitter-parsers.gdshader
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.kos
+- vimPlugins.nvim-treesitter-parsers.koto
+- vimPlugins.nvim-treesitter-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.meson
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nginx
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.pascal
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.phpdoc
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.powershell
+- vimPlugins.nvim-treesitter-parsers.purescript
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.robots_txt
+- vimPlugins.nvim-treesitter-parsers.scheme
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.strace
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tcl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tera
+- vimPlugins.nvim-treesitter-parsers.tmux
+- vimPlugins.nvim-treesitter-parsers.typespec
+- vimPlugins.nvim-treesitter-parsers.typoscript
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vim
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.ziggy_schema
+- vimPlugins.nvim-treesitter-parsers.zsh
+- vimPlugins.nvim-web-devicons
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.phpactor
+- vimPlugins.plenary-nvim
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.skim
+- vimPlugins.sniprun
+- vimPlugins.sonarlint-nvim
+- vimPlugins.statix
+- vimPlugins.taskwarrior2
+- vimPlugins.taskwarrior3
+- vimPlugins.teamtype
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.tup
+- vimPlugins.vectorcode-nvim
+- vimPlugins.vim-stationeers-ic10-syntax
+- vimPlugins.vim2nix
+- vimPlugins.zig-vim
+- vimPluginsUpdater
+- vimacs
+- vis
+- vscode-extensions.prince781.vala
+- wiliwili
+- wordgrinder
+- wtwitch
+- xapp-thumbnailers
+- youtube-tui
+- ytfzf
+- ytui-music
+- z-lua
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/481951
+WARNING: Some logs were not included in this report: there were too many.
