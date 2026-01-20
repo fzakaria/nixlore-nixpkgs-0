@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpressPackages.plugins.cookie-notice: 2.5.6 -> 2.5.11
-Date: Tue, 20 Jan 2026 11:03:00 +0000
-Message-ID: <480991.c3772302297@nixpkgs.nixlore.dev>
-In-Reply-To: <480991@nixpkgs.nixlore.dev>
-References: <480991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.stdcompat: 19 -> 21.1
+Date: Tue, 20 Jan 2026 11:15:53 +0000
+Message-ID: <480830.merged.1768907753@nixpkgs.nixlore.dev>
+In-Reply-To: <480830@nixpkgs.nixlore.dev>
+References: <480830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480991#issuecomment-3772302297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480830
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #481921
+Merged into master as 286f4c57358937ceb894128928c5dbdbb856af7a.
