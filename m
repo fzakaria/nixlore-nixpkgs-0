@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.weasyprint: 66.0 -> 68.0
-Date: Tue, 20 Jan 2026 09:47:53 +0000
-Message-ID: <481900.c3771958231@nixpkgs.nixlore.dev>
-In-Reply-To: <481900@nixpkgs.nixlore.dev>
-References: <481900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.qcodes: 0.53.0 -> 0.54.4
+Date: Tue, 20 Jan 2026 09:48:24 +0000
+Message-ID: <481579.r3681288227@nixpkgs.nixlore.dev>
+In-Reply-To: <481579@nixpkgs.nixlore.dev>
+References: <481579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481900#issuecomment-3771958231
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481579#pullrequestreview-3681288227
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already merge conflicted, seems like your master branch that you based this on was a *tad* outdated.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
