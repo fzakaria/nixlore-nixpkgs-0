@@ -1,27 +1,27 @@
-From: "MH0386" <MH0386@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cagent: init at 1.19.0
-Date: Tue, 20 Jan 2026 18:37:50 +0000
-Message-ID: <479102.rc2709621155@nixpkgs.nixlore.dev>
-In-Reply-To: <479102.rc2706541960@nixpkgs.nixlore.dev>
-References: <479102@nixpkgs.nixlore.dev> <479102.rc2706541960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icdiff: 2.0.8-unstable-2025-11-11 -> release-2.0.9
+Date: Tue, 20 Jan 2026 19:01:25 +0000
+Message-ID: <479247.rc2709699838@nixpkgs.nixlore.dev>
+In-Reply-To: <479247.patch.7af1ac8b7c34@nixpkgs.nixlore.dev>
+References: <479247@nixpkgs.nixlore.dev> <479247.patch.7af1ac8b7c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479102#discussion_r2709621155
-X-GitHub-Login: MH0386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479247#discussion_r2709699838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cagent/package.nix b/pkgs/by-name/ca/cagent/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/development/python-modules/icdiff/default.nix b/pkgs/development/python-modules/icdiff/default.nix
+> @@ -16,27 +16,19 @@ in
 > [...]
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "version";
-> +
-> +  passthru = {
-> +    sources = {
-> +      "x86_64-linux" = fetchurl {
-> +        url = "https://github.com/docker/cagent/releases/download/v${finalAttrs.version}/cagent-linux-amd64";
+>      owner = "jeffkaufman";
+>      repo = "icdiff";
+> -    rev = "ee4643ae3976ca023dab534eb59b911f16f762ac";
+> -    hash = "sha256-XV88WjZDc2NSQ5CEahr8KXLXrBACvIWOavMUPeoPGOw=";
+> -    leaveDotGit = true;
+> +    tag = "release-${version}";
+> +    hash = "sha256-ykQLF2b47RZSlrJXYpZ03evhpcGfVyTYwpO2UbmWqrY=";
+> +    deepClone = true;
 
-It was for simplicity, but if it is recommended to build from source, I will.
+I don't think this is needed. I'm removing it in https://github.com/NixOS/nixpkgs/pull/482036
