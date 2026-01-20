@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: Don't run non-reproducible doc urls check
-Date: Tue, 20 Jan 2026 20:16:03 +0000
-Message-ID: <482052.c3774755686@nixpkgs.nixlore.dev>
-In-Reply-To: <482052@nixpkgs.nixlore.dev>
-References: <482052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.59.1 -> 4.59.3
+Date: Tue, 20 Jan 2026 20:21:22 +0000
+Message-ID: <482030.merged.1768940482@nixpkgs.nixlore.dev>
+In-Reply-To: <482030@nixpkgs.nixlore.dev>
+References: <482030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482052#issuecomment-3774755686
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/formatting-team-meeting-2026-01-20/74520/1
+Merged into master as 1ecc5c0db80687a7084c1dc6d9893882b7e308b0.
