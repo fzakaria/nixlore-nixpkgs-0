@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrippling" <bobrippling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cup-docker{,-noserver}: 3.4.3 -> 3.5.1, enable finalAttr overrides
-Date: Tue, 20 Jan 2026 16:12:14 +0000
-Message-ID: <465543.merged.1768925534@nixpkgs.nixlore.dev>
-In-Reply-To: <465543@nixpkgs.nixlore.dev>
-References: <465543@nixpkgs.nixlore.dev>
+Subject: Re: nixos/linux_rpi4: Broken device trees cause UART failure on Raspberry Pi 4
+Date: Tue, 20 Jan 2026 17:09:26 +0000
+Message-ID: <465278.c3774010195@nixpkgs.nixlore.dev>
+In-Reply-To: <465278@nixpkgs.nixlore.dev>
+References: <465278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465543
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465278#issuecomment-3774010195
+X-GitHub-Login: bobrippling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d99c56dacea7e0cbb9e667ff7535e6e59a2c93f6.
+> ```
+> [    0.754910] uart-pl011 fe201000.serial: there is not valid maps for state default
+> [    0.755161] uart-pl011 fe201000.serial: cts_event_workaround enabled
+> [    0.755472] fe201000.serial: ttyAMA1 at MMIO 0xfe201000 (irq = 38, base_baud = 0) is a PL011 rev3
+> [    0.755612] serial serial0: tty port ttyAMA1 registered
+> [    0.756540] bcm2835-aux-uart fe215040.serial: there is not valid maps for state default
+> [    0.756965] bcm2835-aux-uart fe215040.serial: error -EINVAL: unable to register 8250 port
+> [    0.756991] bcm2835-aux-uart fe215040.serial: probe with driver bcm2835-aux-uart failed with error -22
+> ```
+
+I'm seeing this also - can confirm it started within the last few months
+
+Sadly the workaround (generic linux) doesn't work for me as I boot from SSD and the generic kernel is missing some module config to have it detect the SSD.
