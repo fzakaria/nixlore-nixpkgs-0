@@ -1,55 +1,75 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] owocr: 1.7.5-unstable-2024-06-26 -> 1.22.8
-Date: Tue, 20 Jan 2026 01:07:55 +0000
-Message-ID: <481819.patch.bca3cad4ad7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.obsws-python: init at 5.5
+Date: Tue, 20 Jan 2026 01:07:56 +0000
+Message-ID: <481819.patch.813d15c9a586@nixpkgs.nixlore.dev>
 In-Reply-To: <481819@nixpkgs.nixlore.dev>
 References: <481819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481819/commits/bca3cad4ad7be73935b4d74e39f0eadf1dde8543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481819/commits/813d15c9a5869273aaaeb62690fcebde26a9188b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ow/owocr/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/obsws-python/default.nix   | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/obsws-python/default.nix
 
-diff --git a/pkgs/by-name/ow/owocr/package.nix b/pkgs/by-name/ow/owocr/package.nix
-index 8071dccc5e44..8b57199c3ab5 100644
---- a/pkgs/by-name/ow/owocr/package.nix
-+++ b/pkgs/by-name/ow/owocr/package.nix
-@@ -3,17 +3,16 @@
-   python3Packages,
-   fetchFromGitHub,
- }:
--
- python3Packages.buildPythonApplication {
-   pname = "owocr";
--  version = "1.7.5-unstable-2024-06-26";
-+  version = "1.22.8";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/obsws-python/default.nix b/pkgs/development/python-modules/obsws-python/default.nix
+new file mode 100644
+index 000000000000..f5beeab35a55
+--- /dev/null
++++ b/pkgs/development/python-modules/obsws-python/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  hatchling,
++  tomli,
++  websocket-client,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "obsws-python";
++  version = "5.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "aatikturk";
++    repo = "obsws-python";
++    rev = "f70583d7ca250c1f3a0df768d3cfd41663a6023b"; # no tags
++    hash = "sha256-krIiSmn/56Ao4fH6Y7JSQ11Euqt0tIq4JJjxqrt8MZc=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    tomli
++    websocket-client
++  ];
++
++  doCheck = false; # attempts to connect to OBS
++
++  meta = {
++    description = "Python SDK for OBS Studio WebSocket v5.0";
++    homepage = "https://github.com/aatikturk/obsws-python";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f35eef96a8ce..d1d597dc0282 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11332,6 +11332,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "AuroraWright";
-     repo = "owocr";
--    rev = "743c64aa16a760f87bf5ea1f54364d828eb3eddb"; # no tags
--    hash = "sha256-TXQwJRgRp7fZBN0r4XGVtlb+iOMRqEUf+LbfBG/vsr8=";
-+    rev = "9b9c8b1b4f12a592877a66d727eb25a30462c177"; # no tags
-+    hash = "sha256-N9XbuoUbb1qxp/dFacpuDErh01oWmKRdTon3OvLaMfc=";
-   };
+   obstore = callPackage ../development/python-modules/obstore { };
  
-   build-system = [ python3Packages.setuptools ];
-@@ -41,6 +40,11 @@ python3Packages.buildPythonApplication {
-     manga-ocr
-     rapidocr
-     requests # winRT OCR
-+    python3Packages.pynputfix
-+    curl-cffi
-+    pygobject3
-+    dbus-python
-+    pywayland
-   ];
++  obsws-python = callPackage ../development/python-modules/obsws-python { };
++
+   oca-port = callPackage ../development/python-modules/oca-port { };
  
-   doCheck = false; # no tests
+   ochre = callPackage ../development/python-modules/ochre { };
