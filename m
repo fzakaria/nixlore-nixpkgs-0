@@ -1,29 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
-Date: Tue, 20 Jan 2026 07:19:51 +0000
-Message-ID: <481847.r3680692983@nixpkgs.nixlore.dev>
-In-Reply-To: <481847@nixpkgs.nixlore.dev>
-References: <481847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.844 -> 0.0.852
+Date: Tue, 20 Jan 2026 07:22:17 +0000
+Message-ID: <481845.merged.1768893737@nixpkgs.nixlore.dev>
+In-Reply-To: <481845@nixpkgs.nixlore.dev>
+References: <481845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#pullrequestreview-3680692983
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481845
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 481847`
-Commit: `f6d13112f880014830578750c6918e095005688a`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- tailscale
-- tailscale-gitops-pusher
-- tailscale-nginx-auth
-- tailscale.derper
-- trayscale
+Merged into master as 097467c1cb2cd002a09c210b13122e22d4dd690a.
