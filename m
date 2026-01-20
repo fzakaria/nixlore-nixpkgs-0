@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
-Date: Tue, 20 Jan 2026 19:52:42 +0000
-Message-ID: <473079.rc2709853197@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 19:58:13 +0000
+Message-ID: <473079.rc2709869547@nixpkgs.nixlore.dev>
 In-Reply-To: <473079.rc2707112978@nixpkgs.nixlore.dev>
 References: <473079@nixpkgs.nixlore.dev> <473079.rc2707112978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2709853197
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2709869547
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        tree = repository.index.write_tree()
 > +        repository.create_commit(ref, author, commiter, message, tree, parents)
 
-`pygit2` does not sign commits by itself, but it allows committing signed blobs. I will test this.
+FWIW, calling `git` is an alternative.
