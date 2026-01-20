@@ -1,25 +1,21 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dissolve c3d2 team
-Date: Tue, 20 Jan 2026 18:50:35 +0000
-Message-ID: <478809.rc2709664263@nixpkgs.nixlore.dev>
-In-Reply-To: <478809.patch.c5478461d835@nixpkgs.nixlore.dev>
-References: <478809@nixpkgs.nixlore.dev> <478809.patch.c5478461d835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] haskellPackages: stackage LTS 24.26 -> LTS 24.27
+Date: Tue, 20 Jan 2026 22:52:22 +0000
+Message-ID: <478767.c3775326396@nixpkgs.nixlore.dev>
+In-Reply-To: <478767@nixpkgs.nixlore.dev>
+References: <478767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478809#discussion_r2709664263
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767#issuecomment-3775326396
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
-> @@ -40,6 +40,6 @@ stdenvNoCC.mkDerivation rec {
->      license = lib.licenses.gpl2Plus;
->      homepage = "https://www.mediawiki.org/";
->      platforms = lib.platforms.all;
-> -    teams = [ lib.teams.c3d2 ];
-> +    teams = with lib.maintainers; [ SuperSandro2000 ];
+> There was a pr to remove bytestring-nums.
 
-This breaks [online search for this package](https://search.nixos.org/packages?channel=unstable&query=mediawiki)
+Where? I see no such PR.
 
-https://github.com/user-attachments/assets/77e8666e-76fe-4c85-ab94-260bc1d462e7
+> Is Arx fixed?
+
+No, it's still marked as broken, and is in fact still broken (along with bytestring-nums). You can check this by checking out the haskell-updates branch and building yourself (with `NIXPKGS_ALLOW_BROKEN=1`).
