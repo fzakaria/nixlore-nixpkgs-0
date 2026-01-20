@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-protobuf: 6.32.1.20251105 -> 6.32.1.20251210
-Date: Mon, 19 Jan 2026 20:09:58 +0000
-Message-ID: <470433.merged.1768853398@nixpkgs.nixlore.dev>
-In-Reply-To: <470433@nixpkgs.nixlore.dev>
-References: <470433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
+Date: Tue, 20 Jan 2026 08:12:48 +0000
+Message-ID: <470517.c3771580976@nixpkgs.nixlore.dev>
+In-Reply-To: <470517@nixpkgs.nixlore.dev>
+References: <470517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470433
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#issuecomment-3771580976
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d97cda59fca6c838bada5e90f42aac163df2e0fb.
+I found one more field that is mutable unfortunately. Follow-up fix here: https://github.com/NixOS/nixpkgs/pull/481866
