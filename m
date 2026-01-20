@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.20.2 -> 3.21.0
-Date: Tue, 20 Jan 2026 12:31:43 +0000
-Message-ID: <481912.r3681957889@nixpkgs.nixlore.dev>
-In-Reply-To: <481912@nixpkgs.nixlore.dev>
-References: <481912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/acme: fix typo in documentation
+Date: Tue, 20 Jan 2026 12:32:57 +0000
+Message-ID: <481888.r3681963179@nixpkgs.nixlore.dev>
+In-Reply-To: <481888@nixpkgs.nixlore.dev>
+References: <481888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481912#pullrequestreview-3681957889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481888#pullrequestreview-3681963179
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
