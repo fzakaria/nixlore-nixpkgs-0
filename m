@@ -1,41 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python3Packages.scikit-hep-testdata: remove superfluous pythonAtLeast
-Date: Tue, 20 Jan 2026 06:52:53 +0000
-Message-ID: <481858.patch.776f2d99e6a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python3Packages.urlpy: remove superfluous pythonAtLeast
+Date: Tue, 20 Jan 2026 06:52:54 +0000
+Message-ID: <481858.patch.dcd131e13a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <481858@nixpkgs.nixlore.dev>
 References: <481858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481858/commits/776f2d99e6a39564877d90ce408d90200a245b46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481858/commits/dcd131e13a9e70c223b05cc185c458d397d01d4a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-hep-testdata/default.nix           | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/python-modules/urlpy/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index f3ec89b963ca..af270a36233d 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -9,8 +9,6 @@
-   # dependencies
-   pyyaml,
-   requests,
+diff --git a/pkgs/development/python-modules/urlpy/default.nix b/pkgs/development/python-modules/urlpy/default.nix
+index 7e1fc83509aa..db8bd94e8879 100644
+--- a/pkgs/development/python-modules/urlpy/default.nix
++++ b/pkgs/development/python-modules/urlpy/default.nix
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   publicsuffix2,
+   pytestCheckHook,
 -  pythonAtLeast,
--  importlib-resources,
  }:
- 
  buildPythonPackage rec {
-@@ -30,8 +28,7 @@ buildPythonPackage rec {
-   dependencies = [
-     pyyaml
-     requests
--  ]
--  ++ lib.optionals (!pythonAtLeast "3.9") [ importlib-resources ];
-+  ];
+   pname = "urlpy";
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
  
-   SKHEP_DATA = 1; # install the actual root files
+   nativeCheckInputs = [ pytestCheckHook ];
  
+-  disabledTests = lib.optionals (pythonAtLeast "3.9") [
++  disabledTests = [
+     # Fails with "AssertionError: assert 'unknown' == ''"
+     "test_unknown_protocol"
+   ];
