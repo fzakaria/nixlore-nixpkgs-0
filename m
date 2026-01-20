@@ -1,54 +1,45 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc: enable object determinism by default
-Date: Tue, 20 Jan 2026 12:48:25 +0000
-Message-ID: <481942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc: enable object determinism by default
+Date: Tue, 20 Jan 2026 12:48:26 +0000
+Message-ID: <481942.patch.77be50b9bdd0@nixpkgs.nixlore.dev>
+In-Reply-To: <481942@nixpkgs.nixlore.dev>
+References: <481942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481942/commits/77be50b9bdd061e4587c0b8de4b3d8454c77d114
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is particularly relevant for us because we include objects in haskell derivation outputs, and this fixes reproducibility for a significant number of those.
+This is particularly relevant for us because we include
+objects in haskell derivation outputs, and this fixes
+reproducibility for a significant number of those.
 
 Towards #151347
-
-## Things done
-
-Tested for example `haskell.packages.ghc912.hspec-meta` becomes reproducible with this change. As noted in #151347 there is some performance impact, but I think the improved determinism is worth it.
-
-It seems helpful to enable this option early, to give us a chance to catch any errors it may cause before GHC 9.12 becomes the default.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481942
-base-commit: 94440f4e1e9aa09965056c95845a102590111331
+ pkgs/development/haskell-modules/generic-builder.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 5cebe4aec5d0..1877244aa1a1 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -157,6 +157,7 @@ in
+   coreSetup ? false, # Use only core packages to build Setup.hs.
+   useCpphs ? false,
+   hardeningDisable ? null,
++  enableObjectDeterminism ? lib.versionAtLeast ghc.version "9.12",
+   enableSeparateBinOutput ? false,
+   enableSeparateDataOutput ? false,
+   enableSeparateDocOutput ? doHaddock,
+@@ -355,6 +356,9 @@ let
+     (enableFeature (!dontStrip) "library-stripping")
+     (enableFeature (!dontStrip) "executable-stripping")
+   ]
++  ++ optionals enableObjectDeterminism [
++    "--ghc-option=-fobject-determinism"
++  ]
+   ++ optionals isCross (
+     [
+       "--configure-option=--host=${stdenv.hostPlatform.config}"
