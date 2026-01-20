@@ -1,27 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icdiff: 2.0.8-unstable-2025-11-11 -> release-2.0.9
-Date: Tue, 20 Jan 2026 19:01:25 +0000
-Message-ID: <479247.rc2709699838@nixpkgs.nixlore.dev>
-In-Reply-To: <479247.patch.7af1ac8b7c34@nixpkgs.nixlore.dev>
-References: <479247@nixpkgs.nixlore.dev> <479247.patch.7af1ac8b7c34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openarc: init at 1.3.0
+Date: Tue, 20 Jan 2026 20:03:30 +0000
+Message-ID: <479404.c3774705662@nixpkgs.nixlore.dev>
+In-Reply-To: <479404@nixpkgs.nixlore.dev>
+References: <479404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479247#discussion_r2709699838
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479404#issuecomment-3774705662
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/icdiff/default.nix b/pkgs/development/python-modules/icdiff/default.nix
-> @@ -16,27 +16,19 @@ in
-> [...]
->      owner = "jeffkaufman";
->      repo = "icdiff";
-> -    rev = "ee4643ae3976ca023dab534eb59b911f16f762ac";
-> -    hash = "sha256-XV88WjZDc2NSQ5CEahr8KXLXrBACvIWOavMUPeoPGOw=";
-> -    leaveDotGit = true;
-> +    tag = "release-${version}";
-> +    hash = "sha256-ykQLF2b47RZSlrJXYpZ03evhpcGfVyTYwpO2UbmWqrY=";
-> +    deepClone = true;
+## `nixpkgs-review` result
 
-I don't think this is needed. I'm removing it in https://github.com/NixOS/nixpkgs/pull/482036
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479404`
+Commit: `d8fcfb46e45f91bb5074ac96828fc3af572d922d`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- openarc
+
+---
+
+Error logs: `aarch64-darwin`
+
+openarc
+<pre>libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./util -I/nix/store/26n1vs5p0jl8sr12j5jqcimll05v4qf7-openssl-3.6.0-dev/include -I/nix/store/648r3az3x3w46b6lxs62a71hizdn0xqf-libidn2-2.3.8-dev/include -DCONFIG_BASE=\&quot;/nix/store/i0xmiq3zx494xmz00ij566yg71aqdasv-openarc-1.3.0/etc\&quot; -g -O2 -c libopenarc/arc.c  -fno-common -DPIC -o libopenarc/.libs/libopenarc_la-arc.o
+/nix/store/yi3x6xpilh0bq0bgb61imy6gpv8b1la4-bash-5.3p3/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  -I./util -I/nix/store/26n1vs5p0jl8sr12j5jqcimll05v4qf7-openssl-3.6.0-dev/include -I/nix/store/648r3az3x3w46b6lxs62a71hizdn0xqf-libidn2-2.3.8-dev/include -DCONFIG_BASE=\&quot;/nix/store/i0xmiq3zx494xmz00ij566yg71aqdasv-openarc-1.3.0/etc\&quot;  -g -O2 -c -o libopenarc/libopenarc_la-arc-canon.lo `test -f &#x27;libopenarc/arc-canon.c&#x27; || echo &#x27;./&#x27;`libopenarc/arc-canon.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./util -I/nix/store/26n1vs5p0jl8sr12j5jqcimll05v4qf7-openssl-3.6.0-dev/include -I/nix/store/648r3az3x3w46b6lxs62a71hizdn0xqf-libidn2-2.3.8-dev/include -DCONFIG_BASE=\&quot;/nix/store/i0xmiq3zx494xmz00ij566yg71aqdasv-openarc-1.3.0/etc\&quot; -g -O2 -c libopenarc/arc-canon.c  -fno-common -DPIC -o libopenarc/.libs/libopenarc_la-arc-canon.o
+/nix/store/yi3x6xpilh0bq0bgb61imy6gpv8b1la4-bash-5.3p3/bin/bash ./libtool  --tag=CC   --mode=compile clang -DHAVE_CONFIG_H -I.  -I./util -I/nix/store/26n1vs5p0jl8sr12j5jqcimll05v4qf7-openssl-3.6.0-dev/include -I/nix/store/648r3az3x3w46b6lxs62a71hizdn0xqf-libidn2-2.3.8-dev/include -DCONFIG_BASE=\&quot;/nix/store/i0xmiq3zx494xmz00ij566yg71aqdasv-openarc-1.3.0/etc\&quot;  -g -O2 -c -o libopenarc/libopenarc_la-arc-dns.lo `test -f &#x27;libopenarc/arc-dns.c&#x27; || echo &#x27;./&#x27;`libopenarc/arc-dns.c
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I./util -I/nix/store/26n1vs5p0jl8sr12j5jqcimll05v4qf7-openssl-3.6.0-dev/include -I/nix/store/648r3az3x3w46b6lxs62a71hizdn0xqf-libidn2-2.3.8-dev/include -DCONFIG_BASE=\&quot;/nix/store/i0xmiq3zx494xmz00ij566yg71aqdasv-openarc-1.3.0/etc\&quot; -g -O2 -c libopenarc/arc-dns.c  -fno-common -DPIC -o libopenarc/.libs/libopenarc_la-arc-dns.o
+libopenarc/arc-dns.c:176:29: error: use of undeclared identifier &#x27;HFIXEDSZ&#x27;
+  176 |     unsigned char      qbuf[HFIXEDSZ + MAXPACKET];
+      |                             ^~~~~~~~
+libopenarc/arc-dns.c:183:29: error: use of undeclared identifier &#x27;QUERY&#x27;
+  183 |     n = res_nmkquery(statp, QUERY, query, C_IN, type, NULL, 0, NULL, qbuf,
+      |                             ^~~~~
+libopenarc/arc-dns.c:183:43: error: use of undeclared identifier &#x27;C_IN&#x27;
+  183 |     n = res_nmkquery(statp, QUERY, query, C_IN, type, NULL, 0, NULL, qbuf,
+      |                                           ^~~~
+3 errors generated.
+make[2]: *** [Makefile:910: libopenarc/libopenarc_la-arc-dns.lo] Error 1
+make[2]: Leaving directory &#x27;/nix/var/nix/builds/nix-18563-2181510165/source&#x27;
+make[1]: *** [Makefile:1269: all-recursive] Error 1
+make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-18563-2181510165/source&#x27;
+make: *** [Makefile:613: all] Error 2</pre>
