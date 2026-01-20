@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.59.1 -> 4.59.3
-Date: Tue, 20 Jan 2026 20:21:22 +0000
-Message-ID: <482030.merged.1768940482@nixpkgs.nixlore.dev>
-In-Reply-To: <482030@nixpkgs.nixlore.dev>
-References: <482030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: enable object determinism by default
+Date: Tue, 20 Jan 2026 20:22:32 +0000
+Message-ID: <481942.r3684133181@nixpkgs.nixlore.dev>
+In-Reply-To: <481942@nixpkgs.nixlore.dev>
+References: <481942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482030
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481942#pullrequestreview-3684133181
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ecc5c0db80687a7084c1dc6d9893882b7e308b0.
+Approved.
+
+We should probably refactor the generic builder so that such changes don't cause a rebuild for every Haskell derivation, huh…
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
