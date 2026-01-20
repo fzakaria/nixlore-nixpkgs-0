@@ -1,45 +1,51 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luajit.pkgs.{llua-cmsgpack,lrexlib-gnu}: mark as broken
-Date: Tue, 20 Jan 2026 22:52:02 +0000
-Message-ID: <482103.patch.baaba3960ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <482103@nixpkgs.nixlore.dev>
-References: <482103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: fix darwin build
+Date: Tue, 20 Jan 2026 22:53:24 +0000
+Message-ID: <482075.c3775328968@nixpkgs.nixlore.dev>
+In-Reply-To: <482075@nixpkgs.nixlore.dev>
+References: <482075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482103/commits/baaba3960ee59618f33a04b6afaacff221b527b0
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482075#issuecomment-3775328968
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these are leaf packages, lua-cmsgpack hasn't seen a release in > 7 years
-so not excited to fix/patch things.
-I would probably remove those but in absence of maintainers I am not
-sure. And they still work with puc lua so let's keep those in.
----
- pkgs/development/lua-modules/overrides.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index ef7b75482bec..ffb76d6fffbc 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -393,6 +393,7 @@ in
-     buildInputs = old.buildInputs ++ [
-       gnulib
-     ];
-+    meta.broken = isLuaJIT;
-   });
- 
-   lrexlib-oniguruma = prev.lrexlib-oniguruma.overrideAttrs {
-@@ -419,6 +420,10 @@ in
-     ];
-   });
- 
-+  lua-cmsgpack = prev.lua-cmsgpack.overrideAttrs {
-+    meta.broken = isLuaJIT;
-+  };
-+
-   lua-curl = prev.lua-curl.overrideAttrs (old: {
-     buildInputs = old.buildInputs ++ [
-       curl.dev
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 482075`
+Commit: [`c609ed64d66f836fdfa8f05b7ce6a3555979ba99`](https://github.com/NixOS/nixpkgs/commit/c609ed64d66f836fdfa8f05b7ce6a3555979ba99) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c609ed64d66f836fdfa8f05b7ce6a3555979ba99..pull/482075/head))
+Merge: [`41025875f6c7daef65a606780a3146227fe00f41`](https://github.com/NixOS/nixpkgs/commit/41025875f6c7daef65a606780a3146227fe00f41)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/21188568581
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azahar
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- azahar
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- azahar
