@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
-Date: Tue, 20 Jan 2026 16:02:17 +0000
-Message-ID: <473079.rc2709022123@nixpkgs.nixlore.dev>
-In-Reply-To: <473079.rc2706979754@nixpkgs.nixlore.dev>
-References: <473079@nixpkgs.nixlore.dev> <473079.rc2706979754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 1.1.11 -> 1.1.13
+Date: Tue, 20 Jan 2026 16:07:04 +0000
+Message-ID: <473190.r3683016781@nixpkgs.nixlore.dev>
+In-Reply-To: <473190@nixpkgs.nixlore.dev>
+References: <473190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2709022123
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473190#pullrequestreview-3683016781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
-> @@ -0,0 +1,203 @@
-> [...]
-> +logging.basicConfig(
-> +    level=logging.DEBUG,
-> +    format='%(asctime)s - %(levelname)s - %(name)s - %(message)s',
-> +    datefmt='[%Y-%m-%d %H:%M:%S]'
-> +)
-> +logger = logging.getLogger('update-from-overlay')
-> +
-> +def grab_master_sha (log = logger.getChild('grab_master_sha')):
+Approved.
 
-My intention was create a hierarchy of loggers. But now I see it is too overkill. I will rewrite this.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
