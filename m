@@ -1,8 +1,8 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qlementine-icons: 1.13.0 -> 1.14.0
-Date: Tue, 20 Jan 2026 13:22:43 +0000
-Message-ID: <481026.closed.1768915363@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 13:22:46 +0000
+Message-ID: <481026.reopened.1768915366@nixpkgs.nixlore.dev>
 In-Reply-To: <481026@nixpkgs.nixlore.dev>
 References: <481026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
