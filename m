@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth: 1.18.5 -> 1.18.6, wesnoth-devel: 1.19.18 -> 1.19.19
-Date: Mon, 19 Jan 2026 21:50:35 +0000
-Message-ID: <473504.c3770232544@nixpkgs.nixlore.dev>
-In-Reply-To: <473504@nixpkgs.nixlore.dev>
-References: <473504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
+Date: Tue, 20 Jan 2026 07:12:58 +0000
+Message-ID: <473285.c3771374388@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473504#issuecomment-3770232544
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-3771374388
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Otherwise, I think that this module and package are ready to be merged.
+All the necessary improvements needed are already present in the latest version of the commit.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6293
+Meanwhile, there was another update (v0.77.0 -> v0.77.1). But I think that initiating the package at v0.77.0 might be good enough.
