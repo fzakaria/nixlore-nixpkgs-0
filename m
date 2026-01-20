@@ -1,28 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.33.0 -> 1.33.1
-Date: Tue, 20 Jan 2026 21:17:27 +0000
-Message-ID: <481987.c3774994418@nixpkgs.nixlore.dev>
-In-Reply-To: <481987@nixpkgs.nixlore.dev>
-References: <481987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.6.2 -> 10.6.3
+Date: Tue, 20 Jan 2026 21:17:51 +0000
+Message-ID: <481827.c3774995719@nixpkgs.nixlore.dev>
+In-Reply-To: <481827@nixpkgs.nixlore.dev>
+References: <481827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481987#issuecomment-3774994418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481827#issuecomment-3774995719
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbenno wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: bbenno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bbenno is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 481827 --package limine.passthru.tests`
+Commit: `1685c7b50a3ec3485d4a080f8323bf7863baac36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
