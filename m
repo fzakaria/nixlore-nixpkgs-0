@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.auditwheel: 6.5.1 -> 6.6.0
-Date: Mon, 19 Jan 2026 22:18:51 +0000
-Message-ID: <478467.merged.1768861131@nixpkgs.nixlore.dev>
-In-Reply-To: <478467@nixpkgs.nixlore.dev>
-References: <478467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: use gdalMinimal instead of gdal
+Date: Tue, 20 Jan 2026 01:50:43 +0000
+Message-ID: <478275.merged.1768873843@nixpkgs.nixlore.dev>
+In-Reply-To: <478275@nixpkgs.nixlore.dev>
+References: <478275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478467
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478275
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 828d138d2d857e0fdf4da2a6737fa612500fcd16.
+Merged into master as 0ece2ddfd04e799594aa833f6d5530913f67de0a.
