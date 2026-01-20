@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-websecurityscanner: 1.18.0 -> 1.19.0
-Date: Tue, 20 Jan 2026 22:03:25 +0000
-Message-ID: <481728.merged.1768946605@nixpkgs.nixlore.dev>
-In-Reply-To: <481728@nixpkgs.nixlore.dev>
-References: <481728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
+Date: Tue, 20 Jan 2026 22:03:31 +0000
+Message-ID: <481815.r3684475432@nixpkgs.nixlore.dev>
+In-Reply-To: <481815@nixpkgs.nixlore.dev>
+References: <481815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481728
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#pullrequestreview-3684475432
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5577bdd48e9e9e90ac537d838a278f17a15e6d14.
+Changes requested.
