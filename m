@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.31.2 -> 1.31.3
-Date: Tue, 20 Jan 2026 12:38:22 +0000
-Message-ID: <481319.c3772686919@nixpkgs.nixlore.dev>
-In-Reply-To: <481319@nixpkgs.nixlore.dev>
-References: <481319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2025.12.6 -> 2025.12.7
+Date: Tue, 20 Jan 2026 12:46:46 +0000
+Message-ID: <481071.c3772721221@nixpkgs.nixlore.dev>
+In-Reply-To: <481071@nixpkgs.nixlore.dev>
+References: <481071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481319#issuecomment-3772686919
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481071#issuecomment-3772721221
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+https://github.com/esphome/esphome/security/advisories/GHSA-4h3h-63v6-88qx
