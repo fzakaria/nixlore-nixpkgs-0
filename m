@@ -1,15 +1,24 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twemoji-color-font-src: init at 15.1.0
-Date: Tue, 20 Jan 2026 00:02:48 +0000
-Message-ID: <481749.c3770488217@nixpkgs.nixlore.dev>
-In-Reply-To: <481749@nixpkgs.nixlore.dev>
-References: <481749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bluesky-pds: 0.4.193 -> 0.4.204
+Date: Tue, 20 Jan 2026 00:02:56 +0000
+Message-ID: <481802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481749#issuecomment-3770488217
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it has been improved; building the package pre-https://github.com/NixOS/nixpkgs/pull/110186 takes 7 minutes on the same laptop. Upstream didn't do anything about https://github.com/13rac1/twemoji-color-font/issues/83 so I think the situation is the same. Hydra is just slow.
+Bot-based backport to `release-25.11`, triggered by a label in #481777.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481802
+base-commit: 533a41e63a767ac23b98eb6642f56a8aa0855ce5
