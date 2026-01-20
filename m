@@ -1,15 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] prefetch-npm-deps: exclude deprecated field from packument whitelist
-Date: Tue, 20 Jan 2026 08:15:30 +0000
-Message-ID: <481866.c3771590366@nixpkgs.nixlore.dev>
-In-Reply-To: <481866@nixpkgs.nixlore.dev>
-References: <481866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.150 -> 0.3.151
+Date: Tue, 20 Jan 2026 08:15:53 +0000
+Message-ID: <481820.c3771592120@nixpkgs.nixlore.dev>
+In-Reply-To: <481820@nixpkgs.nixlore.dev>
+References: <481820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481866#issuecomment-3771590366
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481820#issuecomment-3771592120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the fetcher change was only merged yesterday into staging, I don't think anyone uses it yet and we don't need to have another version bump if we merge this one quickly.
+@chrjabs wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chrjabs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chrjabs is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
