@@ -1,64 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastexcel: 0.18.0 -> 0.19.0
-Date: Tue, 20 Jan 2026 11:49:57 +0000
-Message-ID: <481929.patch.acca917b8679@nixpkgs.nixlore.dev>
-In-Reply-To: <481929@nixpkgs.nixlore.dev>
-References: <481929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bustedCheckHook: init
+Date: Tue, 20 Jan 2026 11:51:53 +0000
+Message-ID: <481930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481929/commits/acca917b8679db363bef406dc78eccc30367b633
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481930
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ToucanToco/fastexcel/compare/v0.18.0...v0.19.0
+## Things done
 
-Changelog: https://github.com/ToucanToco/fastexcel/releases/tag/v0.19.0
+WIP: trying to standard testing with bustedCheckHook which reads the following derivation attributes:
+- bustedFlags
+- testWithNlua (I wonder if it should be prefixed with "busted" instead)
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/fastexcel/default.nix         | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
-index a635ebf77545..14752fe91b91 100644
---- a/pkgs/development/python-modules/fastexcel/default.nix
-+++ b/pkgs/development/python-modules/fastexcel/default.nix
-@@ -18,21 +18,21 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "fastexcel";
--  version = "0.18.0";
-+  version = "0.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ToucanToco";
-     repo = "fastexcel";
--    tag = "v${version}";
--    hash = "sha256-d55KHkY6kMuEcX1ApHZZbwnyjEObfPpMrxR+cQshi24=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BMFZOduKN6D3y9aRkt9VAG2T9oNFBUcnmux1qTKgY5c=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    hash = "sha256-ja8hYSq2BiajV/ZlN8EJEFypKzbv80w8iKij3yZst3M=";
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-aTYwXJN2hncZsEAGSlQzK5cX4uWpNoS0wpsXL0I6pZo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -79,8 +79,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Fast excel file reader for Python, written in Rust";
-     homepage = "https://github.com/ToucanToco/fastexcel/";
--    changelog = "https://github.com/ToucanToco/fastexcel/releases/tag/v${version}";
-+    changelog = "https://github.com/ToucanToco/fastexcel/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/481930
+base-commit: 83408f2ad2a0c441540793deec5fc5cb41897e3f
