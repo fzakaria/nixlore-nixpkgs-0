@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/acme: fix ReadWritePaths for acme-${domain}.service
-Date: Tue, 20 Jan 2026 16:39:24 +0000
-Message-ID: <481131.merged.1768927164@nixpkgs.nixlore.dev>
-In-Reply-To: <481131@nixpkgs.nixlore.dev>
-References: <481131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpsd: 3.27.3 -> 3.27.5
+Date: Tue, 20 Jan 2026 16:40:14 +0000
+Message-ID: <481472.merged.1768927214@nixpkgs.nixlore.dev>
+In-Reply-To: <481472@nixpkgs.nixlore.dev>
+References: <481472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481472
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 86765ea98226608f8cef64794070e9c54ec91d4b.
+Merged into master as c7874e2c8dbce9d33723d5d0a51af5363da5f5ea.
