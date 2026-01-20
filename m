@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/bot: handle deleted maintainer accounts gracefully
-Date: Tue, 20 Jan 2026 22:18:53 +0000
-Message-ID: <481949.c3775216839@nixpkgs.nixlore.dev>
-In-Reply-To: <481949@nixpkgs.nixlore.dev>
-References: <481949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrift-ls: 0.2.9 -> 0.2.10
+Date: Tue, 20 Jan 2026 22:19:13 +0000
+Message-ID: <481947.merged.1768947553@nixpkgs.nixlore.dev>
+In-Reply-To: <481947@nixpkgs.nixlore.dev>
+References: <481947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481949#issuecomment-3775216839
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481947
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482093
+Merged into master as 5653c1159a38154c9c97370bba7715015cd48d89.
