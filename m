@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycwd: init at 0-unstable-2025-07-09
-Date: Mon, 19 Jan 2026 09:32:57 +0000
-Message-ID: <471436.merged.1768815177@nixpkgs.nixlore.dev>
-In-Reply-To: <471436@nixpkgs.nixlore.dev>
-References: <471436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] collabora-online: 24.04.13-2 -> 25.04.8-1
+Date: Tue, 20 Jan 2026 04:58:18 +0000
+Message-ID: <471360.c3771043791@nixpkgs.nixlore.dev>
+In-Reply-To: <471360@nixpkgs.nixlore.dev>
+References: <471360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471436
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471360#issuecomment-3771043791
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df8e96d86618b8ff59ff58036109376e3bbabe9.
+Has conflicts due to 97dee9102c1f4b449f8c1ba877bd5aadd579b789
