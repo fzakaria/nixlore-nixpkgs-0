@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elpa: 2025.06.001 -> 2025.06.002
-Date: Tue, 20 Jan 2026 00:03:33 +0000
-Message-ID: <481803.patch.071a3b9d2556@nixpkgs.nixlore.dev>
-In-Reply-To: <481803@nixpkgs.nixlore.dev>
-References: <481803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] haskellPackages: fix strictDeps build for a few packages
+Date: Tue, 20 Jan 2026 00:04:46 +0000
+Message-ID: <481801.r3679897895@nixpkgs.nixlore.dev>
+In-Reply-To: <481801@nixpkgs.nixlore.dev>
+References: <481801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481803/commits/071a3b9d25568ce2b66f79431fd65a1e9bfbe3e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481801#pullrequestreview-3679897895
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elpa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/el/elpa/package.nix b/pkgs/by-name/el/elpa/package.nix
-index 2247ce9dc58b..2fda624d90e0 100644
---- a/pkgs/by-name/el/elpa/package.nix
-+++ b/pkgs/by-name/el/elpa/package.nix
-@@ -28,13 +28,13 @@ assert blas.isILP64 == scalapack.isILP64;
- 
- stdenv.mkDerivation rec {
-   pname = "elpa";
--  version = "2025.06.001";
-+  version = "2025.06.002";
- 
-   passthru = { inherit (blas) isILP64; };
- 
-   src = fetchurl {
-     url = "https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/${version}/elpa-${version}.tar.gz";
--    sha256 = "sha256-/usf6hq0qGcLjTJAdl7wragoBi737JtzXuy6KEhRXJQ=";
-+    sha256 = "sha256-3jGAwG4rDbtWk56ErRpf0WhEZb04rSGWeS0PQCiTf9o=";
-   };
- 
-   patches = [
+The PR's base branch is set to `master`, but this PR causes 3291 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
