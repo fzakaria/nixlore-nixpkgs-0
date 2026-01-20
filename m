@@ -1,83 +1,129 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] python3Packages.equinox: 0.13.2 -> 0.13.6
-Date: Tue, 20 Jan 2026 23:38:05 +0000
-Message-ID: <482118.patch.32258e246fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] python3Packages.orbax-export: init at 0.0.8
+Date: Tue, 20 Jan 2026 23:38:06 +0000
+Message-ID: <482118.patch.ba0656bc50e7@nixpkgs.nixlore.dev>
 In-Reply-To: <482118@nixpkgs.nixlore.dev>
 References: <482118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/32258e246fe3eba7a91523b554981b02fd9dc371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/ba0656bc50e7d0e9b915381e34541731decae38b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/patrick-kidger/equinox/compare/v0.13.2...v0.13.6
-
-Changelog:
-https://github.com/patrick-kidger/equinox/releases/tag/v0.13.6
 ---
- .../python-modules/equinox/default.nix        | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ .../python-modules/orbax-export/default.nix   | 90 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/orbax-export/default.nix
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index 364f8c1366cc..841e4f2858ab 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -19,16 +19,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/orbax-export/default.nix b/pkgs/development/python-modules/orbax-export/default.nix
+new file mode 100644
+index 000000000000..0bbeac1778ef
+--- /dev/null
++++ b/pkgs/development/python-modules/orbax-export/default.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  flit-core,
++
++  # dependencies
++  absl-py,
++  dataclasses-json,
++  etils,
++  jax,
++  jaxlib,
++  jaxtyping,
++  numpy,
++  orbax-checkpoint,
++  protobuf,
++  tensorflow,
++
++  # tests
++  chex,
++  flax,
++  pytestCheckHook,
++
++  # passthru
++  orbax-export,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "equinox";
--  version = "0.13.2";
-+  version = "0.13.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "patrick-kidger";
-     repo = "equinox";
--    tag = "v${version}";
--    hash = "sha256-d7IqRuohcZ3IYpbjm76Ir6I33zI5dnHvX5eX2WjSJQk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OETWXAcCp945mMrpC8U4gSBvEeQX8RoUGZR4irBs7Ak=";
-   };
- 
-   # Relax speed constraints on tests that can fail on busy builders
-@@ -61,21 +61,27 @@ buildPythonPackage rec {
-     "-Wignore::DeprecationWarning"
-   ];
- 
-+  disabledTestPaths = [
-+    # ValueError: not enough values to unpack (expected 2, got 0)
-+    "tests/test_finalise_jaxpr.py"
++  pname = "orbax-export";
++  version = "0.0.8";
++  pyproject = true;
++
++  # Tags on the GitHub repo don't match the Pypi releases for orbax-export
++  src = fetchPypi {
++    pname = "orbax_export";
++    inherit (finalAttrs) version;
++    hash = "sha256-VE7vVk4qbxfNEbEWf+vjSLe3z1bZV13plKM9VhPdVoo=";
++  };
++
++  build-system = [
++    flit-core
 +  ];
 +
-   disabledTests = [
--    #  ValueError: The spec of NamedSharding passed to with_sharding_constraint can only refer to
--    # Auto axes of the mesh.
--    # https://github.com/patrick-kidger/equinox/issues/1171
--    "test_sharding_no_inside_jit"
--    "test_sharding_only_inside_jit"
-+    # Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
-+    # Reported upstream: https://github.com/patrick-kidger/equinox/issues/1186
-+    "test_jax_transform_warn"
++  dependencies = [
++    absl-py
++    dataclasses-json
++    etils
++    jax
++    jaxlib
++    jaxtyping
++    numpy
++    orbax-checkpoint
++    protobuf
++    tensorflow
++  ];
 +
-+    # Flaky: AssertionError: Non-linear scaling detected
-+    "test_speed_buffer_while"
-   ];
- 
-   pythonImportsCheck = [ "equinox" ];
- 
-   meta = {
-     description = "JAX library based around a simple idea: represent parameterised functions (such as neural networks) as PyTrees";
--    changelog = "https://github.com/patrick-kidger/equinox/releases/tag/v${version}";
-+    changelog = "https://github.com/patrick-kidger/equinox/releases/tag/${finalAttrs.src.tag}";
-     homepage = "https://github.com/patrick-kidger/equinox";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
++  pythonImportsCheck = [
++    "orbax"
++    "orbax.export"
++    "orbax.export.bfloat16_toolkit.python"
++  ];
++
++  nativeCheckInputs = [
++    chex
++    flax
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    cd orbax/export
++    rm -rf ./**/__init__.py
++    rm -rf typing
++  '';
++
++  # Circular dependency with flax
++  doCheck = false;
++
++  passthru.tests.pytest = orbax-export.overridePythonAttrs {
++    doCheck = true;
++  };
++
++  meta = {
++    description = "Serialization library for JAX users, enabling the exporting of JAX models to the TensorFlow SavedModel format";
++    homepage = "https://github.com/google/orbax/tree/main/export";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 89c7e9406dd1..529cba15afd2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11823,6 +11823,8 @@ self: super: with self; {
+ 
+   orbax-checkpoint = callPackage ../development/python-modules/orbax-checkpoint { };
+ 
++  orbax-export = callPackage ../development/python-modules/orbax-export { };
++
+   ordered-set = callPackage ../development/python-modules/ordered-set { };
+ 
+   orderedmultidict = callPackage ../development/python-modules/orderedmultidict { };
