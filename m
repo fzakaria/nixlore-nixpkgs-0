@@ -1,21 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiple-outputs.sh: move gi-docgen docs automatically
-Date: Fri, 04 Dec 2026 21:52:17 +0000
-Message-ID: <482888.c7425243291@nixpkgs.nixlore.dev>
-In-Reply-To: <482888@nixpkgs.nixlore.dev>
-References: <482888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci: Don't run non-reproducible doc urls check
+Date: Tue, 20 Jan 2026 20:03:26 +0000
+Message-ID: <482056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482888#issuecomment-7425243291
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe https://github.com/NixOS/nixpkgs/pull/482888#pullrequestreview-5737875666 was your nixpkgs-review run and your eog build from https://github.com/NixOS/nixpkgs/pull/482888#issuecomment-6590729517 was accidentally done on a wrong branch/PR? In any case, this PR shouldn't have been merged like that.
+Bot-based backport to `release-25.11`, triggered by a label in #482052.
 
-Besides the way this breaks glib, I also wonder whether it's generally the correct thing to move directories in `share/doc` that contain some `*devhelp*` thing to `$devdoc`. Maybe for some packages, extra docs in those directories are not even suitable for `$devdoc`. `share/doc/<something>` seems to me like it could be a relatively broad kitchen sink of documentation.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Since I don't have a simple solution in mind for this, I'm in favor of reverting this for now to unbreak glib.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Edit: Revert is happening in https://github.com/NixOS/nixpkgs/pull/597658.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482056
+base-commit: aac6bc1553b24e1acf3ece6e230ded319501628b
