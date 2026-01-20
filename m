@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starboard: 0.15.29 -> 0.15.30
-Date: Tue, 20 Jan 2026 19:10:10 +0000
-Message-ID: <482039.patch.56b9231c8636@nixpkgs.nixlore.dev>
-In-Reply-To: <482039@nixpkgs.nixlore.dev>
-References: <482039@nixpkgs.nixlore.dev>
+Subject: Sandbox escape in n8n Python task runner allows for arbitrary code execution on the underlying host.
+Date: Tue, 20 Jan 2026 19:13:00 +0000
+Message-ID: <482040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482039/commits/56b9231c863644aa0ff9a8de0fc8c72589d2f521
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482040
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/starboard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-0863](https://nvd.nist.gov/vuln/detail/CVE-2026-0863)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0062)
+- affected package maintainers: cc @gepbird
 
-diff --git a/pkgs/by-name/st/starboard/package.nix b/pkgs/by-name/st/starboard/package.nix
-index 7f9530d67641..d9c19e1d1045 100644
---- a/pkgs/by-name/st/starboard/package.nix
-+++ b/pkgs/by-name/st/starboard/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "starboard";
--  version = "0.15.29";
-+  version = "0.15.30";
- 
-   __darwinAllowLocalNetworking = true; # for tests
- 
-@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
-     owner = "aquasecurity";
-     repo = "starboard";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-co4+k+91T/M+f4zk4Q26SEoRRTKDsQpYZQY9AWOjv9o=";
-+    hash = "sha256-3Z2dALOgm68bPrchyXYd1HsWJbplTUV1JapYFoS/OPU=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+## Description
+
+Using string formatting and exception handling, an attacker may bypass n8n's python-task-executor sandbox restrictions and run arbitrary unrestricted Python code in the underlying operating system.
+
+The vulnerability can be exploited via the Code block by an authenticated user with basic permissions and can lead to a full n8n instance takeover on instances operating under "Internal" execution mode.
+
+If the instance is operating under the  "External" execution mode (ex. n8n's official Docker image) - arbitrary code execution occurs inside a Sidecar container and not the main node, which significantly reduces the vulnerability impact.
+
+CVSS CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `n8n` (1.91.3@nixos-25.05, 1.119.2@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482040
