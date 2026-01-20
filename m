@@ -1,49 +1,36 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] espeak-ng: enable compat symlinks like before
-Date: Tue, 20 Jan 2026 19:20:18 +0000
-Message-ID: <482043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] espeak-ng: enable compat symlinks like before
+Date: Tue, 20 Jan 2026 19:20:19 +0000
+Message-ID: <482043.patch.c9f96b2fce8c@nixpkgs.nixlore.dev>
+In-Reply-To: <482043@nixpkgs.nixlore.dev>
+References: <482043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482043/commits/c9f96b2fce8c18255a01e100dddf9d5e35d33981
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Fetch upstream patch so that e.g. `espeak` (no `*-ng`) exists like before.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fetch upstream patch so that e.g. 'espeak' (no *-ng) exists like before.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482043
-base-commit: 784fec254c802e72742a96196dbb801fb09ef7f7
+ pkgs/by-name/es/espeak-ng/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/es/espeak-ng/package.nix b/pkgs/by-name/es/espeak-ng/package.nix
+index 0afba656b601..2dcc47110610 100644
+--- a/pkgs/by-name/es/espeak-ng/package.nix
++++ b/pkgs/by-name/es/espeak-ng/package.nix
+@@ -74,6 +74,12 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/espeak-ng/espeak-ng/commit/83e646e711af608fafa8c01dd812cd29e073f644.patch";
+       hash = "sha256-UHuURyqRy/JVYYJH5EI5J2cpBfCNeTE24sMmheb+D2Q=";
+     })
++    # Remove after next release.
++    (fetchpatch {
++      name = "cmake-default-ESPEAK_COMPAT-to-ON.patch";
++      url = "https://github.com/espeak-ng/espeak-ng/commit/3dcbe7ea3ea85a9212968d0f05172dde4259e770.patch";
++      hash = "sha256-U694hGe+cwy7qLe/6XmNHYIhccJGsbM0CzPZT5pIpUI=";
++    })
+   ]
+   ++ lib.optionals mbrolaSupport [
+     # Hardcode correct mbrola paths.
