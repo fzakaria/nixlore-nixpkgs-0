@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uhd: fix Darwin build (fixes also Gnuradio build)
-Date: Tue, 20 Jan 2026 21:18:34 +0000
-Message-ID: <481933.c3774998099@nixpkgs.nixlore.dev>
-In-Reply-To: <481933@nixpkgs.nixlore.dev>
-References: <481933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.61-hardened1 -> v6.12.66-hardened1
+Date: Tue, 20 Jan 2026 21:19:03 +0000
+Message-ID: <481902.merged.1768943943@nixpkgs.nixlore.dev>
+In-Reply-To: <481902@nixpkgs.nixlore.dev>
+References: <481902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481933#issuecomment-3774998099
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481902
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `thrift` is already broken on Darwin, I think it won't matter much if this PR will be merged straight to `master`.
+Merged into master as b6f2fe5a2a875119fa1669f92551705495c69c32.
