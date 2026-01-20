@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 1.1.11 -> 1.1.13
-Date: Tue, 20 Jan 2026 16:12:47 +0000
-Message-ID: <473190.merged.1768925567@nixpkgs.nixlore.dev>
-In-Reply-To: <473190@nixpkgs.nixlore.dev>
-References: <473190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
+Date: Tue, 20 Jan 2026 19:52:42 +0000
+Message-ID: <473079.rc2709853197@nixpkgs.nixlore.dev>
+In-Reply-To: <473079.rc2707112978@nixpkgs.nixlore.dev>
+References: <473079@nixpkgs.nixlore.dev> <473079.rc2707112978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2709853197
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 780f75b8c6820041dbf76b6a715414a32461329f.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+> @@ -0,0 +1,203 @@
+> [...]
+> +        log.debug(f'File {commit_file} modified, committing')
+> +        repository.index.add(commit_file)
+> +        repository.index.write()
+> +        log.debug(f'''Commit message:
+> +{message}
+> +''')
+> +        tree = repository.index.write_tree()
+> +        repository.create_commit(ref, author, commiter, message, tree, parents)
+
+`pygit2` does not sign commits by itself, but it allows committing signed blobs. I will test this.
