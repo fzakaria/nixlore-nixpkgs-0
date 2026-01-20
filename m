@@ -1,54 +1,111 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/polkit: add `packages` option
-Date: Tue, 20 Jan 2026 07:27:18 +0000
-Message-ID: <481862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/polkit: add `packages` option
+Date: Tue, 20 Jan 2026 07:27:19 +0000
+Message-ID: <481862.patch.8615daad62ea@nixpkgs.nixlore.dev>
+In-Reply-To: <481862@nixpkgs.nixlore.dev>
+References: <481862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862/commits/8615daad62eab9a8f1243e7eff13e39d8008e03f
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces a `security.polkit.packages` option. We have this types of option for dbus and systemd already, but for polkit you had to add the packages to `environment.systemPackages` with the side effect of cluttering up `bin` and other directories.
-
-I have migrated some modules that contained a comment stating polkit was the only reason for including a package in `systemPackages`.
-
-This is a breaking change that will affect some people, I have added a release note about this. [A GitHub search shows about 50 cases](https://github.com/search?q=lang%3Anix+-is%3Afork+%22environment.etc.%5C%22polkit-1%22&type=code), although some of those are likely manual forks and nixpkgs modules.
-
-There isn't any test for polkit at the moment, but the rtkit test depends heavily on polkit, so I've used this to verify that the changes look okay.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/481862
-base-commit: d4221905ef70b7f4a40701ce98e3e25c3d95d082
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/security/polkit.nix             | 51 ++++++++++++++++---
+ 2 files changed, 45 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 0f0c252654b1..8a712dde5677 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -81,6 +81,8 @@
+ 
+ - `security.polkit.enablePkexecWrapper` has been introduced, making the `pkexec` setuid wrapper opt-in.
+ 
++- `security.polkit` has gotten a new option `security.polkit.packages`. This makes it impossible to write polkit rules and actions through `environment.etc."polkit-1/{actions,rules.d}/*"`. Additional rules can likely be moved to `security.extraConfig`, actions will have to be added to `security.polkit.packages` by using functions like `pkgs.writeTextDir`. See the option documentation for an example.
++
+ - Apache Kafka has dropped support for ZooKeeper mode. The `apacheKafka_3_9` and `apacheKafka_4_0` packages have been removed, as every remaining packaged version is KRaft-only. The `services.apache-kafka.zookeeper` option (previously an alias for `services.apache-kafka.settings."zookeeper.connect"`) has been removed; migrate your cluster to [KRaft](#module-services-apache-kafka-kraft) mode instead.
+ 
+ - When Avahi's mDNS resolver is enabled (`services.avahi.nssmdns4` or `services.avahi.nssmdns6`), only the minimal mDNS resolver is enabled by default to avoid adding a 5 second delay to every failed reverse hostname lookup (e.g., delaying ping by 5 seconds). The "full" mDNS resolver now remains disabled unless `services.avahi.nssmdnsFull` is also enabled. Users who have customized [`/etc/mdns.allow`](https://github.com/avahi/nss-mdns/tree/master#etcmdnsallow) to allow mDNS domains not ending `.local` must enable `services.avahi.nssmdnsFull` to continue to resolve such domains.
+diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+index 94237502160e..170df4083754 100644
+--- a/nixos/modules/security/polkit.nix
++++ b/nixos/modules/security/polkit.nix
+@@ -62,6 +62,28 @@ in
+       '';
+     };
+ 
++    packages = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      example = lib.literalExpression ''
++        with pkgs; [
++          udisks
++          rtkit
++          (writeTextDir "share/polkit-1/rules.d/20-other.rules" '''
++            ...
++          ''')
++          (writeTextDir "share/polkit-1/actions/org.example.MyService1.policy" '''
++            ...
++          ''')
++        ]
++      '';
++      description = ''
++        Packages containing polkit rulesets and actions to be added to the system.
++
++        The items should be located in {file}`@out@/share/polkit-1/` in the packages specified.
++      '';
++    };
++
+     extraConfig = mkOption {
+       type = types.lines;
+       default = "";
+@@ -114,7 +136,7 @@ in
+     systemd.services.polkit = {
+       restartTriggers = [ config.system.path ];
+       reloadTriggers = [
+-        config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
++        config.environment.etc."polkit-1".source
+       ];
+       serviceConfig.ExecStart = [
+         # nuke default ExecStart
+@@ -162,16 +184,29 @@ in
+     # The polkit daemon reads action/rule files
+     environment.pathsToLink = [ "/share/polkit-1" ];
+ 
++    environment.etc."polkit-1".source = pkgs.symlinkJoin {
++      name = "polkit-rules";
++      paths = [
++        cfg.packages
++        (pkgs.linkFarm "polkitd-conf-dir" {
++          "share/polkit-1/polkitd.conf" = iniFmt.generate "polkitd.conf" cfg.settings;
++        })
++      ];
++      stripPrefix = "/share/polkit-1";
++    };
++
+     # PolKit rules for NixOS.
+-    environment.etc."polkit-1/rules.d/10-nixos.rules".text = ''
+-      polkit.addAdminRule(function(action, subject) {
+-        return [${lib.concatStringsSep ", " (map (i: "\"${i}\"") cfg.adminIdentities)}];
+-      });
++    security.polkit.packages = [
++      # TODO: validation on compilation (at least against typos)
++      (pkgs.writeTextDir "share/polkit-1/rules.d/10-nixos.rules" ''
++        polkit.addAdminRule(function(action, subject) {
++          return [${lib.concatStringsSep ", " (map (i: "\"${i}\"") cfg.adminIdentities)}];
++        });
+ 
+-      ${cfg.extraConfig}
+-    ''; # TODO: validation on compilation (at least against typos)
++        ${cfg.extraConfig}
++      '')
++    ];
+ 
+-    environment.etc."polkit-1/polkitd.conf".source = iniFmt.generate "polkitd.conf" cfg.settings;
+     security.pam.services.polkit-1 = { };
+ 
+     security.wrappers.pkexec = {
