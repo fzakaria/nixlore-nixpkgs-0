@@ -1,92 +1,57 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] python3Packages.flax: 0.12.2 -> 0.12.6
-Date: Tue, 20 Jan 2026 23:38:07 +0000
-Message-ID: <482118.patch.3de4582d9fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] python3Packages.lineax: 0.0.8 -> 0.1.0
+Date: Tue, 20 Jan 2026 23:38:08 +0000
+Message-ID: <482118.patch.b08427180737@nixpkgs.nixlore.dev>
 In-Reply-To: <482118@nixpkgs.nixlore.dev>
 References: <482118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/3de4582d9fd207e02a2aeb5f70e5163e4178c65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482118/commits/b08427180737e96ce77e59257e6ebdff01a01202
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/flax/compare/v0.12.2...v0.12.6
+Diff: https://github.com/patrick-kidger/lineax/compare/v0.0.8...v0.1.0
 
-Changelog: https://github.com/google/flax/releases/tag/v0.12.6
+Changelog: https://github.com/patrick-kidger/lineax/releases/tag/v0.1.0
 ---
- .../python-modules/flax/default.nix           | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/lineax/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index 9e9a91f0fd70..119b841cde81 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -13,14 +13,12 @@
-   numpy,
-   optax,
-   orbax-checkpoint,
-+  orbax-export,
-   pyyaml,
-   rich,
-   tensorstore,
-   typing-extensions,
- 
--  # optional-dependencies
--  matplotlib,
--
-   # tests
-   cloudpickle,
-   keras,
-@@ -36,16 +34,16 @@
-   tomlq,
+diff --git a/pkgs/development/python-modules/lineax/default.nix b/pkgs/development/python-modules/lineax/default.nix
+index 3f31208364de..e61fdf039eea 100644
+--- a/pkgs/development/python-modules/lineax/default.nix
++++ b/pkgs/development/python-modules/lineax/default.nix
+@@ -18,16 +18,16 @@
+   python,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "flax";
--  version = "0.12.2";
-+  version = "0.12.6";
+   pname = "lineax";
+-  version = "0.0.8";
++  version = "0.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "google";
-     repo = "flax";
+     owner = "patrick-kidger";
+     repo = "lineax";
 -    tag = "v${version}";
--    hash = "sha256-Wdfc35/iah98C5WNYZWiAd2FJUJlyGLJ8xELpuYD3GU=";
+-    hash = "sha256-VMTDCExgxfCcd/3UZAglfAxAFaSjzFJJuvSWJAx2tJs=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rIDfF9W8cxF0njH4e4uhqURQ0C4N8Boe76u6meMgC34=";
++    hash = "sha256-oUqJRp4pge3t9g7o/9PCZTb7e4EPkBEGLclHMIdUqiw=";
    };
  
-   build-system = [
-@@ -60,6 +58,7 @@ buildPythonPackage rec {
-     numpy
-     optax
-     orbax-checkpoint
-+    orbax-export
-     pyyaml
-     rich
-     tensorstore
-@@ -67,10 +66,6 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  optional-dependencies = {
--    all = [ matplotlib ];
--  };
--
-   pythonImportsCheck = [ "flax" ];
- 
-   nativeCheckInputs = [
-@@ -132,8 +127,8 @@ buildPythonPackage rec {
+   build-system = [ hatchling ];
+@@ -59,8 +59,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Neural network library for JAX";
-     homepage = "https://github.com/google/flax";
--    changelog = "https://github.com/google/flax/releases/tag/v${version}";
-+    changelog = "https://github.com/google/flax/releases/tag/${finalAttrs.src.tag}";
+     description = "Linear solvers in JAX and Equinox";
+     homepage = "https://github.com/patrick-kidger/lineax";
+-    changelog = "https://github.com/patrick-kidger/lineax/releases/tag/${src.tag}";
++    changelog = "https://github.com/patrick-kidger/lineax/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ndl ];
+     maintainers = with lib.maintainers; [ GaetanLepage ];
    };
 -}
 +})
