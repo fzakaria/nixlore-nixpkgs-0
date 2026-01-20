@@ -1,23 +1,22 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] plasticity: 25.2.11 -> 25.3.8
-Date: Tue, 20 Jan 2026 21:11:44 +0000
-Message-ID: <482074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azahar: fix darwin build
+Date: Tue, 20 Jan 2026 21:12:52 +0000
+Message-ID: <482075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482074
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482075
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Things done
-Plasticity changed the way is uses openGL: changes made to reflect that.
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
@@ -29,7 +28,7 @@ Plasticity changed the way is uses openGL: changes made to reflect that.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -43,5 +42,5 @@ Plasticity changed the way is uses openGL: changes made to reflect that.
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482074
-base-commit: 59c46b9688c60168893b9aa23c024deb63bde2bd
+GitHub: https://github.com/NixOS/nixpkgs/pull/482075
+base-commit: 63ff7e6fd51f1eb9efa3040326c78aa3dabf3a12
