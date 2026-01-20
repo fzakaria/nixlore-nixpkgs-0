@@ -1,79 +1,64 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.23.12-unstable-2026-01-15 -> 0.23.13
-Date: Tue, 20 Jan 2026 02:28:37 +0000
-Message-ID: <481834.patch.f111164fe864@nixpkgs.nixlore.dev>
-In-Reply-To: <481834@nixpkgs.nixlore.dev>
-References: <481834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] rocmPackages.migraphx: fix abseil include
+Date: Tue, 20 Jan 2026 02:32:20 +0000
+Message-ID: <481835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481834/commits/f111164fe864a7463aa148cfaada6f55a9405f3c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481835
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.13-beta
-(cherry picked from commit 0016f9a953d0f3bd0017ba0268661a3c8d5f47e0)
----
- pkgs/by-name/fr/freetube/package.nix             |  9 ++++-----
- .../by-name/fr/freetube/patch-build-script.patch | 16 ++++++++--------
- 2 files changed, 12 insertions(+), 13 deletions(-)
+currently errors with:
 
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index 49cdbdf5ffd6..26ed6654cbb2 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -20,14 +20,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.23.12-unstable-2026-01-15";
-+  version = "0.23.13";
- 
-   src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
--    # tag = "v${finalAttrs.version}-beta";
--    rev = "e110a4b603e0f5f275d210aea005698a0d4b26ad";
--    hash = "sha256-kq6twf7ce2987iHtwikPzolzzbxr1xcoirqUGpPG4V8=";
-+    tag = "v${finalAttrs.version}-beta";
-+    hash = "sha256-vnqrl/2hxL0RQbLHkgRntyTRSWmhMM7hOi31r4pKCgs=";
-   };
- 
-   # Darwin requires writable Electron dist
-@@ -50,7 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-E6D2Uo06MAcnOKy00e5JoLdKQOeGVr7y7Lu6rZ1F82M=";
-+    hash = "sha256-sM9CkDnATSEUf/uuUyT4JuRmjzwa1WzIyNYEw69MPtU=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/fr/freetube/patch-build-script.patch b/pkgs/by-name/fr/freetube/patch-build-script.patch
-index 91aa139eed4c..0e8baf9d4e3a 100644
---- a/pkgs/by-name/fr/freetube/patch-build-script.patch
-+++ b/pkgs/by-name/fr/freetube/patch-build-script.patch
-@@ -1,13 +1,13 @@
--diff --git a/_scripts/ebuilder.config.mjs b/_scripts/ebuilder.config.mjs
--index 55e72b227..d218f5ac4 100644
----- a/_scripts/ebuilder.config.mjs
--+++ b/_scripts/ebuilder.config.mjs
--@@ -2,6 +2,8 @@ import packageDetails from '../package.json' with { type: 'json' }
-+diff --git a/_scripts/ebuilder.config.js b/_scripts/ebuilder.config.js
-+index 14d0d9df1..c5fc569c8 100644
-+--- a/_scripts/ebuilder.config.js
-++++ b/_scripts/ebuilder.config.js
-+@@ -1,6 +1,8 @@
-+ const { name, productName } = require('../package.json')
-  
-- /** @type {import('electron-builder').Configuration} */
-- export default {
-+ const config = {
- +  electronVersion: "@electron-version@",
- +  electronDist: "electron-dist",
--   appId: `io.freetubeapp.${packageDetails.name}`,
-+   appId: `io.freetubeapp.${name}`,
-    copyright: 'Copyleft © 2020-2025 freetubeapp@protonmail.com',
-    // asar: false,
+    cd /build/source/build/src/tf && /nix/store/pbmzp0a639n7bgch2ayainja9bvhfri9-clr-7.0.2/bin/amdclang++  -isystem /build/source/build/src/tf -isystem /nix/store/kiqarh0s4z2kcd7p3sq049kcc85syww8-protobuf-32.1/inclu>
+    In file included from /build/source/build/src/onnx/onnx.pb.cc:6:
+    In file included from /build/source/build/src/onnx/onnx.pb.h:20:
+    /nix/store/kiqarh0s4z2kcd7p3sq049kcc85syww8-protobuf-32.1/include/google/protobuf/io/coded_stream.h:101:10: fatal error: 'absl/base/optimization.h' file not found
+      101 | #include "absl/base/optimization.h"
+          |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+    [  5%] Building CXX object src/targets/gpu/CMakeFiles/embed_lib_migraphx_kernels.dir/migraphx/kernels/copy.hpp.cpp.o
+    cd /build/source/build/src/targets/gpu && /nix/store/pbmzp0a639n7bgch2ayainja9bvhfri9-clr-7.0.2/bin/amdclang++  -I/build/source/build/src/targets/gpu/embed/migraphx_kernels/include -w -isystem/nix/store/46my897r>
+    In file included from /build/source/build/src/tf/graph.pb.cc:6:
+    In file included from /build/source/build/src/tf/graph.pb.h:20:
+    /nix/store/kiqarh0s4z2kcd7p3sq049kcc85syww8-protobuf-32.1/include/google/protobuf/io/coded_stream.h:101:10: fatal error: 'absl/base/optimization.h' file not found
+      101 | #include "absl/base/optimization.h"
+          |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+
+https://hydra.nixos.org/build/319556415
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481835
+base-commit: c95fc42eb1ade94635b8a0e64e63e337459c1c3e
