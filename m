@@ -1,44 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-native-ci: 0.11.1 -> 0.12.0
-Date: Tue, 20 Jan 2026 08:58:11 +0000
-Message-ID: <481893.patch.3918e6059139@nixpkgs.nixlore.dev>
-In-Reply-To: <481893@nixpkgs.nixlore.dev>
-References: <481893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: use pname and version instead of name
+Date: Tue, 20 Jan 2026 08:58:48 +0000
+Message-ID: <481717.r3681070096@nixpkgs.nixlore.dev>
+In-Reply-To: <481717@nixpkgs.nixlore.dev>
+References: <481717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481893/commits/3918e6059139ab2be564f7c45b29afaf20aa6868
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481717#pullrequestreview-3681070096
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3qg5TKmN83afz2fj9z3fQjU8vaYE/tree/NEWS.md
----
- pkgs/by-name/ra/radicle-native-ci/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/radicle-native-ci/package.nix b/pkgs/by-name/ra/radicle-native-ci/package.nix
-index c17da970c09a..cde2a8d630ef 100644
---- a/pkgs/by-name/ra/radicle-native-ci/package.nix
-+++ b/pkgs/by-name/ra/radicle-native-ci/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-native-ci";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z3qg5TKmN83afz2fj9z3fQjU8vaYE";
-     node = "z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OjQBq4QopT4dr1/z73fqlGLjQIjUY51/II9m2qQMW1w=";
-+    hash = "sha256-Hi5QdYVFSvP8AEKcH7yIA7PpaTSe0hBcF3vgCNilCKg=";
-   };
- 
--  cargoHash = "sha256-zyEdlAXaooEkxD4aZ1poIUX3OwXtP4nFAyOWJDdw1p8=";
-+  cargoHash = "sha256-N1XyMarKCctor5r7AePMuV/BzWiQwXphJFqye0cqO3k=";
- 
-   preCheck = ''
-     git config --global user.name nixbld
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
