@@ -1,36 +1,36 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espeak-ng: enable compat symlinks like before
-Date: Tue, 20 Jan 2026 19:20:19 +0000
-Message-ID: <482043.patch.c9f96b2fce8c@nixpkgs.nixlore.dev>
-In-Reply-To: <482043@nixpkgs.nixlore.dev>
-References: <482043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.iteration-utilities: fix build
+Date: Tue, 20 Jan 2026 19:23:11 +0000
+Message-ID: <481743.c3774560951@nixpkgs.nixlore.dev>
+In-Reply-To: <481743@nixpkgs.nixlore.dev>
+References: <481743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482043/commits/c9f96b2fce8c18255a01e100dddf9d5e35d33981
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481743#issuecomment-3774560951
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetch upstream patch so that e.g. 'espeak' (no *-ng) exists like before.
----
- pkgs/by-name/es/espeak-ng/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/es/espeak-ng/package.nix b/pkgs/by-name/es/espeak-ng/package.nix
-index 0afba656b601..2dcc47110610 100644
---- a/pkgs/by-name/es/espeak-ng/package.nix
-+++ b/pkgs/by-name/es/espeak-ng/package.nix
-@@ -74,6 +74,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/espeak-ng/espeak-ng/commit/83e646e711af608fafa8c01dd812cd29e073f644.patch";
-       hash = "sha256-UHuURyqRy/JVYYJH5EI5J2cpBfCNeTE24sMmheb+D2Q=";
-     })
-+    # Remove after next release.
-+    (fetchpatch {
-+      name = "cmake-default-ESPEAK_COMPAT-to-ON.patch";
-+      url = "https://github.com/espeak-ng/espeak-ng/commit/3dcbe7ea3ea85a9212968d0f05172dde4259e770.patch";
-+      hash = "sha256-U694hGe+cwy7qLe/6XmNHYIhccJGsbM0CzPZT5pIpUI=";
-+    })
-   ]
-   ++ lib.optionals mbrolaSupport [
-     # Hardcode correct mbrola paths.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481743`
+Commit: `74d7b3cddc16738678388a68b83fd61ece1189b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.iteration-utilities
+- python313Packages.iteration-utilities.dist
+- python314Packages.copier
+- python314Packages.copier.dist
+- python314Packages.iteration-utilities
+- python314Packages.iteration-utilities.dist
