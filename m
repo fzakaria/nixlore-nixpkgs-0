@@ -1,87 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: joe: Only uses the store joerc
-Date: Tue, 20 Jan 2026 06:05:06 +0000
-Message-ID: <481854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-verify-units-hook: init
+Date: Tue, 20 Jan 2026 06:12:36 +0000
+Message-ID: <481855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481854
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481855
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This PR introduces a new hook for statically checking systemd units. By including it in `nativeInstallCheckInputs` and enabling `installCheckPhase`, it will run all units found in the default locations, as well as any locations specified.
 
-- Stable (25.11)
+There was a bit of an issue with running `systemd-analyze verify` inside the nix sandbox, because `/run/systemd` is not there and it doesn't seem like it's possible do make it. I eventually landed on working around it with bubblewrap, but if anyone has a better solution I'm all ears.
 
-### Describe the bug
+Another issue I met along the way was with man. I was originally planning to set `$PATH` and `$MANPATH` so that `systemd-analyze verify` would have everything it needed to check the manpages in `[Unit].Documentation=` directives, but it seemingly didn't want to pick up one or both of the envvars (probably `$MANPATH`, but I haven't verified). Left a TODO for this.
 
-Even if setting `environment.etc."joe/joerc".text = "..."` or `environment.etc."joe/joerc".source="path-to-preferred-joerc"`, the `joe` editor from nixpkgs will only support running from ~/.joerc or the store's `/etc/joe/joerc`, like so:
+It would be cool if this could be run on all units in an entire nixos configuration, or a subset of them, but I'll leave that as a future idea for now.
 
-```
-strace -e openat joe 2>&1 | grep joerc
-openat(AT_FDCWD, "/home/hunter/.joerc", O_RDONLY) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/076sizkn90n5c4kpyq2nqwdhpa3jl2xm-joe-4.6/etc/joe/joerc", O_RDONLY) = 3
-```
+Part of the code is copied from `udevCheckHook`.
 
-### Steps to reproduce
+## Things done
 
-1. Add `joe` to the system environment
-2. Add a statement such as `environment.etc"joe/joerc".text="..."` to `configuration.nix` and rebuild
-3. `sudo joe`
-4. Notice that the store joerc is still used
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Should be able to source a customizable joerc file with environment.etc
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```
-strace -e openat joe 2>&1 | grep joerc
-openat(AT_FDCWD, "/home/hunter/.joerc", O_RDONLY) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/076sizkn90n5c4kpyq2nqwdhpa3jl2xm-joe-4.6/etc/joe/joerc", O_RDONLY) = 3
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.5, NixOS, 25.11 (Xantusia), 25.11.4137.72ac591e7370`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/5amjhn2ryjqgf0f7lqrf5p8frn9jlh5p-nixos-25.11.4137.72ac591e7370/nixos`
-
-
-### Notify maintainers
-
-No maintainers found (I would be interested in fixing something like this myself, but I just started using Nix / NixOS recently and am still learning)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/481854
+GitHub: https://github.com/NixOS/nixpkgs/pull/481855
+base-commit: a579f6fdeba98a96235b0f9d711f35738e1cd416
