@@ -1,17 +1,34 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.rpp-opencl: is broken, fails to build.
-Date: Tue, 20 Jan 2026 17:10:47 +0000
-Message-ID: <481463.c3774016090@nixpkgs.nixlore.dev>
-In-Reply-To: <481463@nixpkgs.nixlore.dev>
-References: <481463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20260113 -> 20260118-1
+Date: Tue, 20 Jan 2026 17:13:59 +0000
+Message-ID: <481393.c3774030725@nixpkgs.nixlore.dev>
+In-Reply-To: <481393@nixpkgs.nixlore.dev>
+References: <481393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481463#issuecomment-3774016090
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481393#issuecomment-3774030725
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah my bad. So it's working in prismlauncher already with its FHS env and it's not working when you run it directly because you aren't in one.
+## `nixpkgs-review` result
 
-You could set up a FHS env definition in a devShell or shell.nix with the required libraries. You could also try using `steam-run` from nixpkgs to launch the server, it's already set up and has ≈the kitchen sink in an FHS env. Just prefix the invocation with steam-run like `steam-run java ...`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481393`
+Commit: `927729c7a6e7669f17c064b671fdeab3ec9fbca9`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
