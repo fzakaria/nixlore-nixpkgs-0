@@ -1,68 +1,31 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] owocr: 1.22.8 -> 1.26.3
-Date: Tue, 20 Jan 2026 01:07:57 +0000
-Message-ID: <481819.patch.4aa394558334@nixpkgs.nixlore.dev>
-In-Reply-To: <481819@nixpkgs.nixlore.dev>
-References: <481819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvrs: use correct updateScript attribute name
+Date: Tue, 20 Jan 2026 01:09:26 +0000
+Message-ID: <481811.c3770604555@nixpkgs.nixlore.dev>
+In-Reply-To: <481811@nixpkgs.nixlore.dev>
+References: <481811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481819/commits/4aa3945583345508737dbcce3dbf37def3263c83
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481811#issuecomment-3770604555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owocr/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+@koibtw wants to merge this PR.
 
-diff --git a/pkgs/by-name/ow/owocr/package.nix b/pkgs/by-name/ow/owocr/package.nix
-index 8b57199c3ab5..c05a5605c9ca 100644
---- a/pkgs/by-name/ow/owocr/package.nix
-+++ b/pkgs/by-name/ow/owocr/package.nix
-@@ -3,18 +3,26 @@
-   python3Packages,
-   fetchFromGitHub,
- }:
--python3Packages.buildPythonApplication {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "owocr";
--  version = "1.22.8";
-+  version = "1.26.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AuroraWright";
-     repo = "owocr";
--    rev = "9b9c8b1b4f12a592877a66d727eb25a30462c177"; # no tags
--    hash = "sha256-N9XbuoUbb1qxp/dFacpuDErh01oWmKRdTon3OvLaMfc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/eee0uOWZgjHKhN3Ie75qxXqlSH1Fm3ipDYkvyIK5LM=";
-   };
- 
-+  # we use pystray directly to avoid making a new package
-+  # that only carries a single patch for windows double click support.
-+  # pythonRelaxDeps was not successful in patching
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "pystrayfix>=0.19.8" "pystray"
-+  '';
-+
-   build-system = [ python3Packages.setuptools ];
- 
-   dependencies = with python3Packages; [
-@@ -40,6 +48,8 @@ python3Packages.buildPythonApplication {
-     manga-ocr
-     rapidocr
-     requests # winRT OCR
-+    python3Packages.obsws-python
-+    python3Packages.pystray
-     python3Packages.pynputfix
-     curl-cffi
-     pygobject3
-@@ -55,4 +65,4 @@ python3Packages.buildPythonApplication {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: koibtw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: koibtw is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
