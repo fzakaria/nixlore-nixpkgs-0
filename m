@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lzszt" <lzszt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2025-12-29 -> 0-unstable-2026-01-19
-Date: Tue, 20 Jan 2026 10:25:18 +0000
-Message-ID: <477744.merged.1768904718@nixpkgs.nixlore.dev>
-In-Reply-To: <477744@nixpkgs.nixlore.dev>
-References: <477744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sieve-editor-gui: Pin nodejs to nodejs22
+Date: Tue, 20 Jan 2026 14:11:09 +0000
+Message-ID: <477694.rc2708526067@nixpkgs.nixlore.dev>
+In-Reply-To: <477694.rc2677628980@nixpkgs.nixlore.dev>
+References: <477694@nixpkgs.nixlore.dev> <477694.rc2677628980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477744
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477694#discussion_r2708526067
+X-GitHub-Login: lzszt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9895c8f4546987c35a4a8c6f6f1dc08ecdb5aa1.
+> diff --git a/pkgs/by-name/si/sieve-editor-gui/package.nix b/pkgs/by-name/si/sieve-editor-gui/package.nix
+> @@ -28,7 +29,7 @@ let
+>        '';
+>  in
+>  
+> -buildNpmPackage {
+> +buildNpmPackage.override { nodejs = nodejs_22; } {
+
+I've changed the PR to only set nodejs.
