@@ -1,38 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyexploitdb: 0.3.9 -> 0.3.10
-Date: Tue, 20 Jan 2026 11:02:41 +0000
-Message-ID: <481920.patch.e3db3ea537b3@nixpkgs.nixlore.dev>
-In-Reply-To: <481920@nixpkgs.nixlore.dev>
-References: <481920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wordpressPackages.plugins.cookie-notice: 2.5.6 -> 2.5.11
+Date: Tue, 20 Jan 2026 11:02:58 +0000
+Message-ID: <481921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481920/commits/e3db3ea537b33b58b61b43ceaf10a1e024fbb2ff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
----
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #480991.
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index da4c6f686c32..e640a29a0713 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyexploitdb";
--  version = "0.3.9";
-+  version = "0.3.10";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-ef4+I0xjYLfe4QPgfZNWLQB+0WAA4WUEn1W6uTSGkjU=";
-+    hash = "sha256-EZX2eCNc46UuqbBEypjp6NcHOAI6C7SiFu+AZPXcSg8=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/481921
+base-commit: c7a30c1a2efc5e5c4620c7e6d928ddcb6ea75d1e
