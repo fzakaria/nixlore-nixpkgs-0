@@ -1,51 +1,57 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Vonfry" <dev@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.AppXMLDocBookBuilder: init at 0.1101
-Date: Tue, 20 Jan 2026 13:13:59 +0000
-Message-ID: <481945.patch.a95e89d83f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fortune: 3.24.0 -> 3.26.0
+Date: Tue, 20 Jan 2026 13:14:00 +0000
+Message-ID: <481945.patch.43c2e0b96c8b@nixpkgs.nixlore.dev>
 In-Reply-To: <481945@nixpkgs.nixlore.dev>
 References: <481945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481945/commits/a95e89d83f32d72bdc8eda1313f9f75a57a52c41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481945/commits/43c2e0b96c8baf12dd34b185ac281b7c783d7737
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/by-name/fo/fortune/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 956026510015..7ed423a92984 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -1393,6 +1393,28 @@ with self;
-     };
+diff --git a/pkgs/by-name/fo/fortune/package.nix b/pkgs/by-name/fo/fortune/package.nix
+index faf4fb964527..b98527cc59bc 100644
+--- a/pkgs/by-name/fo/fortune/package.nix
++++ b/pkgs/by-name/fo/fortune/package.nix
+@@ -7,24 +7,31 @@
+   perl,
+   rinutils,
+   fortune,
++  libxslt,
++  docbook-xsl-nons,
+   withOffensive ? false,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fortune-mod";
+-  version = "3.24.0";
++  version = "3.26.0";
+ 
+   # We use fetchurl instead of fetchFromGitHub because the release pack has some
+   # special files.
+   src = fetchurl {
+     url = "https://github.com/shlomif/fortune-mod/releases/download/fortune-mod-${version}/fortune-mod-${version}.tar.xz";
+-    sha256 = "sha256-Hzh4dyVOleq2H5NyV7QmCfKbmU7wVxUxZVu/w6KsdKw=";
++    sha256 = "sha256-rE0UhsrJuZkEkQcTa5QQb+mKSurADsY1sUTEN2S//kw=";
    };
  
-+  AppXMLDocBookBuilder = buildPerlPackage {
-+    pname = "docmake";
-+    version = "0.1101";
-+
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/App-XML-DocBook-Builder-0.1101.tar.gz";
-+      hash = "sha256-oa8C24OsbeaNdLIssSz/KH3MNFr0WuQJ67govyhxmqQ=";
-+    };
-+
-+    buildInputs = [
-+      ClassXSAccessor
-+      TestTrap
-+      FileShouldUpdate
-+    ];
-+
-+    meta = {
-+      description = "automated builder from DocBook/XML to its output formats (e.g XHTML5 or PDF)";
-+      homepage = "https://github.com/shlomif/docmake";
-+      license = lib.licenses.mit;
-+    };
-+  };
-+
-   ArchiveAnyLite = buildPerlPackage {
-     pname = "Archive-Any-Lite";
-     version = "0.11";
+   nativeBuildInputs = [
+     cmake
+-    perl
++    (perl.withPackages (p: [
++      p.PathTiny
++      p.AppXMLDocBookBuilder
++    ]))
+     rinutils
++    libxslt
++    docbook-xsl-nons
+   ]
+   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     # "strfile" must be in PATH for cross-compiling builds.
