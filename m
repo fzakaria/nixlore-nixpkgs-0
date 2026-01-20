@@ -1,17 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.onnxruntime: fix build
-Date: Tue, 20 Jan 2026 18:52:38 +0000
-Message-ID: <480773.rc2709670397@nixpkgs.nixlore.dev>
-In-Reply-To: <480773.rc2709125246@nixpkgs.nixlore.dev>
-References: <480773@nixpkgs.nixlore.dev> <480773.rc2709125246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add disable-hooks and enable-hooks options
+Date: Tue, 20 Jan 2026 19:03:49 +0000
+Message-ID: <480839.c3774487659@nixpkgs.nixlore.dev>
+In-Reply-To: <480839@nixpkgs.nixlore.dev>
+References: <480839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480773#discussion_r2709670397
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480839#issuecomment-3774487659
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/patchutils/getenv-signature.patch b/pkgs/tools/text/patchutils/getenv-signature.patch
-
-The patchutils changes are from #479064, they are simply a requirement to get this to build
+@ereslibre what's the status on this?
