@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zopfli: 0.2.3 -> 0.4.0, modernize
-Date: Tue, 20 Jan 2026 14:15:19 +0000
-Message-ID: <481952.r3682407667@nixpkgs.nixlore.dev>
-In-Reply-To: <481952@nixpkgs.nixlore.dev>
-References: <481952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
+Date: Tue, 20 Jan 2026 14:15:27 +0000
+Message-ID: <481847.c3773099572@nixpkgs.nixlore.dev>
+In-Reply-To: <481847@nixpkgs.nixlore.dev>
+References: <481847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481952#pullrequestreview-3682407667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#issuecomment-3773099572
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481847 --additional-package tailscale.tests`
+Commit: `f0c9abd01234eef5d29f541d8211910a263490b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth (tailscale.tests.tailscale-nginx-auth)
+- tailscale.derper
+- tailscale.tests.headscale
+- tailscale.tests.tests
+- tailscale.tests.tests.derper
+- trayscale
