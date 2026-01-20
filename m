@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.844 -> 0.0.852
-Date: Tue, 20 Jan 2026 07:17:01 +0000
-Message-ID: <481845.r3680684201@nixpkgs.nixlore.dev>
-In-Reply-To: <481845@nixpkgs.nixlore.dev>
-References: <481845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: skip unstable versions in updateScript
+Date: Tue, 20 Jan 2026 07:17:43 +0000
+Message-ID: <481722.merged.1768893463@nixpkgs.nixlore.dev>
+In-Reply-To: <481722@nixpkgs.nixlore.dev>
+References: <481722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481845#pullrequestreview-3680684201
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as d35f9bb773c0c4eab60db42186694ce28813f8bd.
