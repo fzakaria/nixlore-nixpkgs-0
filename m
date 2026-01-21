@@ -1,27 +1,17 @@
-From: "ggirol-rc" <ggirol-rc@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap once per output instead of only the first output
-Date: Wed, 21 Jan 2026 10:49:13 +0000
-Message-ID: <481986.rc2712013362@nixpkgs.nixlore.dev>
-In-Reply-To: <481986.rc2709036399@nixpkgs.nixlore.dev>
-References: <481986@nixpkgs.nixlore.dev> <481986.rc2709036399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.11.5 -> 10.11.6
+Date: Wed, 21 Jan 2026 10:52:58 +0000
+Message-ID: <481594.r3686565431@nixpkgs.nixlore.dev>
+In-Reply-To: <481594@nixpkgs.nixlore.dev>
+References: <481594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481986#discussion_r2712013362
-X-GitHub-Login: ggirol-rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481594#pullrequestreview-3686565431
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-> @@ -72,12 +74,16 @@ wrapQtAppsHook() {
-> [...]
->  
-> -    # guard against running multiple times (e.g. due to propagation)
-> -    [ -z "$wrapQtAppsHookHasRun" ] || return 0
-> -    wrapQtAppsHookHasRun=1
-> +    local doneOutput
-> +    for doneOutput in "${qtWrapperDoneForOuputs[@]}"; do
-> +      if [ "$doneOutput" = "$prefix" ]; then
-> +        return 0
+Approved.
 
-changed, thanks
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
