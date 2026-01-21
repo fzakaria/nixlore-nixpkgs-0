@@ -1,40 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.storage3: 0.12.1 -> 0.12.2
-Date: Wed, 21 Jan 2026 17:42:06 +0000
-Message-ID: <482364.patch.7b80e2547015@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.strawberry-django: 0.65.1 -> 0.74.1
+Date: Wed, 21 Jan 2026 17:42:07 +0000
+Message-ID: <482364.patch.69e4961e5e59@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/7b80e25470157d4f7ffce4a1647e994c500bc238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/69e4961e5e59f32f615c10464836cf8bab20e35d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/strawberry-graphql/strawberry-django/blob/0.74.1/CHANGELOG.md
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/storage3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/strawberry-django/default.nix     | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/storage3/default.nix b/pkgs/development/python-modules/storage3/default.nix
-index d3b761bff64d..c5d0dc277fd6 100644
---- a/pkgs/development/python-modules/storage3/default.nix
-+++ b/pkgs/development/python-modules/storage3/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
+index b5abd44e5a9b..777e3ebccbd2 100644
+--- a/pkgs/development/python-modules/strawberry-django/default.nix
++++ b/pkgs/development/python-modules/strawberry-django/default.nix
+@@ -4,8 +4,7 @@
+   fetchFromGitHub,
+ 
+   # build-system
+-  poetry-core,
+-  setuptools,
++  hatchling,
+ 
+   # dependencies
+   asgiref,
+@@ -35,14 +34,14 @@
  
  buildPythonPackage rec {
-   pname = "storage3";
--  version = "0.12.1";
-+  version = "0.12.2";
+   pname = "strawberry-django";
+-  version = "0.65.1";
++  version = "0.74.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "storage-py";
-     tag = "v${version}";
--    hash = "sha256-Ef309CTnzbaqKAVMdvroUYAy9RImWZZqhsnwRdpGVkk=";
-+    hash = "sha256-ACilbwSCNEsXyr2lUTkhOgfw/SiTnwj+rA07tnuFy5A=";
+     owner = "strawberry-graphql";
+     repo = "strawberry-django";
+-    tag = "v${version}";
+-    hash = "sha256-cX/eG6qWe/h9U4p1pMhhI+bZ5pLmiwGeYxNthKvdI6o=";
++    tag = version;
++    hash = "sha256-8T5lYM5JrxbeDCgvSGvBsimsF+tMwjS1hroqw2Gf7aA=";
    };
+ 
+   postPatch = ''
+@@ -51,8 +50,7 @@ buildPythonPackage rec {
+   '';
+ 
+   build-system = [
+-    poetry-core
+-    setuptools
++    hatchling
+   ];
  
    dependencies = [
