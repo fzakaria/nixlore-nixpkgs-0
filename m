@@ -1,22 +1,37 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swt: 4.34 -> 4.41
-Date: Wed, 21 Jan 2026 07:41:06 +0000
-Message-ID: <482179.c3776612647@nixpkgs.nixlore.dev>
-In-Reply-To: <482179@nixpkgs.nixlore.dev>
-References: <482179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] palemoon-bin: 33.9.1 -> 34.0.0
+Date: Wed, 21 Jan 2026 07:42:00 +0000
+Message-ID: <482201.r3685761431@nixpkgs.nixlore.dev>
+In-Reply-To: <482201@nixpkgs.nixlore.dev>
+References: <482201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482179#issuecomment-3776612647
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482201#pullrequestreview-3685761431
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge this pr to have tuxguitar on darwin: #458083
+Approved.
 
-```
-❯ nix run .#tuxguitar
-Libraries for platform cocoa cannot be loaded because of incompatible environment
-```
+## `nixpkgs-review` result
 
-Maybe need to patch isLoadable() to always return true https://github.com/eclipse-platform/eclipse.platform.swt/blob/a67b2fc2286d01facd5971d44c4f76dede6b6a97/bundles/org.eclipse.swt/Eclipse%20SWT%20PI/common/org/eclipse/swt/internal/Library.java#L194
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482201`
+Commit: `eb0efd0374999399765313f28119d1bad0510c47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- palemoon-bin
+- palemoon-gtk2-bin
+
+---
+
+https://github.com/user-attachments/assets/8b1207b3-efce-4e40-a968-1d5e4dd8462b
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
