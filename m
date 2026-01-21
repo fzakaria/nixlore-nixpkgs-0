@@ -1,23 +1,47 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: switch fails in emergency mode or nixos-enter chroot
-Date: Wed, 21 Jan 2026 02:36:46 +0000
-Message-ID: <482080.c3775857633@nixpkgs.nixlore.dev>
-In-Reply-To: <482080@nixpkgs.nixlore.dev>
-References: <482080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ramalama: 0.15.0 -> 0.17.1
+Date: Wed, 21 Jan 2026 02:42:49 +0000
+Message-ID: <482154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482080#issuecomment-3775857633
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482154
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The package search lists @jmbaur as maintainer of switch-to-configuration-ng.
-> > 
-> > But it might be a UX issue of nixos-rebuild when the behavior is expected.
-> 
-> Maybe, but those messages come directly from `switch-to-configuration`. Adding logic to `nixos-rebuild` to try to parse those errors and give better feedback to the user seems... less than ideal to say the least.
-> 
-> It also means if `switch-to-configuration` changes for some reason we will also need to propagate the same changes to `nixos-rebuild`.
-> 
-Agreed, I'm actually not sure how nixos-rebuild could have worked within the chroot without the output path already having been built or if the daemon socket is forwarded into the chroot via bind mount or some other mechanism.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482154
+base-commit: bd2d9b759a7a7788aecf1df6d37a15c88ef78db3
