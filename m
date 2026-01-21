@@ -1,31 +1,31 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] unciv: add maintainer iedame
-Date: Wed, 21 Jan 2026 13:59:59 +0000
-Message-ID: <482282.patch.a0cf3bfc962f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] typioca: add maintainer iedame
+Date: Wed, 21 Jan 2026 14:00:00 +0000
+Message-ID: <482282.patch.f2814676d427@nixpkgs.nixlore.dev>
 In-Reply-To: <482282@nixpkgs.nixlore.dev>
 References: <482282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482282/commits/a0cf3bfc962fc8650b3b347275b4c118a101f2b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482282/commits/f2814676d4276d1a7c3de7a29e393f524047dba6
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unciv/package.nix | 2 +-
+ pkgs/by-name/ty/typioca/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/un/unciv/package.nix b/pkgs/by-name/un/unciv/package.nix
-index 93e954eaf113..cbf5a3663440 100644
---- a/pkgs/by-name/un/unciv/package.nix
-+++ b/pkgs/by-name/un/unciv/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
-     description = "Open-source Android/Desktop remake of Civ V";
-     mainProgram = "unciv";
-     homepage = "https://github.com/yairm210/Unciv";
+diff --git a/pkgs/by-name/ty/typioca/package.nix b/pkgs/by-name/ty/typioca/package.nix
+index fc428d9876ef..42be81882dc3 100644
+--- a/pkgs/by-name/ty/typioca/package.nix
++++ b/pkgs/by-name/ty/typioca/package.nix
+@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/bloznelis/typioca";
+     changelog = "https://github.com/bloznelis/typioca/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
 -    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ iedame ];
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.mpl20;
-     platforms = lib.platforms.all;
+     mainProgram = "typioca";
+   };
+ })
