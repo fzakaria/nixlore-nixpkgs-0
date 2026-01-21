@@ -1,15 +1,15 @@
 From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] homepage-dashboard: 1.8.0 -> 1.9.0
-Date: Wed, 21 Jan 2026 08:11:43 +0000
-Message-ID: <482108.c3776719300@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 08:14:05 +0000
+Message-ID: <482108.c3776731182@nixpkgs.nixlore.dev>
 In-Reply-To: <482108@nixpkgs.nixlore.dev>
 References: <482108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482108#issuecomment-3776719300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482108#issuecomment-3776731182
 X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@ofborg test homepage-dashboard
