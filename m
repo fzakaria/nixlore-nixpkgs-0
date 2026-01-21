@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcoredbg: 3.1.2-1054 -> 3.1.3-1062
-Date: Wed, 21 Jan 2026 15:53:05 +0000
-Message-ID: <474422.c3779081473@nixpkgs.nixlore.dev>
-In-Reply-To: <474422@nixpkgs.nixlore.dev>
-References: <474422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
+Date: Wed, 21 Jan 2026 17:40:07 +0000
+Message-ID: <474068.rc2713653687@nixpkgs.nixlore.dev>
+In-Reply-To: <474068.patch.bfdb4e398ce6@nixpkgs.nixlore.dev>
+References: <474068@nixpkgs.nixlore.dev> <474068.patch.bfdb4e398ce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474422#issuecomment-3779081473
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#discussion_r2713653687
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ar/argonaut/package.nix b/pkgs/by-name/ar/argonaut/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "argonaut";
+> +  version = "2.10.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "darksworm";
+> +    repo = "argonaut";
+> +    rev = "v${finalAttrs.version}";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2740
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
