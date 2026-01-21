@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 2.11.0 -> 2.12.0
-Date: Wed, 21 Jan 2026 09:56:46 +0000
-Message-ID: <482065.c3777180329@nixpkgs.nixlore.dev>
-In-Reply-To: <482065@nixpkgs.nixlore.dev>
-References: <482065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: add updateScript and mainProgram
+Date: Wed, 21 Jan 2026 09:56:47 +0000
+Message-ID: <482198.c3777180417@nixpkgs.nixlore.dev>
+In-Reply-To: <482198@nixpkgs.nixlore.dev>
+References: <482198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482065#issuecomment-3777180329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482198#issuecomment-3777180417
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
+  - :white_large_square: Opened by r-ryantm.
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
