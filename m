@@ -1,19 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wivrn: no audio
-Date: Tue, 20 Jan 2026 22:11:14 +0000
-Message-ID: <477714.c3775191722@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 01:47:43 +0000
+Message-ID: <477714.c3775741454@nixpkgs.nixlore.dev>
 In-Reply-To: <477714@nixpkgs.nixlore.dev>
 References: <477714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477714#issuecomment-3775191722
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477714#issuecomment-3775741454
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PassiveLemon what setting do you mean exactly? i don't see any audio setting except microphone
+Apologies, I was misremembering. Yeah the sink is created by default when a client connects, but does not mean it is selected by default. Could you see if `pwvucontrol` sees it? It's what I use to control my sounds and WiVRn shows up in there.
 
-![Image](https://github.com/user-attachments/assets/1c193453-aab1-4f61-9230-9809911226e9)
-
-also, shouldn't audio work by default instead of being disabled by default?
+https://github.com/user-attachments/assets/6a38360f-1dab-4755-818c-cdab266b31cc
