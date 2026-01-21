@@ -1,30 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] QuadProgpp: unstable-2023-01-20 -> 1.2.2-unstable-2025-12-03
-Date: Wed, 21 Jan 2026 17:03:22 +0000
-Message-ID: <482083.c3779725391@nixpkgs.nixlore.dev>
-In-Reply-To: <482083@nixpkgs.nixlore.dev>
-References: <482083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: mark as broken; disable failing test
+Date: Wed, 21 Jan 2026 17:04:07 +0000
+Message-ID: <482294.rc2713517366@nixpkgs.nixlore.dev>
+In-Reply-To: <482294.patch.4038c0b331a3@nixpkgs.nixlore.dev>
+References: <482294@nixpkgs.nixlore.dev> <482294.patch.4038c0b331a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482083#issuecomment-3779725391
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482294#discussion_r2713517366
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+> @@ -57,6 +58,10 @@ buildPythonPackage rec {
+>    ]
+>    ++ lib.concatAttrValues optional-dependencies;
+>  
+> +  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
+> +    "bimmer_connected/tests/test_cli.py"
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482083`
-Commit: `ed75d2f185a2b28a9dd3b6f868751583f475ead1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- QuadProgpp
-- haskellPackages.hmatrix-quadprogpp
-- haskellPackages.hmatrix-quadprogpp.doc
-- nixpkgs-manual
+```suggestion
+```
+No need for that since we're marking it broken anyway.
