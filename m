@@ -1,15 +1,17 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 1.8.0 -> 1.9.0
-Date: Wed, 21 Jan 2026 08:19:47 +0000
-Message-ID: <482108.c3776755597@nixpkgs.nixlore.dev>
-In-Reply-To: <482108@nixpkgs.nixlore.dev>
-References: <482108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.evergarden-nvim: init at 0-unstable-2026-01-11
+Date: Wed, 21 Jan 2026 08:22:00 +0000
+Message-ID: <482126.r3685898456@nixpkgs.nixlore.dev>
+In-Reply-To: <482126@nixpkgs.nixlore.dev>
+References: <482126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482108#issuecomment-3776755597
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482126#pullrequestreview-3685898456
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
