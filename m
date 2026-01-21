@@ -1,27 +1,17 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "OJII3" <OJII3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/tailscale-services: init Tailscale Service configuration module
-Date: Wed, 21 Jan 2026 09:42:34 +0000
-Message-ID: <465512.rc2711753875@nixpkgs.nixlore.dev>
-In-Reply-To: <465512.patch.a43a31d2774e@nixpkgs.nixlore.dev>
-References: <465512@nixpkgs.nixlore.dev> <465512.patch.a43a31d2774e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwq: init at 0.1.1
+Date: Wed, 21 Jan 2026 10:20:15 +0000
+Message-ID: <465521.rc2711907082@nixpkgs.nixlore.dev>
+In-Reply-To: <465521.rc2704696970@nixpkgs.nixlore.dev>
+References: <465521@nixpkgs.nixlore.dev> <465521.rc2704696970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512#discussion_r2711753875
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521#discussion_r2711907082
+X-GitHub-Login: OJII3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale-services.nix b/nixos/modules/services/networking/tailscale-services.nix
-> @@ -0,0 +1,292 @@
-> [...]
-> +
-> +      # Add TUN mode if enabled
-> +      tunCommand = optionalString serviceCfg.tun "${tailscaleBin} serve --service=svc:${serviceName} --tun";
-> +
-> +      # Advertise the service
-> +      advertiseCommand = "${tailscaleBin} serve advertise svc:${serviceName}";
-> +
-> +      allCommands = serveCommands ++ optional serviceCfg.tun tunCommand ++ [ advertiseCommand ];
+> diff --git a/pkgs/by-name/gw/gwq/package.nix b/pkgs/by-name/gw/gwq/package.nix
 
-Setting it up with all these individual commands seems a lot more convoluted than doing `tailscale serve set-config` with a nix-generated config file: https://tailscale.com/kb/1552/tailscale-services#configure-a-service-host-using-a-configuration-file
+That seems good. I didn’t know such a package existed
