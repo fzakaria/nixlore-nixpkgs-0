@@ -1,17 +1,19 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: use --suffix for wasm-bindgen-cli PATH
-Date: Wed, 21 Jan 2026 12:08:31 +0000
-Message-ID: <482160.r3686873436@nixpkgs.nixlore.dev>
-In-Reply-To: <482160@nixpkgs.nixlore.dev>
-References: <482160@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: librewolf-unwrapped-147.0-1
+Date: Wed, 21 Jan 2026 12:11:01 +0000
+Message-ID: <482250.c3777758047@nixpkgs.nixlore.dev>
+In-Reply-To: <482250@nixpkgs.nixlore.dev>
+References: <482250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482160#pullrequestreview-3686873436
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250#issuecomment-3777758047
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It would be ideal to use the _build failure_ template which reminds you to check hydra. build failure is with `librewolf-unwrapped`.
 
-Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
+https://hydra.nixos.org/build/319535369
+
+And yes, 16 gigs is not nearly enough to build a browser these days.
