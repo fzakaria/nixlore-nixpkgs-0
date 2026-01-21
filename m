@@ -1,24 +1,17 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocaml: Enable tests for the ocaml compilers
-Date: Wed, 21 Jan 2026 12:07:14 +0000
-Message-ID: <479795.rc2712284226@nixpkgs.nixlore.dev>
-In-Reply-To: <479795.rc2707983399@nixpkgs.nixlore.dev>
-References: <479795@nixpkgs.nixlore.dev> <479795.rc2707983399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] synology-drive-client: 3.5.1-16101 -> 4.0.1-17885
+Date: Wed, 21 Jan 2026 12:12:15 +0000
+Message-ID: <480042.c3777762897@nixpkgs.nixlore.dev>
+In-Reply-To: <480042@nixpkgs.nixlore.dev>
+References: <480042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479795#discussion_r2712284226
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480042#issuecomment-3777762897
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-> @@ -31,6 +32,7 @@ in
->    unsafeStringSupport ? false,
->    framePointerSupport ? false,
->    noNakedPointers ? false,
-> +  ocamltest ? true,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You cannot run the tests at all unless you build ocamltest. So there is never a case when you want {ocamltest = false; doCheck = true; }, but I thought the reverse might be true.
-
-I chatted with some ocaml devs, they think there there is no reason to build ocamltest unless you were going to run the internal test suite. I've simplified this code like you suggested.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6297
