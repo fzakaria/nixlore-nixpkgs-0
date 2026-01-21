@@ -1,62 +1,42 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: split bin, dev & man outputs
-Date: Wed, 21 Jan 2026 18:30:52 +0000
-Message-ID: <482338.c3780431634@nixpkgs.nixlore.dev>
-In-Reply-To: <482338@nixpkgs.nixlore.dev>
-References: <482338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-01-14 -> 0-unstable-2026-01-21
+Date: Wed, 21 Jan 2026 18:31:47 +0000
+Message-ID: <482377.r3688797962@nixpkgs.nixlore.dev>
+In-Reply-To: <482377@nixpkgs.nixlore.dev>
+References: <482377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482338#issuecomment-3780431634
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482377#pullrequestreview-3688797962
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 482338`
-Commit: [`0320988782d92ae4012e2f2b1d0670b498d20cf2`](https://github.com/NixOS/nixpkgs/commit/0320988782d92ae4012e2f2b1d0670b498d20cf2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0320988782d92ae4012e2f2b1d0670b498d20cf2..pull/482338/head))
-Merge: [`c1a7771a06123142bbcf0cb10abd0612042b2ef5`](https://github.com/NixOS/nixpkgs/commit/c1a7771a06123142bbcf0cb10abd0612042b2ef5)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21220978747
+I confirmed that this version of tsgo correctly detects `TS2307` just like TS 5.9 in a small repository.
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+## `nixpkgs-review` result
 
-- python314Packages.sss
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  :white_check_mark: 10 packages built:
-
-- autofs5
-- cifs-utils
-- cifs-utils.bin
-- cifs-utils.dev
-- cifs-utils.man
-- freeipa
-- python313Packages.sss
-- rmount
-- roon-server
-- sssd
+Command: `nixpkgs-review pr 482377`
+Commit: `fbf513003e7794a5155f691bdb4b0cf90a5f46c9`
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- python314Packages.sss
+- typescript-go
 
-  :white_check_mark: 9 packages built:
+---
+### `aarch64-darwin`
 
-- autofs5
-- cifs-utils
-- cifs-utils.bin
-- cifs-utils.dev
-- cifs-utils.man
-- freeipa
-- python313Packages.sss
-- rmount
-- sssd
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
