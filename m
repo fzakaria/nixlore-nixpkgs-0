@@ -1,27 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap once per output instead of only the first output
-Date: Wed, 21 Jan 2026 08:48:25 +0000
-Message-ID: <481986.rc2711545014@nixpkgs.nixlore.dev>
-In-Reply-To: <481986.rc2709036399@nixpkgs.nixlore.dev>
-References: <481986@nixpkgs.nixlore.dev> <481986.rc2709036399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pdfding: init
+Date: Wed, 21 Jan 2026 08:48:42 +0000
+Message-ID: <481927.rc2711546110@nixpkgs.nixlore.dev>
+In-Reply-To: <481927.patch.c2c711dd7ff0@nixpkgs.nixlore.dev>
+References: <481927@nixpkgs.nixlore.dev> <481927.patch.c2c711dd7ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481986#discussion_r2711545014
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2711546110
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-> @@ -72,12 +74,16 @@ wrapQtAppsHook() {
+> diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
+> @@ -0,0 +1,205 @@
 > [...]
->  
-> -    # guard against running multiple times (e.g. due to propagation)
-> -    [ -z "$wrapQtAppsHookHasRun" ] || return 0
-> -    wrapQtAppsHookHasRun=1
-> +    local doneOutput
-> +    for doneOutput in "${qtWrapperDoneForOuputs[@]}"; do
-> +      if [ "$doneOutput" = "$prefix" ]; then
-> +        return 0
+> +
+> +    makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/pdfding-start \
+> +      --set-default DATA_DIR "/var/lib/pdfding" \
+> +      --prefix PYTHONPATH : "$pythonPath:$pdfdingDir" \
+> +      --add-flags '--bind ''${HOST_IP:-127.0.0.1}:''${HOST_PORT:-8080} core.wsgi:application'
+> +  '';
+> +
+> +  pythonRelaxDeps = true;
 
-You want to use `nixWarnLog` here, not just `echo`.
+No need to relax everything. This way, we'll know when and what could potentially break the package.
+
+```suggestion
+  pythonRelaxDeps = [
+    "django"
+    "django-allauth"
+    "huey"
+    "minio"
+    "pypdf"
+    "pypdfium2"
+  ];
+```
