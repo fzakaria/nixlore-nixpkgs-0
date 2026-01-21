@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirit: 0.10.0 -> 0.10.1
-Date: Wed, 21 Jan 2026 23:36:58 +0000
-Message-ID: <482209.c3781636630@nixpkgs.nixlore.dev>
-In-Reply-To: <482209@nixpkgs.nixlore.dev>
-References: <482209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] napari: 0.6.4 -> 0.6.6
+Date: Wed, 21 Jan 2026 23:39:13 +0000
+Message-ID: <482475.rc2714727740@nixpkgs.nixlore.dev>
+In-Reply-To: <482475.patch.476b8ef88937@nixpkgs.nixlore.dev>
+References: <482475@nixpkgs.nixlore.dev> <482475.patch.476b8ef88937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482209#issuecomment-3781636630
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482475#discussion_r2714727740
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This is no longer required i believe
