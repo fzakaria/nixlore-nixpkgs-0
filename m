@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blightmud: fix build with gcc15
-Date: Wed, 21 Jan 2026 01:03:07 +0000
-Message-ID: <478058.r3684906793@nixpkgs.nixlore.dev>
-In-Reply-To: <478058@nixpkgs.nixlore.dev>
-References: <478058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
+Date: Wed, 21 Jan 2026 07:40:40 +0000
+Message-ID: <478109.c3776611493@nixpkgs.nixlore.dev>
+In-Reply-To: <478109@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478058#pullrequestreview-3684906793
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-3776611493
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Now that #470248 is merged, I’ve rebased this branch. The diff now correctly reflects only the intended changes for this PR.
