@@ -1,17 +1,15 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eca: init at 0.173.1
-Date: Wed, 21 Jan 2026 14:44:28 +0000
-Message-ID: <479537.c3778507825@nixpkgs.nixlore.dev>
-In-Reply-To: <479537@nixpkgs.nixlore.dev>
-References: <479537@nixpkgs.nixlore.dev>
+Subject: Re: bitwig-studio: onset detection no longer works
+Date: Wed, 21 Jan 2026 15:02:11 +0000
+Message-ID: <479180.reopened.1769007731@nixpkgs.nixlore.dev>
+In-Reply-To: <479180@nixpkgs.nixlore.dev>
+References: <479180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#issuecomment-3778507825
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's great, thank you for this @crimeminister! But @sg-qwt is right, the best is for you to follow the clojure-lsp derivation and use the same done there, since they are pretty much similar in how it's build (I basically copy pasted lots of graal stuff from one to other hehe)
-
-Thanks for the feedback @ericdallo, @sg-qwt. I'll update this to match what exists for clojure-lsp.
+Reopened.
