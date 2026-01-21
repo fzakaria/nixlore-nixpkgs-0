@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.4 -> 4.0.5
-Date: Wed, 21 Jan 2026 15:54:33 +0000
-Message-ID: <482025.c3779095609@nixpkgs.nixlore.dev>
-In-Reply-To: <482025@nixpkgs.nixlore.dev>
-References: <482025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio: fixes the onset detection when started from the desktop
+Date: Wed, 21 Jan 2026 16:00:20 +0000
+Message-ID: <482022.c3779149891@nixpkgs.nixlore.dev>
+In-Reply-To: <482022@nixpkgs.nixlore.dev>
+References: <482022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482025#issuecomment-3779095609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482022#issuecomment-3779149891
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482327
+> Perhaps you might need to squash that last commit to the first commit you made.
+
+Good to go now!
