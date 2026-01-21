@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-12-01 -> 0-unstable-2026-01-20
-Date: Wed, 21 Jan 2026 18:55:48 +0000
-Message-ID: <482269.merged.1769021748@nixpkgs.nixlore.dev>
-In-Reply-To: <482269@nixpkgs.nixlore.dev>
-References: <482269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.assay: fix for python 3.14; python3Packages.skyfield: 1.53 -> 1.54
+Date: Wed, 21 Jan 2026 18:57:18 +0000
+Message-ID: <482109.r3688905445@nixpkgs.nixlore.dev>
+In-Reply-To: <482109@nixpkgs.nixlore.dev>
+References: <482109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482269
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482109#pullrequestreview-3688905445
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96bdf450fa6ccbcf02d7db614380bf20ddd88cdb.
+Approved.
+
+Thank you!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
