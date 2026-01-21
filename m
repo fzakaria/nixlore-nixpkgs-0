@@ -1,57 +1,40 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bintools-wrapper: Also define `RC<suffix>`
-Date: Wed, 21 Jan 2026 19:13:44 +0000
-Message-ID: <482391.patch.f47cd80b293c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "zlib-ng: fix cygwin build"
+Date: Wed, 21 Jan 2026 19:13:45 +0000
+Message-ID: <482391.patch.8114eaf659f9@nixpkgs.nixlore.dev>
 In-Reply-To: <482391@nixpkgs.nixlore.dev>
 References: <482391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482391/commits/f47cd80b293c90e22e7ef2f7a55742e74997b95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482391/commits/8114eaf659f964d5278be321ccd9ba025ba9884b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, if there is a `windres` but no `rc`, `RC<suffix>` is
-defined to point to `WINDRES<suffix>`.
+Since the previous commit, bintool-wrapper's setup hook will define
+the `RC` environment variable, and then CMake will pick up that,
+avoiding the need for this sort of work-around in this package (and any
+other package).
 
-My justification is essentially what I wrote in
-https://github.com/mesonbuild/meson/pull/15438. Microsoft recommends
-`RC`, CMake only supports `RC`, and Meson now supports both. In
-addition, CMake and Meson are fine with "reversed" usage like
-`RC=windres` and `WINDRES=rc`, so this simple defaulting logic should be
-fine.
+This reverts commit 0266fe89483498c03e433e4bf59e54eeb5a4dcc7.
 ---
- pkgs/build-support/bintools-wrapper/setup-hook.sh | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/by-name/zl/zlib-ng/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index c146cbea80e4..93aa7825f9a9 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -55,7 +55,7 @@ fi
- export NIX_BINTOOLS${role_post}=@out@
+diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
+index 479c6cad4b98..154bc13acbfb 100644
+--- a/pkgs/by-name/zl/zlib-ng/package.nix
++++ b/pkgs/by-name/zl/zlib-ng/package.nix
+@@ -45,10 +45,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_SHARED_LIBS=ON"
+     "-DINSTALL_UTILS=ON"
+   ]
+-  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ]
+-  ++ lib.optional (
+-    stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin
+-  ) "-DCMAKE_RC_COMPILER=${stdenv.cc.targetPrefix}windres";
++  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ];
  
- for cmd in \
--    ar as ld nm objcopy objdump readelf ranlib strip strings size windres
-+    ar as ld nm objcopy objdump readelf ranlib strip strings size windres rc
- do
-     if
-         PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
-@@ -64,6 +64,16 @@ do
-     fi
- done
- 
-+# If there is no `<prefix>rc`, but there is a `<prefix>windres`, define
-+# `RC<suffix>=${WINDRES<suffix>}`.
-+if
-+    [[ ! -v "RC${role_post}" ]] && [[ -v "WINDRES${role_post}" ]]
-+then
-+    windres_var="WINDRES${role_post}"
-+    export "RC${role_post}=${!windres_var}"
-+    unset -v windres_var
-+fi
-+
- # If unset, assume the default hardening flags.
- : ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}
- export NIX_HARDENING_ENABLE
+   meta = {
+     description = "Zlib data compression library for the next generation systems";
