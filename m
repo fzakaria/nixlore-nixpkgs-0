@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.supabase: 2.17.0 -> 2.27.2
-Date: Wed, 21 Jan 2026 17:42:11 +0000
-Message-ID: <482364.patch.26f7845168ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.swagger-spec-validator: 2.7.4 -> 3.0.4
+Date: Wed, 21 Jan 2026 17:42:12 +0000
+Message-ID: <482364.patch.faf438823dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/26f7845168adf2a20ab525b507264b628717312e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/faf438823dc93677328b3f8251078afff8cede29
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/supabase/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../swagger-spec-validator/default.nix        | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/supabase/default.nix b/pkgs/development/python-modules/supabase/default.nix
-index 7a9f71aa7183..e0daa7a83294 100644
---- a/pkgs/development/python-modules/supabase/default.nix
-+++ b/pkgs/development/python-modules/supabase/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/swagger-spec-validator/default.nix b/pkgs/development/python-modules/swagger-spec-validator/default.nix
+index 5a6ab5ec9bbe..32c145b8276d 100644
+--- a/pkgs/development/python-modules/swagger-spec-validator/default.nix
++++ b/pkgs/development/python-modules/swagger-spec-validator/default.nix
+@@ -2,27 +2,32 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pyyaml,
++  setuptools,
++  importlib-resources,
+   jsonschema,
++  pyyaml,
+   six,
+   pytestCheckHook,
+   mock,
+ }:
  
- buildPythonPackage rec {
-   pname = "supabase";
--  version = "2.17.0";
-+  version = "2.27.2";
-   pyproject = true;
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "swagger-spec-validator";
+-  version = "2.7.4";
+-  format = "setuptools";
++  version = "3.0.4";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "supabase-py";
+     owner = "Yelp";
+     repo = "swagger_spec_validator";
 -    rev = "v${version}";
--    hash = "sha256-psfDs5BCtUjyPsfLwksNvzLmUKmYDvmxKIDPQE/NmQU=";
-+    tag = "v${version}";
-+    hash = "sha256-TRATa+lDRm2MDuARXfBRWnWYUak8i1fW7rr5ujWN8TY=";
+-    hash = "sha256-7+kFmtzeze0QlGf6z/M4J4F7z771a5NWewB1S3+bxn4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8T0973g8JZKLCTpYqyScr/JAiFdBexEReUJoMQh4vO4=";
    };
  
-   build-system = [ poetry-core ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     pyyaml
++    importlib-resources
+     jsonschema
+     six
+   ];
+@@ -40,4 +45,4 @@ buildPythonPackage rec {
+     description = "Validation of Swagger specifications";
+     maintainers = with lib.maintainers; [ vanschelven ];
+   };
+-}
++})
