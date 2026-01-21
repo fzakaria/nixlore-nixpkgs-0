@@ -1,15 +1,76 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "leamikmik" <leamikmik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 25.3.2 -> 25.3.3
-Date: Wed, 21 Jan 2026 11:20:20 +0000
-Message-ID: <482216.merged.1768994420@nixpkgs.nixlore.dev>
-In-Reply-To: <482216@nixpkgs.nixlore.dev>
-References: <482216@nixpkgs.nixlore.dev>
+Subject: Build failure: librewolf-unwrapped-147.0-1
+Date: Wed, 21 Jan 2026 11:20:59 +0000
+Message-ID: <482250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482216
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250
+X-GitHub-Login: leamikmik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5176d6b953d3a54b66dc3385dae589d42bb9092.
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Describe the bug
+
+When running `nixos-rebuild switch --upgrade` or `nix-shell -p librewolf` the package attempts to build locally, resuilting in high CPU use before crashing.
+
+### Steps to reproduce
+
+Upgrade/install LibreWolf to newest version.
+
+### Expected behaviour
+
+Package copied from cache
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 26.05 (Yarara), 26.05pre922875.9f0c42f8bc71`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/nzgf73ja6sjiczl3mlm519habkrfbwng-nixos/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482250
