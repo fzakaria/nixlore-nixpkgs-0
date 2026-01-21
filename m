@@ -1,15 +1,23 @@
-From: "inschrift-spruch-raum" <inschrift-spruch-raum@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nvidia-container-toolkit:The CDI files automatically generated under WSL will mount the files in the wrong place.
-Date: Wed, 21 Jan 2026 11:40:51 +0000
-Message-ID: <473545.closed.1768995651@nixpkgs.nixlore.dev>
-In-Reply-To: <473545@nixpkgs.nixlore.dev>
-References: <473545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Wed, 21 Jan 2026 13:24:31 +0000
+Message-ID: <473267.rc2712565089@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.patch.dd173a4c8f3b@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.patch.dd173a4c8f3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473545
-X-GitHub-Login: inschrift-spruch-raum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2712565089
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -60,6 +60,8 @@
+>    # https://gitlab.freedesktop.org/monado/monado/-/blob/master/doc/targets.md#xrt_feature_service-disabled
+>    serviceSupport ? true,
+>    tracingSupport ? false,
+> +  # Only build client libraries eg, for 32 bit games/applications on a 64 bit host
+> +  clientLibOnly ? false,
+
+This was quite difficult to parse for me; could you make the comment clearer?
