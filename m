@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy-loggers: cleanup, fix on python>=3.14
-Date: Wed, 21 Jan 2026 12:18:30 +0000
-Message-ID: <482129.c3777797923@nixpkgs.nixlore.dev>
-In-Reply-To: <482129@nixpkgs.nixlore.dev>
-References: <482129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
+Date: Wed, 21 Jan 2026 12:19:09 +0000
+Message-ID: <482223.c3777801791@nixpkgs.nixlore.dev>
+In-Reply-To: <482223@nixpkgs.nixlore.dev>
+References: <482223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482129#issuecomment-3777797923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482223#issuecomment-3777801791
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,306 +16,66 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 482129`
-Commit: `1deb6118f231e1c0f532986c3ea291daa5724014`
+Command: `nixpkgs-review pr 482223`
+Commit: `6835630aff1d89b7a6d9b290e6ba206693eddfff`
 
 ---
 ### `x86_64-linux`
 
   :x: 2 packages failed to build:
 
-- python314Packages.spacy-loggers
-- python314Packages.spacy-loggers.dist
+- aws-sam-cli
+- aws-sam-cli.dist
 
-  :white_check_mark: 92 packages built:
+  :white_check_mark: 24 packages built:
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- alpaca
-- newelle
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-curated-transformers.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-lookups-data.dist
-- python313Packages.spacy-transformers
-- python313Packages.spacy-transformers.dist
-- python313Packages.spacy.dist
-- python313Packages.textacy
-- python313Packages.textacy.dist
-- python313Packages.textnets
-- python313Packages.textnets.dist
-- tts
-- tts.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-autoscaling
+- python313Packages.mypy-boto3-autoscaling.dist
+- python313Packages.mypy-boto3-keyspaces
+- python313Packages.mypy-boto3-keyspaces.dist
+- python313Packages.mypy-boto3-verifiedpermissions
+- python313Packages.mypy-boto3-verifiedpermissions.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.botocore-stubs
+- python314Packages.botocore-stubs.dist
+- python314Packages.mypy-boto3-autoscaling
+- python314Packages.mypy-boto3-autoscaling.dist
+- python314Packages.mypy-boto3-keyspaces
+- python314Packages.mypy-boto3-keyspaces.dist
+- python314Packages.mypy-boto3-verifiedpermissions
+- python314Packages.mypy-boto3-verifiedpermissions.dist
+- python314Packages.types-aiobotocore
+- python314Packages.types-aiobotocore.dist
 
 ---
-### `aarch64-linux`
 
-  :x: 3 packages failed to build:
+Error logs: `x86_64-linux`
 
-- alpaca
-- python314Packages.spacy-loggers
-- python314Packages.spacy-loggers.dist
+aws-sam-cli
+<pre>tests/unit/local/docker/test_durable_lambda_container.py::TestDurableLambdaContainer::test_write_execution_result_to_stdout_3_none_details
+[gw2] [100%] PASSED tests/unit/local/docker/test_durable_lambda_container.py::TestDurableLambdaContainer::test_write_execution_result_to_stdout_3_none_details
 
-  :white_check_mark: 89 packages built:
+=================================== FAILURES ===================================
+____________ TestSamConfig.test_add_params_from_different_cmd_names ____________
+[gw13] linux -- Python 3.13.11 /nix/store/qzc04a3npl70cyyy6flnnrb2ig3kayxm-python3-3.13.11/bin/python3.13
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- newelle
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-curated-transformers.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-lookups-data.dist
-- python313Packages.spacy-transformers
-- python313Packages.spacy-transformers.dist
-- python313Packages.spacy.dist
-- python313Packages.textacy
-- python313Packages.textacy.dist
-- python313Packages.textnets
-- python313Packages.textnets.dist
+self = &lt;tests.unit.lib.samconfig.test_samconfig.TestSamConfig testMethod=test_add_params_from_different_cmd_names&gt;
 
----
-### `aarch64-darwin`
+    def test_add_params_from_different_cmd_names(self):
+        self._update_samconfig(cmd_names=[&quot;myCommand1&quot;], section=&quot;mySection&quot;, key=&quot;port&quot;, value=&quot;ABC&quot;, env=&quot;myEnv&quot;)
+&gt;       self.assertEqual(
+            {&quot;port&quot;: &quot;ABC&quot;}, self.samconfig.get_all(cmd_names=[&quot;myCommand1&quot;], section=&quot;mySection&quot;, env=&quot;myEnv&quot;)
+        )
+E       AssertionError: {&#x27;port&#x27;: &#x27;ABC&#x27;} != {&#x27;testKey1&#x27;: &#x27;ValueFromGlobal1&#x27;, &#x27;port&#x27;: &#x27;ABC&#x27;}
 
-  :x: 2 packages failed to build:
-
-- python314Packages.spacy-loggers
-- python314Packages.spacy-loggers.dist
-
-  :white_check_mark: 86 packages built:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-curated-transformers.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-lookups-data.dist
-- python313Packages.spacy-transformers
-- python313Packages.spacy-transformers.dist
-- python313Packages.spacy.dist
-- python313Packages.textacy
-- python313Packages.textacy.dist
-- python313Packages.textnets
-- python313Packages.textnets.dist
-- tts
-- tts.dist
+tests/unit/lib/samconfig/test_samconfig.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/lib/samconfig/test_samconfig.py::TestSamConfig::test_add_params_from_different_cmd_names - AssertionError: {&#x27;port&#x27;: &#x27;ABC&#x27;} != {&#x27;testKey1&#x27;: &#x27;ValueFromGlobal1&#x27;, &#x27;port&#x27;:...
+================= 1 failed, 5588 passed, 12 skipped in 16.97s ==================</pre>
