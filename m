@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.weasyprint: 66.0 -> 68.0
-Date: Wed, 21 Jan 2026 16:44:17 +0000
-Message-ID: <481900.c3779557688@nixpkgs.nixlore.dev>
-In-Reply-To: <481900@nixpkgs.nixlore.dev>
-References: <481900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio: fixes the onset detection when started from the desktop
+Date: Wed, 21 Jan 2026 16:53:03 +0000
+Message-ID: <482022.r3688330912@nixpkgs.nixlore.dev>
+In-Reply-To: <482022@nixpkgs.nixlore.dev>
+References: <482022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481900#issuecomment-3779557688
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482022#pullrequestreview-3688330912
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Sorry to nit-pick, but I think the commit message would benefit from being a bit more explicit. Something like `bitwig-studio: fix onset detection` might be a better fit.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-481900-to-release-25.11 origin/release-25.11
-cd .worktree/backport-481900-to-release-25.11
-git switch --create backport-481900-to-release-25.11
-git cherry-pick -x d1ce5aaadfd4539bcedaa8542d6ec202458ca686 c6eda5ca8b0fa9a0254b43fdc8249afb797a80d5
-```
+In the longer description, you could optionally add `Fix #479180`.
