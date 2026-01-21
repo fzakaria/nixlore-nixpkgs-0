@@ -1,38 +1,48 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librsync: split dev, man & lib/bin outputs
-Date: Wed, 21 Jan 2026 15:40:03 +0000
-Message-ID: <482318.patch.60003853bc72@nixpkgs.nixlore.dev>
-In-Reply-To: <482318@nixpkgs.nixlore.dev>
-References: <482318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkbin: 0-unstable-2025-01-24 -> 0-unstable-2025-06-13
+Date: Wed, 21 Jan 2026 15:40:09 +0000
+Message-ID: <482319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482318/commits/60003853bc72e351fda866e012f7529b98216c91
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482319
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librsync/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/li/librsync/package.nix b/pkgs/by-name/li/librsync/package.nix
-index c66f3e0a0b3f..45926e867897 100644
---- a/pkgs/by-name/li/librsync/package.nix
-+++ b/pkgs/by-name/li/librsync/package.nix
-@@ -28,6 +28,15 @@ stdenv.mkDerivation rec {
-     popt
-   ];
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ]
-+  # Avoid cycle dependence between out and lib outputs on Darwin, by using bin
-+  # instead of lib
-+  ++ (if stdenv.hostPlatform.isDarwin then [ "bin" ] else [ "lib" ]);
-+
-   meta = {
-     description = "Implementation of the rsync remote-delta algorithm";
-     homepage = "https://librsync.sourceforge.net/";
+Noticed, so thought why not
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482319
+base-commit: d859f82ca5a4deaef5900de3116a2a094f4cf147
