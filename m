@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nextcloud-client: 4.0.4 -> 4.0.5
-Date: Wed, 21 Jan 2026 15:54:31 +0000
-Message-ID: <482327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 4.0.4 -> 4.0.5
+Date: Wed, 21 Jan 2026 15:54:32 +0000
+Message-ID: <482327.patch.bf03018b19f0@nixpkgs.nixlore.dev>
+In-Reply-To: <482327@nixpkgs.nixlore.dev>
+References: <482327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482327/commits/bf03018b19f03546d2429baad3fdbdbfb4cccdd5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482025.
+Diff: https://github.com/nextcloud-releases/desktop/compare/v4.0.4...v4.0.5
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/nextcloud/desktop/releases/tag/v4.0.5
+(cherry picked from commit 5e8db804aa494769fbe9027e6d6e6699a6614c1a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482327
-base-commit: 0bafb86169d064fade3ed15e9822947cc9170e87
+ pkgs/by-name/ne/nextcloud-client/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
+index 90370188deb9..3d40e666ff50 100644
+--- a/pkgs/by-name/ne/nextcloud-client/package.nix
++++ b/pkgs/by-name/ne/nextcloud-client/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "4.0.4";
++  version = "4.0.5";
+ 
+   outputs = [
+     "out"
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "nextcloud-releases";
+     repo = "desktop";
+     tag = "v${version}";
+-    hash = "sha256-BEjsIx0knmTj6kgM7fsJV5XN660cRe9DbYxeL7YHPRo=";
++    hash = "sha256-cEe1GTRFC+iGAAgddRm70uf5tXmpCat7Q7BptFEYKnE=";
+   };
+ 
+   patches = [
