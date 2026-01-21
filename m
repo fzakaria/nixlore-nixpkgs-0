@@ -1,15 +1,15 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.51.0 -> 0.52.0
+Subject: Re: [PATCH 0/1] rauthy: 0.33.4 -> 0.34.0
 Date: Wed, 21 Jan 2026 20:45:20 +0000
-Message-ID: <482388.c3781085975@nixpkgs.nixlore.dev>
-In-Reply-To: <482388@nixpkgs.nixlore.dev>
-References: <482388@nixpkgs.nixlore.dev>
+Message-ID: <482400.merged.1769028320@nixpkgs.nixlore.dev>
+In-Reply-To: <482400@nixpkgs.nixlore.dev>
+References: <482400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482388#issuecomment-3781085975
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482400
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 4e99048ce2d0cfd3faf74f3dc336125f3bb7446b.
