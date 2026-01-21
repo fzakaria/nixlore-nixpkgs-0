@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvm-libs: 22.35.0 -> 22.35.2
-Date: Wed, 21 Jan 2026 09:44:23 +0000
-Message-ID: <482214.r3686256505@nixpkgs.nixlore.dev>
-In-Reply-To: <482214@nixpkgs.nixlore.dev>
-References: <482214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-texttospeech: 2.33.0 -> 2.34.0
+Date: Wed, 21 Jan 2026 09:46:00 +0000
+Message-ID: <482173.merged.1768988760@nixpkgs.nixlore.dev>
+In-Reply-To: <482173@nixpkgs.nixlore.dev>
+References: <482173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482214#pullrequestreview-3686256505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482173
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as f8ccfadd5bf2177450a67c9e018535414fae97c3.
