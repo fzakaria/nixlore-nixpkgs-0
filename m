@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "YDX-2147483647" <YDX-2147483647@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: 8.4.6 -> 8.4.8, mysql-shell-innovation: 9.4.0 -> 9.6.0
-Date: Tue, 20 Jan 2026 10:36:58 +0000
-Message-ID: <465893.c3772182795@nixpkgs.nixlore.dev>
-In-Reply-To: <465893@nixpkgs.nixlore.dev>
-References: <465893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_edusong:_4.0_=E2=86=92_4.2?=
+Date: Wed, 21 Jan 2026 00:53:29 +0000
+Message-ID: <465824.c3775625412@nixpkgs.nixlore.dev>
+In-Reply-To: <465824@nixpkgs.nixlore.dev>
+References: <465824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465893#issuecomment-3772182795
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465824#issuecomment-3775625412
+X-GitHub-Login: YDX-2147483647
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure, I would recommend to ask on matrix.
+Closing because the font updates again and I don't have time to re-update.
