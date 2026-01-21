@@ -1,47 +1,59 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnumake42: add dev output
-Date: Wed, 21 Jan 2026 12:44:17 +0000
-Message-ID: <482268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnumake42: add dev output
+Date: Wed, 21 Jan 2026 12:44:18 +0000
+Message-ID: <482268.patch.60d52001203c@nixpkgs.nixlore.dev>
+In-Reply-To: <482268@nixpkgs.nixlore.dev>
+References: <482268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482268/commits/60d52001203c94484fb5d13e2eee1027b157b6d7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since by default a .dev output always depends upon the .out output, we
+had to avoid a cycle dependency build error by modifying the patch. Th
+patch now removes also the `--includedir` argument from the list of
+default include dirs embedded in the `bin/make` executable.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Sandro Jaeckel <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482268
-base-commit: a8ad92a6d7a95e530d0d07c062dbddb6d21487de
+ pkgs/by-name/gn/gnumake42/impure-dirs.patch | 8 +++++---
+ pkgs/by-name/gn/gnumake42/package.nix       | 1 +
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnumake42/impure-dirs.patch b/pkgs/by-name/gn/gnumake42/impure-dirs.patch
+index f6646f1d0126..9828a6a97a84 100644
+--- a/pkgs/by-name/gn/gnumake42/impure-dirs.patch
++++ b/pkgs/by-name/gn/gnumake42/impure-dirs.patch
+@@ -2,12 +2,14 @@ diff -rc read.c read.c
+ *** read.c	2006-03-17 15:24:20.000000000 +0100
+ --- read.c	2007-05-24 17:16:31.000000000 +0200
+ ***************
+-*** 99,107 ****
+---- 99,109 ----
++*** 97,107 ****
++--- 97,109 ----
++    This is defined as a placeholder.  */
++ # define INCLUDEDIR "."
+   #endif
+++ #if 0
+       INCLUDEDIR,
+   #ifndef _AMIGA
+-+ #if 0    
+       "/usr/gnu/include",
+       "/usr/local/include",
+       "/usr/include",
+diff --git a/pkgs/by-name/gn/gnumake42/package.nix b/pkgs/by-name/gn/gnumake42/package.nix
+index 05499df0fa9c..a3373153b9d0 100644
+--- a/pkgs/by-name/gn/gnumake42/package.nix
++++ b/pkgs/by-name/gn/gnumake42/package.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [
+     "out"
++    "dev"
+     "man"
+     "info"
+   ];
