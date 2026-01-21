@@ -1,54 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-swap: 183 -> 186
-Date: Wed, 21 Jan 2026 07:57:24 +0000
-Message-ID: <482212.patch.f26281af3f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <482212@nixpkgs.nixlore.dev>
-References: <482212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squid: 7.3 -> 7.4
+Date: Wed, 21 Jan 2026 08:02:08 +0000
+Message-ID: <482213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482212/commits/f26281af3f2e18227d74a5b1a1f329ee9474d2ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482213
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-swap/package.nix | 4 ++--
- pkgs/by-name/ll/llama-swap/ui.nix      | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Bump Squid to 7.4
 
-diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-index a8f6609b17b7..48843b9bf849 100644
---- a/pkgs/by-name/ll/llama-swap/package.nix
-+++ b/pkgs/by-name/ll/llama-swap/package.nix
-@@ -17,7 +17,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "llama-swap";
--  version = "183";
-+  version = "186";
- 
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     owner = "mostlygeek";
-     repo = "llama-swap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5TIcDK6M/9jDkJDWafRGw+/TaW7Pbvn1yl9ijnzP/Mc=";
-+    hash = "sha256-3D+fQ9Lu0OfON694hWlv5QcuGS/zAlkOW+Q9AMq+RWQ=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
-index 3262818e4a39..f3dab2e4193b 100644
---- a/pkgs/by-name/ll/llama-swap/ui.nix
-+++ b/pkgs/by-name/ll/llama-swap/ui.nix
-@@ -7,7 +7,7 @@
- buildNpmPackage (finalAttrs: {
-   pname = "${llama-swap.pname}-ui";
-   inherit (llama-swap) version src;
--  npmDepsHash = "sha256-fIDn3vfrqTZfzK8dc+Vpckw9M2iyJi5ggHFEV8PeXtU=";
-+  npmDepsHash = "sha256-xz4z/Bxlbw7uuzRP0aWPRKSfhPAB++iToYnymu4RVSE=";
- 
-   postPatch = ''
-     substituteInPlace vite.config.ts \
+Release notes : https://github.com/squid-cache/squid/releases/tag/SQUID_7_4
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482213
+base-commit: 2479ac35b7c69b4915656daf27ce77b06b5ac463
