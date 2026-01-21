@@ -1,24 +1,24 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BYVoid OpenCC MaxMatchSegmentation.cpp MaxMatchSegmentation heap-based overflow
-Date: Wed, 21 Jan 2026 07:10:46 +0000
-Message-ID: <482193@nixpkgs.nixlore.dev>
+Subject: Mapnik dbfile.cpp string_value heap-based overflow
+Date: Wed, 21 Jan 2026 07:10:47 +0000
+Message-ID: <482194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482194
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-15536](https://nvd.nist.gov/vuln/detail/CVE-2025-15536)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0066)
-- affected package maintainers: cc @sifmelcara, @siraben
+- [CVE-2025-15537](https://nvd.nist.gov/vuln/detail/CVE-2025-15537)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0068)
+- affected package maintainers: cc @autra, @hummeltech, @willcohen, @l0b0, @nialov, @imincik, @sikmir, @hrdinka, @nh2
 
 ## Description
 
-A weakness has been identified in BYVoid OpenCC up to 1.1.9. This vulnerability affects the function opencc::MaxMatchSegmentation of the file src/MaxMatchSegmentation.cpp. This manipulation causes heap-based buffer overflow. The attack is restricted to local execution. The exploit has been made available to the public and could be used for attacks. Patch name: 345c9a50ab07018f1b4439776bad78a0d40778ec. To fix this issue, it is recommended to deploy a patch.
+A security vulnerability has been detected in Mapnik up to 4.2.0. This issue affects the function mapnik::dbf_file::string_value of the file plugins/input/shape/dbfile.cpp. Such manipulation leads to heap-based buffer overflow. The attack must be carried out locally. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.
 
-CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:O/RC:C
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:X/RC:R
 - CVSS version: 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
@@ -29,16 +29,16 @@ CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:O/RC:C
 - Integrity (I): Low (L)
 - Availability (A): Low (L)
 - Exploit Code Maturity (E): Proof-of-Concept (P)
-- Remediation Level (RL): Official Fix (O)
-- Report Confidence (RC): Confirmed (C)
+- Remediation Level (RL): Not Defined (X)
+- Report Confidence (RC): Reasonable (R)
 
 Affected packages
-- `opencc` (1.1.9@nixos-25.05, 1.1.9@nixos-unstable)
+- `mapnik` (4.0.7@nixos-25.05, 4.1.4@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream fix: https://github.com/BYVoid/OpenCC/commit/345c9a50ab07018f1b4439776bad78a0d40778ec
+Upstream issue: https://github.com/mapnik/mapnik/issues/4543
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/482193
+GitHub: https://github.com/NixOS/nixpkgs/issues/482194
