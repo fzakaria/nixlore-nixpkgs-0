@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-texttospeech: 2.33.0 -> 2.34.0
-Date: Wed, 21 Jan 2026 09:46:00 +0000
-Message-ID: <482173.merged.1768988760@nixpkgs.nixlore.dev>
-In-Reply-To: <482173@nixpkgs.nixlore.dev>
-References: <482173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: add updateScript and mainProgram
+Date: Wed, 21 Jan 2026 09:46:23 +0000
+Message-ID: <482198.c3777135354@nixpkgs.nixlore.dev>
+In-Reply-To: <482198@nixpkgs.nixlore.dev>
+References: <482198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482173
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482198#issuecomment-3777135354
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ccfadd5bf2177450a67c9e018535414fae97c3.
+@NixOS/nixpkgs-merge-bot merge
