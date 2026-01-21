@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocstrings: 1.0.0 -> 1.0.1
-Date: Wed, 21 Jan 2026 17:14:53 +0000
-Message-ID: <482353.patch.fe898039cb43@nixpkgs.nixlore.dev>
-In-Reply-To: <482353@nixpkgs.nixlore.dev>
-References: <482353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zettlr: 3.4.4 -> 4.1.0
+Date: Wed, 21 Jan 2026 17:18:00 +0000
+Message-ID: <482097.c3779841766@nixpkgs.nixlore.dev>
+In-Reply-To: <482097@nixpkgs.nixlore.dev>
+References: <482097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482353/commits/fe898039cb43be1504e72805ab5f15478e6baed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482097#issuecomment-3779841766
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkdocstrings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Would you like to maintain this? I used to use this quite a lot, but now days I just use vscode with markdown plugins as it's just easier to manage. 3.4.4 is from 2025-04-16 💀
 
-diff --git a/pkgs/development/python-modules/mkdocstrings/default.nix b/pkgs/development/python-modules/mkdocstrings/default.nix
-index d79454834553..03f5472230c2 100644
---- a/pkgs/development/python-modules/mkdocstrings/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkdocstrings";
-     repo = "mkdocstrings";
-     tag = version;
--    hash = "sha256-PQ8TL/eMYNX0gXvWhq/Rop2bv1oCoO7o3dxlCK9tbGE=";
-+    hash = "sha256-dRDelPj2zO31gZzPDh7BxdBemGNaTPbzhlmWH1JYmaM=";
-   };
- 
-   postPatch = ''
+Yeah, sure, why not.
+I updated this branch and added myself as a maintainer 
+
+> I would also recommend putting in:
+> 
+> ```nix
+> passthru.updateScript = nix-update-script { };
+> ```
+> 
+> so that the bot can create update MRs automatically, if you don't want to maintain it, I can do it, but I don't use zettlr anymore like I said, so I won't know if anything breaks.
+
+I added the `updateScript`.  Is this everything, that's needed? Looks like magic...
