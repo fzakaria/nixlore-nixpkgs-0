@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] imagemagick6: 6.9.13-10 -> 6.9.13-38
-Date: Wed, 21 Jan 2026 23:48:35 +0000
-Message-ID: <482477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick6: 6.9.13-10 -> 6.9.13-38
+Date: Wed, 21 Jan 2026 23:48:36 +0000
+Message-ID: <482477.patch.273e2b89aef2@nixpkgs.nixlore.dev>
+In-Reply-To: <482477@nixpkgs.nixlore.dev>
+References: <482477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482477/commits/273e2b89aef21d30c92841e87a7815d49f677087
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482465.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 99ab01875ed2b2b5553c26b611dd4ee95e2cb8ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482477
-base-commit: c2db45be354486ed8b62672c710d665bd53824c5
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index 885053e8445d..6721d21baa54 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -70,13 +70,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "6.9.13-10";
++  version = "6.9.13-38";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-AdlJaCJOrN+NkkzzzgELtgAr5iZ9dvlVYVc7tYiM+R8=";
++    sha256 = "sha256-49o1jFFs7GrQMBvkoUvTmlI5TDnS1mVycghuaOfDrIc=";
+   };
+ 
+   outputs = [
