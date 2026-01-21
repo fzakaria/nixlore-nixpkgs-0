@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.torchvision: 0.24.1 -> 0.25.0
-Date: Wed, 21 Jan 2026 17:42:41 +0000
-Message-ID: <482364.patch.a8c8752be0d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.tornado: 6.5.2 -> 6.5.4
+Date: Wed, 21 Jan 2026 17:42:42 +0000
+Message-ID: <482364.patch.1920c02ab20f@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/a8c8752be0d1deff01927327919313fc1f1e6f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/1920c02ab20f5e3f49e65593164f5bb5760e13e9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/torchvision/default.nix | 4 ++--
+ pkgs/development/python-modules/tornado/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index ce38cc74401c..372ac01463a1 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -28,7 +28,7 @@ let
-   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
+index 1e985a19f461..4327db46ac9e 100644
+--- a/pkgs/development/python-modules/tornado/default.nix
++++ b/pkgs/development/python-modules/tornado/default.nix
+@@ -20,14 +20,14 @@
  
-   pname = "torchvision";
--  version = "0.24.1";
-+  version = "0.25.0";
- in
- buildPythonPackage.override { stdenv = torch.stdenv; } {
-   format = "setuptools";
-@@ -38,7 +38,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } {
-     owner = "pytorch";
-     repo = "vision";
+ buildPythonPackage rec {
+   pname = "tornado";
+-  version = "6.5.2";
++  version = "6.5.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tornadoweb";
+     repo = "tornado";
      tag = "v${version}";
--    hash = "sha256-ddJWD2xjoNAuyZIaZD7ctcuSQZ9lSUGExWCq1W5prI8=";
-+    hash = "sha256-oktJHcT6T4f58pUO+HSBpbyS1ISH3zDlTsXQh6PcMy4=";
+-    hash = "sha256-jy/HnMY459yZX3HW9V61/ZSSanCJEZakBU/2pocGc/s=";
++    hash = "sha256-d6lKg8yrQqaCeKxdPjQNzv7Nc23U/v8d5x3sE3trRM4=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ setuptools ];
