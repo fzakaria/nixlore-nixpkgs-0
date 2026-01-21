@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 144.0.7559.59 -> 144.0.7559.96
-Date: Wed, 21 Jan 2026 00:31:48 +0000
-Message-ID: <482130.merged.1768955508@nixpkgs.nixlore.dev>
-In-Reply-To: <482130@nixpkgs.nixlore.dev>
-References: <482130@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: switch fails in emergency mode or nixos-enter chroot
+Date: Wed, 21 Jan 2026 00:34:29 +0000
+Message-ID: <482080.c3775585125@nixpkgs.nixlore.dev>
+In-Reply-To: <482080@nixpkgs.nixlore.dev>
+References: <482080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482130
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482080#issuecomment-3775585125
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 89764c17032a6fe3e3699e38302d7cd2fdd168f2.
+The package search lists @jmbaur as maintainer of switch-to-configuration-ng.
+
+But it might be a UX issue of nixos-rebuild when the behavior is expected.
