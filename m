@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clever-tools: 4.5.1 -> 4.5.3
-Date: Wed, 21 Jan 2026 09:21:06 +0000
-Message-ID: <482220.patch.fa772ac9d42f@nixpkgs.nixlore.dev>
-In-Reply-To: <482220@nixpkgs.nixlore.dev>
-References: <482220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601201 -> 0.1.202601211
+Date: Wed, 21 Jan 2026 09:21:47 +0000
+Message-ID: <482186.c3777030004@nixpkgs.nixlore.dev>
+In-Reply-To: <482186@nixpkgs.nixlore.dev>
+References: <482186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482220/commits/fa772ac9d42fb9a7091d09a3e385c1e2409611b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482186#issuecomment-3777030004
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clever-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-index d04728861fd8..6e3f05f33c33 100644
---- a/pkgs/by-name/cl/clever-tools/package.nix
-+++ b/pkgs/by-name/cl/clever-tools/package.nix
-@@ -11,7 +11,7 @@
- buildNpmPackage rec {
-   pname = "clever-tools";
- 
--  version = "4.5.1";
-+  version = "4.5.3";
- 
-   nodejs = nodejs_22;
- 
-@@ -19,10 +19,10 @@ buildNpmPackage rec {
-     owner = "CleverCloud";
-     repo = "clever-tools";
-     rev = version;
--    hash = "sha256-VzFcIcrE4pl3YZDDwlzkbd/FR1L/70fpFKg1kYjBGvo=";
-+    hash = "sha256-/PVVnTzRPy4AM3OEfTdrSrvdWfbPSrP/LoenzPA0d2Q=";
-   };
- 
--  npmDepsHash = "sha256-lduZIevR+ZvHYD4xr4K+6OtY38Mik7mcxA5iasaftv4=";
-+  npmDepsHash = "sha256-i9cZI+P363EqODlnggqKT6XxoDYTNVrg5rTYNWWHm8A=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482186`
+Commit: `b8bcb466be8259e1a81cf8b2ab4fc091250e75e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
