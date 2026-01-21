@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openroad: 2.0-unstable-2025-03-01 -> 26Q1
-Date: Wed, 21 Jan 2026 14:45:28 +0000
-Message-ID: <477789.rc2712897888@nixpkgs.nixlore.dev>
-In-Reply-To: <477789.patch.a83ae395d5f7@nixpkgs.nixlore.dev>
-References: <477789@nixpkgs.nixlore.dev> <477789.patch.a83ae395d5f7@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 14:57:05 +0000
+Message-ID: <477789.rc2712948080@nixpkgs.nixlore.dev>
+In-Reply-To: <477789.rc2712897888@nixpkgs.nixlore.dev>
+References: <477789@nixpkgs.nixlore.dev> <477789.rc2712897888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477789#discussion_r2712897888
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477789#discussion_r2712948080
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    find . -name "CMakeLists.txt" -exec sed -i 's/1.89.0/1.87.0/g' {} +
 > +    find . -name "CMakeLists.txt" -exec sed -i 's/Boost 1.89/Boost 1.87/g' {} +
 
-Would you be able to use `substituteInPlace` here?
+I deleted those. They are remnants when I experimented with using Boost 1.89.
