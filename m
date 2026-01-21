@@ -1,34 +1,67 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.assay: fix for python 3.14; python3Packages.skyfield: 1.53 -> 1.54
-Date: Wed, 21 Jan 2026 00:54:00 +0000
-Message-ID: <482109.c3775626431@nixpkgs.nixlore.dev>
-In-Reply-To: <482109@nixpkgs.nixlore.dev>
-References: <482109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flopoco: fix build with gcc 15
+Date: Wed, 21 Jan 2026 00:54:32 +0000
+Message-ID: <482099.c3775627456@nixpkgs.nixlore.dev>
+In-Reply-To: <482099@nixpkgs.nixlore.dev>
+References: <482099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482109#issuecomment-3775626431
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482099#issuecomment-3775627456
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 482109`
-Commit: `ad846cee0335ed46bdda60997531336605b12218`
+Command: `nixpkgs-review pr 482099`
+Commit: [`6153943cd730abd3f4b0354c474653f56c567473`](https://github.com/NixOS/nixpkgs/commit/6153943cd730abd3f4b0354c474653f56c567473) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6153943cd730abd3f4b0354c474653f56c567473..pull/482099/head))
+Merge: [`57c0164ff83c5b4745fe4c9df76a90f3ea80dbd3`](https://github.com/NixOS/nixpkgs/commit/57c0164ff83c5b4745fe4c9df76a90f3ea80dbd3)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21191905858
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.assay
-- python313Packages.assay.dist
-- python313Packages.skyfield
-- python313Packages.skyfield.dist
-- python314Packages.assay
-- python314Packages.assay.dist
-- python314Packages.skyfield
-- python314Packages.skyfield.dist
+- flopoco
+- pagsuite
+- scalp
+- sollya
+- wcpg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- flopoco
+- pagsuite
+- scalp
+- sollya
+- wcpg
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- flopoco
+- pagsuite
+- scalp
+- sollya
+- wcpg
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- flopoco
+- pagsuite
+- scalp
+- sollya
+- wcpg
