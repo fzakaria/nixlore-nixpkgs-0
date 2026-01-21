@@ -1,62 +1,24 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 8.11.22 -> 8.12.0
-Date: Wed, 21 Jan 2026 00:44:22 +0000
-Message-ID: <482141.patch.a9621eae34aa@nixpkgs.nixlore.dev>
-In-Reply-To: <482141@nixpkgs.nixlore.dev>
-References: <482141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 144.0.7559.59 -> 144.0.7559.96
+Date: Wed, 21 Jan 2026 00:44:55 +0000
+Message-ID: <482142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482141/commits/a9621eae34aaca2d5e1b51cf9c4de0d0f30c3a3b
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482142
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #482102.
 
-diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index 5fd35c38ce07..7f995fc5c65f 100644
---- a/pkgs/by-name/_1/_1password-gui/sources.json
-+++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -1,28 +1,28 @@
- {
-   "stable": {
-     "linux": {
--      "version": "8.11.22",
-+      "version": "8.12.0",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.22.x64.tar.gz",
--          "hash": "sha256-IYwCERJyL7l5qFFvTneTciKVT2PSkoeuzQsiMfdomV8="
-+          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.0.x64.tar.gz",
-+          "hash": "sha256-EiSrZHWXvBLhS+Gx519AvUmRH582P4/cF0huj+RHcMI="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.22.arm64.tar.gz",
--          "hash": "sha256-PpsKuFNRVt/eYWvlmZxo6tyMC/gUfLrIAWYPoKIntrU="
-+          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.0.arm64.tar.gz",
-+          "hash": "sha256-/ykSp+//5SvLFH0BsjPNwAEapoBUTqxfaRKJw4R7eis="
-         }
-       }
-     },
-     "darwin": {
--      "version": "8.11.22",
-+      "version": "8.12.0",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.22-x86_64.zip",
--          "hash": "sha256-jyaAUZkRJ6Rl5zd9ppVZ6AkpzAXaw11KvpLdpftC6bM="
-+          "url": "https://downloads.1password.com/mac/1Password-8.12.0-x86_64.zip",
-+          "hash": "sha256-JcSNA9oEeEJk9bHxTwF08/KrJNu+UOSC5r0VJGmds+Y="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.22-aarch64.zip",
--          "hash": "sha256-SH3QIJrfqEgKV0GhrLCKkbLmSK9n9OyBRBaGCTm3FrI="
-+          "url": "https://downloads.1password.com/mac/1Password-8.12.0-aarch64.zip",
-+          "hash": "sha256-fpu+CZ3iLXcGevWHLh/HVa2uoS/a1w/m0s4+awBzNI0="
-         }
-       }
-     }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482142
+base-commit: 89764c17032a6fe3e3699e38302d7cd2fdd168f2
