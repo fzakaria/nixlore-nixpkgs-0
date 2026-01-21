@@ -1,35 +1,32 @@
-From: =?utf-8?q?=C5=81ukasz_Stelmach?= <stlman@poczta.fm>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: select RUST_FW_LOADER_ABSTRACTIONS only with Rust
-Date: Wed, 21 Jan 2026 15:13:15 +0000
-Message-ID: <482312.patch.9b3a5a2bb72e@nixpkgs.nixlore.dev>
-In-Reply-To: <482312@nixpkgs.nixlore.dev>
-References: <482312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autogen: use Guile 3
+Date: Wed, 21 Jan 2026 15:16:21 +0000
+Message-ID: <482307.c3778726339@nixpkgs.nixlore.dev>
+In-Reply-To: <482307@nixpkgs.nixlore.dev>
+References: <482307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482312/commits/9b3a5a2bb72ed537890f4883535aff05c4c357fa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482307#issuecomment-3778726339
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust may not be available for i686 and the counfigration would fail.
+## `nixpkgs-review` result
 
-Fixes: 6b6c8b140268 ("linux/common-config: explicitly select RUST_FW_LOADER_ABSTRACTIONS for now")
-(cherry picked from commit 4d9594e171e059e54fbabbef114493c2b0499c26)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482307 --package autogen`
+Commit: `8e212992875c6081a9a9eb4b121827f184aa344f`
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5699ec0ef2c9..7af695fc1c85 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -564,7 +564,7 @@ let
- 
-         # Required for Nova
-         # FIXME: remove after https://gitlab.freedesktop.org/drm/rust/kernel/-/commit/3d3352e73a55a4ccf110f8b3419bbe2fbfd8a030 lands
--        RUST_FW_LOADER_ABSTRACTIONS = whenAtLeast "6.12" yes;
-+        RUST_FW_LOADER_ABSTRACTIONS = lib.mkIf withRust (whenAtLeast "6.12" yes);
-       }
-       //
-         lib.optionalAttrs
+  :x: 6 packages failed to build:
+
+- autogen
+- autogen.bin (autogen.bin.bin, autogen.bin.dev, autogen.bin.info, autogen.bin.lib, autogen.bin.man)
+- autogen.dev (autogen.dev.bin, autogen.dev.dev, autogen.dev.info, autogen.dev.lib, autogen.dev.man)
+- autogen.info (autogen.info.bin, autogen.info.dev, autogen.info.info, autogen.info.lib, autogen.info.man)
+- autogen.lib (autogen.lib.bin, autogen.lib.dev, autogen.lib.info, autogen.lib.lib, autogen.lib.man)
+- autogen.man (autogen.man.bin, autogen.man.dev, autogen.man.info, autogen.man.lib, autogen.man.man)
