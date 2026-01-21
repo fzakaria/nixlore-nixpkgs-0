@@ -1,33 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvm-libs: 22.35.0 -> 22.35.2
+Subject: [PATCH 2/2] python313Packages.aiomisc: migrate to finalAttrs
 Date: Wed, 21 Jan 2026 09:43:48 +0000
-Message-ID: <482214.c3777124659@nixpkgs.nixlore.dev>
-In-Reply-To: <482214@nixpkgs.nixlore.dev>
-References: <482214@nixpkgs.nixlore.dev>
+Message-ID: <482224.patch.f1a1441fc932@nixpkgs.nixlore.dev>
+In-Reply-To: <482224@nixpkgs.nixlore.dev>
+References: <482224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482214#issuecomment-3777124659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482224/commits/f1a1441fc93293755aeff8488767ec4d12055a0d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482214`
-Commit: `339a85107b1c9db9894426fc8c48a088a2464154`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/aiomisc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 7 packages built:
-
-- gvm-libs
-- openvas-scanner
-- postgresql14Packages.pg-gvm
-- postgresql15Packages.pg-gvm
-- postgresql16Packages.pg-gvm
-- postgresqlPackages.pg-gvm (postgresql17Packages.pg-gvm)
-- postgresql18Packages.pg-gvm
+diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
+index 8cb0f13580a7..93afe50e7fcd 100644
+--- a/pkgs/development/python-modules/aiomisc/default.nix
++++ b/pkgs/development/python-modules/aiomisc/default.nix
+@@ -19,13 +19,13 @@
+   uvloop,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiomisc";
+   version = "17.10.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-24ka982Wx4Bk2TlWuw6pvfRLh47l8QJvHD+sc+LOxVY=";
+   };
+ 
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     setproctitle
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   optional-dependencies = {
+     aiohttp = [ aiohttp ];
+@@ -79,4 +79,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
