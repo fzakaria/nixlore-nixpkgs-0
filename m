@@ -1,52 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.tatsu: 5.13.1 -> 5.16.0
-Date: Wed, 21 Jan 2026 17:42:19 +0000
-Message-ID: <482364.patch.b63fa8ab087c@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.tblib: 3.1.0 -> 3.2.2
+Date: Wed, 21 Jan 2026 17:42:20 +0000
+Message-ID: <482364.patch.b594ba85a506@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/b63fa8ab087cf5b5018092c15a2e2422bb43ad88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/b594ba85a506e7b22d57f37c3600879fa6350db2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neogeny/TatSu/releases/tag/v5.16.0
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tatsu/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/tblib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tatsu/default.nix b/pkgs/development/python-modules/tatsu/default.nix
-index 047399822885..c847e7aed67d 100644
---- a/pkgs/development/python-modules/tatsu/default.nix
-+++ b/pkgs/development/python-modules/tatsu/default.nix
-@@ -5,22 +5,22 @@
-   fetchFromGitHub,
-   pytestCheckHook,
-   regex,
--  setuptools,
-+  hatchling,
- }:
+diff --git a/pkgs/development/python-modules/tblib/default.nix b/pkgs/development/python-modules/tblib/default.nix
+index 68d00bd2c271..b87762590583 100644
+--- a/pkgs/development/python-modules/tblib/default.nix
++++ b/pkgs/development/python-modules/tblib/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "tatsu";
--  version = "5.13.1";
-+  version = "5.16.0";
+   pname = "tblib";
+-  version = "3.1.0";
++  version = "3.2.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "neogeny";
-     repo = "TatSu";
-     tag = "v${version}";
--    hash = "sha256-iZtYqPvQxXl6SFG2An7dN3KxaxCTvAiAkeeuXUhLuF0=";
-+    hash = "sha256-YFNoA81J8x4OO7lLUjeN/NzQfCTEeosaWZg9UKy8C50=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-BkBMLJ8H9m/uLX1q1DrMxG+cM2FxTZuEJuf0fllc1lI=";
++    hash = "sha256-6aZSaS2Rv090PUoVvBdMC3avx1D+jHttGVzBwdbSzOw=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  nativeBuildInputs = [ hatchling ];
- 
-   propagatedBuildInputs = [
-     colorama
+   nativeBuildInputs = [ setuptools ];
