@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.types-requests: 2.32.4.20250913 -> 2.32.4.20260107
-Date: Wed, 21 Jan 2026 17:43:01 +0000
-Message-ID: <482364.patch.2fabc6805f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.types-setuptools: 80.9.0.20250822 -> 80.9.0.20251223
+Date: Wed, 21 Jan 2026 17:43:02 +0000
+Message-ID: <482364.patch.1ca08e3590a0@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/2fabc6805f514e8560b1c6636756816c51ac4645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/1ca08e3590a0872bf769715c1c9fb6797f66877c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
+ pkgs/development/python-modules/types-setuptools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index e0d604bd1d63..7bc8d05232ad 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/types-setuptools/default.nix b/pkgs/development/python-modules/types-setuptools/default.nix
+index 1d50f1116e12..3131b16db495 100644
+--- a/pkgs/development/python-modules/types-setuptools/default.nix
++++ b/pkgs/development/python-modules/types-setuptools/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.32.4.20250913";
-+  version = "2.32.4.20260107";
+   pname = "types-setuptools";
+-  version = "80.9.0.20250822";
++  version = "80.9.0.20251223";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "types_requests";
+     pname = "types_setuptools";
      inherit version;
--    hash = "sha256-q9bU+c46k4PyaXdamDWkwk5c1rn2R9ZPiKpGE8M9710=";
-+    hash = "sha256-AYoRrBWPgBv6hIV93sFlB1Djk9+KAEqKmuKpvsb8sk8=";
+-    hash = "sha256-Bw6ncWlo7GeoTH93aNmVL/JNKLZbZZR5ekZPGzBm+WU=";
++    hash = "sha256-00EQWa4vXwOYUhfYasYITv6iyenKzV8Iae+VDzCBabI=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];
