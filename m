@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 2.42.0 -> 2.43.0
-Date: Wed, 21 Jan 2026 21:54:00 +0000
-Message-ID: <482337.merged.1769032440@nixpkgs.nixlore.dev>
-In-Reply-To: <482337@nixpkgs.nixlore.dev>
-References: <482337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.1.1 -> 13.1.3
+Date: Wed, 21 Jan 2026 21:54:28 +0000
+Message-ID: <482368.c3781338343@nixpkgs.nixlore.dev>
+In-Reply-To: <482368@nixpkgs.nixlore.dev>
+References: <482368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482337
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482368#issuecomment-3781338343
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e8dbc23051002c3388dcb4ea505bec70784861f.
+@tebriel wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
