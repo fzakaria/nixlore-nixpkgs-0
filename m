@@ -2,14 +2,14 @@ From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyvista: fix python 3.14 compatibility
 Date: Wed, 21 Jan 2026 20:02:40 +0000
-Message-ID: <480298.c3780897274@nixpkgs.nixlore.dev>
+Message-ID: <480298.closed.1769025760@nixpkgs.nixlore.dev>
 In-Reply-To: <480298@nixpkgs.nixlore.dev>
 References: <480298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480298#issuecomment-3780897274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480298
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyvista is already updated in #480405 . I am closing this PR.
+Closed without merging.
