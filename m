@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctrtool: 1.2.1 -> 1.3.0
-Date: Wed, 21 Jan 2026 21:28:00 +0000
-Message-ID: <482122.merged.1769030880@nixpkgs.nixlore.dev>
-In-Reply-To: <482122@nixpkgs.nixlore.dev>
-References: <482122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-12 -> 7.1.2-13
+Date: Wed, 21 Jan 2026 21:28:06 +0000
+Message-ID: <482404.c3781247069@nixpkgs.nixlore.dev>
+In-Reply-To: <482404@nixpkgs.nixlore.dev>
+References: <482404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482122
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482404#issuecomment-3781247069
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d26c423dda1ac67d31a047b9bfc55d24dce49b4d.
+The imagemagick6 update can go to master.
