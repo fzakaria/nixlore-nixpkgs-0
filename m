@@ -1,35 +1,27 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Cargo c setup hook
-Date: Wed, 21 Jan 2026 16:35:26 +0000
-Message-ID: <482280.c3779483934@nixpkgs.nixlore.dev>
-In-Reply-To: <482280@nixpkgs.nixlore.dev>
-References: <482280@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 16:36:58 +0000
+Message-ID: <482280.rc2713396704@nixpkgs.nixlore.dev>
+In-Reply-To: <482280.patch.f796265cca56@nixpkgs.nixlore.dev>
+References: <482280@nixpkgs.nixlore.dev> <482280.patch.f796265cca56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#issuecomment-3779483934
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#discussion_r2713396704
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if I should replace
-> 
-> ```nix
-> dontCargoBuild = true;
-> dontCargoCheck = true;
-> dontCargoInstall = true;
-> ```
-> 
-> with custom
-> 
-> ```
-> buildCAPI = true;
-> ```
+> diff --git a/pkgs/by-name/ca/cargo-c/setup-hook.sh b/pkgs/by-name/ca/cargo-c/setup-hook.sh
+> @@ -0,0 +1,155 @@
+> [...]
+> +        flagsArray+=("--no-default-features")
+> +    fi
+> +
+> +    if [ -n "${cargoBuildFeatures-}" ]; then
+> +        flagsArray+=("--features=$(concatStringsSep "," cargoBuildFeatures)")
+> +    fi
+> +
+> +    concatTo flagsArray cargoCFlags
 
-I think it is reasonable to for example want to rely on `cargo cbuild` but not use `cargo cinstall` for installation, or to run the regular Rust tests but not `cargo ctest`.
-
-In my variant I split the hooks up, which requires one to specifically depend on the ones intended to be run, but if you keep them together in one derivation like you have been doing so far, it might actually be advantageous to have `cargo‐c`‐specific flags (like `dontCargoCBuild`, …).
-
-> Maybe also rename `cargoc*Hook` to `cargoC*Hook`.
-
-I also prefer the latter.
+You will also want this to consume `checkFlags`
