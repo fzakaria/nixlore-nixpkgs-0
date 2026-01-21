@@ -1,17 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flatpak: segmentation fault
-Date: Wed, 21 Jan 2026 01:06:03 +0000
-Message-ID: <481860.c3775650938@nixpkgs.nixlore.dev>
-In-Reply-To: <481860@nixpkgs.nixlore.dev>
-References: <481860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.21.0
+Date: Wed, 21 Jan 2026 01:09:51 +0000
+Message-ID: <481677.r3684921349@nixpkgs.nixlore.dev>
+In-Reply-To: <481677@nixpkgs.nixlore.dev>
+References: <481677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481860#issuecomment-3775650938
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481677#pullrequestreview-3684921349
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why did you use root to install the flatpak? That sounds relevant.
+Approved.
 
-Because I want to share Flatpak between all users on the computer
+Reviewed-by: qweered <qweered@users.noreply.github.com>
