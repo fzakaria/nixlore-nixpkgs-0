@@ -1,42 +1,31 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ci(bot): auto-label package updates with '8.has: package (update)'
-Date: Wed, 21 Jan 2026 23:52:46 +0000
-Message-ID: <482478.patch.bf5645a0edff@nixpkgs.nixlore.dev>
-In-Reply-To: <482478@nixpkgs.nixlore.dev>
-References: <482478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goodhosts: 1.1.2 -> 1.1.3
+Date: Wed, 21 Jan 2026 23:53:02 +0000
+Message-ID: <482408.c3781700937@nixpkgs.nixlore.dev>
+In-Reply-To: <482408@nixpkgs.nixlore.dev>
+References: <482408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478/commits/bf5645a0edffd6d7bfe8048a023b8255427cdb71
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482408#issuecomment-3781700937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checks all PR commit messages for version update pattern
-like 'packagename: X.Y.Z -> A.B.C'.
+@tchinmai7 wants to merge this PR.
 
-Matches: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
----
- ci/github-script/bot.js | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tchinmai7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tchinmai7 is a maintainer of all touched packages.
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index ba53aded5e37..b3c3af8ec389 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -344,6 +344,15 @@ module.exports = async ({ github, context, core, dry }) => {
-       evalLabels['8.has: package (new)'] =
-         hasNewPackages && commitsIndicateNewPackage
- 
-+      // Label package update PRs: "packagename: X.Y.Z -> A.B.C"
-+      // Matches versions like: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
-+      // Exclude NixOS module commits like "nixos/ncps: types.str -> types.path"
-+      const updatePackagePattern = /(?<!nixos\/\S+): [\w.-]+ (->|→) [\w.-]+/
-+      const commitsIndicateUpdate = commitMessages.some((msg) =>
-+        updatePackagePattern.test(msg),
-+      )
-+      evalLabels['8.has: package (update)'] = commitsIndicateUpdate
-+
-       // TODO: Get "changed packages" information from list of changed by-name files
-       // in addition to just the Eval results, to make this work for these packages
-       // when Eval results have expired as well.
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
