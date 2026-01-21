@@ -1,32 +1,43 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] backrest: add maintainer iedame
-Date: Wed, 21 Jan 2026 21:55:26 +0000
-Message-ID: <482436.patch.1c64d4232346@nixpkgs.nixlore.dev>
-In-Reply-To: <482436@nixpkgs.nixlore.dev>
-References: <482436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netgen-vlsi: 1.5.314 -> 1.5.315
+Date: Wed, 21 Jan 2026 21:56:16 +0000
+Message-ID: <482407.c3781343797@nixpkgs.nixlore.dev>
+In-Reply-To: <482407@nixpkgs.nixlore.dev>
+References: <482407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482436/commits/1c64d4232346a221b07ff1fcc2423654e423f87f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482407#issuecomment-3781343797
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad62341bc11087332d8fe8311f8a2b5d2f92f9fe)
----
- pkgs/by-name/ba/backrest/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
-index f738027fb23f..71de8e51e37b 100644
---- a/pkgs/by-name/ba/backrest/package.nix
-+++ b/pkgs/by-name/ba/backrest/package.nix
-@@ -123,7 +123,7 @@ buildGoModule {
-     homepage = "https://github.com/garethgeorge/backrest";
-     changelog = "https://github.com/garethgeorge/backrest/releases/tag/v${version}";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     mainProgram = "backrest";
-     platforms = lib.platforms.unix;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482407`
+Commit: `5e99f9175ddb7a3af28be9126d2e361175721ad0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- librelane
+- librelane.dist
+- netgen-vlsi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- netgen-vlsi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- netgen-vlsi
