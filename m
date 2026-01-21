@@ -1,45 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: remove by-name overrides
-Date: Wed, 21 Jan 2026 21:57:34 +0000
-Message-ID: <474456.c3781347667@nixpkgs.nixlore.dev>
-In-Reply-To: <474456@nixpkgs.nixlore.dev>
-References: <474456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
+Date: Wed, 21 Jan 2026 22:18:43 +0000
+Message-ID: <474068.rc2714554508@nixpkgs.nixlore.dev>
+In-Reply-To: <474068.rc2713971831@nixpkgs.nixlore.dev>
+References: <474068@nixpkgs.nixlore.dev> <474068.rc2713971831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474456#issuecomment-3781347667
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#discussion_r2714554508
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ar/argonaut/package.nix b/pkgs/by-name/ar/argonaut/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  vendorHash = "sha256-xln/WmZbi0+rHqMMHRgt0ar/EaBDNscCsd/NckJZnMw=";
+> +  proxyVendor = true;
+> +  subPackages = [ "cmd/app" ];
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.appVersion=${finalAttrs.version}"
+> +    "-X main.commit=${finalAttrs.src.rev}"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 474456`
-Commit: [`8025622e8247ac1177601be91aeb984629593109`](https://github.com/NixOS/nixpkgs/commit/8025622e8247ac1177601be91aeb984629593109) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8025622e8247ac1177601be91aeb984629593109..pull/474456/head))
-Merge: [`14bc6a6a21ec77ec65ea581ba6dccb99f06022ef`](https://github.com/NixOS/nixpkgs/commit/14bc6a6a21ec77ec65ea581ba6dccb99f06022ef)
-
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21226328872
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- devilutionx
-- saunafs
-- saunafs.dev
-- saunafs.man
-- smpq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- devilutionx
-- saunafs
-- saunafs.dev
-- saunafs.man
-- smpq
+@Hythera Can you elaborate on why `version` is preferable over `src.rev` here? Since the version is already being provided as `main.appVersion`, I would have expected that it would be ideal for `main.commit` to refer to the specific commit.
