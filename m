@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-01-14 -> 0-unstable-2026-01-21
-Date: Wed, 21 Jan 2026 18:55:28 +0000
-Message-ID: <482377.c3780634071@nixpkgs.nixlore.dev>
-In-Reply-To: <482377@nixpkgs.nixlore.dev>
-References: <482377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-12-01 -> 0-unstable-2026-01-20
+Date: Wed, 21 Jan 2026 18:55:48 +0000
+Message-ID: <482269.merged.1769021748@nixpkgs.nixlore.dev>
+In-Reply-To: <482269@nixpkgs.nixlore.dev>
+References: <482269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482377#issuecomment-3780634071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482269
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 96bdf450fa6ccbcf02d7db614380bf20ddd88cdb.
