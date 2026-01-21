@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tchinmai7" <tchinmai7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.11.3 -> 1.11.4
-Date: Wed, 21 Jan 2026 23:43:01 +0000
-Message-ID: <482459.r3689855835@nixpkgs.nixlore.dev>
-In-Reply-To: <482459@nixpkgs.nixlore.dev>
-References: <482459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goodhosts: 1.1.2 -> 1.1.3
+Date: Wed, 21 Jan 2026 23:43:24 +0000
+Message-ID: <482408.c3781658992@nixpkgs.nixlore.dev>
+In-Reply-To: <482408@nixpkgs.nixlore.dev>
+References: <482408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482459#pullrequestreview-3689855835
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482408#issuecomment-3781658992
+X-GitHub-Login: tchinmai7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
