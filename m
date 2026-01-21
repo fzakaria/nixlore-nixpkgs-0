@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autosuspend: 9.0.0 -> 9.0.1
-Date: Wed, 21 Jan 2026 21:10:39 +0000
-Message-ID: <482424.patch.9b73d051d430@nixpkgs.nixlore.dev>
-In-Reply-To: <482424@nixpkgs.nixlore.dev>
-References: <482424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-audit-info: 0.5.2 -> 0.5.4
+Date: Wed, 21 Jan 2026 21:10:46 +0000
+Message-ID: <482143.c3781184646@nixpkgs.nixlore.dev>
+In-Reply-To: <482143@nixpkgs.nixlore.dev>
+References: <482143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482424/commits/9b73d051d430d64cd92306a674281c942c7f0c0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482143#issuecomment-3781184646
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autosuspend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
-index c8208b263d1c..75d441dcca0b 100644
---- a/pkgs/by-name/au/autosuspend/package.nix
-+++ b/pkgs/by-name/au/autosuspend/package.nix
-@@ -7,7 +7,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "autosuspend";
--  version = "9.0.0";
-+  version = "9.0.1";
-   pyproject = true;
- 
-   disabled = python3.pythonOlder "3.11";
-@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "languitar";
-     repo = "autosuspend";
-     tag = "v${version}";
--    hash = "sha256-JOH4QzoiLR1Pp/RVz0nrLxjQw92pDxXTu414jbpCMqk=";
-+    hash = "sha256-PVxsdCPGu+bhjfAF5Hu4Xa3lETARitbBUKuy7ursAUE=";
-   };
- 
-   build-system = with python3.pkgs; [
+```
+❯ /nix/store/z3bwzgaagmr56pfw1ka430dr6i7z5pnx-rust-audit-info-0.5.4/bin/rust-audit-info $(which rg)
+{"packages":[{"name":"aho-corasick","version":"1.1.3","source":"crates.io","dependencies":[25]},{"name":"anyhow","version":"1.0.100","source":"crates.io"},{"name":"bstr","version":"1.12.0","source":"crates.io","dependencies":[25,30,35]},{"name":"cc","version":"1.2.41","source":"crates.io","kind":"build","dependencies":[10,21,23,38]},{"name":"cfg-if","version":"1.0.4","source":"crates.io"},{"name":"crossbeam-deque","version":"0.8.6","source":"crates.io","dependencies":[6,7]},{"name":"crossbeam-epoch","version":"0.9.18","source":"crates.io","dependencies":[7]},{"name":"crossbeam-utils","version":"0.8.21","source":"crates.io"},{"name":"encoding_rs","version":"0.8.35","source":"crates.io","dependencies":[4]},{"name":"encoding_rs_io","version":"0.1.7","source":"crates.io","dependencies":[8]},{"name":"find-msvc-tools","version":"0.1.4","source":"crates.io","kind":"build"},{"name":"globset","version":"0.4.18","source":"local","dependencies":[0,2,24,30,31]},{"name":"grep","version":"0.4.1","source":"local","dependencies":[13,14,15,16,17,18]},{"name":"grep-cli","version":"0.1.12","source":"local","dependencies":[2,11,23,24,39]},{"name":"grep-matcher","version":"0.1.8","source":"local","dependencies":[25]},{"name":"grep-pcre2","version":"0.1.9","source":"local","dependencies":[14,24,27]},{"name":"grep-printer","version":"0.3.1","source":"local","dependencies":[2,14,18,24,35,37,39]},{"name":"grep-regex","version":"0.1.14","source":"local","dependencies":[2,14,24,30,31]},{"name":"grep-searcher","version":"0.1.16","source":"local","dependencies":[2,8,9,14,24,25,26]},{"name":"ignore","version":"0.4.24","source":"local","dependencies":[5,11,24,25,30,34,41]},{"name":"itoa","version":"1.0.15","source":"crates.io"},{"name":"jobserver","version":"0.1.34","source":"crates.io","kind":"build","dependencies":[23]},{"name":"lexopt","version":"0.3.1","source":"crates.io"},{"name":"libc","version":"0.2.177","source":"crates.io"},{"name":"log","version":"0.4.28","source":"crates.io"},{"name":"memchr","version":"2.7.6","source":"crates.io"},{"name":"memmap2","version":"0.9.9","source":"crates.io","dependencies":[23]},{"name":"pcre2","version":"0.2.11","source":"crates.io","dependencies":[23,24,28]},{"name":"pcre2-sys","version":"0.2.10","source":"crates.io","dependencies":[3,23,29]},{"name":"pkg-config","version":"0.3.32","source":"crates.io","kind":"build"},{"name":"regex-automata","version":"0.4.13","source":"crates.io","dependencies":[0,25,31]},{"name":"regex-syntax","version":"0.8.8","source":"crates.io"},{"name":"ripgrep","version":"15.1.0","source":"local","dependencies":[1,2,12,19,22,24,37,39,40],"root":true},{"name":"ryu","version":"1.0.20","source":"crates.io"},{"name":"same-file","version":"1.0.6","source":"crates.io"},{"name":"serde","version":"1.0.228","source":"crates.io","dependencies":[36]},{"name":"serde_core","version":"1.0.228","source":"crates.io"},{"name":"serde_json","version":"1.0.145","source":"crates.io","dependencies":[20,25,33,36]},{"name":"shlex","version":"1.3.0","source":"crates.io","kind":"build"},{"name":"termcolor","version":"1.4.1","source":"crates.io"},{"name":"textwrap","version":"0.16.2","source":"crates.io"},{"name":"walkdir","version":"2.5.0","source":"crates.io","dependencies":[34]}],"format":1}
+```
