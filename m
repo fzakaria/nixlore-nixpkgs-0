@@ -1,47 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.apprise: 1.9.6 -> 1.9.7
-Date: Wed, 21 Jan 2026 10:06:13 +0000
-Message-ID: <482162.c3777230114@nixpkgs.nixlore.dev>
-In-Reply-To: <482162@nixpkgs.nixlore.dev>
-References: <482162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
+Date: Wed, 21 Jan 2026 10:06:56 +0000
+Message-ID: <482166.c3777233059@nixpkgs.nixlore.dev>
+In-Reply-To: <482166@nixpkgs.nixlore.dev>
+References: <482166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482162#issuecomment-3777230114
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482166#issuecomment-3777233059
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482162`
-Commit: `82c63141ecab8b078a2ba0472357f396365ba78b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- apprise (python313Packages.apprise)
-- apprise.dist (python313Packages.apprise.dist)
-- borgmatic
-- borgmatic.dist
-- changedetection-io
-- changedetection-io.dist
-- healthchecks
-- mealie
-- mealie.dist
-- moonraker
-- pinchflat
-- prefect (python313Packages.prefect, python314Packages.prefect)
-- prefect.dist (python313Packages.prefect.dist, python314Packages.prefect.dist)
-- prometheus-borgmatic-exporter
-- prometheus-borgmatic-exporter.dist
-- python314Packages.apprise
-- python314Packages.apprise.dist
-- sabnzbd
-- tests.home-assistant-component-tests.apprise
-- unifi-protect-backup
-- unifi-protect-backup.dist
+I jumped the gun a little, in all my testing I never ran into the issue of nvtop never existing, so I'll need to get nvtop packaged in nixpkgs before I can add the gpu monitoring. That is unfortunately annoying, but necessary
