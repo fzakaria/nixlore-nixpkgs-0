@@ -1,18 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox, thunderbird: enable LTO on Darwin
-Date: Wed, 21 Jan 2026 10:34:21 +0000
-Message-ID: <457369.c3777364043@nixpkgs.nixlore.dev>
-In-Reply-To: <457369@nixpkgs.nixlore.dev>
-References: <457369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libxlsxwriter: clean up and improve package
+Date: Wed, 21 Jan 2026 14:24:35 +0000
+Message-ID: <457259.c3778404890@nixpkgs.nixlore.dev>
+In-Reply-To: <457259@nixpkgs.nixlore.dev>
+References: <457259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457369#issuecomment-3777364043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457259#issuecomment-3778404890
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, it seems bad on Hydra:
-https://hydra.nixos.org/eval/1822165?filter=firefox
+> > `testers.testMetaPkgConfig` however checks that the version in the `pkg-config` module matches the package version.
+> 
+> It actually doesn't afaik. You'd have to use `hasPkgConfigModules` and set `versionCheck = true`.
 
-Maybe our builders just don't have enough RAM for this?  Noticed on https://matrix.to/#/#macos:nixos.org
+Ah, I now see that `versionCheck` defaults to `false`. While the test output suggests that the version is checked, it would actually pass despite a mismatch.
