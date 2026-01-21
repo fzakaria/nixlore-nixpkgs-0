@@ -1,17 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: fixes the onset detection when started from the desktop
-Date: Wed, 21 Jan 2026 15:53:36 +0000
-Message-ID: <482022.c3779085843@nixpkgs.nixlore.dev>
-In-Reply-To: <482022@nixpkgs.nixlore.dev>
-References: <482022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.4 -> 4.0.5
+Date: Wed, 21 Jan 2026 15:53:39 +0000
+Message-ID: <482025.merged.1769010819@nixpkgs.nixlore.dev>
+In-Reply-To: <482025@nixpkgs.nixlore.dev>
+References: <482025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482022#issuecomment-3779085843
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps you might need to squash that last commit to the first commit you made.
-
-Still fixing it, this new commit does not work :)
+Merged into master as fbb8e01e2d14d9011b7050680244a746c0665b67.
