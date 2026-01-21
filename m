@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.tt-tools-common: 1.4.28 -> 1.6.0
-Date: Wed, 21 Jan 2026 17:42:51 +0000
-Message-ID: <482364.patch.23053afc218c@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.ttkbootstrap: 1.14.2 -> 1.20.0
+Date: Wed, 21 Jan 2026 17:42:52 +0000
+Message-ID: <482364.patch.c2193a1a7934@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/23053afc218cf2fb6c69b427ddcc7f30addfb918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/c2193a1a793491fe311eae81b90abc124d8424d4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../development/python-modules/tt-tools-common/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ttkbootstrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tt-tools-common/default.nix b/pkgs/development/python-modules/tt-tools-common/default.nix
-index bdff5a7aa6ee..f2f3914e87b5 100644
---- a/pkgs/development/python-modules/tt-tools-common/default.nix
-+++ b/pkgs/development/python-modules/tt-tools-common/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   fetchFromGitHub,
-   setuptools,
-   distro,
-@@ -11,20 +10,21 @@
-   rich,
-   textual,
-   requests,
-+  tomli,
-   tqdm,
-   pydantic,
-   setuptools-scm,
- }:
+diff --git a/pkgs/development/python-modules/ttkbootstrap/default.nix b/pkgs/development/python-modules/ttkbootstrap/default.nix
+index 626030ea4d8a..df2b776f5d8d 100644
+--- a/pkgs/development/python-modules/ttkbootstrap/default.nix
++++ b/pkgs/development/python-modules/ttkbootstrap/default.nix
+@@ -9,14 +9,14 @@
+ 
  buildPythonPackage rec {
-   pname = "tt-tools-common";
--  version = "1.4.28";
-+  version = "1.6.0";
+   pname = "ttkbootstrap";
+-  version = "1.14.2";
++  version = "1.20.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "tt-tools-common";
+     owner = "israel-dryer";
+     repo = "ttkbootstrap";
      tag = "v${version}";
--    hash = "sha256-L7MYrzQXb0LakQCx5CMlgTo0EjBoLLKC8u38eXksvoo=";
-+    hash = "sha256-xy1UxETmuuqDmZYf67+qx8Yr8tWQ6VKmjb3md8IaInE=";
+-    hash = "sha256-D1Gx+gP6xbeOhKcjb2uhwhHlYFhma9y04tp0ibJCw6g=";
++    hash = "sha256-CahjPHHcCWmZDTIWotPhMCEEIoCqnPCGpB9q/Cu7/ok=";
    };
  
    build-system = [
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-     rich
-     textual
-     requests
-+    tomli
-     tqdm
-     pydantic
-   ];
