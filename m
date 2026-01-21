@@ -1,55 +1,51 @@
-From: "Aaditya Watwe" <aaditya.watwe@nominal.io>
+From: =?utf-8?q?Lo=C3=AFs_Postula?= <lois.postula@fslabs.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] nominal: update nominal client package to 1.104.3
-Date: Wed, 21 Jan 2026 15:38:25 +0000
-Message-ID: <482317.patch.436a26d6ef67@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] nominal-streaming: add OpenSSL support
+Date: Wed, 21 Jan 2026 15:38:26 +0000
+Message-ID: <482317.patch.2877d185acd6@nixpkgs.nixlore.dev>
 In-Reply-To: <482317@nixpkgs.nixlore.dev>
 References: <482317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317/commits/436a26d6ef675d6f57d4b965ba1afe5cd1080537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317/commits/2877d185acd6f14e2e55ad993834d0fdd627afc4
 X-GitHub-Login: watwea-nominal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nominal/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/nominal-streaming/default.nix          | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nominal/default.nix b/pkgs/development/python-modules/nominal/default.nix
-index c4183dfa4107..8a17256c57b1 100644
---- a/pkgs/development/python-modules/nominal/default.nix
-+++ b/pkgs/development/python-modules/nominal/default.nix
-@@ -5,6 +5,7 @@
-   hatchling,
-   requests,
-   nominal-api,
-+  nominal-streaming-py,
-   nominal-api-protos,
-   python-dateutil,
-   conjure-python-client,
-@@ -20,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/nominal-streaming/default.nix b/pkgs/development/python-modules/nominal-streaming/default.nix
+index 31b9cc5ebeed..4811baca88e3 100644
+--- a/pkgs/development/python-modules/nominal-streaming/default.nix
++++ b/pkgs/development/python-modules/nominal-streaming/default.nix
+@@ -7,6 +7,7 @@
+   rustPlatform,
+   setuptools,
+   typing-extensions,
++  openssl,
+   uv,
+ }:
+ let
+@@ -36,6 +37,11 @@ buildPythonPackage rec {
+     runHook postPatch
+   '';
  
- buildPythonPackage rec {
-   pname = "nominal";
--  version = "1.71.0";
-+  version = "1.104.3";
-   pyproject = true;
++  env = {
++    CARGO_TARGET_DIR = "target";
++    OPENSSL_NO_VENDOR = "1";
++  };
++
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+     patches = 
+@@ -65,7 +71,7 @@ buildPythonPackage rec {
+     maturinBuildHook
+   ]);
  
-   src = fetchFromGitHub {
-     owner = "nominal-io";
-     repo = "nominal-client";
-     tag = "v${version}";
--    hash = "sha256-C0afrzWlq2Z3a21MIJ/3XgvjkEZONwBgCZ+06XIYFGE=";
-+    hash = "sha256-+hJzDQND+eQ/za+V7HXHhwoGfIusXBUUWWSYwWu39ew=";
-   };
+-  buildInputs = [ ];
++  buildInputs = [ openssl ];
  
-   build-system = [ hatchling ];
-@@ -36,6 +37,7 @@ buildPythonPackage rec {
-     requests
-     conjure-python-client
-     nominal-api
-+    nominal-streaming-py
+   dependencies = [
      python-dateutil
-     pandas
-     typing-extensions
