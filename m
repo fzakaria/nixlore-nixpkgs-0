@@ -1,42 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.unsloth: 2025.9.4 -> 2026.1.3
-Date: Wed, 21 Jan 2026 17:43:15 +0000
-Message-ID: <482364.patch.c77f4ff2fb27@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.unstructured-inference: 1.1.4 -> 1.1.7
+Date: Wed, 21 Jan 2026 17:43:16 +0000
+Message-ID: <482364.patch.dfb4e2b02a58@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/c77f4ff2fb27bd94dbe16b3902d5534ddd555f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/dfb4e2b02a58258b744d812a1cde219a50c09959
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/unslothai/unsloth/releases/tag/2026.1.3
+https://github.com/Unstructured-IO/unstructured-inference/blob/1.1.7/CHANGELOG.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/unsloth/default.nix | 4 ++--
+ .../python-modules/unstructured-inference/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-index 9b6fa8befe4b..c5e1a8425c41 100644
---- a/pkgs/development/python-modules/unsloth/default.nix
-+++ b/pkgs/development/python-modules/unsloth/default.nix
-@@ -53,14 +53,14 @@ in
+diff --git a/pkgs/development/python-modules/unstructured-inference/default.nix b/pkgs/development/python-modules/unstructured-inference/default.nix
+index 443d93f4a95c..dc9162b7732a 100644
+--- a/pkgs/development/python-modules/unstructured-inference/default.nix
++++ b/pkgs/development/python-modules/unstructured-inference/default.nix
+@@ -27,14 +27,14 @@
  
  buildPythonPackage rec {
-   pname = "unsloth";
--  version = "2025.9.4";
-+  version = "2026.1.3";
+   pname = "unstructured-inference";
+-  version = "1.1.4";
++  version = "1.1.7";
    pyproject = true;
  
-   # Tags on the GitHub repo don't match
-   src = fetchPypi {
-     pname = "unsloth";
-     inherit version;
--    hash = "sha256-aT/RS48hBMZT1ab1Rx1lpSMi6yyEzJCASzDAP0d6ixA=";
-+    hash = "sha256-Vq47dKdOyRm+sQmGkfEQ8vM1A1Xq7NwqyE2NGhgyK/s=";
+   src = fetchFromGitHub {
+     owner = "Unstructured-IO";
+     repo = "unstructured-inference";
+     tag = version;
+-    hash = "sha256-2yLBP2FNEn3tQV63qtlpz6mMjE4rsDr3JItYnpIU3iM=";
++    hash = "sha256-RY+acfyAGP2r8axfifQkTSkbwkrZ0u6KvFwds24IkMc=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
