@@ -1,47 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yajl: add bin & dev outputs
-Date: Wed, 21 Jan 2026 16:00:44 +0000
-Message-ID: <482332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yajl: add bin & dev outputs
+Date: Wed, 21 Jan 2026 16:00:45 +0000
+Message-ID: <482332.patch.f416f4784105@nixpkgs.nixlore.dev>
+In-Reply-To: <482332@nixpkgs.nixlore.dev>
+References: <482332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482332/commits/f416f4784105e45f2bae09308828e8ab3c91eff3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482332
-base-commit: ead74f0cb47daab15ac95beb24459e1cd6b90eb5
+ pkgs/by-name/ya/yajl/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/ya/yajl/package.nix b/pkgs/by-name/ya/yajl/package.nix
+index 2d10ad86590c..f8f1a3dc0dd7 100644
+--- a/pkgs/by-name/ya/yajl/package.nix
++++ b/pkgs/by-name/ya/yajl/package.nix
+@@ -31,6 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ 
++  outputs = [
++    "out"
++    "bin"
++    "dev"
++  ];
++
++  postFixup = ''
++    moveToOutput bin "''${!outputBin}"
++  '';
++
+   meta = {
+     description = "Yet Another JSON Library";
+     longDescription = ''
