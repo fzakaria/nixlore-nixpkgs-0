@@ -1,53 +1,47 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.2.11 -> 3.2.13
-Date: Wed, 21 Jan 2026 15:39:16 +0000
-Message-ID: <482308.c3778946323@nixpkgs.nixlore.dev>
-In-Reply-To: <482308@nixpkgs.nixlore.dev>
-References: <482308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librsync: split dev, lib & man outputs
+Date: Wed, 21 Jan 2026 15:40:01 +0000
+Message-ID: <482318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482308#issuecomment-3778946323
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482318
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the launcher with `Lethal Company`.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 482308`
-Commit: [`f6e0cbe485a2d38a0452790f357b621def39d6a8`](https://github.com/NixOS/nixpkgs/commit/f6e0cbe485a2d38a0452790f357b621def39d6a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6e0cbe485a2d38a0452790f357b621def39d6a8..pull/482308/head))
-Merge: [`63aa1af98abdc19d2c6689423e447678fa2c7d97`](https://github.com/NixOS/nixpkgs/commit/63aa1af98abdc19d2c6689423e447678fa2c7d97)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21214696505
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- r2modman
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- r2modman
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- r2modman
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- r2modman
+GitHub: https://github.com/NixOS/nixpkgs/pull/482318
+base-commit: ead74f0cb47daab15ac95beb24459e1cd6b90eb5
