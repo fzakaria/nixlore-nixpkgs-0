@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outguess: fix build
-Date: Wed, 21 Jan 2026 23:41:41 +0000
-Message-ID: <482392.merged.1769038901@nixpkgs.nixlore.dev>
-In-Reply-To: <482392@nixpkgs.nixlore.dev>
-References: <482392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirit: 0.10.0 -> 0.10.1
+Date: Wed, 21 Jan 2026 23:41:58 +0000
+Message-ID: <482209.merged.1769038918@nixpkgs.nixlore.dev>
+In-Reply-To: <482209@nixpkgs.nixlore.dev>
+References: <482209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482392
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e1d5d5a2fbcbbe38e80d38df4cfec65fb2324ca.
+Merged into master as 2ffde92e8a3679dcf99cb84272759014f37ff5d4.
