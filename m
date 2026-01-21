@@ -1,46 +1,35 @@
-From: "watwea-nominal" <watwea-nominal@users.noreply.github.com>
+From: "Aaditya Watwe" <aaditya.watwe@nominal.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] nominal: update packages to latest versions 2026-01-21
-Date: Wed, 21 Jan 2026 15:38:19 +0000
-Message-ID: <482317@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] maintainers: add watwea
+Date: Wed, 21 Jan 2026 15:38:20 +0000
+Message-ID: <482317.patch.af647588f40c@nixpkgs.nixlore.dev>
+In-Reply-To: <482317@nixpkgs.nixlore.dev>
+References: <482317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317/commits/af647588f40c3b65245837234e7260b77b68c4f5
 X-GitHub-Login: watwea-nominal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482317
-base-commit: 9f08c5f82162b48d651d336bdb638263132c21a1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4459836b0219..d6bc95b2d037 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28055,6 +28055,12 @@
+     githubId = 93639059;
+     name = "wattmto";
+   };
++  watwea = {
++    name = "Aaditya Watwe";
++    email = "aaditya.watwe@gmail.com";
++    github = "watwea";
++    githubId = 215766293;
++  };
+   waynr = {
+     name = "Wayne Warren";
+     email = "wayne.warren.s@gmail.com";
