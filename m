@@ -1,40 +1,24 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: enable LDAP support through option
-Date: Wed, 21 Jan 2026 17:22:06 +0000
-Message-ID: <482356.patch.67cdda895552@nixpkgs.nixlore.dev>
-In-Reply-To: <482356@nixpkgs.nixlore.dev>
-References: <482356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: fix for gradle 9.3.0
+Date: Wed, 21 Jan 2026 17:22:18 +0000
+Message-ID: <482234.c3779874937@nixpkgs.nixlore.dev>
+In-Reply-To: <482234@nixpkgs.nixlore.dev>
+References: <482234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482356/commits/67cdda8955529226c089fe9a8c4ef379422670aa
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482234#issuecomment-3779874937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index 76b72138ce42..5973ee5f0a31 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -16,6 +16,7 @@
-   enableJemalloc ? true,
-   rust-jemalloc-sys,
-   enableLiburing ? stdenv.hostPlatform.isLinux,
-+  enableLdap ? true,
-   liburing,
-   nixosTests,
-   writeTextFile,
-@@ -144,7 +145,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "jemalloc"
-     "jemalloc_conf"
-   ]
--  ++ lib.optional enableLiburing "io_uring";
-+  ++ lib.optional enableLiburing "io_uring"
-+  ++ lib.optional enableLdap "ldap";
- 
-   nativeCheckInputs = [
-     libredirect.hook
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-482234-to-release-25.11 origin/release-25.11
+cd .worktree/backport-482234-to-release-25.11
+git switch --create backport-482234-to-release-25.11
+git cherry-pick -x 412b514a48bb518c9651a79e36ea7518e2258272
+```
