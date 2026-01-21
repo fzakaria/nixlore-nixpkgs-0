@@ -1,55 +1,77 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.angr: 9.2.154 -> 9.2.194
-Date: Wed, 21 Jan 2026 22:21:16 +0000
-Message-ID: <482447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.pyvex: 9.2.154 -> 9.2.194
+Date: Wed, 21 Jan 2026 22:21:17 +0000
+Message-ID: <482447.patch.671ca3cba83e@nixpkgs.nixlore.dev>
+In-Reply-To: <482447@nixpkgs.nixlore.dev>
+References: <482447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482447/commits/671ca3cba83e0acaa322a24c57eccba28ece2243
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Todo
-
-- [ ] angr
-  - [ ] cle
-    - [x] archinfo https://github.com/NixOS/nixpkgs/pull/435784
-    - [ ] uefi-firmware: init
-  - [x] pyvex https://github.com/NixOS/nixpkgs/pull/404829
-- [ ] remove ailment (merged to angr) https://github.com/NixOS/nixpkgs/pull/436234
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482447
-base-commit: 0bf690d10f598c079d82f51a4e9e6b20202e7dcb
+ .../python-modules/pyvex/default.nix          | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index 26282b0bbf8b..49d0397efb68 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -9,21 +9,27 @@
+   pycparser,
+   pythonOlder,
+   setuptools,
++  scikit-build-core,
++  cmake,
++  ninja,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyvex";
+-  version = "9.2.154";
++  version = "9.2.194";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
++    hash = "sha256-obM8FsChD5ZR8O8CNgKsqC+x9+1WjFMscUUtLi91oQA=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    scikit-build-core
++  ];
+ 
+   dependencies = [
+     bitstring
+@@ -33,7 +39,13 @@ buildPythonPackage rec {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-  nativeBuildInputs = [ cffi ];
++  nativeBuildInputs = [
++    cffi
++    cmake
++    ninja
++  ];
++
++  dontUseCmakeConfigure = true;
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace vex/Makefile-gcc \
+@@ -47,8 +59,6 @@ buildPythonPackage rec {
+ 
+   preBuild = ''
+     export CC=${stdenv.cc.targetPrefix}cc
+-    substituteInPlace pyvex_c/Makefile \
+-      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
+   '';
+ 
+   # No tests are available on PyPI, GitHub release has tests
