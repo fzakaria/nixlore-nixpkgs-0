@@ -1,35 +1,31 @@
 From: "Aaditya Watwe" <aaditya.watwe@nominal.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] maintainers: add watwea
-Date: Wed, 21 Jan 2026 15:38:20 +0000
-Message-ID: <482317.patch.af647588f40c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] grpc: update version to latest release 1.75.1 -> 1.76.0 required for latest version of Nominal packages
+Date: Wed, 21 Jan 2026 15:38:21 +0000
+Message-ID: <482317.patch.b932338aa99f@nixpkgs.nixlore.dev>
 In-Reply-To: <482317@nixpkgs.nixlore.dev>
 References: <482317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317/commits/af647588f40c3b65245837234e7260b77b68c4f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317/commits/b932338aa99f6b1014ec35dbc844701d0ff7cb5b
 X-GitHub-Login: watwea-nominal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/gr/grpc_cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4459836b0219..d6bc95b2d037 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28055,6 +28055,12 @@
-     githubId = 93639059;
-     name = "wattmto";
-   };
-+  watwea = {
-+    name = "Aaditya Watwe";
-+    email = "aaditya.watwe@gmail.com";
-+    github = "watwea";
-+    githubId = 215766293;
-+  };
-   waynr = {
-     name = "Wayne Warren";
-     email = "wayne.warren.s@gmail.com";
+diff --git a/pkgs/by-name/gr/grpc_cli/package.nix b/pkgs/by-name/gr/grpc_cli/package.nix
+index 638ce231df31..46660512315c 100644
+--- a/pkgs/by-name/gr/grpc_cli/package.nix
++++ b/pkgs/by-name/gr/grpc_cli/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grpc_cli";
+-  version = "1.75.1";
++  version = "1.76.0";
+   src = fetchFromGitHub {
+     owner = "grpc";
+     repo = "grpc";
