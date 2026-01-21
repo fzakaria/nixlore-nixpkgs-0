@@ -1,44 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/49] ocamlPackages.b0: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:04:59 +0000
-Message-ID: <482440.patch.107a12bcfc19@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/49] ocamlPackages.backoff: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:00 +0000
+Message-ID: <482440.patch.a7f9e95e6388@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/107a12bcfc19b4be63788a8c0767938c7aa70e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/a7f9e95e63882bc9c376eedbc23e2acf5c87907a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/b0/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/backoff/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/b0/default.nix b/pkgs/development/ocaml-modules/b0/default.nix
-index 090eeb488077..2f76da1dec9f 100644
---- a/pkgs/development/ocaml-modules/b0/default.nix
-+++ b/pkgs/development/ocaml-modules/b0/default.nix
-@@ -9,13 +9,13 @@
-   cmdliner,
+diff --git a/pkgs/development/ocaml-modules/backoff/default.nix b/pkgs/development/ocaml-modules/backoff/default.nix
+index a623ece4d230..6c0dcd488b5a 100644
+--- a/pkgs/development/ocaml-modules/backoff/default.nix
++++ b/pkgs/development/ocaml-modules/backoff/default.nix
+@@ -5,12 +5,12 @@
+   alcotest,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
- 
-   pname = "ocaml${ocaml.version}-b0";
-   version = "0.0.5";
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "backoff";
+   version = "0.1.1";
  
    src = fetchurl {
--    url = "${meta.homepage}/releases/b0-${version}.tbz";
-+    url = "https://erratique.ch/software/b0/releases/b0-${finalAttrs.version}.tbz";
-     sha256 = "sha256-ty04JQcP4RCme/VQw0ko2IBebWWX5cBU6nRTTeV1I/I=";
+-    url = "https://github.com/ocaml-multicore/backoff/releases/download/${version}/backoff-${version}.tbz";
++    url = "https://github.com/ocaml-multicore/backoff/releases/download/${finalAttrs.version}/backoff-${finalAttrs.version}.tbz";
+     hash = "sha256-AL6jEbInsbwKVYedpNzjix/YRHtOTizxk6aVNzesnwM=";
    };
  
-@@ -56,4 +56,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.Julow ];
-     broken = !(lib.versionAtLeast ocaml.version "4.08");
+@@ -26,4 +26,4 @@ buildDunePackage rec {
    };
+ 
+   minimalOCamlVersion = "4.12";
 -}
 +})
