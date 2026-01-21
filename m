@@ -1,40 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.termgraph: 0.5.3 -> 0.7.5
-Date: Wed, 21 Jan 2026 17:42:25 +0000
-Message-ID: <482364.patch.e73d60d4cbc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.terminaltexteffects: 0.12.1 -> 0.14.2
+Date: Wed, 21 Jan 2026 17:42:26 +0000
+Message-ID: <482364.patch.c7450dade0aa@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/e73d60d4cbc419fed5cd518f904c711c610b3b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/c7450dade0aa5095e3d4262e4f6a2ea765f5430c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://chrisbuilds.github.io/terminaltexteffects/changeblog/
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/termgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/terminaltexteffects/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/termgraph/default.nix b/pkgs/development/python-modules/termgraph/default.nix
-index d3cfa683165a..8eeef9940d16 100644
---- a/pkgs/development/python-modules/termgraph/default.nix
-+++ b/pkgs/development/python-modules/termgraph/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/terminaltexteffects/default.nix b/pkgs/development/python-modules/terminaltexteffects/default.nix
+index 5c4b1afca3d9..81c51924499d 100644
+--- a/pkgs/development/python-modules/terminaltexteffects/default.nix
++++ b/pkgs/development/python-modules/terminaltexteffects/default.nix
+@@ -2,21 +2,21 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  poetry-core,
++  hatchling,
+ }:
  
  buildPythonPackage rec {
-   pname = "termgraph";
--  version = "0.5.3";
-+  version = "0.7.5";
-   format = "setuptools";
+   pname = "terminaltexteffects";
+-  version = "0.12.1";
++  version = "0.14.2";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "mkaz";
-     repo = "termgraph";
-     tag = "v${version}";
--    hash = "sha256-0J9mEpDIdNEYwO+A+HBOaSw+Ct+HsbSPwGQYuYH6NN8=";
-+    hash = "sha256-DptokK79yAfQDuhN2d/HfcaRq//0pF81VkhMfz05Hb0=";
+   # no tests on pypi, no tags on github
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-0rBLOPm8A/xDSskyyr/UNEs19Yp+/ZNwpiorsaFi/bg=";
++    hash = "sha256-ITyJnOS492Q9LQVorxROEnThHkST259bBDh70XwhdxQ=";
    };
  
-   propagatedBuildInputs = [ colorama ];
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   pythonImportsCheck = [ "terminaltexteffects" ];
+ 
