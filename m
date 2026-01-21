@@ -2,11 +2,11 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tensorflow-lite: 2.13.0 -> 2.20.0, switch build to cmake
 Date: Wed, 21 Jan 2026 13:54:46 +0000
-Message-ID: <463497.rc2712683040@nixpkgs.nixlore.dev>
+Message-ID: <463497.rc2712683053@nixpkgs.nixlore.dev>
 In-Reply-To: <463497.patch.7147c87d89de@nixpkgs.nixlore.dev>
 References: <463497@nixpkgs.nixlore.dev> <463497.patch.7147c87d89de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463497#discussion_r2712683040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463497#discussion_r2712683053
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/te/tensorflow-lite/package.nix b/pkgs/by-name/te/tensorflow-lite/package.nix
 > @@ -1,113 +1,416 @@
 > [...]
-> +      substituteInPlace tools/cmake/modules/Findre2.cmake \
-> +        --replace-fail "GIT_REPOSITORY https://github.com/google/re2.git" "URL file://${re2-src}" \
-> +        --replace-fail "GIT_TAG 2021-02-02" "URL_HASH SHA256=413cb0a900a4c8616975bb4306f530cfd6c65f16c9b3faa814a17acd80195264" \
-> +        --replace-fail "GIT_SHALLOW TRUE" "LICENSE_FILE \"LICENSE\"" \
-> +        --replace-fail "GIT_PROGRESS TRUE" "LICENSE_URL \"file://${re2-src}/LICENSE\""
-> +
-> +      # ugly way to force the correct protoc
-> +      sed -i '22i\ \ \ set(Protobuf_PROTOC_EXECUTABLE "${buildPackages.protobuf}/bin/protoc")' profiling/proto/CMakeLists.txt
+> +              add_definitions(-D_POSIX_SOURCE)
+> +              add_definitions(-DFLATBUFFERS_LOCALE_INDEPENDENT=0)
+> +              add_definitions(-D_GNU_SOURCE)' ''}
+>    '';
+> 
+>    preConfigure = ''
+> +    cmakeFlagsArray+=(
+> +       "-DCMAKE_CXX_FLAGS='-DTF_MAJOR_VERSION=2 -DTF_MINOR_VERSION=20 -DTF_PATCH_VERSION=0 -DTF_VERSION_SUFFIX=${"''"}  ${lib.optionalString stdenv.hostPlatform.isMusl "-D_POSIX_SOURCE -D_GNU_SOURCE -DFLATBUFFERS_LOCALE_INDEPENDENT=0 "}'"
 
-The comment describes this as an "ugly way" to force the correct protoc. While this works, consider if there's a cleaner approach using CMake variables or arguments. If this is a known workaround, it would be helpful to add a comment explaining why this approach is necessary.
+Extra whitespace at the end of this line after the closing single quote for TF_VERSION_SUFFIX. While not breaking, this inconsistent spacing should be removed for cleaner code.
+```suggestion
+       "-DCMAKE_CXX_FLAGS='-DTF_MAJOR_VERSION=2 -DTF_MINOR_VERSION=20 -DTF_PATCH_VERSION=0 -DTF_VERSION_SUFFIX=${"''"} ${lib.optionalString stdenv.hostPlatform.isMusl "-D_POSIX_SOURCE -D_GNU_SOURCE -DFLATBUFFERS_LOCALE_INDEPENDENT=0 "}'"
+```
