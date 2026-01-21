@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-12 -> 7.1.2-13
-Date: Wed, 21 Jan 2026 22:50:19 +0000
-Message-ID: <482404.c3781500372@nixpkgs.nixlore.dev>
-In-Reply-To: <482404@nixpkgs.nixlore.dev>
-References: <482404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] filebrowser: 2.44.1 -> 2.55.0 [CVE-2026-23849]
+Date: Wed, 21 Jan 2026 22:51:16 +0000
+Message-ID: <482457.r3689729875@nixpkgs.nixlore.dev>
+In-Reply-To: <482457@nixpkgs.nixlore.dev>
+References: <482457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482404#issuecomment-3781500372
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482457#pullrequestreview-3689729875
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The imagemagick6 update can go to master.
-> 
-> Should I create a new pr for that?
+Approved.
 
-Yes please.
+Reviewed-by: HritwikSinghal <HritwikSinghal@users.noreply.github.com>
