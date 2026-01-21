@@ -1,30 +1,51 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron-source: updates, use yarn-berry; electron-{bin,chromedriver}: updates
-Date: Wed, 21 Jan 2026 00:09:25 +0000
-Message-ID: <482072.rc2710498909@nixpkgs.nixlore.dev>
-In-Reply-To: <482072.rc2710415511@nixpkgs.nixlore.dev>
-References: <482072@nixpkgs.nixlore.dev> <482072.rc2710415511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.evergarden-nvim: init at 0-unstable-2026-01-11
+Date: Wed, 21 Jan 2026 00:12:54 +0000
+Message-ID: <482126.c3775534511@nixpkgs.nixlore.dev>
+In-Reply-To: <482126@nixpkgs.nixlore.dev>
+References: <482126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482072#discussion_r2710498909
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482126#issuecomment-3775534511
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-> @@ -2665,15 +2665,15 @@
-> [...]
-> +            "version": "142.0.7444.235"
->          },
->          "chromium_npm_hash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE=",
->          "deps": {
->              "src": {
->                  "args": {
-> -                    "hash": "sha256-nRZWCvoGYS4gxoJidkKGqTMGUuFfXfhIrHc3j/xRlaI=",
-> +                    "hash": "sha256-yE3ykPVRfqftDopLF4bW4GoMfNq/Kf8ekMluK1Fi4ek=",
+## `nixpkgs-review` result
 
-Indeed, clearing my cache, I got `sha256-G26FBs7fMhmuMiaE5ox2JKI9lfv7BbSMh9UMafhsAhE=` too
-but the update script comes up with a different hash somehow.
+Generated using [`nixpkgs-review-gha`](https://github.com/koibtw/nixpkgs-review-gha)
 
-Just for reference: the FOD that's failing is `electron_39.unwrapped.gclientDeps.src.path`
+Command: `nixpkgs-review pr 482126 --package vimPlugins.evergarden-nvim`
+Commit: [`71e348d57d09224dc8d7f37c18ec1e1986cb1389`](https://github.com/NixOS/nixpkgs/commit/71e348d57d09224dc8d7f37c18ec1e1986cb1389) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71e348d57d09224dc8d7f37c18ec1e1986cb1389..pull/482126/head))
+Merge: [`cd0de55047a82a9cbfeaf0a41f477c40d11422d2`](https://github.com/NixOS/nixpkgs/commit/cd0de55047a82a9cbfeaf0a41f477c40d11422d2)
+
+Logs: https://github.com/koibtw/nixpkgs-review-gha/actions/runs/21192005212
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
