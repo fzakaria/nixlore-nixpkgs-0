@@ -1,32 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-01-12 -> 2026-01-19
-Date: Wed, 21 Jan 2026 22:26:35 +0000
-Message-ID: <482443.c3781434624@nixpkgs.nixlore.dev>
-In-Reply-To: <482443@nixpkgs.nixlore.dev>
-References: <482443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: allow deploying closures
+Date: Wed, 21 Jan 2026 22:26:36 +0000
+Message-ID: <482430.rc2714573821@nixpkgs.nixlore.dev>
+In-Reply-To: <482430.patch.978a08c88fbd@nixpkgs.nixlore.dev>
+References: <482430@nixpkgs.nixlore.dev> <482430.patch.978a08c88fbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482443#issuecomment-3781434624
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482430#discussion_r2714573821
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+> @@ -297,6 +297,15 @@ def build_and_activate_system(
+> [...]
+> +        path_to_config = Path(args.store_path)
+> +        # Copy closure to target host if needed
+> +        if target_host:
+> +            nix.copy_closure(
+> +                path_to_config,
+> +                to_host=target_host,
+> +                copy_flags=grouped_nix_args.copy_flags,
+> +            )
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482443`
-Commit: `aaa054f922e5df4414963d47ecd8917ff1f09bd2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nixpkgs-manual
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+No need to check `target_host` here. `nix.copy_closure()` should do the right thing already.
