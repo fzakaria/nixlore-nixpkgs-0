@@ -1,48 +1,43 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/49] various: migrate ocaml packages to finalAttrs pattern #1
-Date: Wed, 21 Jan 2026 22:04:43 +0000
-Message-ID: <482440@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/49] ocamlPackages.alcotest: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:04:44 +0000
+Message-ID: <482440.patch.484b5ac3215a@nixpkgs.nixlore.dev>
+In-Reply-To: <482440@nixpkgs.nixlore.dev>
+References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/484b5ac3215a39d01e342087bf15a9f3ead1446c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate ocaml packages from rec to finalAttrs pattern
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482440
-base-commit: 736a604db63d4fad87e9b68c3a4f3da28853e69f
+ pkgs/development/ocaml-modules/alcotest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+index 305bb6a153a3..0a5cb3a78873 100644
+--- a/pkgs/development/ocaml-modules/alcotest/default.nix
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -11,12 +11,12 @@
+   ocaml-syntax-shims,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "alcotest";
+   version = "1.9.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-${version}.tbz";
++    url = "https://github.com/mirage/alcotest/releases/download/${finalAttrs.version}/alcotest-${finalAttrs.version}.tbz";
+     hash = "sha256-HinDtB1DKQYhBbcj39o6/4a4zvXnx1ANDkkfxf145II=";
+   };
+ 
+@@ -39,4 +39,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = [ lib.maintainers.ericbmerritt ];
+   };
+-}
++})
