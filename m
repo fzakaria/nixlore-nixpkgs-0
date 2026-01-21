@@ -1,40 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.tesserocr: 2.8.0 -> 2.9.2
-Date: Wed, 21 Jan 2026 17:42:28 +0000
-Message-ID: <482364.patch.48f7e2c73016@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.testfixtures: 9.1.0 -> 10.0.0
+Date: Wed, 21 Jan 2026 17:42:29 +0000
+Message-ID: <482364.patch.1ad1aab945db@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/48f7e2c73016d61a69be37c726db85c004c77285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/1ad1aab945db1f7bbcb30c371517cb1d647d90d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sirfz/tesserocr/releases/tag/v2.9.2
+https://github.com/simplistix/testfixtures/blob/10.0.0/CHANGELOG.rst
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/tesserocr/default.nix | 4 ++--
+ pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tesserocr/default.nix b/pkgs/development/python-modules/tesserocr/default.nix
-index 8166f0b86626..baf9dde1289b 100644
---- a/pkgs/development/python-modules/tesserocr/default.nix
-+++ b/pkgs/development/python-modules/tesserocr/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
+index ea587a10ae12..3447eb826e2a 100644
+--- a/pkgs/development/python-modules/testfixtures/default.nix
++++ b/pkgs/development/python-modules/testfixtures/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "tesserocr";
--  version = "2.8.0";
-+  version = "2.9.2";
-   format = "setuptools";
+   pname = "testfixtures";
+-  version = "9.1.0";
++  version = "10.0.0";
+   pyproject = true;
+   # DO NOT CONTACT upstream.
+   # https://github.com/simplistix/ is only concerned with internal CI process.
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-vlGNGxtf9UwRqtoeD9EpQlCepwWB4KizmipHOgstvTY=";
-+    hash = "sha256-L6H+PHlXXW/VtSd4Xnc/oZsFXwf5Iv6yrJ1sHmIjNSI=";
+-    hash = "sha256-UX6c81OUJyNTOuEQDKRd0n/geFw60nZQdfXLHLzgFII=";
++    hash = "sha256-K5gpv39C8MqGACUHYuZyVXXaWa8Y2af4Kq4sl7FPD2Y=";
    };
  
-   patches = [
+   build-system = [ setuptools ];
