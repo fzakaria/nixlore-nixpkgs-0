@@ -1,51 +1,34 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Henry-Hiles" <henry@henryhiles.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lasuite-docs: admin improvements
-Date: Wed, 21 Jan 2026 15:56:57 +0000
-Message-ID: <482329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lasuite-docs: fix styling on admin pages
+Date: Wed, 21 Jan 2026 15:56:58 +0000
+Message-ID: <482329.patch.c61b71e2da42@nixpkgs.nixlore.dev>
+In-Reply-To: <482329@nixpkgs.nixlore.dev>
+References: <482329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329/commits/c61b71e2da42d651b64dc91510c71a02217c2b6a
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. Fixed admin page styling
-2. Created a wrapper around admin.py
-
-Both of these need testing/review, since for the first, I do not use NGINX, so I cannot verify it works, and for the second it was made through my own trial and error, plus looking at other packages. It appears to work well, but it's quite possible i have done something wrong.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482329
-base-commit: 68337830ded753a22ada6139bf7ac89ea2600396
+ nixos/modules/services/web-apps/lasuite-docs.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
+index c5f1a4ed6a3b..9e959e1973f4 100644
+--- a/nixos/modules/services/web-apps/lasuite-docs.nix
++++ b/nixos/modules/services/web-apps/lasuite-docs.nix
+@@ -529,6 +529,11 @@ in
+           recommendedProxySettings = true;
+         };
+ 
++        locations."/static/admin" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++
+         locations."/collaboration/ws/" = {
+           proxyPass = "http://localhost:${toString cfg.collaborationServer.port}";
+           recommendedProxySettings = true;
