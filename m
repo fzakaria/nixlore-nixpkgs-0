@@ -1,48 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-directory-connector: 2025.12.0 -> 2026.1.0
-Date: Wed, 21 Jan 2026 00:39:17 +0000
-Message-ID: <482137.patch.58f845e6badf@nixpkgs.nixlore.dev>
-In-Reply-To: <482137@nixpkgs.nixlore.dev>
-References: <482137@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: python3Packages.afdko
+Date: Wed, 21 Jan 2026 00:41:18 +0000
+Message-ID: <482138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482137/commits/58f845e6badfb7caab0c75583dcefd219bb48d00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482138
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/bitwarden-directory-connector/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs Revision
 
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index e08725cc3718..e0e33ff96a39 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     buildNpmPackage rec {
-       pname = name;
--      version = "2025.12.0";
-+      version = "2026.1.0";
-       nodejs = nodejs_22;
- 
-       src = fetchFromGitHub {
-         owner = "bitwarden";
-         repo = "directory-connector";
-         rev = "v${version}";
--        hash = "sha256-kf4ky/dsZJJiShVJ2uYp1DsH5BP/RAeEnbjUQxjoxkk=";
-+        hash = "sha256-UC4m+jUKYD6NYQ62l18+UCZYONFQyUgyqbonNj4iGjg=";
-       };
- 
-       postPatch = ''
-@@ -38,7 +38,7 @@ let
-           --replace-fail "AppImage" "dir"
-       '';
- 
--      npmDepsHash = "sha256-j90y6R3MCcUmEuoI3clNz5WqVyTNH5x6xyg3Je+krL0=";
-+      npmDepsHash = "sha256-4tqcrJuMSxqqVmB8K32vts6LbAWFCPMw7+hvmblV/m4=";
- 
-       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+e4bae1bd10c9
+
+### Introduction
+
+Building **python3Packages.afdko** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A python3Packages.afdko && nix-build '<nixpkgs>' -A python3Packages.afdko --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#python3Packages.afdko && nix build nixpkgs#python3Packages.afdko --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A python3Packages.afdko)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#python3Packages.afdko)
+```
+### Diffoscope log
+
+https://reproducibility.nixos.social/diffoscope/python3Packages.afdko-e4bae1bd10c9
+
+### Notify maintainers
+
+@sternenseemann
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482138
