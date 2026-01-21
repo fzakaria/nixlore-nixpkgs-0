@@ -1,38 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.twine: 6.1.0 -> 6.2.0
-Date: Wed, 21 Jan 2026 17:42:53 +0000
-Message-ID: <482364.patch.d5c585803a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.type-infer: 0.0.25 -> 0.0.26
+Date: Wed, 21 Jan 2026 17:42:54 +0000
+Message-ID: <482364.patch.8d62c03ca269@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/d5c585803a2872c83a6b6affe9900337c87fdc1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/8d62c03ca26929dd65d009c0f20cfcd202e0198c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mindsdb/type_infer/releases/tag/v0.0.26
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/twine/default.nix | 4 ++--
+ pkgs/development/python-modules/type-infer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
-index 72ecb51b2cdf..6082e3384240 100644
---- a/pkgs/development/python-modules/twine/default.nix
-+++ b/pkgs/development/python-modules/twine/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/development/python-modules/type-infer/default.nix b/pkgs/development/python-modules/type-infer/default.nix
+index a085c462b164..51b629f98c70 100644
+--- a/pkgs/development/python-modules/type-infer/default.nix
++++ b/pkgs/development/python-modules/type-infer/default.nix
+@@ -25,7 +25,7 @@ let
+     d.stopwords
+   ]);
  
- buildPythonPackage rec {
-   pname = "twine";
--  version = "6.1.0";
-+  version = "6.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vjJPYnLv+R0H7pPyUe3yMvxkeTXdWFrAA1ObQkBKjb0=";
-+    hash = "sha256-5e0NL9cMmVl3Dc5RyPOciUXFdOGBc6e4GALatRtLdc8=";
+-  version = "0.0.25";
++  version = "0.0.26";
+   tag = "v${version}";
+ in
+ buildPythonPackage {
+@@ -37,7 +37,7 @@ buildPythonPackage {
+     owner = "mindsdb";
+     repo = "type_infer";
+     inherit tag;
+-    hash = "sha256-WL/2WSy3e2Mg/jNS8afUEnCt10wpXho4uOPAkVdzHWA=";
++    hash = "sha256-6zfe9C/werr2CbF//UuzuvP2fpwOVRy4VIlGE8UgY0o=";
    };
  
-   build-system = [
+   patches = [
