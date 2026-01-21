@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk17: 17.0.17+10 -> 17.0.18+8
-Date: Wed, 21 Jan 2026 17:38:31 +0000
-Message-ID: <482287.merged.1769017111@nixpkgs.nixlore.dev>
-In-Reply-To: <482287@nixpkgs.nixlore.dev>
-References: <482287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] javaPackages.compiler.openjdk17: 17.0.17+10 -> 17.0.18+8
+Date: Wed, 21 Jan 2026 17:39:12 +0000
+Message-ID: <482362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482287
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482362
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 191119c0d001e2d6551ab1123addf8509f42a74b.
+Bot-based backport to `release-25.11`, triggered by a label in #482287.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482362
+base-commit: e631dafdd8dfdb33010d0905f62a3ad397069b9a
