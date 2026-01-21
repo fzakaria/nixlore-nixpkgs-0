@@ -1,44 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/49] ocamlPackages.bstr: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:23 +0000
-Message-ID: <482440.patch.0e463776d723@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/49] ocamlPackages.bwd: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:24 +0000
+Message-ID: <482440.patch.836946d4bdf8@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/0e463776d723bf357ee7491f78211b6fb49a1d36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/836946d4bdf814a5e6d49320ad7c6bc3bfc77bfe
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/bstr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/bwd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bstr/default.nix b/pkgs/development/ocaml-modules/bstr/default.nix
-index 37e342db4400..c6f7b2b44d28 100644
---- a/pkgs/development/ocaml-modules/bstr/default.nix
-+++ b/pkgs/development/ocaml-modules/bstr/default.nix
-@@ -4,14 +4,14 @@
-   lib,
+diff --git a/pkgs/development/ocaml-modules/bwd/default.nix b/pkgs/development/ocaml-modules/bwd/default.nix
+index c6179b4f31e3..837802bf25d2 100644
+--- a/pkgs/development/ocaml-modules/bwd/default.nix
++++ b/pkgs/development/ocaml-modules/bwd/default.nix
+@@ -5,7 +5,7 @@
+   qcheck-core,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "bstr";
-   version = "0.0.2";
+   pname = "bwd";
+   version = "2.3.0";
  
-   minimalOCamlVersion = "4.13";
- 
-   src = fetchurl {
--    url = "https://github.com/robur-coop/bstr/releases/download/v${version}/bstr-${version}.tbz";
-+    url = "https://github.com/robur-coop/bstr/releases/download/v${finalAttrs.version}/bstr-${finalAttrs.version}.tbz";
-     hash = "sha256-/zvzCBzT014OesTmxGBDB98ZRU++YNDLUZ8uaDK3keM=";
+@@ -15,7 +15,7 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "RedPRL";
+     repo = "ocaml-bwd";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-rzn0U/D6kPNsH5hBTElc3d1jfKbgKbjA2JHicpaJtu4=";
    };
  
-@@ -21,4 +21,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
+@@ -25,8 +25,8 @@ buildDunePackage rec {
+   meta = {
+     description = "Backward Lists";
+     homepage = "https://github.com/RedPRL/ocaml-bwd";
+-    changelog = "https://github.com/RedPRL/ocaml-bwd/blob/${version}/CHANGELOG.markdown";
++    changelog = "https://github.com/RedPRL/ocaml-bwd/blob/${finalAttrs.version}/CHANGELOG.markdown";
+     license = lib.licenses.asl20;
      maintainers = [ lib.maintainers.vbgl ];
    };
 -}
