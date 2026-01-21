@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: allow deploying closures
-Date: Wed, 21 Jan 2026 21:44:23 +0000
-Message-ID: <482430.r3689542118@nixpkgs.nixlore.dev>
-In-Reply-To: <482430@nixpkgs.nixlore.dev>
-References: <482430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.translate-toolkit: 3.18.0 -> 3.18.1
+Date: Wed, 21 Jan 2026 21:44:36 +0000
+Message-ID: <482071.r3689543190@nixpkgs.nixlore.dev>
+In-Reply-To: <482071@nixpkgs.nixlore.dev>
+References: <482071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482430#pullrequestreview-3689542118
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482071#pullrequestreview-3689543190
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Approved.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
