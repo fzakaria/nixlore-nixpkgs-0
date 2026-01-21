@@ -1,22 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: allow deploying closures
-Date: Wed, 21 Jan 2026 22:24:23 +0000
-Message-ID: <482430.rc2714568524@nixpkgs.nixlore.dev>
-In-Reply-To: <482430.patch.978a08c88fbd@nixpkgs.nixlore.dev>
-References: <482430@nixpkgs.nixlore.dev> <482430.patch.978a08c88fbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.playwrightcapture: 1.36.1 -> 1.36.2
+Date: Wed, 21 Jan 2026 22:25:33 +0000
+Message-ID: <482427.merged.1769034333@nixpkgs.nixlore.dev>
+In-Reply-To: <482427@nixpkgs.nixlore.dev>
+References: <482427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482430#discussion_r2714568524
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482427
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
-> @@ -297,6 +297,15 @@ def build_and_activate_system(
->              target_host=target_host,
->              profile=profile,
->          )
-> +    elif args.store_path:
-
-Not that this matters too much because of the flags parsing, but I would prefer to check this condition first and them check for `--rollout` next.
+Merged into master as e6df7c304c5ca256110e3609610630b01d5eb428.
