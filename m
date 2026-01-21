@@ -2,11 +2,11 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tensorflow-lite: 2.13.0 -> 2.20.0, switch build to cmake
 Date: Wed, 21 Jan 2026 13:54:49 +0000
-Message-ID: <463497.rc2712683218@nixpkgs.nixlore.dev>
+Message-ID: <463497.rc2712683235@nixpkgs.nixlore.dev>
 In-Reply-To: <463497.patch.7147c87d89de@nixpkgs.nixlore.dev>
 References: <463497@nixpkgs.nixlore.dev> <463497.patch.7147c87d89de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463497#discussion_r2712683218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463497#discussion_r2712683235
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,22 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/te/tensorflow-lite/package.nix b/pkgs/by-name/te/tensorflow-lite/package.nix
 > @@ -1,113 +1,416 @@
 > [...]
-> +        --replace-fail "GIT_REPOSITORY https://github.com/google/benchmark.git" "URL file://${googlebenchmark-src}" \
-> +        --replace-fail "GIT_TAG v1.7.0" "URL_HASH SHA256=413cb0a900a4c8616975bb4306f530cfd6c65f16c9b3faa814a17acd80195264" \
-> +        --replace-fail "GIT_SHALLOW TRUE" "LICENSE_FILE \"LICENSE\"" \
-> +        --replace-fail "GIT_PROGRESS TRUE" "LICENSE_URL \"file://${googlebenchmark-src}/LICENSE\""
+> +      mkdir -p $out
+> +      cp -r '${flatbuffers-src}/.' $out/
 > +
-> +      substituteInPlace tools/cmake/modules/Findre2.cmake \
-> +        --replace-fail "GIT_REPOSITORY https://github.com/google/re2.git" "URL file://${re2-src}" \
-> +        --replace-fail "GIT_TAG 2021-02-02" "URL_HASH SHA256=413cb0a900a4c8616975bb4306f530cfd6c65f16c9b3faa814a17acd80195264" \
+> +      substituteInPlace $out/CMakeLists.txt \
+> +        --replace-fail 'if(NOT DEFINED FLATBUFFERS_LOCALE_INDEPENDENT)
+> +      include(CheckCXXSymbolExists)' 'include(CheckCXXSymbolExists)
+> +    if(NOT DEFINED FLATBUFFERS_LOCALE_INDEPENDENT)'
+> +
 
-The hash value `SHA256=413cb0a900a4c8616975bb4306f530cfd6c65f16c9b3faa814a17acd80195264` is being reused from googletest. This should be the actual hash of the re2 source.
+Inconsistent indentation in this runCommand block. The content inside the script should be consistently indented, but lines 165-172 use extra indentation compared to the rest of the file's style.
 ```suggestion
-        --replace-fail "GIT_TAG 2021-02-02" "URL_HASH SHA256=@RE2_SOURCE_SHA256@" \
+    mkdir -p $out
+    cp -r '${flatbuffers-src}/.' $out/
+
+    substituteInPlace $out/CMakeLists.txt \
+      --replace-fail 'if(NOT DEFINED FLATBUFFERS_LOCALE_INDEPENDENT)
+      include(CheckCXXSymbolExists)' 'include(CheckCXXSymbolExists)
+    if(NOT DEFINED FLATBUFFERS_LOCALE_INDEPENDENT)'
 ```
