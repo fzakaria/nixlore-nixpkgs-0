@@ -1,51 +1,43 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycapnp: fix failing tests
-Date: Wed, 21 Jan 2026 15:22:41 +0000
-Message-ID: <482314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.pycapnp: fix failing tests
+Date: Wed, 21 Jan 2026 15:22:42 +0000
+Message-ID: <482314.patch.f7d4ba4c7ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <482314@nixpkgs.nixlore.dev>
+References: <482314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482314/commits/f7d4ba4c7ca7739914e6e90fff7c1c5a6134aa5d
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See tracking https://github.com/NixOS/nixpkgs/issues/475732
-
-Removed `fetchpatch` since https://github.com/capnproto/pycapnp/pull/334 was merged upstream
-Disabled tests failing due to Python 3.14 changes
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482314
-base-commit: 8492d75e6e9d86395cab390384ca2343b7d5aaf1
+ pkgs/development/python-modules/pycapnp/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
+index 2a60d3958e18..c1ea3054071e 100644
+--- a/pkgs/development/python-modules/pycapnp/default.nix
++++ b/pkgs/development/python-modules/pycapnp/default.nix
+@@ -10,6 +10,7 @@
+   pkgconfig,
+   pytest-asyncio,
+   pytestCheckHook,
++  fetchpatch,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -35,6 +36,12 @@ buildPythonPackage rec {
+     # other than the builtin schemas (based on quick GitHub code search), so I don't
+     # think it's worthwhile.
+     (replaceVars ./include-paths.patch { inherit capnproto; })
++
++    # RuntimeError: There is no current event loop in thread 'MainThread'
++    (fetchpatch {
++      url = "https://github.com/capnproto/pycapnp/commit/aa90ab6844df4718f02e2ca4974858d5ab0b079c.patch";
++      hash = "sha256-pscOdgPotLZsW0XWyRTJigIDl3uWOizA1W0gQGZHSyg=";
++    })
+   ];
+ 
+   build-system = [
