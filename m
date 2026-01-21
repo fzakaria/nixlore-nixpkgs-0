@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: Add discover if fwupd is enabled
-Date: Wed, 21 Jan 2026 19:22:08 +0000
-Message-ID: <481590.c3780741602@nixpkgs.nixlore.dev>
-In-Reply-To: <481590@nixpkgs.nixlore.dev>
-References: <481590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 33.0.1 -> 34.0.5
+Date: Wed, 21 Jan 2026 19:38:30 +0000
+Message-ID: <481865.c3780801296@nixpkgs.nixlore.dev>
+In-Reply-To: <481865@nixpkgs.nixlore.dev>
+References: <481865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481590#issuecomment-3780741602
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481865#issuecomment-3780801296
+X-GitHub-Login: AlexNabokikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 can you merge?
+@eljamm @Hythera FYI, I bumped the version to 34.0.2, which was just released.
