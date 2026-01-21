@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cargo c setup hook
-Date: Wed, 21 Jan 2026 16:38:16 +0000
-Message-ID: <482280.rc2713401804@nixpkgs.nixlore.dev>
-In-Reply-To: <482280.patch.f796265cca56@nixpkgs.nixlore.dev>
-References: <482280@nixpkgs.nixlore.dev> <482280.patch.f796265cca56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.3.11 -> 0.3.13
+Date: Wed, 21 Jan 2026 16:38:54 +0000
+Message-ID: <482290.c3779512735@nixpkgs.nixlore.dev>
+In-Reply-To: <482290@nixpkgs.nixlore.dev>
+References: <482290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#discussion_r2713401804
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482290#issuecomment-3779512735
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-c/setup-hook.sh b/pkgs/by-name/ca/cargo-c/setup-hook.sh
-> @@ -0,0 +1,155 @@
-> [...]
-> +        flagsArray+=("--no-default-features")
-> +    fi
-> +
-> +    if [ -n "${cargoBuildFeatures-}" ]; then
-> +        flagsArray+=("--features=$(concatStringsSep "," cargoBuildFeatures)")
-> +    fi
-> +
-> +    concatTo flagsArray cargoCFlags
-
-This should also consume `buildFlags`
+LGTM
