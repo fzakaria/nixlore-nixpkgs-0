@@ -1,60 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_fastfetch_2.57.1_=E2=86=92_2.58.0?=
-Date: Wed, 21 Jan 2026 07:49:25 +0000
-Message-ID: <482210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etebase-server: use django 5
+Date: Wed, 21 Jan 2026 07:54:46 +0000
+Message-ID: <482084.merged.1768982086@nixpkgs.nixlore.dev>
+In-Reply-To: <482084@nixpkgs.nixlore.dev>
+References: <482084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482210
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482084
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.05)
-
-### Package name
-
-fastfetch
-
-### Upstream version
-
-2.58.0
-
-### Nixpkgs version
-
-2.57.1
-
-### Changelog
-
-https://github.com/fastfetch-cli/fastfetch/releases/tag/2.58.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@luftmensch-luftmensch @khaneliman @Defelo
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/482210
+Merged into master as 2479ac35b7c69b4915656daf27ce77b06b5ac463.
