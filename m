@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.1.77 -> 0.1.86
-Date: Wed, 21 Jan 2026 13:21:16 +0000
-Message-ID: <482054.c3778110606@nixpkgs.nixlore.dev>
-In-Reply-To: <482054@nixpkgs.nixlore.dev>
-References: <482054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchdata: skip failing tests on python>=3.14
+Date: Wed, 21 Jan 2026 13:23:53 +0000
+Message-ID: <481944.merged.1769001833@nixpkgs.nixlore.dev>
+In-Reply-To: <481944@nixpkgs.nixlore.dev>
+References: <481944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482054#issuecomment-3778110606
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481944
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482054`
-Commit: `1304d740320919ecd78cb54cf6db6c7c1123ed15`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fresh-editor
+Merged into master as 344cecdc6e27a97d29aaa05ca850f1a0c30028a3.
