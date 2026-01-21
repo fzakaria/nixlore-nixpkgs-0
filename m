@@ -1,15 +1,29 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.108.0 -> 0.110.0
-Date: Wed, 21 Jan 2026 12:52:16 +0000
-Message-ID: <467479.c3777986985@nixpkgs.nixlore.dev>
-In-Reply-To: <467479@nixpkgs.nixlore.dev>
-References: <467479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifycli: init at 2.1.0
+Date: Wed, 21 Jan 2026 14:56:59 +0000
+Message-ID: <467169.rc2712947592@nixpkgs.nixlore.dev>
+In-Reply-To: <467169.patch.1c5d27d3aeb2@nixpkgs.nixlore.dev>
+References: <467169@nixpkgs.nixlore.dev> <467169.patch.1c5d27d3aeb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467479#issuecomment-3777986985
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467169#discussion_r2712947592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would this be ready to be bumped to 0.110.0 immediately, or needs the plugin upstream a release before?
+> diff --git a/pkgs/by-name/sp/spotifycli/package.nix b/pkgs/by-name/sp/spotifycli/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "spotifycli";
+> +  version = "2.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "doronbehar";
+> +    repo = "spotifycli";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
