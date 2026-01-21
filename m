@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AiroPi" <AiroPi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openhue-cli: 0.22.1 -> 0.23
-Date: Wed, 21 Jan 2026 14:29:50 +0000
-Message-ID: <482292.patch.db177cfff3e9@nixpkgs.nixlore.dev>
-In-Reply-To: <482292@nixpkgs.nixlore.dev>
-References: <482292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrgb: add autoAddDriverRunpath to nativeBuildInputs
+Date: Wed, 21 Jan 2026 14:31:26 +0000
+Message-ID: <482293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482292/commits/db177cfff3e94e4acb530dae5dc1c40eada24821
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482293
+X-GitHub-Login: AiroPi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openhue-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This change add autoAddDriverRunpath to the nativeBuildInputs for openRGB.
+This is needed so openRGB can discover driver-related libraries, to discover some specific hardware.
 
-diff --git a/pkgs/by-name/op/openhue-cli/package.nix b/pkgs/by-name/op/openhue-cli/package.nix
-index 0edfdcfd50d1..8d0e0829f8ea 100644
---- a/pkgs/by-name/op/openhue-cli/package.nix
-+++ b/pkgs/by-name/op/openhue-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openhue-cli";
--  version = "0.22.1";
-+  version = "0.23";
- 
-   src = fetchFromGitHub {
-     owner = "openhue";
-     repo = "openhue-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-2MvtE1B9dN31rnjAs+f+cAYhM0D61A+wbtcdMfAyOY8=";
-+    hash = "sha256-YkTlXON31cfA4EAS3RMhplVj7mFF3hx/CyiUrcQOkqc=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
-@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-3930OjQ26n7J3XDWjCthfQjORP5wpJ3ZZK/m6/wi2X4=";
-+  vendorHash = "sha256-S2CPDbgHcDYo6T2IIshmZkIatGLNMIdAMNBjowiMkwo=";
- 
-   env.CGO_ENABLED = 0;
- 
+For example, as addressed in issue #482240, openRGB use `libnvidia-api.so` to discover and communicate with NVIDIA FE.
+By default, the library is not found, and the NVIDIA card is not detected.
+
+Fix #482240
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482293
+base-commit: 5d8d87d59c2c7b4e294333dbe73b7ae7a35e9439
