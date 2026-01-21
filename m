@@ -1,17 +1,29 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: switch fails in emergency mode or nixos-enter chroot
-Date: Wed, 21 Jan 2026 01:15:54 +0000
-Message-ID: <482080.c3775672748@nixpkgs.nixlore.dev>
-In-Reply-To: <482080@nixpkgs.nixlore.dev>
-References: <482080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron-source: updates, use yarn-berry; electron-{bin,chromedriver}: updates
+Date: Wed, 21 Jan 2026 01:18:54 +0000
+Message-ID: <482072.rc2710617178@nixpkgs.nixlore.dev>
+In-Reply-To: <482072.rc2710415511@nixpkgs.nixlore.dev>
+References: <482072@nixpkgs.nixlore.dev> <482072.rc2710415511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482080#issuecomment-3775672748
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482072#discussion_r2710617178
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this makes sense, since there isn't a complete system up and running, namely no systemd. The only action that really makes sense here is `switch-to-configuration boot` (or wrapped with `nixos-rebuild boot`), which is what is done by `nixos-install` [here](https://github.com/nixos/nixpkgs/blob/b2d066208c069aee9433e7b6f39fd2f130e80be3/pkgs/by-name/ni/nixos-install/nixos-install.sh#L259).
+> diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+> @@ -2665,15 +2665,15 @@
+> [...]
+> +            "version": "142.0.7444.235"
+>          },
+>          "chromium_npm_hash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE=",
+>          "deps": {
+>              "src": {
+>                  "args": {
+> -                    "hash": "sha256-nRZWCvoGYS4gxoJidkKGqTMGUuFfXfhIrHc3j/xRlaI=",
+> +                    "hash": "sha256-yE3ykPVRfqftDopLF4bW4GoMfNq/Kf8ekMluK1Fi4ek=",
 
-As for the UX, we could detect if there is no dbus system socket to connect to, and present to the user what _might_ be the issue, something like "No system D-Bus instance available, are you running from nixos-enter/chroot?", then tell them to use `boot` instead of the action they chose. How does that sound?
+After clearing the `~/.cache/gclient2nix/` and `pkgs/development/tools/electron/cache`  directories, the hash is calculated to be `sha256-G26FBs7fMhmuMiaE5ox2JKI9lfv7BbSMh9UMafhsAhE=`. Pushed a fix.
+
+Not sure what happened to get the wrong hash.
