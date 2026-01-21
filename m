@@ -1,27 +1,17 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system-manager: init at 1.0.0
-Date: Wed, 21 Jan 2026 21:41:38 +0000
-Message-ID: <482378.c3781292297@nixpkgs.nixlore.dev>
-In-Reply-To: <482378@nixpkgs.nixlore.dev>
-References: <482378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.29.14 -> 1.29.15
+Date: Wed, 21 Jan 2026 21:42:34 +0000
+Message-ID: <482059.r3689533663@nixpkgs.nixlore.dev>
+In-Reply-To: <482059@nixpkgs.nixlore.dev>
+References: <482059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482378#issuecomment-3781292297
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482059#pullrequestreview-3689533663
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482378`
-Commit: `62aadd185bbe6f92a352199944cd59f134f37e06`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- system-manager
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
