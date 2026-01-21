@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.weasyprint: 66.0 -> 68.0
-Date: Wed, 21 Jan 2026 08:20:45 +0000
-Message-ID: <481900.closed.1768983645@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 08:20:46 +0000
+Message-ID: <481900.reopened.1768983646@nixpkgs.nixlore.dev>
 In-Reply-To: <481900@nixpkgs.nixlore.dev>
 References: <481900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
