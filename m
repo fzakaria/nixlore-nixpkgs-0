@@ -1,93 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.tensorboardx: 2.6.2.2 -> 2.6.4
-Date: Wed, 21 Jan 2026 17:42:23 +0000
-Message-ID: <482364.patch.94006779058e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.termcolor: 3.1.0 -> 3.3.0
+Date: Wed, 21 Jan 2026 17:42:24 +0000
+Message-ID: <482364.patch.6b0bc34bd5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/94006779058e1ed9637398901824338011096a40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/6b0bc34bd5fa940952cbd4092c63de289e0cb0cb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lanpa/tensorboardX/blob/v2.6.4/HISTORY.rst
+https://github.com/termcolor/termcolor/releases/tag/3.3.0
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/tensorboardx/default.nix   | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/termcolor/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
-index 52f5886b1ac7..f0658b4aad10 100644
---- a/pkgs/development/python-modules/tensorboardx/default.nix
-+++ b/pkgs/development/python-modules/tensorboardx/default.nix
-@@ -1,15 +1,16 @@
- {
-   boto3,
-   buildPythonPackage,
--  crc32c,
-   fetchFromGitHub,
-   lib,
-   matplotlib,
-   moto,
-   numpy,
-+  packaging,
-   protobuf,
-   pytestCheckHook,
-   torch,
-+  setuptools,
-   setuptools-scm,
-   soundfile,
-   stdenv,
-@@ -19,26 +20,33 @@
+diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
+index 04204e79d1c5..88501683de8d 100644
+--- a/pkgs/development/python-modules/termcolor/default.nix
++++ b/pkgs/development/python-modules/termcolor/default.nix
+@@ -9,14 +9,19 @@
  
  buildPythonPackage rec {
-   pname = "tensorboardx";
--  version = "2.6.2.2";
--  format = "setuptools";
-+  version = "2.6.4";
-+  pyproject = true;
+   pname = "termcolor";
+-  version = "3.1.0";
++  version = "3.3.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "lanpa";
-     repo = "tensorboardX";
-     tag = "v${version}";
--    hash = "sha256-4eMkjya0B+r/DMQobeFJCfYHwnTOWrb+aNkkW2XvoqY=";
-+    hash = "sha256-GZQUJCiCKVthO95jHMIzNFcBM3R85BkyxO74CKCzizc=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-am3X++5YGQnu7Gp1bP8df3w3YGOxTkopjcSYAwnlWXA=";
++    hash = "sha256-NIhxymSOxqmpg6E6tibArM4C9RW54ZgzMrF695eVIcU=";
    };
  
--  nativeBuildInputs = [
--    protobuf
 +  postPatch = ''
-+    # https://github.com/lanpa/tensorboardX/pull/761
-+    substituteInPlace tensorboardX/utils.py tests/test_utils.py \
-+      --replace-fail "newshape=" "shape="
++    # Unknown classifier, likely only once 3.15 is released
++    sed -i "/Programming Language :: Python :: 3.15/d" pyproject.toml
 +  '';
 +
-+  build-system = [
-+    setuptools
-     setuptools-scm
-   ];
- 
-   # required to make tests deterministic
-   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
- 
--  propagatedBuildInputs = [
--    crc32c
-+  dependencies = [
-+    packaging
-+    protobuf
-     numpy
-   ];
- 
-@@ -79,7 +87,7 @@ buildPythonPackage rec {
-     description = "Library for writing tensorboard-compatible logs";
-     homepage = "https://tensorboardx.readthedocs.io";
-     downloadPage = "https://github.com/lanpa/tensorboardX";
--    changelog = "https://github.com/lanpa/tensorboardX/blob/${src.rev}/HISTORY.rst";
-+    changelog = "https://github.com/lanpa/tensorboardX/blob/${src.tag}/HISTORY.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       lebastr
+   build-system = [
+     hatch-vcs
+     hatchling
