@@ -1,32 +1,51 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autogen: use Guile 3
-Date: Wed, 21 Jan 2026 15:27:23 +0000
-Message-ID: <482307.c3778832359@nixpkgs.nixlore.dev>
-In-Reply-To: <482307@nixpkgs.nixlore.dev>
-References: <482307@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/networking.ipvlan
+Date: Wed, 21 Jan 2026 15:28:53 +0000
+Message-ID: <482315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482307#issuecomment-3778832359
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482315
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 482307 --package autogen`
-Commit: `8e212992875c6081a9a9eb4b121827f184aa344f`
+### Describe the proposed module
+
+Creating ipvlans like this command:
+```bash
+sudo ip link add link br0 name shim-br0 type ipvlan mode l2
+```
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@rnhmjoj 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- autogen
-- autogen.bin (autogen.bin.bin, autogen.bin.dev, autogen.bin.info, autogen.bin.lib, autogen.bin.man)
-- autogen.dev (autogen.dev.bin, autogen.dev.dev, autogen.dev.info, autogen.dev.lib, autogen.dev.man)
-- autogen.info (autogen.info.bin, autogen.info.dev, autogen.info.info, autogen.info.lib, autogen.info.man)
-- autogen.lib (autogen.lib.bin, autogen.lib.dev, autogen.lib.info, autogen.lib.lib, autogen.lib.man)
-- autogen.man (autogen.man.bin, autogen.man.dev, autogen.man.info, autogen.man.lib, autogen.man.man)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482315
