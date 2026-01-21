@@ -1,17 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cargo c setup hook
-Date: Wed, 21 Jan 2026 22:23:28 +0000
-Message-ID: <482280.c3781425791@nixpkgs.nixlore.dev>
-In-Reply-To: <482280@nixpkgs.nixlore.dev>
-References: <482280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: allow deploying closures
+Date: Wed, 21 Jan 2026 22:23:40 +0000
+Message-ID: <482430.rc2714566725@nixpkgs.nixlore.dev>
+In-Reply-To: <482430.patch.978a08c88fbd@nixpkgs.nixlore.dev>
+References: <482430@nixpkgs.nixlore.dev> <482430.patch.978a08c88fbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#issuecomment-3781425791
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482430#discussion_r2714566725
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't imagine a situation where one would want to use cargo-c outside of buildRustPackage.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+> @@ -269,6 +274,21 @@ def parser_warn(msg: str) -> None:
+> [...]
+> +            Action.SWITCH.value,
+> +            Action.BOOT.value,
+> +            Action.TEST.value,
+> +            Action.DRY_ACTIVATE.value,
+> +        ):
+> +            parser.error(f"--store-path cannot be used with '{args.action}'")
+> +        # Disable flake auto-detection since we're using a pre-built store path
+> +        args.flake = False
 
-Well the same reason why the cargo hooks exist.
+I don't like this. If `--flake` is incompatible with `--store-path` I would prefer to raise an error here.
