@@ -1,15 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2025-12-19 -> 0-unstable-2026-01-16
-Date: Wed, 21 Jan 2026 18:55:12 +0000
-Message-ID: <482233.merged.1769021712@nixpkgs.nixlore.dev>
-In-Reply-To: <482233@nixpkgs.nixlore.dev>
-References: <482233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.8.86 -> 0.8.140
+Date: Wed, 21 Jan 2026 18:55:27 +0000
+Message-ID: <482344.c3780634017@nixpkgs.nixlore.dev>
+In-Reply-To: <482344@nixpkgs.nixlore.dev>
+References: <482344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482233
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482344#issuecomment-3780634017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c14c947b35112bfc52d1954923af2b03cc1c5bb5.
+@jamesward wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jamesward is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
