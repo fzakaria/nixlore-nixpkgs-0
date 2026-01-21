@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 1.151.0 -> 1.152.0
-Date: Wed, 21 Jan 2026 22:10:38 +0000
-Message-ID: <482174.merged.1769033438@nixpkgs.nixlore.dev>
-In-Reply-To: <482174@nixpkgs.nixlore.dev>
-References: <482174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.ibis-framework: fix build
+Date: Wed, 21 Jan 2026 22:10:47 +0000
+Message-ID: <482301.c3781389210@nixpkgs.nixlore.dev>
+In-Reply-To: <482301@nixpkgs.nixlore.dev>
+References: <482301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482174
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482301#issuecomment-3781389210
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf55f494165a3f5077cd3012c88cbeb14922ce1d.
+I don't have x86_64-darwin machine so cant fix it
