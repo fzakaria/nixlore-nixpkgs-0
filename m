@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "forkymcforkface" <forkymcforkface@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meson: 1.9.1 -> 1.10.1
-Date: Tue, 20 Jan 2026 15:47:48 +0000
-Message-ID: <467953.closed.1768924068@nixpkgs.nixlore.dev>
-In-Reply-To: <467953@nixpkgs.nixlore.dev>
-References: <467953@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xpad-noone
+Date: Wed, 21 Jan 2026 16:46:43 +0000
+Message-ID: <467803.c3779577571@nixpkgs.nixlore.dev>
+In-Reply-To: <467803@nixpkgs.nixlore.dev>
+References: <467803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467953
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467803#issuecomment-3779577571
+X-GitHub-Login: forkymcforkface
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> > A fix PR opened upstream: [medusalix/xpad-noone#9](https://github.com/medusalix/xpad-noone/pull/9)
+> > Does this fork look good enough? https://github.com/forkymcforkface/xpad-noone
+> 
+> I much prefer how little this fork has diverged from upstream, but I haven't tested it.
+
+many have moved over to my repo, are there any concerns at all?
