@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron-source: updates, use yarn-berry; electron-{bin,chromedriver}: updates
-Date: Wed, 21 Jan 2026 12:38:52 +0000
-Message-ID: <482072.c3777919351@nixpkgs.nixlore.dev>
-In-Reply-To: <482072@nixpkgs.nixlore.dev>
-References: <482072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: remove pcre from build script
+Date: Wed, 21 Jan 2026 12:39:20 +0000
+Message-ID: <482239.r3687029287@nixpkgs.nixlore.dev>
+In-Reply-To: <482239@nixpkgs.nixlore.dev>
+References: <482239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482072#issuecomment-3777919351
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482239#pullrequestreview-3687029287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v39.3.0 was released yesterday.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
