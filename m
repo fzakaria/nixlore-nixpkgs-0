@@ -1,35 +1,36 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] judy: add dev & man outputs
-Date: Wed, 21 Jan 2026 11:23:55 +0000
-Message-ID: <482252.patch.0134140d9ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php8{2,3,4}Extensions.memprof: use judy correctly
+Date: Wed, 21 Jan 2026 11:23:56 +0000
+Message-ID: <482252.patch.596390832b62@nixpkgs.nixlore.dev>
 In-Reply-To: <482252@nixpkgs.nixlore.dev>
 References: <482252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482252/commits/0134140d9ece311affc2e3ff35404cf07e7c3c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482252/commits/596390832b62e34ebd79926753c523db993a3571
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/judy/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/php-packages/memprof/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ju/judy/package.nix b/pkgs/by-name/ju/judy/package.nix
-index df3e01552303..31d024917459 100644
---- a/pkgs/by-name/ju/judy/package.nix
-+++ b/pkgs/by-name/ju/judy/package.nix
-@@ -29,6 +29,12 @@ stdenv.mkDerivation rec {
-   # Let's wait for the upstream fix similar to https://sourceforge.net/p/judy/patches/4/
-   enableParallelBuilding = false;
+diff --git a/pkgs/development/php-packages/memprof/default.nix b/pkgs/development/php-packages/memprof/default.nix
+index 3834fd396ba7..9538529a680d 100644
+--- a/pkgs/development/php-packages/memprof/default.nix
++++ b/pkgs/development/php-packages/memprof/default.nix
+@@ -19,7 +19,12 @@ buildPecl {
+     hash = "sha256-gq+txAU2Fw+Zm1aIu0lwPUHRqtccNcHFpp0fm3f7BnQ=";
+   };
  
-+  outputs = [
-+    "out"
-+    "man"
-+    "dev"
+-  configureFlags = [ "--with-judy-dir=${judy}" ];
++  buildInputs = [
++    judy
 +  ];
-+
-   meta = {
-     homepage = "https://judy.sourceforge.net/";
-     license = lib.licenses.lgpl21Plus;
++  configureFlags = [
++    "--with-judy-dir=${lib.getDev judy}"
++  ];
+ 
+   doCheck = true;
+ 
