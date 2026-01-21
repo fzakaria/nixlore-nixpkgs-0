@@ -1,48 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.model-bakery: 1.21.0 -> 1.23.0
-Date: Wed, 21 Jan 2026 07:09:46 +0000
-Message-ID: <482187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.model-bakery: 1.21.0 -> 1.23.0
+Date: Wed, 21 Jan 2026 07:09:47 +0000
+Message-ID: <482187.patch.58dc05acd441@nixpkgs.nixlore.dev>
+In-Reply-To: <482187@nixpkgs.nixlore.dev>
+References: <482187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482187/commits/58dc05acd441a8889f840022a982dd8d6cef781a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/model-bakers/model_bakery/blob/1.23.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482187
-base-commit: ce83efa0c1de0e1a6503e549ce85dacfee7ff7ed
+ .../python-modules/model-bakery/default.nix     | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/model-bakery/default.nix b/pkgs/development/python-modules/model-bakery/default.nix
+index 943ecaa24486..79e11616e2dc 100644
+--- a/pkgs/development/python-modules/model-bakery/default.nix
++++ b/pkgs/development/python-modules/model-bakery/default.nix
+@@ -1,26 +1,31 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  hatchling,
+   django,
+-  pytestCheckHook,
++  fetchFromGitHub,
+   pytest-django,
++  pytestCheckHook,
++  uv-build,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "model-bakery";
+-  version = "1.21.0";
++  version = "1.23.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "model-bakers";
+     repo = "model_bakery";
+     tag = version;
+-    hash = "sha256-BB/CaVDkqL51WvFC+GRWV3z3jHUQrW1KtIuHUn4acHw=";
++    hash = "sha256-AwdHsysCaxSS6+dH1gO7dyV2Q4PIA84Mc810KNrqP/g=";
+   };
+ 
+-  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.26,<0.10.0" "uv_build"
++  '';
++
++  build-system = [ uv-build ];
+ 
+   dependencies = [ django ];
+ 
