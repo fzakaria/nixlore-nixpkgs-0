@@ -1,46 +1,55 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/49] ocamlPackages.bigstring: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:07 +0000
-Message-ID: <482440.patch.564437b4a65e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/49] ocamlPackages.bigstringaf: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:08 +0000
+Message-ID: <482440.patch.278438e1d822@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/564437b4a65e896334b277660b497eba3cf47086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/278438e1d8227d28132fb245a225de64a7420717
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/bigstring/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/bigstringaf/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
-index 6f976aeb544b..f7e3ee06b9ef 100644
---- a/pkgs/development/ocaml-modules/bigstring/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstring/default.nix
-@@ -5,7 +5,7 @@
-   ocaml,
+diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
+index 1de4d8312dfb..fd2fd76ff304 100644
+--- a/pkgs/development/ocaml-modules/bigstringaf/default.nix
++++ b/pkgs/development/ocaml-modules/bigstringaf/default.nix
+@@ -7,7 +7,7 @@
+   dune-configurator,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "bigstring";
-   version = "0.3";
+   pname = "bigstringaf";
+   version = "0.10.0";
  
-@@ -20,7 +20,7 @@ buildDunePackage rec {
+@@ -15,8 +15,8 @@ buildDunePackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = "ocaml-bigstring";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "0bkxwdcswy80f6rmx5wjza92xzq4rdqsb4a9fm8aav8bdqx021n8";
+     owner = "inhabitedtype";
+-    repo = pname;
+-    tag = version;
++    repo = "bigstringaf";
++    tag = finalAttrs.version;
+     hash = "sha256-p1hdB3ArOd2UX7S6YvXCFbYjEiXdMDmBaC/lFQgua7Q=";
    };
  
-@@ -33,4 +33,4 @@ buildDunePackage rec {
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.alexfmpe ];
+@@ -39,9 +39,9 @@ buildDunePackage rec {
+ 
+       So here they are. Go crazy.
+     '';
+-    changelog = "https://github.com/inhabitedtype/bigstringaf/releases/tag/${version}";
++    changelog = "https://github.com/inhabitedtype/bigstringaf/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.vbgl ];
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
    };
 -}
 +})
