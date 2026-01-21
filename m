@@ -1,46 +1,47 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pyvex: use finalAttrs
-Date: Wed, 21 Jan 2026 22:21:19 +0000
-Message-ID: <482447.patch.8a1c1182bfc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.archinfo: 9.2.154 -> 9.2.192
+Date: Wed, 21 Jan 2026 22:21:20 +0000
+Message-ID: <482447.patch.0dbd826a0fcf@nixpkgs.nixlore.dev>
 In-Reply-To: <482447@nixpkgs.nixlore.dev>
 References: <482447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482447/commits/8a1c1182bfc030a6ab6653ec3bc27a099d40c121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482447/commits/0dbd826a0fcfa7137d3b31ea3ae3db13b0dd0be0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/archinfo/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 836b52e1e46b..f84d4ae34b7f 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 6a047838ef0b..18b5d214ed8d 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  backports-strenum,
+   buildPythonPackage,
+   fetchFromGitHub,
    pytestCheckHook,
- }:
+@@ -10,7 +9,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyvex";
-   version = "9.2.194";
+ buildPythonPackage rec {
+   pname = "archinfo";
+-  version = "9.2.154";
++  version = "9.2.194";
    pyproject = true;
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+ 
+   disabled = pythonOlder "3.12";
+@@ -19,7 +18,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "pyvex";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-65ZjHXxYGfZPUFG1eloGa51CSyo4XTVMs3O3n8le69Q=";
-     fetchSubmodules = true;
+     repo = "archinfo";
+     tag = "v${version}";
+-    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
++    hash = "sha256-6qjgR2i53Lvmw69oyShps7Io3sHsX+skuc3DZsv8VNw=";
    };
-@@ -81,4 +81,4 @@ buildPythonPackage rec {
-     ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+ 
+   build-system = [ setuptools ];
