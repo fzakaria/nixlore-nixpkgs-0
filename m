@@ -1,27 +1,17 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdp8: init at 8.0.1
-Date: Wed, 21 Jan 2026 18:03:51 +0000
-Message-ID: <478994.c3780208036@nixpkgs.nixlore.dev>
-In-Reply-To: <478994@nixpkgs.nixlore.dev>
-References: <478994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] haskellPackages: stackage LTS 24.26 -> LTS 24.27
+Date: Wed, 21 Jan 2026 18:31:53 +0000
+Message-ID: <478767.c3780441896@nixpkgs.nixlore.dev>
+In-Reply-To: <478767@nixpkgs.nixlore.dev>
+References: <478767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478994#issuecomment-3780208036
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767#issuecomment-3780441896
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Is Arx fixed? There was a pr to remove bytestring-nums.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478994`
-Commit: `139dc9fbe3b042a2202270009c5762948e1c007d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cdp8
+No, this needs to be released to hackage first, before it makes its way in here.
