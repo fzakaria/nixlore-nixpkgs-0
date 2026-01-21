@@ -1,65 +1,183 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gurobipy: 13.0.0 -> 13.0.1
-Date: Wed, 21 Jan 2026 19:44:24 +0000
-Message-ID: <482402.patch.19268d860b20@nixpkgs.nixlore.dev>
-In-Reply-To: <482402@nixpkgs.nixlore.dev>
-References: <482402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bridge-utils: add man output
+Date: Wed, 21 Jan 2026 19:45:48 +0000
+Message-ID: <482333.c3780830296@nixpkgs.nixlore.dev>
+In-Reply-To: <482333@nixpkgs.nixlore.dev>
+References: <482333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482402/commits/19268d860b20429269c885c75759cc18641e825c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482333#issuecomment-3780830296
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gurobipy/default.nix       | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gurobipy/default.nix b/pkgs/development/python-modules/gurobipy/default.nix
-index 7243c2ea8672..55c0b731a2b8 100644
---- a/pkgs/development/python-modules/gurobipy/default.nix
-+++ b/pkgs/development/python-modules/gurobipy/default.nix
-@@ -10,21 +10,26 @@ let
-   format = "wheel";
-   pyShortVersion = "cp" + builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-   platforms = rec {
--    aarch64-darwin = "macosx_10_13_universal2";
-+    aarch64-darwin =
-+      if pyShortVersion == "cp314" then "macosx_10_15_universal2" else "macosx_10_13_universal2";
-     aarch64-linux = "manylinux_2_26_aarch64";
-     x86_64-darwin = aarch64-darwin;
-     x86_64-linux = "manylinux2014_x86_64.manylinux_2_17_x86_64";
-   };
-   platform = platforms.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-   hashes = rec {
--    cp312-aarch64-darwin = "sha256-qbdDlsAHHrRDijyLgYZMVKjoqxBPEFhNf+ZHQ0Qo+08=";
--    cp312-aarch64-linux = "sha256-1cfo6K3h1l6hzbHNIK2H0Y9uejjyFWAYlczUSvyTLOE=";
-+    cp312-aarch64-darwin = "sha256-hQ9VN5Wl8RQ53ShE5q/LqzgNsZHX27W7b05rGeH95jc=";
-+    cp312-aarch64-linux = "sha256-wKQjIAmhM+Smk3XzzlR8ZtwxJpr8hvbV15QTfSMxuE8=";
-     cp312-x86_64-darwin = cp312-aarch64-darwin;
--    cp312-x86_64-linux = "sha256-nXcNqkw/Chn+tmcRa1GaQSjTgn3wdnaUbskLOyOSEpo=";
--    cp313-aarch64-darwin = "sha256-9anXslqv9KIxf/Dt7xCAqF6/tQFDlWwOMkQookmXDBE=";
--    cp313-aarch64-linux = "sha256-0x5gOK+m0LygVFuh6hGfNyaWXclNdfuBppqq7Pu3FoI=";
-+    cp312-x86_64-linux = "sha256-yISDKQFJYKZAxXE2vyrcanXcc3FvUHKcpshtaLnwtrI=";
-+    cp313-aarch64-darwin = "sha256-j8E8zsPr1m4q7p1i4ihUuzPSczbRKuZGWp0C/oNx0Lc=";
-+    cp313-aarch64-linux = "sha256-QvHfssbnKwoBmcqqBbOP2wLclJ7xol6054n8XqUtk44=";
-     cp313-x86_64-darwin = cp313-aarch64-darwin;
--    cp313-x86_64-linux = "sha256-rSAMw5aAp+Emz2Xlo2GXrbVsvKRw/CcxcF441N/IsTw=";
-+    cp313-x86_64-linux = "sha256-wVm6yMfrL0rMgVebo/WGAyb7LKOp139g8U0GhgCbRoc=";
-+    cp314-aarch64-darwin = "sha256-QCytKZtPSzdGDKg0LjFbJS/y5whqa8mcotNfecYXPVw=";
-+    cp314-aarch64-linux = "sha256-qHAOVJwmZ6ojUDSmFJrxaiE4unwfns0VtVdUcEq2zq8=";
-+    cp314-x86_64-darwin = cp314-aarch64-darwin;
-+    cp314-x86_64-linux = "sha256-WUSCCjJ4uWTwxIsasIOizEmZ9HuZBoWVV0F3wPiXOCY=";
-   };
-   hash =
-     hashes."${pyShortVersion}-${stdenv.system}"
-@@ -32,7 +37,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "gurobipy";
--  version = "13.0.0";
-+  version = "13.0.1";
-   inherit format;
- 
-   src = fetchPypi {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 482333`
+Commit: [`c532c5fc816f9a0ebe2cf478d7a8d8d44a88241b`](https://github.com/NixOS/nixpkgs/commit/c532c5fc816f9a0ebe2cf478d7a8d8d44a88241b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c532c5fc816f9a0ebe2cf478d7a8d8d44a88241b..pull/482333/head))
+Merge: [`898e4bb03a4ec6e7298b7ba10e412e7690e556a0`](https://github.com/NixOS/nixpkgs/commit/898e4bb03a4ec6e7298b7ba10e412e7690e556a0)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21220966685
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 73 packages built:
+
+- appvm
+- bridge-utils
+- bridge-utils.man
+- collectd
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm2
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- gnome-boxes
+- k3s (k3s_1_34)
+- k3s_1_32
+- k3s_1_33
+- k3s_1_35
+- kraft
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt
+- ocamlPackages_latest.ocaml_libvirt
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- perlPackages.SysVirt.devdoc (perl5Packages.SysVirt.devdoc)
+- pipework
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- xen (python313Packages.xen)
+- xen.boot (python313Packages.xen.boot)
+- xen.dev (python313Packages.xen.dev)
+- xen.doc (python313Packages.xen.doc)
+- xen.man (python313Packages.xen.man)
+- python314Packages.guestfs
+- python314Packages.guestfs.guestfsd
+- python314Packages.libvirt
+- python314Packages.libvirt.dist
+- python314Packages.xen
+- python314Packages.xen.boot
+- python314Packages.xen.dev
+- python314Packages.xen.doc
+- python314Packages.xen.man
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- rke2 (rke2_1_34, rke2_stable)
+- rke2_1_32
+- rke2_1_33
+- rke2_1_35 (rke2_latest)
+- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
+- rubyPackages_3_4.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- xen-guest-agent
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- docker-machine-kvm2
+
+  :white_check_mark: 49 packages built:
+
+- appvm
+- bridge-utils
+- bridge-utils.man
+- collectd
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- gnome-boxes
+- k3s (k3s_1_34)
+- k3s_1_32
+- k3s_1_33
+- k3s_1_35
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt
+- ocamlPackages_latest.ocaml_libvirt
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- perlPackages.SysVirt.devdoc (perl5Packages.SysVirt.devdoc)
+- pipework
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- python314Packages.guestfs
+- python314Packages.guestfs.guestfsd
+- python314Packages.libvirt
+- python314Packages.libvirt.dist
+- rke2 (rke2_1_34, rke2_stable)
+- rke2_1_32
+- rke2_1_33
+- rke2_1_35 (rke2_latest)
+- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
+- rubyPackages_3_4.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+docker-machine-kvm2
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/vn5sj0kxsyzbg8ma5vz8aq38hw3kzwq0-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+skipping kvm2-arm64 till https://github.com/kubernetes/minikube/issues/19959 is fixed
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+install: cannot stat &#x27;out/docker-machine-driver-kvm2&#x27;: No such file or directory</pre>
