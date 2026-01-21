@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.51 -> 3.16.52
-Date: Wed, 21 Jan 2026 00:50:33 +0000
-Message-ID: <482127.merged.1768956633@nixpkgs.nixlore.dev>
-In-Reply-To: <482127@nixpkgs.nixlore.dev>
-References: <482127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.11.22 -> 8.12.0
+Date: Wed, 21 Jan 2026 00:53:27 +0000
+Message-ID: <482141.r3684889586@nixpkgs.nixlore.dev>
+In-Reply-To: <482141@nixpkgs.nixlore.dev>
+References: <482141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482127
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482141#pullrequestreview-3684889586
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2d066208c069aee9433e7b6f39fd2f130e80be3.
+Approved.
+
+Reviewed-by: bdd <bdd@users.noreply.github.com>
