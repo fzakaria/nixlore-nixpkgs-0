@@ -1,17 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.riscv-model: init at 0.6.6
-Date: Wed, 21 Jan 2026 08:00:35 +0000
-Message-ID: <480756.c3776672809@nixpkgs.nixlore.dev>
-In-Reply-To: <480756@nixpkgs.nixlore.dev>
-References: <480756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] various: move to `pkgs/by-name`
+Date: Wed, 21 Jan 2026 08:08:05 +0000
+Message-ID: <480855.rc2711412849@nixpkgs.nixlore.dev>
+In-Reply-To: <480855.patch.841991c642f2@nixpkgs.nixlore.dev>
+References: <480855@nixpkgs.nixlore.dev> <480855.patch.841991c642f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480756#issuecomment-3776672809
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855#discussion_r2711412849
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The derivation looks fine, but I've just realized that the package has been left untouched for the 5 past years...
+> diff --git a/pkgs/by-name/li/libcryptui/package.nix b/pkgs/by-name/li/libcryptui/package.nix
+> @@ -10,13 +10,16 @@
+> [...]
+>    gnupg,
+>    gpgme,
+>    dbus-glib,
+>    gcr,
+>  }:
+> -
+> +let
+> +  gtk3' = if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3;
 
-It's still used in some processors (https://github.com/MichaelBell/tinyQV/blob/main/test/test_cpu.py) and a search finds 193 files on Github (https://github.com/search?q=%22from+riscvmodel%22&type=code). The latest commits in tinyQV are from 2024. So while there are better alternatives it's still the quickest solution to test RISCV instructions.
+Can you also move this to the top like the other `gtk3' ?`?
