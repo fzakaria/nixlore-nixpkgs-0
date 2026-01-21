@@ -1,55 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.aiomisc: 17.9.9 -> 17.10.3
-Date: Wed, 21 Jan 2026 09:43:47 +0000
-Message-ID: <482224.patch.84ecbbc51d77@nixpkgs.nixlore.dev>
-In-Reply-To: <482224@nixpkgs.nixlore.dev>
-References: <482224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvm-libs: 22.35.0 -> 22.35.2
+Date: Wed, 21 Jan 2026 09:43:48 +0000
+Message-ID: <482214.c3777124659@nixpkgs.nixlore.dev>
+In-Reply-To: <482214@nixpkgs.nixlore.dev>
+References: <482214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482224/commits/84ecbbc51d77d5347991f176f08fc66a52683e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482214#issuecomment-3777124659
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
----
- pkgs/development/python-modules/aiomisc/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index 018bda2a0d44..8cb0f13580a7 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -10,7 +10,8 @@
-   fastapi,
-   fetchPypi,
-   logging-journald,
--  poetry-core,
-+  setuptools,
-+  setuptools-scm,
-   pytestCheckHook,
-   raven,
-   rich,
-@@ -20,15 +21,18 @@
- 
- buildPythonPackage rec {
-   pname = "aiomisc";
--  version = "17.9.9";
-+  version = "17.10.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-c9dlFc6XFahTbg6EEBb1OiKpFJ/zlzIp34UQJc8CXKY=";
-+    hash = "sha256-24ka982Wx4Bk2TlWuw6pvfRLh47l8QJvHD+sc+LOxVY=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     colorlog
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482214`
+Commit: `339a85107b1c9db9894426fc8c48a088a2464154`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- gvm-libs
+- openvas-scanner
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql17Packages.pg-gvm)
+- postgresql18Packages.pg-gvm
