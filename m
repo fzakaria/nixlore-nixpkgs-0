@@ -1,33 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: fix loongarch64-linux build
-Date: Wed, 21 Jan 2026 11:19:40 +0000
-Message-ID: <482248.patch.ff5730299dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <482248@nixpkgs.nixlore.dev>
-References: <482248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inih: add dev output
+Date: Wed, 21 Jan 2026 11:20:14 +0000
+Message-ID: <482249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482248/commits/ff5730299dfd3f7e2fc98c6d469845f8a3c0d4b4
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482249
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdb/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
-index 777e90734052..a9d78b415103 100644
---- a/pkgs/by-name/gd/gdb/package.nix
-+++ b/pkgs/by-name/gd/gdb/package.nix
-@@ -184,7 +184,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ optional (!hostCpuOnly) "--enable-targets=all"
-   ++ [
--    (enableFeature (!stdenv.hostPlatform.isStatic) "inprocess-agent")
-+    (enableFeature (
-+      !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isLoongArch64
-+    ) "inprocess-agent")
-   ]
-   # Workaround for Apple Silicon, "--target" must be "faked", see eg: https://github.com/Homebrew/homebrew-core/pull/209753
-   ++ optional (
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482249
+base-commit: cdbb369071cf406048ebd22336b446aa0bdcfcf8
