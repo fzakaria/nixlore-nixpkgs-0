@@ -1,51 +1,19 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/32] various: move to `pkgs/by-name`
-Date: Wed, 21 Jan 2026 00:24:44 +0000
-Message-ID: <480855.c3775561715@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 00:24:45 +0000
+Message-ID: <480855.r3684835171@nixpkgs.nixlore.dev>
 In-Reply-To: <480855@nixpkgs.nixlore.dev>
 References: <480855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855#issuecomment-3775561715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480855#pullrequestreview-3684835171
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 480855`
-Commit: [`7474a2858c4cc126904b311bf3d2d2babf8c60fd`](https://github.com/NixOS/nixpkgs/commit/7474a2858c4cc126904b311bf3d2d2babf8c60fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7474a2858c4cc126904b311bf3d2d2babf8c60fd..pull/480855/head))
-Merge: [`03a6ba64f6bdf9178badf740402bd7f24b22f396`](https://github.com/NixOS/nixpkgs/commit/03a6ba64f6bdf9178badf740402bd7f24b22f396)
-
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21192316444
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- build2-bootstrap
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- build2-bootstrap
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- build2-bootstrap
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- build2-bootstrap
+Reviewed-by: qweered <qweered@users.noreply.github.com>
