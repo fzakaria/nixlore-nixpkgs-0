@@ -1,49 +1,38 @@
-From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
+From: "Hugh Mandalidis" <mandalidis.hugh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adriconf: remove unused pcre dependency
-Date: Wed, 21 Jan 2026 09:54:17 +0000
-Message-ID: <482226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adriconf: remove unused pcre dependency
+Date: Wed, 21 Jan 2026 09:54:18 +0000
+Message-ID: <482226.patch.7ddb319f6e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <482226@nixpkgs.nixlore.dev>
+References: <482226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482226/commits/7ddb319f6e8a3ba126f39f8541edf7192c06cb6f
 X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per issue #356387 we would like to remove pcre from nixpkgs. 
-
-## Things done
-Removed pcre from build inputs. It was not used. Built the package and ran it to test.
-
-- Built on platform:
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482226
-base-commit: 2a4d49b5df8f812e5c2c327ccd1bafa0209a1b32
+ pkgs/by-name/ad/adriconf/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adriconf/package.nix b/pkgs/by-name/ad/adriconf/package.nix
+index 9577c178a2b9..008014731f02 100644
+--- a/pkgs/by-name/ad/adriconf/package.nix
++++ b/pkgs/by-name/ad/adriconf/package.nix
+@@ -9,7 +9,6 @@
+   libdrm,
+   libGL,
+   atkmm,
+-  pcre,
+   gtkmm4,
+   pugixml,
+   libgbm,
+@@ -44,7 +43,6 @@ stdenv.mkDerivation rec {
+     libdrm
+     libGL
+     atkmm
+-    pcre
+     gtkmm4
+     pugixml
+     libgbm
