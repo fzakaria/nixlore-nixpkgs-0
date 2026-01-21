@@ -1,31 +1,30 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patroni: cleanup and split deps into optional-dependencies (among other pre-requisite items)
-Date: Wed, 21 Jan 2026 06:28:00 +0000
-Message-ID: <480738.rc2711148458@nixpkgs.nixlore.dev>
-In-Reply-To: <480738.rc2704106674@nixpkgs.nixlore.dev>
-References: <480738@nixpkgs.nixlore.dev> <480738.rc2704106674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lepton-jpeg-util: init at 0.5.3
+Date: Wed, 21 Jan 2026 07:26:28 +0000
+Message-ID: <480570.rc2711295985@nixpkgs.nixlore.dev>
+In-Reply-To: <480570.patch.0d007765c655@nixpkgs.nixlore.dev>
+References: <480570@nixpkgs.nixlore.dev> <480570.patch.0d007765c655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480738#discussion_r2711148458
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480570#discussion_r2711295985
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/patroni/package.nix b/pkgs/by-name/pa/patroni/package.nix
-> @@ -1,55 +1,83 @@
+> diff --git a/pkgs/by-name/le/lepton-jpeg-util/package.nix b/pkgs/by-name/le/lepton-jpeg-util/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  # distributed configuration stores
-> +  enableConsul ? true,
-> +  enableEtcd ? true,
-> +  enableEtcd3 ? true,
-> +  enableExhibitor ? true,
-> +  enableKubernetes ? true,
-> +  enableRaft ? true,
-> +  enableZookeeper ? true,
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Port of DropBox Lepton compression to Rust";
+> +    mainProgram = "lepton_jpeg_util";
+> +    homepage = "https://github.com/microsoft/lepton_jpeg_rust";
+> +    license = with lib.licenses; [ asl20 ];
 
-> Anything "downstream" should just do ++ patroni.optional-dependencies.etcd3 to get that feature.
-
-That only works with Python packages where the Python "site packages" is still in the making, not applications.
-
-I'm in favour of consolidating optional deps into one flag that can build `patroni` with the specified optional deps, but that'll still require downstream users to `override` the package; I don't see a way around that.
+```suggestion
+    license = lib.licenses.asl20;
+```
+(not-required, opinionated) I think it's preffered to not use `with lib` when it's not needed. It's fine on `maintainers` as those might change.
