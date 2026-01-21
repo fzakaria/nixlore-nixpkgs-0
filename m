@@ -1,48 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcl: fix static builds
-Date: Wed, 21 Jan 2026 18:17:25 +0000
-Message-ID: <482376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcl: fix static builds
+Date: Wed, 21 Jan 2026 18:17:26 +0000
+Message-ID: <482376.patch.9b6e99f46303@nixpkgs.nixlore.dev>
+In-Reply-To: <482376@nixpkgs.nixlore.dev>
+References: <482376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482376/commits/9b6e99f463039d115a29d4415c203bd83c5726a7
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing handling of static builds in this expression was insufficient for x86_64, where we can't even build shared libraries in a static environment.  Avoid building such libraries, like we do for other packages.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The existing handling of static builds in this expression was
+insufficient for x86_64, where we can't even build shared libraries in
+a static environment.  Avoid building such libraries, like we do for
+other packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482376
-base-commit: 3b5ecb2d23c558a702fe86e52e48ee1e86e2df4e
+ pkgs/development/interpreters/tcl/generic.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+index 7ecc8250b9c2..9f2e781124e5 100644
+--- a/pkgs/development/interpreters/tcl/generic.nix
++++ b/pkgs/development/interpreters/tcl/generic.nix
+@@ -90,6 +90,18 @@ let
+       ]
+       ++ lib.optional stdenv.hostPlatform.is64bit "--enable-64bit";
+ 
++    buildFlags = lib.optionals stdenv.hostPlatform.isStatic [
++      # Don't use the default Make target for static,
++      # since it builds shared libraries for bundled packages.
++      "binaries"
++      "libraries"
++      "doc"
++    ];
++
++    makeFlags = lib.optionals stdenv.hostPlatform.isStatic [
++      "INSTALL_PACKAGE_TARGETS="
++    ];
++
+     enableParallelBuilding = true;
+ 
+     postInstall =
