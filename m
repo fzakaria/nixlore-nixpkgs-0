@@ -1,40 +1,61 @@
-From: "medv" <medv@users.noreply.github.com>
+From: "medv" <mikhail@infused.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phase-cli: 1.20.0 -> 1.21.2
-Date: Wed, 21 Jan 2026 04:44:43 +0000
-Message-ID: <482169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phase-cli: 1.20.0 -> 1.21.2
+Date: Wed, 21 Jan 2026 04:44:44 +0000
+Message-ID: <482169.patch.baaddf2e7e87@nixpkgs.nixlore.dev>
+In-Reply-To: <482169@nixpkgs.nixlore.dev>
+References: <482169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482169/commits/baaddf2e7e8752e8374a8753b74259493574cdcf
 X-GitHub-Login: medv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-- Fixed [broken build](https://nixpkgs-update-logs.nix-community.org/phase-cli/2026-01-18.log) due to missing runtime python dependency `botocore` added upstream in [1.21.0](https://github.com/phasehq/cli/commit/c13c6af70a6cb98b7fca31b0fb1b622d81a1baa4)
-- Updated `phase-cli` from last successfully built `1.20.0` to `1.21.2`
-- Did not have quick access to `nixpkgs-review` flow, done manually to unblock other work
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
+Fix derivation, upstream runtime dependencies changed in https://github.com/phasehq/cli/releases/tag/v1.21.0.
+Add package maintainer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482169
-base-commit: 2c26d080fe06ba10d8b30639f778d29320a465fb
+ pkgs/by-name/ph/phase-cli/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ph/phase-cli/package.nix b/pkgs/by-name/ph/phase-cli/package.nix
+index 2ee1db1e2a3b..e0e6f10a53f0 100644
+--- a/pkgs/by-name/ph/phase-cli/package.nix
++++ b/pkgs/by-name/ph/phase-cli/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "phase-cli";
+-  version = "1.20.0";
++  version = "1.21.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "phasehq";
+     repo = "cli";
+     tag = "v${version}";
+-    hash = "sha256-vhjDXQutRdkeeId2shPWFtoZGH6FXvQcWhH8MLe9JqI=";
++    hash = "sha256-nj6vSq+2pquZ5A77EG9s2IXUsmAz41xD1OkaVHrKLIA=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication rec {
+     pyyaml
+     toml
+     python-hcl2
++    botocore
+   ];
+ 
+   nativeCheckInputs = [
+@@ -51,7 +52,10 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://github.com/phasehq/cli";
+     changelog = "https://github.com/phasehq/cli/releases/tag/${src.tag}";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ genga898 ];
++    maintainers = with lib.maintainers; [
++      genga898
++      medv
++    ];
+     mainProgram = "phase";
+   };
+ }
