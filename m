@@ -1,50 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/49] ocamlPackages.poll: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:31 +0000
-Message-ID: <482440.patch.62f6c37aff91@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/49] ocamlPackages.spelll: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:32 +0000
+Message-ID: <482440.patch.8543c7c4650c@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/62f6c37aff91b8726763a2a4b2be034286e59ffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/8543c7c4650ca0aacc4ad4411e46906ee3823fae
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/poll/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/spelll/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/poll/default.nix b/pkgs/development/ocaml-modules/poll/default.nix
-index 0f0e616da1ba..0f17fc17c22b 100644
---- a/pkgs/development/ocaml-modules/poll/default.nix
-+++ b/pkgs/development/ocaml-modules/poll/default.nix
-@@ -8,14 +8,14 @@
-   ppx_optcomp,
+diff --git a/pkgs/development/ocaml-modules/spelll/default.nix b/pkgs/development/ocaml-modules/spelll/default.nix
+index ec59977d333e..f68ac91ae474 100644
+--- a/pkgs/development/ocaml-modules/spelll/default.nix
++++ b/pkgs/development/ocaml-modules/spelll/default.nix
+@@ -6,7 +6,7 @@
+   stdlib-shims,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "poll";
-   version = "0.3.1";
+   pname = "spelll";
+   version = "0.4";
  
-   minimalOCamlVersion = "4.13";
+@@ -14,8 +14,8 @@ buildDunePackage rec {
  
-   src = fetchurl {
--    url = "https://github.com/anuragsoni/poll/releases/download/${version}/poll-${version}.tbz";
-+    url = "https://github.com/anuragsoni/poll/releases/download/${finalAttrs.version}/poll-${finalAttrs.version}.tbz";
-     hash = "sha256-IX6SivK/IMQaGgMgWiIsNgUSMHP6z1E/TSB0miaQ8pw=";
+   src = fetchFromGitHub {
+     owner = "c-cube";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "spelll";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-nI8fdArYynR70PUJIgyogGBCe4gFhfVzuRdZzFGKqOc=";
    };
  
-@@ -37,8 +37,8 @@ buildDunePackage rec {
+@@ -25,9 +25,9 @@ buildDunePackage rec {
+   ];
+ 
    meta = {
-     description = "Portable OCaml interface to macOS/Linux/Windows native IO event notification mechanisms";
-     homepage = "https://github.com/anuragsoni/poll";
--    changelog = "https://github.com/anuragsoni/poll/blob/${version}/CHANGES.md";
-+    changelog = "https://github.com/anuragsoni/poll/blob/${finalAttrs.version}/CHANGES.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ sixstring982 ];
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     description = "Fuzzy string searching, using Levenshtein automaton";
+     license = lib.licenses.bsd2;
+     maintainers = [ lib.maintainers.vbgl ];
    };
 -}
 +})
