@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] naabu: 2.3.7 -> 2.4.0
-Date: Wed, 21 Jan 2026 14:04:07 +0000
-Message-ID: <482283.patch.b2c38580bdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <482283@nixpkgs.nixlore.dev>
-References: <482283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmnl: add dev output
+Date: Wed, 21 Jan 2026 14:05:40 +0000
+Message-ID: <482263.r3687425353@nixpkgs.nixlore.dev>
+In-Reply-To: <482263@nixpkgs.nixlore.dev>
+References: <482263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482283/commits/b2c38580bdd808371cfe243e43e118dbf84d7f9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482263#pullrequestreview-3687425353
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/naabu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/naabu/package.nix b/pkgs/by-name/na/naabu/package.nix
-index 647fac2fdba7..d7d036d91c00 100644
---- a/pkgs/by-name/na/naabu/package.nix
-+++ b/pkgs/by-name/na/naabu/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "naabu";
--  version = "2.3.7";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "naabu";
-     tag = "v${version}";
--    hash = "sha256-caiUb++eaZN+v/uZ/kgBMztv0saSiBrpqQ2QMbgjLlY=";
-+    hash = "sha256-Jubam5UoWYWK8AoRVxbaibzU9Qv/X7VFfGtQxoY008Y=";
-   };
- 
--  vendorHash = "sha256-RGDMOR65IWtkBnVX2NCIu20vvuQNi0+mBcf0Sc8EXJg=";
-+  vendorHash = "sha256-h0/mTUbgCwzIAvIh9i1ZAgMa9undo8DkC0jGOZdUu20=";
- 
-   buildInputs = [ libpcap ];
- 
+Works as expected, thanks. Haven't tested this thoroughly (let one build run for ~an hour before giving up), but AFAICT grepping through the repo the lib is only used in `buildInputs`/`nativeBuildInputs` where this shouldn't cause any breakage.
+
+Reviewed-by: maevii <maevii@users.noreply.github.com>
