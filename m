@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sanic: disable failing test on darwin
-Date: Tue, 20 Jan 2026 21:49:25 +0000
-Message-ID: <479175.c3775107313@nixpkgs.nixlore.dev>
-In-Reply-To: <479175@nixpkgs.nixlore.dev>
-References: <479175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emissary: init at 0.3.0
+Date: Wed, 21 Jan 2026 00:20:58 +0000
+Message-ID: <479114.c3775553265@nixpkgs.nixlore.dev>
+In-Reply-To: <479114@nixpkgs.nixlore.dev>
+References: <479114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479175#issuecomment-3775107313
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479114#issuecomment-3775553265
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sanic-ext bump needs msgspec 0.20.0. There's an open PR for msgspec 0.20.0 (#470239).
-
-Update: msgspec bump is in `python-updates` now (https://github.com/NixOS/nixpkgs/pull/482364).
+is there anything still missing?
