@@ -1,45 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] descent3-unwrapped: 1.5.0-beta-unstable-2025-06-15 -> 1.5.0-beta-unstable-2026-01-21
-Date: Wed, 21 Jan 2026 07:20:23 +0000
-Message-ID: <482200.patch.c9b024b7abee@nixpkgs.nixlore.dev>
-In-Reply-To: <482200@nixpkgs.nixlore.dev>
-References: <482200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swt: 4.34 -> 4.41
+Date: Wed, 21 Jan 2026 07:21:34 +0000
+Message-ID: <482179.c3776551944@nixpkgs.nixlore.dev>
+In-Reply-To: <482179@nixpkgs.nixlore.dev>
+References: <482179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482200/commits/c9b024b7abeed175b1278641e55cbb0c277919e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482179#issuecomment-3776551944
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/descent3-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Do packages depending on swt work?
+> 
+> Looks like `biglybt` on aarch64-darwin is not building, but I'm not sure if this caused by the `swt` update.
 
-diff --git a/pkgs/by-name/de/descent3-unwrapped/package.nix b/pkgs/by-name/de/descent3-unwrapped/package.nix
-index 7bb77c678b71..2eb5eb245da6 100644
---- a/pkgs/by-name/de/descent3-unwrapped/package.nix
-+++ b/pkgs/by-name/de/descent3-unwrapped/package.nix
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-   # the wrapped version of Descent 3. Once there’s a stable version of Descent
-   # 3 that supports the -additionaldir command-line option, we can stop using
-   # an unstable version of Descent 3.
--  version = "1.5.0-beta-unstable-2025-06-15";
-+  version = "1.5.0-beta-unstable-2026-01-21";
-   src = fetchFromGitHub {
-     owner = "DescentDevelopers";
-     repo = "Descent3";
--    rev = "0171d7b76a0c6d77908169af8ff3ea8d4d1cd930";
-+    rev = "937e649ea616b7b732211443c5c7378d144cd39c";
-     leaveDotGit = true;
-     # Descent 3 is supposed to display its Git commit hash in the bottom right
-     # corner of the main menu. That feature only works if either the .git
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-       git rev-parse --verify HEAD | tr --delete '\n' > git-hash.txt
-       rm -r .git
-     '';
--    hash = "sha256-/lJlrV1OswlNa8nMfiUdQof7zb+wgwI97MwNCZFNd8g=";
-+    hash = "sha256-WGjIHBGpV0j7K3LHRNv4qkZkSrZTEQGryixl6i0BK8U=";
-   };
- 
-   hardeningDisable = [ "format" ];
+Just checked, `biglybt` fails on Darwin is unrelated to this PR.  See #482203.
