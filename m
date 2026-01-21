@@ -1,48 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/49] ocamlPackages.algaeff: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:04:45 +0000
-Message-ID: <482440.patch.819de537dc28@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/49] ocamlPackages.alsa: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:04:46 +0000
+Message-ID: <482440.patch.93471ee12a4f@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/819de537dc2854605226ec128f36e8a8149a901d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/93471ee12a4f97ab431a3ddeea4e96ceb7e53871
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/algaeff/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/alsa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/algaeff/default.nix b/pkgs/development/ocaml-modules/algaeff/default.nix
-index 0e867f8a0838..7190900057b1 100644
---- a/pkgs/development/ocaml-modules/algaeff/default.nix
-+++ b/pkgs/development/ocaml-modules/algaeff/default.nix
+diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
+index bc4c994dc525..fdf08692138f 100644
+--- a/pkgs/development/ocaml-modules/alsa/default.nix
++++ b/pkgs/development/ocaml-modules/alsa/default.nix
 @@ -6,7 +6,7 @@
-   qcheck-core,
+   alsa-lib,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "algaeff";
-   version = "2.0.0";
+   pname = "alsa";
+   version = "0.3.0";
  
-@@ -14,8 +14,8 @@ buildDunePackage rec {
- 
+@@ -15,7 +15,7 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "RedPRL";
--    repo = pname;
+     owner = "savonet";
+     repo = "ocaml-alsa";
 -    rev = version;
-+    repo = "algaeff";
 +    rev = finalAttrs.version;
-     hash = "sha256-VRZfULbXKRcExU1bnEu/X1KPX+L+dzcRYZVD985rQT4=";
+     sha256 = "1qy22g73qc311rmv41w005rdlj5mfnn4yj1dx1jhqzr31zixl8hj";
    };
  
-@@ -31,4 +31,4 @@ buildDunePackage rec {
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -28,4 +28,4 @@ buildDunePackage rec {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ dandellion ];
    };
 -}
 +})
