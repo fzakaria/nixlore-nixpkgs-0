@@ -1,48 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.aiomisc: 17.9.9 -> 17.10.3
-Date: Wed, 21 Jan 2026 09:43:46 +0000
-Message-ID: <482224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.aiomisc: 17.9.9 -> 17.10.3
+Date: Wed, 21 Jan 2026 09:43:47 +0000
+Message-ID: <482224.patch.84ecbbc51d77@nixpkgs.nixlore.dev>
+In-Reply-To: <482224@nixpkgs.nixlore.dev>
+References: <482224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482224/commits/84ecbbc51d77d5347991f176f08fc66a52683e51
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482224
-base-commit: fa3c6307c39aed5e7d2a9abf40c3b6e3fb486251
+ pkgs/development/python-modules/aiomisc/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
+index 018bda2a0d44..8cb0f13580a7 100644
+--- a/pkgs/development/python-modules/aiomisc/default.nix
++++ b/pkgs/development/python-modules/aiomisc/default.nix
+@@ -10,7 +10,8 @@
+   fastapi,
+   fetchPypi,
+   logging-journald,
+-  poetry-core,
++  setuptools,
++  setuptools-scm,
+   pytestCheckHook,
+   raven,
+   rich,
+@@ -20,15 +21,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiomisc";
+-  version = "17.9.9";
++  version = "17.10.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-c9dlFc6XFahTbg6EEBb1OiKpFJ/zlzIp34UQJc8CXKY=";
++    hash = "sha256-24ka982Wx4Bk2TlWuw6pvfRLh47l8QJvHD+sc+LOxVY=";
+   };
+ 
+-  build-system = [ poetry-core ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     colorlog
