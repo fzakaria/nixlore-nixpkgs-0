@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.siderolabs_talos: 0.10.0 -> 0.10.1
-Date: Wed, 21 Jan 2026 22:26:07 +0000
-Message-ID: <482428.merged.1769034367@nixpkgs.nixlore.dev>
-In-Reply-To: <482428@nixpkgs.nixlore.dev>
-References: <482428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hetznercloud_hcloud: 1.58.0 -> 1.59.0
+Date: Wed, 21 Jan 2026 22:26:24 +0000
+Message-ID: <482433.merged.1769034384@nixpkgs.nixlore.dev>
+In-Reply-To: <482433@nixpkgs.nixlore.dev>
+References: <482433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482433
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23e23749f51d68b83e1f876c2687351ddc0375a8.
+Merged into master as 08b5f584c5612d00f8fa6255ed547bc68e0cd81c.
