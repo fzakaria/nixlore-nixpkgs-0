@@ -1,46 +1,107 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] airwin2rack: remove dependencies and update
-Date: Wed, 21 Jan 2026 21:14:14 +0000
-Message-ID: <482426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] airwin2rack: remove unneeded dependencies
+Date: Wed, 21 Jan 2026 21:14:15 +0000
+Message-ID: <482426.patch.8fcbf7b89279@nixpkgs.nixlore.dev>
+In-Reply-To: <482426@nixpkgs.nixlore.dev>
+References: <482426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482426/commits/8fcbf7b89279e7812a506173d28be3d1eb532b62
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482426
-base-commit: 235b9783acceb6f25967b45a08b02d48d4468e38
+ pkgs/by-name/ai/airwin2rack/package.nix | 40 +++----------------------
+ 1 file changed, 4 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/by-name/ai/airwin2rack/package.nix b/pkgs/by-name/ai/airwin2rack/package.nix
+index 4c378cbd5f45..f7117fee4681 100644
+--- a/pkgs/by-name/ai/airwin2rack/package.nix
++++ b/pkgs/by-name/ai/airwin2rack/package.nix
+@@ -9,29 +9,15 @@
+   pkg-config,
+   alsa-lib,
+   xorg,
++  fontconfig,
+   freetype,
+-  libGLU,
+   libjack2,
+   juce,
+-  webkitgtk_4_1,
+-  libsysprof-capture,
+-  pcre2,
+-  util-linux,
+-  libselinux,
+-  libsepol,
+-  libthai,
+-  libxkbcommon,
+-  libdatrie,
+-  libepoxy,
+   libsoup_3,
+-  lerc,
+-  sqlite,
+   libdeflate,
+   xz,
+   libwebp,
+   glib,
+-  gtk3-x11,
+-  curl,
+   vcv-rack,
+   jansson,
+   glew,
+@@ -105,27 +91,11 @@ stdenv.mkDerivation {
+     xorg.libXinerama
+     xorg.libXrandr
+     xorg.libXrender
+-    xorg.libXtst
+-    xorg.libXdmcp
+-    libGLU
++    fontconfig
+     libjack2
+     freetype
+-    webkitgtk_4_1
+     glib
+-    gtk3-x11
+-    curl
+-    libsysprof-capture
+-    pcre2
+-    util-linux
+-    libselinux
+-    libsepol
+-    libthai
+-    libxkbcommon
+-    libdatrie
+-    libepoxy
+     libsoup_3
+-    lerc
+-    sqlite
+     libdeflate
+     xz # liblzma
+     libwebp
+@@ -163,7 +133,7 @@ stdenv.mkDerivation {
+     ln -s ${clapJuceExtensions} src-juce/clap-juce-extensions
+   '';
+ 
+-  preConfigure = lib.optionalString enableVCVRack ''export RACK_DIR=${vcvRackSdk}'';
++  preConfigure = lib.optionalString enableVCVRack "export RACK_DIR=${vcvRackSdk}";
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -208,14 +178,12 @@ stdenv.mkDerivation {
+       "-lXinerama"
+       "-lXrandr"
+       "-lXrender"
+-      "-lXtst"
+-      "-lXdmcp"
+     ]
+   );
+ 
+   meta = {
+     description = "JUCE Plugin Version of Airwindows Consolidated";
+-    homepage = "https://airwindows.com/";
++    homepage = "https://github.com/baconpaul/airwin2rack";
+     platforms = [ "x86_64-linux" ];
+     license =
+       with lib.licenses;
