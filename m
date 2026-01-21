@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bloodyad: 2.5.2 -> 2.5.3
-Date: Wed, 21 Jan 2026 22:05:48 +0000
-Message-ID: <482320.merged.1769033148@nixpkgs.nixlore.dev>
-In-Reply-To: <482320@nixpkgs.nixlore.dev>
-References: <482320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 4.5.1 -> 4.5.3
+Date: Wed, 21 Jan 2026 22:06:39 +0000
+Message-ID: <482220.r3689619856@nixpkgs.nixlore.dev>
+In-Reply-To: <482220@nixpkgs.nixlore.dev>
+References: <482220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482220#pullrequestreview-3689619856
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd2ced36a74afd7904b7eeec4eccaf45eb081a4a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
