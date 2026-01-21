@@ -1,34 +1,24 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnetfilter_acct: add dev output
-Date: Wed, 21 Jan 2026 12:04:53 +0000
-Message-ID: <482264.patch.e150fa27bf78@nixpkgs.nixlore.dev>
-In-Reply-To: <482264@nixpkgs.nixlore.dev>
-References: <482264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ssh-tools: patch script shebangs
+Date: Wed, 21 Jan 2026 12:04:56 +0000
+Message-ID: <482265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482264/commits/e150fa27bf781e2b200626523ac605bcb6a8ac6a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libnetfilter_acct/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #482008.
 
-diff --git a/pkgs/by-name/li/libnetfilter_acct/package.nix b/pkgs/by-name/li/libnetfilter_acct/package.nix
-index c39c5cc26de2..42122399f960 100644
---- a/pkgs/by-name/li/libnetfilter_acct/package.nix
-+++ b/pkgs/by-name/li/libnetfilter_acct/package.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libmnl ];
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   meta = {
-     homepage = "https://www.netfilter.org/projects/libnetfilter_acct/";
-     description = "Userspace library providing interface to extended accounting infrastructure";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482265
+base-commit: be62492656e723589a1e2730d5f3ea59805f2a34
