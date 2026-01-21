@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{magika,rembg,markitdown}: fix build on aarch64-linux by disabling tests
-Date: Wed, 21 Jan 2026 13:43:02 +0000
-Message-ID: <482225.r3687320847@nixpkgs.nixlore.dev>
-In-Reply-To: <482225@nixpkgs.nixlore.dev>
-References: <482225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cargo c setup hook
+Date: Wed, 21 Jan 2026 13:43:48 +0000
+Message-ID: <482280.r3687324923@nixpkgs.nixlore.dev>
+In-Reply-To: <482280@nixpkgs.nixlore.dev>
+References: <482280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482225#pullrequestreview-3687320847
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#pullrequestreview-3687324923
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-SGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 15534 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
