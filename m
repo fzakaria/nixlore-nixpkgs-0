@@ -1,41 +1,47 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Keycloak-server: too long and not settings compliant session
-Date: Wed, 21 Jan 2026 19:35:39 +0000
-Message-ID: <482395@nixpkgs.nixlore.dev>
+Subject: Heap buffer overflow with attacker-controlled data in XBM parser
+Date: Wed, 21 Jan 2026 19:35:51 +0000
+Message-ID: <482396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482396
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-11429](https://nvd.nist.gov/vuln/detail/CVE-2025-11429)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0073)
-- affected package maintainers: cc @ngerstle, @talyz, @leona-ya, @NickCao
+- [CVE-2026-23876](https://nvd.nist.gov/vuln/detail/CVE-2026-23876)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0074)
+- affected package maintainers: cc @dotlambda, @rhendric, @faukah
 
 ## Description
 
-A flaw was found in Keycloak. Keycloak does not immediately enforce the disabling of the "Remember Me" realm setting on existing user sessions. Sessions created while "Remember Me" was active retain their extended session lifetime until they expire, overriding the administrator's recent security configuration change. This is a logic flaw in session management increases the potential window for successful session hijacking or unauthorized long-term access persistence. The flaw lies in the session expiration logic relying on the session-local "remember-me" flag without validating the current realm-level configuration.
+ImageMagick is free and open-source software used for editing and manipulating digital images. Prior to versions 7.1.2-13 and 6.9.13-38, a heap buffer overflow vulnerability in the XBM image decoder (ReadXBMImage) allows an attacker to write controlled data past the allocated heap buffer when processing a maliciously crafted image file. Any operation that reads or identifies an image can trigger the overflow, making it exploitable via common image upload and processing pipelines. Versions 7.1.2-13 and 6.9.13-38 fix the issue.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N
+CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
 Affected packages
-- `keycloak` (26.4.5@nixos-25.05, 26.4.5@nixos-unstable)
+- `imagemagick` (7.1.2-8@nixos-25.05, 7.1.2-8@nixos-unstable)
+- `imagemagick6` (6.9.13-10@nixos-25.05, 6.9.13-10@nixos-unstable)
+- `imagemagickBig` (7.1.2-8@nixos-25.05, 7.1.2-8@nixos-unstable)
+- `imagemagick6Big` (6.9.13-10@nixos-25.05, 6.9.13-10@nixos-unstable)
+- `imagemagick_light` (7.1.2-8@nixos-25.05, 7.1.2-8@nixos-unstable)
+- `imagemagick6_light` (6.9.13-10@nixos-25.05, 6.9.13-10@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream fix: https://github.com/keycloak/keycloak/commit/a34094100716b7c69ae38eaed6678ab4344d0a1d
+Upstream advisory: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-r49w-jqq3-3gx8
+Upstream fix: https://github.com/ImageMagick/ImageMagick/commit/2fae24192b78fdfdd27d766fd21d90aeac6ea8b8
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/482395
+GitHub: https://github.com/NixOS/nixpkgs/issues/482396
