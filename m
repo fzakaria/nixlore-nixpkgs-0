@@ -1,31 +1,52 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: update themes dependency, fix build
-Date: Wed, 21 Jan 2026 17:40:46 +0000
-Message-ID: <482348.c3780013830@nixpkgs.nixlore.dev>
-In-Reply-To: <482348@nixpkgs.nixlore.dev>
-References: <482348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google-auth: 2.45.0 -> 2.47.0
+Date: Wed, 21 Jan 2026 17:41:07 +0000
+Message-ID: <482363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482348#issuecomment-3780013830
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482363
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/googleapis/google-auth-library-python/compare/v2.45.0...v2.47.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/googleapis/google-auth-library-python/blob/v2.47.0/CHANGELOG.md
 
-Command: `nixpkgs-review pr 482348`
-Commit: `0a6cc48ca9863a26a3049bcd25f61c6bf9dd4a65`
+This fixes `python3Packages.google-auth-oauthlib`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ghostty
-- ghostty.man
-- ghostty.shell_integration
-- ghostty.terminfo
-- ghostty.vim
+GitHub: https://github.com/NixOS/nixpkgs/pull/482363
+base-commit: dd3c754771132a699b6b1bd8cfc7f25ca57f482b
