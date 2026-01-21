@@ -1,42 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.troposphere: 4.9.4 -> 4.9.6
-Date: Wed, 21 Jan 2026 17:42:47 +0000
-Message-ID: <482364.patch.74390fe889ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.trytond: 7.8.1 -> 7.8.3
+Date: Wed, 21 Jan 2026 17:42:48 +0000
+Message-ID: <482364.patch.1d527b62fcad@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/74390fe889ce6330ca776cab4a444a5a20954d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/1d527b62fcad16d9ed3b200e702a0ca4ed75e88e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cloudtools/troposphere/blob/4.9.6/CHANGELOG.rst
+https://foss.heptapod.net/tryton/tryton/-/blob/trytond-7.8.3/trytond/CHANGELOG?ref_type=tags
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/troposphere/default.nix | 4 ++--
+ pkgs/development/python-modules/trytond/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/troposphere/default.nix b/pkgs/development/python-modules/troposphere/default.nix
-index ef626df9bd36..eaf331ea9b56 100644
---- a/pkgs/development/python-modules/troposphere/default.nix
-+++ b/pkgs/development/python-modules/troposphere/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
+index e360ef6311d9..e3dfe613033d 100644
+--- a/pkgs/development/python-modules/trytond/default.nix
++++ b/pkgs/development/python-modules/trytond/default.nix
+@@ -29,12 +29,12 @@
  
  buildPythonPackage rec {
-   pname = "troposphere";
--  version = "4.9.4";
-+  version = "4.9.6";
-   format = "setuptools";
+   pname = "trytond";
+-  version = "7.8.1";
++  version = "7.8.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "cloudtools";
-     repo = "troposphere";
-     tag = version;
--    hash = "sha256-s7eb8W/QjD+lNmq3bPhCP3tH8VV/xNf3cE2dGzWAgFk=";
-+    hash = "sha256-eiwz1rpEhlCIvI7hrZrknbkEhDkG2SMZkN3Mk6pfuLA=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-F2sb3JgbNjbmgS5o9vUCWOBgII4Vv2E8Ml6ijTQA8D8=";
++    hash = "sha256-9X7/+cP4rKUJcfj3wa3ONyMkpXaHz36hrIZxeGvOpp4=";
    };
  
-   propagatedBuildInputs = [ cfn-flip ];
+   build-system = [ setuptools ];
