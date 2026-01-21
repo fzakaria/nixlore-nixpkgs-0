@@ -1,56 +1,39 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.arxiv: 2.3.1 -> 2.4.0
+Subject: [PATCH 1/1] bind: 9.20.17 -> 9.20.18
 Date: Wed, 21 Jan 2026 22:59:19 +0000
-Message-ID: <482463.patch.2262e3878de6@nixpkgs.nixlore.dev>
-In-Reply-To: <482463@nixpkgs.nixlore.dev>
-References: <482463@nixpkgs.nixlore.dev>
+Message-ID: <482464.patch.6bd98c02c5f7@nixpkgs.nixlore.dev>
+In-Reply-To: <482464@nixpkgs.nixlore.dev>
+References: <482464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482463/commits/2262e3878de6bbad2c416aa1c90b49e11b5c75aa
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482464/commits/6bd98c02c5f7e322ac5e32dfd8ab2eb3c722faab
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arxiv/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Fixes CVE-2025-13878.
 
-diff --git a/pkgs/development/python-modules/arxiv/default.nix b/pkgs/development/python-modules/arxiv/default.nix
-index 0e969d47a6bb..f80714fc8081 100644
---- a/pkgs/development/python-modules/arxiv/default.nix
-+++ b/pkgs/development/python-modules/arxiv/default.nix
-@@ -4,7 +4,8 @@
-   fetchFromGitHub,
+https://downloads.isc.org/isc/bind9/9.20.18/doc/arm/html/notes.html#notes-for-bind-9-20-18
+---
+ pkgs/by-name/bi/bind/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index 6eb8f91e4c1d..c49ae029d7fa 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -29,11 +29,11 @@
  
-   # build-system
--  setuptools,
-+  hatchling,
-+  hatch-vcs,
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bind";
+-  version = "9.20.17";
++  version = "9.20.18";
  
-   # dependencies
-   feedparser,
-@@ -16,17 +17,20 @@
- }:
- buildPythonPackage rec {
-   pname = "arxiv";
--  version = "2.3.1";
-+  version = "2.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lukasschwab";
-     repo = "arxiv.py";
-     tag = version;
--    hash = "sha256-7TGepKZ6Y/WTgJK70oOGR2TlXRwK0YgzslXAnklRSCA=";
-+    hash = "sha256-96m2UHNoilRhbMnzArUFbm0wZDQS6j97etgOJ7qZmEc=";
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XMiaCdoJF+sd32QMwHwXL/RPqbvzo0raS2ovfucP8cg=";
++    hash = "sha256-38VGyZCsRRVSnNRcTdmVhisYrootDLKSCOiJal0yUzE=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
-   dependencies = [
-     feedparser
+   outputs = [
