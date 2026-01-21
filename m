@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: add updateScript and mainProgram
-Date: Wed, 21 Jan 2026 09:56:47 +0000
-Message-ID: <482198.c3777180417@nixpkgs.nixlore.dev>
-In-Reply-To: <482198@nixpkgs.nixlore.dev>
-References: <482198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lammps-mpi: 22Jul2025_update2 -> 22Jul2025_update3
+Date: Wed, 21 Jan 2026 09:56:48 +0000
+Message-ID: <482161.c3777180551@nixpkgs.nixlore.dev>
+In-Reply-To: <482161@nixpkgs.nixlore.dev>
+References: <482161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482198#issuecomment-3777180417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482161#issuecomment-3777180551
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+@doronbehar wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -21,8 +21,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: doronbehar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: doronbehar is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
