@@ -1,83 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.172 -> 0.0.173
-Date: Wed, 21 Jan 2026 03:59:09 +0000
-Message-ID: <482165.patch.d3c55f457cca@nixpkgs.nixlore.dev>
-In-Reply-To: <482165@nixpkgs.nixlore.dev>
-References: <482165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdarr: init at 2.58.02
+Date: Wed, 21 Jan 2026 04:12:52 +0000
+Message-ID: <482166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482165/commits/d3c55f457cca3da155874a5daec12976a4774802
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482166
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/discord/sources.json   | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+Following discussions in #273459, #344525, and https://github.com/HaveAGitGat/Tdarr/issues/941, I've managed to make a working package for the server and node, and a hopefully working module configuration. The package has infrastructure to support `x86-64_linux`, `arm64_linux`, `x86-64_darwin`, and `arm64_darwin`. I could only test on `x86-64_linux` as that's the only machine I own.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
-index f714248b084c..13ce48003d48 100644
---- a/pkgs/applications/networking/instant-messengers/discord/sources.json
-+++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
-@@ -1,8 +1,8 @@
- {
-   "linux-canary": {
--    "hash": "sha256-jomLXlIr+ajJspmh/seNb48alPSuCw8ybYkfc0uAziE=",
--    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.852/discord-canary-0.0.852.tar.gz",
--    "version": "0.0.852"
-+    "hash": "sha256-HtcgQS8P5R57qV3pKYyVLcT9FCOtZ6UbFBQWFkvU8B0=",
-+    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.854/discord-canary-0.0.854.tar.gz",
-+    "version": "0.0.854"
-   },
-   "linux-development": {
-     "hash": "sha256-EVkjWoqWl9Z+iHCLPOLu4PIUb2wC3HVcPVjOVz++IVw=",
-@@ -10,19 +10,19 @@
-     "version": "0.0.94"
-   },
-   "linux-ptb": {
--    "hash": "sha256-szmKLp+aXZjrWClTOQ+NTwenY7b5c3eONFUUmszfUSk=",
--    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.172/discord-ptb-0.0.172.tar.gz",
--    "version": "0.0.172"
-+    "hash": "sha256-Y+e3HHXE5D9Q9qKE7ipaLijZ+E6yEr9NzEOy5c+Gk54=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.173/discord-ptb-0.0.173.tar.gz",
-+    "version": "0.0.173"
-   },
-   "linux-stable": {
--    "hash": "sha256-4rJ0l0zSoOz7L65sy3Gegcsb/nJGGFu6h5TGAb0fqUI=",
--    "url": "https://stable.dl2.discordapp.net/apps/linux/0.0.120/discord-0.0.120.tar.gz",
--    "version": "0.0.120"
-+    "hash": "sha256-WR9xyw3Zn/HAZQlfiKMAXqc2TueF6wCfQzvYtnXd1yM=",
-+    "url": "https://stable.dl2.discordapp.net/apps/linux/0.0.121/discord-0.0.121.tar.gz",
-+    "version": "0.0.121"
-   },
-   "osx-canary": {
--    "hash": "sha256-ZzqakVB2Rkcq5zME2WnSCw1CLzpD3VDM/pu4nQ7rRNs=",
--    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.956/DiscordCanary.dmg",
--    "version": "0.0.956"
-+    "hash": "sha256-q/PAGdlOTdkQudiH/NFXSgwhz2XBL9ZwrhJXiY9Iibc=",
-+    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.958/DiscordCanary.dmg",
-+    "version": "0.0.958"
-   },
-   "osx-development": {
-     "hash": "sha256-B1//zMlTv2+RWHfWZSaaU8ubVOwWob+EYjNdtFRwlgg=",
-@@ -30,13 +30,13 @@
-     "version": "0.0.107"
-   },
-   "osx-ptb": {
--    "hash": "sha256-tjWbvWOvSinVZDvJYFFcbmr+y7W5PmIr/alrS82ECBo=",
--    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.204/DiscordPTB.dmg",
--    "version": "0.0.204"
-+    "hash": "sha256-QCzJsb1RH6HORk9hw9F9Xu0rE+NCFYJDTJQO9UrdBxo=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.205/DiscordPTB.dmg",
-+    "version": "0.0.205"
-   },
-   "osx-stable": {
--    "hash": "sha256-PkZU/1GxPmfxq2qP/5gGU85EFYPI1V42iHfoy9x9fKI=",
--    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.372/Discord.dmg",
--    "version": "0.0.372"
-+    "hash": "sha256-/CEN67VbRRwK64Iy7GIhs2XFwHe47njI5X6n45j5Q/E=",
-+    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.373/Discord.dmg",
-+    "version": "0.0.373"
-   }
- }
+By default, the package tries to make a data directory in `/var/lib/tdarr`, however this will not work if run under the normal user due to `/var/lib` being owned by root. The server and node will have to be run under either root, or a specially created tdarr user with pre-made tdarr owned `/var/lib/tdarr` directory. However, the `rootDataPath` can be overridden with an environment variable (`rootDataPath=/mnt/location/`).
+
+Given the package is closed source the hashes will need to be manually updated on every update, I've included an updater shell script to automatically find and convert all hashes into sha256.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482166
+base-commit: d2e55892626954a846bcc078f1f463c9429c3828
