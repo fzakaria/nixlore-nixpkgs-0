@@ -1,10 +1,12 @@
-From: "atemp" <atemp@users.noreply.github.com>
+From: "Heinz Deinhart" <heinz@nix.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddnet: 19.6 -> 19.7
-Date: Wed, 21 Jan 2026 23:05:35 +0000
-Message-ID: <482469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddnet: 19.6 -> 19.7
+Date: Wed, 21 Jan 2026 23:05:36 +0000
+Message-ID: <482469.patch.eabdcafa18c9@nixpkgs.nixlore.dev>
+In-Reply-To: <482469@nixpkgs.nixlore.dev>
+References: <482469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469/commits/eabdcafa18c90df4d44cabb406ce5286fe4ff76d
 X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 https://ddnet.org/downloads/#19.7
 https://github.com/ddnet/ddnet/compare/19.6...19.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482469
-base-commit: 69d56595328f38f82839150e3909b37f0ae41e3d
+ pkgs/by-name/dd/ddnet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dd/ddnet/package.nix b/pkgs/by-name/dd/ddnet/package.nix
+index faec95dc4e5d..cd584368a7f8 100644
+--- a/pkgs/by-name/dd/ddnet/package.nix
++++ b/pkgs/by-name/dd/ddnet/package.nix
+@@ -32,13 +32,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "19.6";
++  version = "19.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ddnet";
+     repo = "ddnet";
+     tag = version;
+-    hash = "sha256-U0Yd3Xus0hsBpbXUsEC7EyoMtmsOXZJT4c3cFai918g=";
++    hash = "sha256-HjTkl4KOvQpAlLcUpfn5Ujr4IDfosUY2ueh0ZxE8KAs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
