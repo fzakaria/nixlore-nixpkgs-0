@@ -1,29 +1,29 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] datatype99: init at 1.6.5
-Date: Wed, 21 Jan 2026 20:21:38 +0000
-Message-ID: <482412.patch.67710f3b350a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] interface99: init at 1.0.2
+Date: Wed, 21 Jan 2026 20:21:39 +0000
+Message-ID: <482412.patch.0092d821c74c@nixpkgs.nixlore.dev>
 In-Reply-To: <482412@nixpkgs.nixlore.dev>
 References: <482412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482412/commits/67710f3b350a8f00e288ea4526879c35773534e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482412/commits/0092d821c74c14e73d940b18bd3288150711cb91
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/datatype99/package.nix | 65 ++++++++++++++++++++++++++
- pkgs/by-name/da/datatype99/test.c      | 13 ++++++
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/da/datatype99/package.nix
- create mode 100644 pkgs/by-name/da/datatype99/test.c
+ pkgs/by-name/in/interface99/package.nix | 65 +++++++++++++++++++++++++
+ pkgs/by-name/in/interface99/test.c      | 34 +++++++++++++
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/in/interface99/package.nix
+ create mode 100644 pkgs/by-name/in/interface99/test.c
 
-diff --git a/pkgs/by-name/da/datatype99/package.nix b/pkgs/by-name/da/datatype99/package.nix
+diff --git a/pkgs/by-name/in/interface99/package.nix b/pkgs/by-name/in/interface99/package.nix
 new file mode 100644
-index 000000000000..2b3f9d2d7252
+index 000000000000..67c05e15978a
 --- /dev/null
-+++ b/pkgs/by-name/da/datatype99/package.nix
++++ b/pkgs/by-name/in/interface99/package.nix
 @@ -0,0 +1,65 @@
 +{
 +  fetchFromGitHub,
@@ -35,14 +35,14 @@ index 000000000000..2b3f9d2d7252
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "datatype99";
-+  version = "1.6.5";
++  pname = "interface99";
++  version = "1.0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "hirrolot";
-+    repo = "datatype99";
++    repo = "interface99";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gO59yaz7q4qem9Ij2ia7/x1wwPbVloLlmln8h/YlSkI=";
++    hash = "sha256-TEyInO0k3efBtufUanGOj/3Sejhf8RMXvjYOxB/MSRk=";
 +  };
 +
 +  strictDeps = true;
@@ -55,14 +55,14 @@ index 000000000000..2b3f9d2d7252
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm644 datatype99.h --target-directory="$out"/include
++    install -Dm644 interface99.h --target-directory="$out"/include
 +
 +    runHook postInstall
 +  '';
 +
 +  passthru = {
 +    tests.compile =
-+      runCommandCC "datatype99-compile-test"
++      runCommandCC "interface99-compile-test"
 +        {
 +          strictDeps = true;
 +          buildInputs = [ finalAttrs.finalPackage ];
@@ -77,35 +77,56 @@ index 000000000000..2b3f9d2d7252
 +  };
 +
 +  meta = {
-+    description = "Algebraic data types (ADT) for C99";
++    description = "Full-featured interfaces for C99";
 +    longDescription = ''
-+      Safe, intuitive ADT with exhaustive pattern matching and
-+      compile-time introspection facilities.  No external tools
-+      required, pure C99.
++      Full-featured interfaces inspired by Rust and Golang.  Multiple
++      inheritance, superinterfaces, and default implementations
++      supported.  No external tools required, pure C99.
 +    '';
-+    homepage = "https://github.com/hirrolot/datatype99";
-+    changelog = "https://github.com/hirrolot/datatype99/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    homepage = "https://github.com/hirrolot/interface99";
++    changelog = "https://github.com/hirrolot/interface99/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yiyu ];
 +    platforms = lib.platforms.all;
 +  };
 +})
-diff --git a/pkgs/by-name/da/datatype99/test.c b/pkgs/by-name/da/datatype99/test.c
+diff --git a/pkgs/by-name/in/interface99/test.c b/pkgs/by-name/in/interface99/test.c
 new file mode 100644
-index 000000000000..eec338c03f22
+index 000000000000..25301a5d0888
 --- /dev/null
-+++ b/pkgs/by-name/da/datatype99/test.c
-@@ -0,0 +1,13 @@
-+#include <datatype99.h>
++++ b/pkgs/by-name/in/interface99/test.c
+@@ -0,0 +1,34 @@
++#include <interface99.h>
 +
-+datatype(Number, (NumberValue, int));
++#define Shape_IFACE					\
++	vfunc(int, perim, const VSelf)			\
++	vfunc(void, scale, VSelf, int factor)
++
++interface(Shape);
++
++typedef struct {
++	int a;
++	int b;
++} Rectangle;
++
++int Rectangle_perim(const VSelf)
++{
++	VSELF(const Rectangle);
++	return (self->a + self->b) * 2;
++}
++
++void Rectangle_scale(VSelf, int factor)
++{
++	VSELF(Rectangle);
++	self->a *= factor;
++	self->b *= factor;
++}
++
++impl(Shape, Rectangle);
 +
 +int main(void)
 +{
-+	Number number = NumberValue(42);
-+	match(number) {
-+		of(NumberValue, value)
-+			return *value != 42;
-+	}
-+	return 1;
++	Shape shape = DYN_LIT(Rectangle, Shape, { 5, 7 });
++	VCALL(shape, scale, 2);
++	return VCALL(shape, perim) != 48;
 +}
