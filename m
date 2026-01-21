@@ -1,26 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: mark as broken; disable failing test
-Date: Wed, 21 Jan 2026 17:04:07 +0000
-Message-ID: <482294.rc2713517366@nixpkgs.nixlore.dev>
-In-Reply-To: <482294.patch.4038c0b331a3@nixpkgs.nixlore.dev>
-References: <482294@nixpkgs.nixlore.dev> <482294.patch.4038c0b331a3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_opentofu_1.11.3_=E2=86=92_1.11.4?=
+Date: Wed, 21 Jan 2026 17:05:34 +0000
+Message-ID: <482351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482294#discussion_r2713517366
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482351
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-> @@ -57,6 +58,10 @@ buildPythonPackage rec {
->    ]
->    ++ lib.concatAttrValues optional-dependencies;
->  
-> +  disabledTestPaths = lib.optionals (pythonAtLeast "3.14") [
-> +    "bimmer_connected/tests/test_cli.py"
-> +  ];
+### Nixpkgs version
 
-```suggestion
-```
-No need for that since we're marking it broken anyway.
+- Unstable (26.05)
+
+### Package name
+
+opentofu
+
+### Upstream version
+
+1.11.4
+
+### Nixpkgs version
+
+1.11.3
+
+### Changelog
+
+https://github.com/opentofu/opentofu/releases/tag/v1.11.4
+
+### Additional context
+
+Upstream posted security advisories and breaking changes in release notes
+
+### Notify maintainers
+
+@NickCao @zowoq
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482351
