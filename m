@@ -1,15 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ggirol-rc" <ggirol-rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pdfding: init
-Date: Wed, 21 Jan 2026 09:58:59 +0000
-Message-ID: <481927.r3685919953@nixpkgs.nixlore.dev>
-In-Reply-To: <481927@nixpkgs.nixlore.dev>
-References: <481927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap once per output instead of only the first output
+Date: Wed, 21 Jan 2026 10:49:13 +0000
+Message-ID: <481986.rc2712013362@nixpkgs.nixlore.dev>
+In-Reply-To: <481986.rc2709036399@nixpkgs.nixlore.dev>
+References: <481986@nixpkgs.nixlore.dev> <481986.rc2709036399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#pullrequestreview-3685919953
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481986#discussion_r2712013362
+X-GitHub-Login: ggirol-rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only reviewed the package so far which already looks pretty good. Most of these comments are about making this more robust.
+> diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+> @@ -72,12 +74,16 @@ wrapQtAppsHook() {
+> [...]
+>  
+> -    # guard against running multiple times (e.g. due to propagation)
+> -    [ -z "$wrapQtAppsHookHasRun" ] || return 0
+> -    wrapQtAppsHookHasRun=1
+> +    local doneOutput
+> +    for doneOutput in "${qtWrapperDoneForOuputs[@]}"; do
+> +      if [ "$doneOutput" = "$prefix" ]; then
+> +        return 0
+
+changed, thanks
