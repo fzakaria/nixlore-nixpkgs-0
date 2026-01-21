@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 6.2.0 -> 7.0.0
-Date: Wed, 21 Jan 2026 13:29:50 +0000
-Message-ID: <473914.c3778147074@nixpkgs.nixlore.dev>
-In-Reply-To: <473914@nixpkgs.nixlore.dev>
-References: <473914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: select RUST_FW_LOADER_ABSTRACTIONS only with Rust
+Date: Wed, 21 Jan 2026 15:13:15 +0000
+Message-ID: <473712.c3778699138@nixpkgs.nixlore.dev>
+In-Reply-To: <473712@nixpkgs.nixlore.dev>
+References: <473712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473914#issuecomment-3778147074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473712#issuecomment-3778699138
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-473914-to-release-25.11 origin/release-25.11
-cd .worktree/backport-473914-to-release-25.11
-git switch --create backport-473914-to-release-25.11
-git cherry-pick -x f9d311b5073dd5df654325dd5a5125580a3b781b
-```
+Successfully created backport PR for `release-25.11`:
+- #482312
