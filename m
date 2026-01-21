@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] credhub-cli: 2.9.52 -> 2.9.53
-Date: Wed, 21 Jan 2026 01:09:37 +0000
-Message-ID: <482145.patch.1aefcf3be4ca@nixpkgs.nixlore.dev>
-In-Reply-To: <482145@nixpkgs.nixlore.dev>
-References: <482145@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: switch fails in emergency mode or nixos-enter chroot
+Date: Wed, 21 Jan 2026 01:15:54 +0000
+Message-ID: <482080.c3775672748@nixpkgs.nixlore.dev>
+In-Reply-To: <482080@nixpkgs.nixlore.dev>
+References: <482080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482145/commits/1aefcf3be4ca408651d14b1e4539996fd42ce985
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482080#issuecomment-3775672748
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/credhub-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I guess this makes sense, since there isn't a complete system up and running, namely no systemd. The only action that really makes sense here is `switch-to-configuration boot` (or wrapped with `nixos-rebuild boot`), which is what is done by `nixos-install` [here](https://github.com/nixos/nixpkgs/blob/b2d066208c069aee9433e7b6f39fd2f130e80be3/pkgs/by-name/ni/nixos-install/nixos-install.sh#L259).
 
-diff --git a/pkgs/by-name/cr/credhub-cli/package.nix b/pkgs/by-name/cr/credhub-cli/package.nix
-index e5e437b6069b..33bbe003bb13 100644
---- a/pkgs/by-name/cr/credhub-cli/package.nix
-+++ b/pkgs/by-name/cr/credhub-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "credhub-cli";
--  version = "2.9.52";
-+  version = "2.9.53";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry-incubator";
-     repo = "credhub-cli";
-     rev = version;
--    sha256 = "sha256-qTRRk7n8f5tC/uiBJgbZpd+tsoOPK5qTgZnqfwi5YlA=";
-+    sha256 = "sha256-MbRk0O1WGzr7YLHSub9hLYDvJJacUcCXyg29AOqssxE=";
-   };
- 
-   # these tests require network access that we're not going to give them
+As for the UX, we could detect if there is no dbus system socket to connect to, and present to the user what _might_ be the issue, something like "No system D-Bus instance available, are you running from nixos-enter/chroot?", then tell them to use `boot` instead of the action they chose. How does that sound?
