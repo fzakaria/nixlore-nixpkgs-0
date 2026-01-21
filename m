@@ -1,55 +1,52 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/49] ocamlPackages.bigstringaf: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:08 +0000
-Message-ID: <482440.patch.278438e1d822@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/49] ocamlPackages.bindlib: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:09 +0000
+Message-ID: <482440.patch.1e2480abbc69@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/278438e1d8227d28132fb245a225de64a7420717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/1e2480abbc69a1d5cc976427ff2d4d5c40c60451
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/bigstringaf/default.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/bindlib/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-index 1de4d8312dfb..fd2fd76ff304 100644
---- a/pkgs/development/ocaml-modules/bigstringaf/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-@@ -7,7 +7,7 @@
-   dune-configurator,
+diff --git a/pkgs/development/ocaml-modules/bindlib/default.nix b/pkgs/development/ocaml-modules/bindlib/default.nix
+index 5adbc9e31070..bf0efa0ae9a9 100644
+--- a/pkgs/development/ocaml-modules/bindlib/default.nix
++++ b/pkgs/development/ocaml-modules/bindlib/default.nix
+@@ -6,7 +6,7 @@
+   timed,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "bigstringaf";
-   version = "0.10.0";
+   pname = "bindlib";
+   version = "6.0.0";
  
-@@ -15,8 +15,8 @@ buildDunePackage rec {
+@@ -14,8 +14,8 @@ buildDunePackage rec {
  
    src = fetchFromGitHub {
-     owner = "inhabitedtype";
--    repo = pname;
--    tag = version;
-+    repo = "bigstringaf";
-+    tag = finalAttrs.version;
-     hash = "sha256-p1hdB3ArOd2UX7S6YvXCFbYjEiXdMDmBaC/lFQgua7Q=";
+     owner = "rlepigre";
+-    repo = "ocaml-${pname}";
+-    rev = version;
++    repo = "ocaml-bindlib";
++    rev = finalAttrs.version;
+     hash = "sha256-058yMbz9ExvgNG/kY9tPk70XSeVRSSKVg4n4F4fmPu4=";
    };
  
-@@ -39,9 +39,9 @@ buildDunePackage rec {
- 
-       So here they are. Go crazy.
-     '';
--    changelog = "https://github.com/inhabitedtype/bigstringaf/releases/tag/${version}";
-+    changelog = "https://github.com/inhabitedtype/bigstringaf/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.vbgl ];
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
+@@ -29,7 +29,7 @@ buildDunePackage rec {
+     homepage = "https://rlepigre.github.io/ocaml-bindlib";
+     description = "Efficient binder representation in Ocaml";
+     license = lib.licenses.gpl3;
+-    changelog = "https://github.com/rlepigre/ocaml-bindlib/raw/${version}/CHANGELOG.md";
++    changelog = "https://github.com/rlepigre/ocaml-bindlib/raw/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ bcdarwin ];
    };
 -}
 +})
