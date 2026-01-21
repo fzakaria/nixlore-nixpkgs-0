@@ -1,21 +1,23 @@
-From: "lewisflude" <lewisflude@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Wed, 21 Jan 2026 21:11:59 +0000
-Message-ID: <473267.c3781189299@nixpkgs.nixlore.dev>
-In-Reply-To: <473267@nixpkgs.nixlore.dev>
-References: <473267@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 21:58:51 +0000
+Message-ID: <473267.rc2714504313@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2712568990@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2712568990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#issuecomment-3781189299
-X-GitHub-Login: lewisflude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2714504313
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also please de-capitalise the first word in the title.
-> 
-> No, this passes the current commit message checks, https://github.com/NixOS/nixpkgs/actions/runs/21031899896/job/60469805667?pr=473267#step:3:18 additionally https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions and linked documents do not mention such a requirement.
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -60,6 +60,8 @@
+>    # https://gitlab.freedesktop.org/monado/monado/-/blob/master/doc/targets.md#xrt_feature_service-disabled
+>    serviceSupport ? true,
+>    tracingSupport ? false,
+> +  # Only build client libraries eg, for 32 bit games/applications on a 64 bit host
+> +  clientLibOnly ? false,
 
-Not sure if relevant, but as someone interested in pretty strict linting/checks I came across this thread:  https://github.com/conventional-commits/conventionalcommits.org/issues/24
-
-Thanks for the work done in this PR, looking forward to it going in.
+I don't mean to toggle the default, I mean to flip the way the arg works; that the arg's semantic is to enable binaries etc. (enabled by default) and you'd set it to false to only have client libs.
