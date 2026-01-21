@@ -1,15 +1,17 @@
-From: "ptarjan" <ptarjan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] watchman: 2025.10.13.00 -> 2026.01.19.00
-Date: Wed, 21 Jan 2026 21:11:58 +0000
-Message-ID: <481833.c3781189230@nixpkgs.nixlore.dev>
-In-Reply-To: <481833@nixpkgs.nixlore.dev>
-References: <481833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rasm: 3.0.5 -> 3.0.6
+Date: Wed, 21 Jan 2026 21:39:36 +0000
+Message-ID: <482044.r3689522347@nixpkgs.nixlore.dev>
+In-Reply-To: <482044@nixpkgs.nixlore.dev>
+References: <482044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833#issuecomment-3781189230
-X-GitHub-Login: ptarjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482044#pullrequestreview-3689522347
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy is there anything else on my end to do here?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
