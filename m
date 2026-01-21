@@ -1,45 +1,42 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/49] ocamlPackages.bjack: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:17 +0000
-Message-ID: <482440.patch.3fa6d0621ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/49] ocamlPackages.bls12-381-signature: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:18 +0000
+Message-ID: <482440.patch.e5945f528464@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/3fa6d0621ffdc6346df055dd728e270e1411694a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/e5945f528464479043aa0381f326dfbed053216f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/bjack/default.nix | 6 +++---
+ .../ocaml-modules/bls12-381-signature/default.nix           | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bjack/default.nix b/pkgs/development/ocaml-modules/bjack/default.nix
-index 58a3a9dc1989..0e489d760693 100644
---- a/pkgs/development/ocaml-modules/bjack/default.nix
-+++ b/pkgs/development/ocaml-modules/bjack/default.nix
-@@ -7,14 +7,14 @@
-   libjack2,
+diff --git a/pkgs/development/ocaml-modules/bls12-381-signature/default.nix b/pkgs/development/ocaml-modules/bls12-381-signature/default.nix
+index cfb03c5e6d0b..1ba61c1c35a5 100644
+--- a/pkgs/development/ocaml-modules/bls12-381-signature/default.nix
++++ b/pkgs/development/ocaml-modules/bls12-381-signature/default.nix
+@@ -8,11 +8,11 @@
+   integers_stubs_js,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "bjack";
-   version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-bjack";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-jIxxqBVWphWYyLh+24rTxk4WWfPPdGCvNdevFJEKw70=";
+   pname = "bls12-381-signature";
+   version = "1.0.0";
+   src = fetchzip {
+-    url = "https://gitlab.com/nomadic-labs/cryptography/ocaml-${pname}/-/archive/${version}/ocaml-bls12-381-signature-${version}.tar.bz2";
++    url = "https://gitlab.com/nomadic-labs/cryptography/ocaml-bls12-381-signature/-/archive/${finalAttrs.version}/ocaml-bls12-381-signature-${finalAttrs.version}.tar.bz2";
+     sha256 = "sha256-KaUpAT+BWxmUP5obi4loR9vVUeQmz3p3zG3CBolUuL4=";
    };
  
-@@ -30,4 +30,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21Only;
-     maintainers = with lib.maintainers; [ dandellion ];
+@@ -36,4 +36,4 @@ buildDunePackage rec {
+     homepage = "https://gitlab.com/nomadic-labs/cryptography/ocaml-bls12-381-signature";
+     maintainers = [ lib.maintainers.ulrikstrid ];
    };
 -}
 +})
