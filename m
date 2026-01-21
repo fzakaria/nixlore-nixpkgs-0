@@ -1,38 +1,28 @@
-From: "Hugh Mandalidis" <mandalidis.hugh@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adriconf: remove unused pcre dependency
-Date: Wed, 21 Jan 2026 09:54:18 +0000
-Message-ID: <482226.patch.7ddb319f6e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <482226@nixpkgs.nixlore.dev>
-References: <482226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 2.11.0 -> 2.12.0
+Date: Wed, 21 Jan 2026 09:56:46 +0000
+Message-ID: <482065.c3777180329@nixpkgs.nixlore.dev>
+In-Reply-To: <482065@nixpkgs.nixlore.dev>
+References: <482065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482226/commits/7ddb319f6e8a3ba126f39f8541edf7192c06cb6f
-X-GitHub-Login: ThanePatrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482065#issuecomment-3777180329
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adriconf/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ad/adriconf/package.nix b/pkgs/by-name/ad/adriconf/package.nix
-index 9577c178a2b9..008014731f02 100644
---- a/pkgs/by-name/ad/adriconf/package.nix
-+++ b/pkgs/by-name/ad/adriconf/package.nix
-@@ -9,7 +9,6 @@
-   libdrm,
-   libGL,
-   atkmm,
--  pcre,
-   gtkmm4,
-   pugixml,
-   libgbm,
-@@ -44,7 +43,6 @@ stdenv.mkDerivation rec {
-     libdrm
-     libGL
-     atkmm
--    pcre
-     gtkmm4
-     pugixml
-     libgbm
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
