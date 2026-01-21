@@ -1,61 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] napari: 0.6.4 -> 0.6.6
-Date: Wed, 21 Jan 2026 23:57:26 +0000
-Message-ID: <482475.c3781717894@nixpkgs.nixlore.dev>
-In-Reply-To: <482475@nixpkgs.nixlore.dev>
-References: <482475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.triton-bin: 3.5.1 -> 3.6.0; python3Packages.torch-bin: 2.9.1 -> 2.10.0
+Date: Wed, 21 Jan 2026 23:58:03 +0000
+Message-ID: <482451.rc2714770085@nixpkgs.nixlore.dev>
+In-Reply-To: <482451.rc2714748850@nixpkgs.nixlore.dev>
+References: <482451@nixpkgs.nixlore.dev> <482451.rc2714748850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482475#issuecomment-3781717894
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482451#discussion_r2714770085
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/torchvision/prefetch.sh b/pkgs/development/python-modules/torchvision/prefetch.sh
+> @@ -20,11 +20,11 @@ url_and_key_list=(
+> [...]
+>    "aarch64-darwin-313 $darwin_bucket/torchvision-${version}-cp313-cp313-macosx_12_0_arm64.whl torchvision-${version}-cp313-cp313-macosx_12_0_arm64.whl"
+>    "aarch64-darwin-314 $darwin_bucket/torchvision-${version}-cp314-cp314-macosx_11_0_arm64.whl torchvision-${version}-cp314-cp314-macosx_11_0_arm64.whl"
+> -  "aarch64-linux-310 $darwin_bucket/torchvision-${version}-cp310-cp310-manylinux_2_28_aarch64.whl torchvision-${version}-cp310-cp310-linux_aarch64.whl"
+> -  "aarch64-linux-311 $darwin_bucket/torchvision-${version}-cp311-cp311-manylinux_2_28_aarch64.whl torchvision-${version}-cp311-cp311-linux_aarch64.whl"
+> -  "aarch64-linux-312 $darwin_bucket/torchvision-${version}-cp312-cp312-manylinux_2_28_aarch64.whl torchvision-${version}-cp312-cp312-linux_aarch64.whl"
+> -  "aarch64-linux-313 $darwin_bucket/torchvision-${version}-cp313-cp313-manylinux_2_28_aarch64.whl torchvision-${version}-cp313-cp313-linux_aarch64.whl"
+> -  "aarch64-linux-314 $darwin_bucket/torchvision-${version}-cp314-cp314-manylinux_2_28_aarch64.whl torchvision-${version}-cp314-cp314-linux_aarch64.whl"
+> +  "aarch64-linux-310 $darwin_bucket/torchvision-${version}%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl torchvision-${version}-cp310-cp310-linux_aarch64.whl"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482475`
-Commit: `080f5b5261df200fcbeb6fdc9d148fd720f0707d`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- napari
-- napari.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pytest-pretty
-- python313Packages.pytest-pretty.dist
-- python314Packages.pytest-pretty
-- python314Packages.pytest-pretty.dist
-
----
-
-Error logs: `x86_64-linux`
-
-napari
-<pre>0.52s call     src/napari/layers/labels/_tests/test_labels.py::test_undo_redo[16-fill-100-True-3]
-                              Summary of Failures
-┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃               ┃               ┃  Function     ┃              ┃               ┃
-┃  File         ┃  Function     ┃  Line         ┃  Error Line  ┃  Error        ┃
-┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│  src/napari…  │  test_prope…  │  83           │  95          │  AttributeE…  │
-│  src/napari…  │  test_prope…  │  83           │  95          │  AttributeE…  │
-│  src/napari…  │  test_data_…  │  187          │  199         │  AttributeE…  │
-│  src/napari…  │  test_text_…  │  301          │  320         │  AttributeE…  │
-│  src/napari…  │  test_text_…  │  301          │  320         │  AttributeE…  │
-└───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 5 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-Results (79.37s):
-         5 failed
-      1918 passed
-        89 skipped
-        20 deselected
-         1 xfailed
-         4 warnings</pre>
+This is indeed a poor choice. I renamed it to `cpu_bucket`.
