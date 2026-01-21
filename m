@@ -1,32 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tuwunel: set systemd service type to notify
-Date: Wed, 21 Jan 2026 17:28:17 +0000
-Message-ID: <482347.c3779917835@nixpkgs.nixlore.dev>
-In-Reply-To: <482347@nixpkgs.nixlore.dev>
-References: <482347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exiv2: 0.17.5 -> 0.18.0
+Date: Wed, 21 Jan 2026 17:32:13 +0000
+Message-ID: <482094.r3688519563@nixpkgs.nixlore.dev>
+In-Reply-To: <482094@nixpkgs.nixlore.dev>
+References: <482094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482347#issuecomment-3779917835
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482094#pullrequestreview-3688519563
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+If the tests are already fixed upstream, you might wanna consider bumping to an unstable commit instead.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482347 --additional-package nixosTests.matrix-tuwunel`
-Commit: `ac2a607d711c840b83e22b4e5db00e475444f267`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.matrix-tuwunel
+Also, pytest is compatible with unittest, so in most cases you can just use `pytestCheckHook` and `disabledTests` etc. should work just fine.
