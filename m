@@ -1,15 +1,27 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: fixes the onset detection when started from the desktop
-Date: Wed, 21 Jan 2026 14:55:25 +0000
-Message-ID: <482022.c3778559477@nixpkgs.nixlore.dev>
-In-Reply-To: <482022@nixpkgs.nixlore.dev>
-References: <482022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pdfding: init
+Date: Wed, 21 Jan 2026 14:59:58 +0000
+Message-ID: <481927.rc2712959895@nixpkgs.nixlore.dev>
+In-Reply-To: <481927.rc2711717624@nixpkgs.nixlore.dev>
+References: <481927@nixpkgs.nixlore.dev> <481927.rc2711717624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482022#issuecomment-3778559477
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2712959895
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out my eyes were being too hopeful. I was looking at quite a rhythmic sample whose beats fell onto a grid - the offset detection is still broken after the new `~/.BitwigStudio`.
+> diff --git a/pkgs/by-name/pd/pdfding/update.sh b/pkgs/by-name/pd/pdfding/update.sh
+> @@ -0,0 +1,63 @@
+> [...]
+> +# get relative path from /nix/store to the script
+> +if [[ "$0" == /nix/store/* ]]; then
+> +  # get the path after the hash "pkgs/by-name/pdfding"
+> +  SCRIPT_PATH="${0#/nix/store/*/}"
+> +  PACKAGE_DIR="$ROOT_DIR/$(dirname "$SCRIPT_PATH")"
+> +else
+> +  PACKAGE_DIR="$(realpath "$(dirname "$0")")"
+> +fi
+
+I forget why I had to do it, should've left better comments like when that `if` case happens.
