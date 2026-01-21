@@ -1,50 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.google-cloud-vision: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 08:51:18 +0000
-Message-ID: <482217.patch.ed8484865ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <482217@nixpkgs.nixlore.dev>
-References: <482217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.1.33 -> 3.1.34
+Date: Wed, 21 Jan 2026 08:52:35 +0000
+Message-ID: <482188.c3776893600@nixpkgs.nixlore.dev>
+In-Reply-To: <482188@nixpkgs.nixlore.dev>
+References: <482188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482217/commits/ed8484865ed52e6f1cc607abf1d42c8b0f2b479f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482188#issuecomment-3776893600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-vision/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
-index a68e1229c623..5995ad811867 100644
---- a/pkgs/development/python-modules/google-cloud-vision/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
-@@ -11,14 +11,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-vision";
-   version = "3.12.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_vision";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-MACaIsl5s7D1LBBYprYbsZo+qPJoYRRm/L8wm3T/RzQ=";
-   };
- 
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Cloud Vision API API client library";
-     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-vision";
--    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-vision-v${version}/packages/google-cloud-vision/CHANGELOG.md";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-vision-v${finalAttrs.version}/packages/google-cloud-vision/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482188`
+Commit: `ee0b5f83939a8e3d076c3cb6e584f38cf16435ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+- python314Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python.dist
