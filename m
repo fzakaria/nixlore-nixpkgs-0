@@ -1,21 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool: 0.4.5 -> 0.5.0
-Date: Wed, 21 Jan 2026 16:10:31 +0000
-Message-ID: <482298.r3688088725@nixpkgs.nixlore.dev>
-In-Reply-To: <482298@nixpkgs.nixlore.dev>
-References: <482298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luanti: 5.14.0 -> 5.15.0
+Date: Wed, 21 Jan 2026 16:11:17 +0000
+Message-ID: <482073.r3688092949@nixpkgs.nixlore.dev>
+In-Reply-To: <482073@nixpkgs.nixlore.dev>
+References: <482073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482298#pullrequestreview-3688088725
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482073#pullrequestreview-3688092949
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on NixOS with Framework Laptop 16 AMD Ryzen AI 300 CPU.
+Tested on aarch64-linux and diff LGTM.
 
-I'd also like to add the new nvidia dependency, but let's do it in another PR.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
