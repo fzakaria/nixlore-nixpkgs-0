@@ -1,24 +1,18 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickemu: 4.9.7 -> 4.9.7-unstable-2025-12-10
-Date: Wed, 21 Jan 2026 16:51:47 +0000
-Message-ID: <470750.rc2713463784@nixpkgs.nixlore.dev>
-In-Reply-To: <470750.rc2713375702@nixpkgs.nixlore.dev>
-References: <470750@nixpkgs.nixlore.dev> <470750.rc2713375702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keyutils: use debian source as github source has disappeared
+Date: Wed, 21 Jan 2026 21:26:11 +0000
+Message-ID: <470874.c3781240420@nixpkgs.nixlore.dev>
+In-Reply-To: <470874@nixpkgs.nixlore.dev>
+References: <470874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470750#discussion_r2713463784
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470874#issuecomment-3781240420
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-> @@ -83,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
->        -e 's/Icon=.*qemu.svg/Icon=qemu/' \
->        -e 's,\[ -x "\$(command -v smbd)" \],true,' \
->        quickemu
-> +
-> +    # Patch version to match package version
-> +    sed -i "s|readonly VERSION=\"4.9.8\"|readonly VERSION=\"${finalAttrs.version}\"|" quickemu
-
-Like so?
+Hi @dthelegend I dont see a reason to keep this package:
+- source was archived in 2022, then deleted
+- has no maintainer (upstream and on nixpkgs)
+- no packages seems to depend on it
