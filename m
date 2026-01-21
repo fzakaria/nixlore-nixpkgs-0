@@ -1,93 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spacy-loggers: cleanup, fix on python>=3.14
-Date: Wed, 21 Jan 2026 00:06:38 +0000
-Message-ID: <482129.patch.1deb6118f231@nixpkgs.nixlore.dev>
-In-Reply-To: <482129@nixpkgs.nixlore.dev>
-References: <482129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron-source: updates, use yarn-berry; electron-{bin,chromedriver}: updates
+Date: Wed, 21 Jan 2026 00:09:25 +0000
+Message-ID: <482072.rc2710498909@nixpkgs.nixlore.dev>
+In-Reply-To: <482072.rc2710415511@nixpkgs.nixlore.dev>
+References: <482072@nixpkgs.nixlore.dev> <482072.rc2710415511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482129/commits/1deb6118f231e1c0f532986c3ea291daa5724014
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482072#discussion_r2710498909
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spacy-loggers/default.nix  | 43 +++++++++++++++----
- 1 file changed, 35 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+> @@ -2665,15 +2665,15 @@
+> [...]
+> +            "version": "142.0.7444.235"
+>          },
+>          "chromium_npm_hash": "sha256-i1eQ4YlrWSgY522OlFtGDDPmxE2zd1hDM03AzR8RafE=",
+>          "deps": {
+>              "src": {
+>                  "args": {
+> -                    "hash": "sha256-nRZWCvoGYS4gxoJidkKGqTMGUuFfXfhIrHc3j/xRlaI=",
+> +                    "hash": "sha256-yE3ykPVRfqftDopLF4bW4GoMfNq/Kf8ekMluK1Fi4ek=",
 
-diff --git a/pkgs/development/python-modules/spacy-loggers/default.nix b/pkgs/development/python-modules/spacy-loggers/default.nix
-index b111a608cbcd..6d26d06df22f 100644
---- a/pkgs/development/python-modules/spacy-loggers/default.nix
-+++ b/pkgs/development/python-modules/spacy-loggers/default.nix
-@@ -1,35 +1,62 @@
- {
-   lib,
--  fetchPypi,
-+  fetchFromGitHub,
-   buildPythonPackage,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   wandb,
-   wasabi,
-+
-+  # tests
-+  pytestCheckHook,
-+  spacy,
-+  spacy-loggers,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "spacy-loggers";
-   version = "1.0.5";
--  format = "setuptools";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-1gsL2/kVpg5RbMLmU7rv+Ubwz8RhtFLRGk1UWMb+XyQ=";
-+  src = fetchFromGitHub {
-+    owner = "explosion";
-+    repo = "spacy-loggers";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Kl8FSs+sbIF2Ml5AJhP5aY7lWnDLqUr7QBAq+63SW5Q=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     wandb
-     wasabi
-   ];
- 
-   pythonImportsCheck = [ "spacy_loggers" ];
- 
-+  nativeCheckInputs = [
-+    spacy
-+    pytestCheckHook
-+  ];
-   # skipping the checks, because it requires a cycle dependency to spacy as well.
-   doCheck = false;
- 
-+  passthru = {
-+    tests.pytest = spacy-loggers.overridePythonAttrs {
-+      doCheck = true;
-+    };
-+  };
-+
-   meta = {
-     description = "Logging utilities for spaCy";
-     homepage = "https://github.com/explosion/spacy-loggers";
-+    changelog = "https://github.com/explosion/spacy-loggers/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ stunkymonkey ];
-   };
--}
-+})
+Indeed, clearing my cache, I got `sha256-G26FBs7fMhmuMiaE5ox2JKI9lfv7BbSMh9UMafhsAhE=` too
+but the update script comes up with a different hash somehow.
+
+Just for reference: the FOD that's failing is `electron_39.unwrapped.gclientDeps.src.path`
