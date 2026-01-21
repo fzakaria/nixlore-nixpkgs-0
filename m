@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lammps-mpi: 22Jul2025_update2 -> 22Jul2025_update3
-Date: Wed, 21 Jan 2026 09:56:48 +0000
-Message-ID: <482161.c3777180551@nixpkgs.nixlore.dev>
-In-Reply-To: <482161@nixpkgs.nixlore.dev>
-References: <482161@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_fastfetch_2.57.1_=E2=86=92_2.58.0?=
+Date: Wed, 21 Jan 2026 09:56:52 +0000
+Message-ID: <482210.c3777181144@nixpkgs.nixlore.dev>
+In-Reply-To: <482210@nixpkgs.nixlore.dev>
+References: <482210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482161#issuecomment-3777180551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482210#issuecomment-3777181144
+X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: doronbehar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: doronbehar is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I think the bot will get to it eventually https://nixpkgs-update-logs.nix-community.org/~supervisor/queue.html
