@@ -1,42 +1,161 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 12.5.4 -> 12.5.6
-Date: Wed, 21 Jan 2026 17:48:43 +0000
-Message-ID: <482366.patch.5b5ffd1b209f@nixpkgs.nixlore.dev>
-In-Reply-To: <482366@nixpkgs.nixlore.dev>
-References: <482366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{y-py,ypy-websocket}: drop
+Date: Wed, 21 Jan 2026 17:49:05 +0000
+Message-ID: <482346.c3780082611@nixpkgs.nixlore.dev>
+In-Reply-To: <482346@nixpkgs.nixlore.dev>
+References: <482346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482366/commits/5b5ffd1b209f55294ee6ecabb5b6d37f8e2f0d6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482346#issuecomment-3780082611
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#482346](https://github.com/NixOS/nixpkgs/pull/482346)
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index b399bd1486f1..a457b8c8356a 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "12.5.4";
-+  version = "12.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-asHHNHUBt4EO/vLQdc5JyffgUqgOeJSXSG+b5bL0IQk=";
-+    hash = "sha256-F2/LMJwLzLz7YuJPq2J6ypgtY9ps5ExiHX6UGvtKh3E=";
-   };
- 
--  vendorHash = "sha256-ypZLrCNNh/QUa5cvA6zuh3b/eyE0YMH0Diiet7cDveI=";
-+  vendorHash = "sha256-YqDdlspt9hGMzSoC41pMZLucP/luv6Fo2VGQ7pPa5pk=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 482346`
+Commit: [`09f253e365fb8f5edf96a255701a2db878aeb6c5`](https://github.com/NixOS/nixpkgs/commit/09f253e365fb8f5edf96a255701a2db878aeb6c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09f253e365fb8f5edf96a255701a2db878aeb6c5..pull/482346/head))
+Merge: [`7a9477f665f2b1a1dd00c3a564e9dba3434027b8`](https://github.com/NixOS/nixpkgs/commit/7a9477f665f2b1a1dd00c3a564e9dba3434027b8)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/21218203743
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 26 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+
+  :white_check_mark: 24 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 26 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
