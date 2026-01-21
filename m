@@ -1,75 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.aiomisc: 17.9.9 -> 17.10.3
-Date: Wed, 21 Jan 2026 09:52:22 +0000
-Message-ID: <482224.c3777160900@nixpkgs.nixlore.dev>
-In-Reply-To: <482224@nixpkgs.nixlore.dev>
-References: <482224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adriconf: remove unused pcre dependency
+Date: Wed, 21 Jan 2026 09:54:17 +0000
+Message-ID: <482226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482224#issuecomment-3777160900
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482226
+X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Per issue #356387 we would like to remove pcre from nixpkgs. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
+Removed pcre from build inputs. It was not used. Built the package and ran it to test.
 
-Command: `nixpkgs-review pr 482224`
-Commit: `f1a1441fc93293755aeff8488767ec4d12055a0d`
+- Built on platform:
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 49 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.aio-pika
-- python313Packages.aio-pika.dist
-- python313Packages.aiofile
-- python313Packages.aiofile.dist
-- python313Packages.aiomisc
-- python313Packages.aiomisc-pytest
-- python313Packages.aiomisc-pytest.dist
-- python313Packages.aiomisc.dist
-- python313Packages.aiormq
-- python313Packages.aiormq.dist
-- python313Packages.caio
-- python313Packages.caio.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.niquests
-- python313Packages.niquests.dist
-- python313Packages.nonbloat-db
-- python313Packages.nonbloat-db.dist
-- python313Packages.py-key-value-aio
-- python313Packages.py-key-value-aio.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.urllib3-future
-- python313Packages.urllib3-future.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
-- python314Packages.aio-pika
-- python314Packages.aio-pika.dist
-- python314Packages.aiofile
-- python314Packages.aiofile.dist
-- python314Packages.aiomisc
-- python314Packages.aiomisc-pytest
-- python314Packages.aiomisc-pytest.dist
-- python314Packages.aiomisc.dist
-- python314Packages.aiormq
-- python314Packages.aiormq.dist
-- python314Packages.caio
-- python314Packages.caio.dist
-- python314Packages.niquests
-- python314Packages.niquests.dist
-- python314Packages.nonbloat-db
-- python314Packages.nonbloat-db.dist
-- python314Packages.urllib3-future
-- python314Packages.urllib3-future.dist
-- tests.home-assistant-component-tests.velbus
+GitHub: https://github.com/NixOS/nixpkgs/pull/482226
+base-commit: 2a4d49b5df8f812e5c2c327ccd1bafa0209a1b32
