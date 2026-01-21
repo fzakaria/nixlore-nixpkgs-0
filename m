@@ -1,20 +1,19 @@
-From: "BachErik" <BachErik@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains-toolbox: fix desktop entry, so other programs can open jetbrains-toolbox
-Date: Wed, 21 Jan 2026 16:04:47 +0000
-Message-ID: <453271.c3779192805@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 17:09:15 +0000
+Message-ID: <453271.c3779772303@nixpkgs.nixlore.dev>
 In-Reply-To: <453271@nixpkgs.nixlore.dev>
 References: <453271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453271#issuecomment-3779192805
-X-GitHub-Login: BachErik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453271#issuecomment-3779772303
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ners
-I tried `copyDesktopItems`, but with `buildFHSEnv` it doesn’t behave like in a normal `stdenv.mkDerivation` setup - in my builds, `desktopItems`/`copyDesktopItems` didn’t populate `$out/share/applications`.
+@BachErik thanks for the explanation.
 
-To keep this PR focused on enabling the `jetbrains:` URL handler, I switched to generating the entry via `makeDesktopItem` and installing the resulting `.desktop` explicitly in `extraInstallCommands`. That keeps `MimeType=x-scheme-handler/jetbrains` and `Exec=jetbrains-toolbox %U` under Nix control and avoids shipping the upstream desktop file.
+It would be great if you could contribute a fix or at least open an issue for the FHS problem you‘ve identified.
 
-If you’d prefer wiring this up through `copyDesktopItems`, I can refactor, but I wanted to avoid a bigger change (e.g. `symlinkJoin` / dropping `buildFHSEnv`).
+I‘ll approve this PR as is.
