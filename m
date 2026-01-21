@@ -1,19 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.assay: fix for python 3.14; python3Packages.skyfield: 1.53 -> 1.54
-Date: Wed, 21 Jan 2026 18:32:09 +0000
-Message-ID: <482109.r3688793556@nixpkgs.nixlore.dev>
-In-Reply-To: <482109@nixpkgs.nixlore.dev>
-References: <482109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-01-14 -> 0-unstable-2026-01-21
+Date: Wed, 21 Jan 2026 18:32:18 +0000
+Message-ID: <482377.c3780445738@nixpkgs.nixlore.dev>
+In-Reply-To: <482377@nixpkgs.nixlore.dev>
+References: <482377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482109#pullrequestreview-3688793556
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482377#issuecomment-3780445738
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, just one suggestion while we're at it.
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
