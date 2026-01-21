@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nest-cli: fix build on darwin
-Date: Wed, 21 Jan 2026 05:20:38 +0000
-Message-ID: <481946.merged.1768972838@nixpkgs.nixlore.dev>
-In-Reply-To: <481946@nixpkgs.nixlore.dev>
-References: <481946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cloudflare-warp: add darwin support, 2025.9.558 -> 2025.10.186.0
+Date: Wed, 21 Jan 2026 05:51:07 +0000
+Message-ID: <481599.c3776314809@nixpkgs.nixlore.dev>
+In-Reply-To: <481599@nixpkgs.nixlore.dev>
+References: <481599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481599#issuecomment-3776314809
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0bc7d13e296b2e2f8cb9ef903484f735a1caf995.
+I believe the failing `PR / Check / cherry-pick` workflow is coming from https://github.com/NixOS/nixpkgs/pull/463218. The `versionCheckProgramArg = "--version";` line is no longer required after we check for `--version` first, so that review can be dismissed.
