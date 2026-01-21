@@ -1,51 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.torchaudio: 2.9.1 -> 2.10.0
-Date: Wed, 21 Jan 2026 17:42:38 +0000
-Message-ID: <482364.patch.b6aead312605@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.torchcodec: 0.9.0 -> 0.9.1
+Date: Wed, 21 Jan 2026 17:42:39 +0000
+Message-ID: <482364.patch.fa528ab3e712@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/b6aead31260595424fef93e715ecceaa492e8413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/fa528ab3e712ddca98275c28cf299ca8a69a902a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytorch/audio/releases/tag/v2.10.0
+https://github.com/meta-pytorch/torchcodec/releases/tag/v0.9.1
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/torchaudio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/torchcodec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index afea38e2ab98..a340c67d262b 100644
---- a/pkgs/development/python-modules/torchaudio/default.nix
-+++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -78,14 +78,14 @@ let
- in
- buildPythonPackage.override { inherit stdenv; } rec {
-   pname = "torchaudio";
--  version = "2.9.1";
-+  version = "2.10.0";
+diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
+index 06833d43c5c0..faa871520f9e 100644
+--- a/pkgs/development/python-modules/torchcodec/default.nix
++++ b/pkgs/development/python-modules/torchcodec/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "torchcodec";
+-  version = "0.9.0";
++  version = "0.9.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "audio";
+     owner = "meta-pytorch";
+     repo = "torchcodec";
      tag = "v${version}";
--    hash = "sha256-tTilG/haU3OycSWqA5LR3egcxHVRg/yHJ8JB2rz3aKw=";
-+    hash = "sha256-b1sjHVFXdNFDbdtXWSM2KisSRE/8IbzJI4rvzYQ4UMg=";
+-    hash = "sha256-QG7LX9G1HV2l75jsgsbM4ts6bg0wvsNhjml19b7yYEQ=";
++    hash = "sha256-HyEv3WVCnFSl+hpF2Kj/5yb5zkvI3ToyD4/oSkD47LQ=";
    };
  
-   patches = [
-@@ -156,7 +156,7 @@ buildPythonPackage.override { inherit stdenv; } rec {
-   meta = {
-     description = "PyTorch audio library";
-     homepage = "https://pytorch.org/";
--    changelog = "https://github.com/pytorch/audio/releases/tag/v${version}";
-+    changelog = "https://github.com/pytorch/audio/releases/tag/${src.tag}";
-     license = lib.licenses.bsd2;
-     platforms =
-       lib.platforms.linux ++ lib.optionals (!cudaSupport && !rocmSupport) lib.platforms.darwin;
+   postPatch = ''
