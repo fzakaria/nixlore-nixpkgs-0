@@ -1,17 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libargon2: add dev output
-Date: Wed, 21 Jan 2026 11:32:48 +0000
-Message-ID: <482253.r3686717470@nixpkgs.nixlore.dev>
-In-Reply-To: <482253@nixpkgs.nixlore.dev>
-References: <482253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale-serve: init declarative Tailscale services module
+Date: Wed, 21 Jan 2026 11:32:54 +0000
+Message-ID: <482230.rc2712163446@nixpkgs.nixlore.dev>
+In-Reply-To: <482230.patch.b463561b2aa1@nixpkgs.nixlore.dev>
+References: <482230@nixpkgs.nixlore.dev> <482230.patch.b463561b2aa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482253#pullrequestreview-3686717470
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482230#discussion_r2712163446
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 10339 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/nixos/modules/services/networking/tailscale-serve.nix b/nixos/modules/services/networking/tailscale-serve.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +        "tailscaled-set.service"
+> +      ];
+> +      wants = [ "tailscaled.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      restartTriggers = [ configFile ];
+> +
+> +      path = [ config.services.tailscale.package ];
+
+Do we need `tailscale` in `$PATH` or can we just interpolate the one call to `tailscale` in the `ExecStart`?
