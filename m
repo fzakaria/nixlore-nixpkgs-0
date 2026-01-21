@@ -1,31 +1,31 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] freedink: add maintainer iedame
-Date: Wed, 21 Jan 2026 13:59:58 +0000
-Message-ID: <482282.patch.71afd742a6db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] unciv: add maintainer iedame
+Date: Wed, 21 Jan 2026 13:59:59 +0000
+Message-ID: <482282.patch.a0cf3bfc962f@nixpkgs.nixlore.dev>
 In-Reply-To: <482282@nixpkgs.nixlore.dev>
 References: <482282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482282/commits/71afd742a6db63f277a4b6b3423b6f82b623f0a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482282/commits/a0cf3bfc962fc8650b3b347275b4c118a101f2b3
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freedink/package.nix | 2 +-
+ pkgs/by-name/un/unciv/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fr/freedink/package.nix b/pkgs/by-name/fr/freedink/package.nix
-index 3917d5cc78ac..403987aa189c 100644
---- a/pkgs/by-name/fr/freedink/package.nix
-+++ b/pkgs/by-name/fr/freedink/package.nix
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://gnu.org/software/freedink/"; # Formerly http://www.freedink.org
-     license = lib.licenses.gpl3Plus;
+diff --git a/pkgs/by-name/un/unciv/package.nix b/pkgs/by-name/un/unciv/package.nix
+index 93e954eaf113..cbf5a3663440 100644
+--- a/pkgs/by-name/un/unciv/package.nix
++++ b/pkgs/by-name/un/unciv/package.nix
+@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
+     description = "Open-source Android/Desktop remake of Civ V";
+     mainProgram = "unciv";
+     homepage = "https://github.com/yairm210/Unciv";
 -    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ iedame ];
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     license = lib.licenses.mpl20;
      platforms = lib.platforms.all;
-     mainProgram = "freedink";
-   };
