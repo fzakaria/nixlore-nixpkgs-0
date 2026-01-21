@@ -1,19 +1,27 @@
 From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/kea: add option to include database CLI tools in PATH
-Date: Wed, 21 Jan 2026 19:29:41 +0000
-Message-ID: <480768.c3780769652@nixpkgs.nixlore.dev>
-In-Reply-To: <480768@nixpkgs.nixlore.dev>
-References: <480768@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 19:37:09 +0000
+Message-ID: <480768.rc2714056079@nixpkgs.nixlore.dev>
+In-Reply-To: <480768.patch.6518c4de3b90@nixpkgs.nixlore.dev>
+References: <480768@nixpkgs.nixlore.dev> <480768.patch.6518c4de3b90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768#issuecomment-3780769652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480768#discussion_r2714056079
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved the `kea-admin` tools to a separate output that is conditionally included in the NixOS module.
+> diff --git a/nixos/tests/kea/dhcp6-postgres.nix b/nixos/tests/kea/dhcp6-postgres.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +
+> +{
+> +  pkgs,
+> +  lib,
+> +  ...
+> +}:
+> +{
+> +  meta.maintainers = with lib.maintainers; [ wfdewith ];
 
-The Python libraries in Kea are not really intended for general consumption, they just exist to support `kea-shell`. I removed the separate output. Without this change, `kea-shell` does not work because it can't find the modules.
-
-Finally, I've added a test that does DHCPv6 with a PostgreSQL database. The test adds an IP reservation through the control socket, to make sure we test API interactions as well.
+@mweinelt should I add you here as well?
