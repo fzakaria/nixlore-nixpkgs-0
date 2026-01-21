@@ -1,15 +1,16 @@
-From: "Jesin" <Jesin@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
-Date: Wed, 21 Jan 2026 21:41:11 +0000
-Message-ID: <475202.c3781290781@nixpkgs.nixlore.dev>
-In-Reply-To: <475202@nixpkgs.nixlore.dev>
-References: <475202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.20.2 -> 1.21.2
+Date: Wed, 21 Jan 2026 22:54:55 +0000
+Message-ID: <475138.c3781512229@nixpkgs.nixlore.dev>
+In-Reply-To: <475138@nixpkgs.nixlore.dev>
+References: <475138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3781290781
-X-GitHub-Login: Jesin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475138#issuecomment-3781512229
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mohabdo21 are you able to use the handsfree profile at all though? I actually need to be able to use the microphone
+Added quick patch backport here.
+https://github.com/NixOS/nixpkgs/pull/482461
