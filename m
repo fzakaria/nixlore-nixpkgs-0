@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aminueza_minio: 3.12.0 -> 3.13.0
-Date: Wed, 21 Jan 2026 22:26:40 +0000
-Message-ID: <482439.merged.1769034400@nixpkgs.nixlore.dev>
-In-Reply-To: <482439@nixpkgs.nixlore.dev>
-References: <482439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 12.5.4 -> 12.5.6
+Date: Wed, 21 Jan 2026 22:26:41 +0000
+Message-ID: <482366.c3781434925@nixpkgs.nixlore.dev>
+In-Reply-To: <482366@nixpkgs.nixlore.dev>
+References: <482366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482439
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482366#issuecomment-3781434925
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47476bba54c000a0926685fe31de071fc799dfaa.
+@NixOS/nixpkgs-merge-bot merge
