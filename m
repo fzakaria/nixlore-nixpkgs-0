@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightningcss: 1.30.2 -> 1.31.0
-Date: Wed, 21 Jan 2026 21:51:22 +0000
-Message-ID: <482434.patch.97fd3b505f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <482434@nixpkgs.nixlore.dev>
-References: <482434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] havn: 0.3.3 -> 0.3.4
+Date: Wed, 21 Jan 2026 21:53:56 +0000
+Message-ID: <482295.r3689581254@nixpkgs.nixlore.dev>
+In-Reply-To: <482295@nixpkgs.nixlore.dev>
+References: <482295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482434/commits/97fd3b505f6edaa021495b448db9c73e512f6068
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482295#pullrequestreview-3689581254
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightningcss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/lightningcss/package.nix b/pkgs/by-name/li/lightningcss/package.nix
-index 0aa89973b4f1..398bc7030a18 100644
---- a/pkgs/by-name/li/lightningcss/package.nix
-+++ b/pkgs/by-name/li/lightningcss/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lightningcss";
--  version = "1.30.2";
-+  version = "1.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "parcel-bundler";
-     repo = "lightningcss";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AuMboSZ7fX6UhnPeXjpnBEDGkQdK1EMKSUpw3TPZxRk=";
-+    hash = "sha256-K5NgIUYKQVUTQUpoHIrLOobyBkAwNgd3ehzpOOoiFQQ=";
-   };
- 
--  cargoHash = "sha256-7oyDnT81G47SaceJ5st+1P3a2fb9Dj5Eu2c0glw8YW4=";
-+  cargoHash = "sha256-aL8qrv+ff2tGMLwq9dncTV74DiZLWChHaSS4WhWUj4Q=";
- 
-   patches = [
-     # Backport fix for build error for lightningcss-napi
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
