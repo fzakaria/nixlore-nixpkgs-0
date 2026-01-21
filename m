@@ -1,48 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/49] ocamlPackages.bitstring: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:15 +0000
-Message-ID: <482440.patch.ffb21cce7ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/49] ocamlPackages.bitv: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:16 +0000
+Message-ID: <482440.patch.760177cc80f3@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/ffb21cce7ea427cd8b37fde2f144b7bba3f55345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/760177cc80f3a21edf8e8047e8cd64b2390fc912
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/bitstring/default.nix | 8 ++++----
+ pkgs/development/ocaml-modules/bitv/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bitstring/default.nix b/pkgs/development/ocaml-modules/bitstring/default.nix
-index 106edfd31864..4c612b177a7c 100644
---- a/pkgs/development/ocaml-modules/bitstring/default.nix
-+++ b/pkgs/development/ocaml-modules/bitstring/default.nix
-@@ -5,7 +5,7 @@
-   stdlib-shims,
+diff --git a/pkgs/development/ocaml-modules/bitv/default.nix b/pkgs/development/ocaml-modules/bitv/default.nix
+index 1fcc54f753ed..1f6debef31ef 100644
+--- a/pkgs/development/ocaml-modules/bitv/default.nix
++++ b/pkgs/development/ocaml-modules/bitv/default.nix
+@@ -4,7 +4,7 @@
+   buildDunePackage,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "bitstring";
-   version = "4.1.1";
- 
-@@ -13,8 +13,8 @@ buildDunePackage rec {
- 
+   pname = "bitv";
+   version = "2.1";
+   minimalOCamlVersion = "4.08";
+@@ -12,7 +12,7 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "xguerin";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "bitstring";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-eO7/S9PoMybZPnQQ+q9qbqKpYO4Foc9OjW4uiwwNds8=";
+     owner = "backtracking";
+     repo = "bitv";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-jlpVMqYOiKxoU6wuVeYlOC5wRtF4aakljKpop6dfu8w=";
    };
  
-@@ -26,4 +26,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21Plus;
-     maintainers = [ lib.maintainers.maurer ];
+@@ -20,7 +20,7 @@ buildDunePackage rec {
+     description = "Bit vector library for OCaml";
+     license = lib.licenses.lgpl21;
+     homepage = "https://github.com/backtracking/bitv";
+-    changelog = "https://github.com/backtracking/bitv/releases/tag/${version}";
++    changelog = "https://github.com/backtracking/bitv/releases/tag/${finalAttrs.version}";
+     maintainers = [ lib.maintainers.vbgl ];
    };
 -}
 +})
