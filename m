@@ -1,34 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lepton-jpeg-util: init at 0.5.3
-Date: Wed, 21 Jan 2026 13:30:47 +0000
-Message-ID: <480570.r3687264735@nixpkgs.nixlore.dev>
-In-Reply-To: <480570@nixpkgs.nixlore.dev>
-References: <480570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patroni: cleanup and split deps into optional-dependencies (among other pre-requisite items)
+Date: Wed, 21 Jan 2026 14:24:56 +0000
+Message-ID: <480738.rc2712810328@nixpkgs.nixlore.dev>
+In-Reply-To: <480738.rc2704106674@nixpkgs.nixlore.dev>
+References: <480738@nixpkgs.nixlore.dev> <480738.rc2704106674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480570#pullrequestreview-3687264735
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480738#discussion_r2712810328
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/patroni/package.nix b/pkgs/by-name/pa/patroni/package.nix
+> @@ -1,55 +1,83 @@
+> [...]
+> +  # distributed configuration stores
+> +  enableConsul ? true,
+> +  enableEtcd ? true,
+> +  enableEtcd3 ? true,
+> +  enableExhibitor ? true,
+> +  enableKubernetes ? true,
+> +  enableRaft ? true,
+> +  enableZookeeper ? true,
 
-LGTM now :+1:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480570`
-Commit: `0d007765c655aab93d346446cd0472a0d716df95`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lepton-jpeg-util
-- nixpkgs-manual
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Ah I see. Since this is an application, a lot of users aren't going to consume it in such  a way that `++ patroni.optional-dependencies.X` isn't useful. Perhaps we should have `enabledExtras ? ["etcd3"]` and select from there so that the application is easy to configure.
