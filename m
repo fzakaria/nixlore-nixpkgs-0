@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ruamel-yaml-string: disable on python>=3.14
-Date: Wed, 21 Jan 2026 01:49:35 +0000
-Message-ID: <482110.merged.1768960175@nixpkgs.nixlore.dev>
-In-Reply-To: <482110@nixpkgs.nixlore.dev>
-References: <482110@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: switch fails in emergency mode or nixos-enter chroot
+Date: Wed, 21 Jan 2026 01:51:09 +0000
+Message-ID: <482080.c3775748764@nixpkgs.nixlore.dev>
+In-Reply-To: <482080@nixpkgs.nixlore.dev>
+References: <482080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482110
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482080#issuecomment-3775748764
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 305f47a3ca72e407d79d13f16480499b1d39810f.
+> The package search lists @jmbaur as maintainer of switch-to-configuration-ng.
+> 
+> But it might be a UX issue of nixos-rebuild when the behavior is expected.
+
+Maybe, but those messages come directly from `switch-to-configuration`. Adding logic to `nixos-rebuild` to try to parse those errors and give better feedback to the user seems... less than ideal to say the least.
+
+It also means if `switch-to-configuration` changes for some reason we will also need to propagate the same changes to `nixos-rebuild`.
