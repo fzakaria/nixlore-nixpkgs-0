@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oslo-db: 17.4.0 -> 18.0.0
-Date: Wed, 21 Jan 2026 07:45:41 +0000
-Message-ID: <482206.patch.7f91b04048a0@nixpkgs.nixlore.dev>
-In-Reply-To: <482206@nixpkgs.nixlore.dev>
-References: <482206@nixpkgs.nixlore.dev>
+Subject: Open 5GS WebUI uses a hard-coded JWT signing key
+Date: Wed, 21 Jan 2026 07:46:56 +0000
+Message-ID: <482207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482206/commits/7f91b04048a08e67563f1fb68c3a936fd6afda2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482207
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-0622](https://nvd.nist.gov/vuln/detail/CVE-2026-0622)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0070)
+- affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 031645894afc..b09352d3cf3b 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -22,13 +22,13 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "17.4.0";
-+  version = "18.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "oslo_db";
-     inherit version;
--    hash = "sha256-FLYvWMQWMwy7GIpTKbFNlQF2Ye+K6h1yoP+STuz5EKk=";
-+    hash = "sha256-lL/zJBrTie9YZsFpGd4AWuDlud8YFO65TUAnxXUnCSM=";
-   };
- 
-   build-system = [
+## Description
+
+Open 5GS WebUI uses a hard-coded JWT signing key (change-me) whenever the environment variable JWT_SECRET_KEY is unset
+
+Affected packages
+- `open5gs` (2.7.2@nixos-25.05, 2.7.6@nixos-unstable)
+
+## Additional comment
+```
+Unmerged upstream PR: https://github.com/open5gs/open5gs/pull/857
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482207
