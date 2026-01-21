@@ -1,120 +1,81 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slepc: 3.24.1 -> 3.24.2
-Date: Wed, 21 Jan 2026 08:36:17 +0000
-Message-ID: <482163.c3776817077@nixpkgs.nixlore.dev>
-In-Reply-To: <482163@nixpkgs.nixlore.dev>
-References: <482163@nixpkgs.nixlore.dev>
+Subject: home-assistant: Warning about pip at startup
+Date: Wed, 21 Jan 2026 08:38:15 +0000
+Message-ID: <482215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482163#issuecomment-3776817077
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482215
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 482163`
-Commit: [`a98d441e6063621d5cf48789aef04f2990ef54f6`](https://github.com/NixOS/nixpkgs/commit/a98d441e6063621d5cf48789aef04f2990ef54f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a98d441e6063621d5cf48789aef04f2990ef54f6..pull/482163/head))
-Merge: [`ea59846e9f5f8e5cb7918a5b4548187fb4f7d140`](https://github.com/NixOS/nixpkgs/commit/ea59846e9f5f8e5cb7918a5b4548187fb4f7d140)
+### Describe the bug
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/21201384107
+When I set up home assistant, I got this warning in the logs after start:
+`[homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues`
+As far I see, HA ist started with the flag `--skip-pip`, so maybe this is ok, I'm unsure.
+But I can't see ony option when I want to modify this (at least for test).
+So far all seems to be good and running, so maybe we can safely ignore that warning.
 
----
-### `x86_64-linux`
+### Steps to reproduce
 
-  :white_check_mark: 8 packages built:
+Setup a minimal HA instance with the `services.home-assistant.config` attribute (maybe without also working)
 
-- dolfinx
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.slepc4py
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-dolfinx.dist
-- python314Packages.slepc4py
-- slepc
+### Expected behaviour
 
----
-### `aarch64-linux`
+No warning
 
-  :white_check_mark: 8 packages built:
+### Screenshots
 
-- dolfinx
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python313Packages.slepc4py
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-dolfinx.dist
-- python314Packages.slepc4py
-- slepc
+_No response_
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### Relevant log output
 
----
-### `aarch64-darwin` (sandbox = true)
+```console
 
-  :x: 4 packages failed to build:
+```
 
-- python313Packages.fenics-dolfinx
-- python313Packages.fenics-dolfinx.dist
-- python314Packages.fenics-dolfinx
-- python314Packages.fenics-dolfinx.dist
+### Additional context
 
-  :white_check_mark: 4 packages built:
+I use `extraComponents` and `customComponents` so maybe this is the reason
+Also thank you for maintenance this!
 
-- dolfinx
-- python313Packages.slepc4py
-- python314Packages.slepc4py
-- slepc
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.17.2-2-pve, NixOS, 26.05 (Yarara), 26.05.20251230.cad22e7`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+@dotlambda @fabaff @mweinelt
 
 ---
 
-Error logs: `aarch64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python313Packages.fenics-dolfinx
-<pre>configfile: pyproject.toml
-collecting ...
-collecting 153 items
-collecting 1443 items / 2 skipped
-collecting 2110 items / 3 skipped
-collecting 2904 items / 3 skipped
-collected 2976 items / 3 skipped
 
-unit/common/test_index_map.py ....s                                      [  0%]
-unit/common/test_mpi.py ..                                               [  0%]
-unit/common/test_public_api.py s                                         [  0%]
-unit/common/test_scatterer.py ......                                     [  0%]
-unit/common/test_timer.py ....                                           [  0%]
-unit/common/test_version.py .                                            [  0%]
-unit/fem/test_assemble_domains.py ...........                            [  1%]
-unit/fem/test_assemble_mesh_independent_form.py ............             [  1%]
-unit/fem/test_assemble_submesh.py ...................................... [  2%]
-........................................x...                             [  4%]
-unit/fem/test_assembler.py ............................................. [  5%]
-.</pre>
+### I assert that this issue is relevant for Nixpkgs
 
-python314Packages.fenics-dolfinx
-<pre>configfile: pyproject.toml
-collecting ...
-collecting 153 items
-collecting 1659 items / 2 skipped
-collecting 2110 items / 3 skipped
-collecting 2904 items / 3 skipped
-collected 2976 items / 3 skipped
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-unit/common/test_index_map.py ....s                                      [  0%]
-unit/common/test_mpi.py ..                                               [  0%]
-unit/common/test_public_api.py s                                         [  0%]
-unit/common/test_scatterer.py ......                                     [  0%]
-unit/common/test_timer.py ....                                           [  0%]
-unit/common/test_version.py .                                            [  0%]
-unit/fem/test_assemble_domains.py ...........                            [  1%]
-unit/fem/test_assemble_mesh_independent_form.py ............             [  1%]
-unit/fem/test_assemble_submesh.py ...................................... [  2%]
-........................................x...                             [  4%]
-unit/fem/test_assembler.py ............................................. [  5%]
-.</pre>
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482215
