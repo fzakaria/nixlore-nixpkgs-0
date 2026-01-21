@@ -1,27 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cgit-pink: remove
-Date: Wed, 21 Jan 2026 16:25:39 +0000
-Message-ID: <482339.rc2713348306@nixpkgs.nixlore.dev>
-In-Reply-To: <482339.patch.107e1875e0b1@nixpkgs.nixlore.dev>
-References: <482339@nixpkgs.nixlore.dev> <482339.patch.107e1875e0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] framework-tool: Optionally build with NVIDIA support
+Date: Wed, 21 Jan 2026 16:27:09 +0000
+Message-ID: <482341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482339#discussion_r2713348306
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482341
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/cgit/default.nix b/pkgs/applications/version-management/cgit/default.nix
-> @@ -23,11 +40,91 @@ callPackage (import ./common.nix rec {
-> [...]
-> -  maintainers = with lib.maintainers; [ bjornfor ];
-> -}) { }
-> +  meta = {
-> +    homepage = "https://git.zx2c4.com/cgit/about/";
-> +    description = "Web frontend for git repositories";
-> +    license = lib.licenses.gpl2;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with lib.maintainers; [ bjornfor qyliss ];
+New feature in version 0.5.0 to support getting information from nvidia GPUs.
 
-(If you want you can add me as a maintainer here.)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482341
+base-commit: 2e28aea530c41ae78359f610523d2f976e3fbb35
