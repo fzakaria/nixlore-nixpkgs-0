@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] synology-drive-client: 3.5.1-16101 -> 4.0.1-17885
-Date: Wed, 21 Jan 2026 12:12:15 +0000
-Message-ID: <480042.c3777762897@nixpkgs.nixlore.dev>
-In-Reply-To: <480042@nixpkgs.nixlore.dev>
-References: <480042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-clasp: 2.5.0 -> 3.1.3
+Date: Wed, 21 Jan 2026 13:22:55 +0000
+Message-ID: <479708.c3778117497@nixpkgs.nixlore.dev>
+In-Reply-To: <479708@nixpkgs.nixlore.dev>
+References: <479708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480042#issuecomment-3777762897
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479708#issuecomment-3778117497
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm merging this because:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6297
+- This is working flawlessly for me.
+- It is broken on `master` so it might be pretty urgent for some users.
+- Upstream seems unresponsive by looking at their PRs so I'm not hopeful they'll reply to the patch.
