@@ -1,37 +1,29 @@
 From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snell: add updateScript
-Date: Wed, 21 Jan 2026 09:13:03 +0000
-Message-ID: <479289.c3776992697@nixpkgs.nixlore.dev>
-In-Reply-To: <479289@nixpkgs.nixlore.dev>
-References: <479289@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 12:02:04 +0000
+Message-ID: <479289.rc2712265204@nixpkgs.nixlore.dev>
+In-Reply-To: <479289.rc2702586324@nixpkgs.nixlore.dev>
+References: <479289@nixpkgs.nixlore.dev> <479289.rc2702586324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#issuecomment-3776992697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2712265204
 X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
+> @@ -1,51 +1,83 @@
+> [...]
+> +
+>      install -Dm755 snell-server $out/bin/snell-server
+> +
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = writeShellScript "update-snell-server" ''
+> +    latestVersion=$(${lib.getExe curl} --fail --silent https://kb.nssurge.com/surge-knowledge-base/release-notes/snell | ${lib.getExe gnugrep} --only-matching --extended-regexp 'snell-server-v[0-9]+\.[0-9]+\.[0-9]+' | ${lib.getExe gnused} 's/snell-server-v//' | ${lib.getExe' coreutils "sort"} --version-sort | ${lib.getExe' coreutils "tail"} --lines=1)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> I would highly recommend to expand PATH once with all tools and lib.makeBinPath to increase readability
 
-Command: `nixpkgs-review pr 479289`
-Commit: [`d9f56c26c822d067bab8f3c32fa2a70d1b27a48d`](https://github.com/NixOS/nixpkgs/commit/d9f56c26c822d067bab8f3c32fa2a70d1b27a48d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9f56c26c822d067bab8f3c32fa2a70d1b27a48d..pull/479289/head))
-Merge: [`b3fac507b23fe5e5a3b29cd64a9cac17740e82ac`](https://github.com/NixOS/nixpkgs/commit/b3fac507b23fe5e5a3b29cd64a9cac17740e82ac)
-
-Logs: https://github.com/mlyxshi/nixpkgs-review-gha/actions/runs/21203632876
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snell
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snell
+Is it safe to remove lib.getExe? gnused, gnugrep, and coreutils should already be available in PATH
