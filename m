@@ -1,15 +1,28 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
-Date: Wed, 21 Jan 2026 10:06:56 +0000
-Message-ID: <482166.c3777233059@nixpkgs.nixlore.dev>
-In-Reply-To: <482166@nixpkgs.nixlore.dev>
-References: <482166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.12 -> 2.1.14
+Date: Wed, 21 Jan 2026 10:07:57 +0000
+Message-ID: <482227.c3777237423@nixpkgs.nixlore.dev>
+In-Reply-To: <482227@nixpkgs.nixlore.dev>
+References: <482227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482166#issuecomment-3777233059
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482227#issuecomment-3777237423
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I jumped the gun a little, in all my testing I never ran into the issue of nvtop never existing, so I'll need to get nvtop packaged in nixpkgs before I can add the gpu monitoring. That is unfortunately annoying, but necessary
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482227`
+Commit: `81c48c2f5da251300a32dd5f745ea0f3f85ca97e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
