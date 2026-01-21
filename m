@@ -1,19 +1,28 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cargo c setup hook
-Date: Wed, 21 Jan 2026 16:42:57 +0000
-Message-ID: <482280.r3688237855@nixpkgs.nixlore.dev>
-In-Reply-To: <482280@nixpkgs.nixlore.dev>
-References: <482280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.2.1 -> 4.3.0
+Date: Wed, 21 Jan 2026 16:43:24 +0000
+Message-ID: <482313.c3779551515@nixpkgs.nixlore.dev>
+In-Reply-To: <482313@nixpkgs.nixlore.dev>
+References: <482313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#pullrequestreview-3688237855
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482313#issuecomment-3779551515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Hythera wants to merge this PR.
 
-I'm not sure I understand why one should use the hooks with buildRustPackage. Doesn't cargo-cbuild build the package without needing Cargo to build it first? You manually disable `cargo build`, but if you just override the build hook it will work as intended. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages.
 
-These should also pull in Cargo and Rustc because this hooks must be able to be used in normal `stdenv.mkDerivation`-based derivations.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
