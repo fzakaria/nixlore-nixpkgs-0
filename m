@@ -1,42 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.templateflow: 25.0.4 -> 25.1.1
-Date: Wed, 21 Jan 2026 17:42:22 +0000
-Message-ID: <482364.patch.288803625cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.tensorboardx: 2.6.2.2 -> 2.6.4
+Date: Wed, 21 Jan 2026 17:42:23 +0000
+Message-ID: <482364.patch.94006779058e@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/288803625cfd516e7eeb72530927cf23041633eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/94006779058e1ed9637398901824338011096a40
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/templateflow/python-client/releases/tag/25.1.1
+https://github.com/lanpa/tensorboardX/blob/v2.6.4/HISTORY.rst
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/templateflow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tensorboardx/default.nix   | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/templateflow/default.nix b/pkgs/development/python-modules/templateflow/default.nix
-index 63bacf94a65b..46f042389249 100644
---- a/pkgs/development/python-modules/templateflow/default.nix
-+++ b/pkgs/development/python-modules/templateflow/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
+index 52f5886b1ac7..f0658b4aad10 100644
+--- a/pkgs/development/python-modules/tensorboardx/default.nix
++++ b/pkgs/development/python-modules/tensorboardx/default.nix
+@@ -1,15 +1,16 @@
+ {
+   boto3,
+   buildPythonPackage,
+-  crc32c,
+   fetchFromGitHub,
+   lib,
+   matplotlib,
+   moto,
+   numpy,
++  packaging,
+   protobuf,
+   pytestCheckHook,
+   torch,
++  setuptools,
+   setuptools-scm,
+   soundfile,
+   stdenv,
+@@ -19,26 +20,33 @@
  
  buildPythonPackage rec {
-   pname = "templateflow";
--  version = "25.0.4";
-+  version = "25.1.1";
-   pyproject = true;
+   pname = "tensorboardx";
+-  version = "2.6.2.2";
+-  format = "setuptools";
++  version = "2.6.4";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "templateflow";
-     repo = "python-client";
-     tag = version;
--    hash = "sha256-7N8JJAJwnmesQIoZttcphmUW5HLEi8Rxv70MGNjOO98=";
-+    hash = "sha256-QkscrnSURUnZp+42dtVK++EHbHklmWRixpDRhNhHM50=";
+     owner = "lanpa";
+     repo = "tensorboardX";
+     tag = "v${version}";
+-    hash = "sha256-4eMkjya0B+r/DMQobeFJCfYHwnTOWrb+aNkkW2XvoqY=";
++    hash = "sha256-GZQUJCiCKVthO95jHMIzNFcBM3R85BkyxO74CKCzizc=";
    };
  
-   build-system = [
+-  nativeBuildInputs = [
+-    protobuf
++  postPatch = ''
++    # https://github.com/lanpa/tensorboardX/pull/761
++    substituteInPlace tensorboardX/utils.py tests/test_utils.py \
++      --replace-fail "newshape=" "shape="
++  '';
++
++  build-system = [
++    setuptools
+     setuptools-scm
+   ];
+ 
+   # required to make tests deterministic
+   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
+ 
+-  propagatedBuildInputs = [
+-    crc32c
++  dependencies = [
++    packaging
++    protobuf
+     numpy
+   ];
+ 
+@@ -79,7 +87,7 @@ buildPythonPackage rec {
+     description = "Library for writing tensorboard-compatible logs";
+     homepage = "https://tensorboardx.readthedocs.io";
+     downloadPage = "https://github.com/lanpa/tensorboardX";
+-    changelog = "https://github.com/lanpa/tensorboardX/blob/${src.rev}/HISTORY.rst";
++    changelog = "https://github.com/lanpa/tensorboardX/blob/${src.tag}/HISTORY.rst";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       lebastr
