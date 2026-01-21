@@ -1,15 +1,29 @@
-From: "Spatenheinz" <Spatenheinz@users.noreply.github.com>
+From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/vmware-image: diskSize is ignored
-Date: Wed, 21 Jan 2026 15:01:48 +0000
-Message-ID: <469013.c3778591035@nixpkgs.nixlore.dev>
-In-Reply-To: <469013@nixpkgs.nixlore.dev>
-References: <469013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymssql: 2.3.7 -> 2.3.11
+Date: Wed, 21 Jan 2026 17:35:10 +0000
+Message-ID: <468638.c3779970131@nixpkgs.nixlore.dev>
+In-Reply-To: <468638@nixpkgs.nixlore.dev>
+References: <468638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469013#issuecomment-3778591035
-X-GitHub-Login: Spatenheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468638#issuecomment-3779970131
+X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/381216
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468638`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymssql
+- python313Packages.pymssql.dist
+- python314Packages.pymssql
+- python314Packages.pymssql.dist
