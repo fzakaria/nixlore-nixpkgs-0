@@ -1,74 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.glymur: 0.13.6 -> 0.14.4
-Date: Wed, 21 Jan 2026 16:35:19 +0000
-Message-ID: <482331.c3779482904@nixpkgs.nixlore.dev>
-In-Reply-To: <482331@nixpkgs.nixlore.dev>
-References: <482331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cargo c setup hook
+Date: Wed, 21 Jan 2026 16:35:26 +0000
+Message-ID: <482280.c3779483934@nixpkgs.nixlore.dev>
+In-Reply-To: <482280@nixpkgs.nixlore.dev>
+References: <482280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482331#issuecomment-3779482904
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#issuecomment-3779483934
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I wonder if I should replace
+> 
+> ```nix
+> dontCargoBuild = true;
+> dontCargoCheck = true;
+> dontCargoInstall = true;
+> ```
+> 
+> with custom
+> 
+> ```
+> buildCAPI = true;
+> ```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think it is reasonable to for example want to rely on `cargo cbuild` but not use `cargo cinstall` for installation, or to run the regular Rust tests but not `cargo ctest`.
 
-Command: `nixpkgs-review pr 482331`
-Commit: `d501e848032e5204dba4407e7fb9e1761c9ca064`
+In my variant I split the hooks up, which requires one to specifically depend on the ones intended to be run, but if you keep them together in one derivation like you have been doing so far, it might actually be advantageous to have `cargo‐c`‐specific flags (like `dontCargoCBuild`, …).
 
----
-### `x86_64-linux`
+> Maybe also rename `cargoc*Hook` to `cargoC*Hook`.
 
-  :white_check_mark: 12 packages built:
-
-- python313Packages.glymur
-- python313Packages.glymur.dist
-- python313Packages.parfive
-- python313Packages.parfive.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
-- python314Packages.glymur
-- python314Packages.glymur.dist
-- python314Packages.parfive
-- python314Packages.parfive.dist
-- python314Packages.sunpy
-- python314Packages.sunpy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.glymur
-- python313Packages.glymur.dist
-- python313Packages.parfive
-- python313Packages.parfive.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
-- python314Packages.glymur
-- python314Packages.glymur.dist
-- python314Packages.parfive
-- python314Packages.parfive.dist
-- python314Packages.sunpy
-- python314Packages.sunpy.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.glymur
-- python313Packages.glymur.dist
-- python313Packages.parfive
-- python313Packages.parfive.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
-- python314Packages.glymur
-- python314Packages.glymur.dist
-- python314Packages.parfive
-- python314Packages.parfive.dist
-- python314Packages.sunpy
-- python314Packages.sunpy.dist
+I also prefer the latter.
