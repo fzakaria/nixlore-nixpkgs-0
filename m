@@ -1,29 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.agentic-thread-hunting-framework: 0.2.2 -> 0.4.0
-Date: Wed, 21 Jan 2026 23:16:22 +0000
-Message-ID: <482432.rc2714680520@nixpkgs.nixlore.dev>
-In-Reply-To: <482432.patch.c952ced000e8@nixpkgs.nixlore.dev>
-References: <482432@nixpkgs.nixlore.dev> <482432.patch.c952ced000e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: 0.11.0 -> 0.12.0
+Date: Wed, 21 Jan 2026 23:16:27 +0000
+Message-ID: <482458.c3781571423@nixpkgs.nixlore.dev>
+In-Reply-To: <482458@nixpkgs.nixlore.dev>
+References: <482458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482432#discussion_r2714680520
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482458#issuecomment-3781571423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix b/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
-> @@ -5,30 +5,33 @@
-> [...]
->    jinja2,
-> +  python-dotenv,
->    pyyaml,
->    rich,
->    pytest-cov-stub,
->    pytestCheckHook,
->    scikit-learn,
-> +  requests
+@sarcasticadmin wants to merge this PR.
 
-```suggestion
-  requests,
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sarcasticadmin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarcasticadmin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
