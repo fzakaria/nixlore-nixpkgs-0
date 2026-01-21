@@ -1,17 +1,26 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
-Date: Tue, 20 Jan 2026 20:17:42 +0000
-Message-ID: <473079.c3774762135@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 03:55:09 +0000
+Message-ID: <473079.c3776013562@nixpkgs.nixlore.dev>
 In-Reply-To: <473079@nixpkgs.nixlore.dev>
 References: <473079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#issuecomment-3774762135
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#issuecomment-3776013562
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Too much suggestions
+> Sorry!
 
-Sorry! Since all blocking comments have been resolved, I think it is fine to merge it now and iterate in future PRs.  WDYT?
+No problem. Your suggestions were on the point and cleaned up a lot of the code. Thank you! 
+
+> WDYT?
+
+~~Well, let me mark the future enhancements, then:~~
+
+- ~~Configure the noisiness of logging~~
+- ~~Support signing the commits~~
+
+~~Besides~~ LGTM.
