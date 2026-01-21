@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-tool: 0.4.5 -> 0.5.0
-Date: Wed, 21 Jan 2026 14:36:58 +0000
-Message-ID: <482298.patch.e877b3f8cb3e@nixpkgs.nixlore.dev>
-In-Reply-To: <482298@nixpkgs.nixlore.dev>
-References: <482298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cargo c setup hook
+Date: Wed, 21 Jan 2026 14:37:52 +0000
+Message-ID: <482280.c3778473793@nixpkgs.nixlore.dev>
+In-Reply-To: <482280@nixpkgs.nixlore.dev>
+References: <482280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482298/commits/e877b3f8cb3e7081ab399ff79731b08e0b438c76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#issuecomment-3778473793
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/framework-tool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I looked into this last year in relation to #390528, but then forgot about it again: https://github.com/illdefined/nixpkgs/commit/42a16be3065ca5aa53e0005cf192c33001ec8ceb
 
-diff --git a/pkgs/by-name/fr/framework-tool/package.nix b/pkgs/by-name/fr/framework-tool/package.nix
-index 0a98787317a7..fec50684f259 100644
---- a/pkgs/by-name/fr/framework-tool/package.nix
-+++ b/pkgs/by-name/fr/framework-tool/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "framework-tool";
--  version = "0.4.5";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "FrameworkComputer";
-     repo = "framework-system";
-     tag = "v${version}";
--    hash = "sha256-WhdKU6vyOm5R9RInw9Fj8gELztLn4m5rFGgHbnItguU=";
-+    hash = "sha256-wgleuZ0txkmv0+tyr31PiVTNyTSc+OPy/jJwL1Ryyu4=";
-   };
- 
--  cargoHash = "sha256-A7/Q4p26W0AzqlLguL2OJtmm7dAsBU/Yb636ScYXrPs=";
-+  cargoHash = "sha256-W+k/PAcdwl9mvajB9D4SUH4o5VqpeD/BnK6ZEJzPpmI=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ udev ];
+Most of the code is equivalent, but my variant explicitly sets the type of library to be built.
