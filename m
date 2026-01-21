@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: firewalk
-Date: Wed, 21 Jan 2026 13:59:12 +0000
-Message-ID: <481763.c3778277832@nixpkgs.nixlore.dev>
-In-Reply-To: <481763@nixpkgs.nixlore.dev>
-References: <481763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] isabelle: fixup and make vscode work
+Date: Wed, 21 Jan 2026 14:03:18 +0000
+Message-ID: <481670.c3778296567@nixpkgs.nixlore.dev>
+In-Reply-To: <481670@nixpkgs.nixlore.dev>
+References: <481670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481763#issuecomment-3778277832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481670#issuecomment-3778296567
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a build failure caused by the gcc15 update.
+I might get one soon, and it seems that staging is fine? So I may not properly mark it as broken, unless that is required, and see how it goes. Staging also seems to work so the next merge there may fix it
