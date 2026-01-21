@@ -1,51 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.voluptuous: 0.15.2 -> 0.16.0
-Date: Wed, 21 Jan 2026 17:43:29 +0000
-Message-ID: <482364.patch.0280ae27a0f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.warp-lang: 1.10.0 -> 1.11.0
+Date: Wed, 21 Jan 2026 17:43:30 +0000
+Message-ID: <482364.patch.973cec2bed1a@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/0280ae27a0f285f2bd7ae71a8b481e34c495b6e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/973cec2bed1a5f957d837cca53c4e2fb63bd3026
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alecthomas/voluptuous/blob/0.16.0/CHANGELOG.md
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/voluptuous/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/warp-lang/default.nix           | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
-index 0550cd81428b..654c992cbdfa 100644
---- a/pkgs/development/python-modules/voluptuous/default.nix
-+++ b/pkgs/development/python-modules/voluptuous/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
+index d9550d87bd0f..9271b6eb8001 100644
+--- a/pkgs/development/python-modules/warp-lang/default.nix
++++ b/pkgs/development/python-modules/warp-lang/default.nix
+@@ -39,13 +39,11 @@ let
+   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
+   stdenv = throw "Use effectiveStdenv instead of stdenv directly, as it may be replaced by cudaPackages.backendStdenv";
  
- buildPythonPackage rec {
-   pname = "voluptuous";
--  version = "0.15.2";
-+  version = "0.16.0";
+-  version = "1.10.0";
+-
+   libmathdx = callPackage ./libmathdx.nix { };
+ in
+-buildPythonPackage.override { stdenv = effectiveStdenv; } {
++buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+   pname = "warp-lang";
+-  inherit version;
++  version = "1.11.0";
    pyproject = true;
  
+   # TODO(@connorbaker): Some CUDA setup hook is failing when __structuredAttrs is false,
+@@ -56,8 +54,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } {
    src = fetchFromGitHub {
-     owner = "alecthomas";
-     repo = "voluptuous";
-     tag = version;
--    hash = "sha256-TGTdYme3ZRM51YFNX/ESFc6+3QpeO/gAXYW6MT73/Ss=";
-+    hash = "sha256-Lph+vNsMm69Oqqk3mX27+BR1PsZNxqiI5Uu8nY8hCBc=";
+     owner = "NVIDIA";
+     repo = "warp";
+-    tag = "v${version}";
+-    hash = "sha256-9OEyYdVq+/SzxHfNT+sa/YeBKklaUfpKUiJZuiuzxhQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wV4F6E4l0lfPB8zk/XhmdMNk649j5aJelW/DVu2R5mM=";
    };
  
-   nativeBuildInputs = [ setuptools ];
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     description = "Python data validation library";
-     downloadPage = "https://github.com/alecthomas/voluptuous";
-     homepage = "http://alecthomas.github.io/voluptuous/";
--    changelog = "https://github.com/alecthomas/voluptuous/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/alecthomas/voluptuous/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
+   patches = lib.optionals standaloneSupport [
+@@ -314,9 +312,9 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } {
+       JAX and Paddle.
+     '';
+     homepage = "https://github.com/NVIDIA/warp";
+-    changelog = "https://github.com/NVIDIA/warp/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/NVIDIA/warp/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
+     maintainers = with lib.maintainers; [ yzx9 ];
    };
+-}
++})
