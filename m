@@ -1,41 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.uplc: 1.0.10 -> 1.3.2
-Date: Wed, 21 Jan 2026 17:43:18 +0000
-Message-ID: <482364.patch.71e13a6e1a7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.uritools: 5.0.0 -> 6.0.1
+Date: Wed, 21 Jan 2026 17:43:19 +0000
+Message-ID: <482364.patch.7259671dc4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/71e13a6e1a7a3865a520392311c4f89247be79ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/7259671dc4eaf4c09585e996d05597e2a9edb11f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tkem/uritools/blob/v6.0.1/CHANGELOG.rst
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/uplc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uritools/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
-index 127f75b41ec2..31a18e3c13fc 100644
---- a/pkgs/development/python-modules/uplc/default.nix
-+++ b/pkgs/development/python-modules/uplc/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/uritools/default.nix b/pkgs/development/python-modules/uritools/default.nix
+index d4e326bb40ef..fe37b4ad0c47 100644
+--- a/pkgs/development/python-modules/uritools/default.nix
++++ b/pkgs/development/python-modules/uritools/default.nix
+@@ -2,18 +2,21 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "uplc";
--  version = "1.0.10";
-+  version = "1.3.2";
+   pname = "uritools";
+-  version = "5.0.0";
+-  format = "setuptools";
++  version = "6.0.1";
++  pyproject = true;
  
-   pyproject = true;
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "OpShin";
-     repo = "uplc";
-     tag = version;
--    hash = "sha256-Owo4W4jChrdYnz11BbWQdm2SiwFwOJlqjYutuRyjpxs=";
-+    hash = "sha256-E9uCt1SW8nlhvsgALd24aD5QWjTyM2aO1d7+GZ+IHrA=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-aBgMrRVAYr1bXZ/83UZPjeaTRBSyVGKugHsAuN+TRd4=";
++    hash = "sha256-L56cuVTnh3Iysshj9ySkSgbrmNnH691pkUh26Uh7lPg=";
    };
  
-   propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
+   pythonImportsCheck = [ "uritools" ];
+ 
+   meta = {
