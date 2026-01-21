@@ -1,27 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: fix for gradle 9.3.0
-Date: Wed, 21 Jan 2026 18:24:48 +0000
-Message-ID: <482234.c3780374742@nixpkgs.nixlore.dev>
-In-Reply-To: <482234@nixpkgs.nixlore.dev>
-References: <482234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exiv2: 0.17.5 -> 0.18.0
+Date: Wed, 21 Jan 2026 18:25:57 +0000
+Message-ID: <482094.c3780384500@nixpkgs.nixlore.dev>
+In-Reply-To: <482094@nixpkgs.nixlore.dev>
+References: <482094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482234#issuecomment-3780374742
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482094#issuecomment-3780384500
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I was advised against unstable in another PR [#480040 (comment)](https://github.com/NixOS/nixpkgs/pull/480040#issuecomment-3751099888)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482234`
-Commit: `412b514a48bb518c9651a79e36ea7518e2258272`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jabref
+Yeah, it has some disadvantages. Otherwise you could also try to fetch the commits that fix the tests as patches (using `fetchpatch`) if they have already been merged into `main` upstream.
