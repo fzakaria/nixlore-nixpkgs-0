@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.playwrightcapture: 1.36.1 -> 1.36.2
-Date: Wed, 21 Jan 2026 21:17:57 +0000
-Message-ID: <482427.patch.1d96f7ba68f0@nixpkgs.nixlore.dev>
-In-Reply-To: <482427@nixpkgs.nixlore.dev>
-References: <482427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.37.2-unstable-2026-01-07 -> 1.37.2-unstable-2026-01-20
+Date: Wed, 21 Jan 2026 21:18:22 +0000
+Message-ID: <482098.r3689447030@nixpkgs.nixlore.dev>
+In-Reply-To: <482098@nixpkgs.nixlore.dev>
+References: <482098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482427/commits/1d96f7ba68f07075786791a11f40a156a9b41cf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482098#pullrequestreview-3689447030
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/playwrightcapture/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
-index 617091524324..00823daa9188 100644
---- a/pkgs/development/python-modules/playwrightcapture/default.nix
-+++ b/pkgs/development/python-modules/playwrightcapture/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "playwrightcapture";
--  version = "1.36.1";
-+  version = "1.36.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Lookyloo";
-     repo = "PlaywrightCapture";
-     tag = "v${version}";
--    hash = "sha256-EXF4X+KM7AvwvxkU9KFUM4pc1q8IGLo8fpycdVmTnuY=";
-+    hash = "sha256-/lXoubcwV/Lt/qg17BhMM6p+0XUgAe2pMtowobs3MA8=";
-   };
- 
-   pythonRelaxDeps = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
