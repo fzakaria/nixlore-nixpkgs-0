@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outdated Documentation: music-assistant
-Date: Wed, 21 Jan 2026 17:00:39 +0000
-Message-ID: <482345.c3779702618@nixpkgs.nixlore.dev>
-In-Reply-To: <482345@nixpkgs.nixlore.dev>
-References: <482345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] QuadProgpp: unstable-2023-01-20 -> 1.2.2-unstable-2025-12-03
+Date: Wed, 21 Jan 2026 17:03:22 +0000
+Message-ID: <482083.c3779725391@nixpkgs.nixlore.dev>
+In-Reply-To: <482083@nixpkgs.nixlore.dev>
+References: <482083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482345#issuecomment-3779702618
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482083#issuecomment-3779725391
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm aware. We're mostly interested in open multiroom audio solutions, so airplay has not become a priority. If you want to package it, feel free.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482083`
+Commit: `ed75d2f185a2b28a9dd3b6f868751583f475ead1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- QuadProgpp
+- haskellPackages.hmatrix-quadprogpp
+- haskellPackages.hmatrix-quadprogpp.doc
+- nixpkgs-manual
