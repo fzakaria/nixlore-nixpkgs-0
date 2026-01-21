@@ -1,44 +1,52 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/49] ocamlPackages.coin: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:05:27 +0000
-Message-ID: <482440.patch.e8b0c6fa7caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/49] ocamlPackages.frontc: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:05:28 +0000
+Message-ID: <482440.patch.1a692f944965@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/e8b0c6fa7caf03a3cd79df72e12840f25f4279a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/1a692f944965cc8fe9352c411bb0d69c06e41d78
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/coin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/frontc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/coin/default.nix b/pkgs/development/ocaml-modules/coin/default.nix
-index 487c9f6c8c15..50b309d26f0e 100644
---- a/pkgs/development/ocaml-modules/coin/default.nix
-+++ b/pkgs/development/ocaml-modules/coin/default.nix
-@@ -7,13 +7,13 @@
-   re,
+diff --git a/pkgs/development/ocaml-modules/frontc/default.nix b/pkgs/development/ocaml-modules/frontc/default.nix
+index 3f204ad06b68..2f6ee7529693 100644
+--- a/pkgs/development/ocaml-modules/frontc/default.nix
++++ b/pkgs/development/ocaml-modules/frontc/default.nix
+@@ -6,14 +6,14 @@
+   menhir,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "coin";
-   version = "0.1.4";
-   minimalOCamlVersion = "4.03";
+   pname = "FrontC";
+   version = "4.1.0";
  
-   src = fetchurl {
--    url = "https://github.com/mirage/coin/releases/download/v${version}/coin-${version}.tbz";
-+    url = "https://github.com/mirage/coin/releases/download/v${finalAttrs.version}/coin-${finalAttrs.version}.tbz";
-     sha256 = "sha256:0069qqswd1ik5ay3d5q1v1pz0ql31kblfsnv0ax0z8jwvacp3ack";
+   src = fetchFromGitHub {
+     owner = "BinaryAnalysisPlatform";
+     repo = "FrontC";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "1mi1vh4qgscnb470qwidccaqd068j1bqlz6pf6wddk21paliwnqb";
    };
  
-@@ -34,4 +34,4 @@ buildDunePackage rec {
-     maintainers = [ ];
-     mainProgram = "coin.generate";
+@@ -22,10 +22,10 @@ buildDunePackage rec {
+   nativeBuildInputs = [ menhir ];
+ 
+   meta = {
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     inherit (ocaml.meta) platforms;
+     description = "C Parsing Library";
+     license = lib.licenses.lgpl21;
+     maintainers = [ lib.maintainers.maurer ];
    };
 -}
 +})
