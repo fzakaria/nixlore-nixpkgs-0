@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 16.26.1 -> 17.0.0
-Date: Wed, 21 Jan 2026 23:42:14 +0000
-Message-ID: <480373.merged.1769038934@nixpkgs.nixlore.dev>
-In-Reply-To: <480373@nixpkgs.nixlore.dev>
-References: <480373@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hyprlandPlugins.hy3
+Date: Wed, 21 Jan 2026 23:53:18 +0000
+Message-ID: <480513.c3781702049@nixpkgs.nixlore.dev>
+In-Reply-To: <480513@nixpkgs.nixlore.dev>
+References: <480513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480373
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480513#issuecomment-3781702049
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0358f6ee6cac81bb03cb19aa2f51eb8ff381a78.
+Fixed in #480983
