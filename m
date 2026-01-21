@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sabctools: 9.3.0 -> 9.3.1
-Date: Wed, 21 Jan 2026 13:41:08 +0000
-Message-ID: <482247.merged.1769002868@nixpkgs.nixlore.dev>
-In-Reply-To: <482247@nixpkgs.nixlore.dev>
-References: <482247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{magika,rembg,markitdown}: fix build on aarch64-linux by disabling tests
+Date: Wed, 21 Jan 2026 13:43:02 +0000
+Message-ID: <482225.r3687320847@nixpkgs.nixlore.dev>
+In-Reply-To: <482225@nixpkgs.nixlore.dev>
+References: <482225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482247
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482225#pullrequestreview-3687320847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0888c7028d77cc95e75a805760876cff28cd0028.
+Approved.
+
+SGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
