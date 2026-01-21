@@ -1,48 +1,34 @@
-From: "Chen-nq-0" <Chen-nq-0@users.noreply.github.com>
+From: =?utf-8?q?=E9=99=88=E5=BF=B5=E7=A7=8B?= <woshiliuziao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update maintainer-list.nix
-Date: Wed, 21 Jan 2026 15:37:31 +0000
-Message-ID: <482316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update maintainer-list.nix
+Date: Wed, 21 Jan 2026 15:37:32 +0000
+Message-ID: <482316.patch.938e127d0b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <482316@nixpkgs.nixlore.dev>
+References: <482316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482316/commits/938e127d0b0aee2f7f66a98694e6f098b7893968
 X-GitHub-Login: Chen-nq-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Done
-
-<!-- Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- Built on platform:
-- [ ] x86_64-linux
-- [ ] aarch64-linux
-- [ ] x86_64-darwin
-- [ ] aarch64-darwin
-- Tested, as applicable:
-- [ ] [NixOS tests] in [nixos/tests].
-- [ ] [Package tests] at `passthru_tests`.
-- [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-- [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-- [ ] Module addition: when adding a new NixOS module.
-- [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482316
-base-commit: d8f7d884f66e48bc035863f3ac50933b6ffd55e0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4459836b0219..4912aade3fb1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29620,5 +29620,11 @@
+     githubId = 59917878;
+     name = "Mathias Zhang";
+   };
++  Chen-nq-0 = {
++    email = "woshiliuziao@gmail.com";
++    github = "Chen-nq-0";
++    githubId = "198324524";
++    name = "Chen-nq-0";
++  };
+   # keep-sorted end
+ }
