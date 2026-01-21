@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: remove pcre from build inputs
-Date: Wed, 21 Jan 2026 13:51:29 +0000
-Message-ID: <482258.merged.1769003489@nixpkgs.nixlore.dev>
-In-Reply-To: <482258@nixpkgs.nixlore.dev>
-References: <482258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{magika,rembg,markitdown}: fix build on aarch64-linux by disabling tests
+Date: Wed, 21 Jan 2026 13:52:35 +0000
+Message-ID: <482225.merged.1769003555@nixpkgs.nixlore.dev>
+In-Reply-To: <482225@nixpkgs.nixlore.dev>
+References: <482225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482258
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482225
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 655d632475aab9d431e81cbcec8c361e4233bb82.
+Merged into master as e336b4e1e78b5a5f135fa72f7ec091c5d03ca0e1.
