@@ -1,34 +1,41 @@
-From: "Ming-Chuan" <ming@culpring.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencc: patch CVE-2025-15536
-Date: Wed, 21 Jan 2026 09:30:02 +0000
-Message-ID: <482221.patch.381dfe4525ae@nixpkgs.nixlore.dev>
-In-Reply-To: <482221@nixpkgs.nixlore.dev>
-References: <482221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-vision: 3.11.0 -> 3.12.0
+Date: Wed, 21 Jan 2026 09:31:45 +0000
+Message-ID: <482217.c3777074562@nixpkgs.nixlore.dev>
+In-Reply-To: <482217@nixpkgs.nixlore.dev>
+References: <482217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482221/commits/381dfe4525aef3c913d092bcac7534e95469cde8
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482217#issuecomment-3777074562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencc/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencc/package.nix b/pkgs/by-name/op/opencc/package.nix
-index 820da80aa8dd..c156b9ca79ac 100644
---- a/pkgs/by-name/op/opencc/package.nix
-+++ b/pkgs/by-name/op/opencc/package.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/BYVoid/OpenCC/commit/72cae18cfe4272f2b11c9ec1c44d6af7907abcab.patch";
-       hash = "sha256-Cd95AsW/tLk2l8skxqfEfQUm0t23G4ocoirauwMbuwk=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2025-15536.patch";
-+      url = "https://github.com/BYVoid/OpenCC/commit/345c9a50ab07018f1b4439776bad78a0d40778ec.patch";
-+      hash = "sha256-lwzVRcCkMjHniaOQeoicO9fpEhyku2yhiPREk0WoXVM=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482217`
+Commit: `ed8484865ed52e6f1cc607abf1d42c8b0f2b479f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- owocr
+- owocr.dist
+- python313Packages.google-cloud-vision
+- python313Packages.google-cloud-vision.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python314Packages.google-cloud-vision
+- python314Packages.google-cloud-vision.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- unstructured-api
