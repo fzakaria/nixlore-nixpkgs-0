@@ -1,38 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.ujson: 5.10.0 -> 5.11.0
-Date: Wed, 21 Jan 2026 17:43:07 +0000
-Message-ID: <482364.patch.c417c142165e@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.umap-learn: 0.5.9.post2 -> 0.5.11
+Date: Wed, 21 Jan 2026 17:43:08 +0000
+Message-ID: <482364.patch.78e33eb3a0e7@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/c417c142165eb9a2bff2212592328c6a458ca608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/78e33eb3a0e797f10f1c329dfbb65b94c759206d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/lmcinnes/umap/releases/tag/release-release-0.5.11
+
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/ujson/default.nix | 4 ++--
+ pkgs/development/python-modules/umap-learn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
-index 5795f3c89a1b..79049b56dc9d 100644
---- a/pkgs/development/python-modules/ujson/default.nix
-+++ b/pkgs/development/python-modules/ujson/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
+index 5c4743fdbae2..b6b16b5b5d42 100644
+--- a/pkgs/development/python-modules/umap-learn/default.nix
++++ b/pkgs/development/python-modules/umap-learn/default.nix
+@@ -34,14 +34,14 @@
  
  buildPythonPackage rec {
-   pname = "ujson";
--  version = "5.10.0";
-+  version = "5.11.0";
-   format = "setuptools";
+   pname = "umap-learn";
+-  version = "0.5.9.post2";
++  version = "0.5.11";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s82PPF2MdzglfxAYiARE97fZtmIyxkZJ9WLXuoatS8E=";
-+    hash = "sha256-4gSub5CfCZumtrlCExzuNZ3dorbk6jnBLri5kf4gEOA=";
+   src = fetchFromGitHub {
+     owner = "lmcinnes";
+     repo = "umap";
+     tag = "release-${version}";
+-    hash = "sha256-ollUXPVB07v6DkQ/d1eke0/j1f4Ekfygo1r6CtIRTuk=";
++    hash = "sha256-V63W9ax7iOq5+oZFRWaQbAws942JBeufnQ3IF4rcgko=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   build-system = [ setuptools ];
