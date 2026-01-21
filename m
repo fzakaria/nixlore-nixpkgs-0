@@ -1,29 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
-Date: Wed, 21 Jan 2026 17:40:21 +0000
-Message-ID: <474068.rc2713654378@nixpkgs.nixlore.dev>
-In-Reply-To: <474068.patch.bfdb4e398ce6@nixpkgs.nixlore.dev>
-References: <474068@nixpkgs.nixlore.dev> <474068.patch.bfdb4e398ce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: 3.1.2-1054 -> 3.1.3-1062
+Date: Wed, 21 Jan 2026 17:54:17 +0000
+Message-ID: <474422.merged.1769018057@nixpkgs.nixlore.dev>
+In-Reply-To: <474422@nixpkgs.nixlore.dev>
+References: <474422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#discussion_r2713654378
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argonaut/package.nix b/pkgs/by-name/ar/argonaut/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  pname = "argonaut";
-> +  version = "2.10.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "darksworm";
-> +    repo = "argonaut";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-AE39NM8FkfuD6V32GYh02RrqQM4uaZPL2IgtZE6ceMA=";
-
-```suggestion
-    hash = "sha256-AE39NM8FkfuD6V32GYh02RrqQM4uaZPL2IgtZE6ceMA=";
-```
+Merged into master as 8968d5b0037dc7aabd9a04b6b01e86a9fc69dc73.
