@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.executorch: fix build with GCC 15
-Date: Wed, 21 Jan 2026 14:51:33 +0000
-Message-ID: <482299.c3778541508@nixpkgs.nixlore.dev>
-In-Reply-To: <482299@nixpkgs.nixlore.dev>
-References: <482299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: 0.8.0 -> 0.8.1
+Date: Wed, 21 Jan 2026 14:52:04 +0000
+Message-ID: <482300.c3778543927@nixpkgs.nixlore.dev>
+In-Reply-To: <482300@nixpkgs.nixlore.dev>
+References: <482300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482299#issuecomment-3778541508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482300#issuecomment-3778543927
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 482299`
-Commit: `cae93b24836783e409a3b4521f578ec61f556e46`
+Command: `nixpkgs-review pr 482300`
+Commit: `4511ba4db79a7e5ef7ece6ba95501605245257c7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.executorch
-- python313Packages.executorch.dist
+- air-formatter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- air-formatter
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- air-formatter
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- air-formatter
