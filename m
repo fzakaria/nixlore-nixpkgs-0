@@ -1,12 +1,12 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ypy-websocket: drop
-Date: Wed, 21 Jan 2026 16:51:37 +0000
-Message-ID: <482346.patch.a72b3aee328c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.y-py: drop
+Date: Wed, 21 Jan 2026 16:51:38 +0000
+Message-ID: <482346.patch.09f253e365fb@nixpkgs.nixlore.dev>
 In-Reply-To: <482346@nixpkgs.nixlore.dev>
 References: <482346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482346/commits/a72b3aee328ceae5b8e61b2259463a9095923bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482346/commits/09f253e365fb8f5edf96a255701a2db878aeb6c5
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,144 +14,111 @@ Content-Transfer-Encoding: 8bit
 
 This package was archived upstream [1].
 
-[1] https://github.com/y-crdt/ypy-websocket
+[1] https://github.com/y-crdt/ypy
 ---
- .../python-modules/jupyter-ydoc/default.nix   |  6 +-
- .../python-modules/ypy-websocket/default.nix  | 68 -------------------
+ .../python-modules/pycrdt/default.nix         |  2 -
+ .../python-modules/y-py/default.nix           | 48 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 4 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ypy-websocket/default.nix
+ 4 files changed, 1 insertion(+), 52 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/y-py/default.nix
 
-diff --git a/pkgs/development/python-modules/jupyter-ydoc/default.nix b/pkgs/development/python-modules/jupyter-ydoc/default.nix
-index 89426c8b90e1..421e16fbe59d 100644
---- a/pkgs/development/python-modules/jupyter-ydoc/default.nix
-+++ b/pkgs/development/python-modules/jupyter-ydoc/default.nix
-@@ -12,8 +12,8 @@
+diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
+index 34c0484ee440..da505140c3e4 100644
+--- a/pkgs/development/python-modules/pycrdt/default.nix
++++ b/pkgs/development/python-modules/pycrdt/default.nix
+@@ -12,7 +12,6 @@
+   pydantic,
    pytestCheckHook,
+   trio,
+-  y-py,
  
-   # tests
-+  pycrdt-websocket,
-   websockets,
--  ypy-websocket,
+   nix-update-script,
  }:
- 
- buildPythonPackage rec {
-@@ -39,8 +39,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
+@@ -50,7 +49,6 @@ buildPythonPackage rec {
+     pydantic
      pytestCheckHook
-+    pycrdt-websocket
-     websockets
--    ypy-websocket
+     trio
+-    y-py
    ];
  
-   # requires a Node.js environment
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     changelog = "https://github.com/jupyter-server/jupyter_ydoc/blob/${src.tag}/CHANGELOG.md";
--    description = "Document structures for collaborative editing using Ypy";
-+    description = "Document structures for collaborative editing using Yjs/pycrdt";
-     homepage = "https://github.com/jupyter-server/jupyter_ydoc";
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.jupyter ];
-diff --git a/pkgs/development/python-modules/ypy-websocket/default.nix b/pkgs/development/python-modules/ypy-websocket/default.nix
+   pytestFlags = [
+diff --git a/pkgs/development/python-modules/y-py/default.nix b/pkgs/development/python-modules/y-py/default.nix
 deleted file mode 100644
-index 13cf2bbe3d17..000000000000
---- a/pkgs/development/python-modules/ypy-websocket/default.nix
+index 872ec058b9cf..000000000000
+--- a/pkgs/development/python-modules/y-py/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  buildPythonPackage,
--  fetchFromGitHub,
--
--  # build-system
--  hatchling,
--
--  # dependencies
--  aiosqlite,
--  anyio,
--  y-py,
--
--  # testing
--  pytest-asyncio,
+-  fetchPypi,
+-  rustPlatform,
+-  cargo,
+-  rustc,
+-  libiconv,
 -  pytestCheckHook,
--  uvicorn,
--  websockets,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "ypy-websocket";
--  version = "0.12.4";
+-  pname = "y-py";
+-  version = "0.6.2";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "y-crdt";
--    repo = "ypy-websocket";
--    tag = "v${version}";
--    hash = "sha256-48x+MUhev9dErC003XOP3oGKd5uOghlBFgcR8Nm/0xs=";
+-  src = fetchPypi {
+-    pname = "y_py";
+-    inherit version;
+-    hash = "sha256-R1eoKlBAags6MzqgEiAZozG9bxbkn+1n3KQj+Siz/U0=";
 -  };
 -
--  build-system = [ hatchling ];
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
+-    hash = "sha256-Wh25tLOVhAYFLqjOrKSu4klB1hGSOMconC1xZG31Dbw=";
+-  };
 -
--  pythonRelaxDeps = [ "aiofiles" ];
--
--  dependencies = [
--    aiosqlite
--    anyio
--    y-py
+-  nativeBuildInputs = [
+-    rustPlatform.cargoSetupHook
+-    rustPlatform.maturinBuildHook
+-    cargo
+-    rustc
 -  ];
 -
--  pythonImportsCheck = [ "ypy_websocket" ];
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
 -
--  __darwinAllowLocalNetworking = true;
+-  pythonImportsCheck = [ "y_py" ];
 -
--  nativeCheckInputs = [
--    pytest-asyncio
--    pytestCheckHook
--    uvicorn
--    websockets
--  ];
--
--  disabledTestPaths = [
--    # requires installing yjs Node.js module
--    "tests/test_ypy_yjs.py"
--    # Depends on no longer maintained ypy
--    "tests/test_asgi.py"
--  ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
 -  meta = {
--    changelog = "https://github.com/y-crdt/ypy-websocket/blob/${src.rev}/CHANGELOG.md";
--    description = "WebSocket Connector for Ypy";
--    homepage = "https://github.com/y-crdt/ypy-websocket";
+-    description = "Python bindings for Y-CRDT";
+-    homepage = "https://github.com/y-crdt/ypy";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 756c28ec3492..f4b2d782230d 100644
+index f4b2d782230d..76cc374d42c7 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -538,6 +538,7 @@ mapAliases {
+@@ -537,6 +537,7 @@ mapAliases {
+   xapp = throw "'xapp' has been renamed to/replaced by 'python-xapp'"; # Converted to throw 2025-10-29
    xbox-webapi = throw "xbox-webapi was removed because Home Assistant switched to python-xbox"; # added 2025-12-03
    XlsxWriter = throw "'XlsxWriter' has been renamed to/replaced by 'xlsxwriter'"; # Converted to throw 2025-10-29
++  y-py = throw "'y-py' has been removed as it was archived upstream; consider using 'pycrdt' instead"; # Added 2026-01-21
    Yapsy = throw "'Yapsy' has been renamed to/replaced by 'yapsy'"; # Converted to throw 2025-10-29
-+  ypy-websocket = throw "'ypy-websocket' has been removed as it was archived upstream; consider using 'pycrdt-websocket' instead"; # Added 2026-01-21
+   ypy-websocket = throw "'ypy-websocket' has been removed as it was archived upstream; consider using 'pycrdt-websocket' instead"; # Added 2026-01-21
    z3 = throw "'z3' has been renamed to/replaced by 'z3-solver'"; # Converted to throw 2025-10-29
-   zc-buildout221 = throw "'zc-buildout221' has been renamed to/replaced by 'zc-buildout'"; # Converted to throw 2025-10-29
-   zc_lockfile = throw "'zc_lockfile' has been renamed to/replaced by 'zc-lockfile'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3240f13cb592..f077210e4f44 100644
+index f077210e4f44..9766076552d1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21052,8 +21052,6 @@ self: super: with self; {
+@@ -20952,8 +20952,6 @@ self: super: with self; {
  
-   yoyo-migrations = callPackage ../development/python-modules/yoyo-migrations { };
+   xyzservices = callPackage ../development/python-modules/xyzservices { };
  
--  ypy-websocket = callPackage ../development/python-modules/ypy-websocket { };
+-  y-py = callPackage ../development/python-modules/y-py { };
 -
-   yq = callPackage ../development/python-modules/yq { inherit (pkgs) jq; };
+   yabadaba = callPackage ../development/python-modules/yabadaba { };
  
-   yt-dlp = toPythonModule (pkgs.yt-dlp.override { python3Packages = self; });
+   yacs = callPackage ../development/python-modules/yacs { };
