@@ -1,58 +1,75 @@
-From: "BlueNebulaDev" <BlueNebulaDev@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tuned: profiles in ppd.conf are listed in the wrong order (different from power-profiles-daemon's) which causes KDE's plasma-powerdevil to misbehave
-Date: Wed, 21 Jan 2026 15:49:53 +0000
-Message-ID: <482325@nixpkgs.nixlore.dev>
+Subject: ladybird: crash when any web page is loaded
+Date: Wed, 21 Jan 2026 15:51:23 +0000
+Message-ID: <482326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482325
-X-GitHub-Login: BlueNebulaDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482326
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Stable (25.11)
+- Unstable (26.05)
 
 ### Describe the bug
 
-KDE's systray icon which lets you switch power profile (part of plasma-powerdevil) expects PPD to list its three profiles in the order [power-saver, balanced, performance].
-
-However, TuneD's PPD interface lists them in the order [balanced, performance, power-saver]. You can verify this by running:
-```bash
-dbus-send --system --print-reply --dest=net.hadess.PowerProfiles /net/hadess/PowerProfiles org.freedesktop.DBus.Properties.Get string:net.hadess.PowerProfiles string:Profiles
-```
-This happens because they're listed in the wrong order in `/etc/tuned/ppd.conf`:
-```
-[battery]
-balanced=balanced-battery
-
-[main]
-battery_detection=true
-default=balanced
-
-[profiles]
-balanced=balanced
-performance=throughput-performance
-power-saver=powersave
-```
-I believe they're listed in this order because the INI file generator sorts the keys alphabetically.
+Ladybird crashes on `example.org`, even though it did not crash on simple websites before.
 
 ### Steps to reproduce
 
-Enable TuneD and KDE, then scroll over the battery icon in KDE's systray.
+1. Open Ladybird
+2. Open `example.org`
 
 ### Expected behaviour
 
-When scrolling the power profiles should change in the order `power-saver` ← `balanced` → `performance`, like the applet's slider shows.
+Ladybird should not crash
 
 ### Screenshots
 
-https://github.com/user-attachments/assets/9718b959-45bd-4877-a432-c43b83d720ac
+_No response_
 
 ### Relevant log output
 ```console
+VERIFICATION FAILED: may_defer || !called_from_inside_function at /build/source/AK/Function.h:283
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-core.so.0 Core::Notifier::~Notifier() 0xe4) [0x7f0f347ce354]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-ipc.so.0 IPC::TransportSocket::~TransportSocket() 0x61e) [0x7f0f3666ac9e]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-ipc.so.0 IPC::ConnectionBase::~ConnectionBase() 0x83) [0x7f0f36658f83]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-webview.so.0 WebView::WebContentClient::~WebContentClient() 0x11) [0x7f0f35d3e681]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-ipc.so.0(+0x17c49) [0x7f0f36668c49]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-core.so.0 Core::Notifier::event(Core::Event&) 0x61) [0x7f0f347ce5e1]
+/home/suhr/.nix-profile/bin/Ladybird(+0x3b515) [0x56094b132515]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6(+0x22db09) [0x7f0f3422db09]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6 QSocketNotifier::activated(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal) 0x63) [0x7f0f3423d533]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6 QSocketNotifier::event(QEvent*) 0x10b) [0x7f0f3423dd2b]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Widgets.so.6 QApplicationPrivate::notify_helper(QObject*, QEvent*) 0x8f) [0x7f0f35fa628f]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6 QCoreApplication::notifyInternal2(QObject*, QEvent*) 0x168) [0x7f0f341be6a8]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6(+0x4fd34d) [0x7f0f344fd34d]
+/nix/store/f7rcazhd826xlcz43il4vafv28888cgj-glib-2.86.3/lib/libglib-2.0.so.0(+0x6282b) [0x7f0f2fbb182b]
+/nix/store/f7rcazhd826xlcz43il4vafv28888cgj-glib-2.86.3/lib/libglib-2.0.so.0(+0x65e08) [0x7f0f2fbb4e08]
+/nix/store/f7rcazhd826xlcz43il4vafv28888cgj-glib-2.86.3/lib/libglib-2.0.so.0(g_main_context_iteration+0x2f) [0x7f0f2fbb56af]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6 QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) 0x5d) [0x7f0f344fc10d]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6 QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) 0x1ab) [0x7f0f341cc1eb]
+/nix/store/jq8mka96cq81mfzm4svzmbalna8asqfn-qtbase-6.10.1/lib/libQt6Core.so.6 QCoreApplication::exec() 0xa9) [0x7f0f341c7599]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-core.so.0 Core::EventLoop::exec() 0x53) [0x7f0f347c2043]
+/nix/store/4b1y293pv6slcz0n4p33xijra327pf16-ladybird-0-unstable-2026-01-11/bin/../lib/liblagom-webview.so.0 WebView::Application::execute() 0x55) [0x7f0f35c70a25]
+/home/suhr/.nix-profile/bin/Ladybird(+0x2dd9a) [0x56094b124d9a]
+/home/suhr/.nix-profile/bin/Ladybird(main+0x12e) [0x56094b11aa1e]
+/nix/store/j193mfi0f921y0kfs8vjc1znnr45ispv-glibc-2.40-66/lib/libc.so.6(+0x2a4c5) [0x7f0f2fe2a4c5]
+/nix/store/j193mfi0f921y0kfs8vjc1znnr45ispv-glibc-2.40-66/lib/libc.so.6(__libc_start_main+0x88) [0x7f0f2fe2a578]
+/home/suhr/.nix-profile/bin/Ladybird(+0x23b35) [0x56094b11ab35]
+4089.013 WebContent(15716): Failed to receive message_id: 47
+4089.013 WebContent(15716): WebContent client disconnected during DidRequestCookie. Exiting peacefully.
+Error: nu::shell::core_dumped
 
+  × External command core dumped
+   ╭─[entry #6:1:1]
+ 1 │ Ladybird
+   · ────┬───
+   ·     ╰── core dumped with SIGILL (4)
+   ╰────
 ```
 ### Additional context
 
@@ -61,15 +78,17 @@ _No response_
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.66, NixOS, 25.11 (Xantusia), 25.11.20260118.77ef7a2`
+ - host os: `Linux 6.18.6, NixOS, 26.05 (Yarara), 26.05.20260121.203f2dd`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/k2qc4rkw61g6927q0wf040vssy7z51a1-source`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos"`
+ - channels(suhr): `""`
+ - nixpkgs: `/nix/store/fn65sjd7khah5bacxpi7ja6dwcbi9k8h-source`
 
 ### Notify maintainers
 
-@getchoo
+@fgaz @06kellyjac
 
 ---
 
@@ -89,4 +108,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/482325
+GitHub: https://github.com/NixOS/nixpkgs/issues/482326
