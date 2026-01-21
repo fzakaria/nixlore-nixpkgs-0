@@ -1,48 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-clasp: fix postInstall rm on missing symlinks
-Date: Wed, 21 Jan 2026 13:20:53 +0000
-Message-ID: <476952.c3778109056@nixpkgs.nixlore.dev>
-In-Reply-To: <476952@nixpkgs.nixlore.dev>
-References: <476952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rosbags: add missing safelz4 dependency on python >=3.14
+Date: Wed, 21 Jan 2026 16:24:50 +0000
+Message-ID: <477020.rc2713344735@nixpkgs.nixlore.dev>
+In-Reply-To: <477020.patch.1c2fa842627b@nixpkgs.nixlore.dev>
+References: <477020@nixpkgs.nixlore.dev> <477020.patch.1c2fa842627b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476952#issuecomment-3778109056
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477020#discussion_r2713344735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/safelz4/default.nix b/pkgs/development/python-modules/safelz4/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  build-system = [
+> +    cargo
+> +    rustPlatform.cargoSetupHook
+> +    rustPlatform.maturinBuildHook
+> +    rustc
+> +  ];
+> +
+> +  nativeCkeckInputs = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476952`
-Commit: `9f0290b050ab2e90d955344704f00a398611f9d8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- google-clasp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- google-clasp
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- google-clasp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- google-clasp
+```suggestion
+  nativeCheckInputs = [
+```
