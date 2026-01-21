@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove exec bit from files that don't need it
-Date: Mon, 19 Jan 2026 22:01:38 +0000
-Message-ID: <461314.r3679741899@nixpkgs.nixlore.dev>
-In-Reply-To: <461314@nixpkgs.nixlore.dev>
-References: <461314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel-agent: Enable systemd monitoring
+Date: Wed, 21 Jan 2026 21:28:38 +0000
+Message-ID: <461327.c3781248850@nixpkgs.nixlore.dev>
+In-Reply-To: <461327@nixpkgs.nixlore.dev>
+References: <461327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461314#pullrequestreview-3679741899
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461327#issuecomment-3781248850
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+I mean, we could `services.dbus.implementation = lib.mkDefault "broker";` inside this service.
