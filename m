@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-texttospeech: 2.33.0 -> 2.34.0
-Date: Wed, 21 Jan 2026 05:19:16 +0000
-Message-ID: <482173.patch.3c18b171c64b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.google-cloud-texttospeech: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 05:19:17 +0000
+Message-ID: <482173.patch.70c05c599596@nixpkgs.nixlore.dev>
 In-Reply-To: <482173@nixpkgs.nixlore.dev>
 References: <482173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482173/commits/3c18b171c64bdfc046f5921d066abfa99ea9f5c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482173/commits/70c05c599596acd1d567c81738715e83165c15f8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-texttospeech/default.nix  | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index e8a6cfe871af..3e9752c4cee3 100644
+index 3e9752c4cee3..992677d8936c 100644
 --- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -13,13 +13,13 @@
+@@ -11,14 +11,14 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "google-cloud-texttospeech";
--  version = "2.33.0";
-+  version = "2.34.0";
+   version = "2.34.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "google_cloud_texttospeech";
-     inherit version;
--    hash = "sha256-MRFXt0IQzEd38UiramK8LMJLP1Kn3BBsCgIjwYMLYY8=";
-+    hash = "sha256-ZYN8O8co83KQAJ2++JLfh+rkWtgJBVWQltEQeCIHT2I=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-ZYN8O8co83KQAJ2++JLfh+rkWtgJBVWQltEQeCIHT2I=";
    };
  
-   build-system = [ setuptools ];
+@@ -52,8 +52,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Google Cloud Text-to-Speech API client library";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-texttospeech";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-texttospeech-v${version}/packages/google-cloud-texttospeech/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-texttospeech-v${finalAttrs.version}/packages/google-cloud-texttospeech/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
