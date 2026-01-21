@@ -1,27 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hongdown: init at 0.3.2
-Date: Wed, 21 Jan 2026 11:35:52 +0000
-Message-ID: <478761.c3777613116@nixpkgs.nixlore.dev>
-In-Reply-To: <478761@nixpkgs.nixlore.dev>
-References: <478761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dissolve c3d2 team
+Date: Wed, 21 Jan 2026 15:45:56 +0000
+Message-ID: <478809.rc2713174169@nixpkgs.nixlore.dev>
+In-Reply-To: <478809.rc2709664263@nixpkgs.nixlore.dev>
+References: <478809@nixpkgs.nixlore.dev> <478809.rc2709664263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478761#issuecomment-3777613116
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478809#discussion_r2713174169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MathisWellmann wants to merge this PR.
+> diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
+> @@ -40,6 +40,6 @@ stdenvNoCC.mkDerivation rec {
+>      license = lib.licenses.gpl2Plus;
+>      homepage = "https://www.mediawiki.org/";
+>      platforms = lib.platforms.all;
+> -    teams = [ lib.teams.c3d2 ];
+> +    teams = with lib.maintainers; [ SuperSandro2000 ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :x: MathisWellmann is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+#482321
