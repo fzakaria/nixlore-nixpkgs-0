@@ -1,44 +1,28 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ramalama: 0.15.0 -> 0.17.1
-Date: Wed, 21 Jan 2026 02:48:36 +0000
-Message-ID: <482154.c3775885223@nixpkgs.nixlore.dev>
-In-Reply-To: <482154@nixpkgs.nixlore.dev>
-References: <482154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.48.0 -> 0.49.0
+Date: Wed, 21 Jan 2026 02:58:46 +0000
+Message-ID: <482106.c3775904253@nixpkgs.nixlore.dev>
+In-Reply-To: <482106@nixpkgs.nixlore.dev>
+References: <482106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482154#issuecomment-3775885223
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482106#issuecomment-3775904253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@cybardev wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cybardev is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 482154`
-Commit: `f327ae27364d56450b547e49e1fed2221eae8ecf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ramalama
-- ramalama.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
