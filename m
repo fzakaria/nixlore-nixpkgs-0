@@ -1,73 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.time-machine: 2.19.0 -> 3.2.0
-Date: Wed, 21 Jan 2026 17:42:34 +0000
-Message-ID: <482364.patch.b040f125bd2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.tinyio: 0.2.0 -> 0.3.0
+Date: Wed, 21 Jan 2026 17:42:35 +0000
+Message-ID: <482364.patch.c0f29d120bba@nixpkgs.nixlore.dev>
 In-Reply-To: <482364@nixpkgs.nixlore.dev>
 References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/b040f125bd2ff8419d2905222e96c8aee6663802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364/commits/c0f29d120bba6b22aa11d586935a14b584931b44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/adamchainz/time-machine/blob/3.2.0/CHANGELOG.rst
+https://github.com/patrick-kidger/tinyio/releases/tag/v0.3.0
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../python-modules/time-machine/default.nix      | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/tinyio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
-index 505c5927bd26..af3c2c6546a9 100644
---- a/pkgs/development/python-modules/time-machine/default.nix
-+++ b/pkgs/development/python-modules/time-machine/default.nix
-@@ -5,19 +5,20 @@
-   setuptools,
-   python-dateutil,
-   tokenize-rt,
-+  freezegun,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/tinyio/default.nix b/pkgs/development/python-modules/tinyio/default.nix
+index eff689b2d5ea..d969137dc5f0 100644
+--- a/pkgs/development/python-modules/tinyio/default.nix
++++ b/pkgs/development/python-modules/tinyio/default.nix
+@@ -13,14 +13,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "time-machine";
--  version = "2.19.0";
-+  version = "3.2.0";
+ buildPythonPackage rec {
+   pname = "tinyio";
+-  version = "0.2.0";
++  version = "0.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "adamchainz";
-     repo = "time-machine";
--    tag = version;
--    hash = "sha256-bPpn+RNlvy/tkFrxDY4Q13fNlNuMFj1+br8M2uU3t9A=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-UWoKvNz0ojVZtkIUGT02zJitza+mkyToANQMsU64xL4=";
+     owner = "patrick-kidger";
+     repo = "tinyio";
+     tag = "v${version}";
+-    hash = "sha256-5Fk+/tT6mkyIosRKTFG5XuFtAM5wy3v0npiJjN47WV8=";
++    hash = "sha256-zAmsUe1fQeTxv0U++lU6abaP8YQMLlF3rkI7eyhTK0I=";
    };
  
-   build-system = [ setuptools ];
-@@ -31,9 +32,10 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    freezegun
-     pytestCheckHook
-   ]
--  ++ optional-dependencies.cli;
-+  ++ finalAttrs.passthru.optional-dependencies.cli;
- 
-   disabledTests = [
-     # https://github.com/adamchainz/time-machine/issues/405
-@@ -50,8 +52,8 @@ buildPythonPackage rec {
+   build-system = [
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Travel through time in your tests";
-     homepage = "https://github.com/adamchainz/time-machine";
--    changelog = "https://github.com/adamchainz/time-machine/blob/${src.rev}/CHANGELOG.rst";
-+    changelog = "https://github.com/adamchainz/time-machine/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
+     description = "Dead-simple event loop for Python";
+     homepage = "https://github.com/patrick-kidger/tinyio";
+-    changelog = "https://github.com/patrick-kidger/tinyio/releases/tag/v${version}";
++    changelog = "https://github.com/patrick-kidger/tinyio/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
    };
--}
-+})
