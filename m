@@ -1,66 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.agentic-thread-hunting-framework: 0.2.2 -> 0.4.0
-Date: Wed, 21 Jan 2026 21:47:55 +0000
-Message-ID: <482432.patch.297e91481fda@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.agentic-thread-hunting-framework: use finalAttrs
+Date: Wed, 21 Jan 2026 21:47:56 +0000
+Message-ID: <482432.patch.c952ced000e8@nixpkgs.nixlore.dev>
 In-Reply-To: <482432@nixpkgs.nixlore.dev>
 References: <482432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482432/commits/297e91481fdab653ba04f0914dcb9b7e6243927e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482432/commits/c952ced000e833370ed7730c03b41dee10188988
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../agentic-threat-hunting-framework/default.nix          | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../agentic-threat-hunting-framework/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix b/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
-index c9b661eee919..a123ba6428ff 100644
+index a123ba6428ff..cbce1c8e2635 100644
 --- a/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
 +++ b/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
-@@ -5,23 +5,25 @@
-   setuptools,
-   click,
-   jinja2,
-+  python-dotenv,
-   pyyaml,
-   rich,
-   pytest-cov-stub,
-   pytestCheckHook,
-   scikit-learn,
-+  requests,
+@@ -14,7 +14,7 @@
+   requests,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "agentic-threat-hunting-framework";
--  version = "0.2.2";
-+  version = "0.4.0";
+   version = "0.4.0";
    pyproject = true;
- 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "Nebulock-Inc";
      repo = "agentic-threat-hunting-framework";
-     tag = "v${version}";
--    hash = "sha256-rt7WmBCbSqoZBpwGi7dzh8QDw8Iby3LSdavnCot1Hr0=";
-+    hash = "sha256-WU58wQGlUgbOqcIE7EKtABNvTKtvTiRO9iJLW4gXDlI=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-WU58wQGlUgbOqcIE7EKtABNvTKtvTiRO9iJLW4gXDlI=";
    };
  
-   build-system = [ setuptools ];
-@@ -29,6 +31,7 @@ buildPythonPackage rec {
-   dependencies = [
-     click
-     jinja2
-+    python-dotenv
-     pyyaml
-     rich
-   ];
-@@ -40,6 +43,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytestCheckHook
-+    requests
-   ];
- 
-   pythonImportsCheck = [ "athf" ];
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Framework for agentic threat hunting";
+     homepage = "https://github.com/Nebulock-Inc/agentic-threat-hunting-framework";
+-    changelog = "https://github.com/Nebulock-Inc/agentic-threat-hunting-framework/releases/tag/${src.tag}";
++    changelog = "https://github.com/Nebulock-Inc/agentic-threat-hunting-framework/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
