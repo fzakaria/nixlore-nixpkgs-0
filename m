@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grigio" <grigio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake42: add dev output
-Date: Wed, 21 Jan 2026 12:50:49 +0000
-Message-ID: <482268.c3777979938@nixpkgs.nixlore.dev>
-In-Reply-To: <482268@nixpkgs.nixlore.dev>
-References: <482268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update obs-cmd to 0.31.0
+Date: Wed, 21 Jan 2026 12:50:58 +0000
+Message-ID: <482266.closed.1768999858@nixpkgs.nixlore.dev>
+In-Reply-To: <482266@nixpkgs.nixlore.dev>
+References: <482266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482268#issuecomment-3777979938
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482266
+X-GitHub-Login: grigio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried that at #170712 but it didn't work out there.
+Closed without merging.
