@@ -1,44 +1,48 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/49] ocamlPackages.apron: migrate to finalAttrs
-Date: Wed, 21 Jan 2026 22:04:51 +0000
-Message-ID: <482440.patch.271f8626519d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/49] ocamlPackages.arg-complete: migrate to finalAttrs
+Date: Wed, 21 Jan 2026 22:04:52 +0000
+Message-ID: <482440.patch.ca4bb3ebcf0e@nixpkgs.nixlore.dev>
 In-Reply-To: <482440@nixpkgs.nixlore.dev>
 References: <482440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/271f8626519d8114f318a4a9f8e8de8ddf30f114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482440/commits/ca4bb3ebcf0e917c961a3bcd2ba71b539ab886f3
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/apron/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/arg-complete/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
-index f1206bab6ffb..c329f36bf345 100644
---- a/pkgs/development/ocaml-modules/apron/default.nix
-+++ b/pkgs/development/ocaml-modules/apron/default.nix
-@@ -14,13 +14,13 @@
-   pplite,
+diff --git a/pkgs/development/ocaml-modules/arg-complete/default.nix b/pkgs/development/ocaml-modules/arg-complete/default.nix
+index 341971b35e88..a981a79e8992 100644
+--- a/pkgs/development/ocaml-modules/arg-complete/default.nix
++++ b/pkgs/development/ocaml-modules/arg-complete/default.nix
+@@ -7,12 +7,12 @@
+   ounit2,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ocaml${ocaml.version}-apron";
-   version = "0.9.15";
-   src = fetchFromGitHub {
-     owner = "antoinemine";
-     repo = "apron";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-gHLCurydxX1pS66DTAWUJGl9Yqu9RWRjkZh6lXzM7YY=";
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "arg-complete";
+   version = "0.2.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/sim642/ocaml-arg-complete/releases/download/${version}/arg-complete-${version}.tbz";
++    url = "https://github.com/sim642/ocaml-arg-complete/releases/download/${finalAttrs.version}/arg-complete-${finalAttrs.version}.tbz";
+     hash = "sha256-SZvLaeeqY3j2LUvqxGs0Vw57JnnpdvAk1jnE3pk27QU=";
    };
  
-@@ -63,4 +63,4 @@ stdenv.mkDerivation rec {
-     description = "Numerical abstract domain library";
-     inherit (ocaml.meta) platforms;
+@@ -24,8 +24,8 @@ buildDunePackage rec {
+   meta = {
+     description = "Bash completion support for OCaml Stdlib.Arg";
+     homepage = "https://sim642.github.io/ocaml-arg-complete/";
+-    changelog = "https://raw.githubusercontent.com/sim642/ocaml-arg-complete/refs/tags/${version}/CHANGELOG.md";
++    changelog = "https://raw.githubusercontent.com/sim642/ocaml-arg-complete/refs/tags/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
    };
 -}
 +})
