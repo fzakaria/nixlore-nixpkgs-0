@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyrdfa3: 3.6.4 -> 3.6.5
-Date: Wed, 21 Jan 2026 22:46:51 +0000
-Message-ID: <482455.patch.efc0f6d27d30@nixpkgs.nixlore.dev>
-In-Reply-To: <482455@nixpkgs.nixlore.dev>
-References: <482455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydantic-compat: fix
+Date: Wed, 21 Jan 2026 22:46:54 +0000
+Message-ID: <482456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482455/commits/efc0f6d27d30daccb015d24a75ad2aeb35471a4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482456
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyrdfa3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pyrdfa3/default.nix b/pkgs/development/python-modules/pyrdfa3/default.nix
-index 56c854b026a0..e9967e47a988 100644
---- a/pkgs/development/python-modules/pyrdfa3/default.nix
-+++ b/pkgs/development/python-modules/pyrdfa3/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyrdfa3";
--  version = "3.6.4";
-+  version = "3.6.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-ZHEtGkvyGCllKzlxW62m58A7zxnLSfliwZCjj0YXIkM=";
-+    hash = "sha256-D8KP8UJq+AWxAK/3Fi22pD+iFeN/krzpsRO0Zf61Y+o=";
-   };
- 
-   build-system = [ setuptools ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482456
+base-commit: 2acc8637ba2b8cc0af96ff53b7484838b59991d9
