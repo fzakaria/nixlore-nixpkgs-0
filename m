@@ -1,32 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {deprecated-crypt-alternative,standard-crypt}: init at 3.13.0
-Date: Tue, 20 Jan 2026 21:05:27 +0000
-Message-ID: <459829.c3774946186@nixpkgs.nixlore.dev>
-In-Reply-To: <459829@nixpkgs.nixlore.dev>
-References: <459829@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Broken ancient packages
+Date: Wed, 21 Jan 2026 08:27:47 +0000
+Message-ID: <459759.c3776783601@nixpkgs.nixlore.dev>
+In-Reply-To: <459759@nixpkgs.nixlore.dev>
+References: <459759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459829#issuecomment-3774946186
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459759#issuecomment-3776783601
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 459829`
-Commit: `78dc675e06267c2d192807b7c1d05cdaef26f4c7`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.deprecated-crypt-alternative
-- python312Packages.deprecated-crypt-alternative.dist
-- python313Packages.deprecated-crypt-alternative
-- python313Packages.deprecated-crypt-alternative.dist
-- python313Packages.standard-crypt
-- python313Packages.standard-crypt.dist
+related https://github.com/NixOS/nixpkgs/issues/478862
