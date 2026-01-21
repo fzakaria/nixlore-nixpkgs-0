@@ -1,55 +1,42 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ci(bot): auto-label new package PRs with '8.has: package (new)'
-Date: Wed, 21 Jan 2026 23:52:45 +0000
-Message-ID: <482478.patch.bb0ec76b447f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ci(bot): auto-label package updates with '8.has: package (update)'
+Date: Wed, 21 Jan 2026 23:52:46 +0000
+Message-ID: <482478.patch.bf5645a0edff@nixpkgs.nixlore.dev>
 In-Reply-To: <482478@nixpkgs.nixlore.dev>
 References: <482478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478/commits/bb0ec76b447f21063beb0448b61cd54d85096735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478/commits/bf5645a0edffd6d7bfe8048a023b8255427cdb71
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checks all PR commit messages for ': init at' pattern and
-requires eval to report added packages (attrdiff.added).
+Checks all PR commit messages for version update pattern
+like 'packagename: X.Y.Z -> A.B.C'.
+
+Matches: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
 ---
- ci/github-script/bot.js | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ ci/github-script/bot.js | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index f812df3c565f..ba53aded5e37 100644
+index ba53aded5e37..b3c3af8ec389 100644
 --- a/ci/github-script/bot.js
 +++ b/ci/github-script/bot.js
-@@ -321,9 +321,28 @@ module.exports = async ({ github, context, core, dry }) => {
-         expectedHash: artifact.digest,
-       })
+@@ -344,6 +344,15 @@ module.exports = async ({ github, context, core, dry }) => {
+       evalLabels['8.has: package (new)'] =
+         hasNewPackages && commitsIndicateNewPackage
  
--      const evalLabels = JSON.parse(
-+      const changedPaths = JSON.parse(
-         await readFile(`${pull_number}/changed-paths.json`, 'utf-8'),
--      ).labels
++      // Label package update PRs: "packagename: X.Y.Z -> A.B.C"
++      // Matches versions like: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
++      // Exclude NixOS module commits like "nixos/ncps: types.str -> types.path"
++      const updatePackagePattern = /(?<!nixos\/\S+): [\w.-]+ (->|→) [\w.-]+/
++      const commitsIndicateUpdate = commitMessages.some((msg) =>
++        updatePackagePattern.test(msg),
 +      )
-+      const evalLabels = changedPaths.labels
++      evalLabels['8.has: package (update)'] = commitsIndicateUpdate
 +
-+      // Fetch all PR commits to check their messages for package patterns
-+      const prCommits = await github.paginate(github.rest.pulls.listCommits, {
-+        ...context.repo,
-+        pull_number,
-+        per_page: 100,
-+      })
-+      const commitMessages = prCommits.map((c) => c.commit.message)
-+
-+      // Label new package PRs: "packagename: init at X.Y.Z"
-+      // Exclude NixOS module commits like "nixos/timekpr: init at 0.5.8"
-+      const newPackagePattern = /(?<!nixos\/\S+): init at\b/
-+      const hasNewPackages = changedPaths.attrdiff?.added?.length > 0
-+      const commitsIndicateNewPackage = commitMessages.some((msg) =>
-+        newPackagePattern.test(msg),
-+      )
-+      evalLabels['8.has: package (new)'] =
-+        hasNewPackages && commitsIndicateNewPackage
- 
        // TODO: Get "changed packages" information from list of changed by-name files
        // in addition to just the Eval results, to make this work for these packages
+       // when Eval results have expired as well.
