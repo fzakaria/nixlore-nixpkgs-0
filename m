@@ -1,19 +1,17 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidsoap: 2.3.3 -> 2.4.0
-Date: Mon, 19 Jan 2026 13:44:26 +0000
-Message-ID: <444575.c3768412489@nixpkgs.nixlore.dev>
-In-Reply-To: <444575@nixpkgs.nixlore.dev>
-References: <444575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cogapp: 3.5.1 -> 3.6.0
+Date: Wed, 21 Jan 2026 16:38:50 +0000
+Message-ID: <445030.r3688246949@nixpkgs.nixlore.dev>
+In-Reply-To: <445030@nixpkgs.nixlore.dev>
+References: <445030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444575#issuecomment-3768412489
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445030#pullrequestreview-3688246949
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new release
+Approved.
 
-https://github.com/savonet/liquidsoap/releases/tag/v2.4.2
-
-ping: @D4ndellion
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
