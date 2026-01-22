@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_40: init at 40.0.0
-Date: Thu, 22 Jan 2026 03:37:57 +0000
-Message-ID: <482336.c3782348394@nixpkgs.nixlore.dev>
-In-Reply-To: <482336@nixpkgs.nixlore.dev>
-References: <482336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 03:40:29 +0000
+Message-ID: <482512.rc2715186074@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.rc2715077248@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.rc2715077248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482336#issuecomment-3782348394
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715186074
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `electron_40` successfully on aarch64-linux`.
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -5,164 +5,430 @@
+> [...]
+> -        ExecStartPre = lib.optional (cfg.environmentFiles != [ ]) (
+> -          pkgs.writeShellScript "pre-start" ''
+> -            umask 077
+> -            ${pkgs.envsubst}/bin/envsubst -i "${staticConfigFile}" > "${finalStaticConfigFile}"
+> -          ''
+> -        );
+> -        ExecStart = "${cfg.package}/bin/traefik --configfile=${finalStaticConfigFile}";
+> +        ExecStartPre = optional cfg.useEnvSubst "${getExe pkgs.envsubst} -i '${staticFile}' > '${finalStaticFile}'";
+
+This one is better, as it shows the command in systemctl. There are ongoing efforts in Nixpkgs to remove scripts in systemd services.
