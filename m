@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 5.2.2 -> 5.2.3
-Date: Thu, 22 Jan 2026 21:07:23 +0000
-Message-ID: <481821.merged.1769116043@nixpkgs.nixlore.dev>
-In-Reply-To: <481821@nixpkgs.nixlore.dev>
-References: <481821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] xrizer: 0.3 -> 0.4
+Date: Thu, 22 Jan 2026 21:43:11 +0000
+Message-ID: <481729.c3786855001@nixpkgs.nixlore.dev>
+In-Reply-To: <481729@nixpkgs.nixlore.dev>
+References: <481729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481729#issuecomment-3786855001
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3065f114904667e7dcb69de79cca8ebee8e976ae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 481729`
+Commit: `5f63076c6418efb5aefb0c90969b68f8b440451e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wivrn
+- xrizer
