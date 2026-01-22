@@ -1,27 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Thu, 22 Jan 2026 04:18:35 +0000
-Message-ID: <482512.rc2715240948@nixpkgs.nixlore.dev>
-In-Reply-To: <482512.rc2715104992@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev> <482512.rc2715104992@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 04:19:07 +0000
+Message-ID: <482512.c3782428758@nixpkgs.nixlore.dev>
+In-Reply-To: <482512@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715240948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#issuecomment-3782428758
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -5,164 +5,430 @@
-> [...]
-> -  staticConfigFile =
-> -    if cfg.staticConfigFile == null then
-> -      format.generate "config.toml" (
-> -        recursiveUpdate cfg.staticConfigOptions {
-> -          providers.file.filename = "${dynamicConfigFile}";
-> -        }
-> -      )
-> +  staticFile =
-
-[Ditto](https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715203970). Why is an option necessary here?
+Reorganised the module, and dropped `dynamic.settings` and `extraFiles`, so we just have `dynamic.files` instead.
