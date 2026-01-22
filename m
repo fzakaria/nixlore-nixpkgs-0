@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferron: 2.3.2 -> 2.4.1
-Date: Thu, 22 Jan 2026 17:42:17 +0000
-Message-ID: <482694.merged.1769103737@nixpkgs.nixlore.dev>
-In-Reply-To: <482694@nixpkgs.nixlore.dev>
-References: <482694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: re-export missing builtins in lib
+Date: Thu, 22 Jan 2026 17:43:19 +0000
+Message-ID: <482743.rc2717958171@nixpkgs.nixlore.dev>
+In-Reply-To: <482743.rc2717896650@nixpkgs.nixlore.dev>
+References: <482743@nixpkgs.nixlore.dev> <482743.rc2717896650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482694
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482743#discussion_r2717958171
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40e7b7baba930a943e9a7a637ef81849313c7f1f.
+> diff --git a/lib/default.nix b/lib/default.nix
+> @@ -419,6 +439,8 @@ let
+>          pathType
+>          pathIsDirectory
+>          pathIsRegularFile
+> +        baseNameOf
+
+I think it belong to filesystem rather than to strings. 
+But that's a fundamental question of path types in nix. 
+Let's export it twice, the we can deprecate the string version
