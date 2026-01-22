@@ -1,43 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/87] ocamlPackages.httpun: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:33 +0000
-Message-ID: <482714.patch.6da315d4948e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/87] ocamlPackages.hxd: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:34 +0000
+Message-ID: <482714.patch.93d677246247@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/6da315d4948eb1cece04600c957c79c154f84e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/93d67724624792c3c39315b595b868068984dbac
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/httpun/types.nix | 6 +++---
+ pkgs/development/ocaml-modules/hxd/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/httpun/types.nix b/pkgs/development/ocaml-modules/httpun/types.nix
-index 260903504967..3d3584e92da9 100644
---- a/pkgs/development/ocaml-modules/httpun/types.nix
-+++ b/pkgs/development/ocaml-modules/httpun/types.nix
-@@ -5,12 +5,12 @@
-   faraday,
+diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
+index d50451ebac13..54d2a4dff361 100644
+--- a/pkgs/development/ocaml-modules/hxd/default.nix
++++ b/pkgs/development/ocaml-modules/hxd/default.nix
+@@ -8,14 +8,14 @@
+   withLwt ? true,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "httpun-types";
-   version = "0.2.0";
+   pname = "hxd";
+   version = "0.3.6";
+ 
+   minimalOCamlVersion = "4.08";
  
    src = fetchurl {
--    url = "https://github.com/anmonteiro/httpun/releases/download/${version}/httpun-${version}.tbz";
-+    url = "https://github.com/anmonteiro/httpun/releases/download/${finalAttrs.version}/httpun-${finalAttrs.version}.tbz";
-     hash = "sha256-os4n70yFro4cEAjR49Xok9ayEbk0WGod0pQvfbaHvSw=";
+-    url = "https://github.com/dinosaure/hxd/releases/download/v${version}/hxd-${version}.tbz";
++    url = "https://github.com/dinosaure/hxd/releases/download/v${finalAttrs.version}/hxd-${finalAttrs.version}.tbz";
+     sha256 = "sha256-eh3yDF3QG33Ztf/i3nIWtZiWUqsyUXVRIyeiad3t87k=";
    };
  
-@@ -22,4 +22,4 @@ buildDunePackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -39,4 +39,4 @@ buildDunePackage rec {
+     maintainers = [ lib.maintainers.sternenseemann ];
+     mainProgram = "hxd.xxd";
    };
 -}
 +})
