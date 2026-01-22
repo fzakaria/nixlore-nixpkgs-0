@@ -1,48 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] ocamlPackages.ppx_yojson_conv_lib: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:44 +0000
-Message-ID: <482768.patch.7a38bee08268@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] ocamlPackages.ppxlib: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:45 +0000
+Message-ID: <482768.patch.b138d633516f@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/7a38bee08268378784deb5e7d08929dc1f7903f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/b138d633516f9d6e36eca476f20453c73a74f40a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ppx_yojson_conv_lib/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/ppxlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix b/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
-index 6ae5cbb1b2b8..54525ee999b5 100644
---- a/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
-@@ -5,7 +5,7 @@
-   yojson,
- }:
+diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+index cee4f4c7c619..d7d9f95f2dc5 100644
+--- a/pkgs/development/ocaml-modules/ppxlib/default.nix
++++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
+@@ -109,12 +109,12 @@ let
+     ."${version}";
+ in
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ppx_yojson_conv_lib";
-   version = "0.17.0";
+   pname = "ppxlib";
+   inherit version;
  
-@@ -13,8 +13,8 @@ buildDunePackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "janestreet";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "ppx_yojson_conv_lib";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-XGgpcAEemBNEagblBjpK+BiL0OUsU2JPqOq+heHbqVk=";
+   src = fetchurl {
+-    url = "https://github.com/ocaml-ppx/ppxlib/releases/download/${version}/ppxlib-${version}.tbz";
++    url = "https://github.com/ocaml-ppx/ppxlib/releases/download/${finalAttrs.version}/ppxlib-${finalAttrs.version}.tbz";
+     inherit (param) sha256;
    };
  
-@@ -26,4 +26,4 @@ buildDunePackage rec {
-     maintainers = [ ];
-     license = lib.licenses.mit;
+@@ -137,4 +137,4 @@ buildDunePackage rec {
+       param ? max_version && lib.versionAtLeast ocaml.version param.max_version
+       || param ? min_version && lib.versionOlder ocaml.version param.min_version;
    };
 -}
 +})
