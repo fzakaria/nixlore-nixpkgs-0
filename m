@@ -1,37 +1,29 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nufmt: 0-unstable-2025-06-19 -> 0-unstable-2025-12-29
-Date: Thu, 22 Jan 2026 05:40:16 +0000
-Message-ID: <482140.rc2715378874@nixpkgs.nixlore.dev>
-In-Reply-To: <482140.patch.d86dfcb78d91@nixpkgs.nixlore.dev>
-References: <482140@nixpkgs.nixlore.dev> <482140.patch.d86dfcb78d91@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: 0.14.1 -> 0.15.4
+Date: Thu, 22 Jan 2026 05:41:15 +0000
+Message-ID: <482422.rc2715380683@nixpkgs.nixlore.dev>
+In-Reply-To: <482422.rc2714466491@nixpkgs.nixlore.dev>
+References: <482422@nixpkgs.nixlore.dev> <482422.rc2714466491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482140#discussion_r2715378874
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482422#discussion_r2715380683
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nufmt/package.nix b/pkgs/by-name/nu/nufmt/package.nix
-> @@ -3,31 +3,23 @@
-> [...]
-> -  cargoHash = "sha256-KDXC2/1GcJL6qH+L/FzzQCA7kJigtKOfxVDLv5qXYao=";
-> -
-> -  # NOTE: Patch follows similar intention upstream https://github.com/nushell/nufmt/commit/35962223fbd4c1a924b4ccfb8c7ad81fe2863b86
-> -  postPatch = ''
-> -    substituteInPlace tests/main.rs --replace-fail \
-> -      'const TEST_BINARY: &str = "target/debug/nufmt";' \
-> -      'const TEST_BINARY: &str = "target/${stdenv.hostPlatform.rust.rustcTarget}/release/nufmt";'
-> -  '';
+> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+> @@ -169,6 +170,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      #   left: ElementEnd
+>      #  right: Bytes([...])
+>      "responses::tests::parse_responses"
+> +    # thread 'store::search_tests' (912386) panicked at tests/src/store/mod.rs:116:10:
+> +    # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
 
-restoring this patch and handling the same constant on `test/ground_truth.rs` makes all tests pass.
-```nix
-  postPatch = ''
-    substituteInPlace tests/ground_truth.rs --replace-fail \
-      'const TEST_BINARY: &str = "target/debug/nufmt";' \
-      'const TEST_BINARY: &str = "target/${stdenv.hostPlatform.rust.rustcTarget}/release/nufmt";'
-    substituteInPlace tests/main.rs --replace-fail \
-      'const TEST_BINARY: &str = "target/debug/nufmt";' \
-      'const TEST_BINARY: &str = "target/${stdenv.hostPlatform.rust.rustcTarget}/release/nufmt";'
-  '';
-```
+> It'd be good to get this test running.
+
+ideally, yes. Then would be able to re-introduce these tests as well:
+
+https://github.com/debtquity/nixpkgs/blob/1455b99d1bce6e40b65d2d248c64852ddece458e/pkgs/by-name/st/stalwart-mail/package.nix#L135-L140
+
+Shouldn't be too difficult to setup an ephemeral rocksdb for cargo test phase.
