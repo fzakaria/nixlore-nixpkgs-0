@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver_6: enable strictDeps
-Date: Thu, 22 Jan 2026 15:54:45 +0000
-Message-ID: <481506.c3785176159@nixpkgs.nixlore.dev>
-In-Reply-To: <481506@nixpkgs.nixlore.dev>
-References: <481506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-140-unwrapped: 140.6.0esr -> 140.7.0esr
+Date: Thu, 22 Jan 2026 16:00:14 +0000
+Message-ID: <481555.c3785204225@nixpkgs.nixlore.dev>
+In-Reply-To: <481555@nixpkgs.nixlore.dev>
+References: <481555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481506#issuecomment-3785176159
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481555#issuecomment-3785204225
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482727
+CI got an OOM kill on aarch64-linux, apparently.
