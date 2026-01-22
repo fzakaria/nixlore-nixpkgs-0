@@ -1,47 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpm: split dev, info & man outputs
-Date: Thu, 22 Jan 2026 13:49:13 +0000
-Message-ID: <482686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpm: use lib.withFeature instead of manual if else
+Date: Thu, 22 Jan 2026 13:49:14 +0000
+Message-ID: <482686.patch.1b123f9fce9d@nixpkgs.nixlore.dev>
+In-Reply-To: <482686@nixpkgs.nixlore.dev>
+References: <482686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482686/commits/1b123f9fce9d4582fc56fea556916b8a5bd18b22
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482686
-base-commit: 58904af8e8fc8ca65850c6b29d1ac0b9234de581
+ pkgs/by-name/gp/gpm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gp/gpm/package.nix b/pkgs/by-name/gp/gpm/package.nix
+index 3ab2e882b896..6da949bbd575 100644
+--- a/pkgs/by-name/gp/gpm/package.nix
++++ b/pkgs/by-name/gp/gpm/package.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation {
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    (if withNcurses then "--with-curses" else "--without-curses")
++    (lib.withFeature withNcurses "curses")
+     # The code won't compile in c23 mode.
+     # https://gcc.gnu.org/gcc-15/porting_to.html#c23-fn-decls-without-parameters
+     "CFLAGS=-std=gnu17"
