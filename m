@@ -1,50 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/81] ocamlPackages.ff: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:32:49 +0000
-Message-ID: <482503.patch.89f2c03e7902@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/81] ocamlPackages.fiber: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:32:50 +0000
+Message-ID: <482503.patch.18ba535a61e8@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/89f2c03e79028f6a65e5f770ab0e0d64aca0fbd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/18ba535a61e8c2cbb1fe4c592bd6448cc2f26aca
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ff/sig.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/fiber/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ff/sig.nix b/pkgs/development/ocaml-modules/ff/sig.nix
-index 9aab1f066078..b398a8d057e3 100644
---- a/pkgs/development/ocaml-modules/ff/sig.nix
-+++ b/pkgs/development/ocaml-modules/ff/sig.nix
-@@ -5,13 +5,13 @@
-   zarith,
+diff --git a/pkgs/development/ocaml-modules/fiber/default.nix b/pkgs/development/ocaml-modules/fiber/default.nix
+index 37e008884d1d..fc9eafe6d088 100644
+--- a/pkgs/development/ocaml-modules/fiber/default.nix
++++ b/pkgs/development/ocaml-modules/fiber/default.nix
+@@ -7,12 +7,12 @@
+   stdune,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ff-sig";
-   version = "0.6.2";
-   src = fetchFromGitLab {
-     owner = "nomadic-labs";
-     repo = "cryptography/ocaml-ff";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-IoUH4awMOa1pm/t8E5io87R0TZsAxJjGWaXhXjn/w+Y=";
+   pname = "fiber";
+   version = "3.7.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ocaml-dune/fiber/releases/download/${version}/fiber-lwt-${version}.tbz";
++    url = "https://github.com/ocaml-dune/fiber/releases/download/${finalAttrs.version}/fiber-lwt-${finalAttrs.version}.tbz";
+     hash = "sha256-hkihWuk/5pQpmc42iHQpo5E7YoKcRxTlIMwOehw7loI=";
    };
  
-@@ -24,9 +24,9 @@ buildDunePackage rec {
-   doCheck = true;
- 
-   meta = {
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     description = "Minimal finite field signatures";
+@@ -33,4 +33,4 @@ buildDunePackage rec {
+     maintainers = [ ];
      license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ulrikstrid ];
    };
 -}
 +})
