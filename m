@@ -1,46 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/82] ocamlPackages.hack_parallel: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:24:36 +0000
-Message-ID: <482737.patch.df88aab50e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/82] ocamlPackages.happy-eyeballs: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:24:37 +0000
+Message-ID: <482737.patch.2b27ea54eabe@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/df88aab50e416a764d21c55f81d7a89289cbe651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/2b27ea54eabe640c3a25958febf121d6ae6f9f44
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/hack_parallel/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/happy-eyeballs/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-index f7fb5ace45bc..34ca7bff9d31 100644
---- a/pkgs/development/ocaml-modules/hack_parallel/default.nix
-+++ b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-@@ -7,7 +7,7 @@
-   pkg-config,
-   sqlite,
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+index 43df0a1cec74..e0686ed37fe3 100644
+--- a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
++++ b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+@@ -9,14 +9,14 @@
+   logs,
  }:
+ 
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "hack_parallel";
-   version = "1.0.1";
+   pname = "happy-eyeballs";
+   version = "2.0.1";
+ 
    minimalOCamlVersion = "4.08";
-@@ -15,7 +15,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "rvantonder";
-     repo = "hack_parallel";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "0qjlkw35r4q2cm0n2x0i73zvx1xgrp6axaia2nm8zxpm49mid629";
+ 
+   src = fetchurl {
+-    url = "https://github.com/roburio/happy-eyeballs/releases/download/v${version}/happy-eyeballs-${version}.tbz";
++    url = "https://github.com/roburio/happy-eyeballs/releases/download/v${finalAttrs.version}/happy-eyeballs-${finalAttrs.version}.tbz";
+     hash = "sha256-slVFiDApMbqF4Yhh5hCjraeCNJbU1JoZXpU1VsNR0mk=";
    };
  
-@@ -51,4 +51,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     homepage = "https://github.com/rvantonder/hack_parallel";
+@@ -37,4 +37,4 @@ buildDunePackage rec {
+       ulrikstrid
+     ];
    };
 -}
 +})
