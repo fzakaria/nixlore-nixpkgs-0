@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-snmp: 5.9.4 -> 5.9.5.2
-Date: Thu, 22 Jan 2026 15:39:36 +0000
-Message-ID: <478678.r3693119026@nixpkgs.nixlore.dev>
-In-Reply-To: <478678@nixpkgs.nixlore.dev>
-References: <478678@nixpkgs.nixlore.dev>
+Subject: Re: Triage teams with external membership criteria
+Date: Thu, 22 Jan 2026 15:54:18 +0000
+Message-ID: <478780.c3785172980@nixpkgs.nixlore.dev>
+In-Reply-To: <478780@nixpkgs.nixlore.dev>
+References: <478780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478678#pullrequestreview-3693119026
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478780#issuecomment-3785172980
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+https://discourse.nixos.org/t/nixpkgs-core-team-update-2026-01-22/74585/1
