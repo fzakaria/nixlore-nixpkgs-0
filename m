@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] gpm: move to pkgs/by-name
-Date: Thu, 22 Jan 2026 07:33:56 +0000
-Message-ID: <482587.patch.042481f972ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] hockeypuck{,-web}: move to pkgs/by-name
+Date: Thu, 22 Jan 2026 07:33:57 +0000
+Message-ID: <482587.patch.cd91697cd34c@nixpkgs.nixlore.dev>
 In-Reply-To: <482587@nixpkgs.nixlore.dev>
 References: <482587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/042481f972ac5caacc937a02ef79e01236459565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/cd91697cd34ca7d731c8ede3a537fa62289c8414
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,221 +14,197 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/gp/gpm/package.nix | 92 +++++++++++++++++++++++++++++++++
- pkgs/servers/gpm/default.nix    | 92 ---------------------------------
- pkgs/top-level/all-packages.nix |  4 --
- 3 files changed, 92 insertions(+), 96 deletions(-)
- create mode 100644 pkgs/by-name/gp/gpm/package.nix
- delete mode 100644 pkgs/servers/gpm/default.nix
+ pkgs/by-name/ho/hockeypuck-web/package.nix | 30 ++++++++++++++++++++
+ pkgs/by-name/ho/hockeypuck/package.nix     | 31 ++++++++++++++++++++
+ pkgs/servers/hockeypuck/server.nix         | 26 -----------------
+ pkgs/servers/hockeypuck/sources.nix        | 16 -----------
+ pkgs/servers/hockeypuck/web.nix            | 33 ----------------------
+ pkgs/top-level/all-packages.nix            |  4 ---
+ 6 files changed, 61 insertions(+), 79 deletions(-)
+ create mode 100644 pkgs/by-name/ho/hockeypuck-web/package.nix
+ create mode 100644 pkgs/by-name/ho/hockeypuck/package.nix
+ delete mode 100644 pkgs/servers/hockeypuck/server.nix
+ delete mode 100644 pkgs/servers/hockeypuck/sources.nix
+ delete mode 100644 pkgs/servers/hockeypuck/web.nix
 
-diff --git a/pkgs/by-name/gp/gpm/package.nix b/pkgs/by-name/gp/gpm/package.nix
+diff --git a/pkgs/by-name/ho/hockeypuck-web/package.nix b/pkgs/by-name/ho/hockeypuck-web/package.nix
 new file mode 100644
-index 000000000000..3ab2e882b896
+index 000000000000..d267bba0f1f4
 --- /dev/null
-+++ b/pkgs/by-name/gp/gpm/package.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/by-name/ho/hockeypuck-web/package.nix
+@@ -0,0 +1,30 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  automake,
-+  autoconf,
-+  libtool,
-+  flex,
-+  bison,
-+  texinfo,
-+  fetchpatch,
-+  pkgsStatic,
-+  withNcurses ? false,
-+  ncurses,
++  lib,
++  hockeypuck,
++  nixosTests,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "gpm";
-+  version = "unstable-2020-06-17";
++  pname = "hockeypuck-web";
 +
-+  src = fetchFromGitHub {
-+    owner = "telmich";
-+    repo = "gpm";
-+    rev = "e82d1a653ca94aa4ed12441424da6ce780b1e530";
-+    sha256 = "0ndn6dwc87slvyqp2cnbb02a6hkjwb6zjhs6viysykv06hq7ihy6";
-+  };
++  inherit (hockeypuck) version src;
 +
-+  postPatch = ''
-+    substituteInPlace src/prog/gpm-root.y --replace __sigemptyset sigemptyset
++  dontBuild = true; # We should just copy the web templates
++
++  installPhase = ''
++    mkdir -p $out/share/
++
++    cp -vr contrib/webroot $out/share/
++    cp -vr contrib/templates $out/share/
 +  '';
 +
-+  nativeBuildInputs = [
-+    automake
-+    autoconf
-+    libtool
-+    flex
-+    bison
-+    texinfo
-+  ];
-+  buildInputs = [ ncurses ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  patches = [
-+    (fetchpatch {
-+      # pull request telmich/gpm#42
-+      url = "https://github.com/kaction/gpm/commit/217b4fe4c9b62298a4e9a54c1f07e3b52b013a09.patch";
-+      sha256 = "1f74h12iph4z1dldbxk9imcq11805c3ai2xhbsqvx8jpjrcfp19q";
-+    })
-+
-+    # Pull fix pending upstream inclusion to fix parallel installation:
-+    #   https://github.com/telmich/gpm/pull/43
-+    (fetchpatch {
-+      name = "parallel-install.patch";
-+      url = "https://github.com/telmich/gpm/commit/a88fb82a7afe96e872bb31c554e9ad5888f5a451.patch";
-+      sha256 = "0g1jhz9bjw7vqjv922xkhs8xkjxdqh11nj38jj3c8nv5lcil76nx";
-+    })
-+  ];
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-+  configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+    (if withNcurses then "--with-curses" else "--without-curses")
-+    # The code won't compile in c23 mode.
-+    # https://gcc.gnu.org/gcc-15/porting_to.html#c23-fn-decls-without-parameters
-+    "CFLAGS=-std=gnu17"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  # Provide libgpm.so for compatibility
-+  postInstall = ''
-+    if test -e "$out/lib/libgpm.so.2"; then
-+      ln -sv "$out/lib/libgpm.so.2" "$out/lib/libgpm.so"
-+    else
-+      rm -f "$out/lib/libgpm.so.2"
-+    fi
-+  '';
-+
-+  passthru.tests.static = pkgsStatic.gpm;
++  passthru.tests = nixosTests.hockeypuck;
 +
 +  meta = {
-+    homepage = "https://www.nico.schottelius.org/software/gpm/";
-+    description = "Daemon that provides mouse support on the Linux console";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux ++ lib.platforms.cygwin;
++    description = "OpenPGP Key Server web resources";
++    homepage = "https://github.com/hockeypuck/hockeypuck";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/servers/gpm/default.nix b/pkgs/servers/gpm/default.nix
+diff --git a/pkgs/by-name/ho/hockeypuck/package.nix b/pkgs/by-name/ho/hockeypuck/package.nix
+new file mode 100644
+index 000000000000..a79bbf3f1186
+--- /dev/null
++++ b/pkgs/by-name/ho/hockeypuck/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nixosTests,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "hockeypuck";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "hockeypuck";
++    repo = "hockeypuck";
++    rev = finalAttrs.version;
++    sha256 = "0da3ffbqck0dr7d89gy2yillp7g9a4ziyjlvrm8vgkkg2fs8dlb1";
++  };
++
++  modRoot = "src/hockeypuck/";
++  vendorHash = null;
++  doCheck = false; # Uses networking for tests
++
++  passthru.tests = nixosTests.hockeypuck;
++
++  meta = {
++    description = "OpenPGP Key Server";
++    homepage = "https://github.com/hockeypuck/hockeypuck";
++    license = lib.licenses.agpl3Plus;
++    maintainers = [ ];
++  };
++})
+diff --git a/pkgs/servers/hockeypuck/server.nix b/pkgs/servers/hockeypuck/server.nix
 deleted file mode 100644
-index 7552e6fbf13c..000000000000
---- a/pkgs/servers/gpm/default.nix
+index ad5254df27bd..000000000000
+--- a/pkgs/servers/hockeypuck/server.nix
 +++ /dev/null
-@@ -1,92 +0,0 @@
+@@ -1,26 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  buildGoModule,
 -  fetchFromGitHub,
--  automake,
--  autoconf,
--  libtool,
--  flex,
--  bison,
--  texinfo,
--  fetchpatch,
--  pkgsStatic,
--  withNcurses ? true,
--  ncurses,
+-  nixosTests,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "gpm";
--  version = "unstable-2020-06-17";
+-let
+-  sources = (import ./sources.nix) { inherit fetchFromGitHub; };
+-in
+-buildGoModule {
+-  inherit (sources) pname version src;
 -
--  src = fetchFromGitHub {
--    owner = "telmich";
--    repo = "gpm";
--    rev = "e82d1a653ca94aa4ed12441424da6ce780b1e530";
--    sha256 = "0ndn6dwc87slvyqp2cnbb02a6hkjwb6zjhs6viysykv06hq7ihy6";
--  };
+-  modRoot = "src/hockeypuck/";
+-  vendorHash = null;
+-  doCheck = false; # Uses networking for tests
 -
--  postPatch = ''
--    substituteInPlace src/prog/gpm-root.y --replace __sigemptyset sigemptyset
--  '';
--
--  nativeBuildInputs = [
--    automake
--    autoconf
--    libtool
--    flex
--    bison
--    texinfo
--  ];
--  buildInputs = [ ncurses ];
--
--  hardeningDisable = [ "format" ];
--
--  patches = [
--    (fetchpatch {
--      # pull request telmich/gpm#42
--      url = "https://github.com/kaction/gpm/commit/217b4fe4c9b62298a4e9a54c1f07e3b52b013a09.patch";
--      sha256 = "1f74h12iph4z1dldbxk9imcq11805c3ai2xhbsqvx8jpjrcfp19q";
--    })
--
--    # Pull fix pending upstream inclusion to fix parallel installation:
--    #   https://github.com/telmich/gpm/pull/43
--    (fetchpatch {
--      name = "parallel-install.patch";
--      url = "https://github.com/telmich/gpm/commit/a88fb82a7afe96e872bb31c554e9ad5888f5a451.patch";
--      sha256 = "0g1jhz9bjw7vqjv922xkhs8xkjxdqh11nj38jj3c8nv5lcil76nx";
--    })
--  ];
--  preConfigure = ''
--    ./autogen.sh
--  '';
--
--  configureFlags = [
--    "--sysconfdir=/etc"
--    "--localstatedir=/var"
--    (if withNcurses then "--with-curses" else "--without-curses")
--    # The code won't compile in c23 mode.
--    # https://gcc.gnu.org/gcc-15/porting_to.html#c23-fn-decls-without-parameters
--    "CFLAGS=-std=gnu17"
--  ];
--
--  enableParallelBuilding = true;
--
--  # Provide libgpm.so for compatibility
--  postInstall = ''
--    if test -e "$out/lib/libgpm.so.2"; then
--      ln -sv "$out/lib/libgpm.so.2" "$out/lib/libgpm.so"
--    else
--      rm -f "$out/lib/libgpm.so.2"
--    fi
--  '';
--
--  passthru.tests.static = pkgsStatic.gpm;
+-  passthru.tests = nixosTests.hockeypuck;
 -
 -  meta = {
--    homepage = "https://www.nico.schottelius.org/software/gpm/";
--    description = "Daemon that provides mouse support on the Linux console";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux ++ lib.platforms.cygwin;
+-    description = "OpenPGP Key Server";
+-    homepage = "https://github.com/hockeypuck/hockeypuck";
+-    license = lib.licenses.agpl3Plus;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/servers/hockeypuck/sources.nix b/pkgs/servers/hockeypuck/sources.nix
+deleted file mode 100644
+index b504cd331410..000000000000
+--- a/pkgs/servers/hockeypuck/sources.nix
++++ /dev/null
+@@ -1,16 +0,0 @@
+-{ fetchFromGitHub }:
+-
+-let
+-  pname = "hockeypuck";
+-  version = "2.1.0";
+-in
+-{
+-  inherit version pname;
+-
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0da3ffbqck0dr7d89gy2yillp7g9a4ziyjlvrm8vgkkg2fs8dlb1";
+-  };
+-}
+diff --git a/pkgs/servers/hockeypuck/web.nix b/pkgs/servers/hockeypuck/web.nix
+deleted file mode 100644
+index 42fdaf5bff7f..000000000000
+--- a/pkgs/servers/hockeypuck/web.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  nixosTests,
+-}:
+-
+-let
+-  sources = (import ./sources.nix) { inherit fetchFromGitHub; };
+-in
+-stdenv.mkDerivation {
+-  pname = "${sources.pname}-web";
+-
+-  inherit (sources) version src;
+-
+-  dontBuild = true; # We should just copy the web templates
+-
+-  installPhase = ''
+-    mkdir -p $out/share/
+-
+-    cp -vr contrib/webroot $out/share/
+-    cp -vr contrib/templates $out/share/
+-  '';
+-
+-  passthru.tests = nixosTests.hockeypuck;
+-
+-  meta = {
+-    description = "OpenPGP Key Server web resources";
+-    homepage = "https://github.com/hockeypuck/hockeypuck";
+-    license = lib.licenses.gpl3Plus;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86fc01636272..de165ae87e6e 100644
+index de165ae87e6e..eb5a59d5c51b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9276,10 +9276,6 @@ with pkgs;
-   fuse2 = lowPrio (if stdenv.hostPlatform.isDarwin then macfuse-stubs else fusePackages.fuse_2);
-   fuse3 = fusePackages.fuse_3;
+@@ -2799,10 +2799,6 @@ with pkgs;
+     lua = lua5;
+   };
  
--  gpm = callPackage ../servers/gpm {
--    withNcurses = false; # Keep curses disabled for lack of value
--  };
+-  hockeypuck = callPackage ../servers/hockeypuck/server.nix { };
 -
-   gpm-ncurses = gpm.override { withNcurses = true; };
+-  hockeypuck-web = callPackage ../servers/hockeypuck/web.nix { };
+-
+   host = bind.host;
  
-   btop-cuda = btop.override { cudaSupport = true; };
+   hotdoc = python3Packages.callPackage ../development/tools/hotdoc { };
