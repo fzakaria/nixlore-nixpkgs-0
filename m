@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] toml2nix: maintain
-Date: Thu, 22 Jan 2026 18:57:51 +0000
-Message-ID: <482599.merged.1769108271@nixpkgs.nixlore.dev>
-In-Reply-To: <482599@nixpkgs.nixlore.dev>
-References: <482599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] toml2nix: maintain
+Date: Thu, 22 Jan 2026 18:58:27 +0000
+Message-ID: <482777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482599
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a0b5314e988375390f4f72218ad5e87b5726f24.
+Bot-based backport to `release-25.11`, triggered by a label in #482599.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482777
+base-commit: d110e40c9dbe539750677c348df68145f70dc6d1
