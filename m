@@ -1,90 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 1.0.2 -> 1.0.3
-Date: Thu, 22 Jan 2026 02:13:58 +0000
-Message-ID: <482481.c3782117519@nixpkgs.nixlore.dev>
-In-Reply-To: <482481@nixpkgs.nixlore.dev>
-References: <482481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.86.139 -> 1.86.142
+Date: Thu, 22 Jan 2026 02:16:11 +0000
+Message-ID: <482514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482481#issuecomment-3782117519
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482514
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://community.brave.app/t/release-channel-1-86-142/648471
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Version bump.
 
-Command: `nixpkgs-review pr 482481`
-Commit: `073c2971182ccb3f8eb3b0e12930bc1c5b6576ab`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 8 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.pylance
-- python314Packages.pylance.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.pylance
-- python314Packages.pylance.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.pylance
-- python314Packages.pylance.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `aarch64-darwin`
-
-python313Packages.pylance
-<pre>
-Command:
-clang++ /nix/var/nix/builds/nix-8363-2529147821/tmpq95bsvmi/header.hpp -D TORCH_INDUCTOR_CPP_WRAPPER -D STANDALONE_TORCH_HEADER -D C10_USING_CUSTOM_GENERATED_MACROS -D CPU_CAPABILITY_NEON -D AT_BUILD_ARM_VEC256_WITH_SLEEF -O3 -DNDEBUG -fno-trapping-math -funsafe-math-optimizations -ffinite-math-only -fno-signed-zeros -fno-math-errno -fno-finite-math-only -fno-unsafe-math-optimizations -ffp-contract=off -fexcess-precision=fast -fPIC -Wall -std=c++17 -Wno-unused-variable -Wno-unknown-pragmas -pedantic -Xclang -fopenmp -I/nix/store/48ak878425b9wyrkwd826d2043m3ii36-python3-3.13.11/include/python3.13 -I/nix/store/nkwqlwkn27jw3kmbcg13i2cpsg5acrai-python3.13-torch-2.9.1/lib/python3.13/site-packages/torch/include -I/nix/store/nkwqlwkn27jw3kmbcg13i2cpsg5acrai-python3.13-torch-2.9.1/lib/python3.13/site-packages/torch/include/torch/csrc/api/include -E -P -o /nix/var/nix/builds/nix-8363-2529147821/tmpq95bsvmi/header.i
-
-Output:
-In file included from /nix/var/nix/builds/nix-8363-2529147821/tmpq95bsvmi/header.hpp:1:
-/nix/store/nkwqlwkn27jw3kmbcg13i2cpsg5acrai-python3.13-torch-2.9.1/lib/python3.13/site-packages/torch/include/torch/csrc/inductor/cpp_prefix.h:3:10: fatal error: &#x27;omp.h&#x27; file not found
-    3 | #include &lt;omp.h&gt;
-      |          ^~~~~~~
-1 error generated.
-
-OpenMP support not found. Please try one of the following solutions:
-(1) Set the `CXX` environment variable to a compiler other than Apple clang++/g++ that has builtin OpenMP support;
-(2) install OpenMP via conda: `conda install llvm-openmp`;
-(3) install libomp via brew: `brew install libomp`;
-(4) manually setup OpenMP and set the `OMP_PREFIX` environment variable to point to a path with `include/omp.h` under it.
-
-Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you&#x27;re reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=&quot;+dynamo&quot;
-= 10 failed, 688 passed, 85 skipped, 21 deselected, 6 warnings in 73.27s (0:01:13) =</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/482514
+base-commit: d24b15efd94e3ceebd1bbd0066b68abea5c7df66
