@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3.pkgs.{numpy: 2.3.5 -> 2.4.1, scipy: 1.16.3 -> 1.17.0}
-Date: Wed, 21 Jan 2026 13:21:27 +0000
-Message-ID: <477443.merged.1769001687@nixpkgs.nixlore.dev>
-In-Reply-To: <477443@nixpkgs.nixlore.dev>
-References: <477443@nixpkgs.nixlore.dev>
+Subject: Re: bytestring-nums: nix bundle fails: bytestring-nums is broken (GHC 9.x ambiguity error)
+Date: Thu, 22 Jan 2026 10:18:48 +0000
+Message-ID: <477128.c3783609051@nixpkgs.nixlore.dev>
+In-Reply-To: <477128@nixpkgs.nixlore.dev>
+References: <477128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477443
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477128#issuecomment-3783609051
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fbcf1ab208ef5a5c398bd8a0feaa2035f3aab44f.
+I created a patch and manually applied it, it seems to work by modifying the automatically-generated file... but there is no mechanism I think to apply patches to that file from the outside.
