@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qb64pe: init at 4.2.0
-Date: Thu, 22 Jan 2026 07:24:15 +0000
-Message-ID: <464040.c3782929839@nixpkgs.nixlore.dev>
-In-Reply-To: <464040@nixpkgs.nixlore.dev>
-References: <464040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsCross.wasi32.buildPackages.rustc: fix build
+Date: Thu, 22 Jan 2026 10:53:42 +0000
+Message-ID: <463720.rc2716378403@nixpkgs.nixlore.dev>
+In-Reply-To: <463720.patch.45e3996b16cb@nixpkgs.nixlore.dev>
+References: <463720@nixpkgs.nixlore.dev> <463720.patch.45e3996b16cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464040#issuecomment-3782929839
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#discussion_r2716378403
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -250,6 +251,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ optionals stdenv.targetPlatform.isMusl [
+>        "${setTarget}.musl-root=${pkgsBuildTarget.targetPackages.stdenv.cc.libc}"
+>      ]
+> +    ++ optionals stdenv.targetPlatform.isWasi (
+> +      let
+> +        wasiSysRoot = runCommand "wasi-sysroot" { } ''
+> +          mkdir -p $out/lib
+> +          ln -s ${pkgsBuildTarget.targetPackages.stdenv.cc.libc}/lib $out/lib/wasm32-wasip1
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6299
+Would there be any harm in just doing `ln -s $out/lib $out/lib/wasm32-wasip1` in wasilibc?  That way any package expecting such a structure would work.
