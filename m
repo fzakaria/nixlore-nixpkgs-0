@@ -1,34 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_lqx: 6.18.4 -> 6.18.6
-Date: Thu, 22 Jan 2026 06:38:20 +0000
-Message-ID: <482555.patch.d7a4a15448b7@nixpkgs.nixlore.dev>
-In-Reply-To: <482555@nixpkgs.nixlore.dev>
-References: <482555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exiv2: 0.17.5 -> 0.18.0
+Date: Thu, 22 Jan 2026 06:42:07 +0000
+Message-ID: <482094.r3690850426@nixpkgs.nixlore.dev>
+In-Reply-To: <482094@nixpkgs.nixlore.dev>
+References: <482094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482555/commits/d7a4a15448b743c7b131f1abbab92801607d91d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482094#pullrequestreview-3690850426
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 6e868a43bdad..d72ea3363a11 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -23,9 +23,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.18.4"; # lqx
-+      version = "6.18.6"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "1ihg5mzh6ns43r4s7bzz9lna7hyqj1br9mc79whpbhpb6pj0xvvg"; # lqx
-+      sha256 = "18b5yw91k4m9cfa2gw6n07sw3xfnzs9xx7hb0ls26r4d8jn01lsq"; # lqx
-       isLqx = true;
-     };
-   };
+Reviewed-by: zebreus <zebreus@users.noreply.github.com>
