@@ -1,48 +1,31 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/meta-maintainers: set option as internal
-Date: Thu, 22 Jan 2026 18:15:24 +0000
-Message-ID: <482766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meta-maintainers: feat internal
+Date: Thu, 22 Jan 2026 18:15:25 +0000
+Message-ID: <482766.patch.6623abf449ca@nixpkgs.nixlore.dev>
+In-Reply-To: <482766@nixpkgs.nixlore.dev>
+References: <482766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482766/commits/6623abf449ca65c56ca6834961df265a1c7d0ab3
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 FIXES: https://github.com/nix-community/home-manager/issues/7935
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482766
-base-commit: 09d9627dbc437b93c0f3bdc4b6b241b971b8ca04
+ modules/generic/meta-maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
+index fb66174cf621..068fbdcd8d3a 100644
+--- a/modules/generic/meta-maintainers.nix
++++ b/modules/generic/meta-maintainers.nix
+@@ -45,6 +45,7 @@ in
+     meta = {
+       maintainers = mkOption {
+         type = listOfMaintainers;
++        internal = true;
+         default = [ ];
+         example = lib.literalExpression ''[ lib.maintainers.alice lib.maintainers.bob ]'';
+         description = ''
