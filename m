@@ -1,52 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/81] ocamlPackages.calendar: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:31:37 +0000
-Message-ID: <482503.patch.bc2ca8c3f6f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/81] ocamlPackages.callipyge: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:31:38 +0000
+Message-ID: <482503.patch.52f246f902c8@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/bc2ca8c3f6f1ab6f0210f6707066b448e6690a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/52f246f902c883677d94e3412abd9fde2f0d2e5d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/calendar/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/callipyge/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/calendar/default.nix b/pkgs/development/ocaml-modules/calendar/default.nix
-index 769386333fba..6aa25bf47dd2 100644
---- a/pkgs/development/ocaml-modules/calendar/default.nix
-+++ b/pkgs/development/ocaml-modules/calendar/default.nix
-@@ -5,24 +5,24 @@
-   re,
+diff --git a/pkgs/development/ocaml-modules/callipyge/default.nix b/pkgs/development/ocaml-modules/callipyge/default.nix
+index 40a3caaa61ce..d2037ab911f5 100644
+--- a/pkgs/development/ocaml-modules/callipyge/default.nix
++++ b/pkgs/development/ocaml-modules/callipyge/default.nix
+@@ -7,12 +7,12 @@
+   fmt,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "calendar";
-   version = "3.0.0";
-   minimalOCamlVersion = "4.03";
+   pname = "callipyge";
+   version = "0.2";
  
-   src = fetchFromGitHub {
-     owner = "ocaml-community";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "calendar";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-+VQzi6pEMqzV1ZR84Yjdu4jsJEWtx+7bd6PQGX7TiEs=";
+   src = fetchurl {
+-    url = "https://github.com/oklm-wsh/Callipyge/releases/download/v${version}/${pname}-${version}.tbz";
++    url = "https://github.com/oklm-wsh/Callipyge/releases/download/v${finalAttrs.version}/callipyge-${finalAttrs.version}.tbz";
+     hash = "sha256-T/94a88xvK51TggjXecdKc9kyTE9aIyueIt5T24sZB0=";
    };
  
-   propagatedBuildInputs = [ re ];
- 
-   meta = {
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     description = "Library for handling dates and times";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = [ lib.maintainers.gal_bolle ];
+@@ -34,4 +34,4 @@ buildDunePackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fufexan ];
    };
 -}
 +})
