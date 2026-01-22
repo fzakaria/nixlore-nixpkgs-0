@@ -1,45 +1,51 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/82] ocamlPackages.happy-eyeballs: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:24:37 +0000
-Message-ID: <482737.patch.2b27ea54eabe@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/82] ocamlPackages.hc: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:24:38 +0000
+Message-ID: <482737.patch.4ec3c9ed2058@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/2b27ea54eabe640c3a25958febf121d6ae6f9f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/4ec3c9ed2058e7835354f3cdb29a4005ed2ee6ab
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/happy-eyeballs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/hc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
-index 43df0a1cec74..e0686ed37fe3 100644
---- a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
-+++ b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
-@@ -9,14 +9,14 @@
-   logs,
+diff --git a/pkgs/development/ocaml-modules/hc/default.nix b/pkgs/development/ocaml-modules/hc/default.nix
+index 93c8e18ff2f7..32a578e505c7 100644
+--- a/pkgs/development/ocaml-modules/hc/default.nix
++++ b/pkgs/development/ocaml-modules/hc/default.nix
+@@ -4,7 +4,7 @@
+   fetchzip,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "happy-eyeballs";
-   version = "2.0.1";
+   pname = "hc";
+   version = "0.5";
  
-   minimalOCamlVersion = "4.08";
+@@ -12,7 +12,7 @@ buildDunePackage rec {
  
-   src = fetchurl {
--    url = "https://github.com/roburio/happy-eyeballs/releases/download/v${version}/happy-eyeballs-${version}.tbz";
-+    url = "https://github.com/roburio/happy-eyeballs/releases/download/v${finalAttrs.version}/happy-eyeballs-${finalAttrs.version}.tbz";
-     hash = "sha256-slVFiDApMbqF4Yhh5hCjraeCNJbU1JoZXpU1VsNR0mk=";
+   # upstream git server is misconfigured and cannot be cloned
+   src = fetchzip {
+-    url = "https://git.zapashcanon.fr/zapashcanon/hc/archive/${version}.tar.gz";
++    url = "https://git.zapashcanon.fr/zapashcanon/hc/archive/${finalAttrs.version}.tar.gz";
+     hash = "sha256-oTomFi+e9aCgVpZ9EkxQ/dZz18cW2UcaV0ZIokeBoU0=";
    };
  
-@@ -37,4 +37,4 @@ buildDunePackage rec {
-       ulrikstrid
-     ];
+@@ -22,8 +22,8 @@ buildDunePackage rec {
+     description = "Library for hash consing";
+     homepage = "https://ocaml.org/p/hc/";
+     downloadPage = "https://git.zapashcanon.fr/zapashcanon/hc";
+-    changelog = "https://git.zapashcanon.fr/zapashcanon/hc/src/tag/${version}/CHANGES.md";
++    changelog = "https://git.zapashcanon.fr/zapashcanon/hc/src/tag/${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.isc;
+     maintainers = [ lib.maintainers.ethancedwards8 ];
    };
 -}
 +})
