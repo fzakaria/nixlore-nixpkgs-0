@@ -1,48 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/82] ocamlPackages.lambdasoup: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:11 +0000
-Message-ID: <482737.patch.bccc889a0f09@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/82] ocamlPackages.lame: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:12 +0000
+Message-ID: <482737.patch.c4c08c9931a2@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/bccc889a0f09e48a99396088e642e337aeb183dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/c4c08c9931a20d76c84d01582e2259495f2b13c4
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lambdasoup/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/lame/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lambdasoup/default.nix b/pkgs/development/ocaml-modules/lambdasoup/default.nix
-index ea4b3512c16d..63c1bf7a9131 100644
---- a/pkgs/development/ocaml-modules/lambdasoup/default.nix
-+++ b/pkgs/development/ocaml-modules/lambdasoup/default.nix
-@@ -8,7 +8,7 @@
-   ounit2,
+diff --git a/pkgs/development/ocaml-modules/lame/default.nix b/pkgs/development/ocaml-modules/lame/default.nix
+index f0db47138606..0e1c15c227f1 100644
+--- a/pkgs/development/ocaml-modules/lame/default.nix
++++ b/pkgs/development/ocaml-modules/lame/default.nix
+@@ -7,7 +7,7 @@
+   lame,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lambdasoup";
-   version = "1.1.1";
+   pname = "lame";
+   version = "0.3.7";
  
-@@ -16,8 +16,8 @@ buildDunePackage rec {
- 
+@@ -16,7 +16,7 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "aantron";
--    repo = pname;
--    rev = version;
-+    repo = "lambdasoup";
-+    rev = finalAttrs.version;
-     hash = "sha256-+d1JPU7OyQgt8pDTlwZraqPHH+OBQD1ycsELKpHT95Y=";
+     owner = "savonet";
+     repo = "ocaml-lame";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-/ZzoGFQQrBf17TaBPSFDQ1yHaQnva56YLmscOacrKBI=";
    };
  
-@@ -36,4 +36,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -30,4 +30,4 @@ buildDunePackage rec {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ dandellion ];
    };
- 
 -}
 +})
