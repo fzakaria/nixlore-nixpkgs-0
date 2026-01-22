@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPluginsUpdater: don't define `passthru.updateScript`
-Date: Thu, 22 Jan 2026 20:03:47 +0000
-Message-ID: <482782.c3786440354@nixpkgs.nixlore.dev>
-In-Reply-To: <482782@nixpkgs.nixlore.dev>
-References: <482782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
+Date: Thu, 22 Jan 2026 20:04:40 +0000
+Message-ID: <482633.c3786445084@nixpkgs.nixlore.dev>
+In-Reply-To: <482633@nixpkgs.nixlore.dev>
+References: <482633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482782#issuecomment-3786440354
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#issuecomment-3786445084
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we can just include `DO NOT EDIT`
-
-https://github.com/nix-community/nixpkgs-update/blob/1a478b5df6c6c7fb8489f2f50f354331a08c3d9f/src/Skiplist.hs#L182
+alr, will rebase tmrw
