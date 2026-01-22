@@ -1,52 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jishaku: use finalAttrs
-Date: Thu, 22 Jan 2026 22:55:47 +0000
-Message-ID: <482837.patch.6afec1b95c15@nixpkgs.nixlore.dev>
-In-Reply-To: <482837@nixpkgs.nixlore.dev>
-References: <482837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ducc0: 0.39.1 -> 0.40.0
+Date: Thu, 22 Jan 2026 22:56:03 +0000
+Message-ID: <482838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482837/commits/6afec1b95c15a536f5ba09740508629ba4f0131f
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482838
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jishaku/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+cc @phiadaarr
 
-diff --git a/pkgs/development/python-modules/jishaku/default.nix b/pkgs/development/python-modules/jishaku/default.nix
-index 7349d531be2c..582b1a306064 100644
---- a/pkgs/development/python-modules/jishaku/default.nix
-+++ b/pkgs/development/python-modules/jishaku/default.nix
-@@ -13,7 +13,7 @@
-   pytest-asyncio,
-   typing-extensions,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "jishaku";
-   version = "2.6.3";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Gorialis";
-     repo = "jishaku";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-8kSdzrut7LYjglpHc5dToOIQTrPsW4lVAeIWY4rzdmU=";
-   };
- 
-@@ -55,9 +55,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Debugging and testing cog for discord.py bots";
-     homepage = "https://jishaku.readthedocs.io/en/latest";
--    changelog = "https://github.com/Gorialis/jishaku/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Gorialis/jishaku/releases/tag/${finalAttrs.src.tag}";
-     maintainers = [ ];
-     mainProgram = "jishaku";
-     license = lib.licenses.mit;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482838
+base-commit: 2b0c61762bfd659962ec00c5bbe0a81bbbfa2b2a
