@@ -1,48 +1,48 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raylib: 5.5 -> 5.5-unstable-2026-01-20
-Date: Thu, 22 Jan 2026 05:49:19 +0000
-Message-ID: <482548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raylib: 5.5 -> 5.5-unstable-2026-01-20
+Date: Thu, 22 Jan 2026 05:49:20 +0000
+Message-ID: <482548.patch.15ebb1a8d3a8@nixpkgs.nixlore.dev>
+In-Reply-To: <482548@nixpkgs.nixlore.dev>
+References: <482548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482548/commits/15ebb1a8d3a8723f135db048e4293b7ac7bd58ad
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: [CVE-2025-15533](https://nvd.nist.gov/vuln/detail/CVE-2025-15533). Issue here: [#482035](https://github.com/NixOS/nixpkgs/issues/482035)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482548
-base-commit: ad2977c7547e4ac085924774abd3768d85ecbcd9
+ pkgs/by-name/ra/raylib/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
+index 8f9b58282c63..93f993759b22 100644
+--- a/pkgs/by-name/ra/raylib/package.nix
++++ b/pkgs/by-name/ra/raylib/package.nix
+@@ -36,13 +36,13 @@ lib.checkListOfEnum "raylib: platform"
+       __structuredAttrs = true;
+ 
+       pname = "raylib";
+-      version = "5.5";
++      version = "5.5-unstable-2026-01-20";
+ 
+       src = fetchFromGitHub {
+         owner = "raysan5";
+         repo = "raylib";
+-        rev = finalAttrs.version;
+-        hash = "sha256-J99i4z4JF7d6mJNuJIB0rHNDhXJ5AEkG0eBvvuBLHrY=";
++        rev = "c610d228a244f930ad53492604640f39584c66da";
++        hash = "sha256-7Lhgqb7QJwz94M1ZxWgueTwIgSVclGCvHklZXGzoJgQ=";
+       };
+ 
+       # autoPatchelfHook is needed for appendRunpaths
+@@ -83,7 +83,7 @@ lib.checkListOfEnum "raylib: platform"
+         maintainers = [ lib.maintainers.diniamo ];
+         teams = [ lib.teams.ngi ];
+         platforms = lib.platforms.all;
+-        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
++        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.src.rev}/CHANGELOG";
+       };
+     })
+   )
