@@ -1,47 +1,47 @@
-From: =?utf-8?q?Mads_Rumle_Nordstr=C3=B8m?= <madsrumlenordstrom@icloud.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] memos: ran formatter
-Date: Thu, 22 Jan 2026 13:02:51 +0000
-Message-ID: <482671.patch.38fa59a9355f@nixpkgs.nixlore.dev>
-In-Reply-To: <482671@nixpkgs.nixlore.dev>
-References: <482671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysstat: split doc & man outputs
+Date: Thu, 22 Jan 2026 13:02:55 +0000
+Message-ID: <482672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482671/commits/38fa59a9355f00dd4b9c06cbdf2c1205d81a8b84
-X-GitHub-Login: rumlenordstroem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482672
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/memos.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
-index 1fb732f17eec..6c7266fb3820 100644
---- a/nixos/modules/services/misc/memos.nix
-+++ b/nixos/modules/services/misc/memos.nix
-@@ -29,7 +29,10 @@ in
- 
-     settings = {
-       mode = lib.mkOption {
--        type = lib.types.enum [ "prod" "dev" ];
-+        type = lib.types.enum [
-+          "prod"
-+          "dev"
-+        ];
-         default = "prod";
-         description = "Mode of server (MEMOS_MODE).";
-       };
-@@ -59,7 +62,11 @@ in
-       };
- 
-       databaseDriver = lib.mkOption {
--        type = lib.types.enum [ "sqlite" "mysql" "postgres" ];
-+        type = lib.types.enum [
-+          "sqlite"
-+          "mysql"
-+          "postgres"
-+        ];
-         default = "sqlite";
-         description = "Database driver (MEMOS_DRIVER).";
-       };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482672
+base-commit: e4a3e8ad6612947efae9782c494030e3dc9774a2
