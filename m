@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] andcli: 2.4.2 -> 2.4.3
+Subject: [PATCH 0/1] [Backport release-25.11] andcli: 2.4.2 -> 2.4.3
 Date: Thu, 22 Jan 2026 22:49:00 +0000
-Message-ID: <482679.c3787127223@nixpkgs.nixlore.dev>
-In-Reply-To: <482679@nixpkgs.nixlore.dev>
-References: <482679@nixpkgs.nixlore.dev>
+Message-ID: <482831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482679#issuecomment-3787127223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482831
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482831
+Bot-based backport to `release-25.11`, triggered by a label in #482679.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482831
+base-commit: 57ba39bf64b1d9f72e94805c7f0bf72c76b039c3
