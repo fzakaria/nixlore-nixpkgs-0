@@ -1,45 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/87] ocamlPackages.kicadsch: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:55 +0000
-Message-ID: <482714.patch.026af9647330@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/87] ocamlPackages.kqueue: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:56 +0000
+Message-ID: <482714.patch.20718828798b@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/026af9647330a0f97a408f312c13f3701680925a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/20718828798b6dc292742279063c7e397e57b99e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/kicadsch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/kqueue/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/kicadsch/default.nix b/pkgs/development/ocaml-modules/kicadsch/default.nix
-index 92066bf56ed9..79c6cefa5c57 100644
---- a/pkgs/development/ocaml-modules/kicadsch/default.nix
-+++ b/pkgs/development/ocaml-modules/kicadsch/default.nix
-@@ -4,14 +4,14 @@
-   fetchurl,
+diff --git a/pkgs/development/ocaml-modules/kqueue/default.nix b/pkgs/development/ocaml-modules/kqueue/default.nix
+index 07d4921b704c..768e8ae25746 100644
+--- a/pkgs/development/ocaml-modules/kqueue/default.nix
++++ b/pkgs/development/ocaml-modules/kqueue/default.nix
+@@ -7,14 +7,14 @@
+   ppx_optcomp,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "kicadsch";
-   version = "0.9.0";
+   pname = "kqueue";
+   version = "0.4.0";
  
-   minimalOCamlVersion = "4.07";
+   minimalOCamlVersion = "4.12";
  
    src = fetchurl {
--    url = "https://github.com/jnavila/plotkicadsch/releases/download/v${version}/plotkicadsch-${version}.tbz";
-+    url = "https://github.com/jnavila/plotkicadsch/releases/download/v${finalAttrs.version}/plotkicadsch-${finalAttrs.version}.tbz";
-     sha256 = "sha256-B+vnEPyd3SUzviTdNoyvYk0p7Hrg/XTJm8KxsY8A4jQ=";
+-    url = "https://github.com/anuragsoni/kqueue-ml/releases/download/${version}/kqueue-${version}.tbz";
++    url = "https://github.com/anuragsoni/kqueue-ml/releases/download/${finalAttrs.version}/kqueue-${finalAttrs.version}.tbz";
+     hash = "sha256-fJHhmAp0EFzR9JH93a+EHy1auwSBKZV/XcBQLCedJLc=";
    };
  
-@@ -21,4 +21,4 @@ buildDunePackage rec {
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ leungbk ];
+@@ -32,8 +32,8 @@ buildDunePackage rec {
+   meta = {
+     description = "OCaml bindings for kqueue event notification interface";
+     homepage = "https://github.com/anuragsoni/kqueue-ml";
+-    changelog = "https://github.com/anuragsoni/kqueue-ml/blob/${version}/CHANGES.md";
++    changelog = "https://github.com/anuragsoni/kqueue-ml/blob/${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ sixstring982 ];
    };
 -}
 +})
