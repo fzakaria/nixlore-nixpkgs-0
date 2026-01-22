@@ -1,15 +1,15 @@
-From: "DavidPesticcio" <DavidPesticcio@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: fix lua support
-Date: Wed, 21 Jan 2026 22:11:16 +0000
-Message-ID: <465246.c3781390670@nixpkgs.nixlore.dev>
-In-Reply-To: <465246@nixpkgs.nixlore.dev>
-References: <465246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/tailscale-services: init Tailscale Service configuration module
+Date: Thu, 22 Jan 2026 01:07:38 +0000
+Message-ID: <465512.closed.1769044058@nixpkgs.nixlore.dev>
+In-Reply-To: <465512@nixpkgs.nixlore.dev>
+References: <465512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465246#issuecomment-3781390670
-X-GitHub-Login: DavidPesticcio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @SuperSandro2000 - how do I get a review / or approval for this PR when there are no maintainers listed? :-/
+Closed without merging.
