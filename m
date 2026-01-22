@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-10 -> 7.1.2-11
-Date: Thu, 22 Jan 2026 16:25:42 +0000
-Message-ID: <472465.merged.1769099142@nixpkgs.nixlore.dev>
-In-Reply-To: <472465@nixpkgs.nixlore.dev>
-References: <472465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libredirect: add some missing calls
+Date: Thu, 22 Jan 2026 23:35:07 +0000
+Message-ID: <472352.r3695082676@nixpkgs.nixlore.dev>
+In-Reply-To: <472352@nixpkgs.nixlore.dev>
+References: <472352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472465
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352#pullrequestreview-3695082676
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 7cacd108d2f6b1550a42bf204f1cc2c691b3d577.
+Approved.
+
+Ok, WFM now macos 14 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
