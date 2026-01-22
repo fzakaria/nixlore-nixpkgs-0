@@ -1,15 +1,23 @@
-From: "markasoftware" <markasoftware@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-ltc: fix build by disabling python-ecdsa by default
-Date: Thu, 22 Jan 2026 08:10:24 +0000
-Message-ID: <481861.c3783083072@nixpkgs.nixlore.dev>
-In-Reply-To: <481861@nixpkgs.nixlore.dev>
-References: <481861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.77 -> 0.1.86
+Date: Thu, 22 Jan 2026 08:15:03 +0000
+Message-ID: <482054.rc2715784422@nixpkgs.nixlore.dev>
+In-Reply-To: <482054.rc2714576672@nixpkgs.nixlore.dev>
+References: <482054@nixpkgs.nixlore.dev> <482054.rc2714576672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481861#issuecomment-3783083072
-X-GitHub-Login: markasoftware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482054#discussion_r2715784422
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you have any idea who we have to ping to get this merged?
+> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+> @@ -8,21 +8,21 @@
+>    gitMinimal,
+>    deno,
+>    nix-update-script,
+> +  versionCheckHook,
+> +  clang,
+
+Thanks fixed!
