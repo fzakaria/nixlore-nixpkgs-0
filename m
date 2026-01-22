@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-debug-toolbar: 6.1.0 -> 6.2.0
-Date: Thu, 22 Jan 2026 22:02:22 +0000
-Message-ID: <482532.merged.1769119342@nixpkgs.nixlore.dev>
-In-Reply-To: <482532@nixpkgs.nixlore.dev>
-References: <482532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 9.0.0 -> 9.0.1
+Date: Thu, 22 Jan 2026 22:02:37 +0000
+Message-ID: <482424.r3694785799@nixpkgs.nixlore.dev>
+In-Reply-To: <482424@nixpkgs.nixlore.dev>
+References: <482424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482424#pullrequestreview-3694785799
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e675af5c13a6b1116c75dff711ce67820ab4770.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
