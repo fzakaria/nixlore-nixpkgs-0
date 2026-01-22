@@ -1,51 +1,39 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/87] ocamlPackages.higlo: migrate to finalAttrs
+Subject: [PATCH 1/1] python3Packages.pydash: 8.0.5 -> 8.0.6
 Date: Thu, 22 Jan 2026 15:30:27 +0000
-Message-ID: <482714.patch.5f33dfed0aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <482714@nixpkgs.nixlore.dev>
-References: <482714@nixpkgs.nixlore.dev>
+Message-ID: <482715.patch.686626956c04@nixpkgs.nixlore.dev>
+In-Reply-To: <482715@nixpkgs.nixlore.dev>
+References: <482715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/5f33dfed0aa6c3cdfb5ceb59e0abc559a4d29317
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482715/commits/686626956c045c386afdbb0d1cfacd482602bcd1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/higlo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pydash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/higlo/default.nix b/pkgs/development/ocaml-modules/higlo/default.nix
-index f806dbb0be22..8fc3c25304bb 100644
---- a/pkgs/development/ocaml-modules/higlo/default.nix
-+++ b/pkgs/development/ocaml-modules/higlo/default.nix
-@@ -6,7 +6,7 @@
-   xtmpl,
- }:
+diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
+index 87c7972f15d7..7c88c7dd6b65 100644
+--- a/pkgs/development/python-modules/pydash/default.nix
++++ b/pkgs/development/python-modules/pydash/default.nix
+@@ -13,14 +13,14 @@
  
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "higlo";
-   version = "0.10.0";
+ buildPythonPackage rec {
+   pname = "pydash";
+-  version = "8.0.5";
++  version = "8.0.6";
+   pyproject = true;
  
-@@ -14,7 +14,7 @@ buildDunePackage rec {
-     domain = "framagit.org";
-     owner = "zoggy";
-     repo = "higlo";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-A5Su4+eBOq/WNdY/3EBQ3KqrRQuaCI1x25cEuoZp4Mo=";
+   src = fetchFromGitHub {
+     owner = "dgilland";
+     repo = "pydash";
+     tag = "v${version}";
+-    hash = "sha256-u8vLE0kjsnV2HNt3N3kmnaabgQzW3FcH4qxycNdv1Ls=";
++    hash = "sha256-8DPeM9Q9NrlVF9a6vIfJLGyyB2SrWpZZRHZKqU/DT2w=";
    };
  
-@@ -25,8 +25,8 @@ buildDunePackage rec {
- 
-   meta = {
-     description = "OCaml library for syntax highlighting";
--    inherit (src.meta) homepage;
-+    inherit ((finalAttrs.src.meta)) homepage;
-     license = lib.licenses.lgpl3;
-     maintainers = with lib.maintainers; [ regnat ];
-   };
--}
-+})
+   build-system = [ setuptools ];
