@@ -1,22 +1,28 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: enable object determinism by default
-Date: Thu, 22 Jan 2026 08:42:19 +0000
-Message-ID: <481942.rc2715870513@nixpkgs.nixlore.dev>
-In-Reply-To: <481942.rc2715853274@nixpkgs.nixlore.dev>
-References: <481942@nixpkgs.nixlore.dev> <481942.rc2715853274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0.3.3 -> 0.3.4
+Date: Thu, 22 Jan 2026 08:52:50 +0000
+Message-ID: <481691.c3783253068@nixpkgs.nixlore.dev>
+In-Reply-To: <481691@nixpkgs.nixlore.dev>
+References: <481691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481942#discussion_r2715870513
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481691#issuecomment-3783253068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -203,6 +155,7 @@ in
->    postFixup ? null,
->    shellHook ? "",
->    coreSetup ? false, # Use only core packages to build Setup.hs.
-> +  objectDeterminism ? lib.versionAtLeast ghc.version "9.12",
+@eljamm wants to merge this PR.
 
-no worries. I initially decided against `enable` because that kindof suggests a `--enable-${feature}` flag while this is a `--ghc-option=-f${option}` flag, though I guess we also have `enableParallelBuilding`. I'll switch it to 'enable' then.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
