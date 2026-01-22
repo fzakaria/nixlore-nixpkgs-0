@@ -1,46 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] ocamlPackages.mopsa: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:33 +0000
-Message-ID: <482768.patch.a73560ee5f88@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ocamlPackages.mrmime: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:34 +0000
+Message-ID: <482768.patch.351d46488145@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/a73560ee5f88bf8621a0bb7ad91aa38899b9c283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/351d4648814501fd36f8dcc2ea5172fc7a97cc27
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mopsa/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/mrmime/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mopsa/default.nix b/pkgs/development/ocaml-modules/mopsa/default.nix
-index 3975ee9ec968..cdcc477feaf1 100644
---- a/pkgs/development/ocaml-modules/mopsa/default.nix
-+++ b/pkgs/development/ocaml-modules/mopsa/default.nix
-@@ -17,7 +17,7 @@
-   zarith,
+diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
+index c7fa461a364a..8148f5b99c88 100644
+--- a/pkgs/development/ocaml-modules/mrmime/default.nix
++++ b/pkgs/development/ocaml-modules/mrmime/default.nix
+@@ -24,12 +24,12 @@
+   uutf,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "mopsa";
-   version = "1.1";
+   pname = "mrmime";
+   version = "0.7.0";
  
-@@ -26,7 +26,7 @@ buildDunePackage rec {
-   src = fetchFromGitLab {
-     owner = "mopsa";
-     repo = "mopsa-analyzer";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-lO5dtGAl1dq8oJco/hPXrAbN05rKc62Zrci/8CLrQ0c=";
+   src = fetchurl {
+-    url = "https://github.com/mirage/mrmime/releases/download/v${version}/mrmime-${version}.tbz";
++    url = "https://github.com/mirage/mrmime/releases/download/v${finalAttrs.version}/mrmime-${finalAttrs.version}.tbz";
+     hash = "sha256-w23xtro9WgyLLwqdwfqLMN/ZDqwpvFcEvurbsqnsJLc=";
    };
  
-@@ -79,4 +79,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -68,4 +68,4 @@ buildDunePackage rec {
+     maintainers = [ ];
+     mainProgram = "mrmime.generate";
    };
- 
 -}
 +})
