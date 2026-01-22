@@ -1,17 +1,17 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] managarr: 0.6.3 -> 0.7.0
-Date: Thu, 22 Jan 2026 12:52:10 +0000
-Message-ID: <482515.c3784245710@nixpkgs.nixlore.dev>
-In-Reply-To: <482515@nixpkgs.nixlore.dev>
-References: <482515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_40: init at 40.0.0
+Date: Thu, 22 Jan 2026 13:00:43 +0000
+Message-ID: <482336.r3692338952@nixpkgs.nixlore.dev>
+In-Reply-To: <482336@nixpkgs.nixlore.dev>
+References: <482336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482515#issuecomment-3784245710
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482336#pullrequestreview-3692338952
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can build and run the new version from this commit.
+Approved.
 
-@NixOS/nixpkgs-merge-bot merge (no idea if it works this time)
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
