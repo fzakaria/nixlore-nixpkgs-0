@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] mailpit: 1.27.11 -> 1.28.3
-Date: Wed, 21 Jan 2026 22:05:03 +0000
-Message-ID: <479664.closed.1769033103@nixpkgs.nixlore.dev>
-In-Reply-To: <479664@nixpkgs.nixlore.dev>
-References: <479664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.logging-tree: modernize
+Date: Thu, 22 Jan 2026 10:22:00 +0000
+Message-ID: <479851.r3691695318@nixpkgs.nixlore.dev>
+In-Reply-To: <479851@nixpkgs.nixlore.dev>
+References: <479851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479664
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479851#pullrequestreview-3691695318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
