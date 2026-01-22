@@ -1,45 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/82] ocamlPackages.lwt_ssl: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:28 +0000
-Message-ID: <482737.patch.8cffc04b3ecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/82] ocamlPackages.macaddr: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:29 +0000
+Message-ID: <482737.patch.8c854899311d@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/8cffc04b3ecdf7ff30b6b538b3665cd5654e3175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/8c854899311d11e1d36d92bdff8a29f19a98833c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lwt_ssl/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/macaddr/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lwt_ssl/default.nix b/pkgs/development/ocaml-modules/lwt_ssl/default.nix
-index ec4ea72c53b5..d246011ba61c 100644
---- a/pkgs/development/ocaml-modules/lwt_ssl/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt_ssl/default.nix
-@@ -6,14 +6,14 @@
-   lwt,
+diff --git a/pkgs/development/ocaml-modules/macaddr/default.nix b/pkgs/development/ocaml-modules/macaddr/default.nix
+index 7de7d60b912c..aab3c3a79568 100644
+--- a/pkgs/development/ocaml-modules/macaddr/default.nix
++++ b/pkgs/development/ocaml-modules/macaddr/default.nix
+@@ -7,14 +7,14 @@
+   ounit2,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lwt_ssl";
-   version = "1.2.0";
+   pname = "macaddr";
+   version = "5.6.2";
  
-   duneVersion = "3";
+   minimalOCamlVersion = "4.04";
  
    src = fetchurl {
--    url = "https://github.com/ocsigen/lwt_ssl/releases/download/${version}/lwt_ssl-${version}.tbz";
-+    url = "https://github.com/ocsigen/lwt_ssl/releases/download/${finalAttrs.version}/lwt_ssl-${finalAttrs.version}.tbz";
-     hash = "sha256-swIK0nrs83fhw/J0Cgizbcu6mR+EMGZRE1dBBUiImnc=";
+-    url = "https://github.com/mirage/ocaml-ipaddr/releases/download/v${version}/ipaddr-${version}.tbz";
++    url = "https://github.com/mirage/ocaml-ipaddr/releases/download/v${finalAttrs.version}/ipaddr-${finalAttrs.version}.tbz";
+     hash = "sha256-CKP6bmQRSQtmYeWxAinqnsa4w3OOn2slWFmxPxRb4TY=";
    };
  
-@@ -28,4 +28,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -30,4 +30,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = [ ];
    };
 -}
 +})
