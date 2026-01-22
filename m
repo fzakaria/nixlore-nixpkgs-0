@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.54 -> 1.82.57
-Date: Thu, 22 Jan 2026 02:55:01 +0000
-Message-ID: <482523.patch.718f178b0430@nixpkgs.nixlore.dev>
-In-Reply-To: <482523@nixpkgs.nixlore.dev>
-References: <482523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 03:02:24 +0000
+Message-ID: <482512.rc2715127253@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482523/commits/718f178b0430f4b9232a02d671db1a2395e227da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715127253
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -5,164 +5,430 @@
+> [...]
+> +        description = ''
+> +          Path to traefik's static configuration to use.
+> +          ::: {.note}
+> +          Using this option has precedence over {option}`services.traefik.static.settings`
+> +          :::
+> +        '';
+> +      };
+> +      settings = mkOption {
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9c353c6a01e6..c0536cdd32a7 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1310,11 +1310,11 @@
-     "vendorHash": "sha256-omxEb+ntQuHDfS2Rmt0rj0BF0Q2T8DLhobLua2uU/0o="
-   },
-   "tencentcloudstack_tencentcloud": {
--    "hash": "sha256-VgmXFRmwgCkGMwcle0zop41pr+uuj4ILlNXIcHQ9n0g=",
-+    "hash": "sha256-kXdu7rtGo4J9waREkVMWqFf4/Ki22fm6p/Nhtts/Ycs=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.82.54",
-+    "rev": "v1.82.57",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+One of the things on the list from #437073 was to verify the Traefik schema like what the `udev` module does - not sure where the best place to apply this is, but I don't think it has to be visible in a read-only option. I looked through the traefik github and they actually mention schemastore: https://github.com/traefik/traefik/blob/94eba471f19034627e94bdea3e2dd79d24de1af1/docs/content/getting-started/faq.md?plain=1#L219-L222
+
+It's probably safe to use https://www.schemastore.org/traefik-v3.json then, but there doesn't seem to be a stable URL that won't spout hash mismatch errors if the schema gets updated. Not sure how to go about that.
+
+The dynamic file provider is also available: https://www.schemastore.org/traefik-v3-file-provider.json
