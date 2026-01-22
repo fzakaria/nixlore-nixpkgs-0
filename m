@@ -1,28 +1,17 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp-cuda: add cuda specific derivation
-Date: Thu, 22 Jan 2026 15:43:41 +0000
-Message-ID: <482720.patch.2c54f3a139a2@nixpkgs.nixlore.dev>
-In-Reply-To: <482720@nixpkgs.nixlore.dev>
-References: <482720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: use stable savannah repositories
+Date: Thu, 22 Jan 2026 15:46:34 +0000
+Message-ID: <482719.r3693154647@nixpkgs.nixlore.dev>
+In-Reply-To: <482719@nixpkgs.nixlore.dev>
+References: <482719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482720/commits/2c54f3a139a2e3c5a4570c55c4419a16eb260908
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482719#pullrequestreview-3693154647
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp-cuda/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
- create mode 100644 pkgs/by-name/ll/llama-cpp-cuda/package.nix
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/ll/llama-cpp-cuda/package.nix b/pkgs/by-name/ll/llama-cpp-cuda/package.nix
-new file mode 100644
-index 000000000000..e39b9a68b407
---- /dev/null
-+++ b/pkgs/by-name/ll/llama-cpp-cuda/package.nix
-@@ -0,0 +1,3 @@
-+{ llama-cpp }:
-+
-+llama-cpp.override { cudaSupport = true; }
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
