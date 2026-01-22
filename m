@@ -1,52 +1,58 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.iplotx: 0.9.0 -> 1.6.0
-Date: Thu, 22 Jan 2026 23:01:37 +0000
-Message-ID: <482842.patch.ce335eb9bd2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.iplotx: use finalAttrs
+Date: Thu, 22 Jan 2026 23:01:38 +0000
+Message-ID: <482842.patch.5b39910f5427@nixpkgs.nixlore.dev>
 In-Reply-To: <482842@nixpkgs.nixlore.dev>
 References: <482842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482842/commits/ce335eb9bd2f8308becd69cbf4d635f8d9755a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482842/commits/5b39910f5427efa87159572bb60ecc298f169e4f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/iplotx/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/iplotx/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/iplotx/default.nix b/pkgs/development/python-modules/iplotx/default.nix
-index 6f69ca7818f2..7d1a27d929c3 100644
+index 7d1a27d929c3..3f098ef33d2b 100644
 --- a/pkgs/development/python-modules/iplotx/default.nix
 +++ b/pkgs/development/python-modules/iplotx/default.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "iplotx";
--  version = "0.9.0";
-+  version = "1.6.0";
+   version = "1.6.0";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "fabilab";
      repo = "iplotx";
-     tag = version;
--    hash = "sha256-VYqNz6sbLgniNB9DTCbhgno/91Pd7zoGFg2vx68211Q=";
-+    hash = "sha256-pTSY7eEYKwBSDttxZqauGCofYK5SFaxjJLXYBwSr3ew=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-pTSY7eEYKwBSDttxZqauGCofYK5SFaxjJLXYBwSr3ew=";
    };
  
-   build-system = [ hatchling ];
-@@ -49,10 +49,12 @@ buildPythonPackage rec {
-     # These tests result in an ImageComparisonFailure
-     "test_complex"
-     "test_complex_rotatelabels"
-+    "test_curved_waypoints"
-     "test_directed_graph"
-     "test_display_shortest_path"
-     "test_labels"
-     "test_labels_and_colors"
-+    "test_vertex_labels"
+@@ -57,7 +57,10 @@ buildPythonPackage rec {
+     "test_vertex_labels"
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ] ++ lib.concatAttrValues optional-dependencies;
+-  nativeCheckInputs = [ pytestCheckHook ] ++ lib.concatAttrValues optional-dependencies;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "iplotx" ];
+ 
+@@ -67,4 +70,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jboy ];
+   };
+-}
++})
