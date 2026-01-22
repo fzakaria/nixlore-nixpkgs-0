@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-network: fix defaultText rendering of udhcpc.enable option in search
-Date: Wed, 21 Jan 2026 23:42:59 +0000
-Message-ID: <481276.merged.1769038979@nixpkgs.nixlore.dev>
-In-Reply-To: <481276@nixpkgs.nixlore.dev>
-References: <481276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: allow using custom fonts
+Date: Thu, 22 Jan 2026 01:04:17 +0000
+Message-ID: <481367.r3690121726@nixpkgs.nixlore.dev>
+In-Reply-To: <481367@nixpkgs.nixlore.dev>
+References: <481367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481367#pullrequestreview-3690121726
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d8d87d59c2c7b4e294333dbe73b7ae7a35e9439.
+Seems fine to me. But I did not test this because of past events I am using onlyoffice in a oci container. I am also not really familiar with onlyoffice.
