@@ -1,17 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 143.0.3650.139 -> 144.0.3719.82
-Date: Thu, 22 Jan 2026 11:41:59 +0000
-Message-ID: <482650.r3692037562@nixpkgs.nixlore.dev>
-In-Reply-To: <482650@nixpkgs.nixlore.dev>
-References: <482650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.30.4-1 -> 0.30.5
+Date: Thu, 22 Jan 2026 11:44:14 +0000
+Message-ID: <482630.c3783958565@nixpkgs.nixlore.dev>
+In-Reply-To: <482630@nixpkgs.nixlore.dev>
+References: <482630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482650#pullrequestreview-3692037562
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482630#issuecomment-3783958565
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482630`
+Commit: `a0c54445b11d0868a92876efdfc956fa90508475`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- klayout
+- librelane
+- librelane.dist
