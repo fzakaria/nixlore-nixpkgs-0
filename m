@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] python314 failures
-Date: Wed, 21 Jan 2026 20:15:02 +0000
-Message-ID: <475732.c3780956792@nixpkgs.nixlore.dev>
-In-Reply-To: <475732@nixpkgs.nixlore.dev>
-References: <475732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 1.3.0 -> 1.3.1
+Date: Thu, 22 Jan 2026 00:56:50 +0000
+Message-ID: <475590.c3781921786@nixpkgs.nixlore.dev>
+In-Reply-To: <475590@nixpkgs.nixlore.dev>
+References: <475590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475732#issuecomment-3780956792
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475590#issuecomment-3781921786
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, i was a bit busy in the past days 😅
+@liberodark perhaps might be interested in maitaining it?
