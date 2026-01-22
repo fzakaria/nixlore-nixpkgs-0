@@ -1,23 +1,16 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] ci/pinned: update
-Date: Thu, 22 Jan 2026 22:47:53 +0000
-Message-ID: <482830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ci/pinned: update
+Date: Thu, 22 Jan 2026 22:47:54 +0000
+Message-ID: <482830.patch.a973448a4973@nixpkgs.nixlore.dev>
+In-Reply-To: <482830@nixpkgs.nixlore.dev>
+References: <482830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482830/commits/a973448a4973c497d142f3b78ecbb3a4618edb11
 X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-backport for #480141
-## Things done
-
--  ci/pinned: update
-- ci/nixf-diagnose: ignore builtins related rules
--  treewide: apply nixfmt 1.2.0
-
----
 
 This gives us nixfmt 1.2.0.
 
@@ -35,42 +28,83 @@ https://github.com/numtide/treefmt-nix/compare/5b4ee75aeefd1e2d5a1cc43cf6ba65eba
 Changes for zizmor (1.20.0 → 1.21.0):
 https://github.com/zizmorcore/zizmor/compare/v1.20.0...v1.21.0
 
+-------
+
 ci/nixf-diagnose: update configuration
 
 Update nixf-diagnose configuration as per numtide/treefmt-nix@0c445aa
 The new config output should be semantically equivalent.
-
 ---
+ ci/default.nix | 23 ++++++++++++-----------
+ ci/pinned.json | 12 ++++++------
+ 2 files changed, 18 insertions(+), 17 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/482830
-base-commit: 57ba39bf64b1d9f72e94805c7f0bf72c76b039c3
+diff --git a/ci/default.nix b/ci/default.nix
+index 5c4b5034b8f8..916b991b4ad0 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -87,22 +87,23 @@ let
+           "pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml"
+         ];
+ 
+-        programs.nixf-diagnose.enable = true;
+-        settings.formatter.nixf-diagnose = {
+-          # Ensure nixfmt cleans up after nixf-diagnose.
+-          priority = -1;
+-          options = [
+-            "--auto-fix"
++        programs.nixf-diagnose = {
++          enable = true;
++          ignore = [
+             # Rule names can currently be looked up here:
+             # https://github.com/nix-community/nixd/blob/main/libnixf/src/Basic/diagnostic.py
+             # TODO: Remove the following and fix things.
+-            "--ignore=sema-unused-def-lambda-noarg-formal"
+-            "--ignore=sema-unused-def-lambda-witharg-arg"
+-            "--ignore=sema-unused-def-lambda-witharg-formal"
+-            "--ignore=sema-unused-def-let"
++            "sema-unused-def-lambda-noarg-formal"
++            "sema-unused-def-lambda-witharg-arg"
++            "sema-unused-def-lambda-witharg-formal"
++            "sema-unused-def-let"
+             # Keep this rule, because we have `lib.or`.
+-            "--ignore=or-identifier"
++            "or-identifier"
+           ];
++        };
++        settings.formatter.nixf-diagnose = {
++          # Ensure nixfmt cleans up after nixf-diagnose.
++          priority = -1;
+           excludes = [
+             # Auto-generated; violates sema-extra-with
+             # Can only sensibly be removed when --auto-fix supports multiple fixes at once:
+diff --git a/ci/pinned.json b/ci/pinned.json
+index 6feb67129b34..9e039136a160 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "ee09932cedcef15aaf476f9343d1dea2cb77e261",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/ee09932cedcef15aaf476f9343d1dea2cb77e261.tar.gz",
+-      "hash": "1xz5pa6la2fyj5b1cfigmg3nmml11fyf9ah0rnr4zfgmnwimn2gn"
++      "revision": "bde09022887110deb780067364a0818e89258968",
++      "url": "https://github.com/NixOS/nixpkgs/archive/bde09022887110deb780067364a0818e89258968.tar.gz",
++      "hash": "13mi187zpa4rw680qbwp7pmykjia8cra3nwvjqmsjba3qhlzif5l"
+     },
+     "treefmt-nix": {
+       "type": "Git",
+@@ -22,9 +22,9 @@
+       },
+       "branch": "main",
+       "submodules": false,
+-      "revision": "5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4",
+-      "url": "https://github.com/numtide/treefmt-nix/archive/5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4.tar.gz",
+-      "hash": "0cr6aj9bk7n3y09lwmfjr7xg1f069332xf4q99z3kj1c1mp0wl82"
++      "revision": "e96d59dff5c0d7fddb9d113ba108f03c3ef99eca",
++      "url": "https://github.com/numtide/treefmt-nix/archive/e96d59dff5c0d7fddb9d113ba108f03c3ef99eca.tar.gz",
++      "hash": "02gqyxila3ghw8gifq3mns639x86jcq079kvfvjm42mibx7z5fzb"
+     }
+   },
+   "version": 5
