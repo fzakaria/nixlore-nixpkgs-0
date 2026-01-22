@@ -1,17 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system-manager: init at 1.0.0
-Date: Thu, 22 Jan 2026 10:51:57 +0000
-Message-ID: <482378.r3691833080@nixpkgs.nixlore.dev>
-In-Reply-To: <482378@nixpkgs.nixlore.dev>
-References: <482378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma_7, prisma-engines_7: 7.2.0 -> 7.3.0
+Date: Thu, 22 Jan 2026 10:56:01 +0000
+Message-ID: <482372.r3691857561@nixpkgs.nixlore.dev>
+In-Reply-To: <482372@nixpkgs.nixlore.dev>
+References: <482372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482378#pullrequestreview-3691833080
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482372#pullrequestreview-3691857561
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Reviewed-by: aqrln <aqrln@users.noreply.github.com>
