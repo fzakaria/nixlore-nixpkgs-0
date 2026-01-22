@@ -1,48 +1,28 @@
-From: "Jason Odoom" <jasonodoom@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raylib: 5.5 -> 5.5-unstable-2026-01-20
-Date: Thu, 22 Jan 2026 05:49:20 +0000
-Message-ID: <482548.patch.15ebb1a8d3a8@nixpkgs.nixlore.dev>
-In-Reply-To: <482548@nixpkgs.nixlore.dev>
-References: <482548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask-cli: 0.12.1 -> 0.12.2
+Date: Thu, 22 Jan 2026 05:55:02 +0000
+Message-ID: <482544.c3782623690@nixpkgs.nixlore.dev>
+In-Reply-To: <482544@nixpkgs.nixlore.dev>
+References: <482544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482548/commits/15ebb1a8d3a8723f135db048e4293b7ac7bd58ad
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482544#issuecomment-3782623690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raylib/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@jcs090218 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
-index 8f9b58282c63..93f993759b22 100644
---- a/pkgs/by-name/ra/raylib/package.nix
-+++ b/pkgs/by-name/ra/raylib/package.nix
-@@ -36,13 +36,13 @@ lib.checkListOfEnum "raylib: platform"
-       __structuredAttrs = true;
- 
-       pname = "raylib";
--      version = "5.5";
-+      version = "5.5-unstable-2026-01-20";
- 
-       src = fetchFromGitHub {
-         owner = "raysan5";
-         repo = "raylib";
--        rev = finalAttrs.version;
--        hash = "sha256-J99i4z4JF7d6mJNuJIB0rHNDhXJ5AEkG0eBvvuBLHrY=";
-+        rev = "c610d228a244f930ad53492604640f39584c66da";
-+        hash = "sha256-7Lhgqb7QJwz94M1ZxWgueTwIgSVclGCvHklZXGzoJgQ=";
-       };
- 
-       # autoPatchelfHook is needed for appendRunpaths
-@@ -83,7 +83,7 @@ lib.checkListOfEnum "raylib: platform"
-         maintainers = [ lib.maintainers.diniamo ];
-         teams = [ lib.teams.ngi ];
-         platforms = lib.platforms.all;
--        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
-+        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.src.rev}/CHANGELOG";
-       };
-     })
-   )
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jcs090218 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jcs090218 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
