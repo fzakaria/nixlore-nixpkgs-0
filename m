@@ -1,16 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.20.2 -> 1.21.2
-Date: Wed, 21 Jan 2026 22:54:55 +0000
-Message-ID: <475138.c3781512229@nixpkgs.nixlore.dev>
-In-Reply-To: <475138@nixpkgs.nixlore.dev>
-References: <475138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares-nixos-extensions: add filesystem type chooser with btrfs support
+Date: Thu, 22 Jan 2026 02:50:24 +0000
+Message-ID: <475297.merged.1769050224@nixpkgs.nixlore.dev>
+In-Reply-To: <475297@nixpkgs.nixlore.dev>
+References: <475297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475138#issuecomment-3781512229
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475297
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added quick patch backport here.
-https://github.com/NixOS/nixpkgs/pull/482461
+Merged into master as 47f3deb4bc905ce0de12ba7bd6ad002c132acd02.
