@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] toml2nix: maintain
-Date: Thu, 22 Jan 2026 18:32:09 +0000
-Message-ID: <482599.r3693936422@nixpkgs.nixlore.dev>
-In-Reply-To: <482599@nixpkgs.nixlore.dev>
-References: <482599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: remove d3vil0p3r as maintainer
+Date: Thu, 22 Jan 2026 18:32:52 +0000
+Message-ID: <482760.merged.1769106772@nixpkgs.nixlore.dev>
+In-Reply-To: <482760@nixpkgs.nixlore.dev>
+References: <482760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482599#pullrequestreview-3693936422
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482760
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-thanks for picking this up!
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 54caed8f89e27a841ec890b7663f9a53b0e4e25c.
