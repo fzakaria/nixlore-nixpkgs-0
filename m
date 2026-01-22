@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fex: build failure
-Date: Wed, 21 Jan 2026 23:55:29 +0000
-Message-ID: <478310.closed.1769039729@nixpkgs.nixlore.dev>
-In-Reply-To: <478310@nixpkgs.nixlore.dev>
-References: <478310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.18.2 -> 6.18.4
+Date: Thu, 22 Jan 2026 10:55:01 +0000
+Message-ID: <478246.c3783768506@nixpkgs.nixlore.dev>
+In-Reply-To: <478246@nixpkgs.nixlore.dev>
+References: <478246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478246#issuecomment-3783768506
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please remember to backport kernels!
