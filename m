@@ -1,17 +1,22 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-*: remove top-level expressions
-Date: Thu, 22 Jan 2026 07:21:00 +0000
-Message-ID: <474939.c3782915673@nixpkgs.nixlore.dev>
-In-Reply-To: <474939@nixpkgs.nixlore.dev>
-References: <474939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.MIP: fix broken, disable tests
+Date: Thu, 22 Jan 2026 20:14:58 +0000
+Message-ID: <474911.rc2718471605@nixpkgs.nixlore.dev>
+In-Reply-To: <474911.rc2664115422@nixpkgs.nixlore.dev>
+References: <474911@nixpkgs.nixlore.dev> <474911.rc2664115422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474939#issuecomment-3782915673
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474911#discussion_r2718471605
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered I had the same idea when doing the original packaging, but nixpkgs-vet does not like it:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1002,6 +1008,7 @@ with haskellLib;
+>    lvmrun = disableHardening [ "format" ] (dontCheck super.lvmrun);
+>    matplotlib = dontCheck super.matplotlib;
+>    milena = dontCheck super.milena;
+> +  MIP = dontCheck super.MIP; # https://github.com/msakai/haskell-MIP/issues/87
 
-    - pkgs/by-name/gi/git-credential-aol: File package.nix at line 6 contains the path expression "../git-credential-email/package.nix" which may point outside the directory of that package.
+I now pushed https://github.com/NixOS/nixpkgs/commits/haskell-updates to enable the tests again.
