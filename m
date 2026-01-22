@@ -1,17 +1,20 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: set CGO_ENABLED=0
-Date: Thu, 22 Jan 2026 18:56:28 +0000
-Message-ID: <481234.c3786141753@nixpkgs.nixlore.dev>
-In-Reply-To: <481234@nixpkgs.nixlore.dev>
-References: <481234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: make `nodejs_*` depend on `nodejs-slim_*`
+Date: Thu, 22 Jan 2026 19:37:39 +0000
+Message-ID: <481461.c3786330359@nixpkgs.nixlore.dev>
+In-Reply-To: <481461@nixpkgs.nixlore.dev>
+References: <481461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481234#issuecomment-3786141753
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481461#issuecomment-3786330359
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I see no point in removing CGO support. If a user wants completely static builds, they can be downloaded from the project repo for a huge range of architectures.
-On the other hand, Nix/NixOS makes all kinds of integrations with native libs/features easier. I think it makes sense to move in this direction, not the opposite.
-For example, [upstream warns about `uTLS fingerprinting vulnerabilities`](https://sing-box.sagernet.org/configuration/shared/tls/#utls) and recommends NaiveProxy instead. If we enable NaiveProxy by default in nixpkgs - which seems logical - it will inevitably require native libraries anyway.
+The idea that @Ma27 mentioned would be like this:
+- Always just build the full nodejs for `nodejs-slim`, including `npm`.
+- Move the npm binary and everything that belongs to it to the `$npm` output. So `nodejs-slim.bin` only contains node, but not npm. But `nodejs-slim.npm` contains the latter.
+- Make `nodejs` a symlinkjoin of `nodejs-slim` and `nodejs-slim.npm`.
+
+Same result, but one fewer build. Depending on how much overlap in the build system (configure etc.) there is between the current nodejs-slim and npm builds, this could also save some more build resources.
