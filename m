@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] gnuk: move to pkgs/by-name
-Date: Thu, 22 Jan 2026 07:33:42 +0000
-Message-ID: <482587.patch.62f38a80e02d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] arx-libertatis: move to pkgs/by-name
+Date: Thu, 22 Jan 2026 07:33:43 +0000
+Message-ID: <482587.patch.db8501edda65@nixpkgs.nixlore.dev>
 In-Reply-To: <482587@nixpkgs.nixlore.dev>
 References: <482587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/62f38a80e02dc7cf4a797785f8481b390863a944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/db8501edda65d0d5eb95301f379bae7aeefd5407
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,183 +14,234 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/gn/gnuk/package.nix | 72 +++++++++++++++++++++++++++++++
- pkgs/misc/gnuk/default.nix       | 73 --------------------------------
- pkgs/top-level/all-packages.nix  |  5 ---
- 3 files changed, 72 insertions(+), 78 deletions(-)
- create mode 100644 pkgs/by-name/gn/gnuk/package.nix
- delete mode 100644 pkgs/misc/gnuk/default.nix
+ pkgs/by-name/ar/arx-libertatis/package.nix |  99 ++++++++++++++++++++
+ pkgs/games/arx-libertatis/default.nix      | 100 ---------------------
+ pkgs/top-level/all-packages.nix            |   2 -
+ 3 files changed, 99 insertions(+), 102 deletions(-)
+ create mode 100644 pkgs/by-name/ar/arx-libertatis/package.nix
+ delete mode 100644 pkgs/games/arx-libertatis/default.nix
 
-diff --git a/pkgs/by-name/gn/gnuk/package.nix b/pkgs/by-name/gn/gnuk/package.nix
+diff --git a/pkgs/by-name/ar/arx-libertatis/package.nix b/pkgs/by-name/ar/arx-libertatis/package.nix
 new file mode 100644
-index 000000000000..a21d33925323
+index 000000000000..4a31ab757b97
 --- /dev/null
-+++ b/pkgs/by-name/gn/gnuk/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/ar/arx-libertatis/package.nix
+@@ -0,0 +1,99 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
-+  pkgsCross,
-+  makeWrapper,
-+  python3Packages,
-+
-+  # Default FSIJ IDs
-+  vid ? "234b",
-+  pid ? "0000",
++  fetchFromGitHub,
++  cmake,
++  zlib,
++  boost,
++  openal,
++  glm,
++  freetype,
++  libGLU,
++  SDL2,
++  libepoxy,
++  dejavu_fonts,
++  inkscape,
++  optipng,
++  imagemagick,
++  withCrashReporter ? !stdenv.hostPlatform.isDarwin,
++  qt5,
++  curl ? null,
++  gdb ? null,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gnuk";
-+  version = "2.2";
++let
++  inherit (lib)
++    licenses
++    maintainers
++    optionals
++    optionalString
++    platforms
++    ;
++in
 +
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "gnuk-team";
-+    repo = "gnuk/gnuk";
-+    rev = "release/${finalAttrs.version}";
-+    hash = "sha256-qY/dwkcPJiPx/+inSxH7w7a0v3cWUQDX+NYJwUjnkMY=";
-+    fetchSubmodules = true;
++stdenv.mkDerivation rec {
++  pname = "arx-libertatis";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "arx";
++    repo = "ArxLibertatis";
++    rev = version;
++    sha256 = "GBJcsibolZP3oVOTSaiVqG2nMmvXonKTp5i/0NNODKY=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pkgsCross.arm-embedded.buildPackages.gcc
-+    pkgsCross.arm-embedded.buildPackages.binutils
-+    makeWrapper
++    cmake
++    inkscape
++    imagemagick
++    optipng
++  ]
++  ++ optionals withCrashReporter [ qt5.wrapQtAppsHook ];
++
++  buildInputs = [
++    zlib
++    boost
++    openal
++    glm
++    freetype
++    libGLU
++    SDL2
++    libepoxy
++  ]
++  ++ optionals withCrashReporter [
++    qt5.qtbase
++    curl
++  ]
++  ++ optionals stdenv.hostPlatform.isLinux [ gdb ];
++
++  cmakeFlags = [
++    "-DDATA_DIR_PREFIXES=$out/share"
++    "-DImageMagick_convert_EXECUTABLE=${imagemagick.out}/bin/convert"
++    "-DImageMagick_mogrify_EXECUTABLE=${imagemagick.out}/bin/mogrify"
 +  ];
 +
-+  buildInputs = with python3Packages; [
-+    python
-+    pyusb
-+    colorama
-+  ];
++  dontWrapQtApps = true;
 +
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  configureFlags = [ "--vidpid=${vid}:${pid}" ];
-+
-+  # TODO: Check how many of these patches are actually needed.
-+  installPhase = ''
-+    mkdir -p $out/bin
-+
-+    find . -name gnuk.bin -exec cp {} $out \;
-+
-+    #sed -i 's,Exception as e,IOError as e,' ../tool/stlinkv2.py
-+    sed -i ../tool/stlinkv2.py \
-+      -e "1a import array" \
-+      -e "s,\(data_received =\) (),\1 array.array('B'),g" \
-+      -e "s,\(data_received\) = data_received + \(.*\),\1.extend(\2),g"
-+    cp ../tool/stlinkv2.py $out/bin/stlinkv2
-+    wrapProgram $out/bin/stlinkv2 --prefix PYTHONPATH : "$PYTHONPATH"
-+
-+    # Some useful helpers
-+    echo "#! ${stdenv.shell} -e" | tee $out/bin/{unlock,flash}
-+    echo "$out/bin/stlinkv2 -u \$@" >> $out/bin/unlock
-+    echo "$out/bin/stlinkv2 -b \$@ $out/gnuk.bin" >> $out/bin/flash
-+    chmod +x $out/bin/{unlock,flash}
++  postInstall = ''
++    ln -sf \
++      ${dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf \
++      $out/share/games/arx/misc/dejavusansmono.ttf
++  ''
++  + optionalString withCrashReporter ''
++    wrapQtApp "$out/libexec/arxcrashreporter"
 +  '';
 +
 +  meta = {
-+    homepage = "https://www.fsij.org/category/gnuk.html";
-+    description = "Implementation of USB cryptographic token for gpg";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ ];
-+    broken = true; # Needs Picolib, which is not packaged in Nixpkgs.
++    description = "First-person role-playing game / dungeon crawler";
++    longDescription = ''
++      A cross-platform, open source port of Arx Fatalis, a 2002
++      first-person role-playing game / dungeon crawler
++      developed by Arkane Studios.
++    '';
++    homepage = "https://arx-libertatis.org/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ rnhmjoj ];
++    platforms = platforms.linux;
 +  };
-+})
-diff --git a/pkgs/misc/gnuk/default.nix b/pkgs/misc/gnuk/default.nix
++
++}
+diff --git a/pkgs/games/arx-libertatis/default.nix b/pkgs/games/arx-libertatis/default.nix
 deleted file mode 100644
-index 98eb9c12aef0..000000000000
---- a/pkgs/misc/gnuk/default.nix
+index 49a961d0c10a..000000000000
+--- a/pkgs/games/arx-libertatis/default.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
+@@ -1,100 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitLab,
--  gcc-arm-embedded,
--  binutils-arm-embedded,
--  makeWrapper,
--  python3Packages,
--
--  # Default FSIJ IDs
--  vid ? "234b",
--  pid ? "0000",
+-  fetchFromGitHub,
+-  cmake,
+-  zlib,
+-  boost,
+-  openal,
+-  glm,
+-  freetype,
+-  libGLU,
+-  SDL2,
+-  libepoxy,
+-  dejavu_fonts,
+-  inkscape,
+-  optipng,
+-  imagemagick,
+-  withCrashReporter ? !stdenv.hostPlatform.isDarwin,
+-  qtbase ? null,
+-  wrapQtAppsHook ? null,
+-  curl ? null,
+-  gdb ? null,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "gnuk";
--  version = "2.2";
+-let
+-  inherit (lib)
+-    licenses
+-    maintainers
+-    optionals
+-    optionalString
+-    platforms
+-    ;
+-in
 -
--  src = fetchFromGitLab {
--    domain = "salsa.debian.org";
--    owner = "gnuk-team";
--    repo = "gnuk/gnuk";
--    rev = "release/${finalAttrs.version}";
--    hash = "sha256-qY/dwkcPJiPx/+inSxH7w7a0v3cWUQDX+NYJwUjnkMY=";
--    fetchSubmodules = true;
+-stdenv.mkDerivation rec {
+-  pname = "arx-libertatis";
+-  version = "1.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "arx";
+-    repo = "ArxLibertatis";
+-    rev = version;
+-    sha256 = "GBJcsibolZP3oVOTSaiVqG2nMmvXonKTp5i/0NNODKY=";
 -  };
 -
 -  nativeBuildInputs = [
--    gcc-arm-embedded
--    binutils-arm-embedded
--    makeWrapper
+-    cmake
+-    inkscape
+-    imagemagick
+-    optipng
+-  ]
+-  ++ optionals withCrashReporter [ wrapQtAppsHook ];
+-
+-  buildInputs = [
+-    zlib
+-    boost
+-    openal
+-    glm
+-    freetype
+-    libGLU
+-    SDL2
+-    libepoxy
+-  ]
+-  ++ optionals withCrashReporter [
+-    qtbase
+-    curl
+-  ]
+-  ++ optionals stdenv.hostPlatform.isLinux [ gdb ];
+-
+-  cmakeFlags = [
+-    "-DDATA_DIR_PREFIXES=$out/share"
+-    "-DImageMagick_convert_EXECUTABLE=${imagemagick.out}/bin/convert"
+-    "-DImageMagick_mogrify_EXECUTABLE=${imagemagick.out}/bin/mogrify"
 -  ];
 -
--  buildInputs = with python3Packages; [
--    python
--    pyusb
--    colorama
--  ];
+-  dontWrapQtApps = true;
 -
--  sourceRoot = "${finalAttrs.src.name}/src";
--
--  configureFlags = [ "--vidpid=${vid}:${pid}" ];
--
--  # TODO: Check how many of these patches are actually needed.
--  installPhase = ''
--    mkdir -p $out/bin
--
--    find . -name gnuk.bin -exec cp {} $out \;
--
--    #sed -i 's,Exception as e,IOError as e,' ../tool/stlinkv2.py
--    sed -i ../tool/stlinkv2.py \
--      -e "1a import array" \
--      -e "s,\(data_received =\) (),\1 array.array('B'),g" \
--      -e "s,\(data_received\) = data_received + \(.*\),\1.extend(\2),g"
--    cp ../tool/stlinkv2.py $out/bin/stlinkv2
--    wrapProgram $out/bin/stlinkv2 --prefix PYTHONPATH : "$PYTHONPATH"
--
--    # Some useful helpers
--    echo "#! ${stdenv.shell} -e" | tee $out/bin/{unlock,flash}
--    echo "$out/bin/stlinkv2 -u \$@" >> $out/bin/unlock
--    echo "$out/bin/stlinkv2 -b \$@ $out/gnuk.bin" >> $out/bin/flash
--    chmod +x $out/bin/{unlock,flash}
+-  postInstall = ''
+-    ln -sf \
+-      ${dejavu_fonts}/share/fonts/truetype/DejaVuSansMono.ttf \
+-      $out/share/games/arx/misc/dejavusansmono.ttf
+-  ''
+-  + optionalString withCrashReporter ''
+-    wrapQtApp "$out/libexec/arxcrashreporter"
 -  '';
 -
 -  meta = {
--    homepage = "https://www.fsij.org/category/gnuk.html";
--    description = "Implementation of USB cryptographic token for gpg";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    maintainers = [ ];
--    broken = true; # Needs Picolib, which is not packaged in Nixpkgs.
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 40a578061d6f..261898b19782 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13108,11 +13108,6 @@ with pkgs;
-     gst-plugins-good = gst_all_1.gst-plugins-good.override { gtkSupport = true; };
-   };
- 
--  gnuk = callPackage ../misc/gnuk {
--    gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
--    binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+-    description = "First-person role-playing game / dungeon crawler";
+-    longDescription = ''
+-      A cross-platform, open source port of Arx Fatalis, a 2002
+-      first-person role-playing game / dungeon crawler
+-      developed by Arkane Studios.
+-    '';
+-    homepage = "https://arx-libertatis.org/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ rnhmjoj ];
+-    platforms = platforms.linux;
 -  };
 -
-   helmfile-wrapped = helmfile.override {
-     inherit (kubernetes-helm-wrapped.passthru) pluginsDir;
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 261898b19782..aa3dd3e4e2eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12179,8 +12179,6 @@ with pkgs;
+   anki-utils = callPackage ../by-name/an/anki/addons/anki-utils.nix { };
+   ankiAddons = recurseIntoAttrs (callPackage ../by-name/an/anki/addons { });
+ 
+-  arx-libertatis = libsForQt5.callPackage ../games/arx-libertatis { };
+-
+   beancount-ing-diba = callPackage ../applications/office/beancount/beancount-ing-diba.nix {
+     inherit (python3Packages) beancount beangulp;
    };
