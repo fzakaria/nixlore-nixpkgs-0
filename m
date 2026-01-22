@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 19.6 -> 19.7
-Date: Thu, 22 Jan 2026 21:14:45 +0000
-Message-ID: <482469.c3786721216@nixpkgs.nixlore.dev>
-In-Reply-To: <482469@nixpkgs.nixlore.dev>
-References: <482469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 21:15:19 +0000
+Message-ID: <482512.rc2718659978@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.rc2715134208@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.rc2715134208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469#issuecomment-3786721216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2718659978
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -5,164 +5,430 @@
+> [...]
+> 
+> -    users.users.traefik = {
+> -      group = "traefik";
+> -      home = cfg.dataDir;
+> -      createHome = true;
+> -      isSystemUser = true;
+> -    };
+> +    systemd.tmpfiles.settings."10-traefik" = mkMerge [
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-482469-to-release-25.11 origin/release-25.11
-cd .worktree/backport-482469-to-release-25.11
-git switch --create backport-482469-to-release-25.11
-git cherry-pick -x eabdcafa18c90df4d44cabb406ce5286fe4ff76d
-```
+All good. Thanks for taking the time to polish things and get this across the finish line, I wouldn't have been able to get it merged this quickly on my own.
+
+I added a note about the `mkRenamedOptionModule` above, in case that got missed.
