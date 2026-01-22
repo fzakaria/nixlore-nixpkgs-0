@@ -1,44 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/82] ocamlPackages.melange-json: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:34 +0000
-Message-ID: <482737.patch.3e3ca38c835b@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/82] ocamlPackages.mem_usage: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:35 +0000
+Message-ID: <482737.patch.a4e3a5223be0@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/3e3ca38c835b37b17a845941ef9490988fb3d7fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/a4e3a5223be0c13378bf179a42fd053b10fd3c0f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/melange-json/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/mem_usage/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/melange-json/default.nix b/pkgs/development/ocaml-modules/melange-json/default.nix
-index aa4df6c9ca33..1f0fc5ef4f2a 100644
---- a/pkgs/development/ocaml-modules/melange-json/default.nix
-+++ b/pkgs/development/ocaml-modules/melange-json/default.nix
-@@ -7,13 +7,13 @@
-   ppxlib,
+diff --git a/pkgs/development/ocaml-modules/mem_usage/default.nix b/pkgs/development/ocaml-modules/mem_usage/default.nix
+index 613edfe0377f..b85cbff15636 100644
+--- a/pkgs/development/ocaml-modules/mem_usage/default.nix
++++ b/pkgs/development/ocaml-modules/mem_usage/default.nix
+@@ -4,14 +4,14 @@
+   buildDunePackage,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "melange-json";
-   version = "2.0.0";
+   pname = "mem_usage";
+   version = "0.1.2";
+ 
    src = fetchFromGitHub {
-     owner = "melange-community";
-     repo = "melange-json";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-vgcvPRc2vEHE1AtHyttvs1T0LcoeTOFfmPUCz95goT0=";
+     owner = "savonet";
+     repo = "ocaml-mem_usage";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-5tQNsqbiU9oJvKHUjeTo/ST4A0Axc95gdJISLaa9VRM=";
    };
  
-@@ -29,4 +29,4 @@ buildDunePackage rec {
-       lib.maintainers.vog
-     ];
+@@ -25,4 +25,4 @@ buildDunePackage rec {
+     description = "Cross-platform memory usage information";
+     maintainers = [ lib.maintainers.vbgl ];
    };
 -}
 +})
