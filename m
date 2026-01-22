@@ -1,31 +1,46 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib45d: use pname instead of name
-Date: Thu, 22 Jan 2026 08:32:55 +0000
-Message-ID: <482604.patch.7685f83e6c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <482604@nixpkgs.nixlore.dev>
-References: <482604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bigqemu: use pname instead of name
+Date: Thu, 22 Jan 2026 08:33:32 +0000
+Message-ID: <482605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482604/commits/7685f83e6c4d859a8e3fadaf937c8f0512e01af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482605
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lib45d/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/lib45d/package.nix b/pkgs/by-name/li/lib45d/package.nix
-index 26c1a86711c9..33dcb2aa08e9 100644
---- a/pkgs/by-name/li/lib45d/package.nix
-+++ b/pkgs/by-name/li/lib45d/package.nix
-@@ -5,7 +5,7 @@
-   lib,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  name = "lib45d";
-+  pname = "lib45d";
-   version = "0.3.6";
-   src = fetchFromGitHub {
-     owner = "45Drives";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482605
+base-commit: 593c49afbcf048a04c8bc9e8ad851190409635d7
