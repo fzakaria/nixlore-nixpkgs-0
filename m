@@ -1,40 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serenityos-emoji-font: use pname instead of name
-Date: Thu, 22 Jan 2026 08:39:21 +0000
-Message-ID: <482615.patch.cab0fa9a5517@nixpkgs.nixlore.dev>
-In-Reply-To: <482615@nixpkgs.nixlore.dev>
-References: <482615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] python3Packages.weasyprint: 66.0 -> 68.0
+Date: Thu, 22 Jan 2026 08:41:09 +0000
+Message-ID: <482601.c3783204481@nixpkgs.nixlore.dev>
+In-Reply-To: <482601@nixpkgs.nixlore.dev>
+References: <482601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482615/commits/cab0fa9a551723517d91ff206e9c9c6bb25c0428
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482601#issuecomment-3783204481
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serenityos-emoji-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/serenityos-emoji-font/package.nix b/pkgs/by-name/se/serenityos-emoji-font/package.nix
-index 37e9fb9b450f..db416bd2290b 100644
---- a/pkgs/by-name/se/serenityos-emoji-font/package.nix
-+++ b/pkgs/by-name/se/serenityos-emoji-font/package.nix
-@@ -10,7 +10,7 @@
- let
- 
-   pixart2svg = stdenvNoCC.mkDerivation {
--    name = "pixart2svg";
-+    pname = "pixart2svg";
-     version = "0-unstable-2021-07-18";
- 
-     src = fetchzip {
-@@ -51,7 +51,7 @@ let
- 
- in
- stdenvNoCC.mkDerivation {
--  name = "serenityos-emoji-font";
-+  pname = "serenityos-emoji-font";
-   version = "0-unstable-2025-05-31";
- 
-   src = fetchFromGitHub {
+Needs to target `staging-25.11` due to the pillow related rebuilds.
