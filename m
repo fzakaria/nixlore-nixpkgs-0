@@ -1,43 +1,57 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/81] ocamlPackages.callipyge: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:31:38 +0000
-Message-ID: <482503.patch.52f246f902c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/81] ocamlPackages.camlimages: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:31:39 +0000
+Message-ID: <482503.patch.757294612888@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/52f246f902c883677d94e3412abd9fde2f0d2e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/75729461288845139cdaaf33f6b9a896b95f6137
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/callipyge/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/camlimages/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/callipyge/default.nix b/pkgs/development/ocaml-modules/callipyge/default.nix
-index 40a3caaa61ce..d2037ab911f5 100644
---- a/pkgs/development/ocaml-modules/callipyge/default.nix
-+++ b/pkgs/development/ocaml-modules/callipyge/default.nix
-@@ -7,12 +7,12 @@
-   fmt,
+diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
+index 9676e4e817e2..a918c6b3757f 100644
+--- a/pkgs/development/ocaml-modules/camlimages/default.nix
++++ b/pkgs/development/ocaml-modules/camlimages/default.nix
+@@ -10,7 +10,7 @@
+   stdio,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "callipyge";
-   version = "0.2";
+   pname = "camlimages";
+   version = "5.0.5";
  
-   src = fetchurl {
--    url = "https://github.com/oklm-wsh/Callipyge/releases/download/v${version}/${pname}-${version}.tbz";
-+    url = "https://github.com/oklm-wsh/Callipyge/releases/download/v${finalAttrs.version}/callipyge-${finalAttrs.version}.tbz";
-     hash = "sha256-T/94a88xvK51TggjXecdKc9kyTE9aIyueIt5T24sZB0=";
+@@ -18,8 +18,8 @@ buildDunePackage rec {
+ 
+   src = fetchFromGitLab {
+     owner = "camlspotter";
+-    repo = pname;
+-    rev = version;
++    repo = "camlimages";
++    rev = finalAttrs.version;
+     hash = "sha256-/Dkj8IBVPjGCJCXrLOuJtuaa+nD/a9e8/N+TN9ukw4k=";
    };
  
-@@ -34,4 +34,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fufexan ];
+@@ -37,7 +37,7 @@ buildDunePackage rec {
+ 
+   meta = {
+     branch = "5.0";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     description = "OCaml image processing library";
+     license = lib.licenses.lgpl2;
+     maintainers = [
+@@ -45,4 +45,4 @@ buildDunePackage rec {
+       lib.maintainers.mt-caret
+     ];
    };
 -}
 +})
