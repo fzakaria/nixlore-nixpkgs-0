@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.14.2 -> 0.14.3
-Date: Thu, 22 Jan 2026 17:42:09 +0000
-Message-ID: <482682.c3785779596@nixpkgs.nixlore.dev>
-In-Reply-To: <482682@nixpkgs.nixlore.dev>
-References: <482682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferron: 2.3.2 -> 2.4.1
+Date: Thu, 22 Jan 2026 17:42:17 +0000
+Message-ID: <482694.merged.1769103737@nixpkgs.nixlore.dev>
+In-Reply-To: <482694@nixpkgs.nixlore.dev>
+References: <482694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482682#issuecomment-3785779596
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482694
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but there are failing tests, so I'll wait before merging this.
-
-these are not new
+Merged into master as 40e7b7baba930a943e9a7a637ef81849313c7f1f.
