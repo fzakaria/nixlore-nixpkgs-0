@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.56.0 -> 1.60.0
-Date: Thu, 22 Jan 2026 13:55:33 +0000
-Message-ID: <482492.merged.1769090133@nixpkgs.nixlore.dev>
-In-Reply-To: <482492@nixpkgs.nixlore.dev>
-References: <482492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cifs-utils: split bin, dev & man outputs
+Date: Thu, 22 Jan 2026 13:59:16 +0000
+Message-ID: <482338.r3692599980@nixpkgs.nixlore.dev>
+In-Reply-To: <482338@nixpkgs.nixlore.dev>
+References: <482338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482492
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482338#pullrequestreview-3692599980
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4308540dc948a0504c9d35a21d1c7732062f0fef.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
