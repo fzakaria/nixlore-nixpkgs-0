@@ -1,45 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] ocamlPackages.ppx_deriving_protobuf: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:37 +0000
-Message-ID: <482768.patch.49507a566ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] ocamlPackages.ppx_deriving_yaml: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:38 +0000
+Message-ID: <482768.patch.a63cd29bae2b@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/49507a566ab195a228ea0075237ae703c7ce31c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/a63cd29bae2b82dca1039f6ee137076bc87afa07
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ppx_deriving_protobuf/default.nix         | 6 +++---
+ .../development/ocaml-modules/ppx_deriving_yaml/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
-index 54db24ea6290..06b733c6b958 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
-@@ -8,14 +8,14 @@
-   dune-configurator,
- }:
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
+index f2f4cc9d44e0..4f1fedbb9165 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
+@@ -24,7 +24,7 @@ let
+       };
+ in
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ppx_deriving_protobuf";
-   version = "3.0.0";
+   pname = "ppx_deriving_yaml";
+   inherit (param) version;
  
-   duneVersion = "3";
+@@ -37,7 +37,7 @@ buildDunePackage rec {
+       };
  
    src = fetchurl {
--    url = "https://github.com/ocaml-ppx/ppx_deriving_protobuf/releases/download/v${version}/ppx_deriving_protobuf-v${version}.tbz";
-+    url = "https://github.com/ocaml-ppx/ppx_deriving_protobuf/releases/download/v${finalAttrs.version}/ppx_deriving_protobuf-v${finalAttrs.version}.tbz";
-     sha256 = "1dc1vxnkd0cnrgac5v3zbaj2lq1d2w8118mp1cmsdxylp06yz1sj";
+-    url = "https://github.com/patricoferris/ppx_deriving_yaml/releases/download/v${version}/ppx_deriving_yaml-${version}.tbz";
++    url = "https://github.com/patricoferris/ppx_deriving_yaml/releases/download/v${finalAttrs.version}/ppx_deriving_yaml-${finalAttrs.version}.tbz";
+     inherit (param) hash;
    };
  
-@@ -32,4 +32,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vyorkin ];
+@@ -60,4 +60,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = [ ];
    };
 -}
 +})
