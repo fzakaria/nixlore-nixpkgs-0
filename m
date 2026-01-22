@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 12.18.0 -> 12.19.2
-Date: Thu, 22 Jan 2026 23:21:54 +0000
-Message-ID: <482848.patch.ddddd2cf6001@nixpkgs.nixlore.dev>
-In-Reply-To: <482848@nixpkgs.nixlore.dev>
-References: <482848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove references to the xorg namespace in `pkgs/`
+Date: Thu, 22 Jan 2026 23:22:51 +0000
+Message-ID: <482814.r3695040986@nixpkgs.nixlore.dev>
+In-Reply-To: <482814@nixpkgs.nixlore.dev>
+References: <482814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482848/commits/ddddd2cf6001fa1d9059c254b0870860c7eafd05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482814#pullrequestreview-3695040986
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index bb4756167fe9..8989e0347d04 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "12.18.0";
-+  version = "12.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-U3nCL87fdlLkZLnRmJizGyQVGc7xCja2+hRLFGWkSUk=";
-+    hash = "sha256-tP3JtuiQJeLmN5YbRgUiuzCvtE690n3O2jHCWbxcBLE=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-HwlJq48wC/c8VeUQFSH/bBVZiSq2fH9E/JXfaHjSYIM=";
-+  vendorHash = "sha256-AyhnFjUzbT54JhmUEX045EiTCLuMTqXiA/ofl7HpJQM=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+no rebuilds means everything is okay. lets merge this faster to avoid conflicts
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
