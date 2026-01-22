@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-server: 1.4.3 -> 1.5.0
-Date: Thu, 22 Jan 2026 16:01:47 +0000
-Message-ID: <482594.c3785211790@nixpkgs.nixlore.dev>
-In-Reply-To: <482594@nixpkgs.nixlore.dev>
-References: <482594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: make build reproducible
+Date: Thu, 22 Jan 2026 16:03:44 +0000
+Message-ID: <482704.r3693259005@nixpkgs.nixlore.dev>
+In-Reply-To: <482704@nixpkgs.nixlore.dev>
+References: <482704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482594#issuecomment-3785211790
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482704#pullrequestreview-3693259005
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482732
+Approved.
+
+patches in archlinux:
+
+https://gitlab.archlinux.org/archlinux/packaging/packages/hdf5/-/blob/main/hdf5-make-reproducible.patch
+
+Reviewed-by: qbisi <qbisi@users.noreply.github.com>
