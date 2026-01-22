@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] authelia: move to pkgs/by-name
-Date: Thu, 22 Jan 2026 07:33:51 +0000
-Message-ID: <482587.patch.4d83050a1f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] code-server: move to pkgs/by-name
+Date: Thu, 22 Jan 2026 07:33:52 +0000
+Message-ID: <482587.patch.4a4b14536d4b@nixpkgs.nixlore.dev>
 In-Reply-To: <482587@nixpkgs.nixlore.dev>
 References: <482587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/4d83050a1f80f6fab8f741c02294cc47c4c1fbce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/4a4b14536d4b4819ab124ccf985bbfbc39719eb6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,631 +14,845 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- ci/OWNERS                            |   2 +-
- pkgs/by-name/au/authelia/package.nix | 124 +++++++++++++++++++++++++++
- pkgs/by-name/au/authelia/sources.nix |  14 +++
- pkgs/by-name/au/authelia/update.sh   |  70 +++++++++++++++
- pkgs/by-name/au/authelia/web.nix     |  59 +++++++++++++
- pkgs/servers/authelia/default.nix    | 122 --------------------------
- pkgs/servers/authelia/sources.nix    |  14 ---
- pkgs/servers/authelia/update.sh      |  70 ---------------
- pkgs/servers/authelia/web.nix        |  59 -------------
- pkgs/top-level/all-packages.nix      |   4 -
- 10 files changed, 268 insertions(+), 270 deletions(-)
- create mode 100644 pkgs/by-name/au/authelia/package.nix
- create mode 100644 pkgs/by-name/au/authelia/sources.nix
- create mode 100755 pkgs/by-name/au/authelia/update.sh
- create mode 100644 pkgs/by-name/au/authelia/web.nix
- delete mode 100644 pkgs/servers/authelia/default.nix
- delete mode 100644 pkgs/servers/authelia/sources.nix
- delete mode 100755 pkgs/servers/authelia/update.sh
- delete mode 100644 pkgs/servers/authelia/web.nix
+ .../co/code-server/build-vscode-nogit.patch   |  20 ++
+ pkgs/by-name/co/code-server/package.nix       | 340 ++++++++++++++++++
+ .../co/code-server/remove-node-download.patch |  28 ++
+ .../code-server/build-vscode-nogit.patch      |  20 --
+ pkgs/servers/code-server/default.nix          | 340 ------------------
+ .../code-server/remove-node-download.patch    |  28 --
+ pkgs/top-level/all-packages.nix               |   4 -
+ 7 files changed, 388 insertions(+), 392 deletions(-)
+ create mode 100644 pkgs/by-name/co/code-server/build-vscode-nogit.patch
+ create mode 100644 pkgs/by-name/co/code-server/package.nix
+ create mode 100644 pkgs/by-name/co/code-server/remove-node-download.patch
+ delete mode 100644 pkgs/servers/code-server/build-vscode-nogit.patch
+ delete mode 100644 pkgs/servers/code-server/default.nix
+ delete mode 100644 pkgs/servers/code-server/remove-node-download.patch
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 93fc4a0f2745..adbef188a8f8 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -504,7 +504,7 @@ pkgs/development/interpreters/elixir/   @NixOS/beam
- pkgs/development/interpreters/lfe/      @NixOS/beam
- 
- # Authelia
--pkgs/servers/authelia/ @06kellyjac @dit7ya @nicomem
-+pkgs/by-name/au/authelia/ @06kellyjac @dit7ya @nicomem
- 
- # OctoDNS
- pkgs/by-name/oc/octodns/ @anthonyroussel
-diff --git a/pkgs/by-name/au/authelia/package.nix b/pkgs/by-name/au/authelia/package.nix
+diff --git a/pkgs/by-name/co/code-server/build-vscode-nogit.patch b/pkgs/by-name/co/code-server/build-vscode-nogit.patch
 new file mode 100644
-index 000000000000..c4a5275c7e69
+index 000000000000..ec726c68d438
 --- /dev/null
-+++ b/pkgs/by-name/au/authelia/package.nix
-@@ -0,0 +1,124 @@
++++ b/pkgs/by-name/co/code-server/build-vscode-nogit.patch
+@@ -0,0 +1,20 @@
++diff --git a/ci/build/build-vscode.sh b/ci/build/build-vscode.sh
++index a72549fb..3aed1ad5 100755
++--- a/ci/build/build-vscode.sh
+++++ b/ci/build/build-vscode.sh
++@@ -58,7 +58,6 @@ main() {
++   # telemetry available; telemetry can still be disabled by flag or setting).
++   # This needs to be done before building as Code will read this file and embed
++   # it into the client-side code.
++-  git checkout product.json             # Reset in case the script exited early.
++   cp product.json product.original.json # Since jq has no inline edit.
++   jq --slurp '.[0] * .[1]' product.original.json <(
++     cat << EOF
++@@ -105,7 +104,6 @@ EOF
++   # Reset so if you develop after building you will not be stuck with the wrong
++   # commit (the dev client will use `oss-dev` but the dev server will still use
++   # product.json which will have `stable-$commit`).
++-  git checkout product.json
++ 
++   popd
++ 
+diff --git a/pkgs/by-name/co/code-server/package.nix b/pkgs/by-name/co/code-server/package.nix
+new file mode 100644
+index 000000000000..a6fbb49d73d2
+--- /dev/null
++++ b/pkgs/by-name/co/code-server/package.nix
+@@ -0,0 +1,340 @@
 +{
 +  lib,
 +  stdenv,
-+  nodejs,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpm,
 +  fetchFromGitHub,
-+  buildGo124Module,
-+  installShellFiles,
-+  callPackage,
++  buildGoModule,
++  makeWrapper,
++  cacert,
++  moreutils,
++  jq,
++  git,
++  rsync,
++  pkg-config,
++  yarn,
++  python3,
++  esbuild,
++  nodejs_20,
++  node-gyp,
++  libsecret,
++  xorg,
++  ripgrep,
++  cctools,
++  xcbuild,
++  quilt,
 +  nixosTests,
-+  authelia-web ? callPackage ./web.nix {
-+    inherit
-+      nodejs
-+      fetchPnpmDeps
-+      pnpmConfigHook
-+      pnpm
-+      fetchFromGitHub
-+      ;
-+  },
 +}:
 +
 +let
-+  buildGoModule = buildGo124Module;
++  system = stdenv.hostPlatform.system;
 +
-+  inherit (import ./sources.nix { inherit fetchFromGitHub; })
-+    pname
-+    version
-+    src
-+    vendorHash
-+    ;
++  nodejs = nodejs_20;
++  yarn' = yarn.override { inherit nodejs; };
++  defaultYarnOpts = [ ];
 +
-+  web = authelia-web;
-+in
-+buildGoModule rec {
-+  inherit
-+    pname
-+    version
-+    src
-+    vendorHash
-+    ;
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ## FIXME: add swagger-ui https://github.com/authelia/authelia/blob/master/cmd/authelia-scripts/cmd/build.go#L148
-+  postPatch = ''
-+    cp -r api internal/server/public_html
-+    cp -r ${web}/share/authelia-web/* internal/server/public_html
-+  '';
-+
-+  subPackages = [ "cmd/authelia" ];
-+
-+  ldflags =
-+    let
-+      p = "github.com/authelia/authelia/v${lib.versions.major version}/internal/utils";
-+    in
-+    [
-+      "-s"
-+      "-w"
-+      "-X ${p}.BuildTag=v${version}"
-+      "-X '${p}.BuildState=tagged clean'"
-+      "-X ${p}.BuildBranch=v${version}"
-+      "-X ${p}.BuildExtra=nixpkgs"
-+    ];
-+
-+  # It is required to set this to avoid a change in the
-+  # handling of sync map in go 1.24+
-+  # Upstream issue: https://github.com/authelia/authelia/issues/8980
-+  env.GOEXPERIMENT = "nosynchashtriemap";
-+
-+  # several tests with networking and several that want chromium
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/authelia
-+    cp config.template.yml $out/etc/authelia
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd authelia \
-+      --bash <($out/bin/authelia completion bash) \
-+      --fish <($out/bin/authelia completion fish) \
-+      --zsh <($out/bin/authelia completion zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    $out/bin/authelia --help
-+    $out/bin/authelia --version | grep "v${version}"
-+    $out/bin/authelia build-info | grep 'v${version}\|nixpkgs'
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru = {
-+    # if overriding replace the postPatch to put your web UI output in internal/server/public_html
-+    inherit web;
-+    updateScript = ./update.sh;
-+    tests = { inherit (nixosTests) authelia; };
++  esbuild' = esbuild.override {
++    buildGoModule =
++      args:
++      buildGoModule (
++        args
++        // rec {
++          version = "0.16.17";
++          src = fetchFromGitHub {
++            owner = "evanw";
++            repo = "esbuild";
++            rev = "v${version}";
++            hash = "sha256-8L8h0FaexNsb3Mj6/ohA37nYLFogo5wXkAhGztGUUsQ=";
++          };
++          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++        }
++      );
 +  };
 +
-+  meta = {
-+    homepage = "https://www.authelia.com/";
-+    changelog = "https://github.com/authelia/authelia/releases/tag/v${version}";
-+    description = "Single Sign-On Multi-Factor portal for web apps";
-+    longDescription = ''
-+      Authelia is an open-source authentication and authorization server
-+      providing two-factor authentication and single sign-on (SSO) for your
-+      applications via a web portal. It acts as a companion for reverse proxies
-+      like nginx, Traefik, caddy or HAProxy to let them know whether requests
-+      should either be allowed or redirected to Authelia's portal for
-+      authentication.
-+    '';
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      jk
-+      dit7ya
-+      nicomem
-+    ];
-+    mainProgram = "authelia";
-+  };
-+}
-diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
-new file mode 100644
-index 000000000000..e11ab232d1cf
---- /dev/null
-+++ b/pkgs/by-name/au/authelia/sources.nix
-@@ -0,0 +1,14 @@
-+{ fetchFromGitHub }:
-+rec {
-+  pname = "authelia";
-+  version = "4.39.12";
++  # replaces esbuild's download script with a binary from nixpkgs
++  patchEsbuild = path: version: ''
++    mkdir -p ${path}/node_modules/esbuild/bin
++    jq "del(.scripts.postinstall)" ${path}/node_modules/esbuild/package.json | sponge ${path}/node_modules/esbuild/package.json
++    sed -i 's/${version}/${esbuild'.version}/g' ${path}/node_modules/esbuild/lib/main.js
++    ln -s -f ${esbuild'}/bin/esbuild ${path}/node_modules/esbuild/bin/esbuild
++  '';
 +
-+  src = fetchFromGitHub {
-+    owner = "authelia";
-+    repo = "authelia";
-+    rev = "v${version}";
-+    hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
-+  };
-+  vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
-+  pnpmDepsHash = "sha256-uRwSpy/aZA4hG2rEY8hlD8pXJ7lvNoIa6a3VSZuZgcs=";
-+}
-diff --git a/pkgs/by-name/au/authelia/update.sh b/pkgs/by-name/au/authelia/update.sh
-new file mode 100755
-index 000000000000..a7f56fc6c571
---- /dev/null
-+++ b/pkgs/by-name/au/authelia/update.sh
-@@ -0,0 +1,70 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl nix jq nodejs
-+set -euo pipefail
-+
-+DRV_DIR="$(dirname "${BASH_SOURCE[0]}")"
-+DRV_DIR=$(realpath "$DRV_DIR")
-+NIXPKGS_ROOT="$DRV_DIR/../../.."
-+NIXPKGS_ROOT=$(realpath "$NIXPKGS_ROOT")
-+
-+instantiateClean() {
-+    nix-instantiate --eval --strict -E "with import ./. {}; $1" | cut -d\" -f2
-+}
-+fetchNewHash() {
-+    set +eo pipefail
-+    HASH="$(nix-build -A "$1" 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')"
-+    set -eo pipefail
-+    if [ -z "$HASH" ]; then
-+      echo "Could not generate hash" >&2
-+      exit 1
-+    else
-+      echo "$HASH"
-+    fi
-+}
-+replace() {
-+    sed -i "s@$1@$2@g" "$3"
-+}
-+
-+# provide a github token so you don't get rate limited
-+# if you use gh cli you can use:
-+#     `export GITHUB_TOKEN="$(cat ~/.config/gh/config.yml | yq '.hosts."github.com".oauth_token' -r)"`
-+# or just set your token by hand:
-+#     `read -s -p "Enter your token: " GITHUB_TOKEN; export GITHUB_TOKEN`
-+#     (we use read so it doesn't show in our shell history and in secret mode so the token you paste isn't visible)
-+if [ -z "${GITHUB_TOKEN:-}" ]; then
-+    echo "no GITHUB_TOKEN provided - you could meet API request limiting" >&2
-+fi
-+
-+OLD_VERSION=$(instantiateClean "authelia.version")
-+
-+LATEST_TAG=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} --silent https://api.github.com/repos/authelia/authelia/releases/latest | jq -r '.tag_name')
-+NEW_VERSION=$(echo ${LATEST_TAG} | sed 's/^v//')
-+
-+if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
-+    echo "already up to date"
-+    exit
-+fi
-+
-+TMP_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-+echo "New version $NEW_VERSION"
-+replace "$OLD_VERSION" "$NEW_VERSION" "$DRV_DIR/sources.nix"
-+OLD_SRC_HASH="$(instantiateClean authelia.src.outputHash)"
-+echo "Old src hash $OLD_SRC_HASH"
-+replace "$OLD_SRC_HASH" "$TMP_HASH" "$DRV_DIR/sources.nix"
-+NEW_SRC_HASH="$(fetchNewHash authelia.src)"
-+echo "New src hash $NEW_SRC_HASH"
-+replace "$TMP_HASH" "$NEW_SRC_HASH" "$DRV_DIR/sources.nix"
-+
-+OLD_PNPM_DEPS_HASH="$(instantiateClean authelia.web.pnpmDeps.outputHash)"
-+echo "Old pnpm deps hash $OLD_PNPM_DEPS_HASH"
-+replace "$OLD_PNPM_DEPS_HASH" "$TMP_HASH" "$DRV_DIR/sources.nix"
-+NEW_PNPM_DEPS_HASH="$(fetchNewHash authelia.web)"
-+echo "New pnpm deps hash $NEW_PNPM_DEPS_HASH"
-+replace "$TMP_HASH" "$NEW_PNPM_DEPS_HASH" "$DRV_DIR/sources.nix"
-+
-+OLD_GO_VENDOR_HASH="$(instantiateClean authelia.vendorHash)"
-+echo "Old go vendor hash $OLD_GO_VENDOR_HASH"
-+replace "$OLD_GO_VENDOR_HASH" "$TMP_HASH" "$DRV_DIR/sources.nix"
-+NEW_GO_VENDOR_HASH="$(fetchNewHash authelia.goModules)"
-+echo "New go vendor hash $NEW_GO_VENDOR_HASH"
-+replace "$TMP_HASH" "$NEW_GO_VENDOR_HASH" "$DRV_DIR/sources.nix"
-diff --git a/pkgs/by-name/au/authelia/web.nix b/pkgs/by-name/au/authelia/web.nix
-new file mode 100644
-index 000000000000..9ae3faf4c9ba
---- /dev/null
-+++ b/pkgs/by-name/au/authelia/web.nix
-@@ -0,0 +1,59 @@
-+{
-+  stdenv,
-+  nodejs,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpm,
-+  fetchFromGitHub,
-+}:
-+
-+let
-+  inherit (import ./sources.nix { inherit fetchFromGitHub; })
-+    pname
-+    version
-+    src
-+    pnpmDepsHash
-+    ;
++  # Comment from @code-asher, the code-server maintainer
++  # See https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1244303617
++  #
++  # If the commit is missing it will break display languages (Japanese, Spanish,
++  # etc). For some reason VS Code has a hard dependency on the commit being set
++  # for that functionality.
++  # The commit is also used in cache busting. Without the commit you could run
++  # into issues where the browser is loading old versions of assets from the
++  # cache.
++  # Lastly, it can be helpful for the commit to be accurate in bug reports
++  # especially when they are built outside of our CI as sometimes the version
++  # numbers can be unreliable (since they are arbitrarily provided).
++  #
++  # To compute the commit when upgrading this derivation, do:
++  # `$ git rev-parse <git-rev>` where <git-rev> is the git revision of the `src`
++  # Example: `$ git rev-parse v4.16.1`
++  commit = "1962f48b7f71772dc2c060dbaa5a6b4c0792a549";
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "${pname}-web";
-+  inherit src version;
++  pname = "code-server";
++  version = "4.91.1";
 +
-+  sourceRoot = "${finalAttrs.src.name}/web";
++  src = fetchFromGitHub {
++    owner = "coder";
++    repo = "code-server";
++    rev = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-w0+lg/DcxKLrAz6DQGQ9+yPn42LrQ95Yn16IKNfqPvE=";
++  };
++
++  yarnCache = stdenv.mkDerivation {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-${system}-yarn-cache";
++    inherit (finalAttrs) src;
++
++    nativeBuildInputs = [
++      yarn'
++      git
++      cacert
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      export HOME=$PWD
++      export GIT_SSL_CAINFO="${cacert}/etc/ssl/certs/ca-bundle.crt"
++
++      yarn --cwd "./vendor" install --modules-folder modules --ignore-scripts --frozen-lockfile
++
++      yarn config set yarn-offline-mirror $out
++      find "$PWD" -name "yarn.lock" -printf "%h\n" | \
++        xargs -I {} yarn --cwd {} \
++          --frozen-lockfile --ignore-scripts --ignore-platform \
++          --ignore-engines --no-progress --non-interactive
++
++      find ./lib/vscode -name "yarn.lock" -printf "%h\n" | \
++        xargs -I {} yarn --cwd {} \
++          --ignore-scripts --ignore-engines
++
++      runHook postBuild
++    '';
++
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = "sha256-LCmygPid6VJqR1PCOMk/Hc6bo4nwsLwYr7O1p3FQVvQ=";
++  };
 +
 +  nativeBuildInputs = [
 +    nodejs
-+    pnpmConfigHook
-+    pnpm
++    yarn'
++    python3
++    pkg-config
++    makeWrapper
++    git
++    rsync
++    jq
++    moreutils
++    quilt
 +  ];
 +
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      sourceRoot
-+      ;
-+    inherit pnpm; # This may be different than pkgs.pnpm
-+    fetcherVersion = 1;
-+    hash = pnpmDepsHash;
-+  };
++  buildInputs = [
++    xorg.libX11
++    xorg.libxkbfile
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    libsecret
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    cctools
++    xcbuild
++  ];
++
++  patches = [
++    # Remove all git calls from the VS Code build script except `git rev-parse
++    # HEAD` which is replaced in postPatch with the commit.
++    ./build-vscode-nogit.patch
++  ];
 +
 +  postPatch = ''
-+    substituteInPlace ./vite.config.ts \
-+      --replace 'outDir: "../internal/server/public_html"' 'outDir: "dist"'
++    export HOME=$PWD
++
++    patchShebangs ./ci
++
++    # inject git commit
++    substituteInPlace ./ci/build/build-vscode.sh \
++      --replace-fail '$(git rev-parse HEAD)' "${commit}"
++    substituteInPlace ./ci/build/build-release.sh \
++      --replace-fail '$(git rev-parse HEAD)' "${commit}"
 +  '';
 +
-+  postBuild = ''
-+    pnpm run build
++  configurePhase = ''
++    runHook preConfigure
++
++    # run yarn offline by default
++    echo '--install.offline true' >> .yarnrc
++
++    # set default yarn opts
++    ${lib.concatMapStrings (option: ''
++      yarn --offline config set ${option}
++    '') defaultYarnOpts}
++
++    # set offline mirror to yarn cache we created in previous steps
++    yarn --offline config set yarn-offline-mirror "${finalAttrs.yarnCache}"
++
++    # skip unnecessary electron download
++    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
++
++    # set nodedir to prevent node-gyp from downloading headers
++    # taken from https://nixos.org/manual/nixpkgs/stable/#javascript-tool-specific
++    mkdir -p $HOME/.node-gyp/${nodejs.version}
++    echo 9 > $HOME/.node-gyp/${nodejs.version}/installVersion
++    ln -sfv ${nodejs}/include $HOME/.node-gyp/${nodejs.version}
++    export npm_config_nodedir=${nodejs}
++
++    # use updated node-gyp. fixes the following error on Darwin:
++    # PermissionError: [Errno 1] Operation not permitted: '/usr/sbin/pkgutil'
++    export npm_config_node_gyp=${node-gyp}/lib/node_modules/node-gyp/bin/node-gyp.js
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Apply patches.
++    quilt push -a
++
++    export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
++    export SKIP_SUBMODULE_DEPS=1
++    export NODE_OPTIONS="--openssl-legacy-provider --max-old-space-size=4096"
++
++    # Remove all built-in extensions, as these are 3rd party extensions that
++    # get downloaded from the VS Code marketplace.
++    jq --slurp '.[0] * .[1]' "./lib/vscode/product.json" <(
++      cat << EOF
++    {
++      "builtInExtensions": []
++    }
++    EOF
++    ) | sponge ./lib/vscode/product.json
++
++    # Disable automatic updates.
++    sed -i '/update.mode/,/\}/{s/default:.*/default: "none",/g}' \
++      lib/vscode/src/vs/platform/update/common/update.config.contribution.ts
++
++    # Patch out remote download of nodejs from build script.
++    patch -p1 -i ${./remove-node-download.patch}
++
++    # Install dependencies.
++    patchShebangs .
++    find . -name "yarn.lock" -printf "%h\n" | \
++        xargs -I {} yarn --cwd {} \
++          --offline --frozen-lockfile --ignore-scripts --ignore-engines
++    patchShebangs .
++
++    # Use esbuild from nixpkgs.
++    ${patchEsbuild "./lib/vscode/build" "0.12.6"}
++    ${patchEsbuild "./lib/vscode/extensions" "0.11.23"}
++
++    # Kerberos errors while building, so remove it for now as it is not
++    # required.
++    yarn remove kerberos --cwd lib/vscode/remote --offline --frozen-lockfile --ignore-scripts --ignore-engines
++
++    # Put ripgrep binary into bin, so post-install does not try to download it.
++    find -name ripgrep -type d \
++      -execdir mkdir -p {}/bin \; \
++      -execdir ln -s ${ripgrep}/bin/rg {}/bin/rg \;
++
++    # Run post-install scripts after patching.
++    find ./lib/vscode \( -path "*/node_modules/*" -or -path "*/extensions/*" \) \
++      -and -type f -name "yarn.lock" -printf "%h\n" | \
++        xargs -I {} sh -c 'jq -e ".scripts.postinstall" {}/package.json >/dev/null && yarn --cwd {} postinstall --frozen-lockfile --offline || true'
++    patchShebangs .
++
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Use prebuilt binary for @parcel/watcher, which requires macOS SDK 10.13+
++    # (see issue #101229).
++    pushd ./lib/vscode/remote/node_modules/@parcel/watcher
++    mkdir -p ./build/Release
++    mv ./prebuilds/darwin-x64/node.napi.glibc.node ./build/Release/watcher.node
++    jq "del(.scripts) | .gypfile = false" ./package.json | sponge ./package.json
++    popd
++  ''
++  + ''
++
++    # Build binary packages (argon2, node-pty, etc).
++    npm rebuild --offline
++    npm rebuild --offline --prefix lib/vscode/remote
++
++    # Build code-server and VS Code.
++    yarn build
++    VERSION=${finalAttrs.version} yarn build:vscode
++
++    # Inject version into package.json.
++    jq --slurp '.[0] * .[1]' ./package.json <(
++      cat << EOF
++    {
++      "version": "${finalAttrs.version}"
++    }
++    EOF
++    ) | sponge ./package.json
++
++    # Create release, keeping all dependencies.
++    KEEP_MODULES=1 yarn release
++
++    # Prune development dependencies.  We only need to do this for the root as
++    # the VS Code build process already does this for VS Code.
++    npm prune --omit=dev --prefix release
++
++    runHook postBuild
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/share
-+    mv dist $out/share/authelia-web
++    mkdir -p $out/libexec/code-server $out/bin
++
++    # copy release to libexec path
++    cp -R -T release "$out/libexec/code-server"
++
++    # create wrapper
++    makeWrapper "${nodejs}/bin/node" "$out/bin/code-server" \
++      --add-flags "$out/libexec/code-server/out/node/entry.js"
 +
 +    runHook postInstall
 +  '';
++
++  passthru = {
++    prefetchYarnCache = lib.overrideDerivation finalAttrs.yarnCache (d: {
++      outputHash = lib.fakeSha256;
++    });
++    tests = {
++      inherit (nixosTests) code-server;
++    };
++    # vscode-with-extensions compatibility
++    executableName = "code-server";
++    longName = "Visual Studio Code Server";
++  };
++
++  meta = {
++    changelog = "https://github.com/coder/code-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "Run VS Code on a remote server";
++    longDescription = ''
++      code-server is VS Code running on a remote server, accessible through the
++      browser.
++    '';
++    homepage = "https://github.com/coder/code-server";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      offline
++      henkery
++      code-asher
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++    ];
++    mainProgram = "code-server";
++  };
 +})
-diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+diff --git a/pkgs/by-name/co/code-server/remove-node-download.patch b/pkgs/by-name/co/code-server/remove-node-download.patch
+new file mode 100644
+index 000000000000..d19d4a2b5bf7
+--- /dev/null
++++ b/pkgs/by-name/co/code-server/remove-node-download.patch
+@@ -0,0 +1,28 @@
++--- ./lib/vscode/build/gulpfile.reh.js
+++++ ./lib/vscode/build/gulpfile.reh.js
++@@ -268,9 +268,6 @@
++ 			.pipe(util.stripSourceMappingURL())
++ 			.pipe(jsFilter.restore);
++ 
++-		const nodePath = `.build/node/v${nodeVersion}/${platform}-${arch}`;
++-		const node = gulp.src(`${nodePath}/**`, { base: nodePath, dot: true });
++-
++ 		let web = [];
++ 		if (type === 'reh-web') {
++ 			web = [
++@@ -287,7 +284,6 @@
++ 			license,
++ 			sources,
++ 			deps,
++-			node,
++ 			...web
++ 		);
++ 
++@@ -385,7 +381,6 @@
++ 			const destinationFolderName = `vscode-${type}${dashed(platform)}${dashed(arch)}`;
++ 
++ 			const serverTaskCI = task.define(`vscode-${type}${dashed(platform)}${dashed(arch)}${dashed(minified)}-ci`, task.series(
++-				gulp.task(`node-${platform}-${arch}`),
++ 				util.rimraf(path.join(BUILD_ROOT, destinationFolderName)),
++ 				packageTask(type, platform, arch, sourceFolderName, destinationFolderName)
++ 			));
+diff --git a/pkgs/servers/code-server/build-vscode-nogit.patch b/pkgs/servers/code-server/build-vscode-nogit.patch
 deleted file mode 100644
-index 8674cc2b00da..000000000000
---- a/pkgs/servers/authelia/default.nix
+index ec726c68d438..000000000000
+--- a/pkgs/servers/code-server/build-vscode-nogit.patch
 +++ /dev/null
-@@ -1,122 +0,0 @@
+@@ -1,20 +0,0 @@
+-diff --git a/ci/build/build-vscode.sh b/ci/build/build-vscode.sh
+-index a72549fb..3aed1ad5 100755
+---- a/ci/build/build-vscode.sh
+-+++ b/ci/build/build-vscode.sh
+-@@ -58,7 +58,6 @@ main() {
+-   # telemetry available; telemetry can still be disabled by flag or setting).
+-   # This needs to be done before building as Code will read this file and embed
+-   # it into the client-side code.
+--  git checkout product.json             # Reset in case the script exited early.
+-   cp product.json product.original.json # Since jq has no inline edit.
+-   jq --slurp '.[0] * .[1]' product.original.json <(
+-     cat << EOF
+-@@ -105,7 +104,6 @@ EOF
+-   # Reset so if you develop after building you will not be stuck with the wrong
+-   # commit (the dev client will use `oss-dev` but the dev server will still use
+-   # product.json which will have `stable-$commit`).
+--  git checkout product.json
+- 
+-   popd
+- 
+diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+deleted file mode 100644
+index 2494fa1e5e11..000000000000
+--- a/pkgs/servers/code-server/default.nix
++++ /dev/null
+@@ -1,340 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  nodejs,
--  fetchPnpmDeps,
--  pnpmConfigHook,
--  pnpm,
 -  fetchFromGitHub,
 -  buildGoModule,
--  installShellFiles,
--  callPackage,
--  nixosTests,
--  authelia-web ? callPackage ./web.nix {
--    inherit
--      nodejs
--      fetchPnpmDeps
--      pnpmConfigHook
--      pnpm
--      fetchFromGitHub
--      ;
--  },
--}:
--
--let
--  inherit (import ./sources.nix { inherit fetchFromGitHub; })
--    pname
--    version
--    src
--    vendorHash
--    ;
--
--  web = authelia-web;
--in
--buildGoModule rec {
--  inherit
--    pname
--    version
--    src
--    vendorHash
--    ;
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  ## FIXME: add swagger-ui https://github.com/authelia/authelia/blob/master/cmd/authelia-scripts/cmd/build.go#L148
--  postPatch = ''
--    cp -r api internal/server/public_html
--    cp -r ${web}/share/authelia-web/* internal/server/public_html
--  '';
--
--  subPackages = [ "cmd/authelia" ];
--
--  ldflags =
--    let
--      p = "github.com/authelia/authelia/v${lib.versions.major version}/internal/utils";
--    in
--    [
--      "-s"
--      "-w"
--      "-X ${p}.BuildTag=v${version}"
--      "-X '${p}.BuildState=tagged clean'"
--      "-X ${p}.BuildBranch=v${version}"
--      "-X ${p}.BuildExtra=nixpkgs"
--    ];
--
--  # It is required to set this to avoid a change in the
--  # handling of sync map in go 1.24+
--  # Upstream issue: https://github.com/authelia/authelia/issues/8980
--  env.GOEXPERIMENT = "nosynchashtriemap";
--
--  # several tests with networking and several that want chromium
--  doCheck = false;
--
--  postInstall = ''
--    mkdir -p $out/etc/authelia
--    cp config.template.yml $out/etc/authelia
--  ''
--  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd authelia \
--      --bash <($out/bin/authelia completion bash) \
--      --fish <($out/bin/authelia completion fish) \
--      --zsh <($out/bin/authelia completion zsh)
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--
--    $out/bin/authelia --help
--    $out/bin/authelia --version | grep "v${version}"
--    $out/bin/authelia build-info | grep 'v${version}\|nixpkgs'
--
--    runHook postInstallCheck
--  '';
--
--  passthru = {
--    # if overriding replace the postPatch to put your web UI output in internal/server/public_html
--    inherit web;
--    updateScript = ./update.sh;
--    tests = { inherit (nixosTests) authelia; };
--  };
--
--  meta = {
--    homepage = "https://www.authelia.com/";
--    changelog = "https://github.com/authelia/authelia/releases/tag/v${version}";
--    description = "Single Sign-On Multi-Factor portal for web apps";
--    longDescription = ''
--      Authelia is an open-source authentication and authorization server
--      providing two-factor authentication and single sign-on (SSO) for your
--      applications via a web portal. It acts as a companion for reverse proxies
--      like nginx, Traefik, caddy or HAProxy to let them know whether requests
--      should either be allowed or redirected to Authelia's portal for
--      authentication.
--    '';
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      jk
--      dit7ya
--      nicomem
--    ];
--    mainProgram = "authelia";
--  };
--}
-diff --git a/pkgs/servers/authelia/sources.nix b/pkgs/servers/authelia/sources.nix
-deleted file mode 100644
-index e11ab232d1cf..000000000000
---- a/pkgs/servers/authelia/sources.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ fetchFromGitHub }:
--rec {
--  pname = "authelia";
--  version = "4.39.12";
--
--  src = fetchFromGitHub {
--    owner = "authelia";
--    repo = "authelia";
--    rev = "v${version}";
--    hash = "sha256-u7TIhOGXfvWdAXvpL5qa43jaoa7PNAVL2MtGEuWBDPc=";
--  };
--  vendorHash = "sha256-7RoPv4OvOhiv+TmYOJuW95h/uh2LuTrpUSAZiTvbh7g=";
--  pnpmDepsHash = "sha256-uRwSpy/aZA4hG2rEY8hlD8pXJ7lvNoIa6a3VSZuZgcs=";
--}
-diff --git a/pkgs/servers/authelia/update.sh b/pkgs/servers/authelia/update.sh
-deleted file mode 100755
-index a7f56fc6c571..000000000000
---- a/pkgs/servers/authelia/update.sh
-+++ /dev/null
-@@ -1,70 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl nix jq nodejs
--set -euo pipefail
--
--DRV_DIR="$(dirname "${BASH_SOURCE[0]}")"
--DRV_DIR=$(realpath "$DRV_DIR")
--NIXPKGS_ROOT="$DRV_DIR/../../.."
--NIXPKGS_ROOT=$(realpath "$NIXPKGS_ROOT")
--
--instantiateClean() {
--    nix-instantiate --eval --strict -E "with import ./. {}; $1" | cut -d\" -f2
--}
--fetchNewHash() {
--    set +eo pipefail
--    HASH="$(nix-build -A "$1" 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')"
--    set -eo pipefail
--    if [ -z "$HASH" ]; then
--      echo "Could not generate hash" >&2
--      exit 1
--    else
--      echo "$HASH"
--    fi
--}
--replace() {
--    sed -i "s@$1@$2@g" "$3"
--}
--
--# provide a github token so you don't get rate limited
--# if you use gh cli you can use:
--#     `export GITHUB_TOKEN="$(cat ~/.config/gh/config.yml | yq '.hosts."github.com".oauth_token' -r)"`
--# or just set your token by hand:
--#     `read -s -p "Enter your token: " GITHUB_TOKEN; export GITHUB_TOKEN`
--#     (we use read so it doesn't show in our shell history and in secret mode so the token you paste isn't visible)
--if [ -z "${GITHUB_TOKEN:-}" ]; then
--    echo "no GITHUB_TOKEN provided - you could meet API request limiting" >&2
--fi
--
--OLD_VERSION=$(instantiateClean "authelia.version")
--
--LATEST_TAG=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} --silent https://api.github.com/repos/authelia/authelia/releases/latest | jq -r '.tag_name')
--NEW_VERSION=$(echo ${LATEST_TAG} | sed 's/^v//')
--
--if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
--    echo "already up to date"
--    exit
--fi
--
--TMP_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
--echo "New version $NEW_VERSION"
--replace "$OLD_VERSION" "$NEW_VERSION" "$DRV_DIR/sources.nix"
--OLD_SRC_HASH="$(instantiateClean authelia.src.outputHash)"
--echo "Old src hash $OLD_SRC_HASH"
--replace "$OLD_SRC_HASH" "$TMP_HASH" "$DRV_DIR/sources.nix"
--NEW_SRC_HASH="$(fetchNewHash authelia.src)"
--echo "New src hash $NEW_SRC_HASH"
--replace "$TMP_HASH" "$NEW_SRC_HASH" "$DRV_DIR/sources.nix"
--
--OLD_PNPM_DEPS_HASH="$(instantiateClean authelia.web.pnpmDeps.outputHash)"
--echo "Old pnpm deps hash $OLD_PNPM_DEPS_HASH"
--replace "$OLD_PNPM_DEPS_HASH" "$TMP_HASH" "$DRV_DIR/sources.nix"
--NEW_PNPM_DEPS_HASH="$(fetchNewHash authelia.web)"
--echo "New pnpm deps hash $NEW_PNPM_DEPS_HASH"
--replace "$TMP_HASH" "$NEW_PNPM_DEPS_HASH" "$DRV_DIR/sources.nix"
--
--OLD_GO_VENDOR_HASH="$(instantiateClean authelia.vendorHash)"
--echo "Old go vendor hash $OLD_GO_VENDOR_HASH"
--replace "$OLD_GO_VENDOR_HASH" "$TMP_HASH" "$DRV_DIR/sources.nix"
--NEW_GO_VENDOR_HASH="$(fetchNewHash authelia.goModules)"
--echo "New go vendor hash $NEW_GO_VENDOR_HASH"
--replace "$TMP_HASH" "$NEW_GO_VENDOR_HASH" "$DRV_DIR/sources.nix"
-diff --git a/pkgs/servers/authelia/web.nix b/pkgs/servers/authelia/web.nix
-deleted file mode 100644
-index 9ae3faf4c9ba..000000000000
---- a/pkgs/servers/authelia/web.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{
--  stdenv,
+-  makeWrapper,
+-  cacert,
+-  moreutils,
+-  jq,
+-  git,
+-  rsync,
+-  pkg-config,
+-  yarn,
+-  python3,
+-  esbuild,
 -  nodejs,
--  fetchPnpmDeps,
--  pnpmConfigHook,
--  pnpm,
--  fetchFromGitHub,
+-  node-gyp,
+-  libsecret,
+-  xorg,
+-  ripgrep,
+-  cctools,
+-  xcbuild,
+-  quilt,
+-  nixosTests,
 -}:
 -
 -let
--  inherit (import ./sources.nix { inherit fetchFromGitHub; })
--    pname
--    version
--    src
--    pnpmDepsHash
--    ;
+-  system = stdenv.hostPlatform.system;
+-
+-  python = python3;
+-  yarn' = yarn.override { inherit nodejs; };
+-  defaultYarnOpts = [ ];
+-
+-  esbuild' = esbuild.override {
+-    buildGoModule =
+-      args:
+-      buildGoModule (
+-        args
+-        // rec {
+-          version = "0.16.17";
+-          src = fetchFromGitHub {
+-            owner = "evanw";
+-            repo = "esbuild";
+-            rev = "v${version}";
+-            hash = "sha256-8L8h0FaexNsb3Mj6/ohA37nYLFogo5wXkAhGztGUUsQ=";
+-          };
+-          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+-        }
+-      );
+-  };
+-
+-  # replaces esbuild's download script with a binary from nixpkgs
+-  patchEsbuild = path: version: ''
+-    mkdir -p ${path}/node_modules/esbuild/bin
+-    jq "del(.scripts.postinstall)" ${path}/node_modules/esbuild/package.json | sponge ${path}/node_modules/esbuild/package.json
+-    sed -i 's/${version}/${esbuild'.version}/g' ${path}/node_modules/esbuild/lib/main.js
+-    ln -s -f ${esbuild'}/bin/esbuild ${path}/node_modules/esbuild/bin/esbuild
+-  '';
+-
+-  # Comment from @code-asher, the code-server maintainer
+-  # See https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1244303617
+-  #
+-  # If the commit is missing it will break display languages (Japanese, Spanish,
+-  # etc). For some reason VS Code has a hard dependency on the commit being set
+-  # for that functionality.
+-  # The commit is also used in cache busting. Without the commit you could run
+-  # into issues where the browser is loading old versions of assets from the
+-  # cache.
+-  # Lastly, it can be helpful for the commit to be accurate in bug reports
+-  # especially when they are built outside of our CI as sometimes the version
+-  # numbers can be unreliable (since they are arbitrarily provided).
+-  #
+-  # To compute the commit when upgrading this derivation, do:
+-  # `$ git rev-parse <git-rev>` where <git-rev> is the git revision of the `src`
+-  # Example: `$ git rev-parse v4.16.1`
+-  commit = "1962f48b7f71772dc2c060dbaa5a6b4c0792a549";
 -in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "${pname}-web";
--  inherit src version;
+-  pname = "code-server";
+-  version = "4.91.1";
 -
--  sourceRoot = "${finalAttrs.src.name}/web";
+-  src = fetchFromGitHub {
+-    owner = "coder";
+-    repo = "code-server";
+-    rev = "v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-w0+lg/DcxKLrAz6DQGQ9+yPn42LrQ95Yn16IKNfqPvE=";
+-  };
+-
+-  yarnCache = stdenv.mkDerivation {
+-    name = "${finalAttrs.pname}-${finalAttrs.version}-${system}-yarn-cache";
+-    inherit (finalAttrs) src;
+-
+-    nativeBuildInputs = [
+-      yarn'
+-      git
+-      cacert
+-    ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      export HOME=$PWD
+-      export GIT_SSL_CAINFO="${cacert}/etc/ssl/certs/ca-bundle.crt"
+-
+-      yarn --cwd "./vendor" install --modules-folder modules --ignore-scripts --frozen-lockfile
+-
+-      yarn config set yarn-offline-mirror $out
+-      find "$PWD" -name "yarn.lock" -printf "%h\n" | \
+-        xargs -I {} yarn --cwd {} \
+-          --frozen-lockfile --ignore-scripts --ignore-platform \
+-          --ignore-engines --no-progress --non-interactive
+-
+-      find ./lib/vscode -name "yarn.lock" -printf "%h\n" | \
+-        xargs -I {} yarn --cwd {} \
+-          --ignore-scripts --ignore-engines
+-
+-      runHook postBuild
+-    '';
+-
+-    outputHashMode = "recursive";
+-    outputHashAlgo = "sha256";
+-    outputHash = "sha256-LCmygPid6VJqR1PCOMk/Hc6bo4nwsLwYr7O1p3FQVvQ=";
+-  };
 -
 -  nativeBuildInputs = [
 -    nodejs
--    pnpmConfigHook
--    pnpm
+-    yarn'
+-    python
+-    pkg-config
+-    makeWrapper
+-    git
+-    rsync
+-    jq
+-    moreutils
+-    quilt
 -  ];
 -
--  pnpmDeps = fetchPnpmDeps {
--    inherit (finalAttrs)
--      pname
--      version
--      src
--      sourceRoot
--      ;
--    inherit pnpm; # This may be different than pkgs.pnpm
--    fetcherVersion = 1;
--    hash = pnpmDepsHash;
--  };
+-  buildInputs = [
+-    xorg.libX11
+-    xorg.libxkbfile
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    libsecret
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    cctools
+-    xcbuild
+-  ];
+-
+-  patches = [
+-    # Remove all git calls from the VS Code build script except `git rev-parse
+-    # HEAD` which is replaced in postPatch with the commit.
+-    ./build-vscode-nogit.patch
+-  ];
 -
 -  postPatch = ''
--    substituteInPlace ./vite.config.ts \
--      --replace 'outDir: "../internal/server/public_html"' 'outDir: "dist"'
+-    export HOME=$PWD
+-
+-    patchShebangs ./ci
+-
+-    # inject git commit
+-    substituteInPlace ./ci/build/build-vscode.sh \
+-      --replace-fail '$(git rev-parse HEAD)' "${commit}"
+-    substituteInPlace ./ci/build/build-release.sh \
+-      --replace-fail '$(git rev-parse HEAD)' "${commit}"
 -  '';
 -
--  postBuild = ''
--    pnpm run build
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    # run yarn offline by default
+-    echo '--install.offline true' >> .yarnrc
+-
+-    # set default yarn opts
+-    ${lib.concatMapStrings (option: ''
+-      yarn --offline config set ${option}
+-    '') defaultYarnOpts}
+-
+-    # set offline mirror to yarn cache we created in previous steps
+-    yarn --offline config set yarn-offline-mirror "${finalAttrs.yarnCache}"
+-
+-    # skip unnecessary electron download
+-    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+-
+-    # set nodedir to prevent node-gyp from downloading headers
+-    # taken from https://nixos.org/manual/nixpkgs/stable/#javascript-tool-specific
+-    mkdir -p $HOME/.node-gyp/${nodejs.version}
+-    echo 9 > $HOME/.node-gyp/${nodejs.version}/installVersion
+-    ln -sfv ${nodejs}/include $HOME/.node-gyp/${nodejs.version}
+-    export npm_config_nodedir=${nodejs}
+-
+-    # use updated node-gyp. fixes the following error on Darwin:
+-    # PermissionError: [Errno 1] Operation not permitted: '/usr/sbin/pkgutil'
+-    export npm_config_node_gyp=${node-gyp}/lib/node_modules/node-gyp/bin/node-gyp.js
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # Apply patches.
+-    quilt push -a
+-
+-    export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+-    export SKIP_SUBMODULE_DEPS=1
+-    export NODE_OPTIONS="--openssl-legacy-provider --max-old-space-size=4096"
+-
+-    # Remove all built-in extensions, as these are 3rd party extensions that
+-    # get downloaded from the VS Code marketplace.
+-    jq --slurp '.[0] * .[1]' "./lib/vscode/product.json" <(
+-      cat << EOF
+-    {
+-      "builtInExtensions": []
+-    }
+-    EOF
+-    ) | sponge ./lib/vscode/product.json
+-
+-    # Disable automatic updates.
+-    sed -i '/update.mode/,/\}/{s/default:.*/default: "none",/g}' \
+-      lib/vscode/src/vs/platform/update/common/update.config.contribution.ts
+-
+-    # Patch out remote download of nodejs from build script.
+-    patch -p1 -i ${./remove-node-download.patch}
+-
+-    # Install dependencies.
+-    patchShebangs .
+-    find . -name "yarn.lock" -printf "%h\n" | \
+-        xargs -I {} yarn --cwd {} \
+-          --offline --frozen-lockfile --ignore-scripts --ignore-engines
+-    patchShebangs .
+-
+-    # Use esbuild from nixpkgs.
+-    ${patchEsbuild "./lib/vscode/build" "0.12.6"}
+-    ${patchEsbuild "./lib/vscode/extensions" "0.11.23"}
+-
+-    # Kerberos errors while building, so remove it for now as it is not
+-    # required.
+-    yarn remove kerberos --cwd lib/vscode/remote --offline --frozen-lockfile --ignore-scripts --ignore-engines
+-
+-    # Put ripgrep binary into bin, so post-install does not try to download it.
+-    find -name ripgrep -type d \
+-      -execdir mkdir -p {}/bin \; \
+-      -execdir ln -s ${ripgrep}/bin/rg {}/bin/rg \;
+-
+-    # Run post-install scripts after patching.
+-    find ./lib/vscode \( -path "*/node_modules/*" -or -path "*/extensions/*" \) \
+-      -and -type f -name "yarn.lock" -printf "%h\n" | \
+-        xargs -I {} sh -c 'jq -e ".scripts.postinstall" {}/package.json >/dev/null && yarn --cwd {} postinstall --frozen-lockfile --offline || true'
+-    patchShebangs .
+-
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # Use prebuilt binary for @parcel/watcher, which requires macOS SDK 10.13+
+-    # (see issue #101229).
+-    pushd ./lib/vscode/remote/node_modules/@parcel/watcher
+-    mkdir -p ./build/Release
+-    mv ./prebuilds/darwin-x64/node.napi.glibc.node ./build/Release/watcher.node
+-    jq "del(.scripts) | .gypfile = false" ./package.json | sponge ./package.json
+-    popd
+-  ''
+-  + ''
+-
+-    # Build binary packages (argon2, node-pty, etc).
+-    npm rebuild --offline
+-    npm rebuild --offline --prefix lib/vscode/remote
+-
+-    # Build code-server and VS Code.
+-    yarn build
+-    VERSION=${finalAttrs.version} yarn build:vscode
+-
+-    # Inject version into package.json.
+-    jq --slurp '.[0] * .[1]' ./package.json <(
+-      cat << EOF
+-    {
+-      "version": "${finalAttrs.version}"
+-    }
+-    EOF
+-    ) | sponge ./package.json
+-
+-    # Create release, keeping all dependencies.
+-    KEEP_MODULES=1 yarn release
+-
+-    # Prune development dependencies.  We only need to do this for the root as
+-    # the VS Code build process already does this for VS Code.
+-    npm prune --omit=dev --prefix release
+-
+-    runHook postBuild
 -  '';
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/share
--    mv dist $out/share/authelia-web
+-    mkdir -p $out/libexec/code-server $out/bin
+-
+-    # copy release to libexec path
+-    cp -R -T release "$out/libexec/code-server"
+-
+-    # create wrapper
+-    makeWrapper "${nodejs}/bin/node" "$out/bin/code-server" \
+-      --add-flags "$out/libexec/code-server/out/node/entry.js"
 -
 -    runHook postInstall
 -  '';
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b779e18478d..8ff117dd491b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1450,10 +1450,6 @@ with pkgs;
- 
-   arpack-mpi = arpack.override { useMpi = true; };
- 
--  authelia = callPackage ../servers/authelia {
--    buildGoModule = buildGo124Module;
+-
+-  passthru = {
+-    prefetchYarnCache = lib.overrideDerivation finalAttrs.yarnCache (d: {
+-      outputHash = lib.fakeSha256;
+-    });
+-    tests = {
+-      inherit (nixosTests) code-server;
+-    };
+-    # vscode-with-extensions compatibility
+-    executableName = "code-server";
+-    longName = "Visual Studio Code Server";
 -  };
 -
-   authentik-outposts = recurseIntoAttrs (callPackages ../by-name/au/authentik/outposts.nix { });
+-  meta = {
+-    changelog = "https://github.com/coder/code-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    description = "Run VS Code on a remote server";
+-    longDescription = ''
+-      code-server is VS Code running on a remote server, accessible through the
+-      browser.
+-    '';
+-    homepage = "https://github.com/coder/code-server";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      offline
+-      henkery
+-      code-asher
+-    ];
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "x86_64-darwin"
+-    ];
+-    mainProgram = "code-server";
+-  };
+-})
+diff --git a/pkgs/servers/code-server/remove-node-download.patch b/pkgs/servers/code-server/remove-node-download.patch
+deleted file mode 100644
+index d19d4a2b5bf7..000000000000
+--- a/pkgs/servers/code-server/remove-node-download.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+---- ./lib/vscode/build/gulpfile.reh.js
+-+++ ./lib/vscode/build/gulpfile.reh.js
+-@@ -268,9 +268,6 @@
+- 			.pipe(util.stripSourceMappingURL())
+- 			.pipe(jsFilter.restore);
+- 
+--		const nodePath = `.build/node/v${nodeVersion}/${platform}-${arch}`;
+--		const node = gulp.src(`${nodePath}/**`, { base: nodePath, dot: true });
+--
+- 		let web = [];
+- 		if (type === 'reh-web') {
+- 			web = [
+-@@ -287,7 +284,6 @@
+- 			license,
+- 			sources,
+- 			deps,
+--			node,
+- 			...web
+- 		);
+- 
+-@@ -385,7 +381,6 @@
+- 			const destinationFolderName = `vscode-${type}${dashed(platform)}${dashed(arch)}`;
+- 
+- 			const serverTaskCI = task.define(`vscode-${type}${dashed(platform)}${dashed(arch)}${dashed(minified)}-ci`, task.series(
+--				gulp.task(`node-${platform}-${arch}`),
+- 				util.rimraf(path.join(BUILD_ROOT, destinationFolderName)),
+- 				packageTask(type, platform, arch, sourceFolderName, destinationFolderName)
+- 			));
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ff117dd491b..acf58b40a899 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11850,10 +11850,6 @@ with pkgs;
+     vscode-generic = ../applications/editors/vscode/generic.nix;
+   };
  
-   autoflake = with python3.pkgs; toPythonApplication autoflake;
+-  code-server = callPackage ../servers/code-server {
+-    nodejs = nodejs_20;
+-  };
+-
+   kiro = callPackage ../by-name/ki/kiro/package.nix {
+     vscode-generic = ../applications/editors/vscode/generic.nix;
+   };
