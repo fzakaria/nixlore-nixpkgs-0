@@ -1,92 +1,91 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] patch-shebangs: optimize bash and add ANSI C implementation
-Date: Thu, 22 Jan 2026 15:23:46 +0000
-Message-ID: <482713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patch-shebangs: optimize bash implementation
+Date: Thu, 22 Jan 2026 15:23:47 +0000
+Message-ID: <482713.patch.d244d8caea38@nixpkgs.nixlore.dev>
+In-Reply-To: <482713@nixpkgs.nixlore.dev>
+References: <482713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482713/commits/d244d8caea38297093d8b582091ded7193363048
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
-
-The `patchShebangs` hook is called during the fixup phase of nearly every package build. For most packages this is fast, but **large projects with thousands of scripts become a serious bottleneck**:
-
-- **Electron**: 5000+ scripts to patch
-- **Chromium**: 3000+ scripts  
-- **Node.js monorepos**: Often 2000+ scripts in node_modules
-- **Qt/KDE applications**: 1000+ scripts
-
-With the original bash implementation, patching 1000 files takes **26 seconds**. For Electron builds, this means **2+ minutes** spent just on shebang patching, which adds up significantly in CI pipelines and when iterating on package development.
-
-## Benchmark Results
-
-| Files | Original Bash | Optimized Bash | C Implementation |
-|-------|---------------|----------------|------------------|
-| 1000  | 26.1s         | 16.5s          | 0.12s            |
-
-**C implementation is 217x faster than original bash** (0.12s vs 26.1s for 1000 files).
-
-For Electron-scale builds (5000+ files), this reduces shebang patching from **~2.5 minutes to ~0.6 seconds**.
-
-## Implementation
-
-The C implementation:
-- Is added as a package (`patchShebangs`) in `extraNativeBuildInputs` of final stdenv
-- The shell hook auto-detects the binary and dispatches to it when available
-- Falls back to bash implementation during bootstrap stages (before C compiler is available)
-- Handles all edge cases identically to bash: `env` shebangs, `-S` flag, read-only files, timestamp preservation, recursive directories
-- Compiles with standard C flags for maximum portability
-- Includes comprehensive test suite (`patchShebangs.passthru.tests`)
-
-## Changes
-
-### Commit 1: Bash optimizations
-- Reuse temp file across all files (avoids `mktemp` per-file overhead)
-- Use `touch -r` instead of `stat` + `touch --date` (avoids subshell)
-- Use `printf`/`tail` instead of `sed` for shebang replacement
-
-### Commit 2: C implementation + integration
-- Portable C implementation with identical CLI interface
-- Package definition at `pkgs/build-support/setup-hooks/patch-shebangs/`
-- Shell hook dispatches to C binary when available
-- Added to final stdenv's `extraNativeBuildInputs`
-- Test suite with 14 test cases covering all functionality
-
+- Reuse temp file across all files (avoids mktemp per-file overhead)
+- Use touch -r instead of stat + touch --date (avoids subshell)
+- Use printf/tail instead of sed for shebang replacement
+- Print status messages immediately (no buffering)
 ---
+ .../setup-hooks/patch-shebangs.sh             | 36 +++++++++----------
+ 1 file changed, 16 insertions(+), 20 deletions(-)
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/482713
-base-commit: 7ae292f8fb00e304607bc207c45f1c74f4463ec5
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 5bd1f5078ad0..10f44eabb187 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -62,13 +62,18 @@ patchShebangs() {
+     local args
+     local oldInterpreterLine
+     local newInterpreterLine
++    local tmpFile
+ 
+     if [[ $# -eq 0 ]]; then
+         echo "No arguments supplied to patchShebangs" >&2
+         return 0
+     fi
+ 
+-    local f
++    # Create temp files once, reuse for all files (avoids mktemp per-file overhead)
++    tmpFile=$(mktemp -t patchShebangs.XXXXXXXXXX)
++    # shellcheck disable=SC2064
++    trap "rm -f ''${tmpFile@Q} ''${tmpFile@Q}.out" RETURN
++
+     while IFS= read -r -d $'\0' f; do
+         isScript "$f" || continue
+ 
+@@ -120,34 +125,25 @@ patchShebangs() {
+ 
+         if [[ -n "$oldPath" && ( "$update" == true || "${oldPath:0:${#NIX_STORE}}" != "$NIX_STORE" ) ]]; then
+             if [[ -n "$newPath" && "$newPath" != "$oldPath" ]]; then
+-                echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+-                # escape the escape chars so that sed doesn't interpret them
+-                escapedInterpreterLine=${newInterpreterLine//\\/\\\\}
+-
+-                # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33281
+-                timestamp=$(stat --printf "%y" "$f")
+-
+-                # Manually create temporary file instead of using sed -i
+-                # (sed -i on $out/x creates tmpfile /nix/store/x which fails on macos + sandbox)
+-                tmpFile=$(mktemp -t patchShebangs.XXXXXXXXXX)
+-                sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpFile"
+-
+                 # Make original file writable if it is read-only
+-                local restoreReadOnly
++                local restoreReadOnly=
+                 if [[ ! -w "$f" ]]; then
+                     chmod +w "$f"
+                     restoreReadOnly=true
+                 fi
+ 
+-                # Replace the original file's content with the patched content
+-                # (preserving permissions)
+-                cat "$tmpFile" > "$f"
+-                rm "$tmpFile"
+-                if [[ -n "${restoreReadOnly:-}" ]]; then
++                # Preserve timestamp using touch -r (avoids stat subshell)
++                # Write to temp file in $TMPDIR to avoid macOS sandbox issues with /nix/store
++                touch -r "$f" "$tmpFile"
++                { printf '%s\n' "#!$newInterpreterLine"; tail -n +2 "$f"; } > "$tmpFile.out"
++                cat "$tmpFile.out" > "$f"
++                touch -r "$tmpFile" "$f"
++
++                if [[ -n "$restoreReadOnly" ]]; then
+                     chmod -w "$f"
+                 fi
+ 
+-                touch --date "$timestamp" "$f"
++                echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
+             fi
+         fi
+     done < <(find "$@" -type f -perm -0100 -print0)
