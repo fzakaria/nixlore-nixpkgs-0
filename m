@@ -1,15 +1,30 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use native distribution
-Date: Thu, 22 Jan 2026 20:25:38 +0000
-Message-ID: <482591.c3786541752@nixpkgs.nixlore.dev>
-In-Reply-To: <482591@nixpkgs.nixlore.dev>
-References: <482591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lpips: init at 0.1.4
+Date: Thu, 22 Jan 2026 20:25:40 +0000
+Message-ID: <482751.c3786541849@nixpkgs.nixlore.dev>
+In-Reply-To: <482751@nixpkgs.nixlore.dev>
+References: <482751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482591#issuecomment-3786541752
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482751#issuecomment-3786541849
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/numtide/llm-agents.nix/commit/b98d71e1304493df49b60ba9f52e093a7c9ac677 maybe can be used as a source to figure out what to do here? I didn't try it, it uses a custom wrapper rather than autoPatchelfHook (https://github.com/numtide/llm-agents.nix/pull/1111#issuecomment-3582620957 https://github.com/mic92/wrap-buddy).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482751`
+Commit: `7fc8627f3504fc05e627d8429d88785ef882f0c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.lpips
+- python313Packages.lpips.dist
+- python314Packages.lpips
+- python314Packages.lpips.dist
