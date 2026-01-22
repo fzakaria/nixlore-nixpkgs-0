@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bintools-wrapper: Also define `RC<suffix>`
-Date: Thu, 22 Jan 2026 14:59:11 +0000
-Message-ID: <482391.merged.1769093951@nixpkgs.nixlore.dev>
-In-Reply-To: <482391@nixpkgs.nixlore.dev>
-References: <482391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby: ruby_3_3 -> ruby_3_4
+Date: Thu, 22 Jan 2026 15:13:15 +0000
+Message-ID: <482222.r3692991094@nixpkgs.nixlore.dev>
+In-Reply-To: <482222@nixpkgs.nixlore.dev>
+References: <482222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482391
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482222#pullrequestreview-3692991094
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5351e73e53f9bc8e1615199224dcddf05c990694.
+Approved.
+
+I'm fine with the Redmine change.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
