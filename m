@@ -1,43 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] ocamlPackages.ppxlib: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:45 +0000
-Message-ID: <482768.patch.b138d633516f@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] ocamlPackages.pratter: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:46 +0000
+Message-ID: <482768.patch.f6e1bb11db6d@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/b138d633516f9d6e36eca476f20453c73a74f40a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/f6e1bb11db6d9d9bb66506a39e8ee76298f92fc2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppxlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/pratter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
-index cee4f4c7c619..d7d9f95f2dc5 100644
---- a/pkgs/development/ocaml-modules/ppxlib/default.nix
-+++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
-@@ -109,12 +109,12 @@ let
-     ."${version}";
- in
+diff --git a/pkgs/development/ocaml-modules/pratter/default.nix b/pkgs/development/ocaml-modules/pratter/default.nix
+index 18ce52f9eb4d..c42a3ea74399 100644
+--- a/pkgs/development/ocaml-modules/pratter/default.nix
++++ b/pkgs/development/ocaml-modules/pratter/default.nix
+@@ -7,7 +7,7 @@
+   qcheck-alcotest,
+ }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ppxlib";
-   inherit version;
+   version = "5.0.1";
+   pname = "pratter";
  
-   src = fetchurl {
--    url = "https://github.com/ocaml-ppx/ppxlib/releases/download/${version}/ppxlib-${version}.tbz";
-+    url = "https://github.com/ocaml-ppx/ppxlib/releases/download/${finalAttrs.version}/ppxlib-${finalAttrs.version}.tbz";
-     inherit (param) sha256;
+@@ -17,7 +17,7 @@ buildDunePackage rec {
+     domain = "forge.tedomum.net";
+     owner = "koizel";
+     repo = "pratter";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-Ib7EplEvOuYcAS9cfzo5994SqCv2eiysLekYfH09IMw=";
    };
  
-@@ -137,4 +137,4 @@ buildDunePackage rec {
-       param ? max_version && lib.versionAtLeast ocaml.version param.max_version
-       || param ? min_version && lib.versionOlder ocaml.version param.min_version;
+@@ -32,7 +32,7 @@ buildDunePackage rec {
+     description = "Extended Pratt parser";
+     homepage = "https://github.com/gabrielhdt/pratter";
+     license = lib.licenses.bsd3;
+-    changelog = "https://github.com/gabrielhdt/pratter/raw/${version}/CHANGELOG.md";
++    changelog = "https://github.com/gabrielhdt/pratter/raw/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ bcdarwin ];
    };
 -}
 +})
