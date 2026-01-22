@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: enable on darwin
-Date: Thu, 22 Jan 2026 14:10:12 +0000
-Message-ID: <477359.merged.1769091012@nixpkgs.nixlore.dev>
-In-Reply-To: <477359@nixpkgs.nixlore.dev>
-References: <477359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtkclient: 2.1.2 -> 2.1.4.1
+Date: Thu, 22 Jan 2026 15:14:23 +0000
+Message-ID: <477417.c3784946492@nixpkgs.nixlore.dev>
+In-Reply-To: <477417@nixpkgs.nixlore.dev>
+References: <477417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477359
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477417#issuecomment-3784946492
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3b5ecb2d23c558a702fe86e52e48ee1e86e2df4e.
+https://github.com/bkerler/mtkclient recently updated to 2.1.2
