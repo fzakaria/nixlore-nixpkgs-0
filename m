@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcutil: 2.2.3 -> 2.2.4
-Date: Thu, 22 Jan 2026 08:56:56 +0000
-Message-ID: <482501.merged.1769072216@nixpkgs.nixlore.dev>
-In-Reply-To: <482501@nixpkgs.nixlore.dev>
-References: <482501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 11.0.15 -> 11.0.16
+Date: Thu, 22 Jan 2026 08:58:13 +0000
+Message-ID: <482535.merged.1769072293@nixpkgs.nixlore.dev>
+In-Reply-To: <482535@nixpkgs.nixlore.dev>
+References: <482535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482501
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96e2e6e8fd5f7522a7befc1938fcd4c7c912e4ef.
+Merged into master as 9d4f31ef9ae1c70c8ed1301744c886ddb75f0017.
