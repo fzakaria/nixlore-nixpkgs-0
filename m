@@ -1,48 +1,41 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/87] ocamlPackages.genspio: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:08 +0000
-Message-ID: <482714.patch.4f5b2fc7bbd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/87] ocamlPackages.get-activity: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:09 +0000
+Message-ID: <482714.patch.accef4b2acc7@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/4f5b2fc7bbd2b698627c7cd8671b8da6a7e85fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/accef4b2acc72b69b1c8ccb1bcbc72f454064cab
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/genspio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/get-activity/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/genspio/default.nix b/pkgs/development/ocaml-modules/genspio/default.nix
-index 2ea294727dde..a7115a736f2b 100644
---- a/pkgs/development/ocaml-modules/genspio/default.nix
-+++ b/pkgs/development/ocaml-modules/genspio/default.nix
-@@ -6,7 +6,7 @@
-   fmt,
+diff --git a/pkgs/development/ocaml-modules/get-activity/default.nix b/pkgs/development/ocaml-modules/get-activity/default.nix
+index 3976c9c24af9..cf60eda152f7 100644
+--- a/pkgs/development/ocaml-modules/get-activity/default.nix
++++ b/pkgs/development/ocaml-modules/get-activity/default.nix
+@@ -10,7 +10,7 @@
+   alcotest,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "genspio";
-   version = "0.0.3";
+   pname = "get-activity";
+   inherit (get-activity-lib) version src;
  
-@@ -14,8 +14,8 @@ buildDunePackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "hammerlab";
--    repo = pname;
--    rev = "${pname}.${version}";
-+    repo = "genspio";
-+    rev = "genspio.${finalAttrs.version}";
-     sha256 = "sha256:1788cnn10idp5i1hggg4pys7k0w8m3h2p4xa42jipfg4cpj7shaf";
-   };
- 
-@@ -35,4 +35,4 @@ buildDunePackage rec {
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.alexfmpe ];
+@@ -35,7 +35,7 @@ buildDunePackage rec {
+     homepage = "https://github.com/tarides/get-activity";
+     description = "Collect activity and format as markdown for a journal";
+     license = lib.licenses.mit;
+-    changelog = "https://github.com/tarides/get-activity/releases/tag/${version}";
++    changelog = "https://github.com/tarides/get-activity/releases/tag/${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ zazedd ];
    };
 -}
 +})
