@@ -1,27 +1,31 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Thu, 22 Jan 2026 06:06:10 +0000
-Message-ID: <482512.rc2715432816@nixpkgs.nixlore.dev>
-In-Reply-To: <482512.rc2715103645@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev> <482512.rc2715103645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib: 5.5 -> 5.5-unstable-2026-01-20
+Date: Thu, 22 Jan 2026 06:06:22 +0000
+Message-ID: <482548.rc2715433215@nixpkgs.nixlore.dev>
+In-Reply-To: <482548.patch.15ebb1a8d3a8@nixpkgs.nixlore.dev>
+References: <482548@nixpkgs.nixlore.dev> <482548.patch.15ebb1a8d3a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715432816
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482548#discussion_r2715433215
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -5,164 +5,430 @@
+> diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
+> @@ -36,13 +36,13 @@ lib.checkListOfEnum "raylib: platform"
 > [...]
-> +      writeText "static_config.json" (toJSON cfg.static.settings)
->      else
-> -      cfg.staticConfigFile;
-> +      cfg.static.file;
+> +      version = "5.5-unstable-2026-01-20";
 >  
-> -  finalStaticConfigFile =
-> -    if cfg.environmentFiles == [ ] then staticConfigFile else "/run/traefik/config.toml";
-> +  finalStaticFile = if !cfg.useEnvSubst then staticFile else "/run/traefik/config.json";
+>        src = fetchFromGitHub {
+>          owner = "raysan5";
+>          repo = "raylib";
+> -        rev = finalAttrs.version;
+> -        hash = "sha256-J99i4z4JF7d6mJNuJIB0rHNDhXJ5AEkG0eBvvuBLHrY=";
+> +        rev = "c610d228a244f930ad53492604640f39584c66da";
 
-Ehh, that seems unnecessary to be honest. Users don't really need to know how nix generates JSON files.
+Could you also modify the changelog to:
+
+```
+        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.src.rev}/CHANGELOG";
+```
