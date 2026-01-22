@@ -1,47 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] net-tools: split man output
-Date: Thu, 22 Jan 2026 12:31:14 +0000
-Message-ID: <482663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] net-tools: split man output
+Date: Thu, 22 Jan 2026 12:31:15 +0000
+Message-ID: <482663.patch.93f712baa4fe@nixpkgs.nixlore.dev>
+In-Reply-To: <482663@nixpkgs.nixlore.dev>
+References: <482663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482663/commits/93f712baa4feaf75179776908a7265be875699c8
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482663
-base-commit: 4308540dc948a0504c9d35a21d1c7732062f0fef
+ pkgs/os-specific/linux/net-tools/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
+index a3efee9ad0bc..cad8c516b766 100644
+--- a/pkgs/os-specific/linux/net-tools/default.nix
++++ b/pkgs/os-specific/linux/net-tools/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "AR=${stdenv.cc.targetPrefix}ar"
+     "BASEDIR=$(out)"
++    # multiple-outputs.sh will move these manpages to $man automatically
+     "mandir=/share/man"
+     "HAVE_ARP_TOOLS=1"
+     "HAVE_PLIP_TOOLS=1"
+@@ -38,6 +39,10 @@ stdenv.mkDerivation rec {
+     "HAVE_HOSTNAME_SYMLINKS=1"
+     "HAVE_MII=1"
+   ];
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   meta = {
+     homepage = "http://net-tools.sourceforge.net/";
