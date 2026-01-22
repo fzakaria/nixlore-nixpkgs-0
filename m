@@ -1,3243 +1,1211 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fishPlugins: move to new package set location
-Date: Thu, 22 Jan 2026 04:52:37 +0000
-Message-ID: <482543.patch.be338c50c241@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nushellPlugins: move to new package set location
+Date: Thu, 22 Jan 2026 04:52:38 +0000
+Message-ID: <482543.patch.d04fadb866d5@nixpkgs.nixlore.dev>
 In-Reply-To: <482543@nixpkgs.nixlore.dev>
 References: <482543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482543/commits/be338c50c2417145d22db6394b80778c7f932ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482543/commits/d04fadb866d5e52cb6c032df7944c60bd5a0b1f0
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sets/fishPlugins/async-prompt/package.nix | 24 +++++
- pkgs/sets/fishPlugins/autopair/package.nix    | 26 +++++
- pkgs/sets/fishPlugins/aws/package.nix         | 23 +++++
- pkgs/sets/fishPlugins/bang-bang/package.nix   | 23 +++++
- pkgs/sets/fishPlugins/bass/package.nix        | 34 +++++++
- pkgs/sets/fishPlugins/bobthefish/package.nix  | 23 +++++
- .../sets/fishPlugins/bobthefisher/package.nix | 23 +++++
- .../fishPlugins/buildFishPlugin/package.nix   | 86 ++++++++++++++++
- pkgs/sets/fishPlugins/clownfish/package.nix   | 24 +++++
- .../fishPlugins/colored-man-pages/package.nix | 24 +++++
- pkgs/sets/fishPlugins/done/package.nix        | 30 ++++++
- .../exercism-cli-fish-wrapper/package.nix     | 26 +++++
- pkgs/sets/fishPlugins/fifc/package.nix        | 23 +++++
- pkgs/sets/fishPlugins/fish-bd/package.nix     | 26 +++++
- .../fish-you-should-use/package.nix           | 26 +++++
- pkgs/sets/fishPlugins/fishbang/package.nix    | 24 +++++
- pkgs/sets/fishPlugins/fishtape/package.nix    | 36 +++++++
- pkgs/sets/fishPlugins/fishtape_3/package.nix  | 29 ++++++
- pkgs/sets/fishPlugins/foreign-env/package.nix | 32 ++++++
- pkgs/sets/fishPlugins/forgit/package.nix      | 28 ++++++
- pkgs/sets/fishPlugins/fzf-fish/package.nix    | 71 +++++++++++++
- pkgs/sets/fishPlugins/fzf/package.nix         | 23 +++++
- pkgs/sets/fishPlugins/git-abbr/package.nix    | 23 +++++
- .../github-copilot-cli-fish/package.nix       | 24 +++++
- pkgs/sets/fishPlugins/grc/package.nix         | 28 ++++++
- pkgs/sets/fishPlugins/gruvbox/package.nix     | 21 ++++
- .../fishPlugins/humantime-fish/package.nix    | 29 ++++++
- pkgs/sets/fishPlugins/hydro/package.nix       | 24 +++++
- pkgs/sets/fishPlugins/macos/package.nix       | 28 ++++++
- pkgs/sets/fishPlugins/nvm/package.nix         | 24 +++++
- pkgs/sets/fishPlugins/packageset.nix          | 17 ++++
- pkgs/sets/fishPlugins/pisces/package.nix      | 24 +++++
- pkgs/sets/fishPlugins/plugin-git/package.nix  | 28 ++++++
- .../fishPlugins/plugin-sudope/package.nix     | 26 +++++
- pkgs/sets/fishPlugins/puffer/package.nix      | 24 +++++
- pkgs/sets/fishPlugins/pure/package.nix        | 35 +++++++
- .../fishPlugins/sdkman-for-fish/package.nix   | 24 +++++
- pkgs/sets/fishPlugins/spark/package.nix       | 26 +++++
- pkgs/sets/fishPlugins/sponge/package.nix      | 24 +++++
- pkgs/sets/fishPlugins/tide/package.nix        | 31 ++++++
- .../fishPlugins/transient-fish/package.nix    | 23 +++++
- .../fishPlugins/wakatime-fish/package.nix     | 31 ++++++
- pkgs/sets/fishPlugins/z/package.nix           | 23 +++++
- pkgs/shells/fish/plugins/async-prompt.nix     | 24 -----
- pkgs/shells/fish/plugins/autopair.nix         | 26 -----
- pkgs/shells/fish/plugins/aws.nix              | 23 -----
- pkgs/shells/fish/plugins/bang-bang.nix        | 23 -----
- pkgs/shells/fish/plugins/bass.nix             | 34 -------
- pkgs/shells/fish/plugins/bobthefish.nix       | 23 -----
- pkgs/shells/fish/plugins/bobthefisher.nix     | 23 -----
- .../shells/fish/plugins/build-fish-plugin.nix | 86 ----------------
- pkgs/shells/fish/plugins/clownfish.nix        | 24 -----
- .../shells/fish/plugins/colored-man-pages.nix | 24 -----
- pkgs/shells/fish/plugins/default.nix          | 99 -------------------
- pkgs/shells/fish/plugins/done.nix             | 30 ------
- .../plugins/exercism-cli-fish-wrapper.nix     | 26 -----
- pkgs/shells/fish/plugins/fifc.nix             | 23 -----
- pkgs/shells/fish/plugins/fish-bd.nix          | 26 -----
- .../fish/plugins/fish-you-should-use.nix      | 26 -----
- pkgs/shells/fish/plugins/fishbang.nix         | 24 -----
- pkgs/shells/fish/plugins/fishtape.nix         | 36 -------
- pkgs/shells/fish/plugins/fishtape_3.nix       | 29 ------
- .../fish/plugins/foreign-env/default.nix      | 32 ------
- pkgs/shells/fish/plugins/forgit.nix           | 28 ------
- pkgs/shells/fish/plugins/fzf-fish.nix         | 71 -------------
- pkgs/shells/fish/plugins/fzf.nix              | 23 -----
- pkgs/shells/fish/plugins/git-abbr.nix         | 23 -----
- .../fish/plugins/github-copilot-cli-fish.nix  | 24 -----
- pkgs/shells/fish/plugins/grc.nix              | 28 ------
- pkgs/shells/fish/plugins/gruvbox.nix          | 21 ----
- pkgs/shells/fish/plugins/humantime-fish.nix   | 29 ------
- pkgs/shells/fish/plugins/hydro.nix            | 24 -----
- pkgs/shells/fish/plugins/macos.nix            | 28 ------
- pkgs/shells/fish/plugins/nvm.nix              | 24 -----
- pkgs/shells/fish/plugins/pisces.nix           | 24 -----
- pkgs/shells/fish/plugins/plugin-git.nix       | 28 ------
- pkgs/shells/fish/plugins/plugin-sudope.nix    | 26 -----
- pkgs/shells/fish/plugins/puffer.nix           | 24 -----
- pkgs/shells/fish/plugins/pure.nix             | 35 -------
- pkgs/shells/fish/plugins/sdkman-for-fish.nix  | 24 -----
- pkgs/shells/fish/plugins/spark.nix            | 26 -----
- pkgs/shells/fish/plugins/sponge.nix           | 24 -----
- pkgs/shells/fish/plugins/tide.nix             | 31 ------
- pkgs/shells/fish/plugins/transient-fish.nix   | 23 -----
- pkgs/shells/fish/plugins/wakatime-fish.nix    | 31 ------
- pkgs/shells/fish/plugins/z.nix                | 23 -----
- pkgs/top-level/all-packages.nix               |  2 -
- 87 files changed, 1221 insertions(+), 1305 deletions(-)
- create mode 100644 pkgs/sets/fishPlugins/async-prompt/package.nix
- create mode 100644 pkgs/sets/fishPlugins/autopair/package.nix
- create mode 100644 pkgs/sets/fishPlugins/aws/package.nix
- create mode 100644 pkgs/sets/fishPlugins/bang-bang/package.nix
- create mode 100644 pkgs/sets/fishPlugins/bass/package.nix
- create mode 100644 pkgs/sets/fishPlugins/bobthefish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/bobthefisher/package.nix
- create mode 100644 pkgs/sets/fishPlugins/buildFishPlugin/package.nix
- create mode 100644 pkgs/sets/fishPlugins/clownfish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/colored-man-pages/package.nix
- create mode 100644 pkgs/sets/fishPlugins/done/package.nix
- create mode 100644 pkgs/sets/fishPlugins/exercism-cli-fish-wrapper/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fifc/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fish-bd/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fish-you-should-use/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fishbang/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fishtape/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fishtape_3/package.nix
- create mode 100644 pkgs/sets/fishPlugins/foreign-env/package.nix
- create mode 100644 pkgs/sets/fishPlugins/forgit/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fzf-fish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/fzf/package.nix
- create mode 100644 pkgs/sets/fishPlugins/git-abbr/package.nix
- create mode 100644 pkgs/sets/fishPlugins/github-copilot-cli-fish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/grc/package.nix
- create mode 100644 pkgs/sets/fishPlugins/gruvbox/package.nix
- create mode 100644 pkgs/sets/fishPlugins/humantime-fish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/hydro/package.nix
- create mode 100644 pkgs/sets/fishPlugins/macos/package.nix
- create mode 100644 pkgs/sets/fishPlugins/nvm/package.nix
- create mode 100644 pkgs/sets/fishPlugins/packageset.nix
- create mode 100644 pkgs/sets/fishPlugins/pisces/package.nix
- create mode 100644 pkgs/sets/fishPlugins/plugin-git/package.nix
- create mode 100644 pkgs/sets/fishPlugins/plugin-sudope/package.nix
- create mode 100644 pkgs/sets/fishPlugins/puffer/package.nix
- create mode 100644 pkgs/sets/fishPlugins/pure/package.nix
- create mode 100644 pkgs/sets/fishPlugins/sdkman-for-fish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/spark/package.nix
- create mode 100644 pkgs/sets/fishPlugins/sponge/package.nix
- create mode 100644 pkgs/sets/fishPlugins/tide/package.nix
- create mode 100644 pkgs/sets/fishPlugins/transient-fish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/wakatime-fish/package.nix
- create mode 100644 pkgs/sets/fishPlugins/z/package.nix
- delete mode 100644 pkgs/shells/fish/plugins/async-prompt.nix
- delete mode 100644 pkgs/shells/fish/plugins/autopair.nix
- delete mode 100644 pkgs/shells/fish/plugins/aws.nix
- delete mode 100644 pkgs/shells/fish/plugins/bang-bang.nix
- delete mode 100644 pkgs/shells/fish/plugins/bass.nix
- delete mode 100644 pkgs/shells/fish/plugins/bobthefish.nix
- delete mode 100644 pkgs/shells/fish/plugins/bobthefisher.nix
- delete mode 100644 pkgs/shells/fish/plugins/build-fish-plugin.nix
- delete mode 100644 pkgs/shells/fish/plugins/clownfish.nix
- delete mode 100644 pkgs/shells/fish/plugins/colored-man-pages.nix
- delete mode 100644 pkgs/shells/fish/plugins/default.nix
- delete mode 100644 pkgs/shells/fish/plugins/done.nix
- delete mode 100644 pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
- delete mode 100644 pkgs/shells/fish/plugins/fifc.nix
- delete mode 100644 pkgs/shells/fish/plugins/fish-bd.nix
- delete mode 100644 pkgs/shells/fish/plugins/fish-you-should-use.nix
- delete mode 100644 pkgs/shells/fish/plugins/fishbang.nix
- delete mode 100644 pkgs/shells/fish/plugins/fishtape.nix
- delete mode 100644 pkgs/shells/fish/plugins/fishtape_3.nix
- delete mode 100644 pkgs/shells/fish/plugins/foreign-env/default.nix
- delete mode 100644 pkgs/shells/fish/plugins/forgit.nix
- delete mode 100644 pkgs/shells/fish/plugins/fzf-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/fzf.nix
- delete mode 100644 pkgs/shells/fish/plugins/git-abbr.nix
- delete mode 100644 pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/grc.nix
- delete mode 100644 pkgs/shells/fish/plugins/gruvbox.nix
- delete mode 100644 pkgs/shells/fish/plugins/humantime-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/hydro.nix
- delete mode 100644 pkgs/shells/fish/plugins/macos.nix
- delete mode 100644 pkgs/shells/fish/plugins/nvm.nix
- delete mode 100644 pkgs/shells/fish/plugins/pisces.nix
- delete mode 100644 pkgs/shells/fish/plugins/plugin-git.nix
- delete mode 100644 pkgs/shells/fish/plugins/plugin-sudope.nix
- delete mode 100644 pkgs/shells/fish/plugins/puffer.nix
- delete mode 100644 pkgs/shells/fish/plugins/pure.nix
- delete mode 100644 pkgs/shells/fish/plugins/sdkman-for-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/spark.nix
- delete mode 100644 pkgs/shells/fish/plugins/sponge.nix
- delete mode 100644 pkgs/shells/fish/plugins/tide.nix
- delete mode 100644 pkgs/shells/fish/plugins/transient-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/wakatime-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/z.nix
+ pkgs/sets/nushellPlugins/dbus/package.nix     | 40 +++++++++++
+ .../desktop_notifications/package.nix         | 31 +++++++++
+ pkgs/sets/nushellPlugins/formats/package.nix  | 32 +++++++++
+ pkgs/sets/nushellPlugins/gstat/package.nix    | 34 ++++++++++
+ pkgs/sets/nushellPlugins/hcl/package.nix      | 37 ++++++++++
+ .../sets/nushellPlugins/highlight/package.nix | 38 +++++++++++
+ pkgs/sets/nushellPlugins/net/package.nix      | 39 +++++++++++
+ pkgs/sets/nushellPlugins/packageset.nix       | 54 +++++++++++++++
+ pkgs/sets/nushellPlugins/polars/package.nix   | 36 ++++++++++
+ pkgs/sets/nushellPlugins/query/package.nix    | 38 +++++++++++
+ pkgs/sets/nushellPlugins/semver/package.nix   | 31 +++++++++
+ pkgs/sets/nushellPlugins/skim/package.nix     | 33 +++++++++
+ pkgs/sets/nushellPlugins/units/package.nix    | 35 ++++++++++
+ pkgs/shells/nushell/plugins/dbus.nix          | 40 -----------
+ pkgs/shells/nushell/plugins/default.nix       | 67 -------------------
+ .../nushell/plugins/desktop_notifications.nix | 31 ---------
+ pkgs/shells/nushell/plugins/formats.nix       | 32 ---------
+ pkgs/shells/nushell/plugins/gstat.nix         | 34 ----------
+ pkgs/shells/nushell/plugins/hcl.nix           | 37 ----------
+ pkgs/shells/nushell/plugins/highlight.nix     | 38 -----------
+ pkgs/shells/nushell/plugins/net.nix           | 39 -----------
+ pkgs/shells/nushell/plugins/polars.nix        | 36 ----------
+ pkgs/shells/nushell/plugins/query.nix         | 38 -----------
+ pkgs/shells/nushell/plugins/semver.nix        | 31 ---------
+ pkgs/shells/nushell/plugins/skim.nix          | 33 ---------
+ pkgs/shells/nushell/plugins/units.nix         | 35 ----------
+ pkgs/top-level/all-packages.nix               |  5 --
+ 27 files changed, 478 insertions(+), 496 deletions(-)
+ create mode 100644 pkgs/sets/nushellPlugins/dbus/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/desktop_notifications/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/formats/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/gstat/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/hcl/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/highlight/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/net/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/packageset.nix
+ create mode 100644 pkgs/sets/nushellPlugins/polars/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/query/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/semver/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/skim/package.nix
+ create mode 100644 pkgs/sets/nushellPlugins/units/package.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/dbus.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/default.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/desktop_notifications.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/formats.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/gstat.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/hcl.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/highlight.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/net.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/polars.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/query.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/semver.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/skim.nix
+ delete mode 100644 pkgs/shells/nushell/plugins/units.nix
 
-diff --git a/pkgs/sets/fishPlugins/async-prompt/package.nix b/pkgs/sets/fishPlugins/async-prompt/package.nix
+diff --git a/pkgs/sets/nushellPlugins/dbus/package.nix b/pkgs/sets/nushellPlugins/dbus/package.nix
 new file mode 100644
-index 000000000000..61285a90c84c
+index 000000000000..a1568086436c
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/async-prompt/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "async-prompt";
-+  version = "1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "acomagu";
-+    repo = "fish-async-prompt";
-+    rev = "v${version}";
-+    hash = "sha256-B7Ze0a5Zp+5JVsQUOv97mKHh5wiv3ejsDhJMrK7YOx4=";
-+  };
-+
-+  meta = {
-+    description = "Make your prompt asynchronous to improve the reactivity";
-+    homepage = "https://github.com/acomagu/fish-async-prompt";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/autopair/package.nix b/pkgs/sets/fishPlugins/autopair/package.nix
-new file mode 100644
-index 000000000000..a68f54d284be
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/autopair/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "autopair";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "autopair.fish";
-+    rev = version;
-+    sha256 = "sha256-s1o188TlwpUQEN3X5MxUlD/2CFCpEkWu83U9O+wg3VU=";
-+  };
-+
-+  meta = {
-+    description = "Auto-complete matching pairs in the Fish command line";
-+    homepage = "https://github.com/jorgebucaran/autopair.fish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      kidonng
-+    ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/aws/package.nix b/pkgs/sets/fishPlugins/aws/package.nix
-new file mode 100644
-index 000000000000..e67791474c16
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/aws/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "aws";
-+  version = "0-unstable-2023-08-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-aws";
-+    rev = "e53a1de3f826916cb83f6ebd34a7356af8f754d1";
-+    hash = "sha256-l17v/aJ4PkjYM8kJDA0zUo87UTsfFqq+Prei/Qq0DRA=";
-+  };
-+
-+  meta = {
-+    description = "Completions and integrations with the AWS CLI";
-+    homepage = "https://github.com/oh-my-fish/plugin-aws";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ theobori ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/bang-bang/package.nix b/pkgs/sets/fishPlugins/bang-bang/package.nix
-new file mode 100644
-index 000000000000..942316d0cbc4
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/bang-bang/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "bang-bang";
-+  version = "0-unstable-2023-07-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-bang-bang";
-+    rev = "ec991b80ba7d4dda7a962167b036efc5c2d79419";
-+    hash = "sha256-oPPCtFN2DPuM//c48SXb4TrFRjJtccg0YPXcAo0Lxq0=";
-+  };
-+
-+  meta = {
-+    description = "Bash style history substitution for Oh My Fish";
-+    homepage = "https://github.com/oh-my-fish/plugin-bang-bang";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ theobori ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/bass/package.nix b/pkgs/sets/fishPlugins/bass/package.nix
-new file mode 100644
-index 000000000000..4894e95c2b47
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/bass/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  python3,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "bass";
-+  version = "1.0-unstable-2021-02-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "edc";
-+    repo = pname;
-+    rev = "2fd3d2157d5271ca3575b13daec975ca4c10577a";
-+    sha256 = "0mb01y1d0g8ilsr5m8a71j6xmqlyhf8w4xjf00wkk8k41cz3ypky";
-+  };
-+
-+  #buildFishplugin will only move the .fish files, but bass also relies on python
-+  postInstall = ''
-+    cp functions/__bass.py $out/share/fish/vendor_functions.d/
-+  '';
-+
-+  nativeCheckInputs = [ python3 ];
-+  checkPhase = ''
-+    make test
-+  '';
-+
-+  meta = {
-+    description = "Fish function making it easy to use utilities written for Bash in Fish shell";
-+    homepage = "https://github.com/edc/bass";
-+    license = lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/bobthefish/package.nix b/pkgs/sets/fishPlugins/bobthefish/package.nix
-new file mode 100644
-index 000000000000..ce433dd92618
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/bobthefish/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "bobthefish";
-+  version = "0-unstable-2024-09-24";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "theme-bobthefish";
-+    rev = "e3b4d4eafc23516e35f162686f08a42edf844e40";
-+    sha256 = "sha256-cXOYvdn74H4rkMWSC7G6bT4wa9d3/3vRnKed2ixRnuA=";
-+  };
-+
-+  meta = {
-+    description = "Powerline-style, Git-aware fish theme optimized for awesome";
-+    homepage = "https://github.com/oh-my-fish/theme-bobthefish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Scrumplex ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/bobthefisher/package.nix b/pkgs/sets/fishPlugins/bobthefisher/package.nix
-new file mode 100644
-index 000000000000..4242840c8252
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/bobthefisher/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "bobthefisher";
-+  version = "0-unstable-2023-10-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "Scrumplex";
-+    repo = "bobthefisher";
-+    rev = "f4179a14b087c7fbfc2e892da429adad40a39e44";
-+    sha256 = "sha256-l1DHSZa40BX2/4GCjm5E53UOeFEnMioWbZtCW14WX6k=";
-+  };
-+
-+  meta = {
-+    description = "Powerline-style, Git-aware fish theme optimized for awesome (fork of bobthefish)";
-+    homepage = "https://github.com/Scrumplex/bobthefisher";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Scrumplex ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/buildFishPlugin/package.nix b/pkgs/sets/fishPlugins/buildFishPlugin/package.nix
-new file mode 100644
-index 000000000000..ce8b99cca1af
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/buildFishPlugin/package.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/sets/nushellPlugins/dbus/package.nix
+@@ -0,0 +1,40 @@
 +{
 +  stdenv,
 +  lib,
-+  writeScript,
-+  wrapFish,
-+}:
-+
-+attrs@{
-+  pname,
-+  version,
-+  src,
-+
-+  name ? "fishplugin-${pname}-${version}",
-+  unpackPhase ? "",
-+  configurePhase ? ":",
-+  buildPhase ? ":",
-+  preInstall ? "",
-+  postInstall ? "",
-+
-+  nativeCheckInputs ? [ ],
-+  # plugin packages to add to the vendor paths of the test fish shell
-+  checkPlugins ? [ ],
-+  # vendor directories to add to the function path of the test fish shell
-+  checkFunctionDirs ? [ ],
-+  # test script to be executed in a fish shell
-+  checkPhase ? "",
-+  doCheck ? checkPhase != "",
-+
-+  ...
-+}:
-+
-+let
-+  # Do not pass attributes that are only relevant to buildFishPlugin to mkDerivation.
-+  drvAttrs = removeAttrs attrs [
-+    "checkPlugins"
-+    "checkFunctionDirs"
-+  ];
-+in
-+
-+stdenv.mkDerivation (
-+  drvAttrs
-+  // {
-+    inherit name;
-+    inherit unpackPhase configurePhase buildPhase;
-+
-+    inherit preInstall postInstall;
-+    installPhase = ''
-+      runHook preInstall
-+
-+      (
-+        install_vendor_files() {
-+          source="$1"
-+          target="$out/share/fish/vendor_$2.d"
-+
-+          # Check if any .fish file exists in $source
-+          [ -n "$(shopt -s nullglob; echo $source/*.fish)" ] || return 0
-+
-+          mkdir -p $target
-+          cp $source/*.fish "$target/"
-+        }
-+
-+        install_vendor_files completions completions
-+        install_vendor_files functions functions
-+        install_vendor_files conf conf
-+        install_vendor_files conf.d conf
-+      )
-+
-+      runHook postInstall
-+    '';
-+
-+    inherit doCheck;
-+
-+    nativeCheckInputs = [
-+      (wrapFish {
-+        pluginPkgs = checkPlugins;
-+        functionDirs = checkFunctionDirs;
-+      })
-+    ]
-+    ++ nativeCheckInputs;
-+
-+    checkPhase = ''
-+      export HOME=$(mktemp -d)  # fish wants a writable home
-+      fish "${writeScript "${name}-test" checkPhase}"
-+    '';
-+  }
-+)
-diff --git a/pkgs/sets/fishPlugins/clownfish/package.nix b/pkgs/sets/fishPlugins/clownfish/package.nix
-new file mode 100644
-index 000000000000..660eff3632ef
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/clownfish/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin {
-+  pname = "clownfish";
-+  version = "0-unstable-2021-01-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "IlanCosman";
-+    repo = "clownfish";
-+    rev = "a0db28d8280d05561b8f48c0465480725feeca4c";
-+    sha256 = "04xvikyrdm6yxh588vbpwvm04fas76pa7sigsaqrip7yh021xxab";
-+  };
-+
-+  meta = {
-+    description = "Fish function to mock the behaviour of commands";
-+    homepage = "https://github.com/IlanCosman/clownfish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ euxane ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/colored-man-pages/package.nix b/pkgs/sets/fishPlugins/colored-man-pages/package.nix
-new file mode 100644
-index 000000000000..8069143e8c5c
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/colored-man-pages/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin {
-+  pname = "colored-man-pages";
-+  version = "0-unstable-2022-04-30";
-+
-+  src = fetchFromGitHub {
-+    owner = "patrickf1";
-+    repo = "colored_man_pages.fish";
-+    rev = "f885c2507128b70d6c41b043070a8f399988bc7a";
-+    sha256 = "0ifqdbaw09hd1ai0ykhxl8735fcsm0x2fwfzsk7my2z52ds60bwa";
-+  };
-+
-+  meta = {
-+    description = "Fish shell plugin to colorize man pages";
-+    homepage = "https://github.com/PatrickF1/colored_man_pages.fish";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jocelynthode ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/done/package.nix b/pkgs/sets/fishPlugins/done/package.nix
-new file mode 100644
-index 000000000000..5f0fd672adf6
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/done/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  fishtape,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "done";
-+  version = "1.21.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "franciscolourenco";
-+    repo = "done";
-+    rev = version;
-+    hash = "sha256-GZ1ZpcaEfbcex6XvxOFJDJqoD9C5out0W4bkkn768r0=";
-+  };
-+
-+  checkPlugins = [ fishtape ];
-+  checkPhase = ''
-+    fishtape test/done.fish
-+  '';
-+
-+  meta = {
-+    description = "Automatically receive notifications when long processes finish";
-+    homepage = "https://github.com/franciscolourenco/done";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.malo ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/exercism-cli-fish-wrapper/package.nix b/pkgs/sets/fishPlugins/exercism-cli-fish-wrapper/package.nix
-new file mode 100644
-index 000000000000..1c1c68379677
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/exercism-cli-fish-wrapper/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+}:
-+buildFishPlugin {
-+  pname = "exercism-cli-fish-wrapper";
-+  version = "0-unstable-2025-09-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "glennj";
-+    repo = "exercism-cli-fish-wrapper";
-+    rev = "f6627c00324b2599239e3835af39adce04e1091c";
-+    hash = "sha256-bS1NN6oWi5j9uPwhuMApDRZlVYwOwlIC9NcdBZ9noL8=";
-+  };
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Fish wrapper for the Exercism CLI";
-+    homepage = "https://github.com/glennj/exercism-cli-fish-wrapper";
-+    license = lib.licenses.unfree; # No upstream license
-+    maintainers = with lib.maintainers; [ anomalocaris ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fifc/package.nix b/pkgs/sets/fishPlugins/fifc/package.nix
-new file mode 100644
-index 000000000000..a3b4ae23068b
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fifc/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin rec {
-+  pname = "fifc";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "gazorby";
-+    repo = "fifc";
-+    rev = "v${version}";
-+    hash = "sha256-p5E4Mx6j8hcM1bDbeftikyhfHxQ+qPDanuM1wNqGm6E=";
-+  };
-+
-+  meta = {
-+    description = "Fzf powers on top of fish completion engine and allows customizable completion rules";
-+    homepage = "https://github.com/gazorby/fifc";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hmajid2301 ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fish-bd/package.nix b/pkgs/sets/fishPlugins/fish-bd/package.nix
-new file mode 100644
-index 000000000000..154fc6213389
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fish-bd/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  gitUpdater,
-+}:
-+buildFishPlugin rec {
-+  pname = "fish-bd";
-+  version = "1.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "0rax";
-+    repo = "fish-bd";
-+    rev = "v${version}";
-+    hash = "sha256-GeWjoakXa0t2TsMC/wpLEmsSVGhHFhBVK3v9eyQdzv0=";
-+  };
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = {
-+    description = "Fish plugin to quickly go back to a parent directory up in your current working directory tree";
-+    homepage = "https://github.com/0rax/fish-bd";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ anomalocaris ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fish-you-should-use/package.nix b/pkgs/sets/fishPlugins/fish-you-should-use/package.nix
-new file mode 100644
-index 000000000000..96c2e07447f3
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fish-you-should-use/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+}:
-+buildFishPlugin {
-+  pname = "fish-you-should-use";
-+  version = "0-unstable-2022-02-13";
-+
-+  src = fetchFromGitHub {
-+    owner = "paysonwallach";
-+    repo = "fish-you-should-use";
-+    rev = "a332823512c0b51e71516ebb8341db0528c87926";
-+    hash = "sha256-MmGDFTgxEFgHdX95OjH3jKsVG1hdwo6bRht+Lvvqe5Y=";
-+  };
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Fish plugin that reminds you to use your aliases";
-+    homepage = "https://github.com/paysonwallach/fish-you-should-use";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ anomalocaris ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fishbang/package.nix b/pkgs/sets/fishPlugins/fishbang/package.nix
-new file mode 100644
-index 000000000000..0efced780dca
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fishbang/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin {
-+  pname = "fishbang";
-+  version = "0-unstable-2025-01-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "BrewingWeasel";
-+    repo = "fishbang";
-+    rev = "f8d2721ac5508dbda54a666ebf12f1492c478277";
-+    hash = "sha256-VHtjt3Xobvs0DTXJ1mFU8i84EEsNQv3yqbhjs7c1mNE=";
-+  };
-+
-+  meta = {
-+    description = "Bash bang commands for fish";
-+    homepage = "https://github.com/BrewingWeasel/fishbang";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.marcel ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fishtape/package.nix b/pkgs/sets/fishPlugins/fishtape/package.nix
-new file mode 100644
-index 000000000000..6bfe0dba1a7d
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fishtape/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "fishtape";
-+  version = "2.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "fishtape";
-+    rev = version;
-+    sha256 = "0dxcyhs2shhgy5xnwcimqja8vqsyk841x486lgq13i3y1h0kp2kd";
-+  };
-+
-+  checkFunctionDirs = [ "./" ]; # fishtape is introspective
-+  checkPhase = ''
-+    rm test/tty.fish  # test expects a tty
-+    fishtape test/*.fish
-+  '';
-+
-+  preInstall = ''
-+    # move the function script in the proper sub-directory
-+    mkdir functions
-+    mv fishtape.fish functions/
-+  '';
-+
-+  meta = {
-+    description = "TAP-based test runner for Fish";
-+    homepage = "https://github.com/jorgebucaran/fishtape";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ euxane ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fishtape_3/package.nix b/pkgs/sets/fishPlugins/fishtape_3/package.nix
-new file mode 100644
-index 000000000000..dcec083218a3
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fishtape_3/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "fishtape";
-+  version = "3.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "fishtape";
-+    rev = version;
-+    sha256 = "072a3qbk1lpxw53bxp91drsffylx8fbywhss3x0jbnayn9m8i7aa";
-+  };
-+
-+  checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
-+  checkPhase = ''
-+    fishtape tests/*.fish
-+  '';
-+
-+  meta = {
-+    description = "100% pure-Fish test runner";
-+    homepage = "https://github.com/jorgebucaran/fishtape";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ euxane ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/foreign-env/package.nix b/pkgs/sets/fishPlugins/foreign-env/package.nix
-new file mode 100644
-index 000000000000..287009acce4d
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/foreign-env/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  bash,
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin {
-+  pname = "foreign-env";
-+  version = "0-unstable-2023-08-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-foreign-env";
-+    rev = "7f0cf099ae1e1e4ab38f46350ed6757d54471de7";
-+    hash = "sha256-4+k5rSoxkTtYFh/lEjhRkVYa2S4KEzJ/IJbyJl+rJjQ=";
-+  };
-+
-+  preInstall = ''
-+    sed -i -e "s|bash|${lib.getExe bash}|" functions/fenv.main.fish
-+  '';
-+
-+  meta = {
-+    description = "Foreign environment interface for Fish shell";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      jgillich
-+      prince213
-+    ];
-+    platforms = with lib.platforms; unix;
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/forgit/package.nix b/pkgs/sets/fishPlugins/forgit/package.nix
-new file mode 100644
-index 000000000000..25212f3f17b2
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/forgit/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "forgit";
-+  version = "26.01.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "wfxr";
-+    repo = "forgit";
-+    rev = version;
-+    hash = "sha256-3PjKFARsN3BE5c3/JonNj+LpKBPT1N3hc1bK6NdWDTQ=";
-+  };
-+
-+  postInstall = ''
-+    cp -r bin $out/share/fish/vendor_conf.d/
-+  '';
-+
-+  meta = {
-+    description = "Utility tool powered by fzf for using git interactively";
-+    homepage = "https://github.com/wfxr/forgit";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fzf-fish/package.nix b/pkgs/sets/fishPlugins/fzf-fish/package.nix
-new file mode 100644
-index 000000000000..d4104c22a69e
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fzf-fish/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  pkgs,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  fd,
-+  unixtools,
-+  procps,
-+  clownfish,
-+  fishtape_3,
-+}:
-+let
-+  # we want `pkgs.fzf`, not `fishPlugins.fzf`
-+  inherit (pkgs) fzf;
-+in
-+buildFishPlugin rec {
-+  pname = "fzf.fish";
-+  version = "10.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "PatrickF1";
-+    repo = "fzf.fish";
-+    rev = "v${version}";
-+    hash = "sha256-T8KYLA/r/gOKvAivKRoeqIwE2pINlxFQtZJHpOy9GMM=";
-+  };
-+
-+  nativeCheckInputs = [
-+    fzf
-+    fd
-+    unixtools.script
-+    procps
-+  ];
-+  checkPlugins = [
-+    clownfish
-+    fishtape_3
-+  ];
-+  checkFunctionDirs = [ "./functions" ];
-+  checkPhase = ''
-+    # Disable git tests which inspect the project's git repo, which isn't
-+    # possible since we strip the impure .git from our build input
-+    rm -r tests/*git*
-+    rm -r tests/preview_changed_file/modified_path_with_spaces.fish
-+    rm -r tests/preview_changed_file/renamed_path_modifications.fish
-+
-+    # Disable tests that are failing, probably because of our wrappers
-+    rm -r tests/configure_bindings
-+    rm -r tests/search_variables
-+
-+    # Disable tests that are failing, because there is not 'rev' command
-+    rm tests/preview_file/custom_file_preview.fish
-+  ''
-+  + (
-+    if stdenv.hostPlatform.isDarwin then
-+      ''script /dev/null fish -c "fishtape tests/*/*.fish"''
-+    else
-+      ''script -c 'fish -c "fishtape tests/*/*.fish"' ''
-+  );
-+
-+  meta = {
-+    description = "Augment your fish command line with fzf key bindings";
-+    homepage = "https://github.com/PatrickF1/fzf.fish";
-+    changelog = "https://github.com/PatrickF1/fzf.fish/releases/tag/${src.rev}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      euxane
-+      natsukium
-+    ];
-+    broken = stdenv.hostPlatform.isDarwin;
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/fzf/package.nix b/pkgs/sets/fishPlugins/fzf/package.nix
-new file mode 100644
-index 000000000000..fccbc588c715
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/fzf/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin rec {
-+  pname = "fzf";
-+  version = "0.16.6-unstable-2021-05-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "jethrokuan";
-+    repo = pname;
-+    rev = "479fa67d7439b23095e01b64987ae79a91a4e283";
-+    sha256 = "sha256-28QW/WTLckR4lEfHv6dSotwkAKpNJFCShxmKFGQQ1Ew=";
-+  };
-+
-+  meta = {
-+    description = "Ef-fish-ient fish keybindings for fzf";
-+    homepage = "https://github.com/jethrokuan/fzf";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Scrumplex ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/git-abbr/package.nix b/pkgs/sets/fishPlugins/git-abbr/package.nix
-new file mode 100644
-index 000000000000..c9a0d588c0e4
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/git-abbr/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "fish-git-abbr";
-+  version = "0.2.1-unstable-2023-06-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "lewisacidic";
-+    repo = "fish-git-abbr";
-+    rev = "dc590a5b9d9d2095f95f7d90608b48e55bea0b0e";
-+    hash = "sha256-6z3Wr2t8CP85xVEp6UCYaM2KC9PX4MDyx19f/wjHkb0=";
-+  };
-+
-+  meta = {
-+    description = "Abbreviations for git for the fish shell 🐟";
-+    homepage = "https://github.com/lewisacidic/fish-git-abbr";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hmajid2301 ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/github-copilot-cli-fish/package.nix b/pkgs/sets/fishPlugins/github-copilot-cli-fish/package.nix
-new file mode 100644
-index 000000000000..0a6b078aad78
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/github-copilot-cli-fish/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "github-copilot-cli.fish";
-+  version = "0.1.33.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "z11i";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-CFXbeO0euC/UtvQV0KCz4WQfdJgsuXKPM6M9oaw7hvg=";
-+  };
-+
-+  meta = {
-+    description = "GitHub Copilot CLI aliases for Fish Shell";
-+    homepage = "https://github.com/z11i/github-copilot-cli.fish";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.malo ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/grc/package.nix b/pkgs/sets/fishPlugins/grc/package.nix
-new file mode 100644
-index 000000000000..15a8b09135be
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/grc/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin {
-+  pname = "grc";
-+  version = "0-unstable-2022-05-24";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-grc";
-+    rev = "61de7a8a0d7bda3234f8703d6e07c671992eb079";
-+    sha256 = "sha256-NQa12L0zlEz2EJjMDhWUhw5cz/zcFokjuCK5ZofTn+Q=";
-+  };
-+
-+  postInstall = ''
-+    cp conf.d/executables $out/share/fish/vendor_conf.d/
-+  '';
-+
-+  meta = {
-+    description = "Grc Colourizer for some commands on Fish shell";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ onny ];
-+    platforms = with lib.platforms; unix;
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/gruvbox/package.nix b/pkgs/sets/fishPlugins/gruvbox/package.nix
-new file mode 100644
-index 000000000000..c4822659f699
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/gruvbox/package.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "gruvbox";
-+  version = "0-unstable-2021-10-12";
-+  src = fetchFromGitHub {
-+    owner = "jomik";
-+    repo = "fish-gruvbox";
-+    rev = "80a6f3a7b31beb6f087b0c56cbf3470204759d1c";
-+    hash = "sha256-vL2/Nm9Z9cdaptx8sJqbX5AnRtfd68x4ZKWdQk5Cngo=";
-+  };
-+  meta = {
-+    description = "Gruvbox theme for fish shell";
-+    homepage = "https://github.com/Jomik/fish-gruvbox";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ msladecek ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/humantime-fish/package.nix b/pkgs/sets/fishPlugins/humantime-fish/package.nix
-new file mode 100644
-index 000000000000..89be08861cdf
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/humantime-fish/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  fishtape,
-+}:
-+buildFishPlugin {
-+  pname = "humantime-fish";
-+  version = "1.0.0-unstable-2022-04-08";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "humantime.fish";
-+    rev = "53b2adb4c6aff0da569c931a3cc006efcd0e7219";
-+    sha256 = "sha256-792rPsf2WDIYcP8gn6TbHh9RZvskfOAL/oKfpilaLh0=";
-+  };
-+
-+  checkPlugins = [ fishtape ];
-+  checkPhase = ''
-+    fishtape tests/humantime.fish
-+  '';
-+
-+  meta = {
-+    description = "Turn milliseconds into a human-readable string in Fish";
-+    homepage = "https://github.com/jorgebucaran/humantime.fish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Scrumplex ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/hydro/package.nix b/pkgs/sets/fishPlugins/hydro/package.nix
-new file mode 100644
-index 000000000000..dc33038c5545
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/hydro/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin {
-+  pname = "hydro";
-+  version = "0-unstable-2024-11-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "hydro";
-+    rev = "9c93b89573bd722f766f2190a862ae55e728f6ba";
-+    hash = "sha256-QYq4sU41/iKvDUczWLYRGqDQpVASF/+6brJJ8IxypjE=";
-+  };
-+
-+  meta = {
-+    description = "Ultra-pure, lag-free prompt with async Git status";
-+    homepage = "https://github.com/jorgebucaran/hydro";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/macos/package.nix b/pkgs/sets/fishPlugins/macos/package.nix
-new file mode 100644
-index 000000000000..ee9c2f2e4c8b
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/macos/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
 +  nix-update-script,
++  fetchFromGitHub,
++  pkgs,
 +}:
 +
-+buildFishPlugin rec {
-+  pname = "macos";
-+  version = "7.2.0";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_dbus";
++  version = "0.14.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "halostatue";
-+    repo = "fish-macos";
-+    tag = "v${version}";
-+    hash = "sha256-yTwN2ztdU+vk+AXEfsJUN7J4KqrbLSWHgA0q5rUT5CE=";
++    owner = "devyn";
++    repo = "nu_plugin_dbus";
++    tag = finalAttrs.version;
++    hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
 +  };
++
++  cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++  buildInputs = [ pkgs.dbus ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "MacOS functions for Fish";
-+    homepage = "https://github.com/halostatue/fish-macos";
-+    changelog = "https://github.com/halostatue/fish-macos/blob/v${version}/CHANGELOG.md";
++    description = "Nushell plugin for communicating with D-Bus";
++    mainProgram = "nu_plugin_dbus";
++    homepage = "https://github.com/devyn/nu_plugin_dbus";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.samasaur ];
++    maintainers = with lib.maintainers; [ aftix ];
++    platforms = lib.platforms.linux;
++    # "Plugin `dbus` is compiled for nushell version 0.101.0, which is not
++    # compatible with version 0.105.1"
++    broken = true;
 +  };
-+}
-diff --git a/pkgs/sets/fishPlugins/nvm/package.nix b/pkgs/sets/fishPlugins/nvm/package.nix
++})
+diff --git a/pkgs/sets/nushellPlugins/desktop_notifications/package.nix b/pkgs/sets/nushellPlugins/desktop_notifications/package.nix
 new file mode 100644
-index 000000000000..03a0f9137b98
+index 000000000000..6886e659903f
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/nvm/package.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/sets/nushellPlugins/desktop_notifications/package.nix
+@@ -0,0 +1,31 @@
 +{
-+  buildFishPlugin,
-+  fetchFromGitHub,
 +  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
 +}:
-+buildFishPlugin rec {
-+  pname = "nvm";
-+  version = "2.2.17";
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_desktop_notifications";
++  version = "0.108.0";
++
 +  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "nvm.fish";
-+    tag = version;
-+    hash = "sha256-BNnoP9gLQuZQt/0SOOsZaYOexNN2K7PKWT/paS0BJJY=";
++    owner = "FMotalleb";
++    repo = "nu_plugin_desktop_notifications";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9NkWPoTdMxFlI/BkP8w0ltC6UVh3/tg9gjwBuS3k/Cg=";
 +  };
 +
++  cargoHash = "sha256-GK6ytH/SDHh6GlLrSA2oJLza1tvYOUp4cR5CM6bloz8=";
++
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    description = "Node.js version manager you'll adore, crafted just for Fish";
-+    homepage = "https://github.com/jorgebucaran/nvm.fish";
-+    changelog = "https://github.com/jorgebucaran/nvm.fish/releases/tag/${version}/CHANGELOG.md";
-+    downloadPage = "https://github.com/jorgebucaran/nvm.fish/releases";
++    description = "Nushell plugin for sending desktop notifications";
++    mainProgram = "nu_plugin_desktop_notifications";
++    homepage = "https://github.com/FMotalleb/nu_plugin_desktop_notifications";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pta2002 ];
++    maintainers = with lib.maintainers; [ timon ];
++    platforms = lib.platforms.linux;
 +  };
-+}
-diff --git a/pkgs/sets/fishPlugins/packageset.nix b/pkgs/sets/fishPlugins/packageset.nix
++})
+diff --git a/pkgs/sets/nushellPlugins/formats/package.nix b/pkgs/sets/nushellPlugins/formats/package.nix
 new file mode 100644
-index 000000000000..1e9e89163c65
+index 000000000000..d008f8e9bb59
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/packageset.nix
-@@ -0,0 +1,17 @@
++++ b/pkgs/sets/nushellPlugins/formats/package.nix
+@@ -0,0 +1,32 @@
 +{
++  stdenv,
 +  lib,
-+  newScope,
-+  config,
++  rustPlatform,
++  nushell,
++  pkg-config,
++  nix-update-script,
 +}:
 +
-+lib.makeScope newScope (
-+  self:
-+  (lib.pipe ./. [
-+    builtins.readDir
-+    (lib.filterAttrs (name: _: lib.pathIsRegularFile ./${name}/package.nix))
-+    (builtins.mapAttrs (name: _: self.callPackage ./${name}/package.nix { }))
-+  ])
-+  // lib.optionalAttrs config.allowAliases {
-+    autopair-fish = self.autopair; # Added 2023-03-10
-+  }
-+)
-diff --git a/pkgs/sets/fishPlugins/pisces/package.nix b/pkgs/sets/fishPlugins/pisces/package.nix
-new file mode 100644
-index 000000000000..0ddbe19c83b3
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/pisces/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_formats";
++  inherit (nushell) version src cargoHash;
 +
-+buildFishPlugin rec {
-+  pname = "pisces";
-+  version = "0.7.0";
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
 +
-+  src = fetchFromGitHub {
-+    owner = "laughedelic";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-Oou2IeNNAqR00ZT3bss/DbhrJjGeMsn9dBBYhgdafBw=";
++  buildAndTestSubdir = "crates/nu_plugin_formats";
++
++  passthru.updateScript = nix-update-script {
++    # Skip the version check and only check the hash because we inherit version from nushell.
++    extraArgs = [ "--version=skip" ];
 +  };
 +
 +  meta = {
-+    description = "Paired symbols in the command line";
-+    homepage = "https://github.com/laughedelic/pisces";
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [ vanilla ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/plugin-git/package.nix b/pkgs/sets/fishPlugins/plugin-git/package.nix
-new file mode 100644
-index 000000000000..ea5c8edbffd7
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/plugin-git/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "plugin-git";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "jhillyerd";
-+    repo = "plugin-git";
-+    tag = "v${version}";
-+    hash = "sha256-p7vvwisu3mvVOE1DcALbzuGJqWBcE1h71UjaopGdxE0=";
-+  };
-+
-+  meta = {
-+    description = "Git plugin for fish (similar to oh-my-zsh git)";
-+    homepage = "https://github.com/jhillyerd/plugin-git";
-+    changelog = "https://github.com/jhillyerd/plugin-git/releases/tag/v${version}";
++    description = "Formats plugin for Nushell";
++    mainProgram = "nu_plugin_formats";
++    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_formats";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      unsolvedcypher
++      viraptor
 +    ];
 +  };
-+}
-diff --git a/pkgs/sets/fishPlugins/plugin-sudope/package.nix b/pkgs/sets/fishPlugins/plugin-sudope/package.nix
++})
+diff --git a/pkgs/sets/nushellPlugins/gstat/package.nix b/pkgs/sets/nushellPlugins/gstat/package.nix
 new file mode 100644
-index 000000000000..58907dc9c2af
+index 000000000000..761c6d1c1fb2
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/plugin-sudope/package.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/sets/nushellPlugins/gstat/package.nix
+@@ -0,0 +1,34 @@
 +{
++  stdenv,
 +  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+}:
-+buildFishPlugin {
-+  pname = "plugin-sudope";
-+  version = "0-unstable-2025-09-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-sudope";
-+    rev = "4ad91e49329811939c3a09221a95e620c3964b17";
-+    hash = "sha256-OsgThGY/tGF/XBQFyXTY9qYf50B01wEH93lqWEAxZPY=";
-+  };
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Fish plugin to quickly put 'sudo' in your command";
-+    homepage = "https://github.com/oh-my-fish/plugin-sudope";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ anomalocaris ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/puffer/package.nix b/pkgs/sets/fishPlugins/puffer/package.nix
-new file mode 100644
-index 000000000000..107191ca52e6
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/puffer/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
++  rustPlatform,
++  openssl,
++  nushell,
++  pkg-config,
++  nix-update-script,
 +}:
 +
-+buildFishPlugin rec {
-+  pname = "puffer";
-+  version = "1.0.0";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_gstat";
++  inherit (nushell) version src cargoHash;
 +
-+  src = fetchFromGitHub {
-+    owner = "nickeb96";
-+    repo = "puffer-fish";
-+    rev = "v${version}";
-+    hash = "sha256-2niYj0NLfmVIQguuGTA7RrPIcorJEPkxhH6Dhcy+6Bk=";
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++  buildInputs = [ openssl ];
++
++  buildAndTestSubdir = "crates/nu_plugin_gstat";
++
++  passthru.updateScript = nix-update-script {
++    # Skip the version check and only check the hash because we inherit version from nushell.
++    extraArgs = [ "--version=skip" ];
 +  };
 +
 +  meta = {
-+    description = "Text Expansions for Fish";
-+    homepage = "https://github.com/nickeb96/puffer-fish";
++    description = "Git status plugin for Nushell";
++    mainProgram = "nu_plugin_gstat";
++    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_gstat";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ quantenzitrone ];
++    maintainers = with lib.maintainers; [
++      mrkkrp
++    ];
 +  };
-+}
-diff --git a/pkgs/sets/fishPlugins/pure/package.nix b/pkgs/sets/fishPlugins/pure/package.nix
++})
+diff --git a/pkgs/sets/nushellPlugins/hcl/package.nix b/pkgs/sets/nushellPlugins/hcl/package.nix
 new file mode 100644
-index 000000000000..e4ce0bba041c
+index 000000000000..8576fe1cfb26
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/pure/package.nix
++++ b/pkgs/sets/nushellPlugins/hcl/package.nix
+@@ -0,0 +1,37 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  pkg-config,
++  nix-update-script,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_hcl";
++  version = "0.108.0";
++
++  src = fetchFromGitHub {
++    owner = "Yethal";
++    repo = "nu_plugin_hcl";
++    tag = finalAttrs.version;
++    hash = "sha256-WyZ8uSYWNzurqpE+BP0hKsknurP7Iyf5L8Y5DjVQZsA=";
++  };
++
++  cargoHash = "sha256-2b/0B9W01gGuGc482DYQSbRR2LLZXQxUG2fYB5TklPQ=";
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  # there are no tests
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin for parsing Hashicorp Configuration Language files";
++    mainProgram = "nu_plugin_hcl";
++    homepage = "https://github.com/Yethal/nu_plugin_hcl";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yethal ];
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/highlight/package.nix b/pkgs/sets/nushellPlugins/highlight/package.nix
+new file mode 100644
+index 000000000000..2c119c71a676
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/highlight/package.nix
+@@ -0,0 +1,38 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  pkg-config,
++  nix-update-script,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_highlight";
++  version = "1.4.10+0.108.0";
++
++  src = fetchFromGitHub {
++    owner = "cptpiepmatz";
++    repo = "nu-plugin-highlight";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ynvLvGMxFiYOYGPDdlv1509lWU5DpfBK9Mwa9gLeHsI=";
++    fetchSubmodules = true;
++  };
++
++  cargoHash = "sha256-Xq7ctnzcrSPzo3M3p3Vxtj0U0U9Miw+2VuyYs6P3GlQ=";
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  # there are no tests
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "`nushell` plugin for syntax highlighting";
++    mainProgram = "nu_plugin_highlight";
++    homepage = "https://github.com/cptpiepmatz/nu-plugin-highlight";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mgttlinger ];
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/net/package.nix b/pkgs/sets/nushellPlugins/net/package.nix
+new file mode 100644
+index 000000000000..6e8314d80937
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/net/package.nix
+@@ -0,0 +1,39 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_net";
++  version = "1.10.0";
++
++  src = fetchFromGitHub {
++    owner = "fennewald";
++    repo = "nu_plugin_net";
++    tag = finalAttrs.version;
++    hash = "sha256-HiNydU40FprxVmRRZtnXom2kFYI04mbeuGTq8+BMh7o=";
++  };
++
++  cargoHash = "sha256-tq0XqY2B7tC2ep8vH6T3nkAqxqhniqzYnhbkfB3SbHU=";
++
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  # there are no tests
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin to list system network interfaces";
++    homepage = "https://github.com/fennewald/nu_plugin_net";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ happysalada ];
++    mainProgram = "nu_plugin_net";
++    # "Plugin `net` is compiled for nushell version 0.104.0, which is not
++    # compatible with version 0.105.1"
++    broken = true;
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/packageset.nix b/pkgs/sets/nushellPlugins/packageset.nix
+new file mode 100644
+index 000000000000..f8b385a4755e
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/packageset.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  config,
++  newScope,
++  dbus,
++  versionCheckHook,
++  nushell,
++  runCommand,
++}:
++lib.makeScope newScope (
++  self:
++
++  lib.mapAttrs
++    (
++      _n: p:
++      let
++        # add two checks:
++        # - `versionCheckhook`, checks wether it's a binary that is able to
++        #   display its own version
++        # - A check which loads the plugin into the current version of nushell,
++        #   to detect incompatibilities (plugins are compiled for very specific
++        #   versions of nushell). If this fails, either update the plugin or mark
++        #   as broken.
++        withChecks = p.overrideAttrs (
++          final: _prev: {
++            doInstallCheck = true;
++            nativeInstallCheckInputs = [ versionCheckHook ];
++
++            passthru.tests.loadCheck =
++              let
++                nu = lib.getExe nushell;
++                plugin = lib.getExe withChecks;
++              in
++              runCommand "test-load-${final.pname}" { } ''
++                touch $out
++                ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
++                ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
++              '';
++          }
++        );
++      in
++      withChecks
++    )
++    (
++      (lib.pipe ./. [
++        builtins.readDir
++        (lib.filterAttrs (name: _: lib.pathIsRegularFile ./${name}/package.nix))
++        (builtins.mapAttrs (name: _: self.callPackage ./${name}/package.nix { }))
++      ])
++      // lib.optionalAttrs config.allowAliases {
++        regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
++      }
++    )
++)
+diff --git a/pkgs/sets/nushellPlugins/polars/package.nix b/pkgs/sets/nushellPlugins/polars/package.nix
+new file mode 100644
+index 000000000000..bfd1aeba1821
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/polars/package.nix
+@@ -0,0 +1,36 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  openssl,
++  nushell,
++  pkg-config,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_polars";
++  inherit (nushell) version src cargoHash;
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++  buildInputs = [ openssl ];
++
++  buildAndTestSubdir = "crates/nu_plugin_polars";
++
++  checkFlags = [
++    "--skip=dataframe::command::core::to_repr::test::test_examples"
++  ];
++
++  passthru.updateScript = nix-update-script {
++    # Skip the version check and only check the hash because we inherit version from nushell.
++    extraArgs = [ "--version=skip" ];
++  };
++
++  meta = {
++    description = "Nushell dataframe plugin commands based on polars";
++    mainProgram = "nu_plugin_polars";
++    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_polars";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ joaquintrinanes ];
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/query/package.nix b/pkgs/sets/nushellPlugins/query/package.nix
+new file mode 100644
+index 000000000000..d9362abb8583
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/query/package.nix
+@@ -0,0 +1,38 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  nushell,
++  nix-update-script,
++  pkg-config,
++  openssl,
++  curl,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_query";
++  inherit (nushell) version src cargoHash;
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++  buildInputs = [
++    openssl
++    curl
++  ];
++
++  buildAndTestSubdir = "crates/nu_plugin_query";
++
++  passthru.updateScript = nix-update-script {
++    # Skip the version check and only check the hash because we inherit version from nushell.
++    extraArgs = [ "--version=skip" ];
++  };
++
++  meta = {
++    description = "Nushell plugin to query JSON, XML, and various web data";
++    mainProgram = "nu_plugin_query";
++    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_query";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      happysalada
++    ];
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/semver/package.nix b/pkgs/sets/nushellPlugins/semver/package.nix
+new file mode 100644
+index 000000000000..131106f8c63b
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/semver/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_semver";
++  version = "0.11.8";
++
++  src = fetchFromGitHub {
++    owner = "abusch";
++    repo = "nu_plugin_semver";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ui9zyE5g4LiU2+Csv4p0D61fmPXaDMhnpQ34ggEg3eA=";
++  };
++
++  cargoHash = "sha256-5W0GbKz18rQ+3TjNanzV4H4LE/7TLZ+8/FbGHffE2RY=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin to work with semver versions";
++    homepage = "https://github.com/abusch/nu_plugin_semver";
++    changelog = "https://github.com/abusch/nu_plugin_semver/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ koffydrop ];
++    mainProgram = "nu_plugin_semver";
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/skim/package.nix b/pkgs/sets/nushellPlugins/skim/package.nix
+new file mode 100644
+index 000000000000..80060c2ea7a4
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/skim/package.nix
+@@ -0,0 +1,33 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  nix-update-script,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_skim";
++  version = "0.20.1";
++
++  src = fetchFromGitHub {
++    owner = "idanarye";
++    repo = "nu_plugin_skim";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-2CqgtV2DnBd8HqnRdZRiT14aw+meaX4A3ndTGvbsMfo=";
++  };
++
++  cargoHash = "sha256-3Kua+gZl4Ff6jfSNyEVDbPVH4YfGXhwtuEjcUADecQE=";
++
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nushell plugin that adds integrates the skim fuzzy finder";
++    mainProgram = "nu_plugin_skim";
++    homepage = "https://github.com/idanarye/nu_plugin_skim";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aftix ];
++  };
++})
+diff --git a/pkgs/sets/nushellPlugins/units/package.nix b/pkgs/sets/nushellPlugins/units/package.nix
+new file mode 100644
+index 000000000000..021ebe374490
+--- /dev/null
++++ b/pkgs/sets/nushellPlugins/units/package.nix
 @@ -0,0 +1,35 @@
 +{
++  stdenv,
 +  lib,
-+  buildFishPlugin,
++  rustPlatform,
++  pkg-config,
++  nix-update-script,
 +  fetchFromGitHub,
-+  git,
-+  fishtape_3,
 +}:
 +
-+buildFishPlugin rec {
-+  pname = "pure";
-+  version = "4.12.0";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nu_plugin_units";
++  version = "0.1.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "pure-fish";
-+    repo = "pure";
-+    rev = "v${version}";
-+    hash = "sha256-QG/saZReqpYiSXTG+nPmkJ5ETAAdo0mVrUqyepu7Pvs=";
++    owner = "JosephTLyons";
++    repo = "nu_plugin_units";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4donh0UlBbaEwgDxUECKTPWGLuAc9KUmrRty2Ob7ZMA=";
 +  };
 +
-+  nativeCheckInputs = [ git ];
-+  checkPlugins = [ fishtape_3 ];
-+  checkPhase = ''
-+    rm tests/pure_tools_installer.test.fish
-+    rm tests/_pure_uninstall.test.fish
++  cargoHash = "sha256-MjalDrjJTAHay9zcPhA8br2tOkkIzE4etL+yF5MKetY=";
 +
-+    fishtape tests/*.test.fish
-+  '';
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Pretty, minimal and fast Fish prompt, ported from zsh";
-+    homepage = "https://github.com/pure-fish/pure";
++    description = "Nushell plugin for easily converting between common units";
++    mainProgram = "nu_plugin_units";
++    homepage = "https://github.com/JosephTLyons/nu_plugin_units";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ euxane ];
++    maintainers = with lib.maintainers; [ mgttlinger ];
++    broken = true;
 +  };
-+}
-diff --git a/pkgs/sets/fishPlugins/sdkman-for-fish/package.nix b/pkgs/sets/fishPlugins/sdkman-for-fish/package.nix
-new file mode 100644
-index 000000000000..826215e0ed03
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/sdkman-for-fish/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "sdkman-for-fish";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "reitzig";
-+    repo = "sdkman-for-fish";
-+    rev = "v${version}";
-+    hash = "sha256-7cgyR3hQ30Jv+9lJS5qaBvSaI/0YVT8xPXlUhDBTdFc=";
-+  };
-+
-+  meta = {
-+    description = "Adds support for SDKMAN! to fish";
-+    homepage = "https://github.com/reitzig/sdkman-for-fish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ giorgiga ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/spark/package.nix b/pkgs/sets/fishPlugins/spark/package.nix
-new file mode 100644
-index 000000000000..818536596f3f
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/spark/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+let
-+  self = buildFishPlugin {
-+    pname = "spark";
-+    version = "1.2.0";
-+
-+    src = fetchFromGitHub {
-+      owner = "jorgebucaran";
-+      repo = "spark.fish";
-+      tag = self.version;
-+      hash = "sha256-AIFj7lz+QnqXGMBCfLucVwoBR3dcT0sLNPrQxA5qTuU=";
-+    };
-+
-+    meta = {
-+      description = "Sparklines for Fish";
-+      homepage = "https://github.com/jorgebucaran/spark.fish";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ theobori ];
-+    };
-+  };
-+in
-+self
-diff --git a/pkgs/sets/fishPlugins/sponge/package.nix b/pkgs/sets/fishPlugins/sponge/package.nix
-new file mode 100644
-index 000000000000..ad6a9b088b58
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/sponge/package.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "sponge";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "meaningful-ooo";
-+    repo = "sponge";
-+    rev = version;
-+    sha256 = "sha256-MdcZUDRtNJdiyo2l9o5ma7nAX84xEJbGFhAVhK+Zm1w=";
-+  };
-+
-+  meta = {
-+    description = "Keeps your fish shell history clean from typos, incorrectly used commands and everything you don't want to store due to privacy reasons";
-+    homepage = "https://github.com/meaningful-ooo/sponge";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ quantenzitrone ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/tide/package.nix b/pkgs/sets/fishPlugins/tide/package.nix
-new file mode 100644
-index 000000000000..e53f0cdaf3de
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/tide/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+# Due to a quirk in tide breaking wrapFish, we need to add additional commands in the config.fish
-+# Refer to the following comment to get you setup: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1320893716
-+buildFishPlugin rec {
-+  pname = "tide";
-+  version = "6.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "IlanCosman";
-+    repo = "tide";
-+    rev = "v${version}";
-+    hash = "sha256-1ApDjBUZ1o5UyfQijv9a3uQJ/ZuQFfpNmHiDWzoHyuw=";
-+  };
-+
-+  #buildFishplugin will only move the .fish files, but tide has a tide configure function
-+  postInstall = ''
-+    cp -R functions/tide $out/share/fish/vendor_functions.d/
-+  '';
-+
-+  meta = {
-+    description = "Ultimate Fish prompt";
-+    homepage = "https://github.com/IlanCosman/tide";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jocelynthode ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/transient-fish/package.nix b/pkgs/sets/fishPlugins/transient-fish/package.nix
-new file mode 100644
-index 000000000000..e075197c2a7f
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/transient-fish/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "transient-fish";
-+  version = "0-unstable-2024-03-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "zzhaolei";
-+    repo = "transient.fish";
-+    rev = "be0093f1799462a93953e69896496dee4d063fd6";
-+    hash = "sha256-rEkCimnkxcydKRI2y4DxEM7FD7F2/cGTZJN2Edq/Acc=";
-+  };
-+
-+  meta = {
-+    description = "Fish plugin to enable a transient prompt";
-+    homepage = "https://github.com/zzhaolei/transient.fish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ iynaix ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/wakatime-fish/package.nix b/pkgs/sets/fishPlugins/wakatime-fish/package.nix
-new file mode 100644
-index 000000000000..53e5a0683b46
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/wakatime-fish/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  wakatime-cli,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "wakatime-fish";
-+  version = "0.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "ik11235";
-+    repo = "wakatime.fish";
-+    rev = "v${version}";
-+    hash = "sha256-Hsr69n4fCvPc64NztgaBZQuR0znkzlL8Uotw9Jf2S1o=";
-+  };
-+
-+  preFixup = ''
-+    substituteInPlace $out/share/fish/vendor_conf.d/wakatime.fish \
-+      --replace-fail "if type -p wakatime" "if type -p ${lib.getExe wakatime-cli}" \
-+      --replace-fail "(type -p wakatime)" "${lib.getExe wakatime-cli}"
-+  '';
-+
-+  meta = {
-+    description = "Fish plugin for wakatime";
-+    homepage = "https://github.com/ik11235/wakatime.fish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ocfox ];
-+  };
-+}
-diff --git a/pkgs/sets/fishPlugins/z/package.nix b/pkgs/sets/fishPlugins/z/package.nix
-new file mode 100644
-index 000000000000..e613a746cc14
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/z/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin rec {
-+  pname = "z";
-+  version = "0-unstable-2022-04-08";
-+
-+  src = fetchFromGitHub {
-+    owner = "jethrokuan";
-+    repo = pname;
-+    rev = "85f863f20f24faf675827fb00f3a4e15c7838d76";
-+    sha256 = "sha256-+FUBM7CodtZrYKqU542fQD+ZDGrd2438trKM0tIESs0=";
-+  };
-+
-+  meta = {
-+    description = "Pure-fish z directory jumping";
-+    homepage = "https://github.com/jethrokuan/z";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Scrumplex ];
-+  };
-+}
-diff --git a/pkgs/shells/fish/plugins/async-prompt.nix b/pkgs/shells/fish/plugins/async-prompt.nix
++})
+diff --git a/pkgs/shells/nushell/plugins/dbus.nix b/pkgs/shells/nushell/plugins/dbus.nix
 deleted file mode 100644
-index 61285a90c84c..000000000000
---- a/pkgs/shells/fish/plugins/async-prompt.nix
+index d989b61def66..000000000000
+--- a/pkgs/shells/nushell/plugins/dbus.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "async-prompt";
--  version = "1.2.0";
--
--  src = fetchFromGitHub {
--    owner = "acomagu";
--    repo = "fish-async-prompt";
--    rev = "v${version}";
--    hash = "sha256-B7Ze0a5Zp+5JVsQUOv97mKHh5wiv3ejsDhJMrK7YOx4=";
--  };
--
--  meta = {
--    description = "Make your prompt asynchronous to improve the reactivity";
--    homepage = "https://github.com/acomagu/fish-async-prompt";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/autopair.nix b/pkgs/shells/fish/plugins/autopair.nix
-deleted file mode 100644
-index a68f54d284be..000000000000
---- a/pkgs/shells/fish/plugins/autopair.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "autopair";
--  version = "1.0.4";
--
--  src = fetchFromGitHub {
--    owner = "jorgebucaran";
--    repo = "autopair.fish";
--    rev = version;
--    sha256 = "sha256-s1o188TlwpUQEN3X5MxUlD/2CFCpEkWu83U9O+wg3VU=";
--  };
--
--  meta = {
--    description = "Auto-complete matching pairs in the Fish command line";
--    homepage = "https://github.com/jorgebucaran/autopair.fish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      kidonng
--    ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/aws.nix b/pkgs/shells/fish/plugins/aws.nix
-deleted file mode 100644
-index e67791474c16..000000000000
---- a/pkgs/shells/fish/plugins/aws.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "aws";
--  version = "0-unstable-2023-08-03";
--
--  src = fetchFromGitHub {
--    owner = "oh-my-fish";
--    repo = "plugin-aws";
--    rev = "e53a1de3f826916cb83f6ebd34a7356af8f754d1";
--    hash = "sha256-l17v/aJ4PkjYM8kJDA0zUo87UTsfFqq+Prei/Qq0DRA=";
--  };
--
--  meta = {
--    description = "Completions and integrations with the AWS CLI";
--    homepage = "https://github.com/oh-my-fish/plugin-aws";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ theobori ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/bang-bang.nix b/pkgs/shells/fish/plugins/bang-bang.nix
-deleted file mode 100644
-index 942316d0cbc4..000000000000
---- a/pkgs/shells/fish/plugins/bang-bang.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "bang-bang";
--  version = "0-unstable-2023-07-23";
--
--  src = fetchFromGitHub {
--    owner = "oh-my-fish";
--    repo = "plugin-bang-bang";
--    rev = "ec991b80ba7d4dda7a962167b036efc5c2d79419";
--    hash = "sha256-oPPCtFN2DPuM//c48SXb4TrFRjJtccg0YPXcAo0Lxq0=";
--  };
--
--  meta = {
--    description = "Bash style history substitution for Oh My Fish";
--    homepage = "https://github.com/oh-my-fish/plugin-bang-bang";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ theobori ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/bass.nix b/pkgs/shells/fish/plugins/bass.nix
-deleted file mode 100644
-index 4894e95c2b47..000000000000
---- a/pkgs/shells/fish/plugins/bass.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  python3,
--}:
--
--buildFishPlugin rec {
--  pname = "bass";
--  version = "1.0-unstable-2021-02-18";
--
--  src = fetchFromGitHub {
--    owner = "edc";
--    repo = pname;
--    rev = "2fd3d2157d5271ca3575b13daec975ca4c10577a";
--    sha256 = "0mb01y1d0g8ilsr5m8a71j6xmqlyhf8w4xjf00wkk8k41cz3ypky";
--  };
--
--  #buildFishplugin will only move the .fish files, but bass also relies on python
--  postInstall = ''
--    cp functions/__bass.py $out/share/fish/vendor_functions.d/
--  '';
--
--  nativeCheckInputs = [ python3 ];
--  checkPhase = ''
--    make test
--  '';
--
--  meta = {
--    description = "Fish function making it easy to use utilities written for Bash in Fish shell";
--    homepage = "https://github.com/edc/bass";
--    license = lib.licenses.mit;
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/bobthefish.nix b/pkgs/shells/fish/plugins/bobthefish.nix
-deleted file mode 100644
-index ce433dd92618..000000000000
---- a/pkgs/shells/fish/plugins/bobthefish.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "bobthefish";
--  version = "0-unstable-2024-09-24";
--
--  src = fetchFromGitHub {
--    owner = "oh-my-fish";
--    repo = "theme-bobthefish";
--    rev = "e3b4d4eafc23516e35f162686f08a42edf844e40";
--    sha256 = "sha256-cXOYvdn74H4rkMWSC7G6bT4wa9d3/3vRnKed2ixRnuA=";
--  };
--
--  meta = {
--    description = "Powerline-style, Git-aware fish theme optimized for awesome";
--    homepage = "https://github.com/oh-my-fish/theme-bobthefish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ Scrumplex ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/bobthefisher.nix b/pkgs/shells/fish/plugins/bobthefisher.nix
-deleted file mode 100644
-index 4242840c8252..000000000000
---- a/pkgs/shells/fish/plugins/bobthefisher.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "bobthefisher";
--  version = "0-unstable-2023-10-25";
--
--  src = fetchFromGitHub {
--    owner = "Scrumplex";
--    repo = "bobthefisher";
--    rev = "f4179a14b087c7fbfc2e892da429adad40a39e44";
--    sha256 = "sha256-l1DHSZa40BX2/4GCjm5E53UOeFEnMioWbZtCW14WX6k=";
--  };
--
--  meta = {
--    description = "Powerline-style, Git-aware fish theme optimized for awesome (fork of bobthefish)";
--    homepage = "https://github.com/Scrumplex/bobthefisher";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ Scrumplex ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
-deleted file mode 100644
-index ce8b99cca1af..000000000000
---- a/pkgs/shells/fish/plugins/build-fish-plugin.nix
-+++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  stdenv,
 -  lib,
--  writeScript,
--  wrapFish,
--}:
--
--attrs@{
--  pname,
--  version,
--  src,
--
--  name ? "fishplugin-${pname}-${version}",
--  unpackPhase ? "",
--  configurePhase ? ":",
--  buildPhase ? ":",
--  preInstall ? "",
--  postInstall ? "",
--
--  nativeCheckInputs ? [ ],
--  # plugin packages to add to the vendor paths of the test fish shell
--  checkPlugins ? [ ],
--  # vendor directories to add to the function path of the test fish shell
--  checkFunctionDirs ? [ ],
--  # test script to be executed in a fish shell
--  checkPhase ? "",
--  doCheck ? checkPhase != "",
--
--  ...
--}:
--
--let
--  # Do not pass attributes that are only relevant to buildFishPlugin to mkDerivation.
--  drvAttrs = removeAttrs attrs [
--    "checkPlugins"
--    "checkFunctionDirs"
--  ];
--in
--
--stdenv.mkDerivation (
--  drvAttrs
--  // {
--    inherit name;
--    inherit unpackPhase configurePhase buildPhase;
--
--    inherit preInstall postInstall;
--    installPhase = ''
--      runHook preInstall
--
--      (
--        install_vendor_files() {
--          source="$1"
--          target="$out/share/fish/vendor_$2.d"
--
--          # Check if any .fish file exists in $source
--          [ -n "$(shopt -s nullglob; echo $source/*.fish)" ] || return 0
--
--          mkdir -p $target
--          cp $source/*.fish "$target/"
--        }
--
--        install_vendor_files completions completions
--        install_vendor_files functions functions
--        install_vendor_files conf conf
--        install_vendor_files conf.d conf
--      )
--
--      runHook postInstall
--    '';
--
--    inherit doCheck;
--
--    nativeCheckInputs = [
--      (wrapFish {
--        pluginPkgs = checkPlugins;
--        functionDirs = checkFunctionDirs;
--      })
--    ]
--    ++ nativeCheckInputs;
--
--    checkPhase = ''
--      export HOME=$(mktemp -d)  # fish wants a writable home
--      fish "${writeScript "${name}-test" checkPhase}"
--    '';
--  }
--)
-diff --git a/pkgs/shells/fish/plugins/clownfish.nix b/pkgs/shells/fish/plugins/clownfish.nix
-deleted file mode 100644
-index 660eff3632ef..000000000000
---- a/pkgs/shells/fish/plugins/clownfish.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin {
--  pname = "clownfish";
--  version = "0-unstable-2021-01-17";
--
--  src = fetchFromGitHub {
--    owner = "IlanCosman";
--    repo = "clownfish";
--    rev = "a0db28d8280d05561b8f48c0465480725feeca4c";
--    sha256 = "04xvikyrdm6yxh588vbpwvm04fas76pa7sigsaqrip7yh021xxab";
--  };
--
--  meta = {
--    description = "Fish function to mock the behaviour of commands";
--    homepage = "https://github.com/IlanCosman/clownfish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ euxane ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/colored-man-pages.nix b/pkgs/shells/fish/plugins/colored-man-pages.nix
-deleted file mode 100644
-index 8069143e8c5c..000000000000
---- a/pkgs/shells/fish/plugins/colored-man-pages.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin {
--  pname = "colored-man-pages";
--  version = "0-unstable-2022-04-30";
--
--  src = fetchFromGitHub {
--    owner = "patrickf1";
--    repo = "colored_man_pages.fish";
--    rev = "f885c2507128b70d6c41b043070a8f399988bc7a";
--    sha256 = "0ifqdbaw09hd1ai0ykhxl8735fcsm0x2fwfzsk7my2z52ds60bwa";
--  };
--
--  meta = {
--    description = "Fish shell plugin to colorize man pages";
--    homepage = "https://github.com/PatrickF1/colored_man_pages.fish";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.jocelynthode ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-deleted file mode 100644
-index 0620be997416..000000000000
---- a/pkgs/shells/fish/plugins/default.nix
-+++ /dev/null
-@@ -1,99 +0,0 @@
--{
--  lib,
--  newScope,
--  config,
--}:
--
--lib.makeScope newScope (
--  self:
--  with self;
--  {
--    async-prompt = callPackage ./async-prompt.nix { };
--
--    autopair = callPackage ./autopair.nix { };
--
--    aws = callPackage ./aws.nix { };
--
--    bang-bang = callPackage ./bang-bang.nix { };
--
--    bobthefish = callPackage ./bobthefish.nix { };
--
--    bobthefisher = callPackage ./bobthefisher.nix { };
--
--    buildFishPlugin = callPackage ./build-fish-plugin.nix { };
--
--    colored-man-pages = callPackage ./colored-man-pages.nix { };
--
--    clownfish = callPackage ./clownfish.nix { };
--
--    bass = callPackage ./bass.nix { };
--
--    done = callPackage ./done.nix { };
--
--    exercism-cli-fish-wrapper = callPackage ./exercism-cli-fish-wrapper.nix { };
--
--    fifc = callPackage ./fifc.nix { };
--
--    fishbang = callPackage ./fishbang.nix { };
--
--    fish-bd = callPackage ./fish-bd.nix { };
--
--    # Fishtape 2.x and 3.x aren't compatible,
--    # but both versions are used in the tests of different other plugins.
--    fishtape = callPackage ./fishtape.nix { };
--    fishtape_3 = callPackage ./fishtape_3.nix { };
--
--    fish-you-should-use = callPackage ./fish-you-should-use.nix { };
--
--    foreign-env = callPackage ./foreign-env { };
--
--    forgit = callPackage ./forgit.nix { };
--
--    fzf = callPackage ./fzf.nix { };
--
--    fzf-fish = callPackage ./fzf-fish.nix { };
--
--    github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
--
--    git-abbr = callPackage ./git-abbr.nix { };
--
--    grc = callPackage ./grc.nix { };
--
--    gruvbox = callPackage ./gruvbox.nix { };
--
--    humantime-fish = callPackage ./humantime-fish.nix { };
--
--    hydro = callPackage ./hydro.nix { };
--
--    macos = callPackage ./macos.nix { };
--
--    nvm = callPackage ./nvm.nix { };
--
--    pisces = callPackage ./pisces.nix { };
--
--    plugin-git = callPackage ./plugin-git.nix { };
--
--    plugin-sudope = callPackage ./plugin-sudope.nix { };
--
--    puffer = callPackage ./puffer.nix { };
--
--    pure = callPackage ./pure.nix { };
--
--    sdkman-for-fish = callPackage ./sdkman-for-fish.nix { };
--
--    spark = callPackage ./spark.nix { };
--
--    sponge = callPackage ./sponge.nix { };
--
--    tide = callPackage ./tide.nix { };
--
--    transient-fish = callPackage ./transient-fish.nix { };
--
--    wakatime-fish = callPackage ./wakatime-fish.nix { };
--
--    z = callPackage ./z.nix { };
--  }
--  // lib.optionalAttrs config.allowAliases {
--    autopair-fish = self.autopair; # Added 2023-03-10
--  }
--)
-diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
-deleted file mode 100644
-index 5f0fd672adf6..000000000000
---- a/pkgs/shells/fish/plugins/done.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  fishtape,
--}:
--
--buildFishPlugin rec {
--  pname = "done";
--  version = "1.21.1";
--
--  src = fetchFromGitHub {
--    owner = "franciscolourenco";
--    repo = "done";
--    rev = version;
--    hash = "sha256-GZ1ZpcaEfbcex6XvxOFJDJqoD9C5out0W4bkkn768r0=";
--  };
--
--  checkPlugins = [ fishtape ];
--  checkPhase = ''
--    fishtape test/done.fish
--  '';
--
--  meta = {
--    description = "Automatically receive notifications when long processes finish";
--    homepage = "https://github.com/franciscolourenco/done";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.malo ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-deleted file mode 100644
-index 1c1c68379677..000000000000
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  unstableGitUpdater,
--}:
--buildFishPlugin {
--  pname = "exercism-cli-fish-wrapper";
--  version = "0-unstable-2025-09-28";
--
--  src = fetchFromGitHub {
--    owner = "glennj";
--    repo = "exercism-cli-fish-wrapper";
--    rev = "f6627c00324b2599239e3835af39adce04e1091c";
--    hash = "sha256-bS1NN6oWi5j9uPwhuMApDRZlVYwOwlIC9NcdBZ9noL8=";
--  };
--
--  passthru.updateScript = unstableGitUpdater { };
--
--  meta = {
--    description = "Fish wrapper for the Exercism CLI";
--    homepage = "https://github.com/glennj/exercism-cli-fish-wrapper";
--    license = lib.licenses.unfree; # No upstream license
--    maintainers = with lib.maintainers; [ anomalocaris ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
-deleted file mode 100644
-index a3b4ae23068b..000000000000
---- a/pkgs/shells/fish/plugins/fifc.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin rec {
--  pname = "fifc";
--  version = "0.1.1";
--
--  src = fetchFromGitHub {
--    owner = "gazorby";
--    repo = "fifc";
--    rev = "v${version}";
--    hash = "sha256-p5E4Mx6j8hcM1bDbeftikyhfHxQ+qPDanuM1wNqGm6E=";
--  };
--
--  meta = {
--    description = "Fzf powers on top of fish completion engine and allows customizable completion rules";
--    homepage = "https://github.com/gazorby/fifc";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ hmajid2301 ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fish-bd.nix b/pkgs/shells/fish/plugins/fish-bd.nix
-deleted file mode 100644
-index 154fc6213389..000000000000
---- a/pkgs/shells/fish/plugins/fish-bd.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  gitUpdater,
--}:
--buildFishPlugin rec {
--  pname = "fish-bd";
--  version = "1.3.3";
--
--  src = fetchFromGitHub {
--    owner = "0rax";
--    repo = "fish-bd";
--    rev = "v${version}";
--    hash = "sha256-GeWjoakXa0t2TsMC/wpLEmsSVGhHFhBVK3v9eyQdzv0=";
--  };
--
--  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
--
--  meta = {
--    description = "Fish plugin to quickly go back to a parent directory up in your current working directory tree";
--    homepage = "https://github.com/0rax/fish-bd";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ anomalocaris ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fish-you-should-use.nix b/pkgs/shells/fish/plugins/fish-you-should-use.nix
-deleted file mode 100644
-index 96c2e07447f3..000000000000
---- a/pkgs/shells/fish/plugins/fish-you-should-use.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  unstableGitUpdater,
--}:
--buildFishPlugin {
--  pname = "fish-you-should-use";
--  version = "0-unstable-2022-02-13";
--
--  src = fetchFromGitHub {
--    owner = "paysonwallach";
--    repo = "fish-you-should-use";
--    rev = "a332823512c0b51e71516ebb8341db0528c87926";
--    hash = "sha256-MmGDFTgxEFgHdX95OjH3jKsVG1hdwo6bRht+Lvvqe5Y=";
--  };
--
--  passthru.updateScript = unstableGitUpdater { };
--
--  meta = {
--    description = "Fish plugin that reminds you to use your aliases";
--    homepage = "https://github.com/paysonwallach/fish-you-should-use";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ anomalocaris ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fishbang.nix b/pkgs/shells/fish/plugins/fishbang.nix
-deleted file mode 100644
-index 0efced780dca..000000000000
---- a/pkgs/shells/fish/plugins/fishbang.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin {
--  pname = "fishbang";
--  version = "0-unstable-2025-01-10";
--
--  src = fetchFromGitHub {
--    owner = "BrewingWeasel";
--    repo = "fishbang";
--    rev = "f8d2721ac5508dbda54a666ebf12f1492c478277";
--    hash = "sha256-VHtjt3Xobvs0DTXJ1mFU8i84EEsNQv3yqbhjs7c1mNE=";
--  };
--
--  meta = {
--    description = "Bash bang commands for fish";
--    homepage = "https://github.com/BrewingWeasel/fishbang";
--    license = lib.licenses.bsd3;
--    maintainers = [ lib.maintainers.marcel ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fishtape.nix b/pkgs/shells/fish/plugins/fishtape.nix
-deleted file mode 100644
-index 6bfe0dba1a7d..000000000000
---- a/pkgs/shells/fish/plugins/fishtape.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "fishtape";
--  version = "2.1.3";
--
--  src = fetchFromGitHub {
--    owner = "jorgebucaran";
--    repo = "fishtape";
--    rev = version;
--    sha256 = "0dxcyhs2shhgy5xnwcimqja8vqsyk841x486lgq13i3y1h0kp2kd";
--  };
--
--  checkFunctionDirs = [ "./" ]; # fishtape is introspective
--  checkPhase = ''
--    rm test/tty.fish  # test expects a tty
--    fishtape test/*.fish
--  '';
--
--  preInstall = ''
--    # move the function script in the proper sub-directory
--    mkdir functions
--    mv fishtape.fish functions/
--  '';
--
--  meta = {
--    description = "TAP-based test runner for Fish";
--    homepage = "https://github.com/jorgebucaran/fishtape";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ euxane ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fishtape_3.nix b/pkgs/shells/fish/plugins/fishtape_3.nix
-deleted file mode 100644
-index dcec083218a3..000000000000
---- a/pkgs/shells/fish/plugins/fishtape_3.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "fishtape";
--  version = "3.0.1";
--
--  src = fetchFromGitHub {
--    owner = "jorgebucaran";
--    repo = "fishtape";
--    rev = version;
--    sha256 = "072a3qbk1lpxw53bxp91drsffylx8fbywhss3x0jbnayn9m8i7aa";
--  };
--
--  checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
--  checkPhase = ''
--    fishtape tests/*.fish
--  '';
--
--  meta = {
--    description = "100% pure-Fish test runner";
--    homepage = "https://github.com/jorgebucaran/fishtape";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ euxane ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/foreign-env/default.nix b/pkgs/shells/fish/plugins/foreign-env/default.nix
-deleted file mode 100644
-index 287009acce4d..000000000000
---- a/pkgs/shells/fish/plugins/foreign-env/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{
--  bash,
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin {
--  pname = "foreign-env";
--  version = "0-unstable-2023-08-23";
--
--  src = fetchFromGitHub {
--    owner = "oh-my-fish";
--    repo = "plugin-foreign-env";
--    rev = "7f0cf099ae1e1e4ab38f46350ed6757d54471de7";
--    hash = "sha256-4+k5rSoxkTtYFh/lEjhRkVYa2S4KEzJ/IJbyJl+rJjQ=";
--  };
--
--  preInstall = ''
--    sed -i -e "s|bash|${lib.getExe bash}|" functions/fenv.main.fish
--  '';
--
--  meta = {
--    description = "Foreign environment interface for Fish shell";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      jgillich
--      prince213
--    ];
--    platforms = with lib.platforms; unix;
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
-deleted file mode 100644
-index 25212f3f17b2..000000000000
---- a/pkgs/shells/fish/plugins/forgit.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "forgit";
--  version = "26.01.0";
--
--  src = fetchFromGitHub {
--    owner = "wfxr";
--    repo = "forgit";
--    rev = version;
--    hash = "sha256-3PjKFARsN3BE5c3/JonNj+LpKBPT1N3hc1bK6NdWDTQ=";
--  };
--
--  postInstall = ''
--    cp -r bin $out/share/fish/vendor_conf.d/
--  '';
--
--  meta = {
--    description = "Utility tool powered by fzf for using git interactively";
--    homepage = "https://github.com/wfxr/forgit";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ happysalada ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
-deleted file mode 100644
-index d4104c22a69e..000000000000
---- a/pkgs/shells/fish/plugins/fzf-fish.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{
--  lib,
--  stdenv,
--  pkgs,
--  buildFishPlugin,
--  fetchFromGitHub,
--  fd,
--  unixtools,
--  procps,
--  clownfish,
--  fishtape_3,
--}:
--let
--  # we want `pkgs.fzf`, not `fishPlugins.fzf`
--  inherit (pkgs) fzf;
--in
--buildFishPlugin rec {
--  pname = "fzf.fish";
--  version = "10.3";
--
--  src = fetchFromGitHub {
--    owner = "PatrickF1";
--    repo = "fzf.fish";
--    rev = "v${version}";
--    hash = "sha256-T8KYLA/r/gOKvAivKRoeqIwE2pINlxFQtZJHpOy9GMM=";
--  };
--
--  nativeCheckInputs = [
--    fzf
--    fd
--    unixtools.script
--    procps
--  ];
--  checkPlugins = [
--    clownfish
--    fishtape_3
--  ];
--  checkFunctionDirs = [ "./functions" ];
--  checkPhase = ''
--    # Disable git tests which inspect the project's git repo, which isn't
--    # possible since we strip the impure .git from our build input
--    rm -r tests/*git*
--    rm -r tests/preview_changed_file/modified_path_with_spaces.fish
--    rm -r tests/preview_changed_file/renamed_path_modifications.fish
--
--    # Disable tests that are failing, probably because of our wrappers
--    rm -r tests/configure_bindings
--    rm -r tests/search_variables
--
--    # Disable tests that are failing, because there is not 'rev' command
--    rm tests/preview_file/custom_file_preview.fish
--  ''
--  + (
--    if stdenv.hostPlatform.isDarwin then
--      ''script /dev/null fish -c "fishtape tests/*/*.fish"''
--    else
--      ''script -c 'fish -c "fishtape tests/*/*.fish"' ''
--  );
--
--  meta = {
--    description = "Augment your fish command line with fzf key bindings";
--    homepage = "https://github.com/PatrickF1/fzf.fish";
--    changelog = "https://github.com/PatrickF1/fzf.fish/releases/tag/${src.rev}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      euxane
--      natsukium
--    ];
--    broken = stdenv.hostPlatform.isDarwin;
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/fzf.nix b/pkgs/shells/fish/plugins/fzf.nix
-deleted file mode 100644
-index fccbc588c715..000000000000
---- a/pkgs/shells/fish/plugins/fzf.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin rec {
--  pname = "fzf";
--  version = "0.16.6-unstable-2021-05-12";
--
--  src = fetchFromGitHub {
--    owner = "jethrokuan";
--    repo = pname;
--    rev = "479fa67d7439b23095e01b64987ae79a91a4e283";
--    sha256 = "sha256-28QW/WTLckR4lEfHv6dSotwkAKpNJFCShxmKFGQQ1Ew=";
--  };
--
--  meta = {
--    description = "Ef-fish-ient fish keybindings for fzf";
--    homepage = "https://github.com/jethrokuan/fzf";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ Scrumplex ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/git-abbr.nix b/pkgs/shells/fish/plugins/git-abbr.nix
-deleted file mode 100644
-index c9a0d588c0e4..000000000000
---- a/pkgs/shells/fish/plugins/git-abbr.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "fish-git-abbr";
--  version = "0.2.1-unstable-2023-06-19";
--
--  src = fetchFromGitHub {
--    owner = "lewisacidic";
--    repo = "fish-git-abbr";
--    rev = "dc590a5b9d9d2095f95f7d90608b48e55bea0b0e";
--    hash = "sha256-6z3Wr2t8CP85xVEp6UCYaM2KC9PX4MDyx19f/wjHkb0=";
--  };
--
--  meta = {
--    description = "Abbreviations for git for the fish shell 🐟";
--    homepage = "https://github.com/lewisacidic/fish-git-abbr";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ hmajid2301 ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
-deleted file mode 100644
-index 0a6b078aad78..000000000000
---- a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "github-copilot-cli.fish";
--  version = "0.1.33.1";
--
--  src = fetchFromGitHub {
--    owner = "z11i";
--    repo = pname;
--    rev = version;
--    hash = "sha256-CFXbeO0euC/UtvQV0KCz4WQfdJgsuXKPM6M9oaw7hvg=";
--  };
--
--  meta = {
--    description = "GitHub Copilot CLI aliases for Fish Shell";
--    homepage = "https://github.com/z11i/github-copilot-cli.fish";
--    license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.malo ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/grc.nix b/pkgs/shells/fish/plugins/grc.nix
-deleted file mode 100644
-index 15a8b09135be..000000000000
---- a/pkgs/shells/fish/plugins/grc.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin {
--  pname = "grc";
--  version = "0-unstable-2022-05-24";
--
--  src = fetchFromGitHub {
--    owner = "oh-my-fish";
--    repo = "plugin-grc";
--    rev = "61de7a8a0d7bda3234f8703d6e07c671992eb079";
--    sha256 = "sha256-NQa12L0zlEz2EJjMDhWUhw5cz/zcFokjuCK5ZofTn+Q=";
--  };
--
--  postInstall = ''
--    cp conf.d/executables $out/share/fish/vendor_conf.d/
--  '';
--
--  meta = {
--    description = "Grc Colourizer for some commands on Fish shell";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ onny ];
--    platforms = with lib.platforms; unix;
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/gruvbox.nix b/pkgs/shells/fish/plugins/gruvbox.nix
-deleted file mode 100644
-index c4822659f699..000000000000
---- a/pkgs/shells/fish/plugins/gruvbox.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "gruvbox";
--  version = "0-unstable-2021-10-12";
--  src = fetchFromGitHub {
--    owner = "jomik";
--    repo = "fish-gruvbox";
--    rev = "80a6f3a7b31beb6f087b0c56cbf3470204759d1c";
--    hash = "sha256-vL2/Nm9Z9cdaptx8sJqbX5AnRtfd68x4ZKWdQk5Cngo=";
--  };
--  meta = {
--    description = "Gruvbox theme for fish shell";
--    homepage = "https://github.com/Jomik/fish-gruvbox";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ msladecek ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/humantime-fish.nix b/pkgs/shells/fish/plugins/humantime-fish.nix
-deleted file mode 100644
-index 89be08861cdf..000000000000
---- a/pkgs/shells/fish/plugins/humantime-fish.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  fishtape,
--}:
--buildFishPlugin {
--  pname = "humantime-fish";
--  version = "1.0.0-unstable-2022-04-08";
--
--  src = fetchFromGitHub {
--    owner = "jorgebucaran";
--    repo = "humantime.fish";
--    rev = "53b2adb4c6aff0da569c931a3cc006efcd0e7219";
--    sha256 = "sha256-792rPsf2WDIYcP8gn6TbHh9RZvskfOAL/oKfpilaLh0=";
--  };
--
--  checkPlugins = [ fishtape ];
--  checkPhase = ''
--    fishtape tests/humantime.fish
--  '';
--
--  meta = {
--    description = "Turn milliseconds into a human-readable string in Fish";
--    homepage = "https://github.com/jorgebucaran/humantime.fish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ Scrumplex ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/hydro.nix b/pkgs/shells/fish/plugins/hydro.nix
-deleted file mode 100644
-index dc33038c5545..000000000000
---- a/pkgs/shells/fish/plugins/hydro.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin {
--  pname = "hydro";
--  version = "0-unstable-2024-11-02";
--
--  src = fetchFromGitHub {
--    owner = "jorgebucaran";
--    repo = "hydro";
--    rev = "9c93b89573bd722f766f2190a862ae55e728f6ba";
--    hash = "sha256-QYq4sU41/iKvDUczWLYRGqDQpVASF/+6brJJ8IxypjE=";
--  };
--
--  meta = {
--    description = "Ultra-pure, lag-free prompt with async Git status";
--    homepage = "https://github.com/jorgebucaran/hydro";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/macos.nix b/pkgs/shells/fish/plugins/macos.nix
-deleted file mode 100644
-index ee9c2f2e4c8b..000000000000
---- a/pkgs/shells/fish/plugins/macos.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
+-  rustPlatform,
+-  pkg-config,
 -  nix-update-script,
+-  fetchFromGitHub,
+-  dbus,
 -}:
 -
--buildFishPlugin rec {
--  pname = "macos";
--  version = "7.2.0";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_dbus";
+-  version = "0.14.0";
 -
 -  src = fetchFromGitHub {
--    owner = "halostatue";
--    repo = "fish-macos";
--    tag = "v${version}";
--    hash = "sha256-yTwN2ztdU+vk+AXEfsJUN7J4KqrbLSWHgA0q5rUT5CE=";
+-    owner = "devyn";
+-    repo = "nu_plugin_dbus";
+-    tag = finalAttrs.version;
+-    hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
 -  };
+-
+-  cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
+-
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-  buildInputs = [ dbus ];
 -
 -  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "MacOS functions for Fish";
--    homepage = "https://github.com/halostatue/fish-macos";
--    changelog = "https://github.com/halostatue/fish-macos/blob/v${version}/CHANGELOG.md";
+-    description = "Nushell plugin for communicating with D-Bus";
+-    mainProgram = "nu_plugin_dbus";
+-    homepage = "https://github.com/devyn/nu_plugin_dbus";
 -    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.samasaur ];
+-    maintainers = with lib.maintainers; [ aftix ];
+-    platforms = lib.platforms.linux;
+-    # "Plugin `dbus` is compiled for nushell version 0.101.0, which is not
+-    # compatible with version 0.105.1"
+-    broken = true;
 -  };
--}
-diff --git a/pkgs/shells/fish/plugins/nvm.nix b/pkgs/shells/fish/plugins/nvm.nix
+-})
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
 deleted file mode 100644
-index 03a0f9137b98..000000000000
---- a/pkgs/shells/fish/plugins/nvm.nix
+index b8424c75b3bf..000000000000
+--- a/pkgs/shells/nushell/plugins/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
--  buildFishPlugin,
--  fetchFromGitHub,
 -  lib,
+-  config,
+-  newScope,
+-  dbus,
+-  versionCheckHook,
+-  nushell,
+-  runCommand,
 -}:
--buildFishPlugin rec {
--  pname = "nvm";
--  version = "2.2.17";
+-
+-lib.makeScope newScope (
+-  self:
+-
+-  lib.mapAttrs
+-    (
+-      _n: p:
+-      let
+-        # add two checks:
+-        # - `versionCheckhook`, checks wether it's a binary that is able to
+-        #   display its own version
+-        # - A check which loads the plugin into the current version of nushell,
+-        #   to detect incompatibilities (plugins are compiled for very specific
+-        #   versions of nushell). If this fails, either update the plugin or mark
+-        #   as broken.
+-        withChecks = p.overrideAttrs (
+-          final: _prev: {
+-            doInstallCheck = true;
+-            nativeInstallCheckInputs = [ versionCheckHook ];
+-
+-            passthru.tests.loadCheck =
+-              let
+-                nu = lib.getExe nushell;
+-                plugin = lib.getExe withChecks;
+-              in
+-              runCommand "test-load-${final.pname}" { } ''
+-                touch $out
+-                ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
+-                ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
+-              '';
+-          }
+-        );
+-      in
+-      withChecks
+-    )
+-    (
+-      with self;
+-      {
+-        gstat = callPackage ./gstat.nix { };
+-        formats = callPackage ./formats.nix { };
+-        polars = callPackage ./polars.nix { };
+-        query = callPackage ./query.nix { };
+-        net = callPackage ./net.nix { };
+-        units = callPackage ./units.nix { };
+-        highlight = callPackage ./highlight.nix { };
+-        dbus = callPackage ./dbus.nix {
+-          inherit dbus;
+-        };
+-        skim = callPackage ./skim.nix { };
+-        semver = callPackage ./semver.nix { };
+-        hcl = callPackage ./hcl.nix { };
+-        desktop_notifications = callPackage ./desktop_notifications.nix { };
+-      }
+-      // lib.optionalAttrs config.allowAliases {
+-        regex = throw "`nu_plugin_regex` is no longer compatible with the current Nushell release.";
+-      }
+-    )
+-)
+diff --git a/pkgs/shells/nushell/plugins/desktop_notifications.nix b/pkgs/shells/nushell/plugins/desktop_notifications.nix
+deleted file mode 100644
+index 6886e659903f..000000000000
+--- a/pkgs/shells/nushell/plugins/desktop_notifications.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_desktop_notifications";
+-  version = "0.108.0";
+-
 -  src = fetchFromGitHub {
--    owner = "jorgebucaran";
--    repo = "nvm.fish";
--    tag = version;
--    hash = "sha256-BNnoP9gLQuZQt/0SOOsZaYOexNN2K7PKWT/paS0BJJY=";
+-    owner = "FMotalleb";
+-    repo = "nu_plugin_desktop_notifications";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-9NkWPoTdMxFlI/BkP8w0ltC6UVh3/tg9gjwBuS3k/Cg=";
 -  };
 -
+-  cargoHash = "sha256-GK6ytH/SDHh6GlLrSA2oJLza1tvYOUp4cR5CM6bloz8=";
+-
+-  passthru.updateScript = nix-update-script { };
+-
 -  meta = {
--    description = "Node.js version manager you'll adore, crafted just for Fish";
--    homepage = "https://github.com/jorgebucaran/nvm.fish";
--    changelog = "https://github.com/jorgebucaran/nvm.fish/releases/tag/${version}/CHANGELOG.md";
--    downloadPage = "https://github.com/jorgebucaran/nvm.fish/releases";
+-    description = "Nushell plugin for sending desktop notifications";
+-    mainProgram = "nu_plugin_desktop_notifications";
+-    homepage = "https://github.com/FMotalleb/nu_plugin_desktop_notifications";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pta2002 ];
+-    maintainers = with lib.maintainers; [ timon ];
+-    platforms = lib.platforms.linux;
 -  };
--}
-diff --git a/pkgs/shells/fish/plugins/pisces.nix b/pkgs/shells/fish/plugins/pisces.nix
+-})
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
 deleted file mode 100644
-index 0ddbe19c83b3..000000000000
---- a/pkgs/shells/fish/plugins/pisces.nix
+index d008f8e9bb59..000000000000
+--- a/pkgs/shells/nushell/plugins/formats.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
+@@ -1,32 +0,0 @@
 -{
+-  stdenv,
 -  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
+-  rustPlatform,
+-  nushell,
+-  pkg-config,
+-  nix-update-script,
 -}:
 -
--buildFishPlugin rec {
--  pname = "pisces";
--  version = "0.7.0";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_formats";
+-  inherit (nushell) version src cargoHash;
 -
--  src = fetchFromGitHub {
--    owner = "laughedelic";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-Oou2IeNNAqR00ZT3bss/DbhrJjGeMsn9dBBYhgdafBw=";
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-
+-  buildAndTestSubdir = "crates/nu_plugin_formats";
+-
+-  passthru.updateScript = nix-update-script {
+-    # Skip the version check and only check the hash because we inherit version from nushell.
+-    extraArgs = [ "--version=skip" ];
 -  };
 -
 -  meta = {
--    description = "Paired symbols in the command line";
--    homepage = "https://github.com/laughedelic/pisces";
--    license = lib.licenses.lgpl3;
--    maintainers = with lib.maintainers; [ vanilla ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/plugin-git.nix b/pkgs/shells/fish/plugins/plugin-git.nix
-deleted file mode 100644
-index ea5c8edbffd7..000000000000
---- a/pkgs/shells/fish/plugins/plugin-git.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "plugin-git";
--  version = "0.3";
--
--  src = fetchFromGitHub {
--    owner = "jhillyerd";
--    repo = "plugin-git";
--    tag = "v${version}";
--    hash = "sha256-p7vvwisu3mvVOE1DcALbzuGJqWBcE1h71UjaopGdxE0=";
--  };
--
--  meta = {
--    description = "Git plugin for fish (similar to oh-my-zsh git)";
--    homepage = "https://github.com/jhillyerd/plugin-git";
--    changelog = "https://github.com/jhillyerd/plugin-git/releases/tag/v${version}";
+-    description = "Formats plugin for Nushell";
+-    mainProgram = "nu_plugin_formats";
+-    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_formats";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [
--      GaetanLepage
--      unsolvedcypher
+-      viraptor
 -    ];
 -  };
--}
-diff --git a/pkgs/shells/fish/plugins/plugin-sudope.nix b/pkgs/shells/fish/plugins/plugin-sudope.nix
+-})
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
 deleted file mode 100644
-index 58907dc9c2af..000000000000
---- a/pkgs/shells/fish/plugins/plugin-sudope.nix
+index 761c6d1c1fb2..000000000000
+--- a/pkgs/shells/nushell/plugins/gstat.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
+@@ -1,34 +0,0 @@
 -{
+-  stdenv,
 -  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--  unstableGitUpdater,
--}:
--buildFishPlugin {
--  pname = "plugin-sudope";
--  version = "0-unstable-2025-09-16";
--
--  src = fetchFromGitHub {
--    owner = "oh-my-fish";
--    repo = "plugin-sudope";
--    rev = "4ad91e49329811939c3a09221a95e620c3964b17";
--    hash = "sha256-OsgThGY/tGF/XBQFyXTY9qYf50B01wEH93lqWEAxZPY=";
--  };
--
--  passthru.updateScript = unstableGitUpdater { };
--
--  meta = {
--    description = "Fish plugin to quickly put 'sudo' in your command";
--    homepage = "https://github.com/oh-my-fish/plugin-sudope";
--    license = lib.licenses.isc;
--    maintainers = with lib.maintainers; [ anomalocaris ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/puffer.nix b/pkgs/shells/fish/plugins/puffer.nix
-deleted file mode 100644
-index 107191ca52e6..000000000000
---- a/pkgs/shells/fish/plugins/puffer.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
+-  rustPlatform,
+-  openssl,
+-  nushell,
+-  pkg-config,
+-  nix-update-script,
 -}:
 -
--buildFishPlugin rec {
--  pname = "puffer";
--  version = "1.0.0";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_gstat";
+-  inherit (nushell) version src cargoHash;
 -
--  src = fetchFromGitHub {
--    owner = "nickeb96";
--    repo = "puffer-fish";
--    rev = "v${version}";
--    hash = "sha256-2niYj0NLfmVIQguuGTA7RrPIcorJEPkxhH6Dhcy+6Bk=";
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-  buildInputs = [ openssl ];
+-
+-  buildAndTestSubdir = "crates/nu_plugin_gstat";
+-
+-  passthru.updateScript = nix-update-script {
+-    # Skip the version check and only check the hash because we inherit version from nushell.
+-    extraArgs = [ "--version=skip" ];
 -  };
 -
 -  meta = {
--    description = "Text Expansions for Fish";
--    homepage = "https://github.com/nickeb96/puffer-fish";
+-    description = "Git status plugin for Nushell";
+-    mainProgram = "nu_plugin_gstat";
+-    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_gstat";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ quantenzitrone ];
+-    maintainers = with lib.maintainers; [
+-      mrkkrp
+-    ];
 -  };
--}
-diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
+-})
+diff --git a/pkgs/shells/nushell/plugins/hcl.nix b/pkgs/shells/nushell/plugins/hcl.nix
 deleted file mode 100644
-index e4ce0bba041c..000000000000
---- a/pkgs/shells/fish/plugins/pure.nix
+index 8576fe1cfb26..000000000000
+--- a/pkgs/shells/nushell/plugins/hcl.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  pkg-config,
+-  nix-update-script,
+-  fetchFromGitHub,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_hcl";
+-  version = "0.108.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Yethal";
+-    repo = "nu_plugin_hcl";
+-    tag = finalAttrs.version;
+-    hash = "sha256-WyZ8uSYWNzurqpE+BP0hKsknurP7Iyf5L8Y5DjVQZsA=";
+-  };
+-
+-  cargoHash = "sha256-2b/0B9W01gGuGc482DYQSbRR2LLZXQxUG2fYB5TklPQ=";
+-
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-
+-  # there are no tests
+-  doCheck = false;
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Nushell plugin for parsing Hashicorp Configuration Language files";
+-    mainProgram = "nu_plugin_hcl";
+-    homepage = "https://github.com/Yethal/nu_plugin_hcl";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ yethal ];
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/highlight.nix b/pkgs/shells/nushell/plugins/highlight.nix
+deleted file mode 100644
+index 2c119c71a676..000000000000
+--- a/pkgs/shells/nushell/plugins/highlight.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  pkg-config,
+-  nix-update-script,
+-  fetchFromGitHub,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_highlight";
+-  version = "1.4.10+0.108.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "cptpiepmatz";
+-    repo = "nu-plugin-highlight";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ynvLvGMxFiYOYGPDdlv1509lWU5DpfBK9Mwa9gLeHsI=";
+-    fetchSubmodules = true;
+-  };
+-
+-  cargoHash = "sha256-Xq7ctnzcrSPzo3M3p3Vxtj0U0U9Miw+2VuyYs6P3GlQ=";
+-
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-
+-  # there are no tests
+-  doCheck = false;
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "`nushell` plugin for syntax highlighting";
+-    mainProgram = "nu_plugin_highlight";
+-    homepage = "https://github.com/cptpiepmatz/nu-plugin-highlight";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ mgttlinger ];
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/net.nix b/pkgs/shells/nushell/plugins/net.nix
+deleted file mode 100644
+index 6e8314d80937..000000000000
+--- a/pkgs/shells/nushell/plugins/net.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_net";
+-  version = "1.10.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "fennewald";
+-    repo = "nu_plugin_net";
+-    tag = finalAttrs.version;
+-    hash = "sha256-HiNydU40FprxVmRRZtnXom2kFYI04mbeuGTq8+BMh7o=";
+-  };
+-
+-  cargoHash = "sha256-tq0XqY2B7tC2ep8vH6T3nkAqxqhniqzYnhbkfB3SbHU=";
+-
+-  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-
+-  # there are no tests
+-  doCheck = false;
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Nushell plugin to list system network interfaces";
+-    homepage = "https://github.com/fennewald/nu_plugin_net";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ happysalada ];
+-    mainProgram = "nu_plugin_net";
+-    # "Plugin `net` is compiled for nushell version 0.104.0, which is not
+-    # compatible with version 0.105.1"
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/polars.nix b/pkgs/shells/nushell/plugins/polars.nix
+deleted file mode 100644
+index bfd1aeba1821..000000000000
+--- a/pkgs/shells/nushell/plugins/polars.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  openssl,
+-  nushell,
+-  pkg-config,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_polars";
+-  inherit (nushell) version src cargoHash;
+-
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-  buildInputs = [ openssl ];
+-
+-  buildAndTestSubdir = "crates/nu_plugin_polars";
+-
+-  checkFlags = [
+-    "--skip=dataframe::command::core::to_repr::test::test_examples"
+-  ];
+-
+-  passthru.updateScript = nix-update-script {
+-    # Skip the version check and only check the hash because we inherit version from nushell.
+-    extraArgs = [ "--version=skip" ];
+-  };
+-
+-  meta = {
+-    description = "Nushell dataframe plugin commands based on polars";
+-    mainProgram = "nu_plugin_polars";
+-    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_polars";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ joaquintrinanes ];
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+deleted file mode 100644
+index d9362abb8583..000000000000
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  nushell,
+-  nix-update-script,
+-  pkg-config,
+-  openssl,
+-  curl,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_query";
+-  inherit (nushell) version src cargoHash;
+-
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-  buildInputs = [
+-    openssl
+-    curl
+-  ];
+-
+-  buildAndTestSubdir = "crates/nu_plugin_query";
+-
+-  passthru.updateScript = nix-update-script {
+-    # Skip the version check and only check the hash because we inherit version from nushell.
+-    extraArgs = [ "--version=skip" ];
+-  };
+-
+-  meta = {
+-    description = "Nushell plugin to query JSON, XML, and various web data";
+-    mainProgram = "nu_plugin_query";
+-    homepage = "https://github.com/nushell/nushell/tree/${finalAttrs.version}/crates/nu_plugin_query";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      happysalada
+-    ];
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/semver.nix b/pkgs/shells/nushell/plugins/semver.nix
+deleted file mode 100644
+index 131106f8c63b..000000000000
+--- a/pkgs/shells/nushell/plugins/semver.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_semver";
+-  version = "0.11.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "abusch";
+-    repo = "nu_plugin_semver";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ui9zyE5g4LiU2+Csv4p0D61fmPXaDMhnpQ34ggEg3eA=";
+-  };
+-
+-  cargoHash = "sha256-5W0GbKz18rQ+3TjNanzV4H4LE/7TLZ+8/FbGHffE2RY=";
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Nushell plugin to work with semver versions";
+-    homepage = "https://github.com/abusch/nu_plugin_semver";
+-    changelog = "https://github.com/abusch/nu_plugin_semver/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ koffydrop ];
+-    mainProgram = "nu_plugin_semver";
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/skim.nix b/pkgs/shells/nushell/plugins/skim.nix
+deleted file mode 100644
+index 80060c2ea7a4..000000000000
+--- a/pkgs/shells/nushell/plugins/skim.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  rustPlatform,
+-  nix-update-script,
+-  fetchFromGitHub,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_skim";
+-  version = "0.20.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "idanarye";
+-    repo = "nu_plugin_skim";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-2CqgtV2DnBd8HqnRdZRiT14aw+meaX4A3ndTGvbsMfo=";
+-  };
+-
+-  cargoHash = "sha256-3Kua+gZl4Ff6jfSNyEVDbPVH4YfGXhwtuEjcUADecQE=";
+-
+-  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Nushell plugin that adds integrates the skim fuzzy finder";
+-    mainProgram = "nu_plugin_skim";
+-    homepage = "https://github.com/idanarye/nu_plugin_skim";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ aftix ];
+-  };
+-})
+diff --git a/pkgs/shells/nushell/plugins/units.nix b/pkgs/shells/nushell/plugins/units.nix
+deleted file mode 100644
+index 021ebe374490..000000000000
+--- a/pkgs/shells/nushell/plugins/units.nix
 +++ /dev/null
 @@ -1,35 +0,0 @@
 -{
+-  stdenv,
 -  lib,
--  buildFishPlugin,
+-  rustPlatform,
+-  pkg-config,
+-  nix-update-script,
 -  fetchFromGitHub,
--  git,
--  fishtape_3,
 -}:
 -
--buildFishPlugin rec {
--  pname = "pure";
--  version = "4.12.0";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "nu_plugin_units";
+-  version = "0.1.7";
 -
 -  src = fetchFromGitHub {
--    owner = "pure-fish";
--    repo = "pure";
--    rev = "v${version}";
--    hash = "sha256-QG/saZReqpYiSXTG+nPmkJ5ETAAdo0mVrUqyepu7Pvs=";
+-    owner = "JosephTLyons";
+-    repo = "nu_plugin_units";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-4donh0UlBbaEwgDxUECKTPWGLuAc9KUmrRty2Ob7ZMA=";
 -  };
 -
--  nativeCheckInputs = [ git ];
--  checkPlugins = [ fishtape_3 ];
--  checkPhase = ''
--    rm tests/pure_tools_installer.test.fish
--    rm tests/_pure_uninstall.test.fish
+-  cargoHash = "sha256-MjalDrjJTAHay9zcPhA8br2tOkkIzE4etL+yF5MKetY=";
 -
--    fishtape tests/*.test.fish
--  '';
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+-
+-  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "Pretty, minimal and fast Fish prompt, ported from zsh";
--    homepage = "https://github.com/pure-fish/pure";
+-    description = "Nushell plugin for easily converting between common units";
+-    mainProgram = "nu_plugin_units";
+-    homepage = "https://github.com/JosephTLyons/nu_plugin_units";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ euxane ];
+-    maintainers = with lib.maintainers; [ mgttlinger ];
+-    broken = true;
 -  };
--}
-diff --git a/pkgs/shells/fish/plugins/sdkman-for-fish.nix b/pkgs/shells/fish/plugins/sdkman-for-fish.nix
-deleted file mode 100644
-index 826215e0ed03..000000000000
---- a/pkgs/shells/fish/plugins/sdkman-for-fish.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "sdkman-for-fish";
--  version = "2.1.0";
--
--  src = fetchFromGitHub {
--    owner = "reitzig";
--    repo = "sdkman-for-fish";
--    rev = "v${version}";
--    hash = "sha256-7cgyR3hQ30Jv+9lJS5qaBvSaI/0YVT8xPXlUhDBTdFc=";
--  };
--
--  meta = {
--    description = "Adds support for SDKMAN! to fish";
--    homepage = "https://github.com/reitzig/sdkman-for-fish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ giorgiga ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/spark.nix b/pkgs/shells/fish/plugins/spark.nix
-deleted file mode 100644
-index 818536596f3f..000000000000
---- a/pkgs/shells/fish/plugins/spark.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--let
--  self = buildFishPlugin {
--    pname = "spark";
--    version = "1.2.0";
--
--    src = fetchFromGitHub {
--      owner = "jorgebucaran";
--      repo = "spark.fish";
--      tag = self.version;
--      hash = "sha256-AIFj7lz+QnqXGMBCfLucVwoBR3dcT0sLNPrQxA5qTuU=";
--    };
--
--    meta = {
--      description = "Sparklines for Fish";
--      homepage = "https://github.com/jorgebucaran/spark.fish";
--      license = lib.licenses.mit;
--      maintainers = with lib.maintainers; [ theobori ];
--    };
--  };
--in
--self
-diff --git a/pkgs/shells/fish/plugins/sponge.nix b/pkgs/shells/fish/plugins/sponge.nix
-deleted file mode 100644
-index ad6a9b088b58..000000000000
---- a/pkgs/shells/fish/plugins/sponge.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "sponge";
--  version = "1.1.0";
--
--  src = fetchFromGitHub {
--    owner = "meaningful-ooo";
--    repo = "sponge";
--    rev = version;
--    sha256 = "sha256-MdcZUDRtNJdiyo2l9o5ma7nAX84xEJbGFhAVhK+Zm1w=";
--  };
--
--  meta = {
--    description = "Keeps your fish shell history clean from typos, incorrectly used commands and everything you don't want to store due to privacy reasons";
--    homepage = "https://github.com/meaningful-ooo/sponge";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ quantenzitrone ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/tide.nix b/pkgs/shells/fish/plugins/tide.nix
-deleted file mode 100644
-index e53f0cdaf3de..000000000000
---- a/pkgs/shells/fish/plugins/tide.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--# Due to a quirk in tide breaking wrapFish, we need to add additional commands in the config.fish
--# Refer to the following comment to get you setup: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1320893716
--buildFishPlugin rec {
--  pname = "tide";
--  version = "6.2.0";
--
--  src = fetchFromGitHub {
--    owner = "IlanCosman";
--    repo = "tide";
--    rev = "v${version}";
--    hash = "sha256-1ApDjBUZ1o5UyfQijv9a3uQJ/ZuQFfpNmHiDWzoHyuw=";
--  };
--
--  #buildFishplugin will only move the .fish files, but tide has a tide configure function
--  postInstall = ''
--    cp -R functions/tide $out/share/fish/vendor_functions.d/
--  '';
--
--  meta = {
--    description = "Ultimate Fish prompt";
--    homepage = "https://github.com/IlanCosman/tide";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.jocelynthode ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/transient-fish.nix b/pkgs/shells/fish/plugins/transient-fish.nix
-deleted file mode 100644
-index e075197c2a7f..000000000000
---- a/pkgs/shells/fish/plugins/transient-fish.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin {
--  pname = "transient-fish";
--  version = "0-unstable-2024-03-10";
--
--  src = fetchFromGitHub {
--    owner = "zzhaolei";
--    repo = "transient.fish";
--    rev = "be0093f1799462a93953e69896496dee4d063fd6";
--    hash = "sha256-rEkCimnkxcydKRI2y4DxEM7FD7F2/cGTZJN2Edq/Acc=";
--  };
--
--  meta = {
--    description = "Fish plugin to enable a transient prompt";
--    homepage = "https://github.com/zzhaolei/transient.fish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ iynaix ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/wakatime-fish.nix b/pkgs/shells/fish/plugins/wakatime-fish.nix
-deleted file mode 100644
-index 53e5a0683b46..000000000000
---- a/pkgs/shells/fish/plugins/wakatime-fish.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  wakatime-cli,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--
--buildFishPlugin rec {
--  pname = "wakatime-fish";
--  version = "0.0.6";
--
--  src = fetchFromGitHub {
--    owner = "ik11235";
--    repo = "wakatime.fish";
--    rev = "v${version}";
--    hash = "sha256-Hsr69n4fCvPc64NztgaBZQuR0znkzlL8Uotw9Jf2S1o=";
--  };
--
--  preFixup = ''
--    substituteInPlace $out/share/fish/vendor_conf.d/wakatime.fish \
--      --replace-fail "if type -p wakatime" "if type -p ${lib.getExe wakatime-cli}" \
--      --replace-fail "(type -p wakatime)" "${lib.getExe wakatime-cli}"
--  '';
--
--  meta = {
--    description = "Fish plugin for wakatime";
--    homepage = "https://github.com/ik11235/wakatime.fish";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ocfox ];
--  };
--}
-diff --git a/pkgs/shells/fish/plugins/z.nix b/pkgs/shells/fish/plugins/z.nix
-deleted file mode 100644
-index e613a746cc14..000000000000
---- a/pkgs/shells/fish/plugins/z.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  buildFishPlugin,
--  fetchFromGitHub,
--}:
--buildFishPlugin rec {
--  pname = "z";
--  version = "0-unstable-2022-04-08";
--
--  src = fetchFromGitHub {
--    owner = "jethrokuan";
--    repo = pname;
--    rev = "85f863f20f24faf675827fb00f3a4e15c7838d76";
--    sha256 = "sha256-+FUBM7CodtZrYKqU542fQD+ZDGrd2438trKM0tIESs0=";
--  };
--
--  meta = {
--    description = "Pure-fish z directory jumping";
--    homepage = "https://github.com/jethrokuan/z";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ Scrumplex ];
--  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 40a578061d6f..5f9b94ddd5e1 100644
+index 5f9b94ddd5e1..aa05b0b6f651 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4033,8 +4033,6 @@ with pkgs;
+@@ -9459,11 +9459,6 @@ with pkgs;
  
-   wrapFish = callPackage ../shells/fish/wrapper.nix { };
+   nushell = callPackage ../shells/nushell { };
  
--  fishPlugins = recurseIntoAttrs (callPackage ../shells/fish/plugins { });
+-  nushellPlugins = recurseIntoAttrs (
+-    callPackage ../shells/nushell/plugins {
+-    }
+-  );
 -
-   powerline = with python3Packages; toPythonApplication powerline;
- 
-   ### DEVELOPMENT / COMPILERS
+   net-tools =
+     # some platforms refer back to this from unixtools, so this is needed to
+     # break the cycle
