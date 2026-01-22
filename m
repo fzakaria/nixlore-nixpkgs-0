@@ -1,50 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/87] ocamlPackages.gluon: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:15 +0000
-Message-ID: <482714.patch.42d17b3d4a24@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/87] ocamlPackages.gluten: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:16 +0000
+Message-ID: <482714.patch.de251f7db997@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/42d17b3d4a2474f36251cc78c421dbaa7ec6dacc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/de251f7db9974946262f37863447da02dbebffbf
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gluon/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/gluten/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gluon/default.nix b/pkgs/development/ocaml-modules/gluon/default.nix
-index 9bc4408c28ab..49daf0af5034 100644
---- a/pkgs/development/ocaml-modules/gluon/default.nix
-+++ b/pkgs/development/ocaml-modules/gluon/default.nix
-@@ -10,14 +10,14 @@
-   uri,
+diff --git a/pkgs/development/ocaml-modules/gluten/default.nix b/pkgs/development/ocaml-modules/gluten/default.nix
+index 689c7a05f659..17f5e2d12c5f 100644
+--- a/pkgs/development/ocaml-modules/gluten/default.nix
++++ b/pkgs/development/ocaml-modules/gluten/default.nix
+@@ -6,12 +6,12 @@
+   lib,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "gluon";
-   version = "0.0.9";
- 
-   minimalOCamlVersion = "5.1";
+   pname = "gluten";
+   version = "0.5.2";
  
    src = fetchurl {
--    url = "https://github.com/riot-ml/gluon/releases/download/${version}/gluon-${version}.tbz";
-+    url = "https://github.com/riot-ml/gluon/releases/download/${finalAttrs.version}/gluon-${finalAttrs.version}.tbz";
-     hash = "sha256-YWJCPokY1A7TGqCGoxJl14oKDVeMNybEEB7KiK92WSo=";
+-    url = "https://github.com/anmonteiro/gluten/releases/download/${version}/gluten-${version}.tbz";
++    url = "https://github.com/anmonteiro/gluten/releases/download/${finalAttrs.version}/gluten-${finalAttrs.version}.tbz";
+     hash = "sha256-se7Yn59ggLtL0onMjSUsa88B8D05Vybmb6YGcgfnAV8=";
    };
  
-@@ -40,8 +40,8 @@ buildDunePackage rec {
-   meta = {
-     description = "Minimal, portable, and fast API on top of the operating-system's evented I/O API";
-     homepage = "https://github.com/riot-ml/gluon";
--    changelog = "https://github.com/riot-ml/gluon/blob/${version}/CHANGES.md";
-+    changelog = "https://github.com/riot-ml/gluon/blob/${finalAttrs.version}/CHANGES.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
+@@ -30,4 +30,4 @@ buildDunePackage rec {
+     homepage = "https://github.com/anmonteiro/gluten";
+     maintainers = with lib.maintainers; [ anmonteiro ];
    };
 -}
 +})
