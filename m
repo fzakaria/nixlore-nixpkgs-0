@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rekor-cli: 1.4.3 -> 1.5.0
-Date: Thu, 22 Jan 2026 08:26:30 +0000
-Message-ID: <482595.patch.27481d5ac7d3@nixpkgs.nixlore.dev>
-In-Reply-To: <482595@nixpkgs.nixlore.dev>
-References: <482595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rke2: clarify documentation
+Date: Thu, 22 Jan 2026 08:27:14 +0000
+Message-ID: <482596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482595/commits/27481d5ac7d37eec4d6ed7cbdf1b7a98998e1f0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482596
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rekor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Clarified alias updates on release channels as discussed in #481167, also added a missing step to the new minor version packaging process.
 
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index fd8f88104c56..3a69178e6b25 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -15,13 +15,13 @@ let
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "1.4.3";
-+      version = "1.5.0";
- 
-       src = fetchFromGitHub {
-         owner = "sigstore";
-         repo = "rekor";
-         rev = "v${version}";
--        hash = "sha256-EdEYjim3FDkc04uBYWFA8iPNJArHfjjioyUPCh7iwgw=";
-+        hash = "sha256-yOagWlUs5u9HebKxgtK8hPsm9kGxaR7hJpZdG9cOI54=";
-         # populate values that require us to use git. By doing this in postFetch we
-         # can delete .git afterwards and maintain better reproducibility of the src.
-         leaveDotGit = true;
-@@ -34,7 +34,7 @@ let
-         '';
-       };
- 
--      vendorHash = "sha256-kw6i9BzVTy6dJsIm8d4FPt7QeI+6AOqCfq3KhdQFuQ4=";
-+      vendorHash = "sha256-LHTq5Y0WvlyO48mVD1NxnKX7L7pdRY/xnsZCV5OR71U=";
- 
-       nativeBuildInputs = [ installShellFiles ];
- 
+cc @rorosen @zimbatm @stefan-bordei
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482596
+base-commit: 37104d4a94ff2987ecf4cb962895414726244d47
