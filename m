@@ -1,46 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/82] ocamlPackages.jwto: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:01 +0000
-Message-ID: <482737.patch.07d10aee7878@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/82] ocamlPackages.kafka: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:02 +0000
+Message-ID: <482737.patch.c273b87d0d23@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/07d10aee7878624ea6eb9198d5ca557e8797c7b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/c273b87d0d23cfefdc406d4b9e31543291242a02
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/jwto/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/kafka/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/jwto/default.nix b/pkgs/development/ocaml-modules/jwto/default.nix
-index 6c73b06213ac..5645ff5e8369 100644
---- a/pkgs/development/ocaml-modules/jwto/default.nix
-+++ b/pkgs/development/ocaml-modules/jwto/default.nix
-@@ -12,7 +12,7 @@
-   ppx_deriving,
+diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
+index eb39fcba38e4..d855161cd59e 100644
+--- a/pkgs/development/ocaml-modules/kafka/default.nix
++++ b/pkgs/development/ocaml-modules/kafka/default.nix
+@@ -7,12 +7,12 @@
+   zlib,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "jwto";
-   version = "0.4.0";
+   pname = "kafka";
+   version = "0.5";
  
-@@ -23,7 +23,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "sporto";
-     repo = "jwto";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-TOWwNyrOqboCm8Y4mM6GgtmxGO3NmyDdAX7m8CifA7Y=";
+   src = fetchurl {
+-    url = "https://github.com/didier-wenzek/ocaml-kafka/releases/download/${version}/kafka-${version}.tbz";
++    url = "https://github.com/didier-wenzek/ocaml-kafka/releases/download/${finalAttrs.version}/kafka-${finalAttrs.version}.tbz";
+     sha256 = "0m9212yap0a00hd0f61i4y4fna3141p77qj3mm7jl1h4q60jdhvy";
    };
  
-@@ -51,4 +51,4 @@ buildDunePackage rec {
-       jtcoolen
-     ];
+@@ -28,4 +28,4 @@ buildDunePackage rec {
+     maintainers = [ lib.maintainers.vbgl ];
+     broken = lib.versionAtLeast ocaml.version "5.0";
    };
 -}
 +})
