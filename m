@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker-build: 0.7.3 -> 0.7.4
-Date: Thu, 22 Jan 2026 01:04:21 +0000
-Message-ID: <482466.merged.1769043861@nixpkgs.nixlore.dev>
-In-Reply-To: <482466@nixpkgs.nixlore.dev>
-References: <482466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby: ruby_3_3 -> ruby_3_4
+Date: Thu, 22 Jan 2026 01:04:48 +0000
+Message-ID: <482222.c3781939557@nixpkgs.nixlore.dev>
+In-Reply-To: <482222@nixpkgs.nixlore.dev>
+References: <482222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482466
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482222#issuecomment-3781939557
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 307e2d1600bd1d85e865e840b3103499ed064825.
+> What sort of review would you like, @kirillrdy?
+
+what things I should test? i've build most of popular ruby projects i am aware of , discouse, gitlab, redmine, vagrant
+
+what else ?
