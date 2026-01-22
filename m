@@ -1,15 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.56.0 -> 1.60.0
-Date: Thu, 22 Jan 2026 20:53:45 +0000
-Message-ID: <482744.merged.1769115225@nixpkgs.nixlore.dev>
-In-Reply-To: <482744@nixpkgs.nixlore.dev>
-References: <482744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: 7772 -> 7815
+Date: Thu, 22 Jan 2026 20:54:40 +0000
+Message-ID: <482721.c3786645013@nixpkgs.nixlore.dev>
+In-Reply-To: <482721@nixpkgs.nixlore.dev>
+References: <482721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482744
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482721#issuecomment-3786645013
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 427b846eb1b0e5158feb5a17607d32f134a21ae4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482721`
+Commit: `712e45901a68188259b7f5923776e66d50a39d5a`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- ramalama
+- ramalama.dist
+
+  :white_check_mark: 4 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- tabby
