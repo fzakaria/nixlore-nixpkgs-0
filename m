@@ -1,27 +1,35 @@
-From: "aster-void" <aster-void@users.noreply.github.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use native distribution
-Date: Thu, 22 Jan 2026 10:13:28 +0000
-Message-ID: <482591.rc2716219649@nixpkgs.nixlore.dev>
-In-Reply-To: <482591.rc2716153046@nixpkgs.nixlore.dev>
-References: <482591@nixpkgs.nixlore.dev> <482591.rc2716153046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sabnzbd: create intermediate tmpfile for config merge
+Date: Thu, 22 Jan 2026 10:23:58 +0000
+Message-ID: <482639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482591#discussion_r2716219649
-X-GitHub-Login: aster-void
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482639
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -5,54 +5,58 @@
-> [...]
-> -  # `claude-code` tries to auto-update by default, this disables that functionality.
-> -  # https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#environment-variables
-> -  # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
->    postInstall = ''
->      wrapProgram $out/bin/claude \
->        --set DISABLE_AUTOUPDATER 1 \
-> -      --unset DEV \
-> +      --unset DEV
+The current script for merging declaractive config, secrets, and UI-set preferences for sabnzbd deletes UI-set preferences. Thix fix renders to an intermediate file before overwriting the config file.
 
-The original issue seems to be closed as not planned https://github.com/anthropics/claude-code/issues/2059, but it did not reproduce so I think it's no more necessary here.
+Fixes a bug mentioned in  #416165 and #482562 
+
+
+## Things done
+
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482639
+base-commit: d08f00a9303f497eeaf1dca1f47089cf05c2169b
