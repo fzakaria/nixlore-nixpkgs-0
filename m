@@ -1,17 +1,16 @@
-From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 143.0.3650.139 -> 144.0.3719.82
-Date: Thu, 22 Jan 2026 07:49:21 +0000
-Message-ID: <482505.r3691066714@nixpkgs.nixlore.dev>
-In-Reply-To: <482505@nixpkgs.nixlore.dev>
-References: <482505@nixpkgs.nixlore.dev>
+Subject: Re: directory structure for package sets
+Date: Thu, 22 Jan 2026 07:56:59 +0000
+Message-ID: <482537.c3783039980@nixpkgs.nixlore.dev>
+In-Reply-To: <482537@nixpkgs.nixlore.dev>
+References: <482537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482505#pullrequestreview-3691066714
-X-GitHub-Login: sith-lord-vader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482537#issuecomment-3783039980
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sith-lord-vader <sith-lord-vader@users.noreply.github.com>
+I was about to write one, but i don't think we can do that with versioned package sets like `python3*Packages`.
+Each package set can implement their own by-name like calling structure like I did for `fishPackages` and `nushellPackages` in #482543.
