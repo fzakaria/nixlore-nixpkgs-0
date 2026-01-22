@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: allow deploying closures
-Date: Thu, 22 Jan 2026 10:16:00 +0000
-Message-ID: <482430.closed.1769076960@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 10:16:02 +0000
+Message-ID: <482430.reopened.1769076962@nixpkgs.nixlore.dev>
 In-Reply-To: <482430@nixpkgs.nixlore.dev>
 References: <482430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
