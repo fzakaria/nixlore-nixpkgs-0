@@ -1,43 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] ocamlPackages.ocamlgraph: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:54 +0000
-Message-ID: <482768.patch.6b6326ba26e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] ocamlPackages.ocamline: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:55 +0000
+Message-ID: <482768.patch.c32072bf1969@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/6b6326ba26e8d342418d329f5363e404a605e303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/c32072bf19698555f86c78fb62f0333838f3f01d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocamlgraph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/ocamline/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-index 05be14040291..83227f590ea7 100644
---- a/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-@@ -4,12 +4,12 @@
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/ocamline/default.nix b/pkgs/development/ocaml-modules/ocamline/default.nix
+index aaec4a22276c..7f5e1dd9197c 100644
+--- a/pkgs/development/ocaml-modules/ocamline/default.nix
++++ b/pkgs/development/ocaml-modules/ocamline/default.nix
+@@ -5,13 +5,13 @@
+   lib,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ocamlgraph";
-   version = "2.2.0";
- 
-   src = fetchurl {
--    url = "https://github.com/backtracking/ocamlgraph/releases/download/${version}/ocamlgraph-${version}.tbz";
-+    url = "https://github.com/backtracking/ocamlgraph/releases/download/${finalAttrs.version}/ocamlgraph-${finalAttrs.version}.tbz";
-     hash = "sha256-sJViEIY8wk9IAgO6PC7wbfrlV5U2oFdENk595YgisjA=";
+   pname = "ocamline";
+   version = "1.2";
+   src = fetchFromGitHub {
+     owner = "chrisnevers";
+-    repo = pname;
+-    rev = version;
++    repo = "ocamline";
++    rev = finalAttrs.version;
+     sha256 = "Sljm/Bfr2Eo0d75tmJRuWUkkfHUYQ0g27+FzXBePnVg=";
    };
  
-@@ -21,4 +21,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21Only;
-     maintainers = [ ];
+@@ -23,4 +23,4 @@ buildDunePackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ mgttlinger ];
    };
 -}
 +})
