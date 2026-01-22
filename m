@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gitea: 1.25.2 -> 1.25.3
-Date: Thu, 22 Jan 2026 10:39:03 +0000
-Message-ID: <482642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: 1.25.2 -> 1.25.3
+Date: Thu, 22 Jan 2026 10:39:04 +0000
+Message-ID: <482642.patch.cc6c22d77fae@nixpkgs.nixlore.dev>
+In-Reply-To: <482642@nixpkgs.nixlore.dev>
+References: <482642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482642/commits/cc6c22d77fae2acad5526a0ad513f31aaa344325
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472161.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c0e23f3cfed9fe28485494e085d18d46e6db5f41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482642
-base-commit: cab852429863d64846b4204337f4988d1119222f
+ pkgs/by-name/gi/gitea/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
+index 516469f7e006..9fd3524c6633 100644
+--- a/pkgs/by-name/gi/gitea/package.nix
++++ b/pkgs/by-name/gi/gitea/package.nix
+@@ -48,13 +48,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "gitea";
+-  version = "1.25.2";
++  version = "1.25.3";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     tag = "v${gitea.version}";
+-    hash = "sha256-8U7zRZoiuB2+LLeOg2QpCuxWRNkndlp/VyH1OvnZujc=";
++    hash = "sha256-jCh4CuVS/WHpd1+NLfB3Sc2sonVcfedDZAgYTqcXZaU=";
+   };
+ 
+   proxyVendor = true;
