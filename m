@@ -1,24 +1,29 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: allow deploying closures
-Date: Thu, 22 Jan 2026 17:46:36 +0000
-Message-ID: <482430.c3785805811@nixpkgs.nixlore.dev>
-In-Reply-To: <482430@nixpkgs.nixlore.dev>
-References: <482430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.219.4 -> 0.220.3
+Date: Thu, 22 Jan 2026 18:11:04 +0000
+Message-ID: <482367.c3785938419@nixpkgs.nixlore.dev>
+In-Reply-To: <482367@nixpkgs.nixlore.dev>
+References: <482367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482430#issuecomment-3785805811
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482367#issuecomment-3785938419
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's still in `nixos-staging` only at time of writing. So I think the chance that anything relies on it is about 0 yet. 
+## `nixpkgs-review` result
 
-That being said, I think both `--system` and `--closure` are strictly worse than `store-path`. 
-`system` is already a heavily overloaded term. It would make it congruent with `nixos-install` but would have an entirely different meaning compared to `--system` on all of the "new style" cli commands.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`--closure` ~~does not seem to be a thing on `nixos-install` either~~ (edit: hadn't clicked the link, its just not in the man page) and IMO would be equally confusing, as `--flake`, `--file` and `--attr` are deploying closures.
+Command: `nixpkgs-review pr 482367`
+Commit: `960aac5c4b41bff58e25d7f3ac1e7ef992c37e95`
 
-Arguably, `--store-path` would be better, at least more intuitive name, for `nixos-install --system`. As an alias due to backwards compatibility. But that's a different discussion :)
+---
+### `x86_64-linux`
 
-EDIT: `prebuilt-closure` as in #464490 would at least be precise.
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
