@@ -1,132 +1,24 @@
-From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] installer: remove all deprecated sd-image
-Date: Thu, 22 Jan 2026 15:55:18 +0000
-Message-ID: <482728.patch.582dc4aab06d@nixpkgs.nixlore.dev>
-In-Reply-To: <482728@nixpkgs.nixlore.dev>
-References: <482728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] brave: 1.86.139 -> 1.86.142
+Date: Thu, 22 Jan 2026 15:55:30 +0000
+Message-ID: <482729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482728/commits/582dc4aab06d42cc2d2797d8280d5fec93ca345d
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since commit 68afbf9d6385("installer: add deprecation warning about
-sd-card file move"), it has been 5 years passed, and this should be
-sufficient before the final deletion.
+Bot-based backport to `release-25.11`, triggered by a label in #482514.
 
-Signed-off-by: Cryolitia PukNgae <Cryolitia@gmail.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../cd-dvd/sd-image-aarch64-new-kernel.nix         | 14 --------------
- .../modules/installer/cd-dvd/sd-image-aarch64.nix  | 14 --------------
- .../cd-dvd/sd-image-armv7l-multiplatform.nix       | 14 --------------
- .../installer/cd-dvd/sd-image-raspberrypi.nix      | 14 --------------
- nixos/modules/installer/cd-dvd/sd-image.nix        | 14 --------------
- 5 files changed, 70 deletions(-)
- delete mode 100644 nixos/modules/installer/cd-dvd/sd-image-aarch64-new-kernel.nix
- delete mode 100644 nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
- delete mode 100644 nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
- delete mode 100644 nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
- delete mode 100644 nixos/modules/installer/cd-dvd/sd-image.nix
-
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64-new-kernel.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64-new-kernel.nix
-deleted file mode 100644
-index 997423e45257..000000000000
---- a/nixos/modules/installer/cd-dvd/sd-image-aarch64-new-kernel.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ config, ... }:
--{
--  imports = [
--    ../sd-card/sd-image-aarch64-new-kernel-installer.nix
--  ];
--  config = {
--    warnings = [
--      ''
--        .../cd-dvd/sd-image-aarch64-new-kernel.nix is deprecated and will eventually be removed.
--        Please switch to .../sd-card/sd-image-aarch64-new-kernel-installer.nix, instead.
--      ''
--    ];
--  };
--}
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-deleted file mode 100644
-index e7afffb81a5a..000000000000
---- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ config, ... }:
--{
--  imports = [
--    ../sd-card/sd-image-aarch64-installer.nix
--  ];
--  config = {
--    warnings = [
--      ''
--        .../cd-dvd/sd-image-aarch64.nix is deprecated and will eventually be removed.
--        Please switch to .../sd-card/sd-image-aarch64-installer.nix, instead.
--      ''
--    ];
--  };
--}
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-deleted file mode 100644
-index c16b82256b4f..000000000000
---- a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ config, ... }:
--{
--  imports = [
--    ../sd-card/sd-image-armv7l-multiplatform-installer.nix
--  ];
--  config = {
--    warnings = [
--      ''
--        .../cd-dvd/sd-image-armv7l-multiplatform.nix is deprecated and will eventually be removed.
--        Please switch to .../sd-card/sd-image-armv7l-multiplatform-installer.nix, instead.
--      ''
--    ];
--  };
--}
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
-deleted file mode 100644
-index b870d3a8b24e..000000000000
---- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ config, ... }:
--{
--  imports = [
--    ../sd-card/sd-image-raspberrypi-installer.nix
--  ];
--  config = {
--    warnings = [
--      ''
--        .../cd-dvd/sd-image-raspberrypi.nix is deprecated and will eventually be removed.
--        Please switch to .../sd-card/sd-image-raspberrypi-installer.nix, instead.
--      ''
--    ];
--  };
--}
-diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
-deleted file mode 100644
-index 8f8efff4d41d..000000000000
---- a/nixos/modules/installer/cd-dvd/sd-image.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ config, ... }:
--{
--  imports = [
--    ../sd-card/sd-image.nix
--  ];
--  config = {
--    warnings = [
--      ''
--        .../cd-dvd/sd-image.nix is deprecated and will eventually be removed.
--        Please switch to .../sd-card/sd-image.nix, instead.
--      ''
--    ];
--  };
--}
+GitHub: https://github.com/NixOS/nixpkgs/pull/482729
+base-commit: 329f028b38f650076e692deb12dba4df1df9e69c
