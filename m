@@ -1,27 +1,70 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci: auto add '8.has: package (new)' and '8.has: package (update)' labels
-Date: Thu, 22 Jan 2026 00:10:08 +0000
-Message-ID: <482478.rc2714811696@nixpkgs.nixlore.dev>
-In-Reply-To: <482478@nixpkgs.nixlore.dev>
-References: <482478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.triton-bin: 3.5.1 -> 3.6.0; python3Packages.torch-bin: 2.9.1 -> 2.10.0
+Date: Thu, 22 Jan 2026 00:10:35 +0000
+Message-ID: <482451.c3781771851@nixpkgs.nixlore.dev>
+In-Reply-To: <482451@nixpkgs.nixlore.dev>
+References: <482451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478#discussion_r2714811696
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482451#issuecomment-3781771851
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-> @@ -99,16 +99,13 @@ runs:
-> [...]
-> -                await run('git', 'worktree', 'add', join('nixpkgs', path), sha, '--no-checkout')
-> -                await run('git', '-C', join('nixpkgs', path), 'sparse-checkout', 'disable')
-> -                await run('git', '-C', join('nixpkgs', path), 'checkout', '--progress')
-> -              })
-> -          )
-> +          // Create worktrees sequentially to avoid git lock conflicts.
-> +          // Parallel worktree creation can fail with "failed to read .git/worktrees/.../commondir".
-> +          for (const { sha, path } of commits.filter(({ path }) => Boolean(path))) {
+## `nixpkgs-review` result
 
-FYI: this will conflict with https://github.com/NixOS/nixpkgs/pull/482470 which proposes reverting the `.filter`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482451`
+Commit: `6d30df6b9fd035605fce14863f587ac30605290b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+- python313Packages.triton-bin
+- python313Packages.triton-bin.dist
+- python314Packages.torchaudio-bin
+- python314Packages.torchaudio-bin.dist
+- python314Packages.torchvision-bin
+- python314Packages.torchvision-bin.dist
+- python314Packages.triton-bin
+- python314Packages.triton-bin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+- python313Packages.triton-bin
+- python313Packages.triton-bin.dist
+- python314Packages.torchaudio-bin
+- python314Packages.torchaudio-bin.dist
+- python314Packages.torchvision-bin
+- python314Packages.torchvision-bin.dist
+- python314Packages.triton-bin
+- python314Packages.triton-bin.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.torchaudio-bin
+- python313Packages.torchaudio-bin.dist
+- python313Packages.torchvision-bin
+- python313Packages.torchvision-bin.dist
+- python314Packages.torchaudio-bin
+- python314Packages.torchaudio-bin.dist
+- python314Packages.torchvision-bin
+- python314Packages.torchvision-bin.dist
