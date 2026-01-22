@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.86.139 -> 1.86.142
-Date: Thu, 22 Jan 2026 15:55:32 +0000
-Message-ID: <482514.c3785180487@nixpkgs.nixlore.dev>
-In-Reply-To: <482514@nixpkgs.nixlore.dev>
-References: <482514@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Buffer_Overflow_Vulnerability_in_libcdio_v2.1.0_allows_an_a?= =?utf-8?q?ttacker_to_=E2=80=A6?=
+Date: Thu, 22 Jan 2026 15:58:42 +0000
+Message-ID: <482397.c3785196703@nixpkgs.nixlore.dev>
+In-Reply-To: <482397@nixpkgs.nixlore.dev>
+References: <482397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482514#issuecomment-3785180487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482397#issuecomment-3785196703
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482729
+The changelog seems fine, I think we can backport the whole update
