@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Thu, 22 Jan 2026 21:45:01 +0000
-Message-ID: <482512.c3786871833@nixpkgs.nixlore.dev>
-In-Reply-To: <482512@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2026-01-14 -> 2026-01-20
+Date: Thu, 22 Jan 2026 21:45:14 +0000
+Message-ID: <482553.r3694734459@nixpkgs.nixlore.dev>
+In-Reply-To: <482553@nixpkgs.nixlore.dev>
+References: <482553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#issuecomment-3786871833
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482553#pullrequestreview-3694734459
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the logic of the docker group warning
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
