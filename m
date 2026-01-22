@@ -1,46 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/81] ocamlPackages.dolog: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:32:19 +0000
-Message-ID: <482503.patch.0f696256d6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/81] ocamlPackages.domain-local-await: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:32:20 +0000
+Message-ID: <482503.patch.cbca6f9502a7@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/0f696256d6df0a5fd813d670081d60d6b938303b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/cbca6f9502a72c58524fd0759a67557e2dc00274
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/dolog/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../ocaml-modules/domain-local-await/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/dolog/default.nix b/pkgs/development/ocaml-modules/dolog/default.nix
-index c5c9323de4e0..827108243b46 100644
---- a/pkgs/development/ocaml-modules/dolog/default.nix
-+++ b/pkgs/development/ocaml-modules/dolog/default.nix
-@@ -4,14 +4,14 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/ocaml-modules/domain-local-await/default.nix b/pkgs/development/ocaml-modules/domain-local-await/default.nix
+index 96c52e5dbdc6..3aa70d81f44a 100644
+--- a/pkgs/development/ocaml-modules/domain-local-await/default.nix
++++ b/pkgs/development/ocaml-modules/domain-local-await/default.nix
+@@ -9,7 +9,7 @@
+   thread-table,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "dolog";
-   version = "6.0.0";
+   pname = "domain-local-await";
+   version = "1.0.1";
  
-   src = fetchFromGitHub {
-     owner = "UnixJunkie";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "dolog";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-g68260mcb4G4wX8y4T0MTaXsYnM9wn2d0V1VCdSFZjY=";
+@@ -21,7 +21,7 @@ buildDunePackage rec {
    };
  
-@@ -21,4 +21,4 @@ buildDunePackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ vbgl ];
+   src = fetchurl {
+-    url = "https://github.com/ocaml-multicore/${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    url = "https://github.com/ocaml-multicore/domain-local-await/releases/download/${finalAttrs.version}/domain-local-await-${finalAttrs.version}.tbz";
+     hash = "sha256-KVIRPFPLB+KwVLLchs5yk5Ex2rggfI8xOa2yPmTN+m8=";
+   };
+ 
+@@ -43,10 +43,10 @@ buildDunePackage rec {
+   ];
+ 
+   meta = {
+-    homepage = "https://github.com/ocaml-multicore/ocaml-${pname}";
+-    changelog = "https://github.com/ocaml-multicore/ocaml-${pname}/raw/v${version}/CHANGES.md";
++    homepage = "https://github.com/ocaml-multicore/ocaml-domain-local-await";
++    changelog = "https://github.com/ocaml-multicore/ocaml-domain-local-await/raw/v${finalAttrs.version}/CHANGES.md";
+     description = "Scheduler independent blocking mechanism";
+     license = with lib.licenses; [ isc ];
+     maintainers = with lib.maintainers; [ toastal ];
    };
 -}
 +})
