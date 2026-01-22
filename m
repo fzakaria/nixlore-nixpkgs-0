@@ -1,27 +1,15 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: fix missing libgomp dependency
-Date: Thu, 22 Jan 2026 19:23:06 +0000
-Message-ID: <482779.c3786269374@nixpkgs.nixlore.dev>
-In-Reply-To: <482779@nixpkgs.nixlore.dev>
-References: <482779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 9.14.7 -> 9.15.0
+Date: Thu, 22 Jan 2026 19:23:15 +0000
+Message-ID: <482710.merged.1769109795@nixpkgs.nixlore.dev>
+In-Reply-To: <482710@nixpkgs.nixlore.dev>
+References: <482710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482779#issuecomment-3786269374
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482710
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482779`
-Commit: `17a3c3b3b0acc034f997d0d0d748b58af12d71dd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.codediff-nvim
+Merged into master as 420e0c8c54daa3ec864715f46ae432e305e964b4.
