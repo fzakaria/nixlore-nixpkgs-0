@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] openxray: move to pkgs/by-name
-Date: Thu, 22 Jan 2026 07:33:48 +0000
-Message-ID: <482587.patch.eaf317aa64cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] pentobi: move to pkgs/by-name
+Date: Thu, 22 Jan 2026 07:33:49 +0000
+Message-ID: <482587.patch.a556751ebb99@nixpkgs.nixlore.dev>
 In-Reply-To: <482587@nixpkgs.nixlore.dev>
 References: <482587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/eaf317aa64cb2654d752d067d8d9e69354b8b4d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482587/commits/a556751ebb99011ab6ec786637aea5b18a8d27f4
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,241 +14,156 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/op/openxray/package.nix | 103 +++++++++++++++++++++++++++
- pkgs/games/openxray/default.nix      |  99 -------------------------
- pkgs/top-level/all-packages.nix      |   6 --
- 3 files changed, 103 insertions(+), 105 deletions(-)
- create mode 100644 pkgs/by-name/op/openxray/package.nix
- delete mode 100644 pkgs/games/openxray/default.nix
+ pkgs/by-name/pe/pentobi/package.nix | 57 +++++++++++++++++++++++++
+ pkgs/games/pentobi/default.nix      | 64 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 -
+ 3 files changed, 57 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/pe/pentobi/package.nix
+ delete mode 100644 pkgs/games/pentobi/default.nix
 
-diff --git a/pkgs/by-name/op/openxray/package.nix b/pkgs/by-name/op/openxray/package.nix
+diff --git a/pkgs/by-name/pe/pentobi/package.nix b/pkgs/by-name/pe/pentobi/package.nix
 new file mode 100644
-index 000000000000..2881f39126ca
+index 000000000000..816a3901cd7a
 --- /dev/null
-+++ b/pkgs/by-name/op/openxray/package.nix
-@@ -0,0 +1,103 @@
++++ b/pkgs/by-name/pe/pentobi/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
-+  gccStdenv,
++  qt5,
++  appstream,
 +  fetchFromGitHub,
-+  gitUpdater,
 +  cmake,
-+  glew,
-+  liblockfile,
-+  openal,
-+  libtheora,
-+  SDL2,
-+  lzo,
-+  libjpeg,
-+  libogg,
-+  pcre,
-+  makeWrapper,
++  librsvg,
++  itstool,
++  docbook_xsl,
 +}:
-+let
-+  # Builds with Clang, but hits an assertion failure unless GCC is used
-+  # https://github.com/OpenXRay/xray-16/issues/1224
-+  stdenv = gccStdenv;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "openxray";
-+  version = "2921-january-2025-rc1";
++
++qt5.mkDerivation rec {
++  version = "20.0";
++  pname = "pentobi";
 +
 +  src = fetchFromGitHub {
-+    owner = "OpenXRay";
-+    repo = "xray-16";
-+    tag = finalAttrs.version;
-+    fetchSubmodules = true;
-+    hash = "sha256-PYRC1t4gjT2d41ZZOZJF4u3vc0Pq7DpivEnnfbcSQYk=";
++    owner = "enz";
++    repo = "pentobi";
++    rev = "v${version}";
++    sha256 = "sha256-DQM3IJ0pRkX4OsrjZGROg50LfKb621UnpvtqSjxchz8=";
 +  };
-+
-+  # Don't force-override these please
-+  postPatch = ''
-+    substituteInPlace Externals/LuaJIT-proj/CMakeLists.txt \
-+      --replace-fail 'set(CMAKE_OSX_SYSROOT' '#set(CMAKE_OSX_SYSROOT' \
-+      --replace-fail 'set(ENV{SDKROOT}' '#set(ENV{SDKROOT}'
-+  '';
-+
-+  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    cmake
-+    makeWrapper
++    docbook_xsl
++    qt5.qttools
 +  ];
-+
 +  buildInputs = [
-+    glew
-+    liblockfile
-+    openal
-+    libtheora
-+    SDL2
-+    lzo
-+    libjpeg
-+    libogg
-+    pcre
++    appstream
++    qt5.qtbase
++    qt5.qtsvg
++    qt5.qtquickcontrols2
++    qt5.qtwebview
++    itstool
++    librsvg
 +  ];
 +
-+  cmakeFlags = [
-+    # Breaks on Darwin
-+    (lib.cmakeBool "USE_LTO" (!stdenv.hostPlatform.isDarwin))
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # This seemingly only gets set properly by CMake when using the XCode generator
-+    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" "${stdenv.hostPlatform.darwinMinVersion}")
-+  ];
-+
-+  # Crashes can happen, we'd like them to be reasonably debuggable
-+  cmakeBuildType = "RelWithDebInfo";
-+  dontStrip = true;
-+
-+  # Because we work around https://github.com/OpenXRay/xray-16/issues/1224 by using GCC,
-+  # we need a followup workaround for Darwin locale stuff when using GCC:
-+  # runtime error: locale::facet::_S_create_c_locale name not valid
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    wrapProgram $out/bin/xr_3da \
-+      --run 'export LC_ALL=C'
++  patchPhase = ''
++    substituteInPlace pentobi_thumbnailer/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
++    substituteInPlace pentobi/unix/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
++    substituteInPlace pentobi/docbook/CMakeLists.txt --replace "/html" "/share/xml/docbook-xsl/html"
 +  '';
 +
-+  # dlopens its own libraries, relies on rpath not having its prefix stripped
-+  dontPatchELF = true;
-+
-+  passthru.updateScript = gitUpdater { };
++  cmakeFlags = [
++    "-DCMAKE_VERBOSE_MAKEFILE=1"
++    "-DDOCBOOKXSL_DIR=${docbook_xsl}"
++    "-DMETAINFO_ITS=${appstream}/share/gettext/its/metainfo.its"
++  ];
 +
 +  meta = {
-+    mainProgram = "xr_3da";
-+    description = "Improved version of the X-Ray Engine, the game engine used in the world-famous S.T.A.L.K.E.R. game series by GSC Game World";
-+    homepage = "https://github.com/OpenXRay/xray-16/";
-+    license = lib.licenses.unfree // {
-+      url = "https://github.com/OpenXRay/xray-16/blob/${finalAttrs.version}/License.txt";
-+    };
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+    platforms = [
-+      "x86_64-linux"
-+      "i686-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
++    description = "Computer opponent for the board game Blokus";
++    homepage = "https://pentobi.sourceforge.io";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ ];
++    platforms = lib.platforms.linux;
 +  };
-+})
-diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
++}
+diff --git a/pkgs/games/pentobi/default.nix b/pkgs/games/pentobi/default.nix
 deleted file mode 100644
-index 51579c472311..000000000000
---- a/pkgs/games/openxray/default.nix
+index 657891db9af6..000000000000
+--- a/pkgs/games/pentobi/default.nix
 +++ /dev/null
-@@ -1,99 +0,0 @@
+@@ -1,64 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  mkDerivation,
+-  appstream,
 -  fetchFromGitHub,
--  gitUpdater,
 -  cmake,
--  glew,
--  liblockfile,
--  openal,
--  libtheora,
--  SDL2,
--  lzo,
--  libjpeg,
--  libogg,
--  pcre,
--  makeWrapper,
+-  gettext,
+-  libxslt,
+-  librsvg,
+-  itstool,
+-  qtbase,
+-  qtquickcontrols2,
+-  qtsvg,
+-  qttools,
+-  qtwebview,
+-  docbook_xsl,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "openxray";
--  version = "2921-january-2025-rc1";
+-mkDerivation rec {
+-  version = "20.0";
+-  pname = "pentobi";
 -
 -  src = fetchFromGitHub {
--    owner = "OpenXRay";
--    repo = "xray-16";
--    tag = finalAttrs.version;
--    fetchSubmodules = true;
--    hash = "sha256-PYRC1t4gjT2d41ZZOZJF4u3vc0Pq7DpivEnnfbcSQYk=";
+-    owner = "enz";
+-    repo = "pentobi";
+-    rev = "v${version}";
+-    sha256 = "sha256-DQM3IJ0pRkX4OsrjZGROg50LfKb621UnpvtqSjxchz8=";
 -  };
--
--  # Don't force-override these please
--  postPatch = ''
--    substituteInPlace Externals/LuaJIT-proj/CMakeLists.txt \
--      --replace-fail 'set(CMAKE_OSX_SYSROOT' '#set(CMAKE_OSX_SYSROOT' \
--      --replace-fail 'set(ENV{SDKROOT}' '#set(ENV{SDKROOT}'
--  '';
--
--  strictDeps = true;
 -
 -  nativeBuildInputs = [
 -    cmake
--    makeWrapper
+-    docbook_xsl
+-    qttools
 -  ];
--
 -  buildInputs = [
--    glew
--    liblockfile
--    openal
--    libtheora
--    SDL2
--    lzo
--    libjpeg
--    libogg
--    pcre
+-    appstream
+-    qtbase
+-    qtsvg
+-    qtquickcontrols2
+-    qtwebview
+-    itstool
+-    librsvg
 -  ];
 -
--  cmakeFlags = [
--    # Breaks on Darwin
--    (lib.cmakeBool "USE_LTO" (!stdenv.hostPlatform.isDarwin))
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # This seemingly only gets set properly by CMake when using the XCode generator
--    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" "${stdenv.hostPlatform.darwinMinVersion}")
--  ];
--
--  # Crashes can happen, we'd like them to be reasonably debuggable
--  cmakeBuildType = "RelWithDebInfo";
--  dontStrip = true;
--
--  # Because we work around https://github.com/OpenXRay/xray-16/issues/1224 by using GCC,
--  # we need a followup workaround for Darwin locale stuff when using GCC:
--  # runtime error: locale::facet::_S_create_c_locale name not valid
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    wrapProgram $out/bin/xr_3da \
--      --run 'export LC_ALL=C'
+-  patchPhase = ''
+-    substituteInPlace pentobi_thumbnailer/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
+-    substituteInPlace pentobi/unix/CMakeLists.txt --replace "/manpages" "/share/xml/docbook-xsl/manpages/"
+-    substituteInPlace pentobi/docbook/CMakeLists.txt --replace "/html" "/share/xml/docbook-xsl/html"
 -  '';
 -
--  # dlopens its own libraries, relies on rpath not having its prefix stripped
--  dontPatchELF = true;
--
--  passthru.updateScript = gitUpdater { };
+-  cmakeFlags = [
+-    "-DCMAKE_VERBOSE_MAKEFILE=1"
+-    "-DDOCBOOKXSL_DIR=${docbook_xsl}"
+-    "-DMETAINFO_ITS=${appstream}/share/gettext/its/metainfo.its"
+-  ];
 -
 -  meta = {
--    mainProgram = "xr_3da";
--    description = "Improved version of the X-Ray Engine, the game engine used in the world-famous S.T.A.L.K.E.R. game series by GSC Game World";
--    homepage = "https://github.com/OpenXRay/xray-16/";
--    license = lib.licenses.unfree // {
--      url = "https://github.com/OpenXRay/xray-16/blob/${finalAttrs.version}/License.txt";
--    };
--    maintainers = with lib.maintainers; [ OPNA2608 ];
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--      "aarch64-linux"
--      "x86_64-darwin"
--      "aarch64-darwin"
--    ];
+-    description = "Computer opponent for the board game Blokus";
+-    homepage = "https://pentobi.sourceforge.io";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93df76c8b22c..a9db1b475a7a 100644
+index a9db1b475a7a..4456a23934ab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12345,12 +12345,6 @@ with pkgs;
- 
-   openra = openraPackages.engines.release;
- 
--  openxray = callPackage ../games/openxray {
--    # Builds with Clang, but hits an assertion failure unless GCC is used
--    # https://github.com/OpenXRay/xray-16/issues/1224
--    stdenv = gccStdenv;
--  };
--
-   papermcServers = callPackages ../games/papermc { };
+@@ -12349,8 +12349,6 @@ with pkgs;
  
    papermc = papermcServers.papermc;
+ 
+-  pentobi = libsForQt5.callPackage ../games/pentobi { };
+-
+   pokerth = libsForQt5.callPackage ../games/pokerth {
+     protobuf = protobuf_21;
+   };
