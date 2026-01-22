@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netexec: 1.4.0 -> 1.5.0
-Date: Wed, 21 Jan 2026 23:20:28 +0000
-Message-ID: <474254.merged.1769037628@nixpkgs.nixlore.dev>
-In-Reply-To: <474254@nixpkgs.nixlore.dev>
-References: <474254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildVscode: init
+Date: Thu, 22 Jan 2026 13:44:17 +0000
+Message-ID: <474458.c3784496119@nixpkgs.nixlore.dev>
+In-Reply-To: <474458@nixpkgs.nixlore.dev>
+References: <474458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474254
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474458#issuecomment-3784496119
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d17f933f68b7c8d42214f2a89eb5f63274f6e210.
+> I seem unable to build the darwin package from an x86_64-linux system.
+
+as you can see it works in nixpkgs-github-action and locally for me
