@@ -1,15 +1,19 @@
-From: "jeffcshelton" <jeffcshelton@users.noreply.github.com>
+From: "BlaiZephyr" <BlaiZephyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lpips: init at 0.1.4
-Date: Thu, 22 Jan 2026 21:03:41 +0000
-Message-ID: <482751.closed.1769115821@nixpkgs.nixlore.dev>
-In-Reply-To: <482751@nixpkgs.nixlore.dev>
-References: <482751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: 10.7.0 -> 10.8.1
+Date: Thu, 22 Jan 2026 21:04:34 +0000
+Message-ID: <482669.r3694588449@nixpkgs.nixlore.dev>
+In-Reply-To: <482669@nixpkgs.nixlore.dev>
+References: <482669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482751
-X-GitHub-Login: jeffcshelton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482669#pullrequestreview-3694588449
+X-GitHub-Login: BlaiZephyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+beep boop, thanks :)
+
+Reviewed-by: BlaiZephyr <BlaiZephyr@users.noreply.github.com>
