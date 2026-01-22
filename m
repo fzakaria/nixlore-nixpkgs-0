@@ -1,27 +1,15 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugstalker: 0.3.1 -> 0.4.1
-Date: Thu, 22 Jan 2026 19:14:51 +0000
-Message-ID: <476348.c3786229627@nixpkgs.nixlore.dev>
-In-Reply-To: <476348@nixpkgs.nixlore.dev>
-References: <476348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kstars: 3.7.9 -> 3.8.0
+Date: Thu, 22 Jan 2026 20:46:54 +0000
+Message-ID: <476491.c3786618731@nixpkgs.nixlore.dev>
+In-Reply-To: <476491@nixpkgs.nixlore.dev>
+References: <476491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476348#issuecomment-3786229627
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476491#issuecomment-3786618731
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476348`
-Commit: `2e384ab387aaf4e24d3917acc592fcf7003c21ca`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bugstalker
+@NixOS/nixpkgs-merge-bot merge
