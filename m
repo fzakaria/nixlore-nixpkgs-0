@@ -1,38 +1,66 @@
-From: "Evy Garden" <evysgarden@protonmail.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] sdl3: fix zenity substitution
-Date: Thu, 22 Jan 2026 11:51:14 +0000
-Message-ID: <482654.patch.e0b8e52723ae@nixpkgs.nixlore.dev>
-In-Reply-To: <482654@nixpkgs.nixlore.dev>
-References: <482654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
+Date: Thu, 22 Jan 2026 11:52:15 +0000
+Message-ID: <482632.c3783988901@nixpkgs.nixlore.dev>
+In-Reply-To: <482632@nixpkgs.nixlore.dev>
+References: <482632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482654/commits/e0b8e52723ae015484e906599f17ea2675e61a71
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#issuecomment-3783988901
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 607380908ffd..17d94c3ab2ef 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -16,6 +16,7 @@
-   libpulseaudio,
-   libusb1,
-   libxkbcommon,
-+  libxtst,
-   libgbm,
-   libX11,
-   libxcb,
-@@ -25,7 +26,6 @@
-   libXfixes,
-   libXi,
-   libXrandr,
--  libxtst,
-   ninja,
-   nix-update-script,
-   nixosTests,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482632`
+Commit: `a1b38825bd151d278f73f15e80777b260847009d`
+
+---
+### `x86_64-linux`
+
+  :x: 12 packages failed to build:
+
+- lctime
+- lctime.dist
+- librelane
+- librelane.dist
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.kfactory
+- python313Packages.kfactory.dist
+- python313Packages.klayout
+- python313Packages.klayout.dist
+- python314Packages.klayout
+- python314Packages.klayout.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.klayout
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+running egg_info
+writing src/pymod/distutils_src/klayout.egg-info/PKG-INFO
+writing dependency_links to src/pymod/distutils_src/klayout.egg-info/dependency_links.txt
+writing top-level names to src/pymod/distutils_src/klayout.egg-info/top_level.txt
+reading manifest file &#x27;src/pymod/distutils_src/klayout.egg-info/SOURCES.txt&#x27;
+reading manifest template &#x27;MANIFEST.in&#x27;
+warning: no files found matching &#x27;*.cc&#x27; under directory &#x27;src/version&#x27;
+warning: no files found matching &#x27;*.cc&#x27; under directory &#x27;src/plugins/*/db_plugin&#x27;
+warning: no files found matching &#x27;*.h&#x27; under directory &#x27;src/plugins/*/db_plugin&#x27;
+warning: no files found matching &#x27;src/py.typed&#x27;
+adding license file &#x27;LICENSE&#x27;
+writing manifest file &#x27;src/pymod/distutils_src/klayout.egg-info/SOURCES.txt&#x27;
+
+ERROR Missing dependencies:
+	tomli</pre>
+
+Missing dependencies : tomli for the build
