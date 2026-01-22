@@ -1,181 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "aster-void" <aster-void@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cuda-bindings: init at 12.8.0
-Date: Thu, 22 Jan 2026 10:08:50 +0000
-Message-ID: <482638.patch.576465264515@nixpkgs.nixlore.dev>
-In-Reply-To: <482638@nixpkgs.nixlore.dev>
-References: <482638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: use native distribution
+Date: Thu, 22 Jan 2026 10:13:28 +0000
+Message-ID: <482591.rc2716219649@nixpkgs.nixlore.dev>
+In-Reply-To: <482591.rc2716153046@nixpkgs.nixlore.dev>
+References: <482591@nixpkgs.nixlore.dev> <482591.rc2716153046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482638/commits/5764652645158001733fbc9457a3804922240a05
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482591#discussion_r2716219649
+X-GitHub-Login: aster-void
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cuda-bindings/default.nix  | 142 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 144 insertions(+)
- create mode 100644 pkgs/development/python-modules/cuda-bindings/default.nix
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -5,54 +5,58 @@
+> [...]
+> -  # `claude-code` tries to auto-update by default, this disables that functionality.
+> -  # https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#environment-variables
+> -  # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
+>    postInstall = ''
+>      wrapProgram $out/bin/claude \
+>        --set DISABLE_AUTOUPDATER 1 \
+> -      --unset DEV \
+> +      --unset DEV
 
-diff --git a/pkgs/development/python-modules/cuda-bindings/default.nix b/pkgs/development/python-modules/cuda-bindings/default.nix
-new file mode 100644
-index 000000000000..288e4a2ffdc9
---- /dev/null
-+++ b/pkgs/development/python-modules/cuda-bindings/default.nix
-@@ -0,0 +1,142 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  cudaPackages,
-+  addDriverRunpath,
-+
-+  # build-system
-+  cython,
-+  setuptools,
-+  pyclibrary,
-+
-+  # env
-+  symlinkJoin,
-+
-+  # tests
-+  numpy,
-+  pytestCheckHook,
-+
-+  # passthru
-+  cuda-bindings,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "cuda-bindings";
-+  version = "12.8.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "cuda-python";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7e9w70KkC6Pcvyu6Cwt5Asrc3W9TgsjiGvArRTer6Oc=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/cuda_bindings";
-+
-+  postPatch =
-+    let
-+      libCudaPath =
-+        # Use cuda_compat to provide libcuda.so on pre-Thor Jetsons
-+        if (cudaPackages.cuda_compat.meta.available or false) then
-+          cudaPackages.cuda_compat
-+
-+        # Else, use the host CUDA driver library
-+        else
-+          addDriverRunpath.driverLink;
-+    in
-+    ''
-+      substituteInPlace cuda/bindings/_internal/nvjitlink_linux.pyx \
-+        --replace-fail \
-+          'so_name = "libnvJitLink.so"' \
-+          'so_name = "${lib.getLib cudaPackages.libnvjitlink}/lib/libnvJitLink.so"' \
-+        --replace-fail \
-+          "handle = dlopen('libcuda.so.1'" \
-+          "handle = dlopen('${libCudaPath}/lib/libcuda.so.1'"
-+
-+      substituteInPlace cuda/bindings/_bindings/cydriver.pyx.in \
-+        --replace-fail \
-+          "path = 'libcuda.so.1'" \
-+          "path = '${libCudaPath}/lib/libcuda.so.1'"
-+
-+      substituteInPlace cuda/bindings/_bindings/cynvrtc.pyx.in \
-+        --replace-fail \
-+          "dlfcn.dlopen('libnvrtc.so.12'" \
-+          "dlfcn.dlopen('${lib.getLib cudaPackages.cuda_nvrtc}/lib/libnvrtc.so.12'"
-+
-+      substituteInPlace cuda/bindings/_lib/cyruntime/cyruntime.pyx.in \
-+        --replace-fail \
-+          "dlfcn.dlopen('libcudart.so.12'" \
-+          "dlfcn.dlopen('${lib.getLib cudaPackages.cuda_cudart}/lib/libcudart.so.12'"
-+    '';
-+
-+  preBuild = ''
-+    export CUDA_PYTHON_PARALLEL_LEVEL=$NIX_BUILD_CORES
-+  '';
-+
-+  build-system = [
-+    cython
-+    pyclibrary
-+    setuptools
-+  ];
-+
-+  env = {
-+    CUDA_HOME = symlinkJoin {
-+      name = "cuda-redist";
-+      paths = with cudaPackages; [
-+        (lib.getInclude cuda_cudart) # cuda_runtime.h
-+        (lib.getInclude cuda_nvrtc) # nvrtc.h
-+        (lib.getInclude cuda_profiler_api) # cudaProfiler.h, cuda_profiler_api.h
-+      ];
-+    };
-+  };
-+
-+  buildInputs = [
-+    cudaPackages.cuda_nvcc # crt/host_defines.h
-+  ];
-+
-+  pythonImportsCheck = [
-+    "cuda"
-+    "cuda.cuda"
-+    "cuda.cudart"
-+    "cuda.nvrtc"
-+  ];
-+
-+  preCheck = ''
-+    rm -rf cuda
-+  '';
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+  ];
-+
-+  enabledTestPaths = [
-+    "tests/"
-+  ];
-+
-+  disabledTestPaths = [
-+    # The current driver shipped in NixOS (590.48.01) advertises CUDA 13.1, causing the following
-+    # error:
-+    # cuda.bindings._internal.utils.NotSupportedError: only CUDA 12 driver is supported
-+    #
-+    # Ideally, we should transition to cuda 13 across the whole nixpkgs tree.
-+    "tests/test_nvjitlink.py"
-+  ];
-+
-+  # Tests need access to a GPU
-+  doCheck = false;
-+  passthru.gpuCheck = cuda-bindings.overridePythonAttrs {
-+    requiredSystemFeatures = [ "cuda" ];
-+    doCheck = true;
-+  };
-+
-+  meta = {
-+    description = "CUDA Python: Performance meets Productivity";
-+    homepage = "https://github.com/NVIDIA/cuda-python/tree/main/cuda_bindings";
-+    changelog = "https://nvidia.github.io/cuda-python/${finalAttrs.version}/release/${finalAttrs.version}-notes.html";
-+    license = lib.licenses.unfreeRedistributable; # NVIDIA Proprietary Software
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c28f86bb197..49ff6d89277e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3338,6 +3338,8 @@ self: super: with self; {
- 
-   cucumber-tag-expressions = callPackage ../development/python-modules/cucumber-tag-expressions { };
- 
-+  cuda-bindings = callPackage ../development/python-modules/cuda-bindings { };
-+
-   cupy = callPackage ../development/python-modules/cupy {
-     cudaPackages =
-       # CuDNN 9 is not supported:
+The original issue seems to be closed as not planned https://github.com/anthropics/claude-code/issues/2059, but it did not reproduce so I think it's no more necessary here.
