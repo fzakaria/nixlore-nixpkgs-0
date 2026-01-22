@@ -1,36 +1,17 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itsycal: 0.15.8 -> 0.15.10
-Date: Thu, 22 Jan 2026 11:17:46 +0000
-Message-ID: <482647.patch.a07d18a2225a@nixpkgs.nixlore.dev>
-In-Reply-To: <482647@nixpkgs.nixlore.dev>
-References: <482647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
+Date: Thu, 22 Jan 2026 11:20:02 +0000
+Message-ID: <482633.c3783867508@nixpkgs.nixlore.dev>
+In-Reply-To: <482633@nixpkgs.nixlore.dev>
+References: <482633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482647/commits/a07d18a2225a7780d5a7522d2bdeb09f9e3114e6
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#issuecomment-3783867508
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itsycal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is a major release. How much breakage in consumers do you expect? As in, should we backport or not?
 
-diff --git a/pkgs/by-name/it/itsycal/package.nix b/pkgs/by-name/it/itsycal/package.nix
-index a2473445bedf..2f6941f9d4d5 100644
---- a/pkgs/by-name/it/itsycal/package.nix
-+++ b/pkgs/by-name/it/itsycal/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "itsycal";
--  version = "0.15.8";
-+  version = "0.15.10";
- 
-   src = fetchzip {
-     url = "https://itsycal.s3.amazonaws.com/Itsycal-${finalAttrs.version}.zip";
--    hash = "sha256-zo77yCfIzb2ZmExJslQ64GPQqakXtiRmm0UYEgj+3eM=";
-+    hash = "sha256-6+E/4SbRIChJMc2VDMNYongsAWRtcFxtIj6lvTiexrU=";
-   };
- 
-   installPhase = ''
+from what I can see, this version only adds new functionality. I don't think it would break anything
