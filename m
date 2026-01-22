@@ -1,44 +1,41 @@
-From: "Stefan Visser" <stefan.visser@apm-ecampus.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tinycss2: 1.4.0 -> 1.5.1
-Date: Thu, 22 Jan 2026 08:30:44 +0000
-Message-ID: <482601.patch.29b651a5200c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pillow: 12.0.0 -> 12.1.0
+Date: Thu, 22 Jan 2026 08:30:45 +0000
+Message-ID: <482601.patch.ad255897fd63@nixpkgs.nixlore.dev>
 In-Reply-To: <482601@nixpkgs.nixlore.dev>
 References: <482601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482601/commits/29b651a5200ce48c76d877bd49abf316a4e52bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482601/commits/ad255897fd63dc92fb39424cb54b5f7b3f36c0d1
 X-GitHub-Login: DutchGerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/Kozea/tinycss2/releases/tag/v1.5.1
-Changelog: https://github.com/Kozea/tinycss2/compare/v1.4.0...v1.5.1
-
-(cherry picked from commit d1ce5aaadfd4539bcedaa8542d6ec202458ca686)
+https://pillow.readthedocs.io/en/stable/releasenotes/12.1.0.html
+(cherry picked from commit 63bf1339ff574ea1edc78995b818d827dbbe4e8f)
 ---
- pkgs/development/python-modules/tinycss2/default.nix | 4 ++--
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
-index 6a7129ad759e..cc249b85ffde 100644
---- a/pkgs/development/python-modules/tinycss2/default.nix
-+++ b/pkgs/development/python-modules/tinycss2/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 3fc623ce4eb9..3b301afdc59b 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -44,14 +44,14 @@
  
  buildPythonPackage rec {
-   pname = "tinycss2";
--  version = "1.4.0";
-+  version = "1.5.1";
+   pname = "pillow";
+-  version = "12.0.0";
++  version = "12.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     tag = "v${version}";
-     # for tests
-     fetchSubmodules = true;
--    hash = "sha256-GVymUobWAE0YS65lti9dXRIIGpx0YkwF/vSb3y7cpYY=";
-+    hash = "sha256-ZVmdHrqfF5fvBvHLaG2B4m1zek4wfEYArkntWzOqhfM=";
+   src = fetchFromGitHub {
+     owner = "python-pillow";
+     repo = "pillow";
+     tag = version;
+-    hash = "sha256-58mjwHErEZPkkGBVZznkkMQN5Zo4ZBBiXnhqVp1F81g=";
++    hash = "sha256-QGtuxKpkx2FScQHj9lH4mhEAo6jE+NAR2sR5/zvHUuA=";
    };
  
-   build-system = [ flit-core ];
+   build-system = [
