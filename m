@@ -1,53 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] ocamlPackages.ocaml-monadic: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:48 +0000
-Message-ID: <482768.patch.e25e675a8e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] ocamlPackages.ocaml-protoc-plugin: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:49 +0000
+Message-ID: <482768.patch.24915109713d@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/e25e675a8e984993e50a4ba462ad2d76285d7236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/24915109713df47428d91ce6ddfff64dc310a1a6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocaml-monadic/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../ocaml-modules/ocaml-protoc-plugin/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
-index fa28353f1082..0a9cbb464e38 100644
---- a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
-@@ -5,7 +5,7 @@
-   ppxlib,
+diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
+index 0de49d843861..3df839c0e2d2 100644
+--- a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
+@@ -12,14 +12,14 @@
+   ppx_expect,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ocaml-monadic";
-   version = "0.5.0";
- 
-@@ -13,17 +13,17 @@ buildDunePackage rec {
+   pname = "ocaml-protoc-plugin";
+   version = "4.5.0";
  
    src = fetchFromGitHub {
-     owner = "zepalmer";
--    repo = pname;
+     owner = "issuu";
+     repo = "ocaml-protoc-plugin";
 -    rev = version;
-+    repo = "ocaml-monadic";
 +    rev = finalAttrs.version;
-     sha256 = "1ynv3yhdqmkhkgnz6c5kv6ryjcc934sdvw9rhh8rjg2dlzlffgbw";
+     hash = "sha256-ZHeOi3y2X11MmkRuthmYFSjPLoGlGTO1pnRfk/XmgPU=";
    };
  
-   buildInputs = [ ppxlib ];
- 
-   meta = {
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     description = "PPX extension to provide an OCaml-friendly monadic syntax";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -51,4 +51,4 @@ buildDunePackage rec {
+     '';
+     maintainers = [ lib.maintainers.GirardR1006 ];
    };
 -}
 +})
