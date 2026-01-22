@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zfs: split man output
-Date: Thu, 22 Jan 2026 14:55:00 +0000
-Message-ID: <482681.merged.1769093700@nixpkgs.nixlore.dev>
-In-Reply-To: <482681@nixpkgs.nixlore.dev>
-References: <482681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cs50: 9.4.0 -> 9.5.0
+Date: Thu, 22 Jan 2026 14:55:21 +0000
+Message-ID: <482701.c3784842641@nixpkgs.nixlore.dev>
+In-Reply-To: <482701@nixpkgs.nixlore.dev>
+References: <482701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482681
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482701#issuecomment-3784842641
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7333b6953a54eaf9ba6abf11b635df7d236c22f0.
+> > Already have: #482531
+> 
+> Why not close yours instead? This one can be merged by maintainers.
+
+also, no it can't. the merge bot only works in packages in `pkgs/by-name`. this one will still require a committer.
