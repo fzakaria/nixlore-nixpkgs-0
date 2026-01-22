@@ -1,49 +1,48 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/87] ocamlPackages.lambdapi: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:58 +0000
-Message-ID: <482714.patch.16e4e4bdd518@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/87] ocamlPackages.lambdasoup: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:59 +0000
+Message-ID: <482714.patch.0664fceb8375@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/16e4e4bdd518bc024ac4d97904a668c709757d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/0664fceb83752a6a1aab7dfd1c4629672f35a849
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lambdapi/default.nix | 8 ++++----
+ pkgs/development/ocaml-modules/lambdasoup/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lambdapi/default.nix b/pkgs/development/ocaml-modules/lambdapi/default.nix
-index c567bda1f8ab..8ca993cd90ee 100644
---- a/pkgs/development/ocaml-modules/lambdapi/default.nix
-+++ b/pkgs/development/ocaml-modules/lambdapi/default.nix
-@@ -17,14 +17,14 @@
-   yojson,
+diff --git a/pkgs/development/ocaml-modules/lambdasoup/default.nix b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+index ea4b3512c16d..63c1bf7a9131 100644
+--- a/pkgs/development/ocaml-modules/lambdasoup/default.nix
++++ b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+@@ -8,7 +8,7 @@
+   ounit2,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lambdapi";
-   version = "3.0.0";
+   pname = "lambdasoup";
+   version = "1.1.1";
  
-   minimalOCamlVersion = "4.14";
+@@ -16,8 +16,8 @@ buildDunePackage rec {
  
-   src = fetchurl {
--    url = "https://github.com/Deducteam/lambdapi/releases/download/${version}/lambdapi-${version}.tbz";
-+    url = "https://github.com/Deducteam/lambdapi/releases/download/${finalAttrs.version}/lambdapi-${finalAttrs.version}.tbz";
-     hash = "sha256-EGau0mGP2OakAMUUfb9V6pd86NP+LlGKxnhcZ3WhuL4=";
+   src = fetchFromGitHub {
+     owner = "aantron";
+-    repo = pname;
+-    rev = version;
++    repo = "lambdasoup";
++    rev = finalAttrs.version;
+     hash = "sha256-+d1JPU7OyQgt8pDTlwZraqPHH+OBQD1ycsELKpHT95Y=";
    };
  
-@@ -55,7 +55,7 @@ buildDunePackage rec {
-     homepage = "https://github.com/Deducteam/lambdapi";
-     description = "Proof assistant based on the λΠ-calculus modulo rewriting";
-     license = lib.licenses.cecill21;
--    changelog = "https://github.com/Deducteam/lambdapi/raw/${version}/CHANGES.md";
-+    changelog = "https://github.com/Deducteam/lambdapi/raw/${finalAttrs.version}/CHANGES.md";
-     maintainers = with lib.maintainers; [ bcdarwin ];
+@@ -36,4 +36,4 @@ buildDunePackage rec {
+     maintainers = [ lib.maintainers.vbgl ];
    };
+ 
 -}
 +})
