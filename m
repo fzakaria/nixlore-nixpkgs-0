@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certifi: fix build on Python 3.10
-Date: Wed, 21 Jan 2026 16:25:48 +0000
-Message-ID: <447787.merged.1769012748@nixpkgs.nixlore.dev>
-In-Reply-To: <447787@nixpkgs.nixlore.dev>
-References: <447787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
+Date: Thu, 22 Jan 2026 14:07:42 +0000
+Message-ID: <447752.c3784606014@nixpkgs.nixlore.dev>
+In-Reply-To: <447752@nixpkgs.nixlore.dev>
+References: <447752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447787
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#issuecomment-3784606014
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 31777e448a14b6ced007459ff431fb6f881da7a5.
+Needs a rebase.
