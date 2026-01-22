@@ -1,47 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kio: 6.22.0 -> 6.22.1
-Date: Thu, 22 Jan 2026 16:21:44 +0000
-Message-ID: <482736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages: 6.22.0 -> 6.22.1
+Date: Thu, 22 Jan 2026 16:21:45 +0000
+Message-ID: <482736.patch.3f3b194496f5@nixpkgs.nixlore.dev>
+In-Reply-To: <482736@nixpkgs.nixlore.dev>
+References: <482736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482736/commits/3f3b194496f5b69f86c4f50c5013e66b5c89b572
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482736
-base-commit: 04c56b7e5935948393c7d80588f80317bbcc1d44
+ pkgs/kde/generated/sources/frameworks.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/kde/generated/sources/frameworks.json b/pkgs/kde/generated/sources/frameworks.json
+index 1b11d8a02ba0..c00f477c1b95 100644
+--- a/pkgs/kde/generated/sources/frameworks.json
++++ b/pkgs/kde/generated/sources/frameworks.json
+@@ -175,9 +175,9 @@
+     "hash": "sha256-1u7emnWqSzPD6K/evcyWZM9CPv/qvmhLIdwcyXKKIHM="
+   },
+   "kio": {
+-    "version": "6.22.0",
+-    "url": "mirror://kde/stable/frameworks/6.22/kio-6.22.0.tar.xz",
+-    "hash": "sha256-SwPxoHD3isKjQ/E4rF+Nm8zRGSdkqqRa5Jqn9JWZJpQ="
++    "version": "6.22.1",
++    "url": "mirror://kde/stable/frameworks/6.22/kio-6.22.1.tar.xz",
++    "hash": "sha256-BKr46ys7ysbZIfw6HQM9Z9+J2a+PaTVRhe3xr2HJM3A="
+   },
+   "kirigami": {
+     "version": "6.22.0",
