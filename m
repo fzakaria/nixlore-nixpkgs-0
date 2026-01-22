@@ -1,18 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-01-19
-Date: Thu, 22 Jan 2026 13:54:47 +0000
-Message-ID: <482687.r3692577432@nixpkgs.nixlore.dev>
-In-Reply-To: <482687@nixpkgs.nixlore.dev>
-References: <482687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] net-tools: split man output
+Date: Thu, 22 Jan 2026 13:59:05 +0000
+Message-ID: <482663.closed.1769090345@nixpkgs.nixlore.dev>
+In-Reply-To: <482663@nixpkgs.nixlore.dev>
+References: <482663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482687#pullrequestreview-3692577432
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482663
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-25.11`, and this PR causes 740 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
-If it does not cause a mass rebuild, this message can be ignored.
+Closed without merging.
