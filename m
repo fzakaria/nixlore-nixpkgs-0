@@ -1,31 +1,17 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meta-maintainers: feat internal
-Date: Thu, 22 Jan 2026 18:15:25 +0000
-Message-ID: <482766.patch.6623abf449ca@nixpkgs.nixlore.dev>
-In-Reply-To: <482766@nixpkgs.nixlore.dev>
-References: <482766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "wireplumber: 0.5.12 -> 0.5.13"
+Date: Thu, 22 Jan 2026 18:15:30 +0000
+Message-ID: <482761.c3785960542@nixpkgs.nixlore.dev>
+In-Reply-To: <482761@nixpkgs.nixlore.dev>
+References: <482761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482766/commits/6623abf449ca65c56ca6834961df265a1c7d0ab3
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482761#issuecomment-3785960542
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FIXES: https://github.com/nix-community/home-manager/issues/7935
----
- modules/generic/meta-maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+But it's multiple things needing fixing (https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31#note_2650416), no full patch yet, and meanwhile we're crashing user settings whenever the Bluetooth device connects, potentially having users loose data, simply by powering on your already-paired Bluetooth device in some cases.
 
-diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
-index fb66174cf621..068fbdcd8d3a 100644
---- a/modules/generic/meta-maintainers.nix
-+++ b/modules/generic/meta-maintainers.nix
-@@ -45,6 +45,7 @@ in
-     meta = {
-       maintainers = mkOption {
-         type = listOfMaintainers;
-+        internal = true;
-         default = [ ];
-         example = lib.literalExpression ''[ lib.maintainers.alice lib.maintainers.bob ]'';
-         description = ''
+It's a pretty drastic bug, we don't really need the new version of wireplumber to fix some other bugs, so the revert should be a no-brainer.
