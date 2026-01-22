@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eask-cli: 0.12.1 -> 0.12.2
-Date: Thu, 22 Jan 2026 05:09:45 +0000
-Message-ID: <482544.patch.264ca6e2c10d@nixpkgs.nixlore.dev>
-In-Reply-To: <482544@nixpkgs.nixlore.dev>
-References: <482544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oama: 0.20.2 -> 0.22.0
+Date: Thu, 22 Jan 2026 05:13:10 +0000
+Message-ID: <482536.c3782532683@nixpkgs.nixlore.dev>
+In-Reply-To: <482536@nixpkgs.nixlore.dev>
+References: <482536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482544/commits/264ca6e2c10d19fa04cfaf61b05763baacf30ece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482536#issuecomment-3782532683
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/eask-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
-index 97a289fa105a..eb0cde010adc 100644
---- a/pkgs/by-name/ea/eask-cli/package.nix
-+++ b/pkgs/by-name/ea/eask-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "eask-cli";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "emacs-eask";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-GUOimlbArD1GbeBPfIgcIcGKGHx+fEp6+CMYsqHB0t8=";
-+    hash = "sha256-n2NL8B6hxQLB8xdRWzclVlqp3B4K7VxgdQ3zgFC1YyI=";
-   };
- 
--  npmDepsHash = "sha256-69yGfQuIot0gKZIvLbMqJ0C3qxjqg3TnRDJl4qYHGrQ=";
-+  npmDepsHash = "sha256-kHi/8kPTk9hg5NI4u0b+k9OoocHLX2rY3diXt9WMlRo=";
- 
-   dontBuild = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 482536`
+Commit: [`e54e8ea1501c9ab6637323a68af6c0684b52f830`](https://github.com/NixOS/nixpkgs/commit/e54e8ea1501c9ab6637323a68af6c0684b52f830) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e54e8ea1501c9ab6637323a68af6c0684b52f830..pull/482536/head))
+Merge: [`98f3bc85b7779c4f4f6e886ce41a63d81f8bff05`](https://github.com/NixOS/nixpkgs/commit/98f3bc85b7779c4f4f6e886ce41a63d81f8bff05)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/21236666878
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oama
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oama
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oama
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oama
+- oama.doc
