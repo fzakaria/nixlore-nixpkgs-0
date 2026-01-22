@@ -1,30 +1,51 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/87] ocamlPackages.httpaf: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:30 +0000
-Message-ID: <482714.patch.7828f9bd5121@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/87] ocamlPackages.httpaf: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:31 +0000
+Message-ID: <482714.patch.5786e7df28ee@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/7828f9bd5121aab398a5462a2312a455a7359ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/5786e7df28eed404d63bc25fc1fa056bbdd65644
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/httpaf/.default.nix.kate-swp     | Bin 0 -> 63 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/httpaf/.default.nix.kate-swp
+ pkgs/development/ocaml-modules/httpaf/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/httpaf/.default.nix.kate-swp b/pkgs/development/ocaml-modules/httpaf/.default.nix.kate-swp
-new file mode 100644
-index 0000000000000000000000000000000000000000..2365e2dfcf89ebffc780e43cb6bff3cdcaf1753b
-GIT binary patch
-literal 63
-zcmZQzU=Z?7EJ;-eE>A2_aLdd|RWQ;sU|?Vn`EY>o*YVVNIlcGoVOAcQHp^X?Ne6p^
-O)PrOh7#Nro6kGu~RS+To
-
-literal 0
-HcmV?d00001
-
+diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
+index ec39fd662995..f0c001fac765 100644
+--- a/pkgs/development/ocaml-modules/httpaf/default.nix
++++ b/pkgs/development/ocaml-modules/httpaf/default.nix
+@@ -8,7 +8,7 @@
+   alcotest,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "httpaf";
+   version = "0.7.1";
+ 
+@@ -16,8 +16,8 @@ buildDunePackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "inhabitedtype";
+-    repo = pname;
+-    rev = version;
++    repo = "httpaf";
++    rev = finalAttrs.version;
+     sha256 = "0zk78af3qyvf6w66mg8sxygr6ndayzqw5s3zfxibvn121xwni26z";
+   };
+ 
+@@ -33,6 +33,6 @@ buildDunePackage rec {
+     description = "High-performance, memory-efficient, and scalable web server for OCaml";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.vbgl ];
+-    inherit (src.meta) homepage;
++    inherit ((finalAttrs.src.meta)) homepage;
+   };
+-}
++})
