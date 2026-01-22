@@ -1,43 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/82] ocamlPackages.junit: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:00 +0000
-Message-ID: <482737.patch.b8e16f46e583@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/82] ocamlPackages.jwto: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:01 +0000
+Message-ID: <482737.patch.07d10aee7878@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/b8e16f46e5838a4d9c929d3909101953fc6d525c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/07d10aee7878624ea6eb9198d5ca557e8797c7b3
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/junit/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/jwto/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/junit/default.nix b/pkgs/development/ocaml-modules/junit/default.nix
-index 59a6404ecac9..aaae36cf8d10 100644
---- a/pkgs/development/ocaml-modules/junit/default.nix
-+++ b/pkgs/development/ocaml-modules/junit/default.nix
-@@ -6,12 +6,12 @@
-   tyxml,
+diff --git a/pkgs/development/ocaml-modules/jwto/default.nix b/pkgs/development/ocaml-modules/jwto/default.nix
+index 6c73b06213ac..5645ff5e8369 100644
+--- a/pkgs/development/ocaml-modules/jwto/default.nix
++++ b/pkgs/development/ocaml-modules/jwto/default.nix
+@@ -12,7 +12,7 @@
+   ppx_deriving,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "junit";
-   version = "2.3.0";
+   pname = "jwto";
+   version = "0.4.0";
  
-   src = fetchurl {
--    url = "https://github.com/Khady/ocaml-junit/releases/download/${version}/junit-${version}.tbz";
-+    url = "https://github.com/Khady/ocaml-junit/releases/download/${finalAttrs.version}/junit-${finalAttrs.version}.tbz";
-     hash = "sha256-j+4lfuQEWq8z8ik/zfA5phWqv8km+tGEzqG/63cbhTM=";
+@@ -23,7 +23,7 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "sporto";
+     repo = "jwto";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-TOWwNyrOqboCm8Y4mM6GgtmxGO3NmyDdAX7m8CifA7Y=";
    };
  
-@@ -28,4 +28,4 @@ buildDunePackage rec {
-     maintainers = [ ];
-     homepage = "https://github.com/Khady/ocaml-junit";
+@@ -51,4 +51,4 @@ buildDunePackage rec {
+       jtcoolen
+     ];
    };
 -}
 +})
