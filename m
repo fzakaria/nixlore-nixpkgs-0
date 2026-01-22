@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rumlenordstroem" <rumlenordstroem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2026-01-12 -> 0.2-unstable-2026-01-21
-Date: Thu, 22 Jan 2026 23:14:14 +0000
-Message-ID: <482832.c3787234189@nixpkgs.nixlore.dev>
-In-Reply-To: <482832@nixpkgs.nixlore.dev>
-References: <482832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memos: fixed broken module
+Date: Thu, 22 Jan 2026 23:14:16 +0000
+Message-ID: <482762.rc2718984745@nixpkgs.nixlore.dev>
+In-Reply-To: <482762.rc2718378548@nixpkgs.nixlore.dev>
+References: <482762@nixpkgs.nixlore.dev> <482762.rc2718378548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482832#issuecomment-3787234189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482762#discussion_r2718984745
+X-GitHub-Login: rumlenordstroem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+> diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
+> @@ -1,198 +1,136 @@
+> [...]
+> -          "~@clock"
+> -          "~@raw-io"
+> -          "~@privileged"
+> -          "~@resources"
+> -        ];
+> -        CapabilityBoundingSet = [
+> -          " " # Reset all capabilities to an empty set
+> -        ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Mainly to run Memos as a systemd service as the show in their [documentation](https://usememos.com/docs/installation/binary#as-a-service-systemd) and prevent breakage. But I will added them back now. I guess it makes sense to have this application sandboxed.
