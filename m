@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 4.2.2 -> 4.2.3
-Date: Thu, 22 Jan 2026 23:14:13 +0000
-Message-ID: <482600.c3787234136@nixpkgs.nixlore.dev>
-In-Reply-To: <482600@nixpkgs.nixlore.dev>
-References: <482600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2026-01-12 -> 0.2-unstable-2026-01-21
+Date: Thu, 22 Jan 2026 23:14:14 +0000
+Message-ID: <482832.c3787234189@nixpkgs.nixlore.dev>
+In-Reply-To: <482832@nixpkgs.nixlore.dev>
+References: <482832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482600#issuecomment-3787234136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482832#issuecomment-3787234189
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueltardieu wants to merge this PR.
+@ethancedwards8 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: samueltardieu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: samueltardieu is a maintainer of all touched packages.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
