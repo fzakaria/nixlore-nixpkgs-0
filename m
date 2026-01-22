@@ -1,45 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ocamlPackages.mirage-net: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:21 +0000
-Message-ID: <482768.patch.0d6bba8e3c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] ocamlPackages.mirage-profile: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:22 +0000
+Message-ID: <482768.patch.cb7ae8da059c@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/0d6bba8e3c2b75e5a602fcf0332d0c7354562e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/cb7ae8da059cf09b1bac7bf2350d4174364ffcab
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-net/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/mirage-profile/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-net/default.nix b/pkgs/development/ocaml-modules/mirage-net/default.nix
-index ef8aefa2db53..f02bd9fedd0f 100644
---- a/pkgs/development/ocaml-modules/mirage-net/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-net/default.nix
-@@ -9,14 +9,14 @@
-   mirage-device,
+diff --git a/pkgs/development/ocaml-modules/mirage-profile/default.nix b/pkgs/development/ocaml-modules/mirage-profile/default.nix
+index ff7a539ece0d..e42c5448cc7c 100644
+--- a/pkgs/development/ocaml-modules/mirage-profile/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-profile/default.nix
+@@ -8,14 +8,14 @@
+   lwt,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "mirage-net";
-   version = "4.0.0";
+   pname = "mirage-profile";
+   version = "0.9.1";
  
    duneVersion = "3";
  
    src = fetchurl {
--    url = "https://github.com/mirage/mirage-net/releases/download/v${version}/mirage-net-v${version}.tbz";
-+    url = "https://github.com/mirage/mirage-net/releases/download/v${finalAttrs.version}/mirage-net-v${finalAttrs.version}.tbz";
-     hash = "sha256-Zo7/0Ye4GgqzJFCHDBXbuJ/5ETl/8ziolRgH4lDhlM4=";
+-    url = "https://github.com/mirage/mirage-profile/releases/download/v${version}/mirage-profile-v${version}.tbz";
++    url = "https://github.com/mirage/mirage-profile/releases/download/v${finalAttrs.version}/mirage-profile-v${finalAttrs.version}.tbz";
+     sha256 = "0lh3591ad4v7nxpd410b75idmgdq668mqdilvkg4avrwqw1wzdib";
    };
  
-@@ -34,4 +34,4 @@ buildDunePackage rec {
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -32,4 +32,4 @@ buildDunePackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ vbgl ];
    };
 -}
 +})
