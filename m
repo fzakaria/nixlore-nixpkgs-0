@@ -1,32 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbabel: disable failing tests
-Date: Thu, 22 Jan 2026 16:01:00 +0000
-Message-ID: <482731.patch.2677ca4e61fb@nixpkgs.nixlore.dev>
-In-Reply-To: <482731@nixpkgs.nixlore.dev>
-References: <482731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rekor-server: 1.4.3 -> 1.5.0
+Date: Thu, 22 Jan 2026 16:01:45 +0000
+Message-ID: <482732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482731/commits/2677ca4e61fb9aa4d124ed68121e75f57faf7b3f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbabel/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #482594.
 
-diff --git a/pkgs/by-name/op/openbabel/package.nix b/pkgs/by-name/op/openbabel/package.nix
-index 2b206e294c6a..92d2e8b3ae12 100644
---- a/pkgs/by-name/op/openbabel/package.nix
-+++ b/pkgs/by-name/op/openbabel/package.nix
-@@ -68,6 +68,9 @@ stdenv.mkDerivation {
-   disabledTests = [
-     "test_cifspacegroup_11"
-     "pybindtest_obconv_writers"
-+    # These tests fail with GCC 15
-+    "test_align_4"
-+    "test_align_5"
-   ];
- 
-   doCheck = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482732
+base-commit: 329f028b38f650076e692deb12dba4df1df9e69c
