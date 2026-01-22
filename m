@@ -1,28 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddnet: 19.6 -> 19.7
-Date: Thu, 22 Jan 2026 21:08:34 +0000
-Message-ID: <482469.c3786691356@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 21:08:53 +0000
+Message-ID: <482469.r3694601222@nixpkgs.nixlore.dev>
 In-Reply-To: <482469@nixpkgs.nixlore.dev>
 References: <482469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469#issuecomment-3786691356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469#pullrequestreview-3694601222
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482469`
-Commit: `eabdcafa18c90df4d44cabb406ce5286fe4ff76d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ddnet
-- ddnet-server
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
