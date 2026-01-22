@@ -1,27 +1,28 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.87.0 -> 0.88.0
-Date: Thu, 22 Jan 2026 09:06:15 +0000
-Message-ID: <482419.c3783308692@nixpkgs.nixlore.dev>
-In-Reply-To: <482419@nixpkgs.nixlore.dev>
-References: <482419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] Reapply "onnxruntime,python3.pkgs.onnxruntime: fix runtime w/ glibc-2.42"
+Date: Thu, 22 Jan 2026 09:08:47 +0000
+Message-ID: <482435.rc2715982055@nixpkgs.nixlore.dev>
+In-Reply-To: <482435.patch.e50b405461b3@nixpkgs.nixlore.dev>
+References: <482435@nixpkgs.nixlore.dev> <482435.patch.e50b405461b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482419#issuecomment-3783308692
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482435#discussion_r2715982055
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -317,26 +317,28 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        rocmPackages.rocthrust
+> -      ];
+> -    }
+> -    // lib.optionalAttrs effectiveStdenv.hostPlatform.isMusl {
+> -      NIX_CFLAGS_COMPILE = "-DFLATBUFFERS_LOCALE_INDEPENDENT=0";
+> -      GTEST_FILTER = "*:-ContribOpTest.StringNormalizer*";
+> -    };
+> +  env = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482419`
-Commit: `0a8db1ea10ac3c7ba2987a324b7f5d9de06dd864`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex
+Theoretically this should no longer be necessary in *onnxruntime* derivation, while it still continues to be necessary in *python3.pkgs.onnxruntime*?
+Is there any other run-time use of onnxruntime we can use to confirm or debunk the need of this?
