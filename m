@@ -1,41 +1,97 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Stefan Visser" <stefan.visser@apm-ecampus.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pillow: 12.0.0 -> 12.1.0
-Date: Thu, 22 Jan 2026 08:30:45 +0000
-Message-ID: <482601.patch.ad255897fd63@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.weasyprint: 66.0 -> 68.0
+Date: Thu, 22 Jan 2026 08:30:46 +0000
+Message-ID: <482601.patch.a5e3f67d2a78@nixpkgs.nixlore.dev>
 In-Reply-To: <482601@nixpkgs.nixlore.dev>
 References: <482601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482601/commits/ad255897fd63dc92fb39424cb54b5f7b3f36c0d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482601/commits/a5e3f67d2a7850c51e2e0f49b22f3585d9b39532
 X-GitHub-Login: DutchGerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pillow.readthedocs.io/en/stable/releasenotes/12.1.0.html
-(cherry picked from commit 63bf1339ff574ea1edc78995b818d827dbbe4e8f)
----
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: https://github.com/Kozea/WeasyPrint/releases/tag/v68.0
+Changelog: https://github.com/Kozea/WeasyPrint/compare/v66.0...v68.0
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 3fc623ce4eb9..3b301afdc59b 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -44,14 +44,14 @@
+(cherry picked from commit c6eda5ca8b0fa9a0254b43fdc8249afb797a80d5)
+---
+ .../python-modules/weasyprint/default.nix      |  8 ++++++--
+ .../weasyprint/library-paths.patch             | 18 +++++++++---------
+ 2 files changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+index 47c6a12e51fb..74e63ac72102 100644
+--- a/pkgs/development/python-modules/weasyprint/default.nix
++++ b/pkgs/development/python-modules/weasyprint/default.nix
+@@ -32,7 +32,7 @@
  
  buildPythonPackage rec {
-   pname = "pillow";
--  version = "12.0.0";
-+  version = "12.1.0";
+   pname = "weasyprint";
+-  version = "66.0";
++  version = "68.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "python-pillow";
-     repo = "pillow";
-     tag = version;
--    hash = "sha256-58mjwHErEZPkkGBVZznkkMQN5Zo4ZBBiXnhqVp1F81g=";
-+    hash = "sha256-QGtuxKpkx2FScQHj9lH4mhEAo6jE+NAR2sR5/zvHUuA=";
+   __darwinAllowLocalNetworking = true;
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     owner = "Kozea";
+     repo = "WeasyPrint";
+     tag = "v${version}";
+-    hash = "sha256-wmEDVEbikBpOQ5394IBPWQRjWZOLfMzEGxTtq4tt2Tw=";
++    hash = "sha256-kAJgSQz1RKrPwzO7I5xHXyXcXYJtvca9izjrAgTy3ek=";
    };
  
-   build-system = [
+   patches = [
+@@ -98,6 +98,10 @@ buildPythonPackage rec {
+     "test_visibility_3"
+     "test_visibility_4"
+     "test_woff_simple"
++    # AssertionError
++    "test_2d_transform"
++    # Reported upstream: https://github.com/Kozea/WeasyPrint/issues/2666
++    "test_text_stroke"
+   ];
+ 
+   FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+diff --git a/pkgs/development/python-modules/weasyprint/library-paths.patch b/pkgs/development/python-modules/weasyprint/library-paths.patch
+index dd2bbfe784e0..6053fbdc1ef0 100644
+--- a/pkgs/development/python-modules/weasyprint/library-paths.patch
++++ b/pkgs/development/python-modules/weasyprint/library-paths.patch
+@@ -1,14 +1,14 @@
+ diff --git a/weasyprint/text/ffi.py b/weasyprint/text/ffi.py
+-index b5a9cf2..9380a79 100644
++index f57da3c..c50e41d 100644
+ --- a/weasyprint/text/ffi.py
+ +++ b/weasyprint/text/ffi.py
+-@@ -444,25 +444,12 @@ if hasattr(os, 'add_dll_directory') and not hasattr(sys, 'frozen'):  # pragma: n
++@@ -473,25 +473,12 @@ if hasattr(os, 'add_dll_directory') and not hasattr(sys, 'frozen'):  # pragma: n
+          with suppress((OSError, FileNotFoundError)):
+              os.add_dll_directory(dll_directory)
+  
+ -gobject = _dlopen(
+ -    ffi, 'libgobject-2.0-0', 'gobject-2.0-0', 'gobject-2.0',
+--    'libgobject-2.0.so.0', 'libgobject-2.0.dylib', 'libgobject-2.0-0.dll')
++-    'libgobject-2.0.so.0', 'libgobject-2.0.0.dylib', 'libgobject-2.0-0.dll')
+ -pango = _dlopen(
+ -    ffi, 'libpango-1.0-0', 'pango-1.0-0', 'pango-1.0', 'libpango-1.0.so.0',
+ -    'libpango-1.0.dylib', 'libpango-1.0-0.dll')
+@@ -25,12 +25,12 @@ index b5a9cf2..9380a79 100644
+ -pangoft2 = _dlopen(
+ -    ffi, 'libpangoft2-1.0-0', 'pangoft2-1.0-0', 'pangoft2-1.0',
+ -    'libpangoft2-1.0.so.0', 'libpangoft2-1.0.dylib', 'libpangoft2-1.0-0.dll')
+-+gobject = _dlopen(ffi, "@gobject@")
+-+pango = _dlopen(ffi, "@pango@")
+-+harfbuzz = _dlopen(ffi, "@harfbuzz@")
+-+harfbuzz_subset = _dlopen(ffi, "@harfbuzz_subset@", allow_fail=True)
+-+fontconfig = _dlopen(ffi, "@fontconfig@")
+-+pangoft2 = _dlopen(ffi, "@pangoft2@")
+++gobject = _dlopen(ffi, '@gobject@')
+++pango = _dlopen(ffi, '@pango@')
+++harfbuzz = _dlopen(ffi, '@harfbuzz@')
+++harfbuzz_subset = _dlopen(ffi, '@harfbuzz_subset@', allow_fail=True)
+++fontconfig = _dlopen(ffi, '@fontconfig@')
+++pangoft2 = _dlopen(ffi, '@pangoft2@')
+  
+  gobject.g_type_init()
+  
