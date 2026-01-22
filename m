@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enumer: 1.6.1 -> 1.6.3
+Subject: Re: [PATCH 0/1] kubo-fs-repo-migrations: set pname and version instead of name
 Date: Thu, 22 Jan 2026 07:43:12 +0000
-Message-ID: <482564.merged.1769067792@nixpkgs.nixlore.dev>
-In-Reply-To: <482564@nixpkgs.nixlore.dev>
-References: <482564@nixpkgs.nixlore.dev>
+Message-ID: <482580.r3691047914@nixpkgs.nixlore.dev>
+In-Reply-To: <482580@nixpkgs.nixlore.dev>
+References: <482580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482564
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482580#pullrequestreview-3691047914
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8589e475f78800c9cbb3fae6e633f842b0becff.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
