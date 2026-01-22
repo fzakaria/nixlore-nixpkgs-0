@@ -1,45 +1,49 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/87] ocamlPackages.lru: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:31:09 +0000
-Message-ID: <482714.patch.91c8dc65eb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/87] ocamlPackages.lua-ml: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:31:10 +0000
+Message-ID: <482714.patch.d7957916cc94@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/91c8dc65eb1af00ceaea5833d9fee74cef798e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/d7957916cc94fd21e1a4b41f090cd48f4bdf1b58
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lru/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/lua-ml/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lru/default.nix b/pkgs/development/ocaml-modules/lru/default.nix
-index 74bb6c07f524..710c855619f2 100644
---- a/pkgs/development/ocaml-modules/lru/default.nix
-+++ b/pkgs/development/ocaml-modules/lru/default.nix
-@@ -7,14 +7,14 @@
-   qcheck-alcotest,
+diff --git a/pkgs/development/ocaml-modules/lua-ml/default.nix b/pkgs/development/ocaml-modules/lua-ml/default.nix
+index 45c0637e5de3..8bd9163392bd 100644
+--- a/pkgs/development/ocaml-modules/lua-ml/default.nix
++++ b/pkgs/development/ocaml-modules/lua-ml/default.nix
+@@ -3,7 +3,7 @@
+   fetchFromGitHub,
+   buildDunePackage,
  }:
- 
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lru";
-   version = "0.3.1";
+   pname = "lua-ml";
+   version = "0.9.4";
  
-   duneVersion = "3";
- 
-   src = fetchurl {
--    url = "https://github.com/pqwy/lru/releases/download/v${version}/lru-${version}.tbz";
-+    url = "https://github.com/pqwy/lru/releases/download/v${finalAttrs.version}/lru-${finalAttrs.version}.tbz";
-     hash = "sha256-bL4j0np9WyRPhpwLiBQNR/cPQTpkYu81wACTJdSyNv0=";
+@@ -12,14 +12,14 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "lindig";
+     repo = "lua-ml";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-kMBTHzmlrRWNpWwG321jYcM61rE1J3YQkygSrfnZ6Wc=";
    };
  
-@@ -29,4 +29,4 @@ buildDunePackage rec {
+   meta = {
+     description = "Embeddable Lua 2.5 interpreter implemented in OCaml";
+-    inherit (src.meta) homepage;
++    inherit ((finalAttrs.src.meta)) homepage;
+     license = lib.licenses.bsd2;
      maintainers = [ lib.maintainers.vbgl ];
-     license = lib.licenses.isc;
    };
 -}
 +})
