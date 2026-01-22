@@ -1,22 +1,29 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmp3gain: init at 4.2
-Date: Thu, 22 Jan 2026 15:04:55 +0000
-Message-ID: <481646.c3784900128@nixpkgs.nixlore.dev>
-In-Reply-To: <481646@nixpkgs.nixlore.dev>
-References: <481646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pdfding: init
+Date: Thu, 22 Jan 2026 15:21:41 +0000
+Message-ID: <481927.rc2717373458@nixpkgs.nixlore.dev>
+In-Reply-To: <481927.rc2713007951@nixpkgs.nixlore.dev>
+References: <481927@nixpkgs.nixlore.dev> <481927.rc2713007951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481646#issuecomment-3784900128
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2717373458
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Even if it's not safety critical?
+> diff --git a/nixos/modules/services/web-apps/pdfding.nix b/nixos/modules/services/web-apps/pdfding.nix
+> @@ -0,0 +1,459 @@
+> [...]
+> +    users.groups.${cfg.group} = { };
+> +
+> +    services.pdfding.envFiles = [ envFile ];
+> +
+> +    systemd.services.pdfding = {
+> +      description = "PdfDing Web Service";
+> +      after = [ "network.target" ];
+> +      bindsTo = lib.optionals (usePostgres && cfg.database.createLocally) [ "postgresql.target" ];
 
-I'm not 100% sure. But the guide says,
->  We don't want to include projects that are too immature or are going to be abandoned immediately.
+@imincik what do you think about splitting db creation part vs the service into two sperate systemd units?
 
-And, archived software most of the time is abandoned.
-
-Maybe someone with more experience can help!
+Or postgresql.service instead of postgresql.target is that a valid solution for this?
