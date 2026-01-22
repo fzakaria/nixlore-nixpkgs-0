@@ -1,53 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/81] ocamlPackages.dispatch: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:32:17 +0000
-Message-ID: <482503.patch.b8c3bc93ad70@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/81] ocamlPackages.dolmen: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:32:18 +0000
+Message-ID: <482503.patch.0469a26ef428@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/b8c3bc93ad703835ec4b82d44adb8da6ee394a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/0469a26ef428aa7a3eb05c2eb2fc47a446ef1219
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/dispatch/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/dolmen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/dispatch/default.nix b/pkgs/development/ocaml-modules/dispatch/default.nix
-index b5546a406c3d..e924f715f0de 100644
---- a/pkgs/development/ocaml-modules/dispatch/default.nix
-+++ b/pkgs/development/ocaml-modules/dispatch/default.nix
-@@ -7,7 +7,7 @@
-   result,
+diff --git a/pkgs/development/ocaml-modules/dolmen/default.nix b/pkgs/development/ocaml-modules/dolmen/default.nix
+index 5bb495f8335a..f61905b64cd5 100644
+--- a/pkgs/development/ocaml-modules/dolmen/default.nix
++++ b/pkgs/development/ocaml-modules/dolmen/default.nix
+@@ -9,14 +9,14 @@
+   qcheck,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "dispatch";
-   version = "0.5.0";
+   pname = "dolmen";
+   version = "0.10";
  
-@@ -16,7 +16,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "inhabitedtype";
-     repo = "ocaml-dispatch";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "12r39ylbxc297cbwjadhd1ghxnwwcdzfjk68r97wim8hcgzxyxv4";
+   minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Gbury/dolmen/releases/download/v${version}/dolmen-${version}.tbz";
++    url = "https://github.com/Gbury/dolmen/releases/download/v${finalAttrs.version}/dolmen-${finalAttrs.version}.tbz";
+     hash = "sha256-xchfd+OSTzeOjYLxZu7+QTG04EG/nN7KRnQQ8zxx+mE=";
    };
  
-@@ -27,10 +27,10 @@ buildDunePackage rec {
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
- 
-   meta = {
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     license = lib.licenses.bsd3;
-     description = "Path-based dispatching for client- and server-side applications";
+@@ -37,4 +37,4 @@ buildDunePackage rec {
      maintainers = [ lib.maintainers.vbgl ];
+     homepage = "https://github.com/Gbury/dolmen";
    };
- 
 -}
 +})
