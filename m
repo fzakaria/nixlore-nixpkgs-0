@@ -1,21 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/labeler: fix auto-tag backport for .github/actions
-Date: Thu, 22 Jan 2026 02:31:46 +0000
-Message-ID: <482510.c3782169148@nixpkgs.nixlore.dev>
-In-Reply-To: <482510@nixpkgs.nixlore.dev>
-References: <482510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 02:32:01 +0000
+Message-ID: <482512.rc2715077248@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482510#issuecomment-3782169148
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715077248
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cant we just match everything inside .github?
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -5,164 +5,430 @@
+> [...]
+> -        ExecStartPre = lib.optional (cfg.environmentFiles != [ ]) (
+> -          pkgs.writeShellScript "pre-start" ''
+> -            umask 077
+> -            ${pkgs.envsubst}/bin/envsubst -i "${staticConfigFile}" > "${finalStaticConfigFile}"
+> -          ''
+> -        );
+> -        ExecStart = "${cfg.package}/bin/traefik --configfile=${finalStaticConfigFile}";
+> +        ExecStartPre = optional cfg.useEnvSubst "${getExe pkgs.envsubst} -i '${staticFile}' > '${finalStaticFile}'";
 
-Maybe, but I'd rather consider that in a dedicated PR.
-
-The primary intent of the auto-tag backport is keeping CI consistent across all supported branches. A secondary benefit is having all changes backported makes conflicts less likely in future backports.
-
-However there may still be some non-ci stuff that is branch-specific in `.github/`. Also, things like issue forms and PR templates have no effect outside of the default branch.
+I'm not sure which approach is better, but it just occurred to me that using `writeShell*` checks the script with `shellcheck` while the current implementation doesn't
