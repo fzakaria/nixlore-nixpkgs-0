@@ -1,15 +1,18 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_fde_boot_pw: init at 0.1
-Date: Thu, 22 Jan 2026 07:16:35 +0000
-Message-ID: <481342.r3690965179@nixpkgs.nixlore.dev>
-In-Reply-To: <481342@nixpkgs.nixlore.dev>
-References: <481342@nixpkgs.nixlore.dev>
+Subject: Re: gimp: missing some icons when using with kde plasma
+Date: Thu, 22 Jan 2026 07:51:56 +0000
+Message-ID: <481425.c3783024102@nixpkgs.nixlore.dev>
+In-Reply-To: <481425@nixpkgs.nixlore.dev>
+References: <481425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481342#pullrequestreview-3690965179
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481425#issuecomment-3783024102
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a pretty immature project for a PAM module. Generally these are security-critical, and it does not bode well that a single person maintains the upstream repo and their last activity was almost a year ago.
+works in gnome when i grab it from `nix-shell -p gimp`
+EDIT: this is on 25.11 stable
+
+https://github.com/user-attachments/assets/9425f242-3b16-42c3-89a8-ac9ecec5cb06
