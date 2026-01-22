@@ -1,15 +1,21 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memos: fixed broken module
-Date: Thu, 22 Jan 2026 19:40:19 +0000
-Message-ID: <482762.c3786339350@nixpkgs.nixlore.dev>
-In-Reply-To: <482762@nixpkgs.nixlore.dev>
-References: <482762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: fix missing libgomp dependency
+Date: Thu, 22 Jan 2026 19:40:59 +0000
+Message-ID: <482779.r3694244571@nixpkgs.nixlore.dev>
+In-Reply-To: <482779@nixpkgs.nixlore.dev>
+References: <482779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482762#issuecomment-3786339350
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482779#pullrequestreview-3694244571
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old issue: #482671
+Approved.
+
+Seems to make sense https://github.com/esmuellert/codediff.nvim/blob/2f90f645f514955f1e7014b212598fff634bf467/lua/codediff/core/installer.lua#L297 thanks for looking into it. 
+
+I'm not getting error anymore and plugin still seems to work fine.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
