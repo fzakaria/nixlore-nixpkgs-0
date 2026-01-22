@@ -1,48 +1,34 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.dissect-{cstruct,cobaltstrike,database,util}: update license
-Date: Thu, 22 Jan 2026 11:24:03 +0000
-Message-ID: <482648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.dissect-cstruct: update license
+Date: Thu, 22 Jan 2026 11:24:04 +0000
+Message-ID: <482648.patch.786e3e89ada2@nixpkgs.nixlore.dev>
+In-Reply-To: <482648@nixpkgs.nixlore.dev>
+References: <482648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482648/commits/786e3e89ada20566f9ac8ede7eee2e98e440a4b6
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed some of the meta license fields of dissect packages were outdated and decided to update them.
+With dissect.cstruct release 3.4 the license changed to Apache 2.0.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/fox-it/dissect.cstruct/releases/tag/3.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482648
-base-commit: bba76373684f45f4d3426344ec835f762e34af2e
+ pkgs/development/python-modules/dissect-cstruct/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
+index 3d379304fac0..955dfd829c71 100644
+--- a/pkgs/development/python-modules/dissect-cstruct/default.nix
++++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     description = "Dissect module implementing a parser for C-like structures";
+     homepage = "https://github.com/fox-it/dissect.cstruct";
+     changelog = "https://github.com/fox-it/dissect.cstruct/releases/tag/${src.tag}";
+-    license = lib.licenses.agpl3Only;
++    license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
