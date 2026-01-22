@@ -1,54 +1,26 @@
-From: "Jake Waksbaum" <jake@waksbaum.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tangara-cli: 0.4.3 -> 0.5.2
-Date: Thu, 22 Jan 2026 18:04:52 +0000
-Message-ID: <482763.patch.eedfe72ee29f@nixpkgs.nixlore.dev>
-In-Reply-To: <482763@nixpkgs.nixlore.dev>
-References: <482763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop{,-bin}: 7.85.0 -> 7.86.0
+Date: Thu, 22 Jan 2026 18:05:03 +0000
+Message-ID: <482653.rc2718028869@nixpkgs.nixlore.dev>
+In-Reply-To: <482653.rc2717406802@nixpkgs.nixlore.dev>
+References: <482653@nixpkgs.nixlore.dev> <482653.rc2717406802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482763/commits/eedfe72ee29fe6f1bc645a99e6fc0b39094d6a39
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482653#discussion_r2718028869
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tangara-cli/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+> @@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-WQdaE9RqRn0/DldUC8FgLALagVGit0Cd3n90t0nEgUs=";
+>    };
+>  
+> -  cargoHash = "sha256-2vIEBQmMBLppk4/t8mvR1n2K/YWUtUaxNl9SpUCNVM8=";
+> +  cargoHash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
 
-diff --git a/pkgs/by-name/ta/tangara-cli/package.nix b/pkgs/by-name/ta/tangara-cli/package.nix
-index 16f1ae629d35..a31da708d33a 100644
---- a/pkgs/by-name/ta/tangara-cli/package.nix
-+++ b/pkgs/by-name/ta/tangara-cli/package.nix
-@@ -5,26 +5,28 @@
- 
-   pkg-config,
-   udev,
-+  openssl,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tangara-cli";
--  version = "0.4.3";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "haileys";
-     repo = "tangara-companion";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pTE+xlXWIOOt1oiKosnbXTCLYoAqP3CfXA283a//Ds0=";
-+    hash = "sha256-x/xB+itr1GVcaTEre3u6Lchg9VcSzWiNyWVGv5Aczgw=";
-   };
- 
--  cargoHash = "sha256-C7Q3Oo/aBBH6pW1zSFQ2nD07+wu8uXfRSwNif2pVlW0=";
-+  cargoHash = "sha256-PVTfAG2AOioW1zVXtXB5SBJX2sJoWVRQO3NafUOAleo=";
- 
-   nativeBuildInputs = [
-     pkg-config
-   ];
- 
-   buildInputs = [
-+    openssl
-     udev
-   ];
- 
+This was a temporary hash from the updater:
+https://github.com/NixOS/nixpkgs/blob/380c90c65040a874b597505ca2248337c29a6002/pkgs/common-updater/scripts/update-source-version#L200
+
+which means it was probably interrupted by network error or something. Please try building the derivation before opening PR with an update, otherwise it's a waste of reviewers' time and it's better to wait for nixpkgs-update-bot.
