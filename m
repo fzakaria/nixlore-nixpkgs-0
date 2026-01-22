@@ -1,43 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/81] ocamlPackages.csv: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:31:55 +0000
-Message-ID: <482503.patch.3f6c846e90f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/81] ocamlPackages.ctypes: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:31:56 +0000
+Message-ID: <482503.patch.681a2721e32a@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/3f6c846e90f9841593b5a5d6933bc03001e298f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/681a2721e32a357a4a9554c997a7279c0df3ed83
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/csv/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/ctypes/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/csv/default.nix b/pkgs/development/ocaml-modules/csv/default.nix
-index f3aa531ddefe..cc59bdb6b049 100644
---- a/pkgs/development/ocaml-modules/csv/default.nix
-+++ b/pkgs/development/ocaml-modules/csv/default.nix
-@@ -4,12 +4,12 @@
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/ctypes/default.nix b/pkgs/development/ocaml-modules/ctypes/default.nix
+index 9e2c2d43ed01..0b6ef25b89fb 100644
+--- a/pkgs/development/ocaml-modules/ctypes/default.nix
++++ b/pkgs/development/ocaml-modules/ctypes/default.nix
+@@ -9,14 +9,14 @@
+   ounit2,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "csv";
-   version = "2.4";
+   pname = "ctypes";
+   version = "0.24.0";
  
-   src = fetchurl {
--    url = "https://github.com/Chris00/ocaml-${pname}/releases/download/${version}/csv-${version}.tbz";
-+    url = "https://github.com/Chris00/ocaml-csv/releases/download/${finalAttrs.version}/csv-${finalAttrs.version}.tbz";
-     sha256 = "13m9n8mdss6jfbiw7d5bybxn4n85vmg4zw7dc968qrgjfy0w9zhk";
+   src = fetchFromGitHub {
+     owner = "ocamllabs";
+     repo = "ocaml-ctypes";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-Wlpk+/MSWmnIRsJfVQMTCYDRixuqLzDpdFNpkQyscA8=";
    };
  
-@@ -25,4 +25,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
-     homepage = "https://github.com/Chris00/ocaml-csv";
+@@ -36,4 +36,4 @@ buildDunePackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.ericbmerritt ];
    };
 -}
 +})
