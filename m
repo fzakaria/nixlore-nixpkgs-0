@@ -1,23 +1,28 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Thu, 22 Jan 2026 21:07:24 +0000
-Message-ID: <482512.rc2718634685@nixpkgs.nixlore.dev>
-In-Reply-To: <482512.patch.3191e450f298@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev> <482512.patch.3191e450f298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 19.6 -> 19.7
+Date: Thu, 22 Jan 2026 21:08:34 +0000
+Message-ID: <482469.c3786691356@nixpkgs.nixlore.dev>
+In-Reply-To: <482469@nixpkgs.nixlore.dev>
+References: <482469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2718634685
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469#issuecomment-3786691356
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -471,7 +468,7 @@ in
->            };
->          };
->        };
-> -      dynamicConfigOptions = {
-> +      dynamic.files."pangolin".settings = {
+## `nixpkgs-review` result
 
-I've never used pangolin before, so I'll leave it up to you - just wanted to point out that this forces users to use `dynamic.files.*` and not `dynamic.file` or `dynamic.settings` (if we bring that back). I don't have context though, so it's up to you whether that's a concern.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482469`
+Commit: `eabdcafa18c90df4d44cabb406ce5286fe4ff76d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ddnet
+- ddnet-server
