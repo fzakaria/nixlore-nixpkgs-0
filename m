@@ -1,78 +1,46 @@
-From: =?utf-8?q?Mads_Rumle_Nordstr=C3=B8m?= <madsrumlenordstrom@icloud.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] memos: added systemd sandboxing
-Date: Thu, 22 Jan 2026 18:03:14 +0000
-Message-ID: <482762.patch.bcd237624f42@nixpkgs.nixlore.dev>
-In-Reply-To: <482762@nixpkgs.nixlore.dev>
-References: <482762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tangara-cli: 0.4.3 -> 0.5.2
+Date: Thu, 22 Jan 2026 18:04:51 +0000
+Message-ID: <482763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482762/commits/bcd237624f42fb69187373b077fa469c86c3f970
-X-GitHub-Login: rumlenordstroem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482763
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/memos.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
-index 6c7266fb3820..6741c9c53027 100644
---- a/nixos/modules/services/misc/memos.nix
-+++ b/nixos/modules/services/misc/memos.nix
-@@ -113,6 +113,55 @@ in
-           Restart = "always";
-           RestartSec = 3;
-           ExecStart = "${lib.getExe cfg.package}";
-+          LimitNOFILE = 65536;
-+          NoNewPrivileges = true;
-+          LockPersonality = true;
-+          RemoveIPC = true;
-+          ReadWritePaths = [
-+            cfg.settings.dataDir
-+          ];
-+          ProtectSystem = "strict";
-+          PrivateUsers = true;
-+          ProtectHome = true;
-+          PrivateTmp = true;
-+          PrivateDevices = true;
-+          ProtectHostname = true;
-+          ProtectClock = true;
-+          UMask = "0077";
-+          ProtectKernelTunables = true;
-+          ProtectKernelModules = true;
-+          ProtectControlGroups = true;
-+          ProtectProc = "invisible";
-+          SystemCallFilter = [
-+            " " # This is needed to clear the SystemCallFilter existing definitions
-+            "~@reboot"
-+            "~@swap"
-+            "~@obsolete"
-+            "~@mount"
-+            "~@module"
-+            "~@debug"
-+            "~@cpu-emulation"
-+            "~@clock"
-+            "~@raw-io"
-+            "~@privileged"
-+            "~@resources"
-+          ];
-+          CapabilityBoundingSet = [
-+            " " # Reset all capabilities to an empty set
-+          ];
-+          RestrictAddressFamilies = [
-+            " " # This is needed to clear the RestrictAddressFamilies existing definitions
-+            "none" # Remove all addresses families
-+            "AF_UNIX"
-+            "AF_INET"
-+            "AF_INET6"
-+          ];
-+          DevicePolicy = "closed";
-+          ProtectKernelLogs = true;
-+          SystemCallArchitectures = "native";
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-         };
-       };
-     };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482763
+base-commit: c05d2232d2feaa4c7a07f1168606917402868195
